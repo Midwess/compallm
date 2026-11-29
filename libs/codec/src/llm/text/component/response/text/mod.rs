@@ -6,6 +6,11 @@ use super::{ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
 pub enum TextResponseComponent<S = String> {
     Metadata(ResponseMetadata<S>),
     Choice(ResponseChoice<ResponseMessage<S>, S>),
+    TextBlock(S),
+    StopReason {
+        normalized: Option<S>,
+        native: Option<S>,
+    },
     Usage(ResponseUsage<S>),
     Error(ResponseError<S>),
 }
@@ -30,6 +35,11 @@ impl<S> TextResponseComponent<S> {
                 &mut convert,
             )),
             Self::Usage(value) => TextResponseComponent::Usage(value.map_text(convert)),
+            Self::TextBlock(value) => TextResponseComponent::TextBlock(convert(value)),
+            Self::StopReason { normalized, native } => TextResponseComponent::StopReason {
+                normalized: normalized.map(&mut convert),
+                native: native.map(convert),
+            },
             Self::Error(value) => TextResponseComponent::Error(value.map_text(convert)),
         }
     }

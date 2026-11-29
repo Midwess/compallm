@@ -1,5 +1,5 @@
 use super::super::wire::{ErrorOutput, StopReason, UsageOutput};
-use super::component::ContentOutput;
+use super::component::{BlockOutput, ContentOutput};
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
 use crate::llm::text::component::{Role, TextResponseComponent};
 use crate::llm::text::response::text::encoder::{Field, TextResponseWriter};
@@ -11,6 +11,8 @@ pub struct AnthropicTextResponseEncoder {
     position: usize,
     metadata: bool,
     choice: bool,
+    blocks: bool,
+    stop: bool,
     usage: bool,
     error: bool,
     finalizing: bool,
@@ -53,8 +55,10 @@ impl AnthropicTextResponseEncoder {
                         "non-text Anthropic response choice",
                     ));
                 }
-                self.choice
+                self.choice || self.blocks || self.stop
             }
+            TextResponseComponent::TextBlock(_) => self.choice || !self.writer.can_append(),
+            TextResponseComponent::StopReason { .. } => self.choice || self.stop,
             TextResponseComponent::Usage(_) => self.usage,
             TextResponseComponent::Error(_) => {
                 self.writer.started() && self.pending != Some(Field::Error)
@@ -87,9 +91,10 @@ impl AnthropicTextResponseEncoder {
                 self.writer
                     .value(Some("model"), &value.model.as_ref(), output, written)
             }
-            (C::Choice(_), 0) => self
-                .writer
-                .value(Some("role"), &"assistant", output, written),
+            (C::Choice(_) | C::StopReason { .. }, 0) => {
+                self.writer
+                    .value(Some("role"), &"assistant", output, written)
+            }
             (C::Choice(value), 1) => self.writer.value(
                 Some("content"),
                 &ContentOutput(value.output.message.content.as_ref()),
@@ -100,6 +105,20 @@ impl AnthropicTextResponseEncoder {
                 .writer
                 .value(Some("stop_reason"), &stop, output, written),
             (C::Choice(_), 3) => self.writer.value(
+                Some("stop_sequence"),
+                &Option::<&str>::None,
+                output,
+                written,
+            ),
+            (C::TextBlock(text), 0) => {
+                self.writer
+                    .value(None, &BlockOutput::from(text.as_ref()), output, written)
+            }
+            (C::StopReason { .. }, 1) => {
+                self.writer
+                    .value(Some("stop_reason"), &stop, output, written)
+            }
+            (C::StopReason { .. }, 2) => self.writer.value(
                 Some("stop_sequence"),
                 &Option::<&str>::None,
                 output,
@@ -124,27 +143,34 @@ impl AnthropicTextResponseEncoder {
         output: &mut [u8],
     ) -> Result<EncoderStatus, EncoderError> {
         let field = self.validate(component)?;
-        let stop = if let TextResponseComponent::Choice(value) = component {
-            let native = value.native_finish_reason.as_ref().map(AsRef::as_ref);
-            let normalized = value.finish_reason.as_ref().map(AsRef::as_ref);
-            let stop = StopReason::encode(native, normalized);
-            if stop.is_none() && (native.is_some() || normalized.is_some()) {
-                return Err(EncoderError::Unsupported("Anthropic stop reason"));
+        let (native, normalized) = match component {
+            TextResponseComponent::Choice(value) => {
+                (&value.native_finish_reason, &value.finish_reason)
             }
-            stop
-        } else {
-            None
+            TextResponseComponent::StopReason { native, normalized } => (native, normalized),
+            _ => (&None, &None),
         };
+        let stop = StopReason::encode(
+            native.as_ref().map(AsRef::as_ref),
+            normalized.as_ref().map(AsRef::as_ref),
+        );
+        if stop.is_none() && (native.is_some() || normalized.is_some()) {
+            return Err(EncoderError::Unsupported("Anthropic stop reason"));
+        }
         self.pending = Some(field);
         let mut written = 0;
-        if !self.writer.prepare(None, output, &mut written)? {
+        if !self.writer.prepare(
+            Some(("content", field == Field::TextBlock)),
+            output,
+            &mut written,
+        )? {
             return Ok(EncoderStatus::NeedOutput { written });
         }
         let count = match field {
-            Field::Metadata => 3,
+            Field::Metadata | Field::StopReason => 3,
             Field::Choice => 4,
             Field::Error => 2,
-            Field::Usage => 1,
+            Field::Usage | Field::TextBlock => 1,
         };
         while self.position < count {
             if !self.write_field(component, stop, output, &mut written)? {
@@ -155,6 +181,8 @@ impl AnthropicTextResponseEncoder {
         match field {
             Field::Metadata => self.metadata = true,
             Field::Choice => self.choice = true,
+            Field::TextBlock => self.blocks = true,
+            Field::StopReason => self.stop = true,
             Field::Usage => self.usage = true,
             Field::Error => self.error = true,
         }
@@ -167,14 +195,16 @@ impl AnthropicTextResponseEncoder {
         if self.pending.is_some() {
             return Err(EncoderError::InvalidState);
         }
-        if !self.error && !(self.metadata && self.choice) {
+        if !self.error && !(self.metadata && (self.choice || self.stop)) {
             return Err(EncoderError::IncompleteInput);
         }
         if self.finished {
             return Ok(EncoderStatus::Finished { written: 0 });
         }
         self.finalizing = true;
-        let status = self.writer.finalize(None, output)?;
+        let status = self
+            .writer
+            .finalize((!self.error && !self.choice).then_some("content"), output)?;
         self.finished = matches!(status, EncoderStatus::Finished { .. });
         Ok(status)
     }

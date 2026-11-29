@@ -29,10 +29,16 @@ impl<'a> TryFrom<TextBlock<'a>> for &'a str {
 pub(super) struct ContentOutput<'a, S>(pub Option<&'a Content<S>>);
 
 #[derive(Serialize)]
-struct BlockOutput<'a> {
+pub(super) struct BlockOutput<'a> {
     #[serde(rename = "type")]
     kind: &'static str,
     text: &'a str,
+}
+
+impl<'a> From<&'a str> for BlockOutput<'a> {
+    fn from(text: &'a str) -> Self {
+        Self { kind: "text", text }
+    }
 }
 
 impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {

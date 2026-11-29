@@ -7,6 +7,8 @@ use serde::Serialize;
 pub(in crate::llm::text) enum Field {
     Metadata,
     Choice,
+    TextBlock,
+    StopReason,
     Usage,
     Error,
 }
@@ -16,6 +18,8 @@ impl Field {
         match value {
             TextResponseComponent::Metadata(_) => Self::Metadata,
             TextResponseComponent::Choice(_) => Self::Choice,
+            TextResponseComponent::TextBlock(_) => Self::TextBlock,
+            TextResponseComponent::StopReason { .. } => Self::StopReason,
             TextResponseComponent::Usage(_) => Self::Usage,
             TextResponseComponent::Error(_) => Self::Error,
         }

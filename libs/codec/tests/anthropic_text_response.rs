@@ -1,6 +1,10 @@
+#[path = "support/allocation.rs"]
+mod allocation;
+
+use allocation::AllocationMeasurement;
 use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::{Encoder, EncoderStatus};
-use codec::llm::text::component::{Content, TextResponseComponent as C};
+use codec::llm::text::component::TextResponseComponent as C;
 use codec::llm::text::protocol::anthropic::response::text::{
     AnthropicTextResponseDecoder, AnthropicTextResponseEncoder,
 };
@@ -13,13 +17,26 @@ fn roundtrips_fragmented_text_blocks_and_usage() {
     let mut wire = Vec::new();
     let mut output = [0];
     let mut usage_before_eof = false;
+    let mut blocks = 0;
     for mut input in body.chunks(1) {
-        while let DecoderStatus::Component(mut component) = decoder.next(&mut input, false).unwrap()
-        {
+        loop {
+            let measurement = AllocationMeasurement::start();
+            let status = decoder.next(&mut input, false).unwrap();
+            let count = measurement.snapshot();
+            drop(measurement);
+            assert_eq!(
+                count.allocations + count.reallocations + count.requested_bytes,
+                0
+            );
+            let DecoderStatus::Component(mut component) = status else {
+                break;
+            };
             match &component {
-                C::Choice(choice) => assert!(
-                    matches!(&choice.output.message.content, Some(Content::Array(parts)) if parts.len() == 2)
-                ),
+                C::TextBlock(text) => {
+                    assert_eq!(*text, ["hello\n", "world"][blocks]);
+                    blocks += 1;
+                }
+                C::Choice(_) => panic!("text blocks must not be assembled"),
                 C::Usage(_) => usage_before_eof = true,
                 _ => {}
             }
@@ -38,6 +55,7 @@ fn roundtrips_fragmented_text_blocks_and_usage() {
         }
     }
     assert!(usage_before_eof);
+    assert_eq!(blocks, 2);
     assert!(matches!(
         decoder.next(&mut &[][..], true),
         Ok(DecoderStatus::Finished)

@@ -48,6 +48,11 @@ impl CompatibleOpenAITextResponseEncoder {
                     }
                     self.writer.can_append()
                 }
+                TextResponseComponent::TextBlock(_) | TextResponseComponent::StopReason { .. } => {
+                    return Err(EncoderError::Unsupported(
+                        "standalone text blocks or stop reasons",
+                    ));
+                }
                 TextResponseComponent::Usage(_) => !self.usage,
                 TextResponseComponent::Error(_) => !self.writer.started(),
             };
@@ -116,6 +121,11 @@ impl CompatibleOpenAITextResponseEncoder {
             return Ok(EncoderStatus::NeedOutput { written });
         }
         let complete = match component {
+            TextResponseComponent::TextBlock(_) | TextResponseComponent::StopReason { .. } => {
+                return Err(EncoderError::Unsupported(
+                    "standalone text blocks or stop reasons",
+                ));
+            }
             TextResponseComponent::Metadata(value) => self.metadata(value, output, &mut written)?,
             TextResponseComponent::Choice(value) => {
                 self.writer

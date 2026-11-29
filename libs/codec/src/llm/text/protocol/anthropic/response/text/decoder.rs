@@ -2,10 +2,7 @@ use super::super::wire::{Error as ErrorWire, StopReason, Usage};
 use super::component::TextBlock;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonToken};
-use crate::llm::text::component::{
-    Content, Message, ObjectMessage, ResponseChoice, ResponseMessage, ResponseMetadata, Role,
-    TextResponseComponent,
-};
+use crate::llm::text::component::{ResponseMetadata, TextResponseComponent};
 use crate::llm::text::response::text::decoder::{RetainedText, Step, TextResponseReader};
 use std::{cell::Cell, ops::Range};
 
@@ -28,6 +25,13 @@ enum Pending {
     Error,
 }
 
+enum Ready {
+    Value(Pending),
+    Metadata,
+    Stop,
+    MissingStop,
+}
+
 #[derive(PartialEq, Eq)]
 enum Kind {
     Message,
@@ -42,10 +46,9 @@ pub struct AnthropicTextResponseDecoder {
     has_content: bool,
     has_error: bool,
     text: RetainedText,
-    blocks: Vec<Range<usize>>,
     id: Option<Range<usize>>,
     model: Option<Range<usize>>,
-    reason: Option<Range<usize>>,
+    stop_seen: bool,
     failed: Cell<bool>,
 }
 
@@ -65,10 +68,9 @@ impl AnthropicTextResponseDecoder {
             has_content: false,
             has_error: false,
             text: RetainedText::default(),
-            blocks: Vec::with_capacity(16),
             id: None,
             model: None,
-            reason: None,
+            stop_seen: false,
             failed: Cell::new(false),
         }
     }
@@ -87,41 +89,6 @@ impl AnthropicTextResponseDecoder {
             service_tier: None,
         })
     }
-
-    fn choice(&self) -> TextResponseComponent<&str> {
-        let content = match self.blocks.as_slice() {
-            [] => None,
-            [range] => Some(Content::Text(&self.text[range.clone()])),
-            ranges => Some(Content::Array(
-                ranges
-                    .iter()
-                    .map(|range| ObjectMessage::Text {
-                        text: &self.text[range.clone()],
-                    })
-                    .collect(),
-            )),
-        };
-        let native_finish_reason = self.reason.as_ref().map(|range| &self.text[range.clone()]);
-        TextResponseComponent::Choice(ResponseChoice {
-            index: 0,
-            output: ResponseMessage {
-                id: None,
-                message: Message {
-                    role: Role::Assistant,
-                    content,
-                    tool_calls: None,
-                    tool_call_id: None,
-                    reasoning: None,
-                    reasoning_content: None,
-                    reasoning_details: None,
-                },
-                refusal: None,
-            },
-            finish_reason: native_finish_reason.map(StopReason::normalize),
-            native_finish_reason,
-            logprobs: None,
-        })
-    }
 }
 
 impl Decoder for AnthropicTextResponseDecoder {
@@ -138,33 +105,14 @@ impl Decoder for AnthropicTextResponseDecoder {
         if self.failed.replace(true) {
             return Err(Self::Error::InvalidState);
         }
-        let component = loop {
+        let (ready, source) = loop {
             if self.metadata_pending {
                 self.metadata_pending = false;
-                break C::Metadata(self.metadata()?);
+                break (Ready::Metadata, &[][..]);
             }
             let (step, source) = self.json.advance(input, eof)?;
             if let Step::Value(pending) = step {
-                if matches!(pending, Pending::Content) {
-                    let block: TextBlock<'_> = self.json.deserialize_current(source)?;
-                    let text = <&str>::try_from(block).map_err(Self::Error::InvalidResponse)?;
-                    self.blocks.push(self.text.push(text));
-                    continue;
-                }
-                break match pending {
-                    Pending::Usage => C::Usage(
-                        self.json
-                            .deserialize_current::<Usage>(source)?
-                            .try_into()
-                            .map_err(Self::Error::InvalidResponse)?,
-                    ),
-                    Pending::Error => C::Error(
-                        self.json
-                            .deserialize_current::<ErrorWire<'_>>(source)?
-                            .into(),
-                    ),
-                    Pending::Content => unreachable!(),
-                };
+                break (Ready::Value(pending), source);
             }
             let token = match step {
                 Step::NeedInput => {
@@ -181,9 +129,11 @@ impl Decoder for AnthropicTextResponseDecoder {
                         Some(Kind::Message)
                             if self.assistant && self.has_content && !self.has_error =>
                         {
-                            self.metadata()?;
-                            self.metadata_pending = true;
-                            break self.choice();
+                            if !self.stop_seen {
+                                self.metadata_pending = true;
+                                break (Ready::MissingStop, source);
+                            }
+                            break (Ready::Metadata, source);
                         }
                         Some(Kind::Error) if self.has_error && !self.has_content => {}
                         _ => {
@@ -220,10 +170,11 @@ impl Decoder for AnthropicTextResponseDecoder {
                 T::ValueString(Some("model"), value) if !value.is_empty() => {
                     self.model = Some(self.text.push(value))
                 }
-                T::ValueString(Some("stop_reason"), value) => {
-                    self.reason = Some(self.text.push(value))
+                T::ValueString(Some("stop_reason"), _) | T::ValueNull(Some("stop_reason")) => {
+                    self.stop_seen = true;
+                    break (Ready::Stop, source);
                 }
-                T::ValueNull(Some("stop_reason" | "usage")) => {}
+                T::ValueNull(Some("usage")) => {}
                 token
                     if matches!(
                         token.key(),
@@ -244,6 +195,40 @@ impl Decoder for AnthropicTextResponseDecoder {
                 T::ObjectStart(Some(_)) | T::ArrayStart(Some(_)) => self.json.skip_container(),
                 _ => {}
             }
+        };
+        let component = match ready {
+            Ready::Value(Pending::Usage) => C::Usage(
+                self.json
+                    .deserialize_current::<Usage>(source)?
+                    .try_into()
+                    .map_err(Self::Error::InvalidResponse)?,
+            ),
+            Ready::Value(Pending::Error) => C::Error(
+                self.json
+                    .deserialize_current::<ErrorWire<'_>>(source)?
+                    .into(),
+            ),
+            Ready::Value(Pending::Content) => C::TextBlock(
+                self.json
+                    .deserialize_current::<TextBlock<'_>>(source)?
+                    .try_into()
+                    .map_err(Self::Error::InvalidResponse)?,
+            ),
+            Ready::Metadata => C::Metadata(self.metadata()?),
+            Ready::Stop => {
+                let native = match self.json.current(source)? {
+                    T::ValueString(_, value) => Some(value),
+                    _ => None,
+                };
+                C::StopReason {
+                    normalized: native.map(StopReason::normalize),
+                    native,
+                }
+            }
+            Ready::MissingStop => C::StopReason {
+                normalized: None,
+                native: None,
+            },
         };
         self.failed.set(false);
         Ok(DecoderStatus::Component(component))

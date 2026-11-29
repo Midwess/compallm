@@ -5,7 +5,7 @@ use axum::{
     http::{HeaderMap, Request, StatusCode},
     response::Response,
 };
-use std::{path::Path, process::Stdio};
+use std::{io::ErrorKind, net::Ipv4Addr, path::Path, process::Stdio};
 
 #[derive(Clone, serde::Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -61,9 +61,17 @@ impl Frontend {
         }
         let origin = format!("http://127.0.0.1:{}", settings.port);
         let child = if settings.managed {
-            let probe =
-                tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, settings.port))
-                    .await?;
+            let address = (Ipv4Addr::LOCALHOST, settings.port);
+            let probe = tokio::net::TcpListener::bind(address).await.map_err(|error| {
+                let (host, port) = address;
+                if error.kind() == ErrorKind::AddrInUse {
+                    anyhow::anyhow!(
+                        "Managed Portal port {host}:{port} is already in use. If Portal is running there, start the API with FRONTEND_MANAGED=false"
+                    )
+                } else {
+                    anyhow::anyhow!("Cannot bind managed Portal to {host}:{port}: {error}")
+                }
+            })?;
             drop(probe);
             anyhow::ensure!(
                 root.join("build/index.js").is_file(),

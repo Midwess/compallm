@@ -135,6 +135,10 @@ impl Default for RetainedText {
 }
 
 impl RetainedText {
+    pub(in crate::llm::text) fn clear(&mut self) {
+        self.0.clear();
+    }
+
     pub(in crate::llm::text) fn push(&mut self, value: &str) -> Range<usize> {
         let start = self.0.len();
         self.0.push_str(value);

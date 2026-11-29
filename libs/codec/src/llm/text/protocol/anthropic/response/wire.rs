@@ -1,6 +1,18 @@
 use crate::llm::text::component::{ResponseError, ResponseUsage};
 use serde::{Deserialize, Serialize};
 
+#[derive(Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub(super) enum ThinkingOutput<'a> {
+    Thinking {
+        thinking: &'a str,
+        signature: &'a str,
+    },
+    RedactedThinking {
+        data: &'a str,
+    },
+}
+
 #[derive(Clone, Copy, Default, Deserialize)]
 pub(super) struct Usage {
     pub input_tokens: Option<u64>,
@@ -139,6 +151,7 @@ impl StopReason {
                     | "max_tokens"
                     | "refusal"
                     | "pause_turn"
+                    | "tool_use"
                     | "model_context_window_exceeded"),
                 ),
                 _,
@@ -146,6 +159,7 @@ impl StopReason {
             (_, Some("stop")) => Some("end_turn"),
             (_, Some("length")) => Some("max_tokens"),
             (_, Some("content_filter")) => Some("refusal"),
+            (_, Some("tool_calls")) => Some("tool_use"),
             _ => None,
         }
     }

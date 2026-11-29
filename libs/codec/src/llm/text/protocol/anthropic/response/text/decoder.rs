@@ -1,5 +1,5 @@
 use super::super::wire::{Error as ErrorWire, StopReason, Usage};
-use super::component::TextBlock;
+use super::component::Block;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonToken};
 use crate::llm::text::component::{ResponseMetadata, TextResponseComponent};
@@ -78,6 +78,7 @@ impl AnthropicTextResponseDecoder {
     fn metadata(&self) -> Result<ResponseMetadata<&str>, AnthropicTextResponseDecodeError> {
         use AnthropicTextResponseDecodeError as E;
         Ok(ResponseMetadata {
+            incomplete: None,
             id: &self.text[self.id.clone().ok_or(E::InvalidResponse("missing id"))?],
             model: &self.text[self
                 .model
@@ -208,12 +209,11 @@ impl Decoder for AnthropicTextResponseDecoder {
                     .deserialize_current::<ErrorWire<'_>>(source)?
                     .into(),
             ),
-            Ready::Value(Pending::Content) => C::TextBlock(
-                self.json
-                    .deserialize_current::<TextBlock<'_>>(source)?
-                    .try_into()
-                    .map_err(Self::Error::InvalidResponse)?,
-            ),
+            Ready::Value(Pending::Content) => self
+                .json
+                .deserialize_current::<Block<'_>>(source)?
+                .try_into()
+                .map_err(Self::Error::InvalidResponse)?,
             Ready::Metadata => C::Metadata(self.metadata()?),
             Ready::Stop => {
                 let native = match self.json.current(source)? {

@@ -24,6 +24,7 @@ enum Pending {
     Output,
     Usage,
     Error,
+    Incomplete,
 }
 
 #[derive(Clone, Copy)]
@@ -31,12 +32,14 @@ enum MetadataField {
     Id,
     Model,
     Tier,
+    IncompleteReason,
 }
 
 struct Metadata {
     text: RetainedText,
-    fields: [Option<Range<usize>>; 3],
+    fields: [Option<Range<usize>>; 4],
     created: Option<u64>,
+    incomplete: bool,
 }
 
 impl Metadata {
@@ -45,6 +48,7 @@ impl Metadata {
             text: RetainedText::default(),
             fields: Default::default(),
             created: None,
+            incomplete: false,
         }
     }
 
@@ -79,6 +83,9 @@ impl<'a> TryFrom<&'a Metadata> for ResponseMetadata<&'a str> {
             provider: None,
             system_fingerprint: None,
             service_tier: value.get(F::Tier),
+            incomplete: value
+                .incomplete
+                .then(|| value.get(F::IncompleteReason).into()),
         })
     }
 }
@@ -132,6 +139,13 @@ impl Decoder for OpenAIResponseTextDecoder {
         let component = loop {
             let (step, source) = self.json.advance(input, eof)?;
             if let Step::Value(pending) = step {
+                if matches!(pending, Pending::Incomplete) {
+                    let wire: IncompleteWire<'_> = self.json.deserialize_current(source)?;
+                    if let Some(reason) = wire.reason {
+                        self.metadata.push(F::IncompleteReason, reason.0);
+                    }
+                    continue;
+                }
                 break match pending {
                     Pending::Output => {
                         let index = self.next_index;
@@ -164,6 +178,7 @@ impl Decoder for OpenAIResponseTextDecoder {
                             .message,
                         metadata: Some(self.json.view_current(source)?),
                     }),
+                    Pending::Incomplete => unreachable!(),
                 };
             }
             let token = match step {
@@ -180,7 +195,7 @@ impl Decoder for OpenAIResponseTextDecoder {
                     if !self.error {
                         if self.failed_status || !self.output || !self.object {
                             return Err(Self::Error::InvalidResponse(
-                                "expected a completed response with output",
+                                "expected a response with output",
                             ));
                         }
                         break C::Metadata((&self.metadata).try_into()?);
@@ -206,13 +221,21 @@ impl Decoder for OpenAIResponseTextDecoder {
                 JsonToken::ObjectStart(Some("usage")) => {
                     self.json.capture(Pending::Usage, false)?;
                 }
+                JsonToken::ObjectStart(Some("incomplete_details")) => {
+                    self.json.capture(Pending::Incomplete, false)?
+                }
                 JsonToken::ValueString(Some("object"), "response") => self.object = true,
                 JsonToken::ValueString(Some("status"), "completed") => {}
+                JsonToken::ValueString(Some("status"), "incomplete") => {
+                    self.metadata.incomplete = true
+                }
                 JsonToken::ValueString(Some("status"), "failed") => self.failed_status = true,
                 JsonToken::ValueString(Some("status"), _) => {
                     return Err(Self::Error::InvalidResponse("unsupported response status"));
                 }
-                JsonToken::ValueNull(Some("usage" | "error" | "service_tier")) => {}
+                JsonToken::ValueNull(Some(
+                    "usage" | "error" | "service_tier" | "incomplete_details",
+                )) => {}
                 JsonToken::ValueString(Some("id"), value) if !value.is_empty() => {
                     self.metadata.push(F::Id, value)
                 }
@@ -232,6 +255,7 @@ impl Decoder for OpenAIResponseTextDecoder {
                             "id" | "model"
                                 | "created_at"
                                 | "status"
+                                | "incomplete_details"
                                 | "object"
                                 | "output"
                                 | "usage"
@@ -263,3 +287,4 @@ impl Decoder for OpenAIResponseTextDecoder {
         Ok(())
     }
 }
+use super::super::status::IncompleteWire;

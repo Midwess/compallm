@@ -35,7 +35,7 @@ fn decodes_fragmented_sse_with_tools_and_final_usage() {
         let [first, usage] = components.as_slice() else {
             panic!()
         };
-        let Collection::Single(choice) = &first.choices else {
+        let Some(Collection::Single(choice)) = first.choices() else {
             panic!()
         };
         assert_eq!(choice.output.content, Some(Content::Text("h\u{e9}".into())));
@@ -44,8 +44,8 @@ fn decodes_fragmented_sse_with_tools_and_final_usage() {
         };
         assert_eq!(tool.index, 1);
         assert_eq!(tool.arguments.as_deref(), Some("{\"x"));
-        assert_eq!(usage.usage.as_ref().unwrap().total_tokens, 6);
-        let Collection::Single(choice) = &usage.choices else {
+        assert_eq!(usage.usage().unwrap().total_tokens, 6);
+        let Some(Collection::Single(choice)) = usage.choices() else {
             panic!()
         };
         assert_eq!(choice.finish_reason.as_deref(), Some("stop"));
@@ -60,9 +60,9 @@ fn borrows_contiguous_payload_and_distinguishes_error_from_truncation() {
     let DecoderStatus::Component(chunk) = decoder.next(&mut input, true).unwrap() else {
         panic!()
     };
-    assert_eq!(chunk.error.unwrap().code, 502);
-    assert_eq!(chunk.metadata.id.as_ptr(), stream[13..].as_ptr());
-    assert!(chunk.choices.is_empty());
+    assert_eq!(chunk.error().unwrap().code, 502);
+    assert_eq!(chunk.metadata().id.as_ptr(), stream[13..].as_ptr());
+    assert!(chunk.choices().is_none_or(Collection::is_empty));
     assert!(matches!(
         decoder.next(&mut input, true),
         Ok(DecoderStatus::Finished)
@@ -84,4 +84,42 @@ fn borrows_contiguous_payload_and_distinguishes_error_from_truncation() {
         decoder.next(&mut input, true),
         Err(SseResponseDecodeError::Json(_))
     ));
+}
+#[test]
+fn fragmented_chat_chunk_skips_large_unused_field_and_waits_for_event_end() {
+    let ignored = "0,".repeat(525_000);
+    let wire = format!(
+        "data: {{\"ignored\":[{ignored}0],\"id\":\"gen-1\",\"created\":1,\"model\":\"demo\",\n\
+        data: \"choices\":[{{\"index\":0,\"delta\":{{\"content\":\"hello\"}}}}]}}\n"
+    );
+    assert!(wire.len() > 1024 * 1024);
+    let mut decoder = CompatibleOpenAISseResponseDecoder::new();
+    let mut initial =
+        b"data: {\"id\":\"gen-1\",\"created\":1,\"model\":\"demo\",\"choices\":[]}\n\n".as_slice();
+    assert!(matches!(
+        decoder.next(&mut initial, false),
+        Ok(DecoderStatus::Component(_))
+    ));
+    for mut input in wire.as_bytes().chunks(16_384) {
+        assert!(matches!(
+            decoder.next(&mut input, false),
+            Ok(DecoderStatus::NeedInput)
+        ));
+    }
+    let mut boundary = b"\n".as_slice();
+    let DecoderStatus::Component(chunk) = decoder.next(&mut boundary, false).unwrap() else {
+        panic!("expected delta")
+    };
+    let Some(Collection::Single(choice)) = chunk.choices() else {
+        panic!("expected one choice")
+    };
+    assert_eq!(choice.output.content, Some(Content::Text("hello")));
+    for mut input in b"data: [DONE]\n\n".chunks(1) {
+        let status = decoder.next(&mut input, false).unwrap();
+        assert!(matches!(
+            status,
+            DecoderStatus::NeedInput | DecoderStatus::Finished
+        ));
+    }
+    decoder.finish().unwrap();
 }

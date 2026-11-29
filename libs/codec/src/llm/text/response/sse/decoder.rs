@@ -1,7 +1,11 @@
 #[derive(Debug, thiserror::Error)]
 pub(in crate::llm::text) enum SseFrameError {
-    #[error("SSE line or data payload exceeds 1 MiB")]
+    #[error("SSE header line exceeds 8 MiB")]
     EventTooLarge,
+    #[error("invalid skipped SSE JSON value")]
+    InvalidProjection,
+    #[error(transparent)]
+    Json(#[from] JsonDecodeError),
 }
 
 pub(in crate::llm::text) struct SseEvent<'a> {
@@ -11,7 +15,7 @@ pub(in crate::llm::text) struct SseEvent<'a> {
 
 enum Payload {
     Input(std::ops::Range<usize>),
-    Buffered,
+    Streamed,
 }
 
 pub(in crate::llm::text) struct Frame<'a> {
@@ -19,75 +23,73 @@ pub(in crate::llm::text) struct Frame<'a> {
     payload: Payload,
 }
 
-#[derive(Default)]
-pub(in crate::llm::text) struct SseResponseReader {
-    sse: SseDecoder,
-    json: JsonDecoder,
-}
-
-impl SseResponseReader {
-    pub(in crate::llm::text) fn advance<'a>(
-        &mut self,
-        input: &mut &'a [u8],
-    ) -> Result<Option<Frame<'a>>, SseFrameError> {
-        let source = *input;
-        Ok(self
-            .sse
-            .advance(input)?
-            .map(|payload| Frame { source, payload }))
-    }
-
-    pub(in crate::llm::text) fn current<'a>(&'a self, frame: &Frame<'a>) -> SseEvent<'a> {
-        self.sse.current(frame.source, &frame.payload)
-    }
-
-    pub(in crate::llm::text) fn prepare(
-        &mut self,
-        frame: &Frame<'_>,
-    ) -> Result<(), JsonDecodeError> {
-        self.json
-            .advance_document(self.sse.current(frame.source, &frame.payload).data)
-    }
-
-    pub(in crate::llm::text) fn deserialize<'a, T: Deserialize<'a>>(
-        &'a self,
-        frame: &Frame<'a>,
-    ) -> Result<T, JsonDecodeError> {
-        self.json.deserialize_current(self.current(frame).data)
+impl Frame<'_> {
+    pub(in crate::llm::text) fn streamed(&self) -> bool {
+        matches!(self.payload, Payload::Streamed)
     }
 }
 
-struct SseDecoder {
+pub(in crate::llm::text) struct SseFramer {
     line: Vec<u8>,
-    data: Vec<u8>,
     event: Vec<u8>,
     has_data: bool,
     dispatched: bool,
     skip_lf: bool,
     first_line: bool,
+    data_line: bool,
+    skip_space: bool,
 }
 
-impl Default for SseDecoder {
+impl Default for SseFramer {
     fn default() -> Self {
         Self {
             line: Vec::with_capacity(4096),
-            data: Vec::with_capacity(4096),
             event: Vec::with_capacity(4096),
             has_data: false,
             dispatched: false,
             skip_lf: false,
             first_line: true,
+            data_line: false,
+            skip_space: false,
         }
     }
 }
 
-impl SseDecoder {
-    const MAX_EVENT_BYTES: usize = 1024 * 1024;
+impl SseFramer {
+    const MAX_HEADER_BYTES: usize = 8 * 1024 * 1024;
+    const MAX_BORROWED_PAYLOAD_BYTES: usize = 1024 * 1024;
 
-    fn advance(&mut self, input: &mut &[u8]) -> Result<Option<Payload>, SseFrameError> {
+    pub(in crate::llm::text) fn advance_fragmented<'a>(
+        &mut self,
+        input: &mut &'a [u8],
+        borrow_contiguous: bool,
+        consume: impl FnMut(&[u8]) -> Result<(), SseFrameError>,
+    ) -> Result<Option<Frame<'a>>, SseFrameError> {
+        let source = *input;
+        Ok(self
+            .advance_with(input, borrow_contiguous, consume)?
+            .map(|payload| Frame { source, payload }))
+    }
+
+    pub(in crate::llm::text) fn current<'a>(&'a self, frame: &Frame<'a>) -> SseEvent<'a> {
+        let data = match &frame.payload {
+            Payload::Input(range) => &frame.source[range.clone()],
+            Payload::Streamed => &[],
+        };
+        SseEvent {
+            data,
+            name: (!self.event.is_empty()).then_some(&self.event),
+        }
+    }
+
+    fn advance_with(
+        &mut self,
+        input: &mut &[u8],
+        borrow_contiguous: bool,
+        mut consume: impl FnMut(&[u8]) -> Result<(), SseFrameError>,
+    ) -> Result<Option<Payload>, SseFrameError> {
         let source_len = input.len();
         if self.dispatched {
-            self.data.clear();
             self.event.clear();
             self.dispatched = false;
         }
@@ -95,14 +97,94 @@ impl SseDecoder {
             if std::mem::take(&mut self.skip_lf) && input.starts_with(b"\n") {
                 *input = &input[1..];
             }
+            const BOM: &[u8] = b"\xef\xbb\xbf";
+            if self.first_line && BOM.starts_with(&self.line) {
+                while let Some(&byte) = input.first() {
+                    if BOM.get(self.line.len()) != Some(&byte) {
+                        break;
+                    }
+                    self.line.push(byte);
+                    *input = &input[1..];
+                }
+                if self.line == BOM {
+                    self.line.clear();
+                    self.first_line = false;
+                } else if input.is_empty() {
+                    break;
+                }
+            }
+            if borrow_contiguous && !self.has_data && self.line.is_empty() {
+                let line = if self.first_line {
+                    input.strip_prefix(b"\xef\xbb\xbf").unwrap_or(input)
+                } else {
+                    *input
+                };
+                if let Some(after_prefix) = line.strip_prefix(b"data:")
+                    && let Some(end) = after_prefix
+                        .iter()
+                        .position(|&byte| matches!(byte, b'\r' | b'\n'))
+                {
+                    let (value, rest) = after_prefix.split_at(end);
+                    let (split_cr, next) = Self::consume_ending(rest);
+                    if end <= Self::MAX_BORROWED_PAYLOAD_BYTES
+                        && !split_cr
+                        && matches!(next.first(), Some(b'\r' | b'\n'))
+                    {
+                        let value = value.strip_prefix(b" ").unwrap_or(value);
+                        let end =
+                            source_len - input.len() + (input.len() - after_prefix.len()) + end;
+                        (self.skip_lf, *input) = Self::consume_ending(next);
+                        self.first_line = false;
+                        self.dispatched = true;
+                        return Ok(Some(Payload::Input(end - value.len()..end)));
+                    }
+                }
+            }
+            if !self.data_line && b"data:".starts_with(&self.line) {
+                while let Some(&byte) = input.first() {
+                    if self.line.len() == 5 || b"data:"[self.line.len()] != byte {
+                        break;
+                    }
+                    self.line.push(byte);
+                    *input = &input[1..];
+                }
+                if self.line == b"data:" {
+                    self.line.clear();
+                    self.data_line = true;
+                    self.skip_space = true;
+                    self.first_line = false;
+                    if self.has_data {
+                        consume(b"\n")?;
+                    }
+                    self.has_data = true;
+                } else if input.is_empty() {
+                    break;
+                }
+            }
+            if self.data_line {
+                if input.is_empty() {
+                    break;
+                }
+                if std::mem::take(&mut self.skip_space) && input.starts_with(b" ") {
+                    *input = &input[1..];
+                }
+                let end = input.iter().position(|&byte| matches!(byte, b'\r' | b'\n'));
+                let (part, rest) = input.split_at(end.unwrap_or(input.len()));
+                consume(part)?;
+                *input = rest;
+                if end.is_some() {
+                    (self.skip_lf, *input) = Self::consume_ending(input);
+                    self.data_line = false;
+                }
+                continue;
+            }
             let Some(end) = input.iter().position(|&byte| matches!(byte, b'\r' | b'\n')) else {
                 Self::append(&mut self.line, input)?;
                 *input = &[];
                 break;
             };
-            let line_offset = source_len - input.len();
             let (part, rest) = input.split_at(end);
-            if part.len() > Self::MAX_EVENT_BYTES {
+            if part.len() > Self::MAX_HEADER_BYTES {
                 return Err(SseFrameError::EventTooLarge);
             }
             (self.skip_lf, *input) = Self::consume_ending(rest);
@@ -121,27 +203,17 @@ impl SseDecoder {
                 self.line.clear();
                 if std::mem::take(&mut self.has_data) {
                     self.dispatched = true;
-                    return Ok(Some(Payload::Buffered));
+                    return Ok(Some(Payload::Streamed));
                 }
                 self.event.clear();
                 continue;
             }
             let (field, value) = Self::field(line);
             if field == b"data" {
-                if !self.has_data
-                    && self.line.is_empty()
-                    && !self.skip_lf
-                    && matches!(input.first(), Some(b'\r' | b'\n'))
-                {
-                    (self.skip_lf, *input) = Self::consume_ending(input);
-                    self.dispatched = true;
-                    let end = line_offset + part.len();
-                    return Ok(Some(Payload::Input(end - value.len()..end)));
-                }
                 if self.has_data {
-                    Self::append(&mut self.data, b"\n")?;
+                    consume(b"\n")?;
                 }
-                Self::append(&mut self.data, value)?;
+                consume(value)?;
                 self.has_data = true;
             } else if field == b"event" {
                 self.event.clear();
@@ -151,19 +223,8 @@ impl SseDecoder {
         }
         Ok(None)
     }
-    fn current<'a>(&'a self, source: &'a [u8], payload: &Payload) -> SseEvent<'a> {
-        let data = match payload {
-            Payload::Input(range) => &source[range.clone()],
-            Payload::Buffered => &self.data,
-        };
-        SseEvent {
-            data,
-            name: (!self.event.is_empty()).then_some(&self.event),
-        }
-    }
-
     fn append(buffer: &mut Vec<u8>, bytes: &[u8]) -> Result<(), SseFrameError> {
-        if bytes.len() > Self::MAX_EVENT_BYTES - buffer.len() {
+        if bytes.len() > Self::MAX_HEADER_BYTES - buffer.len() {
             return Err(SseFrameError::EventTooLarge);
         }
         buffer.extend_from_slice(bytes);
@@ -187,5 +248,4 @@ impl SseDecoder {
         }
     }
 }
-use crate::json::{JsonDecodeError, JsonDecoder};
-use serde::Deserialize;
+use crate::json::JsonDecodeError;

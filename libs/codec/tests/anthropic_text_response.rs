@@ -127,3 +127,50 @@ fn roundtrips_errors_and_rejects_unsupported_blocks() {
         }
     }
 }
+
+#[test]
+fn roundtrips_borrowed_citations_thinking_and_tool_blocks() {
+    let body = br#"{"type":"message","role":"assistant","id":"msg_1","model":"demo","content":[{"type":"thinking","thinking":"example","signature":"sig"},{"type":"redacted_thinking","data":"opaque"},{"type":"text","text":"source","citations":[{"type":"char_location","cited_text":"source","document_index":0,"start_char_index":0,"end_char_index":6}]},{"type":"tool_use","id":"toolu_1","name":"lookup","input":{"x":1}}],"stop_reason":"tool_use","stop_sequence":null}"#;
+    let mut decoder = AnthropicTextResponseDecoder::new();
+    let mut encoder = AnthropicTextResponseEncoder::new();
+    let mut output = [0; 512];
+    let mut written = 0;
+    let mut input = body.as_slice();
+    while let DecoderStatus::Component(mut component) = decoder.next(&mut input, true).unwrap() {
+        if let C::ToolCall(call) = &component {
+            let raw = call.function.arguments.as_ref();
+            assert_eq!(raw, "{\"x\":1}");
+            let offset = body
+                .windows(raw.len())
+                .position(|bytes| bytes == raw.as_bytes())
+                .unwrap();
+            assert_eq!(raw.as_ptr(), body[offset..].as_ptr());
+        }
+        if let C::AnnotatedTextBlock { citations, .. } = &component {
+            let raw = citations.as_ref();
+            let offset = body
+                .windows(raw.len())
+                .position(|bytes| bytes == raw.as_bytes())
+                .unwrap();
+            assert_eq!(raw.as_ptr(), body[offset..].as_ptr());
+        }
+        let EncoderStatus::ComponentFinished { written: count } = encoder
+            .next(Some(&mut component), &mut output[written..])
+            .unwrap()
+        else {
+            panic!()
+        };
+        written += count;
+    }
+    decoder.finish().unwrap();
+    let EncoderStatus::Finished { written: count } =
+        <_ as Encoder<C<&str>>>::next(&mut encoder, None, &mut output[written..]).unwrap()
+    else {
+        panic!()
+    };
+    <_ as Encoder<C<&str>>>::finish(encoder).unwrap();
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&output[..written + count]).unwrap(),
+        serde_json::from_slice::<serde_json::Value>(body).unwrap()
+    );
+}

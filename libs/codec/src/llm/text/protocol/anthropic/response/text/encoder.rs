@@ -1,7 +1,7 @@
-use super::super::wire::{ErrorOutput, StopReason, UsageOutput};
-use super::component::{BlockOutput, ContentOutput};
+use super::super::wire::{ErrorOutput, StopReason, ThinkingOutput, UsageOutput};
+use super::component::{BlockOutput, ContentOutput, ToolOutput};
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::{Role, TextResponseComponent};
+use crate::llm::text::component::{CitationFormat, Role, TextResponseComponent};
 use crate::llm::text::response::text::encoder::{Field, TextResponseWriter};
 
 #[derive(Default)]
@@ -34,12 +34,20 @@ impl AnthropicTextResponseEncoder {
         }
         let duplicate = match component {
             TextResponseComponent::Metadata(value) => {
+                if value.incomplete.is_some() {
+                    return Err(EncoderError::Unsupported(
+                        "response-level incomplete status",
+                    ));
+                }
                 if value.id.as_ref().is_empty() || value.model.as_ref().is_empty() {
                     return Err(EncoderError::InvalidInput("missing message id or model"));
                 }
                 self.metadata
             }
             TextResponseComponent::Choice(value) => {
+                if value.output.incomplete {
+                    return Err(EncoderError::Unsupported("output item incomplete status"));
+                }
                 let message = &value.output.message;
                 if value.index != 0
                     || value.logprobs.is_some()
@@ -57,7 +65,10 @@ impl AnthropicTextResponseEncoder {
                 }
                 self.choice || self.blocks || self.stop
             }
-            TextResponseComponent::TextBlock(_) => self.choice || !self.writer.can_append(),
+            TextResponseComponent::TextBlock(_)
+            | TextResponseComponent::AnnotatedTextBlock { .. }
+            | TextResponseComponent::ToolCall(_)
+            | TextResponseComponent::ReasoningBlock(_) => self.choice || !self.writer.can_append(),
             TextResponseComponent::StopReason { .. } => self.choice || self.stop,
             TextResponseComponent::Usage(_) => self.usage,
             TextResponseComponent::Error(_) => {
@@ -114,6 +125,27 @@ impl AnthropicTextResponseEncoder {
                 self.writer
                     .value(None, &BlockOutput::from(text.as_ref()), output, written)
             }
+            (
+                C::AnnotatedTextBlock {
+                    text,
+                    citations,
+                    format: CitationFormat::Anthropic,
+                },
+                0,
+            ) => self.writer.value(
+                None,
+                &BlockOutput::annotated(text.as_ref(), citations.borrowed())?,
+                output,
+                written,
+            ),
+            (C::ToolCall(call), 0) => {
+                self.writer
+                    .value(None, &ToolOutput::try_from(call)?, output, written)
+            }
+            (C::ReasoningBlock(detail), 0) => {
+                self.writer
+                    .value(None, &ThinkingOutput::try_from(detail)?, output, written)
+            }
             (C::StopReason { .. }, 1) => {
                 self.writer
                     .value(Some("stop_reason"), &stop, output, written)
@@ -160,7 +192,16 @@ impl AnthropicTextResponseEncoder {
         self.pending = Some(field);
         let mut written = 0;
         if !self.writer.prepare(
-            Some(("content", field == Field::TextBlock)),
+            Some((
+                "content",
+                matches!(
+                    field,
+                    Field::TextBlock
+                        | Field::AnnotatedTextBlock
+                        | Field::ToolCall
+                        | Field::ReasoningBlock
+                ),
+            )),
             output,
             &mut written,
         )? {
@@ -170,7 +211,11 @@ impl AnthropicTextResponseEncoder {
             Field::Metadata | Field::StopReason => 3,
             Field::Choice => 4,
             Field::Error => 2,
-            Field::Usage | Field::TextBlock => 1,
+            Field::Usage
+            | Field::TextBlock
+            | Field::AnnotatedTextBlock
+            | Field::ToolCall
+            | Field::ReasoningBlock => 1,
         };
         while self.position < count {
             if !self.write_field(component, stop, output, &mut written)? {
@@ -181,7 +226,10 @@ impl AnthropicTextResponseEncoder {
         match field {
             Field::Metadata => self.metadata = true,
             Field::Choice => self.choice = true,
-            Field::TextBlock => self.blocks = true,
+            Field::TextBlock
+            | Field::AnnotatedTextBlock
+            | Field::ToolCall
+            | Field::ReasoningBlock => self.blocks = true,
             Field::StopReason => self.stop = true,
             Field::Usage => self.usage = true,
             Field::Error => self.error = true,

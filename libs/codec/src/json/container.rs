@@ -19,6 +19,24 @@ pub struct JsonContainer {
 }
 
 impl JsonContainer {
+    pub(super) fn decode_document<'a, T: Deserialize<'a>>(
+        &'a mut self,
+        source: &'a [u8],
+    ) -> Result<T, JsonDecodeError> {
+        self.prepare_document(source)?;
+        self.decoder.deserialize_current(source)
+    }
+
+    pub(super) fn prepare_document(&mut self, source: &[u8]) -> Result<(), JsonDecodeError> {
+        self.reset_document();
+        self.decoder.prepare_document(source)
+    }
+    pub(super) fn reset_document(&mut self) {
+        self.decoder.reset_document();
+        self.frames[0] = Frame::default();
+        self.depth = 0;
+        self.failed = false;
+    }
     pub fn new(decoder: JsonDecoder) -> Self {
         Self {
             decoder,

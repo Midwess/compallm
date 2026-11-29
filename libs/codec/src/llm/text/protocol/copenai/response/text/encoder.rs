@@ -33,12 +33,20 @@ impl CompatibleOpenAITextResponseEncoder {
         let allowed = !self.error
             && match component {
                 TextResponseComponent::Metadata(metadata) => {
+                    if metadata.incomplete.is_some() {
+                        return Err(EncoderError::Unsupported(
+                            "response-level incomplete status",
+                        ));
+                    }
                     if metadata.created.is_none() {
                         return Err(EncoderError::InvalidInput("missing created"));
                     }
                     !self.metadata
                 }
                 TextResponseComponent::Choice(choice) => {
+                    if choice.output.incomplete {
+                        return Err(EncoderError::Unsupported("output item incomplete status"));
+                    }
                     if !matches!(
                         choice.output.message.content,
                         None | Some(Content::Null | Content::Text(_))
@@ -48,9 +56,13 @@ impl CompatibleOpenAITextResponseEncoder {
                     }
                     self.writer.can_append()
                 }
-                TextResponseComponent::TextBlock(_) | TextResponseComponent::StopReason { .. } => {
+                TextResponseComponent::TextBlock(_)
+                | TextResponseComponent::AnnotatedTextBlock { .. }
+                | TextResponseComponent::ToolCall(_)
+                | TextResponseComponent::ReasoningBlock(_)
+                | TextResponseComponent::StopReason { .. } => {
                     return Err(EncoderError::Unsupported(
-                        "standalone text blocks or stop reasons",
+                        "standalone response blocks or stop reasons",
                     ));
                 }
                 TextResponseComponent::Usage(_) => !self.usage,
@@ -121,9 +133,13 @@ impl CompatibleOpenAITextResponseEncoder {
             return Ok(EncoderStatus::NeedOutput { written });
         }
         let complete = match component {
-            TextResponseComponent::TextBlock(_) | TextResponseComponent::StopReason { .. } => {
+            TextResponseComponent::TextBlock(_)
+            | TextResponseComponent::AnnotatedTextBlock { .. }
+            | TextResponseComponent::ToolCall(_)
+            | TextResponseComponent::ReasoningBlock(_)
+            | TextResponseComponent::StopReason { .. } => {
                 return Err(EncoderError::Unsupported(
-                    "standalone text blocks or stop reasons",
+                    "standalone response blocks or stop reasons",
                 ));
             }
             TextResponseComponent::Metadata(value) => self.metadata(value, output, &mut written)?,

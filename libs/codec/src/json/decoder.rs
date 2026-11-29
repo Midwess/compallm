@@ -160,6 +160,15 @@ impl JsonDecoder {
         Ok(())
     }
 
+    pub(super) fn reset_document(&mut self) {
+        self.reader.reset();
+        self.parse.discard();
+        self.current = None;
+        self.current_source = None;
+        self.current_value = None;
+        self.container_start = None;
+    }
+
     pub fn advance_value(
         &mut self,
         input: &mut &[u8],

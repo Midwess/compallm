@@ -62,6 +62,7 @@ impl<'a> From<MessageWire<'a>> for ResponseMessage<&'a str> {
     fn from(wire: MessageWire<'a>) -> Self {
         Self {
             id: None,
+            incomplete: false,
             message: Message {
                 role: wire.role.into(),
                 content: wire

@@ -325,9 +325,14 @@ impl<'de> Deserializer<'de> for &mut TokenDeserializer<'_, 'de> {
             self.position = self.end()?;
             return visitor.visit_borrowed_str(source);
         }
-        if name == super::view::JSON_VIEW || name == super::value::JSON_ARGUMENT {
+        if matches!(
+            name,
+            super::view::JSON_VIEW | super::view::JSON_OBJECT_VIEW | super::value::JSON_ARGUMENT
+        ) {
             let entry = self.peek()?;
-            if let Token::String(range) = &entry.token {
+            if name != super::view::JSON_OBJECT_VIEW
+                && let Token::String(range) = &entry.token
+            {
                 self.position += 1;
                 let TokenText::Borrowed(text) = self.text(entry, range.clone()) else {
                     return Err(serde::de::Error::custom(

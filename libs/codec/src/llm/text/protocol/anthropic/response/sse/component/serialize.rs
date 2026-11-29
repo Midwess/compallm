@@ -1,4 +1,4 @@
-use super::super::super::wire::{ErrorOutput, UsageOutput};
+use super::super::super::wire::{ErrorOutput, ThinkingOutput, UsageOutput};
 use crate::llm::text::component::{ResponseError, ResponseMetadata};
 use serde::Serialize;
 
@@ -10,11 +10,11 @@ pub(in crate::llm::text::protocol::anthropic::response::sse) enum EventOutput<'a
     },
     ContentBlockStart {
         index: u32,
-        content_block: TextOutput<'a>,
+        content_block: BlockOutput<'a>,
     },
     ContentBlockDelta {
         index: u32,
-        delta: TextOutput<'a>,
+        delta: BlockOutput<'a>,
     },
     ContentBlockStop {
         index: u32,
@@ -31,6 +31,60 @@ pub(in crate::llm::text::protocol::anthropic::response::sse) enum EventOutput<'a
 }
 
 impl<'a> EventOutput<'a> {
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn citation(
+        index: u32,
+        citation: crate::json::JsonView<&'a str>,
+    ) -> Self {
+        Self::ContentBlockDelta {
+            index,
+            delta: BlockOutput::Citation {
+                kind: "citations_delta",
+                citation,
+            },
+        }
+    }
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn thinking_start(
+        index: u32,
+        data: Option<&'a str>,
+    ) -> Self {
+        let content_block = match data {
+            Some(data) => ThinkingOutput::RedactedThinking { data },
+            None => ThinkingOutput::Thinking {
+                thinking: "",
+                signature: "",
+            },
+        };
+        Self::ContentBlockStart {
+            index,
+            content_block: BlockOutput::Thinking(content_block),
+        }
+    }
+
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn thinking(
+        index: u32,
+        thinking: &'a str,
+    ) -> Self {
+        Self::ContentBlockDelta {
+            index,
+            delta: BlockOutput::ThinkingDelta {
+                kind: "thinking_delta",
+                thinking,
+            },
+        }
+    }
+
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn signature(
+        index: u32,
+        signature: &'a str,
+    ) -> Self {
+        Self::ContentBlockDelta {
+            index,
+            delta: BlockOutput::Signature {
+                kind: "signature_delta",
+                signature,
+            },
+        }
+    }
     pub(in crate::llm::text::protocol::anthropic::response::sse) fn start<S: AsRef<str>>(
         metadata: &'a ResponseMetadata<S>,
     ) -> Self {
@@ -52,7 +106,7 @@ impl<'a> EventOutput<'a> {
     ) -> Self {
         Self::ContentBlockStart {
             index,
-            content_block: TextOutput {
+            content_block: BlockOutput::Text {
                 kind: "text",
                 text: "",
             },
@@ -65,9 +119,38 @@ impl<'a> EventOutput<'a> {
     ) -> Self {
         Self::ContentBlockDelta {
             index,
-            delta: TextOutput {
+            delta: BlockOutput::Text {
                 kind: "text_delta",
                 text,
+            },
+        }
+    }
+
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn tool_start(
+        index: u32,
+        id: &'a str,
+        name: &'a str,
+    ) -> Self {
+        Self::ContentBlockStart {
+            index,
+            content_block: BlockOutput::Tool {
+                kind: "tool_use",
+                id,
+                name,
+                input: EmptyInput {},
+            },
+        }
+    }
+
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn arguments(
+        index: u32,
+        partial_json: &'a str,
+    ) -> Self {
+        Self::ContentBlockDelta {
+            index,
+            delta: BlockOutput::Arguments {
+                kind: "input_json_delta",
+                partial_json,
             },
         }
     }
@@ -119,11 +202,45 @@ pub(in crate::llm::text::protocol::anthropic::response::sse) struct MessageOutpu
 }
 
 #[derive(Serialize)]
-pub(in crate::llm::text::protocol::anthropic::response::sse) struct TextOutput<'a> {
-    #[serde(rename = "type")]
-    kind: &'static str,
-    text: &'a str,
+#[serde(untagged)]
+pub(in crate::llm::text::protocol::anthropic::response::sse) enum BlockOutput<'a> {
+    Citation {
+        #[serde(rename = "type")]
+        kind: &'static str,
+        citation: crate::json::JsonView<&'a str>,
+    },
+    Thinking(ThinkingOutput<'a>),
+    ThinkingDelta {
+        #[serde(rename = "type")]
+        kind: &'static str,
+        thinking: &'a str,
+    },
+    Signature {
+        #[serde(rename = "type")]
+        kind: &'static str,
+        signature: &'a str,
+    },
+    Text {
+        #[serde(rename = "type")]
+        kind: &'static str,
+        text: &'a str,
+    },
+    Tool {
+        #[serde(rename = "type")]
+        kind: &'static str,
+        id: &'a str,
+        name: &'a str,
+        input: EmptyInput,
+    },
+    Arguments {
+        #[serde(rename = "type")]
+        kind: &'static str,
+        partial_json: &'a str,
+    },
 }
+
+#[derive(Serialize)]
+pub(in crate::llm::text::protocol::anthropic::response::sse) struct EmptyInput {}
 
 #[derive(Serialize)]
 pub(in crate::llm::text::protocol::anthropic::response::sse) struct StopOutput {

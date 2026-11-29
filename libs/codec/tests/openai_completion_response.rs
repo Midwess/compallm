@@ -36,7 +36,7 @@ fn roundtrips_standard_chat_text_and_sse() {
     let DecoderStatus::Component(mut component) = decoder.next(&mut input, true).unwrap() else {
         panic!()
     };
-    assert!(component.choices.is_empty());
+    assert!(component.choices().is_none_or(|choices| choices.is_empty()));
     let EncoderStatus::ComponentFinished { written } =
         encoder.next(Some(&mut component), &mut output).unwrap()
     else {

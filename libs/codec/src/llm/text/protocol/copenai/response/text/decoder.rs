@@ -80,6 +80,7 @@ impl<'a> TryFrom<&'a Metadata> for ResponseMetadata<&'a str> {
             provider: value.get(F::Provider),
             system_fingerprint: value.get(F::Fingerprint),
             service_tier: value.get(F::Tier),
+            incomplete: None,
         })
     }
 }

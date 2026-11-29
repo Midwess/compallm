@@ -1,24 +1,52 @@
 use super::super::request::{Collection, Content, ReasoningDetail, Role, ToolType};
-use super::{ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use super::{CitationFormat, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use crate::json::JsonView;
 
-/// One decoded Chat Completions chunk, not an assembled message or an SSE boundary.
+pub type StreamChoices<S> = Collection<ResponseChoice<TextDelta<S>, S>, S>;
+
+/// A decoded response event, not an assembled message or a transport boundary.
 #[derive(Clone, Debug, PartialEq)]
-pub struct SSETextResponseComponent<S = String> {
-    pub metadata: ResponseMetadata<S>,
-    pub choices: Collection<ResponseChoice<TextDelta<S>, S>, S>,
-    pub usage: Option<ResponseUsage<S>>,
-    pub error: Option<ResponseError<S>>,
+pub enum SSETextResponseComponent<S = String> {
+    Metadata(ResponseMetadata<S>),
+    Delta {
+        metadata: ResponseMetadata<S>,
+        choices: StreamChoices<S>,
+        usage: Option<ResponseUsage<S>>,
+    },
+    Usage {
+        metadata: ResponseMetadata<S>,
+        usage: ResponseUsage<S>,
+    },
+    Completed {
+        metadata: ResponseMetadata<S>,
+        usage: Option<ResponseUsage<S>>,
+    },
+    Error {
+        metadata: ResponseMetadata<S>,
+        choices: StreamChoices<S>,
+        usage: Option<ResponseUsage<S>>,
+        error: ResponseError<S>,
+    },
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct TextDelta<S = String> {
     pub role: Option<Role>,
     pub content: Option<Content<S>>,
+    pub content_index: Option<u32>,
+    pub citation: Option<CitationDelta<S>>,
     pub refusal: Option<S>,
     pub tool_calls: Option<Collection<ToolCallDelta<S>, S>>,
     pub reasoning: Option<S>,
     pub reasoning_content: Option<S>,
     pub reasoning_details: Option<Collection<ReasoningDetail<S>, S>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CitationDelta<S = String> {
+    pub format: CitationFormat,
+    pub index: Option<u32>,
+    pub value: JsonView<S>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -31,15 +59,108 @@ pub struct ToolCallDelta<S = String> {
 }
 
 impl<S> SSETextResponseComponent<S> {
+    pub(in crate::llm::text) fn from_chunk(
+        metadata: ResponseMetadata<S>,
+        choices: StreamChoices<S>,
+        usage: Option<ResponseUsage<S>>,
+        error: Option<ResponseError<S>>,
+    ) -> Self
+    where
+        S: AsRef<str>,
+    {
+        if let Some(error) = error {
+            Self::Error {
+                metadata,
+                choices,
+                usage,
+                error,
+            }
+        } else if choices.is_empty() {
+            match usage {
+                Some(usage) => Self::Usage { metadata, usage },
+                None => Self::Metadata(metadata),
+            }
+        } else {
+            Self::Delta {
+                metadata,
+                choices,
+                usage,
+            }
+        }
+    }
+
+    pub fn metadata(&self) -> &ResponseMetadata<S> {
+        match self {
+            Self::Metadata(metadata)
+            | Self::Delta { metadata, .. }
+            | Self::Usage { metadata, .. }
+            | Self::Completed { metadata, .. }
+            | Self::Error { metadata, .. } => metadata,
+        }
+    }
+
+    pub fn choices(&self) -> Option<&StreamChoices<S>> {
+        match self {
+            Self::Delta { choices, .. } | Self::Error { choices, .. } => Some(choices),
+            _ => None,
+        }
+    }
+
+    pub fn usage(&self) -> Option<&ResponseUsage<S>> {
+        match self {
+            Self::Usage { usage, .. } => Some(usage),
+            Self::Delta { usage, .. }
+            | Self::Completed { usage, .. }
+            | Self::Error { usage, .. } => usage.as_ref(),
+            Self::Metadata(_) => None,
+        }
+    }
+
+    pub fn error(&self) -> Option<&ResponseError<S>> {
+        match self {
+            Self::Error { error, .. } => Some(error),
+            _ => None,
+        }
+    }
+
     pub fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> SSETextResponseComponent<T> {
-        SSETextResponseComponent {
-            metadata: self.metadata.map_text(&mut convert),
-            choices: self.choices.map_with_text(
+        use SSETextResponseComponent as E;
+        let choices_map = |choices: StreamChoices<S>, convert: &mut _| {
+            choices.map_with_text(
                 |choice, convert| choice.map_output(TextDelta::map_text, convert),
-                &mut convert,
-            ),
-            usage: self.usage.map(|value| value.map_text(&mut convert)),
-            error: self.error.map(|value| value.map_text(convert)),
+                convert,
+            )
+        };
+        match self {
+            Self::Metadata(metadata) => E::Metadata(metadata.map_text(convert)),
+            Self::Delta {
+                metadata,
+                choices,
+                usage,
+            } => E::Delta {
+                metadata: metadata.map_text(&mut convert),
+                choices: choices_map(choices, &mut convert),
+                usage: usage.map(|value| value.map_text(convert)),
+            },
+            Self::Usage { metadata, usage } => E::Usage {
+                metadata: metadata.map_text(&mut convert),
+                usage: usage.map_text(convert),
+            },
+            Self::Completed { metadata, usage } => E::Completed {
+                metadata: metadata.map_text(&mut convert),
+                usage: usage.map(|value| value.map_text(convert)),
+            },
+            Self::Error {
+                metadata,
+                choices,
+                usage,
+                error,
+            } => E::Error {
+                metadata: metadata.map_text(&mut convert),
+                choices: choices_map(choices, &mut convert),
+                usage: usage.map(|value| value.map_text(&mut convert)),
+                error: error.map_text(convert),
+            },
         }
     }
 }
@@ -51,10 +172,19 @@ impl<S: Into<String>> SSETextResponseComponent<S> {
 }
 
 impl<S> TextDelta<S> {
-    fn map_text<T, F: FnMut(S) -> T>(self, convert: &mut F) -> TextDelta<T> {
+    pub(in crate::llm::text) fn map_text<T, F: FnMut(S) -> T>(
+        self,
+        convert: &mut F,
+    ) -> TextDelta<T> {
         TextDelta {
             role: self.role,
             content: self.content.map(|value| value.map_text(&mut *convert)),
+            content_index: self.content_index,
+            citation: self.citation.map(|citation| CitationDelta {
+                format: citation.format,
+                index: citation.index,
+                value: citation.value.map_text(&mut *convert),
+            }),
             refusal: self.refusal.map(&mut *convert),
             tool_calls: self.tool_calls.map(|values| {
                 values.map_with_text(|value, convert| value.map_text(convert), &mut *convert)

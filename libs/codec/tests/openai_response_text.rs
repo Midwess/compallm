@@ -62,15 +62,17 @@ fn decodes_error_metadata_and_rejects_unsupported_items() {
 
     let mut decoder = OpenAIResponseTextDecoder::new();
     let mut input =
-        br#"{"object":"response","output":[{"type":"function_call","name":"lookup"}]}"#.as_slice();
+        br#"{"object":"response","output":[{"type":"web_search_call","id":"tool_1"}]}"#.as_slice();
     assert!(decoder.next(&mut input, true).is_err());
 }
 
 #[test]
 fn roundtrips_output_item_ids_and_errors_with_one_byte_output() {
     for body in [
-        br#"{"object":"response","status":"completed","output":[{"type":"message","id":"msg_1","role":"assistant","content":[{"type":"output_text","text":"hello\n"}]},{"type":"message","id":"msg_2","role":"assistant","content":[{"type":"refusal","refusal":"no"}]}],"id":"resp_1","created_at":1,"model":"demo","usage":{"input_tokens":3,"output_tokens":2,"total_tokens":5}}"#.as_slice(),
+        br#"{"object":"response","status":"completed","output":[{"type":"message","id":"msg_1","role":"assistant","content":[{"type":"output_text","text":"hello\n","annotations":[{"type":"file_citation","file_id":"file_1","filename":"example.txt","index":0}]}]},{"type":"message","id":"msg_2","role":"assistant","content":[{"type":"refusal","refusal":"no"}]}],"id":"resp_1","created_at":1,"model":"demo","usage":{"input_tokens":3,"output_tokens":2,"total_tokens":5}}"#.as_slice(),
         br#"{"error":{"code":"model_not_found","message":"unavailable"}}"#.as_slice(),
+        br#"{"object":"response","status":"incomplete","incomplete_details":{"reason":"future_reason"},"output":[{"type":"message","id":"msg_1","role":"assistant","status":"incomplete","content":[{"type":"output_text","text":"partial","annotations":[],"logprobs":[{"token":"partial","logprob":-0.5}]}]}],"id":"resp_1","created_at":1,"model":"demo"}"#.as_slice(),
+        br#"{"object":"response","status":"completed","output":[{"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"brief"}],"encrypted_content":"opaque"},{"type":"function_call","id":"fc_1","call_id":"call_1","name":"lookup","arguments":"{\"x\":1}","status":"completed"}],"id":"resp_1","created_at":1,"model":"demo"}"#.as_slice(),
     ] {
         let mut decoder = OpenAIResponseTextDecoder::new();
         let mut encoder = OpenAIResponseTextEncoder::new();
@@ -105,10 +107,14 @@ fn roundtrips_output_item_ids_and_errors_with_one_byte_output() {
         if actual.get("error").is_some() {
             assert_eq!(actual["error"]["code"], "model_not_found");
             assert_eq!(actual["error"]["message"], "unavailable");
+        } else if actual["output"][0]["type"] == "reasoning" || actual["status"] == "incomplete" {
+            let expected: serde_json::Value = serde_json::from_slice(body).unwrap();
+            assert_eq!(actual, expected);
         } else {
             assert_eq!(actual["output"][0]["id"], "msg_1");
             assert_eq!(actual["output"][1]["id"], "msg_2");
             assert_eq!(actual["output"][0]["content"][0]["text"], "hello\n");
+            assert_eq!(actual["output"][0]["content"][0]["annotations"][0]["file_id"], "file_1");
             assert_eq!(actual["output"][1]["content"][0]["refusal"], "no");
             assert_eq!(actual["usage"]["total_tokens"], 5);
         }

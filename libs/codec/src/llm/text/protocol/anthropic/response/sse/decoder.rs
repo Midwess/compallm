@@ -3,10 +3,17 @@ use super::component::Event;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::JsonDecodeError;
 use crate::llm::text::component::{
-    Collection, Content, ResponseChoice, ResponseMetadata, Role, SSETextResponseComponent,
-    TextDelta,
+    CitationDelta, CitationFormat, Collection, Content, ReasoningDetail, ReasoningDetailContent,
+    ResponseChoice, ResponseMetadata, Role, SSETextResponseComponent, TextDelta, ToolCallDelta,
+    ToolType,
 };
-use crate::llm::text::response::sse::decoder::SseResponseReader;
+use crate::llm::text::response::sse::{
+    decoder::{SseFrameError, SseFramer},
+    json::{
+        EventJson,
+        Rule::{self, Object, Value},
+    },
+};
 use compallm_serde_rules::borrowed::Text;
 use std::cell::Cell;
 
@@ -14,7 +21,7 @@ use std::cell::Cell;
 pub enum AnthropicSseResponseDecodeError {
     #[error(transparent)]
     Json(#[from] JsonDecodeError),
-    #[error("SSE line or data payload exceeds 1 MiB")]
+    #[error("SSE header line exceeds 8 MiB")]
     EventTooLarge,
     #[error("invalid Anthropic stream: {0}")]
     InvalidEvent(&'static str),
@@ -28,11 +35,20 @@ pub enum AnthropicSseResponseDecodeError {
     InvalidState,
 }
 
+#[derive(Clone, Copy)]
+enum BlockKind {
+    Text,
+    Tool,
+    Thinking { signed: bool },
+    Redacted,
+}
+
 struct State {
     id: String,
     model: String,
     usage: Usage,
     block: Option<u32>,
+    block_kind: BlockKind,
     next_index: u32,
     started: bool,
     stopping: bool,
@@ -46,6 +62,7 @@ impl Default for State {
             model: String::with_capacity(4096),
             usage: Usage::default(),
             block: None,
+            block_kind: BlockKind::Text,
             next_index: 0,
             started: false,
             stopping: false,
@@ -54,11 +71,66 @@ impl Default for State {
     }
 }
 
-#[derive(Default)]
+const RULES: &[Rule] = &[
+    Value("type"),
+    Value("index"),
+    Value("usage"),
+    Object("error", &[Value("type"), Value("message")]),
+    Object(
+        "message",
+        &[
+            Value("id"),
+            Value("model"),
+            Value("role"),
+            Value("type"),
+            Value("content"),
+            Value("usage"),
+        ],
+    ),
+    Object(
+        "content_block",
+        &[
+            Value("type"),
+            Value("text"),
+            Value("citations"),
+            Value("id"),
+            Value("name"),
+            Value("input"),
+            Value("thinking"),
+            Value("signature"),
+            Value("data"),
+        ],
+    ),
+    Object(
+        "delta",
+        &[
+            Value("type"),
+            Value("text"),
+            Value("citation"),
+            Value("partial_json"),
+            Value("thinking"),
+            Value("signature"),
+            Value("stop_reason"),
+        ],
+    ),
+];
+
 pub struct AnthropicSseResponseDecoder {
-    sse: SseResponseReader,
+    sse: SseFramer,
+    json: EventJson,
     state: State,
     failed: Cell<bool>,
+}
+
+impl Default for AnthropicSseResponseDecoder {
+    fn default() -> Self {
+        Self {
+            sse: SseFramer::default(),
+            json: EventJson::new(RULES),
+            state: State::default(),
+            failed: Cell::new(false),
+        }
+    }
 }
 
 impl AnthropicSseResponseDecoder {
@@ -86,8 +158,12 @@ impl Decoder for AnthropicSseResponseDecoder {
             }
             let Some(frame) = self
                 .sse
-                .advance(input)
-                .map_err(|_| Self::Error::EventTooLarge)?
+                .advance_fragmented(input, true, |bytes| Ok(self.json.push(bytes)?))
+                .map_err(|error| match error {
+                    SseFrameError::EventTooLarge => Self::Error::EventTooLarge,
+                    SseFrameError::Json(error) => Self::Error::Json(error),
+                    SseFrameError::InvalidProjection => Self::Error::InvalidState,
+                })?
             else {
                 if eof {
                     return Err(Self::Error::IncompleteStream);
@@ -95,8 +171,13 @@ impl Decoder for AnthropicSseResponseDecoder {
                 self.failed.set(false);
                 return Ok(DecoderStatus::NeedInput);
             };
-            self.sse.prepare(&frame)?;
-            let event: Event<'_> = self.sse.deserialize(&frame)?;
+            let source = (!frame.streamed()).then(|| self.sse.current(&frame).data);
+            if let Some(source) = source {
+                self.json.prepare(source)?;
+            } else {
+                self.json.seal()?;
+            }
+            let event: Event<'_> = self.json.deserialize(source)?;
             let name = self.sse.current(&frame).name;
             if name != Some(event.kind.as_bytes()) {
                 return Err(Self::Error::InvalidEvent(
@@ -107,7 +188,8 @@ impl Decoder for AnthropicSseResponseDecoder {
                 break frame;
             }
         };
-        let event: Event<'_> = self.sse.deserialize(&frame)?;
+        let source = (!frame.streamed()).then(|| self.sse.current(&frame).data);
+        let event: Event<'_> = self.json.deserialize(source)?;
         let component = self.state.component(event)?;
         self.failed.set(false);
         Ok(DecoderStatus::Component(component))
@@ -167,26 +249,93 @@ impl State {
                 let block = event
                     .content_block
                     .ok_or(E::InvalidEvent("missing content block"))?;
-                if block.kind != "text" {
-                    return Err(E::UnsupportedContent);
-                }
-                let Text(text) = block.text.ok_or(E::InvalidEvent("missing block text"))?;
                 self.block = event.index;
-                Ok(!text.is_empty())
+                match block.kind {
+                    "text" => {
+                        self.block_kind = BlockKind::Text;
+                        if block.citations.is_some_and(|value| {
+                            value
+                                .0
+                                .items()
+                                .is_some_and(|mut items| items.next().is_some())
+                        }) {
+                            return Err(E::UnsupportedContent);
+                        }
+                        let Text(text) = block.text.ok_or(E::InvalidEvent("missing block text"))?;
+                        Ok(!text.is_empty())
+                    }
+                    "tool_use" => {
+                        self.block_kind = BlockKind::Tool;
+                        if block.id.as_ref().is_none_or(|Text(id)| id.is_empty())
+                            || block.name.as_ref().is_none_or(|Text(name)| name.is_empty())
+                            || !block
+                                .input
+                                .and_then(|input| input.0.members())
+                                .is_some_and(|mut fields| fields.next().is_none())
+                        {
+                            return Err(E::InvalidEvent(
+                                "expected tool id, name, and empty initial input",
+                            ));
+                        }
+                        Ok(true)
+                    }
+                    "thinking" => {
+                        let Text(text) = block
+                            .thinking
+                            .ok_or(E::InvalidEvent("missing thinking text"))?;
+                        if !matches!(block.signature, Some(Text(""))) {
+                            return Err(E::InvalidEvent(
+                                "expected empty initial thinking signature",
+                            ));
+                        }
+                        self.block_kind = BlockKind::Thinking { signed: false };
+                        Ok(!text.is_empty())
+                    }
+                    "redacted_thinking" if block.data.is_some() => {
+                        self.block_kind = BlockKind::Redacted;
+                        Ok(true)
+                    }
+                    _ => Err(E::UnsupportedContent),
+                }
             }
             "content_block_delta" if self.block.is_some() && event.index == self.block => {
                 let delta = event
                     .delta
                     .ok_or(E::InvalidEvent("missing content delta"))?;
-                if !matches!(delta.kind, Some(Text("text_delta"))) {
-                    return Err(E::UnsupportedContent);
+                match (self.block_kind, delta.kind) {
+                    (BlockKind::Text, Some(Text("text_delta"))) if delta.text.is_some() => Ok(true),
+                    (BlockKind::Text, Some(Text("citations_delta")))
+                        if delta.citation.is_some() =>
+                    {
+                        Ok(true)
+                    }
+                    (BlockKind::Tool, Some(Text("input_json_delta")))
+                        if delta.partial_json.is_some() =>
+                    {
+                        Ok(true)
+                    }
+                    (BlockKind::Thinking { signed: false }, Some(Text("thinking_delta")))
+                        if delta.thinking.is_some() =>
+                    {
+                        Ok(true)
+                    }
+                    (BlockKind::Thinking { signed: false }, Some(Text("signature_delta")))
+                        if delta
+                            .signature
+                            .as_ref()
+                            .is_some_and(|Text(signature)| !signature.is_empty()) =>
+                    {
+                        self.block_kind = BlockKind::Thinking { signed: true };
+                        Ok(true)
+                    }
+                    _ => Err(E::UnsupportedContent),
                 }
-                if delta.text.is_none() {
-                    return Err(E::InvalidEvent("missing delta text"));
-                }
-                Ok(true)
             }
+
             "content_block_stop" if self.block.is_some() && event.index == self.block => {
+                if matches!(self.block_kind, BlockKind::Thinking { signed: false }) {
+                    return Err(E::InvalidEvent("missing thinking signature"));
+                }
                 self.block = None;
                 self.next_index = self
                     .next_index
@@ -233,16 +382,81 @@ impl State {
         match event.kind {
             "message_start" => output.role = Some(Role::Assistant),
             "content_block_start" => {
-                output.content = event
-                    .content_block
-                    .and_then(|value| value.text)
-                    .map(|Text(text)| Content::Text(text))
+                if let Some(block) = event.content_block {
+                    if matches!(self.block_kind, BlockKind::Tool) {
+                        output.tool_calls = Some(Collection::Single(ToolCallDelta {
+                            index: event.index.ok_or(E::InvalidState)?,
+                            id: block.id.map(|Text(id)| id),
+                            name: block.name.map(|Text(name)| name),
+                            kind: Some(ToolType::Function),
+                            arguments: None,
+                        }));
+                    } else if matches!(self.block_kind, BlockKind::Thinking { .. }) {
+                        output.reasoning_details = block.thinking.map(|Text(text)| {
+                            Self::reasoning(
+                                event.index,
+                                ReasoningDetailContent::Text {
+                                    text,
+                                    signature: None,
+                                },
+                            )
+                        });
+                    } else if matches!(self.block_kind, BlockKind::Redacted) {
+                        output.reasoning_details = block.data.map(|Text(data)| {
+                            Self::reasoning(event.index, ReasoningDetailContent::Encrypted { data })
+                        });
+                    } else {
+                        output.content = block.text.map(|Text(text)| Content::Text(text));
+                        output.content_index = event.index;
+                    }
+                }
             }
             "content_block_delta" => {
-                output.content = event
-                    .delta
-                    .and_then(|value| value.text)
-                    .map(|Text(text)| Content::Text(text))
+                if let Some(delta) = event.delta {
+                    if matches!(self.block_kind, BlockKind::Tool) {
+                        output.tool_calls = Some(Collection::Single(ToolCallDelta {
+                            index: event.index.ok_or(E::InvalidState)?,
+                            id: None,
+                            kind: None,
+                            name: None,
+                            arguments: delta.partial_json.map(|Text(json)| json),
+                        }));
+                    } else if matches!(self.block_kind, BlockKind::Thinking { .. }) {
+                        let content = match delta.kind {
+                            Some(Text("thinking_delta")) => {
+                                delta
+                                    .thinking
+                                    .map(|Text(text)| ReasoningDetailContent::Text {
+                                        text,
+                                        signature: None,
+                                    })
+                            }
+                            Some(Text("signature_delta")) => {
+                                delta.signature.map(|Text(signature)| {
+                                    ReasoningDetailContent::Text {
+                                        text: "",
+                                        signature: Some(signature),
+                                    }
+                                })
+                            }
+                            _ => None,
+                        };
+                        output.reasoning_details =
+                            content.map(|content| Self::reasoning(event.index, content));
+                    } else {
+                        output.content_index = event.index;
+                        match delta.kind {
+                            Some(Text("citations_delta")) => {
+                                output.citation = delta.citation.map(|value| CitationDelta {
+                                    format: CitationFormat::Anthropic,
+                                    index: None,
+                                    value: value.0,
+                                });
+                            }
+                            _ => output.content = delta.text.map(|Text(text)| Content::Text(text)),
+                        }
+                    }
+                }
             }
             "message_delta" => {
                 native_finish_reason = event
@@ -256,8 +470,9 @@ impl State {
             _ => {}
         }
         let finish_reason = native_finish_reason.map(StopReason::normalize);
-        Ok(SSETextResponseComponent {
-            metadata: ResponseMetadata {
+        Ok(SSETextResponseComponent::from_chunk(
+            ResponseMetadata {
+                incomplete: None,
                 id: &self.id,
                 created: None,
                 model: &self.model,
@@ -265,9 +480,7 @@ impl State {
                 system_fingerprint: None,
                 service_tier: None,
             },
-            choices: if error.is_some()
-                || (event.kind == "message_delta" && finish_reason.is_none())
-            {
+            if error.is_some() || (event.kind == "message_delta" && finish_reason.is_none()) {
                 Collection::Owned(Vec::new())
             } else {
                 Collection::Single(ResponseChoice {
@@ -280,6 +493,17 @@ impl State {
             },
             usage,
             error,
+        ))
+    }
+    fn reasoning(
+        index: Option<u32>,
+        content: ReasoningDetailContent<&str>,
+    ) -> Collection<ReasoningDetail<&str>, &str> {
+        Collection::Single(ReasoningDetail {
+            content,
+            id: None,
+            format: Some("anthropic-claude-v1"),
+            index,
         })
     }
 }

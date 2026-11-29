@@ -38,7 +38,7 @@ impl<S: Serialize + AsRef<str>> Encoder<SSETextResponseComponent<S>>
                 return Err(EncoderError::InvalidState);
             }
             if !self.sse.pending() {
-                self.terminal_error = component.error.is_some();
+                self.terminal_error = component.error().is_some();
             }
             return self
                 .sse

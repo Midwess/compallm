@@ -1,8 +1,8 @@
-use super::component::ChunkWire;
+use super::streamed::StreamedChunk;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::JsonDecodeError;
 use crate::llm::text::component::SSETextResponseComponent;
-use crate::llm::text::response::sse::decoder::{SseFrameError, SseResponseReader};
+use crate::llm::text::response::sse::decoder::{SseFrameError, SseFramer};
 
 #[derive(Debug, thiserror::Error)]
 pub enum SseResponseDecodeError {
@@ -10,7 +10,7 @@ pub enum SseResponseDecodeError {
     Json(#[from] JsonDecodeError),
     #[error("invalid chat response chunk: {0}")]
     InvalidChunk(&'static str),
-    #[error("SSE line or data payload exceeds 1 MiB")]
+    #[error("SSE header line exceeds 8 MiB")]
     EventTooLarge,
     #[error("chat response stream ended before [DONE]")]
     IncompleteStream,
@@ -20,7 +20,8 @@ pub enum SseResponseDecodeError {
 
 #[derive(Default)]
 pub struct CompatibleOpenAISseResponseDecoder {
-    reader: SseResponseReader,
+    reader: SseFramer,
+    streamed: StreamedChunk,
     done: bool,
     provider_error: bool,
     failed: bool,
@@ -49,8 +50,12 @@ impl Decoder for CompatibleOpenAISseResponseDecoder {
         }
         let Some(frame) = self
             .reader
-            .advance(input)
-            .map_err(|SseFrameError::EventTooLarge| SseResponseDecodeError::EventTooLarge)
+            .advance_fragmented(input, true, |bytes| self.streamed.push(bytes))
+            .map_err(|error| match error {
+                SseFrameError::EventTooLarge => SseResponseDecodeError::EventTooLarge,
+                SseFrameError::Json(error) => SseResponseDecodeError::Json(error),
+                SseFrameError::InvalidProjection => SseResponseDecodeError::InvalidState,
+            })
             .inspect_err(|_| self.failed = true)?
         else {
             return if !eof {
@@ -63,7 +68,12 @@ impl Decoder for CompatibleOpenAISseResponseDecoder {
                 Err(SseResponseDecodeError::IncompleteStream)
             };
         };
-        if self.reader.current(&frame).data == b"[DONE]" {
+        let done = if frame.streamed() {
+            self.streamed.seal().inspect_err(|_| self.failed = true)?
+        } else {
+            self.reader.current(&frame).data == b"[DONE]"
+        };
+        if done {
             self.done = true;
             return Ok(DecoderStatus::Finished);
         }
@@ -71,17 +81,23 @@ impl Decoder for CompatibleOpenAISseResponseDecoder {
             self.failed = true;
             return Err(SseResponseDecodeError::InvalidState);
         }
-        self.reader
-            .prepare(&frame)
-            .inspect_err(|_| self.failed = true)?;
-        let wire: ChunkWire<'a> = self
-            .reader
-            .deserialize(&frame)
+        if frame.streamed() {
+            let component = self
+                .streamed
+                .component()
+                .map_err(SseResponseDecodeError::InvalidChunk)
+                .inspect_err(|_| self.failed = true)?;
+            self.provider_error = component.error().is_some();
+            return Ok(DecoderStatus::Component(component));
+        }
+        let wire = self
+            .streamed
+            .contiguous(self.reader.current(&frame).data)
             .inspect_err(|_| self.failed = true)?;
         let component = SSETextResponseComponent::try_from(wire)
             .map_err(SseResponseDecodeError::InvalidChunk)
             .inspect_err(|_| self.failed = true)?;
-        self.provider_error = component.error.is_some();
+        self.provider_error = component.error().is_some();
         Ok(DecoderStatus::Component(component))
     }
 

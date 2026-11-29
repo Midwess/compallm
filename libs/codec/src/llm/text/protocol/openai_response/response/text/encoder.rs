@@ -1,6 +1,7 @@
-use super::super::serialize::{ErrorOutput, ItemOutput, UsageOutput};
+use super::super::serialize::{ErrorOutput, ResponseItemOutput, UsageOutput};
+use super::super::status::IncompleteOutput;
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::{Content, ResponseMetadata, Role, TextResponseComponent};
+use crate::llm::text::component::{ResponseMetadata, TextResponseComponent};
 use crate::llm::text::response::text::encoder::{Field, TextResponseWriter};
 use serde::Serialize;
 
@@ -45,7 +46,6 @@ impl OpenAIResponseTextEncoder {
                     !self.metadata
                 }
                 TextResponseComponent::Choice(choice) => {
-                    let message = &choice.output.message;
                     if choice.index != self.index
                         || self.index == u32::MAX
                         || choice.logprobs.is_some()
@@ -54,32 +54,21 @@ impl OpenAIResponseTextEncoder {
                             None | Some("stop")
                         )
                         || choice.native_finish_reason.is_some()
-                        || message.role != Role::Assistant
-                        || message.tool_calls.is_some()
-                        || message.tool_call_id.is_some()
-                        || message.reasoning.is_some()
-                        || message.reasoning_content.is_some()
-                        || message.reasoning_details.is_some()
-                        || (choice.output.refusal.is_some()
-                            && !matches!(message.content, None | Some(Content::Null)))
                     {
                         return Err(EncoderError::Unsupported(
                             "unsupported Responses API output item",
                         ));
                     }
-                    if choice
-                        .output
-                        .id
-                        .as_ref()
-                        .is_none_or(|id| id.as_ref().is_empty())
-                    {
-                        return Err(EncoderError::InvalidInput("missing output item id"));
-                    }
+                    ResponseItemOutput::try_from(&choice.output)?;
                     self.writer.can_append()
                 }
-                TextResponseComponent::TextBlock(_) | TextResponseComponent::StopReason { .. } => {
+                TextResponseComponent::TextBlock(_)
+                | TextResponseComponent::AnnotatedTextBlock { .. }
+                | TextResponseComponent::ToolCall(_)
+                | TextResponseComponent::ReasoningBlock(_)
+                | TextResponseComponent::StopReason { .. } => {
                     return Err(EncoderError::Unsupported(
-                        "standalone text blocks or stop reasons",
+                        "standalone response blocks or stop reasons",
                     ));
                 }
                 TextResponseComponent::Usage(_) => !self.usage,
@@ -94,7 +83,7 @@ impl OpenAIResponseTextEncoder {
         Ok(())
     }
 
-    fn metadata<S: Serialize>(
+    fn metadata<S: Serialize + AsRef<str>>(
         &mut self,
         metadata: &ResponseMetadata<S>,
         output: &mut [u8],
@@ -114,13 +103,32 @@ impl OpenAIResponseTextEncoder {
                 3 => self
                     .writer
                     .value(Some("model"), &metadata.model, output, written)?,
-                4 => self
-                    .writer
-                    .value(Some("status"), &"completed", output, written)?,
+                4 => self.writer.value(
+                    Some("status"),
+                    &if metadata.incomplete.is_some() {
+                        "incomplete"
+                    } else {
+                        "completed"
+                    },
+                    output,
+                    written,
+                )?,
                 5 => {
                     if let Some(value) = &metadata.service_tier {
                         self.writer
                             .value(Some("service_tier"), value, output, written)?
+                    } else {
+                        true
+                    }
+                }
+                6 => {
+                    if let Some(reason) = &metadata.incomplete {
+                        self.writer.value(
+                            Some("incomplete_details"),
+                            &IncompleteOutput::from(reason),
+                            output,
+                            written,
+                        )?
                     } else {
                         true
                     }
@@ -149,26 +157,22 @@ impl OpenAIResponseTextEncoder {
             return Ok(EncoderStatus::NeedOutput { written });
         }
         let complete = match component {
-            TextResponseComponent::TextBlock(_) | TextResponseComponent::StopReason { .. } => {
+            TextResponseComponent::TextBlock(_)
+            | TextResponseComponent::AnnotatedTextBlock { .. }
+            | TextResponseComponent::ToolCall(_)
+            | TextResponseComponent::ReasoningBlock(_)
+            | TextResponseComponent::StopReason { .. } => {
                 return Err(EncoderError::Unsupported(
-                    "standalone text blocks or stop reasons",
+                    "standalone response blocks or stop reasons",
                 ));
             }
             TextResponseComponent::Metadata(value) => self.metadata(value, output, &mut written)?,
-            TextResponseComponent::Choice(value) => {
-                let id = value
-                    .output
-                    .id
-                    .as_ref()
-                    .ok_or(EncoderError::InvalidState)?
-                    .as_ref();
-                self.writer.value(
-                    None,
-                    &ItemOutput::from((id, &value.output)),
-                    output,
-                    &mut written,
-                )?
-            }
+            TextResponseComponent::Choice(value) => self.writer.value(
+                None,
+                &ResponseItemOutput::try_from(&value.output)?,
+                output,
+                &mut written,
+            )?,
             TextResponseComponent::Usage(value) => self.writer.value(
                 Some("usage"),
                 &UsageOutput::from(value),

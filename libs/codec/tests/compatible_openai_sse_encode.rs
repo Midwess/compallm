@@ -31,10 +31,10 @@ fn roundtrips_borrowed_chunks_with_partial_output() {
     let DecoderStatus::Component(first) = decoder.next(&mut input, true).unwrap() else {
         panic!()
     };
-    let Collection::Single(choice) = first.choices else {
+    let Some(Collection::Single(choice)) = first.choices() else {
         panic!()
     };
-    let Some(Collection::Single(call)) = choice.output.tool_calls else {
+    let Some(Collection::Single(call)) = &choice.output.tool_calls else {
         panic!()
     };
     assert_eq!(call.arguments, Some("{\"x"));
@@ -45,8 +45,8 @@ fn roundtrips_borrowed_chunks_with_partial_output() {
     let DecoderStatus::Component(second) = decoder.next(&mut input, true).unwrap() else {
         panic!()
     };
-    assert!(matches!(second.choices, Collection::View(_)));
-    assert_eq!(second.usage.unwrap().total_tokens, 3);
+    assert!(matches!(second.choices(), Some(Collection::View(_))));
+    assert_eq!(second.usage().unwrap().total_tokens, 3);
     assert!(matches!(
         decoder.next(&mut input, true),
         Ok(DecoderStatus::Finished)
@@ -85,7 +85,7 @@ fn provider_error_ends_stream_without_success_marker() {
     let DecoderStatus::Component(chunk) = decoder.next(&mut input, true).unwrap() else {
         panic!()
     };
-    assert_eq!(chunk.error.unwrap().code, 502);
+    assert_eq!(chunk.error().unwrap().code, 502);
     assert!(matches!(
         decoder.next(&mut input, true),
         Ok(DecoderStatus::Finished)

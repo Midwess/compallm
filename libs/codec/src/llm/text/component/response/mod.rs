@@ -1,10 +1,35 @@
 pub mod sse;
 pub mod text;
 
-pub use sse::{SSETextResponseComponent, TextDelta, ToolCallDelta};
+pub use sse::{CitationDelta, SSETextResponseComponent, StreamChoices, TextDelta, ToolCallDelta};
 pub use text::{ResponseMessage, TextResponseComponent};
 
 use crate::json::JsonView;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CitationFormat {
+    Anthropic,
+    OpenAIResponses,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum IncompleteReason<S = String> {
+    OutputLimit,
+    ContentFilter,
+    Other(S),
+    Unspecified,
+}
+
+impl<S> IncompleteReason<S> {
+    fn map_text<T>(self, convert: impl FnOnce(S) -> T) -> IncompleteReason<T> {
+        match self {
+            Self::OutputLimit => IncompleteReason::OutputLimit,
+            Self::ContentFilter => IncompleteReason::ContentFilter,
+            Self::Other(value) => IncompleteReason::Other(convert(value)),
+            Self::Unspecified => IncompleteReason::Unspecified,
+        }
+    }
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ResponseMetadata<S = String> {
@@ -14,6 +39,7 @@ pub struct ResponseMetadata<S = String> {
     pub provider: Option<S>,
     pub system_fingerprint: Option<S>,
     pub service_tier: Option<S>,
+    pub incomplete: Option<IncompleteReason<S>>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -52,13 +78,14 @@ impl<S> ResponseMetadata<S> {
             model: convert(self.model),
             provider: self.provider.map(&mut convert),
             system_fingerprint: self.system_fingerprint.map(&mut convert),
-            service_tier: self.service_tier.map(convert),
+            service_tier: self.service_tier.map(&mut convert),
+            incomplete: self.incomplete.map(|reason| reason.map_text(convert)),
         }
     }
 }
 
 impl<O, S> ResponseChoice<O, S> {
-    fn map_output<T, R, F: FnMut(S) -> R>(
+    pub(in crate::llm::text) fn map_output<T, R, F: FnMut(S) -> R>(
         self,
         map: impl FnOnce(O, &mut F) -> T,
         convert: &mut F,
@@ -74,7 +101,10 @@ impl<O, S> ResponseChoice<O, S> {
 }
 
 impl<S> ResponseUsage<S> {
-    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ResponseUsage<T> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ResponseUsage<T> {
         ResponseUsage {
             prompt_tokens: self.prompt_tokens,
             completion_tokens: self.completion_tokens,
@@ -93,7 +123,10 @@ impl<S> ResponseUsage<S> {
 }
 
 impl<S> ResponseError<S> {
-    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ResponseError<T> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ResponseError<T> {
         ResponseError {
             code: self.code,
             message: convert(self.message),

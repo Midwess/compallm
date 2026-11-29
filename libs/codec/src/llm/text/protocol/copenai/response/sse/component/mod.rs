@@ -14,6 +14,14 @@ pub(super) use serialize::Chunk;
 
 #[serde_as]
 #[derive(Deserialize)]
+pub(super) struct ChoicesWire<'a>(
+    #[serde(borrow)]
+    #[serde_as(as = "ArrayWire<ChoiceWire<'a>>")]
+    pub StreamChoices<&'a str>,
+);
+
+#[serde_as]
+#[derive(Deserialize)]
 pub(super) struct ChunkWire<'a> {
     id: &'a str,
     created: u64,
@@ -44,14 +52,15 @@ enum ChunkObject {
 impl<'a> TryFrom<ChunkWire<'a>> for SSETextResponseComponent<&'a str> {
     type Error = &'static str;
 
-    fn try_from(wire: ChunkWire<'a>) -> Result<Self, Self::Error> {
+    fn try_from(wire: ChunkWire<'a>) -> Result<Self, &'static str> {
         let choices = match wire.choices {
             Some(choices) => choices,
             None if wire.error.is_some() => Collection::Owned(Vec::new()),
             None => return Err("missing choices"),
         };
-        Ok(Self {
-            metadata: ResponseMetadata {
+        Ok(Self::from_chunk(
+            ResponseMetadata {
+                incomplete: None,
                 id: wire.id,
                 created: Some(wire.created),
                 model: wire.model,
@@ -60,9 +69,9 @@ impl<'a> TryFrom<ChunkWire<'a>> for SSETextResponseComponent<&'a str> {
                 service_tier: wire.service_tier.map(|Text(value)| value),
             },
             choices,
-            usage: wire.usage.map(Into::into),
-            error: wire.error.map(Into::into),
-        })
+            wire.usage.map(Into::into),
+            wire.error.map(Into::into),
+        ))
     }
 }
 
@@ -118,6 +127,8 @@ struct DeltaWire<'a> {
 impl<'a> From<DeltaWire<'a>> for TextDelta<&'a str> {
     fn from(wire: DeltaWire<'a>) -> Self {
         Self {
+            content_index: None,
+            citation: None,
             role: wire.role.map(Into::into),
             content: wire
                 .content

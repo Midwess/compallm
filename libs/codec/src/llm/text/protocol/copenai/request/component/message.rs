@@ -65,7 +65,22 @@ impl<T: Serialize> SerializeAs<Content<T>> for ContentWire<T> {
     deny_unknown_fields
 )]
 enum ObjectMessageWire<T: Serialize> {
-    Text { text: T },
+    Text {
+        text: T,
+    },
+    #[serde(skip)]
+    AnnotatedText {
+        text: T,
+        citations: crate::json::JsonView<T>,
+        format: crate::llm::text::component::CitationFormat,
+    },
+    #[serde(skip)]
+    ScoredText {
+        text: T,
+        citations: Option<crate::json::JsonView<T>>,
+        logprobs: crate::json::JsonView<T>,
+        format: crate::llm::text::component::CitationFormat,
+    },
 }
 
 impl<T: Serialize> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {

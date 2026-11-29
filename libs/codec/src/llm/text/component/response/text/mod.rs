@@ -1,5 +1,6 @@
-use super::super::request::Message;
-use super::{ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use super::super::request::{Message, ReasoningDetail, ToolCall};
+use super::{CitationFormat, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use crate::json::JsonView;
 
 /// A completed value from a non-streaming text response.
 #[derive(Clone, Debug, PartialEq)]
@@ -7,6 +8,13 @@ pub enum TextResponseComponent<S = String> {
     Metadata(ResponseMetadata<S>),
     Choice(ResponseChoice<ResponseMessage<S>, S>),
     TextBlock(S),
+    AnnotatedTextBlock {
+        text: S,
+        citations: JsonView<S>,
+        format: CitationFormat,
+    },
+    ToolCall(ToolCall<S>),
+    ReasoningBlock(ReasoningDetail<S>),
     StopReason {
         normalized: Option<S>,
         native: Option<S>,
@@ -18,6 +26,7 @@ pub enum TextResponseComponent<S = String> {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ResponseMessage<S = String> {
     pub id: Option<S>,
+    pub incomplete: bool,
     pub message: Message<S>,
     pub refusal: Option<S>,
 }
@@ -29,6 +38,7 @@ impl<S> TextResponseComponent<S> {
             Self::Choice(value) => TextResponseComponent::Choice(value.map_output(
                 |value, convert| ResponseMessage {
                     id: value.id.map(&mut *convert),
+                    incomplete: value.incomplete,
                     message: value.message.map_text(&mut *convert),
                     refusal: value.refusal.map(convert),
                 },
@@ -36,6 +46,19 @@ impl<S> TextResponseComponent<S> {
             )),
             Self::Usage(value) => TextResponseComponent::Usage(value.map_text(convert)),
             Self::TextBlock(value) => TextResponseComponent::TextBlock(convert(value)),
+            Self::AnnotatedTextBlock {
+                text,
+                citations,
+                format,
+            } => TextResponseComponent::AnnotatedTextBlock {
+                text: convert(text),
+                citations: citations.map_text(convert),
+                format,
+            },
+            Self::ToolCall(value) => TextResponseComponent::ToolCall(value.map_text(convert)),
+            Self::ReasoningBlock(value) => {
+                TextResponseComponent::ReasoningBlock(value.map_text(convert))
+            }
             Self::StopReason { normalized, native } => TextResponseComponent::StopReason {
                 normalized: normalized.map(&mut convert),
                 native: native.map(convert),

@@ -40,6 +40,20 @@ pub(super) struct Block<'a> {
     pub kind: &'a str,
     #[serde(borrow)]
     pub text: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub citations: Option<crate::json::JsonArrayView<'a>>,
+    #[serde(borrow)]
+    pub id: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub name: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub input: Option<crate::json::JsonObjectView<'a>>,
+    #[serde(borrow)]
+    pub thinking: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub signature: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub data: Option<Text<'a>>,
 }
 
 #[derive(Deserialize)]
@@ -48,6 +62,14 @@ pub(super) struct Delta<'a> {
     pub kind: Option<Text<'a>>,
     #[serde(borrow)]
     pub text: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub citation: Option<crate::json::JsonObjectView<'a>>,
+    #[serde(borrow)]
+    pub partial_json: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub thinking: Option<Text<'a>>,
+    #[serde(borrow)]
+    pub signature: Option<Text<'a>>,
     #[serde(borrow)]
     pub stop_reason: Option<Text<'a>>,
 }

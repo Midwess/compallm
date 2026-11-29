@@ -10,6 +10,39 @@ const START: &str = concat!(
 );
 
 #[test]
+fn accepts_large_fragmented_data_lines_without_buffering_an_event() {
+    let mut decoder = AnthropicSseResponseDecoder::new();
+    assert!(matches!(
+        decoder.next(&mut START.as_bytes(), false),
+        Ok(DecoderStatus::Component(_))
+    ));
+    let mut start = b"event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n".as_slice();
+    assert!(matches!(
+        decoder.next(&mut start, false),
+        Ok(DecoderStatus::NeedInput)
+    ));
+    let mut prefix = b"event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"text\":\"hello\",\"ignored\":[".as_slice();
+    assert!(matches!(
+        decoder.next(&mut prefix, false),
+        Ok(DecoderStatus::NeedInput)
+    ));
+    let spaces = [b' '; 16_384];
+    for _ in 0..513 {
+        assert!(matches!(
+            decoder.next(&mut spaces.as_slice(), false),
+            Ok(DecoderStatus::NeedInput)
+        ));
+    }
+    let mut suffix = b"0],\"type\":\"text_delta\"}}\n\n".as_slice();
+    let DecoderStatus::Component(chunk) = decoder.next(&mut suffix, false).unwrap() else {
+        panic!()
+    };
+    assert!(
+        matches!(chunk.choices(), Some(Collection::Single(choice)) if choice.output.content == Some(Content::Text("hello")))
+    );
+}
+
+#[test]
 fn decodes_fragmented_text_and_cumulative_usage() {
     let stream = format!(
         "{START}{}",
@@ -38,18 +71,18 @@ fn decodes_fragmented_text_and_cumulative_usage() {
         let [start, text, stop] = chunks.as_slice() else {
             panic!()
         };
-        assert_eq!(start.metadata.id, "msg_1");
-        assert_eq!(start.metadata.created, None);
-        let Collection::Single(choice) = &text.choices else {
+        assert_eq!(start.metadata().id, "msg_1");
+        assert_eq!(start.metadata().created, None);
+        let Some(Collection::Single(choice)) = text.choices() else {
             panic!()
         };
         assert_eq!(choice.output.content, Some(Content::Text("hi\n".into())));
-        let Collection::Single(choice) = &stop.choices else {
+        let Some(Collection::Single(choice)) = stop.choices() else {
             panic!()
         };
         assert_eq!(choice.finish_reason.as_deref(), Some("stop"));
         assert_eq!(choice.native_finish_reason.as_deref(), Some("end_turn"));
-        assert_eq!(stop.usage.as_ref().unwrap().total_tokens, 12);
+        assert_eq!(stop.usage().unwrap().total_tokens, 12);
     }
 }
 
@@ -65,7 +98,7 @@ fn distinguishes_terminal_error_from_incomplete_and_unsupported_streams() {
     let DecoderStatus::Component(chunk) = decoder.next(&mut input, true).unwrap() else {
         panic!()
     };
-    assert_eq!(chunk.error.unwrap().code, 529);
+    assert_eq!(chunk.error().unwrap().code, 529);
     assert!(matches!(
         decoder.next(&mut input, true),
         Ok(DecoderStatus::Finished)
@@ -89,7 +122,7 @@ fn distinguishes_terminal_error_from_incomplete_and_unsupported_streams() {
         decoder.next(&mut input, false),
         Ok(DecoderStatus::Component(_))
     ));
-    let mut input = b"event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\"}}\n\n".as_slice();
+    let mut input = b"event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"server_tool_use\"}}\n\n".as_slice();
     assert!(matches!(
         decoder.next(&mut input, true),
         Err(AnthropicSseResponseDecodeError::UnsupportedContent)

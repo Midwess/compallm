@@ -13,7 +13,12 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
     fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
         use serde::ser::SerializeStruct;
         let chunk = self.0;
-        let metadata = &chunk.metadata;
+        let metadata = chunk.metadata();
+        if metadata.incomplete.is_some() {
+            return Err(serde::ser::Error::custom(
+                "unsupported response-level incomplete status",
+            ));
+        }
         let created = metadata
             .created
             .ok_or_else(|| serde::ser::Error::custom("missing created"))?;
@@ -22,8 +27,8 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
             5 + usize::from(metadata.provider.is_some())
                 + usize::from(metadata.system_fingerprint.is_some())
                 + usize::from(metadata.service_tier.is_some())
-                + usize::from(chunk.usage.is_some())
-                + usize::from(chunk.error.is_some()),
+                + usize::from(chunk.usage().is_some())
+                + usize::from(chunk.error().is_some()),
         )?;
         wire.serialize_field("id", &metadata.id)?;
         wire.serialize_field("object", "chat.completion.chunk")?;
@@ -38,11 +43,15 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
         if let Some(value) = &metadata.service_tier {
             wire.serialize_field("service_tier", value)?;
         }
-        wire.serialize_field("choices", &Choices(&chunk.choices))?;
-        if let Some(usage) = &chunk.usage {
+        if let Some(choices) = chunk.choices() {
+            wire.serialize_field("choices", &Choices(choices))?;
+        } else {
+            wire.serialize_field("choices", &[(); 0])?;
+        }
+        if let Some(usage) = chunk.usage() {
             wire.serialize_field("usage", &UsageOutput(usage))?;
         }
-        if let Some(error) = &chunk.error {
+        if let Some(error) = chunk.error() {
             wire.serialize_field("error", &ErrorOutput(error))?;
         }
         wire.end()
@@ -75,6 +84,9 @@ impl<S: Serialize + AsRef<str>> SerializeAs<ResponseChoice<TextDelta<S>, S>> for
         value: &ResponseChoice<TextDelta<S>, S>,
         serializer: T,
     ) -> Result<T::Ok, T::Error> {
+        if value.output.citation.is_some() {
+            return Err(serde::ser::Error::custom("unsupported citation delta"));
+        }
         Self::serialize(value, serializer)
     }
 }

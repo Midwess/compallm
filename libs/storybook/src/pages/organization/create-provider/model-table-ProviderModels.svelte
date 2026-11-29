@@ -160,7 +160,7 @@
                 column={['input', 'output', 'cached'][index]}
                 class="whitespace-nowrap px-1 text-left text-muted-foreground"
               >
-                {#if templatePreview}{model.catalogPriceLabels?.[index] ?? price(value)}{:else}{price(value)}{/if}
+                {price(value, templatePreview ? model.catalogPriceLabels?.[index] : undefined)}
               </Table.Cell>{/each}<Table.Cell class="p-0 text-left">
               {#if supported(model) || templatePreview}<Preload
                   href={controller.modelHref?.(model.id) ?? '#'}

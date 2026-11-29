@@ -1,7 +1,7 @@
 use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::llm::text::component::*;
-use codec::llm::text::copenai::request::{
+use codec::llm::text::protocol::copenai::request::{
     CompatibleOpenAIRequestDecoder, CompatibleOpenAIRequestEncoder,
 };
 use std::alloc::{GlobalAlloc, Layout, System};
@@ -591,7 +591,7 @@ fn encodes_full_request_across_output_buffer_sizes() {
         for reasoning in reasoning_configurations {
             let mut encoder = CompatibleOpenAIRequestEncoder::new(
                 codec::json::JsonEncoder::new(),
-                codec::llm::text::copenai::request::encoder::CompatibleOpenAIRequestEncoderConfiguration {
+                codec::llm::text::protocol::copenai::request::encoder::CompatibleOpenAIRequestEncoderConfiguration {
                     reasoning_effort: reasoning.effort,
                 },
             );

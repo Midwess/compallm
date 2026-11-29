@@ -1,7 +1,7 @@
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::json::JsonEncoder;
 use codec::llm::text::component::{Content, Message, Role, TextRequestComponent};
-use codec::llm::text::copenai::request::CompatibleOpenAIRequestEncoder;
+use codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestEncoder;
 
 #[test]
 fn resumes_messages_and_closes_the_array_before_scalars() {

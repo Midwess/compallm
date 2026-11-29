@@ -2,7 +2,7 @@ use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::json::{JsonDecoder, JsonEncoder};
 use codec::llm::text::component::TextRequestComponent;
-use codec::llm::text::openai_completion::request::{
+use codec::llm::text::protocol::openai_completion::request::{
     OpenAICompletionRequestDecoder, OpenAICompletionRequestEncoder,
 };
 #[path = "support/allocation.rs"]
@@ -145,10 +145,11 @@ fn borrows_message_text_and_normalizes_legacy_token_budget() {
 #[test]
 fn translates_to_other_openai_protocol() {
     let mut decoder = OpenAICompletionRequestDecoder::new(JsonDecoder::new());
-    let mut encoder = codec::llm::text::openai_response::request::OpenAIResponseRequestEncoder::new(
-        JsonEncoder::new(),
-        Default::default(),
-    );
+    let mut encoder =
+        codec::llm::text::protocol::openai_response::request::OpenAIResponseRequestEncoder::new(
+            JsonEncoder::new(),
+            Default::default(),
+        );
     let mut input = REQUEST;
     let mut output = [0; 1];
     let mut encoded = Vec::new();
@@ -192,9 +193,10 @@ fn translates_to_other_openai_protocol() {
     assert_eq!(value["input"][5]["type"], "function_call_output");
     assert_eq!(value["tools"][0]["name"], "weather");
     assert_eq!(value["text"]["format"]["name"], "answer");
-    let mut target = codec::llm::text::openai_response::request::OpenAIResponseRequestDecoder::new(
-        JsonDecoder::new(),
-    );
+    let mut target =
+        codec::llm::text::protocol::openai_response::request::OpenAIResponseRequestDecoder::new(
+            JsonDecoder::new(),
+        );
     let mut input = encoded.as_slice();
     loop {
         match target.next(&mut input, true).unwrap() {

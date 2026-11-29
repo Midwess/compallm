@@ -1,0 +1,265 @@
+use super::component::{ErrorWire, OutputWire, UsageWire};
+use crate::decoder::{Decoder, DecoderStatus};
+use crate::json::{JsonDecodeError, JsonToken};
+use crate::llm::text::component::{
+    ResponseChoice, ResponseError, ResponseMetadata, TextResponseComponent,
+};
+use crate::llm::text::response::text::decoder::{RetainedText, Step, TextResponseReader};
+use std::{cell::Cell, ops::Range};
+
+#[derive(Debug, thiserror::Error)]
+pub enum OpenAIResponseTextDecodeError {
+    #[error("invalid JSON in Responses API body: {0}")]
+    Json(#[from] JsonDecodeError),
+    #[error("invalid Responses API body: {0}")]
+    InvalidResponse(&'static str),
+    #[error("incomplete Responses API body")]
+    IncompleteResponse,
+    #[error("invalid text response decoder state")]
+    InvalidState,
+}
+
+#[derive(Clone, Copy)]
+enum Pending {
+    Output,
+    Usage,
+    Error,
+}
+
+#[derive(Clone, Copy)]
+enum MetadataField {
+    Id,
+    Model,
+    Tier,
+}
+
+struct Metadata {
+    text: RetainedText,
+    fields: [Option<Range<usize>>; 3],
+    created: Option<u64>,
+}
+
+impl Metadata {
+    fn new() -> Self {
+        Self {
+            text: RetainedText::default(),
+            fields: Default::default(),
+            created: None,
+        }
+    }
+
+    fn push(&mut self, field: MetadataField, value: &str) {
+        self.fields[field as usize] = Some(self.text.push(value));
+    }
+
+    fn get(&self, field: MetadataField) -> Option<&str> {
+        self.fields[field as usize]
+            .as_ref()
+            .map(|range| &self.text[range.clone()])
+    }
+}
+
+impl<'a> TryFrom<&'a Metadata> for ResponseMetadata<&'a str> {
+    type Error = OpenAIResponseTextDecodeError;
+
+    fn try_from(value: &'a Metadata) -> Result<Self, Self::Error> {
+        use MetadataField as F;
+        Ok(Self {
+            id: value
+                .get(F::Id)
+                .ok_or(Self::Error::InvalidResponse("missing id"))?,
+            created: Some(
+                value
+                    .created
+                    .ok_or(Self::Error::InvalidResponse("missing created_at"))?,
+            ),
+            model: value
+                .get(F::Model)
+                .ok_or(Self::Error::InvalidResponse("missing model"))?,
+            provider: None,
+            system_fingerprint: None,
+            service_tier: value.get(F::Tier),
+        })
+    }
+}
+
+pub struct OpenAIResponseTextDecoder {
+    json: TextResponseReader<Pending>,
+    metadata: Metadata,
+    output: bool,
+    object: bool,
+    failed_status: bool,
+    next_index: u32,
+    error: bool,
+    failed: Cell<bool>,
+}
+
+impl Default for OpenAIResponseTextDecoder {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl OpenAIResponseTextDecoder {
+    pub fn new() -> Self {
+        Self {
+            json: TextResponseReader::new(),
+            metadata: Metadata::new(),
+            output: false,
+            object: false,
+            failed_status: false,
+            next_index: 0,
+            error: false,
+            failed: Cell::new(false),
+        }
+    }
+}
+
+impl Decoder for OpenAIResponseTextDecoder {
+    type Component<'a> = TextResponseComponent<&'a str>;
+    type Error = OpenAIResponseTextDecodeError;
+
+    fn next<'a, 'input: 'a>(
+        &'a mut self,
+        input: &mut &'input [u8],
+        eof: bool,
+    ) -> Result<DecoderStatus<Self::Component<'a>>, Self::Error> {
+        use MetadataField as F;
+        use TextResponseComponent as C;
+        if self.failed.replace(true) {
+            return Err(Self::Error::InvalidState);
+        }
+        let component = loop {
+            let (step, source) = self.json.advance(input, eof)?;
+            if let Step::Value(pending) = step {
+                break match pending {
+                    Pending::Output => {
+                        let index = self.next_index;
+                        self.next_index = index
+                            .checked_add(1)
+                            .ok_or(Self::Error::InvalidResponse("output index overflow"))?;
+                        let output = self
+                            .json
+                            .deserialize_current::<OutputWire<'_>>(source)?
+                            .try_into()
+                            .map_err(Self::Error::InvalidResponse)?;
+                        C::Choice(ResponseChoice {
+                            index,
+                            output,
+                            finish_reason: None,
+                            native_finish_reason: None,
+                            logprobs: None,
+                        })
+                    }
+                    Pending::Usage => C::Usage(
+                        self.json
+                            .deserialize_current::<UsageWire<'_>>(source)?
+                            .into(),
+                    ),
+                    Pending::Error => C::Error(ResponseError {
+                        code: 500,
+                        message: self
+                            .json
+                            .deserialize_current::<ErrorWire<'_>>(source)?
+                            .message,
+                        metadata: Some(self.json.view_current(source)?),
+                    }),
+                };
+            }
+            let token = match step {
+                Step::NeedInput => {
+                    self.failed.set(false);
+                    return Ok(DecoderStatus::NeedInput);
+                }
+                Step::Finished if self.json.closed() => {
+                    self.failed.set(false);
+                    return Ok(DecoderStatus::Finished);
+                }
+                Step::Finished => return Err(Self::Error::IncompleteResponse),
+                Step::Closed => {
+                    if !self.error {
+                        if self.failed_status || !self.output || !self.object {
+                            return Err(Self::Error::InvalidResponse(
+                                "expected a completed response with output",
+                            ));
+                        }
+                        break C::Metadata((&self.metadata).try_into()?);
+                    } else if self.next_index != 0 {
+                        return Err(Self::Error::InvalidResponse(
+                            "failed response has output messages",
+                        ));
+                    }
+                    continue;
+                }
+                Step::Field => self.json.current(source)?,
+                Step::Value(_) => unreachable!(),
+            };
+            match token {
+                JsonToken::ArrayStart(Some("output")) => {
+                    self.output = true;
+                    self.json.capture(Pending::Output, true)?;
+                }
+                JsonToken::ObjectStart(Some("error")) => {
+                    self.error = true;
+                    self.json.capture(Pending::Error, false)?;
+                }
+                JsonToken::ObjectStart(Some("usage")) => {
+                    self.json.capture(Pending::Usage, false)?;
+                }
+                JsonToken::ValueString(Some("object"), "response") => self.object = true,
+                JsonToken::ValueString(Some("status"), "completed") => {}
+                JsonToken::ValueString(Some("status"), "failed") => self.failed_status = true,
+                JsonToken::ValueString(Some("status"), _) => {
+                    return Err(Self::Error::InvalidResponse("unsupported response status"));
+                }
+                JsonToken::ValueNull(Some("usage" | "error" | "service_tier")) => {}
+                JsonToken::ValueString(Some("id"), value) if !value.is_empty() => {
+                    self.metadata.push(F::Id, value)
+                }
+                JsonToken::ValueString(Some("model"), value) if !value.is_empty() => {
+                    self.metadata.push(F::Model, value)
+                }
+                JsonToken::ValueString(Some("service_tier"), value) => {
+                    self.metadata.push(F::Tier, value)
+                }
+                JsonToken::ValueNumber(Some("created_at"), value) if value.is_u64() => {
+                    self.metadata.created = value.as_u64()
+                }
+                token
+                    if matches!(
+                        token.key(),
+                        Some(
+                            "id" | "model"
+                                | "created_at"
+                                | "status"
+                                | "object"
+                                | "output"
+                                | "usage"
+                                | "error"
+                                | "service_tier"
+                        )
+                    ) =>
+                {
+                    return Err(Self::Error::InvalidResponse("invalid response field"));
+                }
+                JsonToken::ObjectStart(Some(_)) | JsonToken::ArrayStart(Some(_)) => {
+                    self.json.skip_container();
+                }
+                _ => {}
+            }
+        };
+        self.failed.set(false);
+        Ok(DecoderStatus::Component(component))
+    }
+
+    fn finish(self) -> Result<(), Self::Error> {
+        if self.failed.get() {
+            return Err(Self::Error::InvalidState);
+        }
+        if !self.json.closed() {
+            return Err(Self::Error::IncompleteResponse);
+        }
+        self.json.finish()?;
+        Ok(())
+    }
+}

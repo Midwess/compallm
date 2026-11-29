@@ -1,8 +1,10 @@
 use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::json::{JsonDecoder, JsonEncoder};
-use codec::llm::text::anthropic::request::{AnthropicRequestDecoder, AnthropicRequestEncoder};
 use codec::llm::text::component::TextRequestComponent;
+use codec::llm::text::protocol::anthropic::request::{
+    AnthropicRequestDecoder, AnthropicRequestEncoder,
+};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::Cell;
 
@@ -179,10 +181,11 @@ fn borrows_complete_input_and_translates_to_compatible_openai() {
     let source = br#"{"model":"claude","max_tokens":100,"system":"help","messages":[{"role":"user","content":"hello"}]}"#;
     let range = source.as_ptr() as usize..source.as_ptr() as usize + source.len();
     let mut decoder = AnthropicRequestDecoder::new(JsonDecoder::new());
-    let mut encoder = codec::llm::text::copenai::request::CompatibleOpenAIRequestEncoder::new(
-        JsonEncoder::new(),
-        Default::default(),
-    );
+    let mut encoder =
+        codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestEncoder::new(
+            JsonEncoder::new(),
+            Default::default(),
+        );
     let mut input = source.as_slice();
     let mut output = [0; 4096];
     let mut encoded = Vec::new();

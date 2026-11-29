@@ -1,7 +1,7 @@
 use codec::decoder::{Decoder, DecoderStatus};
 use codec::json::JsonDecoder;
 use codec::llm::text::component::TextRequestComponent;
-use codec::llm::text::copenai::request::CompatibleOpenAIRequestDecoder;
+use codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestDecoder;
 
 #[test]
 fn borrows_scalar_and_message_text_from_complete_input() {
@@ -58,10 +58,11 @@ fn decodes_nested_messages_across_reused_input_chunks() {
         assert!(matches!(&components[2], TextRequestComponent::Tools(tools) if tools.is_empty()));
         assert_eq!(components[4], TextRequestComponent::Stream(true));
         use codec::encoder::{Encoder, EncoderStatus};
-        let mut encoder = codec::llm::text::copenai::request::CompatibleOpenAIRequestEncoder::new(
-            codec::json::JsonEncoder::new(),
-            Default::default(),
-        );
+        let mut encoder =
+            codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestEncoder::new(
+                codec::json::JsonEncoder::new(),
+                Default::default(),
+            );
         let mut output = vec![0; chunk_size];
         let mut encoded = Vec::new();
         for component in &mut components {

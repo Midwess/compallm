@@ -1,0 +1,17 @@
+[broker]
+listen = "0.0.0.0:7200"
+
+[broker.persistent]
+data_dir = "/home/nonroot/defuse"
+
+[broker.storage]
+url = "s3://defuse/mnt"
+encryption_password = "$DEFUSE_ENCRYPTION_PASSWORD"
+
+[broker.aws]
+endpoint = "$DEFUSE_S3_ENDPOINT"
+default_region = "us-east-1"
+access_key_id = "$AWS_ACCESS_KEY_ID"
+secret_access_key = "$AWS_SECRET_ACCESS_KEY"
+allow_http = "true"
+virtual_hosted_style_request = "false"

@@ -17,22 +17,70 @@ services:
       - "1025:1025"
 
   s3:
-    image: docker.io/rustfs/rustfs:1.0.5
+    image: cosin-rustfs-runtime:1.0.5
+    build:
+      context: ./config
+      dockerfile: compose-runtime.Dockerfile
+      target: rustfs
     environment:
-      RUSTFS_ACCESS_KEY: admin
-      RUSTFS_SECRET_KEY: shhshhshh
+      RUSTFS_ACCESS_KEY: "${S3_ACCESS_KEY:-admin}"
+      RUSTFS_SECRET_KEY: "${S3_SECRET_KEY:-shhshhshh}"
       RUSTFS_CONSOLE_ENABLE: "true"
     ports:
       - "9000:9000"
       - "9002:9001"
     volumes:
       - s3-data:/data
+    networks:
+      default:
+        aliases:
+          - rustfs.localhost
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
       interval: 5s
       timeout: 5s
       retries: 12
 
+  defuse:
+    image: cosin-defuse-runtime:latest
+    build:
+      context: ./config
+      dockerfile: compose-runtime.Dockerfile
+      target: defuse
+    depends_on:
+      s3:
+        condition: service_healthy
+    environment:
+      DEFUSE_S3_ENDPOINT: "${DEFUSE_S3_ENDPOINT:-}"
+      DEFUSE_ENCRYPTION_PASSWORD: "${DEFUSE_ENCRYPTION_PASSWORD:-compallm-local-defuse}"
+      AWS_ACCESS_KEY_ID: "${S3_ACCESS_KEY:-admin}"
+      AWS_SECRET_ACCESS_KEY: "${S3_SECRET_KEY:-shhshhshh}"
+    ports:
+      - "127.0.0.1:7200:7200"
+    volumes:
+      - ./config/defuse.toml:/etc/defuse/compallm.toml:ro
+      - ./scripts/setup-defuse-storage.sh:/setup-defuse-storage.sh:ro
+      - defuse-data:/home/nonroot
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7200/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+
+  defuse-web:
+    image: docker.io/midwesshub/defuse-web:latest
+    depends_on:
+      defuse:
+        condition: service_healthy
+    environment:
+      BROKER_URL: "${DEFUSE_BROKER_URL:-ws://localhost:7200}"
+    ports:
+      - "127.0.0.1:8080:8080"
+
 volumes:
   postgres-data:
   s3-data:
+  defuse-data:
+
+networks:
+  default: {}

@@ -1,5 +1,6 @@
 use super::super::wire::{StopReason, Usage};
 use super::component::Event;
+use super::streamed::StreamedEvent;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::JsonDecodeError;
 use crate::llm::text::component::{
@@ -8,13 +9,7 @@ use crate::llm::text::component::{
     ToolType,
 };
 use crate::llm::text::response::DecodeState;
-use crate::llm::text::response::sse::{
-    decoder::{SseFrameError, SseFramer},
-    json::{
-        EventJson,
-        Rule::{self, Object, Value},
-    },
-};
+use crate::llm::text::response::sse::decoder::{SseFrameError, SseFramer};
 use compallm_serde_rules::borrowed::Text;
 
 #[derive(Debug, thiserror::Error)]
@@ -71,66 +66,12 @@ impl Default for State {
     }
 }
 
-const RULES: &[Rule] = &[
-    Value("type"),
-    Value("index"),
-    Value("usage"),
-    Object("error", &[Value("type"), Value("message")]),
-    Object(
-        "message",
-        &[
-            Value("id"),
-            Value("model"),
-            Value("role"),
-            Value("type"),
-            Value("content"),
-            Value("usage"),
-        ],
-    ),
-    Object(
-        "content_block",
-        &[
-            Value("type"),
-            Value("text"),
-            Value("citations"),
-            Value("id"),
-            Value("name"),
-            Value("input"),
-            Value("thinking"),
-            Value("signature"),
-            Value("data"),
-        ],
-    ),
-    Object(
-        "delta",
-        &[
-            Value("type"),
-            Value("text"),
-            Value("citation"),
-            Value("partial_json"),
-            Value("thinking"),
-            Value("signature"),
-            Value("stop_reason"),
-        ],
-    ),
-];
-
+#[derive(Default)]
 pub struct AnthropicSseResponseDecoder {
     sse: SseFramer,
-    json: EventJson,
+    json: StreamedEvent,
     state: State,
     decode_state: DecodeState,
-}
-
-impl Default for AnthropicSseResponseDecoder {
-    fn default() -> Self {
-        Self {
-            sse: SseFramer::default(),
-            json: EventJson::new(RULES),
-            state: State::default(),
-            decode_state: DecodeState::default(),
-        }
-    }
 }
 
 impl AnthropicSseResponseDecoder {
@@ -175,7 +116,7 @@ impl Decoder for AnthropicSseResponseDecoder {
             } else {
                 self.json.seal()?;
             }
-            let event: Event<'_> = self.json.deserialize(source)?;
+            let event: Event<'_> = self.json.event(source)?;
             let name = self.sse.current(&frame).name;
             if name != Some(event.kind.as_bytes()) {
                 return Err(Self::Error::InvalidEvent(
@@ -187,7 +128,7 @@ impl Decoder for AnthropicSseResponseDecoder {
             }
         };
         let source = (!frame.streamed()).then(|| self.sse.current(&frame).data);
-        let event: Event<'_> = self.json.deserialize(source)?;
+        let event: Event<'_> = self.json.event(source)?;
         let component = self.state.component(event)?;
         self.decode_state.succeeded();
         Ok(DecoderStatus::Component(component))

@@ -165,7 +165,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                 return Ok(DecoderStatus::NeedInput);
             };
             self.streamed.seal().map_err(Self::frame_error)?;
-            let event: Event<'_> = self.streamed.json.deserialize(None)?;
+            let event: Event<'_> = self.streamed.event()?;
             let name = self.sse.current(&frame).name;
             if name.is_some_and(|name| name != event.kind.as_bytes()) {
                 return Err(Self::Error::InvalidEvent(
@@ -313,7 +313,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                 }
             }
         }
-        let event: Event<'_> = self.streamed.json.deserialize(None)?;
+        let event: Event<'_> = self.streamed.event()?;
         let mut usage = None;
         let mut error = None;
         let incomplete = (event.kind == "response.incomplete").then(|| {

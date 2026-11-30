@@ -1,30 +1,40 @@
-use super::component::{MessageOutput, StopOutput};
+use super::component::{MessageOutput, ReasoningOutput, StopOutput};
 use crate::encoder::{Encoder, EncoderStatus};
 use crate::json::{JsonEncoder, JsonToken};
-use crate::llm::text::component::TextRequestComponent;
+use crate::llm::text::component::{ReasoningEffort, TextRequestComponent};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct AnthropicRequestEncoderConfiguration {}
+pub struct AnthropicRequestEncoderConfiguration<'model> {
+    pub model: Option<&'model str>,
+    pub reasoning_effort: Option<ReasoningEffort>,
+}
 
 #[derive(Debug)]
-pub struct AnthropicRequestEncoder {
+pub struct AnthropicRequestEncoder<'model> {
+    model: Option<&'model str>,
     request: TextRequestEncoder<Field>,
     has_model: bool,
     has_messages: bool,
     has_token_limit: bool,
     has_system: bool,
+    reasoning_effort: Option<ReasoningEffort>,
 }
 
-impl AnthropicRequestEncoder {
-    pub fn new(json: JsonEncoder, _configuration: AnthropicRequestEncoderConfiguration) -> Self {
+impl<'model> AnthropicRequestEncoder<'model> {
+    pub fn new(
+        json: JsonEncoder,
+        configuration: AnthropicRequestEncoderConfiguration<'model>,
+    ) -> Self {
         Self {
             request: TextRequestEncoder::new(json, Field::Messages, "messages"),
+            model: configuration.model,
             has_model: false,
             has_messages: false,
             has_token_limit: false,
             has_system: false,
+            reasoning_effort: configuration.reasoning_effort,
         }
     }
 
@@ -81,7 +91,33 @@ impl AnthropicRequestEncoder {
             return Err(RequestEncodeError::Incomplete);
         }
         self.request.start_finalizing();
-        self.request.close(output)
+        let mut written = 0;
+        if let Some(effort) = self.reasoning_effort {
+            let value =
+                ReasoningOutput::try_from(effort).map_err(|_| RequestEncodeError::InvalidState)?;
+            match self
+                .request
+                .encode_value(Some("output_config"), &value, output)?
+            {
+                EncoderStatus::NeedOutput { written } => {
+                    return Ok(EncoderStatus::NeedOutput { written });
+                }
+                EncoderStatus::ComponentFinished { written: count } => {
+                    written = count;
+                    self.reasoning_effort = None;
+                }
+                _ => return Err(RequestEncodeError::InvalidState),
+            }
+        }
+        match self.request.close(&mut output[written..])? {
+            EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
+                written: written + count,
+            }),
+            EncoderStatus::Finished { written: count } => Ok(EncoderStatus::Finished {
+                written: written + count,
+            }),
+            _ => Err(RequestEncodeError::InvalidState),
+        }
     }
 
     pub fn finish(self) -> Result<(), RequestEncodeError> {
@@ -90,7 +126,7 @@ impl AnthropicRequestEncoder {
 }
 
 impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
-    for AnthropicRequestEncoder
+    for AnthropicRequestEncoder<'_>
 {
     type Error = RequestEncodeError;
 
@@ -111,7 +147,11 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             })?;
             if self.request.field().is_none() {
                 match component {
-                    C::Model(value) if self.has_model || value.as_ref().is_empty() => {
+                    C::Model(value)
+                        if self.has_model
+                            || value.as_ref().is_empty()
+                            || self.model == Some("") =>
+                    {
                         self.request.poison();
                         return Err(RequestEncodeError::InvalidState);
                     }
@@ -130,7 +170,9 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         }
 
         let mut token = match component.as_deref() {
-            Some(C::Model(value)) => JsonToken::ValueString(Some("model"), value.as_ref()),
+            Some(C::Model(value)) => {
+                JsonToken::ValueString(Some("model"), self.model.unwrap_or_else(|| value.as_ref()))
+            }
             Some(C::Message(message)) if message.role == Role::System => {
                 if self.has_system || self.request.messages_started() {
                     self.request.poison();
@@ -165,6 +207,11 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
+            Some(C::Reasoning(value)) => {
+                self.reasoning_effort = self.reasoning_effort.or(value.effort);
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(_) => {
                 self.request.poison();
@@ -195,6 +242,7 @@ enum Field {
     MaxTokens,
     Stop,
     Stream,
+    Reasoning,
     Omitted,
 }
 
@@ -210,6 +258,7 @@ impl<S> TryFrom<&TextRequestComponent<S>> for Field {
             C::MaxTokens(_) => Self::MaxTokens,
             C::Stop(_) => Self::Stop,
             C::Stream(_) => Self::Stream,
+            C::Reasoning(_) => Self::Reasoning,
             C::TopP(_) | C::StreamOptions(_) => Self::Omitted,
             _ => return Err(RequestEncodeError::InvalidState),
         })

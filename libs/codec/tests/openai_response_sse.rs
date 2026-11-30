@@ -9,6 +9,36 @@ use codec::llm::text::protocol::openai_response::response::sse::{
 const START: &str = "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_1\",\"model\":\"demo\",\"created_at\":1,\"status\":\"in_progress\"}}\n\n";
 
 #[test]
+fn forwards_original_completion_through_small_output_windows() {
+    let wire = format!(
+        "{START}event: response.completed\r\ndata: {{\"type\":\"response.completed\",\"response\":{{\"output\":[{{\"text\":\"{}\"}}],\"id\":\"resp_1\",\"model\":\"demo\",\"created_at\":1,\"status\":\"completed\"}}}}\r\n\r\n: trailer\r\n",
+        "x".repeat(9 * 1024 * 1024)
+    );
+    let mut decoder = OpenAIResponseSseDecoder::new();
+    let mut output = [0; 1024];
+    let mut offset = 0;
+    let mut completed = false;
+    let mut input = wire.as_bytes();
+    loop {
+        let (status, written) = decoder
+            .next_forwarded(&mut input, true, &mut output)
+            .unwrap();
+        assert_eq!(output[..written], wire.as_bytes()[offset..offset + written]);
+        offset += written;
+        match status {
+            DecoderStatus::Component(
+                codec::llm::text::component::SSETextResponseComponent::Completed { .. },
+            ) => completed = true,
+            DecoderStatus::Finished => break,
+            _ => assert!(written > 0),
+        }
+    }
+    assert!(completed);
+    assert_eq!(offset, wire.len());
+    decoder.finish().unwrap();
+}
+
+#[test]
 fn named_delta_skips_large_unused_fields_before_emitting() {
     const ITEM: &[u8] = b"data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\"}}\n\n";
     let mut decoder = OpenAIResponseSseDecoder::new();

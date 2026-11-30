@@ -77,6 +77,44 @@ impl OpenAIResponseSseDecoder {
             failed: Cell::new(false),
         }
     }
+
+    /// Decode incrementally and copy the original bytes into caller-provided output.
+    ///
+    /// Use this for unchanged Responses-to-Responses forwarding, not with a
+    /// re-encoded stream. Send only the returned byte count. If `NeedInput`
+    /// leaves input unread, retry it with fresh output space before reading more.
+    /// Keep calling through EOF, even after the terminal component: remaining
+    /// bytes are forwarded without parsing. A later decode error cannot retract
+    /// bytes already forwarded. Use a nonempty output slice to make progress.
+    pub fn next_forwarded<'a, 'input: 'a>(
+        &'a mut self,
+        input: &mut &'input [u8],
+        eof: bool,
+        output: &mut [u8],
+    ) -> Result<
+        (DecoderStatus<<Self as Decoder>::Component<'a>>, usize),
+        OpenAIResponseSseDecodeError,
+    > {
+        let (source, remaining) = input.split_at(input.len().min(output.len()));
+        let eof = eof && remaining.is_empty();
+        if self.done && !self.failed.get() {
+            output[..source.len()].copy_from_slice(source);
+            *input = remaining;
+            let status = if eof {
+                DecoderStatus::Finished
+            } else {
+                DecoderStatus::NeedInput
+            };
+            return Ok((status, source.len()));
+        }
+        let mut window = source;
+        let status = self.next(&mut window, eof)?;
+        let written = source.len() - window.len();
+        output[..written].copy_from_slice(&source[..written]);
+        *input = &input[written..];
+        Ok((status, written))
+    }
+
     fn frame_error(error: SseFrameError) -> OpenAIResponseSseDecodeError {
         match error {
             SseFrameError::Json(error) => OpenAIResponseSseDecodeError::Json(error),

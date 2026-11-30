@@ -593,6 +593,7 @@ fn encodes_full_request_across_output_buffer_sizes() {
                 codec::json::JsonEncoder::new(),
                 codec::llm::text::protocol::copenai::request::encoder::CompatibleOpenAIRequestEncoderConfiguration {
                     reasoning_effort: reasoning.effort,
+                    ..Default::default()
                 },
             );
             let mut components = request_components();

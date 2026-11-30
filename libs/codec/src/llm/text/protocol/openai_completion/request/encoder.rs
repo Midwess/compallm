@@ -6,12 +6,14 @@ pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct OpenAICompletionRequestEncoderConfiguration {
+pub struct OpenAICompletionRequestEncoderConfiguration<'model> {
+    pub model: Option<&'model str>,
     pub reasoning_effort: Option<crate::llm::text::component::ReasoningEffort>,
 }
 
 #[derive(Debug)]
-pub struct OpenAICompletionRequestEncoder {
+pub struct OpenAICompletionRequestEncoder<'model> {
+    model: Option<&'model str>,
     request: TextRequestEncoder<Field>,
     has_model: bool,
     stream: bool,
@@ -21,13 +23,14 @@ pub struct OpenAICompletionRequestEncoder {
     reasoning_written: bool,
 }
 
-impl OpenAICompletionRequestEncoder {
+impl<'model> OpenAICompletionRequestEncoder<'model> {
     pub fn new(
         json: JsonEncoder,
-        configuration: OpenAICompletionRequestEncoderConfiguration,
+        configuration: OpenAICompletionRequestEncoderConfiguration<'model>,
     ) -> Self {
         Self {
             request: TextRequestEncoder::new(json, Field::Messages, "messages"),
+            model: configuration.model,
             has_model: false,
             stream: false,
             stream_options: false,
@@ -141,7 +144,7 @@ impl OpenAICompletionRequestEncoder {
 }
 
 impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
-    for OpenAICompletionRequestEncoder
+    for OpenAICompletionRequestEncoder<'_>
 {
     type Error = RequestEncodeError;
 
@@ -160,7 +163,11 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             let field = Field::from(component);
             if self.request.field().is_none() {
                 match component {
-                    C::Model(value) if self.has_model || value.as_ref().is_empty() => {
+                    C::Model(value)
+                        if self.has_model
+                            || value.as_ref().is_empty()
+                            || self.model == Some("") =>
+                    {
                         self.request.poison();
                         return Err(RequestEncodeError::InvalidState);
                     }
@@ -184,7 +191,9 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         }
 
         let mut token = match component.as_deref() {
-            Some(C::Model(value)) => JsonToken::ValueString(Some("model"), value.as_ref()),
+            Some(C::Model(value)) => {
+                JsonToken::ValueString(Some("model"), self.model.unwrap_or_else(|| value.as_ref()))
+            }
             Some(component @ C::Message(_)) => {
                 let result = self.encode_message(component, output);
                 return self.complete_component(result);

@@ -13,8 +13,6 @@ pub struct CompatibleOpenAITextResponseEncoder {
     metadata: bool,
     usage: bool,
     error: bool,
-    finalizing: bool,
-    finished: bool,
 }
 
 impl CompatibleOpenAITextResponseEncoder {
@@ -24,7 +22,7 @@ impl CompatibleOpenAITextResponseEncoder {
 
     fn begin<S>(&mut self, component: &TextResponseComponent<S>) -> Result<(), EncoderError> {
         let field = Field::of(component);
-        if self.finalizing || self.pending.is_some_and(|pending| pending != field) {
+        if self.writer.finalizing() || self.pending.is_some_and(|pending| pending != field) {
             return Err(EncoderError::InvalidState);
         }
         if self.pending.is_some() {
@@ -175,12 +173,8 @@ impl CompatibleOpenAITextResponseEncoder {
         if !self.error && !self.metadata {
             return Err(EncoderError::IncompleteInput);
         }
-        self.finalizing = true;
-        let status = self
-            .writer
-            .finalize((!self.error).then_some("choices"), output)?;
-        self.finished = matches!(status, EncoderStatus::Finished { .. });
-        Ok(status)
+        self.writer
+            .finalize((!self.error).then_some("choices"), output)
     }
 }
 
@@ -204,13 +198,6 @@ impl<S: Serialize + AsRef<str>> Encoder<TextResponseComponent<S>>
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if !self.finished {
-            return Err(if self.writer.failed() {
-                EncoderError::InvalidState
-            } else {
-                EncoderError::IncompleteInput
-            });
-        }
         self.writer.finish()
     }
 }

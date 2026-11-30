@@ -7,9 +7,9 @@ use crate::llm::text::component::{
     ResponseChoice, ResponseError, ResponseMetadata, SSETextResponseComponent, TextDelta,
     ToolCallDelta, ToolType,
 };
+use crate::llm::text::response::DecodeState;
 use crate::llm::text::response::sse::decoder::{SseFrameError, SseFramer};
 use compallm_serde_rules::borrowed::Text;
-use std::cell::Cell;
 
 #[derive(Debug, thiserror::Error)]
 pub enum OpenAIResponseSseDecodeError {
@@ -54,7 +54,7 @@ pub struct OpenAIResponseSseDecoder {
     active: Option<ItemKind>,
     next_index: u32,
     done: bool,
-    failed: Cell<bool>,
+    decode_state: DecodeState,
 }
 
 impl Default for OpenAIResponseSseDecoder {
@@ -74,7 +74,7 @@ impl OpenAIResponseSseDecoder {
             active: None,
             next_index: 0,
             done: false,
-            failed: Cell::new(false),
+            decode_state: DecodeState::default(),
         }
     }
 
@@ -97,7 +97,7 @@ impl OpenAIResponseSseDecoder {
     > {
         let (source, remaining) = input.split_at(input.len().min(output.len()));
         let eof = eof && remaining.is_empty();
-        if self.done && !self.failed.get() {
+        if self.done && !self.decode_state.failed() {
             output[..source.len()].copy_from_slice(source);
             *input = remaining;
             let status = if eof {
@@ -147,12 +147,10 @@ impl Decoder for OpenAIResponseSseDecoder {
         input: &mut &'input [u8],
         eof: bool,
     ) -> Result<DecoderStatus<Self::Component<'a>>, Self::Error> {
-        if self.failed.replace(true) {
-            return Err(Self::Error::InvalidState);
-        }
+        self.decode_state.begin(Self::Error::InvalidState)?;
         loop {
             if self.done {
-                self.failed.set(false);
+                self.decode_state.succeeded();
                 return Ok(DecoderStatus::Finished);
             }
             let Some(frame) = self
@@ -163,7 +161,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                 if eof {
                     return Err(Self::Error::IncompleteStream);
                 }
-                self.failed.set(false);
+                self.decode_state.succeeded();
                 return Ok(DecoderStatus::NeedInput);
             };
             self.streamed.seal().map_err(Self::frame_error)?;
@@ -446,7 +444,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                 Collection::Owned(Vec::new())
             }
         };
-        self.failed.set(false);
+        self.decode_state.succeeded();
         let metadata = ResponseMetadata {
             incomplete,
             id: &self.id,
@@ -466,12 +464,10 @@ impl Decoder for OpenAIResponseSseDecoder {
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if self.failed.get() {
-            Err(Self::Error::InvalidState)
-        } else if !self.done {
-            Err(Self::Error::IncompleteStream)
-        } else {
-            Ok(())
-        }
+        self.decode_state.finish(
+            self.done,
+            Self::Error::InvalidState,
+            Self::Error::IncompleteStream,
+        )
     }
 }

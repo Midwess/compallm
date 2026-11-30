@@ -15,8 +15,6 @@ pub struct AnthropicTextResponseEncoder {
     stop: bool,
     usage: bool,
     error: bool,
-    finalizing: bool,
-    finished: bool,
 }
 
 impl AnthropicTextResponseEncoder {
@@ -29,7 +27,10 @@ impl AnthropicTextResponseEncoder {
         component: &TextResponseComponent<S>,
     ) -> Result<Field, EncoderError> {
         let field = Field::of(component);
-        if self.finalizing || self.error || self.pending.is_some_and(|value| value != field) {
+        if self.writer.finalizing()
+            || self.error
+            || self.pending.is_some_and(|value| value != field)
+        {
             return Err(EncoderError::InvalidState);
         }
         let duplicate = match component {
@@ -246,15 +247,8 @@ impl AnthropicTextResponseEncoder {
         if !self.error && !(self.metadata && (self.choice || self.stop)) {
             return Err(EncoderError::IncompleteInput);
         }
-        if self.finished {
-            return Ok(EncoderStatus::Finished { written: 0 });
-        }
-        self.finalizing = true;
-        let status = self
-            .writer
-            .finalize((!self.error && !self.choice).then_some("content"), output)?;
-        self.finished = matches!(status, EncoderStatus::Finished { .. });
-        Ok(status)
+        self.writer
+            .finalize((!self.error && !self.choice).then_some("content"), output)
     }
 }
 
@@ -276,12 +270,6 @@ impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for AnthropicTextResponseE
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if self.writer.failed() {
-            Err(EncoderError::InvalidState)
-        } else if !self.finished {
-            Err(EncoderError::IncompleteInput)
-        } else {
-            self.writer.finish()
-        }
+        self.writer.finish()
     }
 }

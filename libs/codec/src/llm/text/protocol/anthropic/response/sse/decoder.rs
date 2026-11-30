@@ -7,6 +7,7 @@ use crate::llm::text::component::{
     ResponseChoice, ResponseMetadata, Role, SSETextResponseComponent, TextDelta, ToolCallDelta,
     ToolType,
 };
+use crate::llm::text::response::DecodeState;
 use crate::llm::text::response::sse::{
     decoder::{SseFrameError, SseFramer},
     json::{
@@ -15,7 +16,6 @@ use crate::llm::text::response::sse::{
     },
 };
 use compallm_serde_rules::borrowed::Text;
-use std::cell::Cell;
 
 #[derive(Debug, thiserror::Error)]
 pub enum AnthropicSseResponseDecodeError {
@@ -119,7 +119,7 @@ pub struct AnthropicSseResponseDecoder {
     sse: SseFramer,
     json: EventJson,
     state: State,
-    failed: Cell<bool>,
+    decode_state: DecodeState,
 }
 
 impl Default for AnthropicSseResponseDecoder {
@@ -128,7 +128,7 @@ impl Default for AnthropicSseResponseDecoder {
             sse: SseFramer::default(),
             json: EventJson::new(RULES),
             state: State::default(),
-            failed: Cell::new(false),
+            decode_state: DecodeState::default(),
         }
     }
 }
@@ -148,12 +148,10 @@ impl Decoder for AnthropicSseResponseDecoder {
         input: &mut &'input [u8],
         eof: bool,
     ) -> Result<DecoderStatus<Self::Component<'a>>, Self::Error> {
-        if self.failed.replace(true) {
-            return Err(Self::Error::InvalidState);
-        }
+        self.decode_state.begin(Self::Error::InvalidState)?;
         let frame = loop {
             if self.state.done {
-                self.failed.set(false);
+                self.decode_state.succeeded();
                 return Ok(DecoderStatus::Finished);
             }
             let Some(frame) = self
@@ -168,7 +166,7 @@ impl Decoder for AnthropicSseResponseDecoder {
                 if eof {
                     return Err(Self::Error::IncompleteStream);
                 }
-                self.failed.set(false);
+                self.decode_state.succeeded();
                 return Ok(DecoderStatus::NeedInput);
             };
             let source = (!frame.streamed()).then(|| self.sse.current(&frame).data);
@@ -191,18 +189,16 @@ impl Decoder for AnthropicSseResponseDecoder {
         let source = (!frame.streamed()).then(|| self.sse.current(&frame).data);
         let event: Event<'_> = self.json.deserialize(source)?;
         let component = self.state.component(event)?;
-        self.failed.set(false);
+        self.decode_state.succeeded();
         Ok(DecoderStatus::Component(component))
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if self.failed.get() {
-            Err(Self::Error::InvalidState)
-        } else if !self.state.done {
-            Err(Self::Error::IncompleteStream)
-        } else {
-            Ok(())
-        }
+        self.decode_state.finish(
+            self.state.done,
+            Self::Error::InvalidState,
+            Self::Error::IncompleteStream,
+        )
     }
 }
 

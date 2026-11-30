@@ -3,8 +3,9 @@ use super::component::ChoiceWire;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonToken};
 use crate::llm::text::component::{ResponseMetadata, TextResponseComponent};
+use crate::llm::text::response::DecodeState;
 use crate::llm::text::response::text::decoder::{RetainedText, Step, TextResponseReader};
-use std::{cell::Cell, ops::Range};
+use std::ops::Range;
 
 #[derive(Debug, thiserror::Error)]
 pub enum TextResponseDecodeError {
@@ -90,7 +91,7 @@ pub struct CompatibleOpenAITextResponseDecoder {
     metadata: Metadata,
     choices: bool,
     error: bool,
-    failed: Cell<bool>,
+    decode_state: DecodeState,
 }
 
 impl Default for CompatibleOpenAITextResponseDecoder {
@@ -106,7 +107,7 @@ impl CompatibleOpenAITextResponseDecoder {
             metadata: Metadata::new(),
             choices: false,
             error: false,
-            failed: Cell::new(false),
+            decode_state: DecodeState::default(),
         }
     }
 }
@@ -122,9 +123,7 @@ impl Decoder for CompatibleOpenAITextResponseDecoder {
     ) -> Result<DecoderStatus<Self::Component<'a>>, Self::Error> {
         use MetadataField as F;
         use TextResponseComponent as C;
-        if self.failed.replace(true) {
-            return Err(Self::Error::InvalidState);
-        }
+        self.decode_state.begin(Self::Error::InvalidState)?;
         let component = loop {
             let (step, source) = self.json.advance(input, eof)?;
             if let Step::Value(pending) = step {
@@ -148,11 +147,11 @@ impl Decoder for CompatibleOpenAITextResponseDecoder {
             }
             let token = match step {
                 Step::NeedInput => {
-                    self.failed.set(false);
+                    self.decode_state.succeeded();
                     return Ok(DecoderStatus::NeedInput);
                 }
                 Step::Finished if self.json.closed() => {
-                    self.failed.set(false);
+                    self.decode_state.succeeded();
                     return Ok(DecoderStatus::Finished);
                 }
                 Step::Finished => return Err(Self::Error::IncompleteResponse),
@@ -222,18 +221,16 @@ impl Decoder for CompatibleOpenAITextResponseDecoder {
                 _ => {}
             }
         };
-        self.failed.set(false);
+        self.decode_state.succeeded();
         Ok(DecoderStatus::Component(component))
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if self.failed.get() {
-            return Err(Self::Error::InvalidState);
-        }
-        if !self.json.closed() {
-            return Err(Self::Error::IncompleteResponse);
-        }
-        self.json.finish()?;
-        Ok(())
+        self.decode_state.finish(
+            self.json.closed(),
+            Self::Error::InvalidState,
+            Self::Error::IncompleteResponse,
+        )?;
+        Ok(self.json.finish()?)
     }
 }

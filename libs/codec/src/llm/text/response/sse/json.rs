@@ -1,5 +1,6 @@
 use crate::decoder::DecoderStatus;
 use crate::json::{JsonContainer, JsonDecodeError, JsonDecoder, JsonToken};
+use crate::llm::text::response::skip_nested;
 use serde::{Deserialize, Serialize};
 
 pub(in crate::llm::text) enum Rule {
@@ -101,12 +102,7 @@ impl EventJson {
                 DecoderStatus::Component(()) => {}
             }
             let token = self.json.current(source)?;
-            if self.skip_depth != 0 {
-                match token {
-                    T::ObjectStart(_) | T::ArrayStart(_) => self.skip_depth += 1,
-                    T::ObjectEnd | T::ArrayEnd => self.skip_depth -= 1,
-                    _ => {}
-                }
+            if skip_nested(&mut self.skip_depth, &token) {
                 continue;
             }
             if self.depth == 0 {

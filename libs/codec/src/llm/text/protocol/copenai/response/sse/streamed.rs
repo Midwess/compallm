@@ -6,6 +6,7 @@ use crate::llm::text::component::{
     Collection, ResponseError, ResponseMetadata, ResponseUsage, SSETextResponseComponent,
     StreamChoices, TextDelta,
 };
+use crate::llm::text::response::skip_nested;
 use crate::llm::text::response::{sse::decoder::SseFrameError, text::decoder::RetainedText};
 use std::ops::Range;
 
@@ -211,12 +212,7 @@ impl Chunk {
                 DecoderStatus::Component(()) => {}
             }
             let token = json.current(source)?;
-            if self.skip != 0 {
-                match token {
-                    T::ObjectStart(_) | T::ArrayStart(_) => self.skip += 1,
-                    T::ObjectEnd | T::ArrayEnd => self.skip -= 1,
-                    _ => {}
-                }
+            if skip_nested(&mut self.skip, &token) {
                 continue;
             }
             let field = match token {

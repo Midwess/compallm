@@ -46,12 +46,17 @@ pub(in crate::llm::text) struct TextResponseWriter {
     array: Array,
     started: bool,
     closed: bool,
+    finalizing: bool,
+    finished: bool,
     failed: bool,
 }
 
 impl TextResponseWriter {
     pub(in crate::llm::text) fn failed(&self) -> bool {
         self.failed
+    }
+    pub(in crate::llm::text) fn finalizing(&self) -> bool {
+        self.finalizing
     }
     pub(in crate::llm::text) fn started(&self) -> bool {
         self.started
@@ -145,6 +150,10 @@ impl TextResponseWriter {
         empty_array: Option<&str>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, EncoderError> {
+        if self.finished {
+            return Ok(EncoderStatus::Finished { written: 0 });
+        }
+        self.finalizing = true;
         let mut written = 0;
         if self.array == Array::Missing
             && let Some(key) = empty_array
@@ -165,10 +174,17 @@ impl TextResponseWriter {
         self.json
             .next(None, &mut output[written..])
             .inspect_err(|_| self.failed = true)?;
+        self.finished = true;
         Ok(EncoderStatus::Finished { written })
     }
 
     pub(in crate::llm::text) fn finish(self) -> Result<(), EncoderError> {
+        if self.failed {
+            return Err(EncoderError::InvalidState);
+        }
+        if !self.finished {
+            return Err(EncoderError::IncompleteInput);
+        }
         Ok(self.json.finish()?)
     }
 }

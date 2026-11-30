@@ -3,8 +3,9 @@ use super::component::Block;
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonToken};
 use crate::llm::text::component::{ResponseMetadata, TextResponseComponent};
+use crate::llm::text::response::DecodeState;
 use crate::llm::text::response::text::decoder::{RetainedText, Step, TextResponseReader};
-use std::{cell::Cell, ops::Range};
+use std::ops::Range;
 
 #[derive(Debug, thiserror::Error)]
 pub enum AnthropicTextResponseDecodeError {
@@ -49,7 +50,7 @@ pub struct AnthropicTextResponseDecoder {
     id: Option<Range<usize>>,
     model: Option<Range<usize>>,
     stop_seen: bool,
-    failed: Cell<bool>,
+    decode_state: DecodeState,
 }
 
 impl Default for AnthropicTextResponseDecoder {
@@ -71,7 +72,7 @@ impl AnthropicTextResponseDecoder {
             id: None,
             model: None,
             stop_seen: false,
-            failed: Cell::new(false),
+            decode_state: DecodeState::default(),
         }
     }
 
@@ -103,9 +104,7 @@ impl Decoder for AnthropicTextResponseDecoder {
     ) -> Result<DecoderStatus<Self::Component<'a>>, Self::Error> {
         use JsonToken as T;
         use TextResponseComponent as C;
-        if self.failed.replace(true) {
-            return Err(Self::Error::InvalidState);
-        }
+        self.decode_state.begin(Self::Error::InvalidState)?;
         let (ready, source) = loop {
             if self.metadata_pending {
                 self.metadata_pending = false;
@@ -117,11 +116,11 @@ impl Decoder for AnthropicTextResponseDecoder {
             }
             let token = match step {
                 Step::NeedInput => {
-                    self.failed.set(false);
+                    self.decode_state.succeeded();
                     return Ok(DecoderStatus::NeedInput);
                 }
                 Step::Finished if self.json.closed() => {
-                    self.failed.set(false);
+                    self.decode_state.succeeded();
                     return Ok(DecoderStatus::Finished);
                 }
                 Step::Finished => return Err(Self::Error::IncompleteResponse),
@@ -230,17 +229,16 @@ impl Decoder for AnthropicTextResponseDecoder {
                 native: None,
             },
         };
-        self.failed.set(false);
+        self.decode_state.succeeded();
         Ok(DecoderStatus::Component(component))
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if self.failed.get() {
-            return Err(Self::Error::InvalidState);
-        }
-        if !self.json.closed() || self.metadata_pending {
-            return Err(Self::Error::IncompleteResponse);
-        }
+        self.decode_state.finish(
+            self.json.closed() && !self.metadata_pending,
+            Self::Error::InvalidState,
+            Self::Error::IncompleteResponse,
+        )?;
         Ok(self.json.finish()?)
     }
 }

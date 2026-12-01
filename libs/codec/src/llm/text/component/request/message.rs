@@ -21,7 +21,20 @@ pub enum Content<S = String> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ObjectMessage<S = String> {
-    Text { text: S },
+    Text {
+        text: S,
+    },
+    AnnotatedText {
+        text: S,
+        citations: crate::json::JsonView<S>,
+        format: super::super::response::CitationFormat,
+    },
+    ScoredText {
+        text: S,
+        citations: Option<crate::json::JsonView<S>>,
+        logprobs: crate::json::JsonView<S>,
+        format: super::super::response::CitationFormat,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -98,17 +111,43 @@ impl<S> Content<S> {
         match self {
             Self::Null => Content::Null,
             Self::Text(text) => Content::Text(convert(text)),
-            Self::Object(ObjectMessage::Text { text }) => Content::Object(ObjectMessage::Text {
-                text: convert(text),
-            }),
+            Self::Object(value) => Content::Object(value.map_text(&mut convert)),
             Self::Array(parts) => Content::Array(
                 parts
                     .into_iter()
-                    .map(|ObjectMessage::Text { text }| ObjectMessage::Text {
-                        text: convert(text),
-                    })
+                    .map(|part| part.map_text(&mut convert))
                     .collect(),
             ),
+        }
+    }
+}
+
+impl<S> ObjectMessage<S> {
+    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ObjectMessage<T> {
+        match self {
+            Self::Text { text } => ObjectMessage::Text {
+                text: convert(text),
+            },
+            Self::AnnotatedText {
+                text,
+                citations,
+                format,
+            } => ObjectMessage::AnnotatedText {
+                text: convert(text),
+                citations: citations.map_text(convert),
+                format,
+            },
+            Self::ScoredText {
+                text,
+                citations,
+                logprobs,
+                format,
+            } => ObjectMessage::ScoredText {
+                text: convert(text),
+                citations: citations.map(|value| value.map_text(&mut convert)),
+                logprobs: logprobs.map_text(convert),
+                format,
+            },
         }
     }
 }

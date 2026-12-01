@@ -144,6 +144,31 @@ impl JsonDecoder {
         Self::default()
     }
 
+    pub(super) fn prepare_document(&mut self, source: &[u8]) -> Result<(), JsonDecodeError> {
+        self.reader.reset();
+        self.parse.discard();
+        let mut input = source;
+        if !matches!(
+            self.advance_value(&mut input, true)?,
+            DecoderStatus::Component(())
+        ) {
+            return Err(JsonDecodeError::IncompleteToken);
+        }
+        if !matches!(self.reader.next(&mut input, true)?, DecoderStatus::Finished) {
+            return Err(JsonDecodeError::InvalidToken);
+        }
+        Ok(())
+    }
+
+    pub(super) fn reset_document(&mut self) {
+        self.reader.reset();
+        self.parse.discard();
+        self.current = None;
+        self.current_source = None;
+        self.current_value = None;
+        self.container_start = None;
+    }
+
     pub fn advance_value(
         &mut self,
         input: &mut &[u8],
@@ -248,10 +273,7 @@ impl JsonParser {
         &mut self,
         source: &str,
     ) -> Result<&super::capture::Capture, JsonDecodeError> {
-        self.reader.tokens.reset();
-        self.reader.grammar.reset();
-        self.reader.failed = false;
-        self.reader.key_input = None;
+        self.reader.reset();
         self.parse.discard();
         let mut input = source.as_bytes();
         match Self::capture(&mut self.reader, &mut self.parse, &mut input, true)? {
@@ -324,6 +346,15 @@ impl JsonParser {
                 }
             }
         }
+    }
+}
+
+impl JsonReader {
+    fn reset(&mut self) {
+        self.tokens.reset();
+        self.grammar.reset();
+        self.failed = false;
+        self.key_input = None;
     }
 }
 

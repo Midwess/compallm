@@ -1,8 +1,10 @@
 use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::json::{JsonDecoder, JsonEncoder};
-use codec::llm::text::anthropic::request::{AnthropicRequestDecoder, AnthropicRequestEncoder};
-use codec::llm::text::component::TextRequestComponent;
+use codec::llm::text::component::{ReasoningEffort, TextRequestComponent};
+use codec::llm::text::protocol::anthropic::request::{
+    AnthropicRequestDecoder, AnthropicRequestEncoder, AnthropicRequestEncoderConfiguration,
+};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::cell::Cell;
 
@@ -92,9 +94,15 @@ impl Drop for AllocationMeasurement {
 
 const REQUEST: &[u8] = br#"{"model":"claude-model","system":"Be helpful\nplease","messages":[{"content":"hello \ud83e\udd80","role":"user"},{"role":"assistant","content":"Hi"}],"max_tokens":1024,"stop_sequences":["END","\nSTOP"],"stream":true}"#;
 
-fn translate<const N: usize>() {
+fn translate<const N: usize>(reasoning_effort: Option<ReasoningEffort>) {
     let mut decoder = AnthropicRequestDecoder::new(JsonDecoder::new());
-    let mut encoder = AnthropicRequestEncoder::new(JsonEncoder::new(), Default::default());
+    let mut encoder = AnthropicRequestEncoder::new(
+        JsonEncoder::new(),
+        AnthropicRequestEncoderConfiguration {
+            model: reasoning_effort.map(|_| "target-claude"),
+            reasoning_effort,
+        },
+    );
     let mut encoded = [0; 4096];
     let mut length = 0;
     let mut output = [0; N];
@@ -156,9 +164,14 @@ fn translate<const N: usize>() {
     drop(measurement);
     assert_eq!(allocations.allocations + allocations.reallocations, 0);
     assert_eq!(count, 7);
+    let mut expected: serde_json::Value = serde_json::from_slice(REQUEST).unwrap();
+    if reasoning_effort.is_some() {
+        expected["model"] = serde_json::json!("target-claude");
+        expected["output_config"] = serde_json::json!({"effort": "high"});
+    }
     assert_eq!(
         serde_json::from_slice::<serde_json::Value>(&encoded[..length]).unwrap(),
-        serde_json::from_slice::<serde_json::Value>(REQUEST).unwrap()
+        expected
     );
     println!(
         "{N}-byte buffers: {count} components, {length} output bytes; processing: {allocations:?}"
@@ -167,11 +180,12 @@ fn translate<const N: usize>() {
 
 #[test]
 fn translates_borrowed_requests_without_processing_allocations() {
-    translate::<1>();
-    translate::<16>();
-    translate::<16384>();
-    translate::<32768>();
-    translate::<65536>();
+    translate::<1>(None);
+    translate::<1>(Some(ReasoningEffort::High));
+    translate::<16>(None);
+    translate::<16384>(None);
+    translate::<32768>(None);
+    translate::<65536>(None);
 }
 
 #[test]
@@ -179,10 +193,11 @@ fn borrows_complete_input_and_translates_to_compatible_openai() {
     let source = br#"{"model":"claude","max_tokens":100,"system":"help","messages":[{"role":"user","content":"hello"}]}"#;
     let range = source.as_ptr() as usize..source.as_ptr() as usize + source.len();
     let mut decoder = AnthropicRequestDecoder::new(JsonDecoder::new());
-    let mut encoder = codec::llm::text::copenai::request::CompatibleOpenAIRequestEncoder::new(
-        JsonEncoder::new(),
-        Default::default(),
-    );
+    let mut encoder =
+        codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestEncoder::new(
+            JsonEncoder::new(),
+            Default::default(),
+        );
     let mut input = source.as_slice();
     let mut output = [0; 4096];
     let mut encoded = Vec::new();

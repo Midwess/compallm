@@ -187,6 +187,12 @@ fn take_value<'a>(remaining: &mut &'a str) -> Option<&'a str> {
 }
 
 impl<S> JsonView<S> {
+    pub(super) fn retain_source<T>(self, retain: impl FnOnce(S) -> T) -> JsonView<T> {
+        JsonView {
+            source: retain(self.source),
+            validated: self.validated,
+        }
+    }
     pub(super) fn from_validated(source: S) -> Self {
         Self {
             source,
@@ -237,6 +243,7 @@ impl<'de: 'a, 'a> serde::Deserialize<'de> for JsonView<&'a str> {
 }
 
 pub(super) const JSON_VIEW: &str = "codec::json::view";
+pub(super) const JSON_OBJECT_VIEW: &str = "codec::json::object_view";
 pub(super) const JSON_ARRAY_VIEW: &str = "codec::json::array_view";
 
 struct ArrayVisitor;
@@ -257,7 +264,7 @@ impl<'de> serde::de::Visitor<'de> for ArrayVisitor {
     }
 }
 
-struct ViewVisitor;
+pub(super) struct ViewVisitor;
 impl<'de> serde::de::Visitor<'de> for ViewVisitor {
     type Value = JsonView<&'de str>;
     fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

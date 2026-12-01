@@ -2,7 +2,7 @@ use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::json::{JsonDecoder, JsonEncoder};
 use codec::llm::text::component::TextRequestComponent;
-use codec::llm::text::openai_response::request::{
+use codec::llm::text::protocol::openai_response::request::{
     OpenAIResponseRequestDecoder, OpenAIResponseRequestEncoder,
 };
 #[path = "support/allocation.rs"]
@@ -129,7 +129,7 @@ fn borrows_string_input_as_a_completed_user_message() {
 fn translates_to_other_openai_protocol() {
     let mut decoder = OpenAIResponseRequestDecoder::new(JsonDecoder::new());
     let mut encoder =
-        codec::llm::text::openai_completion::request::OpenAICompletionRequestEncoder::new(
+        codec::llm::text::protocol::openai_completion::request::OpenAICompletionRequestEncoder::new(
             JsonEncoder::new(),
             Default::default(),
         );
@@ -180,7 +180,7 @@ fn translates_to_other_openai_protocol() {
     assert_eq!(value["tools"][0]["function"]["name"], "weather");
     assert_eq!(value["response_format"]["json_schema"]["name"], "answer");
     let mut target =
-        codec::llm::text::openai_completion::request::OpenAICompletionRequestDecoder::new(
+        codec::llm::text::protocol::openai_completion::request::OpenAICompletionRequestDecoder::new(
             JsonDecoder::new(),
         );
     let mut input = encoded.as_slice();

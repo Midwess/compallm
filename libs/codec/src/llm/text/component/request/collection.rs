@@ -24,11 +24,24 @@ impl<T, S> Collection<T, S> {
     pub fn map<U, R>(
         self,
         mut convert: impl FnMut(T) -> U,
-        text: impl FnMut(S) -> R,
+        mut text: impl FnMut(S) -> R,
+    ) -> Collection<U, R> {
+        self.map_with_text(|value, _| convert(value), &mut text)
+    }
+
+    pub(in crate::llm::text::component) fn map_with_text<U, R, F: FnMut(S) -> R>(
+        self,
+        mut convert: impl FnMut(T, &mut F) -> U,
+        text: &mut F,
     ) -> Collection<U, R> {
         match self {
-            Self::Single(value) => Collection::Single(convert(value)),
-            Self::Owned(values) => Collection::Owned(values.into_iter().map(convert).collect()),
+            Self::Single(value) => Collection::Single(convert(value, text)),
+            Self::Owned(values) => Collection::Owned(
+                values
+                    .into_iter()
+                    .map(|value| convert(value, text))
+                    .collect(),
+            ),
             Self::View(view) => Collection::View(view.map_text(text)),
         }
     }

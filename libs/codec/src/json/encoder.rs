@@ -59,6 +59,15 @@ impl JsonEncoder {
         Self::default()
     }
 
+    pub(super) fn reset_document(&mut self) -> Result<(), JsonEncodeError> {
+        if self.failed || self.active || self.serializing || self.depth != 0 || !self.root {
+            return Err(JsonEncodeError::InvalidState);
+        }
+        self.root = false;
+        self.finished = false;
+        Ok(())
+    }
+
     pub fn serialize_next<T: serde::Serialize + ?Sized>(
         &mut self,
         key: Option<&str>,

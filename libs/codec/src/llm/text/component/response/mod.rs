@@ -1,0 +1,136 @@
+pub mod sse;
+pub mod text;
+
+pub use sse::{CitationDelta, SSETextResponseComponent, StreamChoices, TextDelta, ToolCallDelta};
+pub use text::{ResponseMessage, TextResponseComponent};
+
+use crate::json::JsonView;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CitationFormat {
+    Anthropic,
+    OpenAIResponses,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum IncompleteReason<S = String> {
+    OutputLimit,
+    ContentFilter,
+    Other(S),
+    Unspecified,
+}
+
+impl<S> IncompleteReason<S> {
+    fn map_text<T>(self, convert: impl FnOnce(S) -> T) -> IncompleteReason<T> {
+        match self {
+            Self::OutputLimit => IncompleteReason::OutputLimit,
+            Self::ContentFilter => IncompleteReason::ContentFilter,
+            Self::Other(value) => IncompleteReason::Other(convert(value)),
+            Self::Unspecified => IncompleteReason::Unspecified,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResponseMetadata<S = String> {
+    pub id: S,
+    pub created: Option<u64>,
+    pub model: S,
+    pub provider: Option<S>,
+    pub system_fingerprint: Option<S>,
+    pub service_tier: Option<S>,
+    pub incomplete: Option<IncompleteReason<S>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResponseChoice<T, S = String> {
+    pub index: u32,
+    pub output: T,
+    pub finish_reason: Option<S>,
+    pub native_finish_reason: Option<S>,
+    pub logprobs: Option<JsonView<S>>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ResponseUsage<S = String> {
+    pub prompt_tokens: u64,
+    pub completion_tokens: u64,
+    pub total_tokens: u64,
+    pub cost: Option<f64>,
+    pub is_byok: Option<bool>,
+    pub prompt_tokens_details: Option<JsonView<S>>,
+    pub completion_tokens_details: Option<JsonView<S>>,
+    pub cost_details: Option<JsonView<S>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResponseError<S = String> {
+    pub code: u32,
+    pub message: S,
+    pub metadata: Option<JsonView<S>>,
+}
+
+impl<S> ResponseMetadata<S> {
+    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ResponseMetadata<T> {
+        ResponseMetadata {
+            id: convert(self.id),
+            created: self.created,
+            model: convert(self.model),
+            provider: self.provider.map(&mut convert),
+            system_fingerprint: self.system_fingerprint.map(&mut convert),
+            service_tier: self.service_tier.map(&mut convert),
+            incomplete: self.incomplete.map(|reason| reason.map_text(convert)),
+        }
+    }
+}
+
+impl<O, S> ResponseChoice<O, S> {
+    pub(in crate::llm::text) fn map_output<T, R, F: FnMut(S) -> R>(
+        self,
+        map: impl FnOnce(O, &mut F) -> T,
+        convert: &mut F,
+    ) -> ResponseChoice<T, R> {
+        ResponseChoice {
+            index: self.index,
+            output: map(self.output, convert),
+            finish_reason: self.finish_reason.map(&mut *convert),
+            native_finish_reason: self.native_finish_reason.map(&mut *convert),
+            logprobs: self.logprobs.map(|value| value.map_text(convert)),
+        }
+    }
+}
+
+impl<S> ResponseUsage<S> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ResponseUsage<T> {
+        ResponseUsage {
+            prompt_tokens: self.prompt_tokens,
+            completion_tokens: self.completion_tokens,
+            total_tokens: self.total_tokens,
+            cost: self.cost,
+            is_byok: self.is_byok,
+            prompt_tokens_details: self
+                .prompt_tokens_details
+                .map(|value| value.map_text(&mut convert)),
+            completion_tokens_details: self
+                .completion_tokens_details
+                .map(|value| value.map_text(&mut convert)),
+            cost_details: self.cost_details.map(|value| value.map_text(convert)),
+        }
+    }
+}
+
+impl<S> ResponseError<S> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ResponseError<T> {
+        ResponseError {
+            code: self.code,
+            message: convert(self.message),
+            metadata: self.metadata.map(|value| value.map_text(convert)),
+        }
+    }
+}

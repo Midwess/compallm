@@ -1,87 +1,85 @@
-pub mod processor;
-pub mod resources;
-pub mod stage;
-
-use crate::{
-    connection::Connection,
-    stage::{IntoProcessors, Stage, StageLabel},
-};
+use crate::connection::{BufferPool, Connection};
 use compallm_core::model::Model;
-use std::{io, sync::Arc};
-use tokio::{
-    net::TcpStream,
-    task::{JoinError, JoinSet},
-};
+use file_temp::Pool;
+use futures_channel::oneshot;
+use futures_util::{StreamExt, stream::FuturesUnordered};
+use sec::tasks::uring_pool::{TypedUringPool, TypedUringPoolHandle, UringPoolBuilder};
+use std::{future::Future, io, net::TcpStream, sync::Arc};
 
-/// A caller-selected Core model and the handles of its connection tasks.
-/// Dropping Router aborts tracked tasks. Consumers own admission limits.
-pub struct Router {
-    model: Arc<Model>,
-    connections: JoinSet<io::Result<()>>,
-    app: sec::App,
+thread_local! {
+    static BUFFERS: BufferPool = BufferPool::default();
 }
 
-impl Router {
-    pub fn new(model: Model) -> Self {
+struct ConnectionJob<C> {
+    model: Arc<Model>,
+    stream: TcpStream,
+    context: C,
+}
+
+/// App-owned ring workers that share one bounded connection queue.
+pub struct ConnectionPool<C = ()> {
+    pool: TypedUringPool<ConnectionJob<C>, io::Result<()>>,
+}
+
+impl<C: Send + 'static> ConnectionPool<C> {
+    pub fn new<F, Fut>(builder: UringPoolBuilder, handler: F) -> io::Result<Self>
+    where
+        F: Fn(Connection, C) -> Fut + Clone + Send + 'static,
+        Fut: Future<Output = io::Result<()>> + 'static,
+    {
+        let files = Pool::default();
+        let pool = builder.build_typed(move |job: ConnectionJob<C>| {
+            let connection = BUFFERS.with(|buffers| {
+                Connection::new(job.model, job.stream, Some(files.clone()), buffers)
+            });
+            let result = connection.map(|connection| handler(connection, job.context));
+            async { result?.await }
+        })?;
+        Ok(Self { pool })
+    }
+}
+
+pub struct Router<C = ()> {
+    model: Arc<Model>,
+    connections: FuturesUnordered<oneshot::Receiver<io::Result<()>>>,
+    pool: TypedUringPoolHandle<ConnectionJob<C>, io::Result<()>>,
+}
+
+impl<C> Router<C> {
+    pub fn new(model: Model, pool: &ConnectionPool<C>) -> Self {
         Self {
             model: Arc::new(model),
-            connections: JoinSet::new(),
-            app: sec::App::new(),
+            connections: FuturesUnordered::new(),
+            pool: pool.pool.handle(),
         }
-    }
-
-    /// Register prototypes instantiated independently for every new connection.
-    pub fn add_processors<M, C>(&mut self, label: impl StageLabel, processors: C)
-    where
-        C: IntoProcessors<M> + Clone + Send + Sync + 'static,
-    {
-        self.app.add_processors(label, processors);
-    }
-
-    /// Build connection-local processors, including non-Clone structs, through a factory.
-    pub fn configure_stage(
-        &mut self,
-        label: impl StageLabel,
-        configure: impl Fn(&mut Stage) + Send + Sync + 'static,
-    ) {
-        self.app.configure_stage(label, configure);
-    }
-
-    pub fn add_plugins<M>(&mut self, plugins: impl sec::plugin::Plugins<M>) {
-        self.app.add_plugins(plugins);
-    }
-
-    pub fn insert_shared_resource<T: Send + Sync + 'static>(&mut self, resource: Arc<T>) {
-        self.app.insert_shared_resource(resource);
-    }
-
-    pub fn set_max_parallelism(&mut self, limit: std::num::NonZeroUsize) {
-        self.app.set_max_parallelism(limit);
     }
 
     pub fn model(&self) -> &Model {
         &self.model
     }
 
-    /// Admit a supplied stream and spawn its run future on the active Tokio runtime.
-    pub fn on_connection(&mut self, stream: TcpStream) -> io::Result<()> {
-        let connection = Connection {
-            model: Arc::clone(&self.model),
-            peer_addr: stream.peer_addr()?,
-            stream,
-            execution: self.app.execution(),
-        };
-        self.connections.spawn(connection.run());
+    /// Waits for admission queue capacity and hands the socket to a ring worker.
+    pub async fn on_connection(&mut self, stream: TcpStream, context: C) -> io::Result<()> {
+        let result = self
+            .pool
+            .dispatch(ConnectionJob {
+                model: Arc::clone(&self.model),
+                stream,
+                context,
+            })
+            .await?;
+        self.connections.push(result);
         Ok(())
     }
 
-    /// Includes completed connections whose task results have not been reaped.
     pub fn pending_connections(&self) -> usize {
         self.connections.len()
     }
 
-    /// Reap one task, preserving both task and connection I/O failures.
-    pub async fn join_next(&mut self) -> Option<Result<io::Result<()>, JoinError>> {
-        self.connections.join_next().await
+    pub async fn join_next(&mut self) -> Option<io::Result<()>> {
+        self.connections.next().await.map(|result| {
+            result
+                .unwrap_or_else(|_| Err(io::Error::other("connection task ended without a result")))
+        })
     }
 }

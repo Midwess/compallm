@@ -1,26 +1,68 @@
-//! Small, protocol-independent execution: typed resources, processors, stages, and plugins.
-#![forbid(unsafe_code)]
-pub mod access;
-pub mod app;
-pub mod async_processor;
-pub mod context_writer;
-pub mod execution;
-pub mod plugin;
-pub mod processor;
-pub mod resources;
-pub mod stage;
+//! Execution runtimes, worker pools, and component declarations for SEC.
 
-pub use app::App;
-pub use execution::Execution;
-pub use plugin::Plugin;
+extern crate self as sec;
 
-pub mod prelude {
-    pub use crate::{
-        App, Execution, Plugin,
-        access::Access,
-        async_processor::async_processor,
-        processor::{IntoProcessor, Processor},
-        resources::{ContextWriter, Local, Owned, Res, ResMut, Resources, Shared},
-        stage::{IntoProcessors, Stage, StageLabel},
+pub mod entity;
+pub mod orchestrator;
+pub mod tasks;
+
+pub use orchestrator::{
+    AsyncComponent, Bundle, ComponentDeclaration, ComponentSet, Components, EventDeclarations,
+    EventHandlers, Mut, Orchestrator, OrderedEvents, Parallel, Read, Res, World,
+};
+/// Enables `yield_event!(event)` in an async handler registered with `orchestrator!`.
+///
+/// ```
+/// use sec::{Orchestrator, orchestrator, stream_events};
+/// use std::io;
+///
+/// #[derive(PartialEq)]
+/// enum Event {
+///     Start,
+///     Ready,
+/// }
+///
+/// #[stream_events]
+/// async fn start() -> io::Result<()> {
+///     yield_event!(Event::Ready);
+///     Ok(())
+/// }
+///
+/// let _schedule = Orchestrator::new(orchestrator! {
+///     on Event::Start { async start; }
+/// })?;
+/// # Ok::<_, io::Error>(())
+/// ```
+pub use sec_stream_events::stream_events;
+#[cfg(target_os = "linux")]
+pub use tasks::uring_task;
+pub use tasks::{Task, task_pool, thread_pool};
+
+#[doc(hidden)]
+pub mod __private {
+    pub use crate::orchestrator::StreamEmitter;
+}
+
+// Keep the existing syntax and matcher rules when adding features or refactoring.
+// Change them or add a rule only when the user explicitly requests a macro syntax change.
+/// Declares which components respond to each event.
+#[macro_export]
+macro_rules! orchestrator {
+    (on $event:path { $($handlers:tt)+ } $($rest:tt)*) => {
+        (
+            $crate::EventHandlers::new($event, $crate::orchestrator!(@handlers $($handlers)+)),
+            $crate::orchestrator!($($rest)*),
+        )
+    };
+    () => { () };
+    (@handlers) => { () };
+    (@handlers async $handler:path; $($rest:tt)*) => {
+        ($crate::AsyncComponent::new($handler), $crate::orchestrator!(@handlers $($rest)*))
+    };
+    (@handlers parallel { $($handlers:tt)+ } $($rest:tt)*) => {
+        (
+            $crate::Parallel::new($crate::orchestrator!(@handlers $($handlers)+)),
+            $crate::orchestrator!(@handlers $($rest)*),
+        )
     };
 }

@@ -19,8 +19,8 @@ tower = { workspace = true, features = ["util"] }
 thiserror = { workspace = true, features = ["std"] }
 tracing = { workspace = true, features = ["std"] }
 rayon.workspace = true
-sec.workspace = true
 router = { path = "../router" }
+sec = { path = "../sec" }
 validify.workspace = true
 anyhow = { workspace = true, features = ["std"] }
 async-trait.workspace = true
@@ -53,3 +53,6 @@ webauthn-authenticator-rs = { version = "0.5.5", features = ["softpasskey"] }
 webauthn-rs-core.workspace = true
 
 futures-util = { workspace = true, features = ["std"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+midwess-uring.workspace = true

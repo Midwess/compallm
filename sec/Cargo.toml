@@ -3,12 +3,42 @@ name = "sec"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Typed resources, processors, plugins, and manually triggered execution stages"
 publish = false
 
 [dependencies]
-hecs = { version = "0.11.2", default-features = false, features = ["std"] }
-tokio = { workspace = true, features = ["rt", "sync"] }
+async-channel.workspace = true
+async-executor = "1"
+bumpalo = { version = "3", features = ["boxed"] }
+compallm-utils = { workspace = true, features = ["rayon"] }
+futures-lite = "2"
+futures-buffered = "0.2.14"
+rayon.workspace = true
+smallvec = { version = "1", features = ["union"] }
+pin-project-lite = "0.2"
+sec-stream-events = { path = "stream-events" }
+scoped-tls = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+futures-channel = "0.3"
+futures-util = { workspace = true, features = ["std"] }
+midwess-uring.workspace = true
+reusable-box-future = "0.2"
 
 [lints]
 workspace = true
+
+[[bench]]
+name = "uring_admission"
+harness = false
+
+[[bench]]
+name = "orchestrator"
+harness = false
+
+[[bench]]
+name = "handler_polling"
+harness = false
+
+[[bench]]
+name = "orchestrator_polling"
+harness = false

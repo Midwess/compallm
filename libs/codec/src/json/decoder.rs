@@ -122,7 +122,7 @@ impl JsonDecoder {
         if array {
             self.parse.active = true;
             self.parse.push(Event::ArrayStart(None), 1, &[], 0)?;
-            self.parse.buffer(b"[");
+            self.parse.seed_container(b'[');
         }
         Ok(())
     }
@@ -135,7 +135,7 @@ impl JsonDecoder {
         if !array {
             self.parse.active = true;
             self.parse.push(Event::ObjectStart(None), 1, &[], 0)?;
-            self.parse.buffer(b"{");
+            self.parse.seed_container(b'{');
         }
         Ok(())
     }
@@ -252,7 +252,18 @@ impl JsonDecoder {
         self.current = None;
         self.current_source = None;
         self.current_value = None;
-        JsonParser::capture(&mut self.reader, &mut self.parse, input, eof)
+        JsonParser::capture(&mut self.reader, &mut self.parse, input, eof, false)
+    }
+
+    pub(super) fn capture_opened_object(
+        &mut self,
+        input: &mut &[u8],
+        eof: bool,
+    ) -> Result<DecoderStatus<std::ops::Range<usize>>, JsonDecodeError> {
+        if !input.starts_with(b"{") || !self.parse.unseed_object() {
+            return Err(JsonDecodeError::InvalidState);
+        }
+        JsonParser::capture(&mut self.reader, &mut self.parse, input, eof, true)
     }
 
     pub(super) fn validate_value(source: &str) -> Result<(), JsonDecodeError> {
@@ -276,7 +287,7 @@ impl JsonParser {
         self.reader.reset();
         self.parse.discard();
         let mut input = source.as_bytes();
-        match Self::capture(&mut self.reader, &mut self.parse, &mut input, true)? {
+        match Self::capture(&mut self.reader, &mut self.parse, &mut input, true, false)? {
             DecoderStatus::Component(_) => {}
             _ => return Err(JsonDecodeError::IncompleteToken),
         }
@@ -291,6 +302,7 @@ impl JsonParser {
         parse: &mut ParseState,
         input: &mut &[u8],
         eof: bool,
+        opened_object: bool,
     ) -> Result<DecoderStatus<std::ops::Range<usize>>, JsonDecodeError> {
         if reader.failed {
             return Err(JsonDecodeError::InvalidState);
@@ -317,6 +329,9 @@ impl JsonParser {
         }
         let start = original_length - input.len();
         let source = *input;
+        if opened_object {
+            *input = &source[1..];
+        }
         loop {
             match reader.next(input, eof)? {
                 DecoderStatus::Component(token) => {

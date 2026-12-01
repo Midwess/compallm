@@ -21,6 +21,14 @@ pub(in crate::llm::text) struct TextResponseReader<F> {
 }
 
 impl<F: Copy> TextResponseReader<F> {
+    pub(in crate::llm::text) fn reset(&mut self) {
+        self.json.reset_document();
+        self.pending = None;
+        self.skip_depth = 0;
+        self.started = false;
+        self.closed = false;
+    }
+
     pub(in crate::llm::text) fn new() -> Self {
         Self {
             json: JsonContainer::new(JsonDecoder::new()),

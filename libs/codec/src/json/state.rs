@@ -61,7 +61,21 @@ impl ParseState {
     }
 
     pub(super) fn buffer(&mut self, bytes: &[u8]) {
+        #[cfg(feature = "copy-profile")]
+        super::copy_profile::record(bytes.len());
         self.bytes.extend_from_slice(bytes);
+    }
+
+    pub(super) fn seed_container(&mut self, delimiter: u8) {
+        self.bytes.push(delimiter);
+    }
+
+    pub(super) fn unseed_object(&mut self) -> bool {
+        if !self.active || self.bytes != b"{" {
+            return false;
+        }
+        self.bytes.clear();
+        true
     }
 
     /// Discards a capture that ended without a value.

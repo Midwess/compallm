@@ -1,6 +1,9 @@
 mod capture;
 pub mod component;
 mod container;
+#[cfg(feature = "copy-profile")]
+#[doc(hidden)]
+pub mod copy_profile;
 mod decoder;
 mod encoder;
 mod error;

@@ -11,6 +11,9 @@ path = "src/mod.rs"
 [lints]
 workspace = true
 
+[features]
+copy-profile = []
+
 [dependencies]
 compallm-serde-rules.workspace = true
 serde = { workspace = true, features = ["derive", "std"] }

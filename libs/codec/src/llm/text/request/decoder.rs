@@ -39,6 +39,39 @@ pub(in crate::llm::text) struct TextRequestDecoder<F> {
 }
 
 impl<F: Copy> TextRequestDecoder<F> {
+    pub(in crate::llm::text) fn advance_opened_object<'input>(
+        &mut self,
+        input: &mut &'input [u8],
+        previous_source: &'input [u8],
+        eof: bool,
+    ) -> Result<Option<&'input [u8]>, DecoderError> {
+        if !matches!(
+            self.pending,
+            Some(Pending {
+                mode: CaptureMode::Value,
+                ..
+            })
+        ) {
+            return Err(DecoderError::InvalidState);
+        }
+        let opening = previous_source
+            .len()
+            .checked_sub(input.len() + 1)
+            .ok_or(DecoderError::InvalidState)?;
+        let source = &previous_source[opening..];
+        let mut value = source;
+        let status = self.json.advance_opened_object(&mut value, eof)?;
+        *input = value;
+        match status {
+            DecoderStatus::Component(()) => {
+                self.pending = None;
+                Ok(Some(source))
+            }
+            DecoderStatus::NeedInput => Ok(None),
+            DecoderStatus::Finished => Err(DecoderError::IncompleteInput),
+        }
+    }
+
     pub(in crate::llm::text) fn new(json: JsonDecoder) -> Self {
         Self {
             json: JsonContainer::new(json),

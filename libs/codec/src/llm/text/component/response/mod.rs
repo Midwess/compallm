@@ -71,7 +71,10 @@ pub struct ResponseError<S = String> {
 }
 
 impl<S> ResponseMetadata<S> {
-    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ResponseMetadata<T> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ResponseMetadata<T> {
         ResponseMetadata {
             id: convert(self.id),
             created: self.created,

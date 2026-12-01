@@ -383,6 +383,8 @@ impl std::io::Write for SerializeOutput<'_> {
         let count = bytes.len().min(self.output.len() - self.written);
         self.output[self.written..self.written + count].copy_from_slice(&bytes[..count]);
         self.written += count;
+        #[cfg(feature = "copy-profile")]
+        super::copy_profile::record_staged_output(bytes.len() - count);
         self.overflow.extend_from_slice(&bytes[count..]);
         Ok(bytes.len())
     }

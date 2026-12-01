@@ -31,7 +31,7 @@ impl JsonContainer {
         self.reset_document();
         self.decoder.prepare_document(source)
     }
-    pub(super) fn reset_document(&mut self) {
+    pub(crate) fn reset_document(&mut self) {
         self.decoder.reset_document();
         self.frames[0] = Frame::default();
         self.depth = 0;
@@ -114,6 +114,32 @@ impl JsonContainer {
             }
             DecoderStatus::NeedInput => Ok(DecoderStatus::NeedInput),
             DecoderStatus::Finished => Ok(DecoderStatus::Finished),
+        }
+    }
+
+    pub(crate) fn advance_opened_object(
+        &mut self,
+        input: &mut &[u8],
+        eof: bool,
+    ) -> Result<DecoderStatus<()>, JsonDecodeError> {
+        if self.failed || self.depth == 0 || self.frames[self.depth].complete {
+            return Err(JsonDecodeError::InvalidState);
+        }
+        let source = *input;
+        match self
+            .decoder
+            .capture_opened_object(input, eof)
+            .inspect_err(|_| self.failed = true)?
+        {
+            DecoderStatus::Component(range) => {
+                let frame = &mut self.frames[self.depth];
+                frame.has_value = true;
+                frame.complete = true;
+                self.decoder.set_current_value(source, range);
+                Ok(DecoderStatus::Component(()))
+            }
+            DecoderStatus::NeedInput => Ok(DecoderStatus::NeedInput),
+            DecoderStatus::Finished => Err(JsonDecodeError::InvalidState),
         }
     }
 

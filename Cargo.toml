@@ -1,5 +1,5 @@
 [workspace]
-members = ["geolocation", "libs/db-context", "libs/query-derive", "libs/query", "libs/validation-derive", "api", "libs/core", "libs/postgres", "libs/utils", "libs/mailing", "libs/codec", "libs/serde-rules", "libs/storage", "test", "router", "sec"]
+members = ["geolocation", "libs/db-context", "libs/query-derive", "libs/query", "libs/validation-derive", "api", "libs/core", "libs/postgres", "libs/utils", "libs/mailing", "libs/codec", "libs/serde-rules", "libs/storage", "libs/file-temp", "test", "router", "sec", "sec/stream-events"]
 resolver = "3"
 
 [workspace.package]
@@ -26,7 +26,6 @@ juniper_axum = { version = "0.4.0", default-features = false }
 cookie = { version = "0.18", default-features = false }
 tower = { version = "0.5", default-features = false }
 tower-http = { version = "0.6", default-features = false }
-sec = { path = "sec" }
 validify = { version = "2", default-features = false }
 futures-util = { version = "0.3", default-features = false }
 compallm-core = { path = "libs/core", default-features = false }
@@ -65,6 +64,7 @@ heck = { version = "0.5", default-features = false }
 pluralizer = { version = "0.5", default-features = false }
 syn = { version = "2", default-features = false }
 tempfile = { version = "3", default-features = false }
+midwess-uring = { git = "https://github.com/Midwess/io-uring.git", rev = "d3ccbeea173065a3f4bdae509063b6fee740318f" }
 minijinja = { version = "3.1", default-features = false }
 cedar-policy = { version = "4" }
 rayon = { version = "1" }

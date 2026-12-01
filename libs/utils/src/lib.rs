@@ -2,6 +2,8 @@
 
 pub mod email;
 pub mod input;
+#[cfg(feature = "rayon")]
+pub mod rayon_ext;
 pub mod text;
 pub mod time;
 

@@ -1,0 +1,162 @@
+use futures_lite::future::{block_on, yield_now};
+use sec::{Components, Mut, Orchestrator, World, orchestrator};
+use std::{
+    alloc::{GlobalAlloc, Layout, System},
+    io,
+    sync::atomic::{AtomicUsize, Ordering},
+    time::Instant,
+};
+
+struct CountingAllocator;
+static ALLOCATIONS: AtomicUsize = AtomicUsize::new(0);
+
+#[global_allocator]
+static ALLOCATOR: CountingAllocator = CountingAllocator;
+
+unsafe impl GlobalAlloc for CountingAllocator {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        ALLOCATIONS.fetch_add(1, Ordering::Relaxed);
+        // SAFETY: The allocation request is forwarded unchanged to the system allocator.
+        unsafe { System.alloc(layout) }
+    }
+
+    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+        // SAFETY: This pointer and layout came from the same system allocator.
+        unsafe { System.dealloc(ptr, layout) }
+    }
+}
+
+#[derive(PartialEq)]
+enum Event {
+    Ready,
+    FollowUp,
+}
+
+struct Body(usize);
+struct Route(usize);
+
+async fn read_body(body: Mut<'_, Body>) -> io::Result<()> {
+    yield_now().await;
+    finish_read(body).await
+}
+
+async fn finish_read(mut body: Mut<'_, Body>) -> io::Result<()> {
+    body.0 += 1;
+    Ok(())
+}
+
+async fn select_route(mut route: Mut<'_, Route>) -> io::Result<()> {
+    route.0 += 1;
+    Ok(())
+}
+
+async fn return_event(body: Mut<'_, Body>) -> io::Result<Option<Event>> {
+    read_body(body).await?;
+    Ok(Some(Event::FollowUp))
+}
+
+#[sec::stream_events]
+async fn emit_during_io(body: Mut<'_, Body>) -> io::Result<()> {
+    yield_event!(Event::FollowUp);
+    finish_read(body).await
+}
+
+const BURST: usize = 8;
+
+#[sec::stream_events]
+async fn emit_burst(mut body: Mut<'_, Body>) -> io::Result<()> {
+    for _ in 0..BURST {
+        yield_event!(Event::FollowUp);
+    }
+    body.0 += 1;
+    Ok(())
+}
+
+fn main() -> io::Result<()> {
+    let ordered = Orchestrator::new(orchestrator! {
+        on Event::Ready {
+            async read_body;
+            async select_route;
+        }
+    })?;
+    let parallel = Orchestrator::new(orchestrator! {
+        on Event::Ready {
+            parallel {
+                async read_body;
+                async select_route;
+            }
+        }
+    })?;
+    let completion = Orchestrator::new(orchestrator! {
+        on Event::Ready { async return_event; }
+        on Event::FollowUp { async select_route; }
+    })?;
+    let mid_handler = Orchestrator::new(orchestrator! {
+        on Event::Ready { async emit_during_io; }
+        on Event::FollowUp { async select_route; }
+    })?;
+    let burst = Orchestrator::new(orchestrator! {
+        on Event::Ready { async emit_burst; }
+        on Event::FollowUp { async select_route; }
+    })?;
+    let world = World::default();
+    let separate = make_components(false);
+    let packed = make_components(true);
+    println!("state construction: {separate} separate vs {packed} packed allocations");
+    for (name, schedule, routes) in [
+        ("ordered", ordered, 1),
+        ("parallel", parallel, 1),
+        ("completion", completion, 1),
+        ("mid-handler", mid_handler, 1),
+        ("burst of eight", burst, BURST),
+    ] {
+        let mut components = Components::default();
+        components.insert_bundle((Body(0), Route(0)));
+        let mut samples = [(0.0_f64, 0_usize); 5];
+        for (time, allocations) in &mut samples {
+            let old_body = components.read::<Body>()?.0;
+            let old_routes = components.read::<Route>()?.0;
+            (*time, *allocations) = block_on(async {
+                const EVENTS: usize = 100_000;
+                schedule
+                    .dispatch(&Event::Ready, &mut components, &world)
+                    .await?;
+                let start = Instant::now();
+                let before = ALLOCATIONS.load(Ordering::Relaxed);
+                for _ in 0..EVENTS {
+                    schedule
+                        .dispatch(&Event::Ready, &mut components, &world)
+                        .await?;
+                }
+                let allocations = ALLOCATIONS.load(Ordering::Relaxed) - before;
+                let time = start.elapsed().as_secs_f64() * 1e9 / EVENTS as f64;
+                assert_eq!(components.read::<Body>()?.0 - old_body, EVENTS + 1);
+                assert_eq!(
+                    components.read::<Route>()?.0 - old_routes,
+                    (EVENTS + 1) * routes
+                );
+                Ok::<_, io::Error>((time, allocations))
+            })?;
+        }
+        samples.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+        let (time, allocations) = samples[2];
+        println!(
+            "{name}: {time:.0} ns/event, {:.4} allocations/event",
+            allocations as f64 / 100_000.0
+        );
+    }
+    Ok(())
+}
+
+fn make_components(packed: bool) -> usize {
+    let before = ALLOCATIONS.load(Ordering::Relaxed);
+    let mut components = Components::default();
+    if packed {
+        components.insert_bundle((Body(0), Route(0)));
+    } else {
+        components.insert(Body(0));
+        components.insert(Route(0));
+    }
+    std::hint::black_box(&components);
+    ALLOCATIONS.load(Ordering::Relaxed) - before
+}

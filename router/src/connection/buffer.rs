@@ -1,0 +1,56 @@
+use std::{cell::RefCell, mem, rc::Rc};
+
+pub(super) const BUFFER_BYTES: usize = 128 * 1024;
+const MAX_IDLE_BUFFERS: usize = 16;
+
+#[derive(Clone, Default)]
+pub(crate) struct BufferPool(Rc<RefCell<Vec<Vec<u8>>>>);
+
+impl BufferPool {
+    pub(super) fn acquire(&self) -> Buffer {
+        Buffer {
+            bytes: Vec::new(),
+            pool: self.clone(),
+        }
+    }
+}
+
+pub(super) struct Buffer {
+    pub(super) bytes: Vec<u8>,
+    pool: BufferPool,
+}
+
+impl Buffer {
+    pub(super) fn extend(&mut self, bytes: &[u8]) {
+        self.take_idle();
+        if self.bytes.capacity() == 0 {
+            self.bytes.reserve_exact(BUFFER_BYTES.max(bytes.len()));
+        }
+        self.bytes.extend_from_slice(bytes);
+    }
+
+    pub(super) fn resize(&mut self, len: usize) {
+        self.take_idle();
+        self.bytes.resize(len, 0);
+    }
+
+    fn take_idle(&mut self) {
+        if self.bytes.capacity() == 0
+            && let Some(bytes) = self.pool.0.borrow_mut().pop()
+        {
+            self.bytes = bytes;
+        }
+    }
+}
+
+impl Drop for Buffer {
+    fn drop(&mut self) {
+        if (1..=2 * BUFFER_BYTES).contains(&self.bytes.capacity()) {
+            let mut idle = self.pool.0.borrow_mut();
+            if idle.len() < MAX_IDLE_BUFFERS {
+                self.bytes.clear();
+                idle.push(mem::take(&mut self.bytes));
+            }
+        }
+    }
+}

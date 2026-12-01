@@ -6,14 +6,17 @@ license.workspace = true
 publish = false
 
 [dependencies]
-sec.workspace = true
+async-io = "2"
+futures-util = { workspace = true, features = ["io", "std"] }
 httparse = "1"
+memchr = "2"
 compallm-core.workspace = true
-tokio = { workspace = true, features = ["net", "rt", "io-util", "macros"] }
-bytes = "1.12.1"
-
-[dev-dependencies]
-tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal"] }
+file-temp = { path = "../libs/file-temp" }
+futures-io.workspace = true
+futures-channel = "0.3"
+reusable-box-future = "0.2"
+sec = { path = "../sec" }
+smallvec = "1"
 
 [lints]
 workspace = true

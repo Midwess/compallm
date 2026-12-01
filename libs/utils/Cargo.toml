@@ -9,7 +9,12 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+rayon = ["dep:async-task", "dep:rayon"]
+
 [dependencies]
+async-task = { version = "4", optional = true }
+rayon = { workspace = true, optional = true }
 serde_json.workspace = true
 email_address.workspace = true
 regex = "1"

@@ -73,7 +73,7 @@ impl<J: Send + 'static> Pool<J> {
         count: usize,
         queue_capacity: usize,
         max_in_flight: usize,
-        start_worker: impl FnOnce() -> Start + Clone + Send + 'static,
+        start_worker: impl FnOnce() -> io::Result<Start> + Clone + Send + 'static,
     ) -> io::Result<Self>
     where
         Start: Fn(J, Option<LocalJob>) -> LocalJob,
@@ -91,19 +91,23 @@ impl<J: Send + 'static> Pool<J> {
             let (started, ready) = mpsc::sync_channel(1);
             let worker = thread::Builder::new()
                 .name(format!("SEC ring ({index})"))
-                .spawn(move || {
-                    match UringRuntime::new().and_then(|runtime| {
-                        let worker = Worker::new(max_in_flight)?;
-                        Ok((runtime, worker))
-                    }) {
-                        Ok((mut runtime, worker)) => {
-                            if started.send(Ok(())).is_ok() {
-                                runtime.block_on(worker.run(jobs, &shutdown, start_worker()));
+                .spawn(move || match UringRuntime::new() {
+                    Ok(mut runtime) => runtime.block_on(async move {
+                        let worker = Worker::new(max_in_flight)
+                            .and_then(|worker| Ok((worker, start_worker()?)));
+                        match worker {
+                            Ok((worker, start)) => {
+                                if started.send(Ok(())).is_ok() {
+                                    worker.run(jobs, &shutdown, start).await;
+                                }
+                            }
+                            Err(error) => {
+                                let _ = started.send(Err(error));
                             }
                         }
-                        Err(error) => {
-                            let _ = started.send(Err(error));
-                        }
+                    }),
+                    Err(error) => {
+                        let _ = started.send(Err(error));
                     }
                 })?;
             pool.workers.push(worker);

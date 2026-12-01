@@ -6,9 +6,12 @@ export const progressTiming = {
   ceiling: 0.99,
   tail: 30000,
   finish: 640,
-  settle: 80,
+  catchUp: 320,
+  settle: 120,
   fade: 240,
 } as const
+
+export const highlightFadeFraction = 0.15
 
 export type ProgressPhase = 'idle' | 'loading' | 'finishing'
 export interface ProgressSnapshot {
@@ -62,17 +65,22 @@ export class ProgressMotion {
     return knee + ((Math.max(progressTiming.ceiling, (1 + knee) / 2) - knee) * tail) / (tail + progressTiming.tail)
   }
 
+  highlightValue(now: number, progress: number): number {
+    const trailing = progress * (0.56 + 0.38 * progress)
+    if (this.phase !== 'finishing') return trailing
+    const t = Math.min(1, Math.max(0, (now - this.changed - progressTiming.finish) / progressTiming.catchUp))
+    return trailing + (1 + highlightFadeFraction - trailing) * t * t * (3 - 2 * t)
+  }
+
   opacity(now: number): number {
     if (this.phase === 'idle') return 0
     if (this.phase !== 'finishing') return 1
-    const t = Math.min(
-      1,
-      Math.max(0, (now - this.changed - progressTiming.finish - progressTiming.settle) / progressTiming.fade),
-    )
+    const fadeStart = this.duration - progressTiming.fade
+    const t = Math.min(1, Math.max(0, (now - this.changed - fadeStart) / progressTiming.fade))
     return 1 - t * t * (3 - 2 * t)
   }
 
   get duration() {
-    return progressTiming.finish + progressTiming.settle + progressTiming.fade
+    return progressTiming.finish + progressTiming.catchUp + progressTiming.settle + progressTiming.fade
   }
 }

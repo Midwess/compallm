@@ -73,6 +73,32 @@ flows:
     when-decisions-affect-related-issues: record agreed behavior, scope, acceptance criteria, and published Wiki links or commit; reuse existing notes and preserve others’ content
 
 conventions:
+  rust-visibility: |
+    Keep struct fields private by default. Expose a field publicly only when callers can initialize or replace it without violating any invariant. Use constructors and methods for state that must stay consistent.
+    Keep router/src/connection/mod.rs limited to module declarations and re-exports. Define Connection in entry.rs.
+rust-style:
+  applies-to: writing, refactoring, or reviewing Rust code
+  data-and-layout: |
+    Design data-first: model mutually exclusive phases as an enum rather than bool/Option soup so impossible states cannot compile.
+    Keep hot structs compact and cache-friendly; move cold fields (debug metadata, error reports, startup config) out of hot structs or behind Box.
+    Box rare, oversized enum variants so they do not bloat the entire enum.
+    Prefer niche-optimized types (NonZero*, NonNull) and compact integer IDs over pointer-heavy graphs when appropriate.
+  generics-and-dispatch: |
+    Avoid monomorphization bloat and generic cascades: keep generic wrappers thin and delegate substantial logic to non-generic core structs or inner functions.
+    Prefer concrete types (e.g., concrete Future/Task types, &[u8], &Path, &str) over Box<dyn Future> or unnecessary trait objects on hot paths.
+    When eliminating generics safely, use enum for closed sets of types, &dyn Trait for open-ended interfaces, or fn pointers for stateless callbacks.
+  functions-and-borrowing: |
+    Use structs for state, reusable buffers, and invariants; never create stateless manager/utility structs.
+    Use plain functions (or associated functions without &mut self) for stateless transforms and hot inner loops to avoid locking the entire struct with &mut self.
+    Accept borrowed views (&[T], &str, &Path, Option<&T>) instead of owned containers (&Vec<T>, &String, &PathBuf, &Option<T>).
+    Prefer explicit, straightforward control flow (for, if, match) over clever trait or iterator gymnastics when combinators obscure allocations or fight the borrow checker.
+  allocations-and-hot-paths: |
+    Avoid heap allocations in hot loops: reuse scratch buffers with clear(), pre-allocate with with_capacity when bounds are known, and coalesce writes/syscalls where practical.
+    Reject non-matching inputs early on the fast path; avoid unnecessary UTF-8 decoding, format! keys, or intermediate Vec/HashMap allocations.
+    Write panic-free, branchless inner loops (.zip(), .chunks_exact(), saturating arithmetic) so LLVM can eliminate bounds checks and auto-vectorize.
+  unsafe-hygiene: |
+    Isolate unsafe to the smallest possible safe abstraction; never spread raw pointers across a module.
+    Every unsafe block must include a // SAFETY: comment stating the exact invariant that makes it sound.
   graphql:
     applies-to: designing, writing, reviewing, or changing schemas, resolvers, or client operations
     rules: |
@@ -117,7 +143,7 @@ conventions:
   http-listener:
     owns: API dual-stack binding under api/src/http/listener.rs
     restart: enable address reuse on Unix so recently closed connections do not move the API to another port; never enable port reuse between live listeners
-    fallback: scan upward only for AddrInUse; propagate other socket errors; keep the frontend on its configured strict port (default 4868)
+    fallback: scan upward only for AddrInUse; propagate other socket errors; keep the frontend on its configured strict port (default 4186)
 
   cancellation:
     use: hero::cancellation::CancellationToken and FutureExtension::with_cancel for cancellation and timeouts
@@ -191,7 +217,7 @@ conventions:
 
 `portal` and `libs/storybook` are the official Svelte projects. React references and Genql are removed.
 SvelteKit uses adapter-node SSR. Rust/Axum owns `/api` and streams other requests to Svelte on the API-configured
-strict frontend port (default 4868). Rust remains authoritative for business operations. Server loads use request-local
+strict frontend port (default 4186). Rust remains authoritative for business operations. Server loads use request-local
 fetch/cookies and generated artifacts; never share user state or configure the global browser transport during SSR.
 Create component-local controllers, seed serializable server results before render, and start browser effects on mount.
 

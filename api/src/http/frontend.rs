@@ -5,21 +5,20 @@ use axum::{
     http::{HeaderMap, Request, StatusCode},
     response::Response,
 };
-use std::{io::ErrorKind, net::Ipv4Addr, path::Path, process::Stdio};
 
 #[derive(Clone, serde::Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct FrontendSettings {
     pub port: u16,
-    pub managed: bool,
+    pub host: String,
     pub public_origin: String,
 }
 
 impl Default for FrontendSettings {
     fn default() -> Self {
         Self {
-            port: 4868,
-            managed: true,
+            port: 4186,
+            host: "127.0.0.1".into(),
             public_origin: String::new(),
         }
     }
@@ -34,22 +33,20 @@ struct Upstream {
 
 pub struct Frontend {
     upstream: Upstream,
-    child: Option<tokio::process::Child>,
 }
 
 impl Frontend {
-    pub async fn start(
-        root: &Path,
-        api_port: u16,
-        settings: FrontendSettings,
-    ) -> anyhow::Result<Self> {
+    pub fn new(settings: FrontendSettings) -> anyhow::Result<Self> {
         let client = reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::none())
             .build()?;
-        anyhow::ensure!(
-            settings.port > 0 && settings.port != api_port,
-            "Frontend port must differ from API port"
-        );
+        anyhow::ensure!(settings.port > 0, "Frontend port must be positive");
+        let mut origin = reqwest::Url::parse("http://localhost")?;
+        origin.set_host(Some(&settings.host))?;
+        anyhow::ensure!(origin.host_str().is_some(), "Frontend host is required");
+        origin
+            .set_port(Some(settings.port))
+            .map_err(|()| anyhow::anyhow!("Invalid frontend port"))?;
         if !settings.public_origin.is_empty() {
             let public = reqwest::Url::parse(&settings.public_origin)?;
             anyhow::ensure!(
@@ -59,83 +56,19 @@ impl Frontend {
                 "Frontend public_origin must be an HTTP origin"
             );
         }
-        let origin = format!("http://127.0.0.1:{}", settings.port);
-        let child = if settings.managed {
-            let address = (Ipv4Addr::LOCALHOST, settings.port);
-            let probe = tokio::net::TcpListener::bind(address).await.map_err(|error| {
-                let (host, port) = address;
-                if error.kind() == ErrorKind::AddrInUse {
-                    anyhow::anyhow!(
-                        "Managed Portal port {host}:{port} is already in use. If Portal is running there, start the API with FRONTEND_MANAGED=false"
-                    )
-                } else {
-                    anyhow::anyhow!("Cannot bind managed Portal to {host}:{port}: {error}")
-                }
-            })?;
-            drop(probe);
-            anyhow::ensure!(
-                root.join("build/index.js").is_file(),
-                "Build the Portal first: npm --prefix portal run build"
-            );
-            let child = tokio::process::Command::new("node")
-                .arg("build/index.js")
-                .current_dir(root)
-                .env("HOST", "127.0.0.1")
-                .env("PORT", settings.port.to_string())
-                .env("PROTOCOL_HEADER", "x-forwarded-proto")
-                .env("HOST_HEADER", "x-forwarded-host")
-                .env("RUST_API_ORIGIN", format!("http://127.0.0.1:{api_port}"))
-                .stdin(Stdio::null())
-                .kill_on_drop(true)
-                .spawn()?;
-            Some(child)
-        } else {
-            None
-        };
-        let mut frontend = Self {
+        Ok(Self {
             upstream: Upstream {
                 client,
-                origin,
+                origin: origin.origin().ascii_serialization(),
                 public_origin: settings.public_origin,
             },
-            child,
-        };
-        use hero::cancellation::{CancellationToken, FutureExtension};
-        let deadline = CancellationToken::timeout(std::time::Duration::from_secs(15));
-        loop {
-            if let Some(child) = &mut frontend.child {
-                anyhow::ensure!(
-                    child.try_wait()?.is_none(),
-                    "Portal server exited during startup"
-                );
-            }
-            if tokio::net::TcpStream::connect((std::net::Ipv4Addr::LOCALHOST, settings.port))
-                .with_cancel(&deadline)
-                .await?
-                .is_ok()
-            {
-                break;
-            }
-            CancellationToken::timeout(std::time::Duration::from_millis(50))
-                .cancelled()
-                .with_cancel(&deadline)
-                .await?;
-        }
-        Ok(frontend)
+        })
     }
 
     pub fn router(&self) -> Router {
         Router::new()
             .fallback(proxy)
             .with_state(self.upstream.clone())
-    }
-}
-
-impl Drop for Frontend {
-    fn drop(&mut self) {
-        if let Some(child) = &mut self.child {
-            let _ = child.start_kill();
-        }
     }
 }
 

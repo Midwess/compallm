@@ -1,7 +1,7 @@
 settings:
   frontend:
-    port: <%= get_env(name="FRONTEND_PORT", default="4868") %>
-    managed: <%= get_env(name="FRONTEND_MANAGED", default="true") %>
+    port: <%= get_env(name="FRONTEND_PORT", default="4186") %>
+    host: "<%= get_env(name="FRONTEND_HOST", default="127.0.0.1") %>"
     public_origin: "<%= get_env(name="AUTH_PUBLIC_ORIGIN", default="") %>"
   s3:
     enabled: <%= get_env(name="S3_ENABLED", default="true") %>

@@ -16,8 +16,6 @@ use std::path::Path;
 
 use compallm_api::di::Di;
 
-const PORTAL_ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../portal");
-
 pub struct App;
 
 impl App {
@@ -84,9 +82,7 @@ impl Hooks for App {
         use std::net::SocketAddr;
 
         let listener = Self::tcp_listener(serve_params.port).await?;
-        let frontend = compallm_api::http::frontend::Frontend::start(
-            Path::new(PORTAL_ROOT),
-            listener.local_addr()?.port(),
+        let frontend = compallm_api::http::frontend::Frontend::new(
             serde_json::from_value(
                 ctx.config
                     .settings
@@ -97,7 +93,6 @@ impl Hooks for App {
             )
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?,
         )
-        .await
         .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
         let app = app.fallback_service(frontend.router());
 
@@ -118,7 +113,6 @@ impl Hooks for App {
             Self::on_shutdown(&shutdown_context).await;
         })
         .await?;
-        drop(frontend);
         Ok(())
     }
 

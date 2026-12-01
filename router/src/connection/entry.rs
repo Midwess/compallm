@@ -1,12 +1,12 @@
-use super::{BufferPool, RequestHeader, request_stream::RequestStream};
-use async_io::Async;
+use super::{BufferPool, RequestHeader, request_stream::RequestStream, tcp_reader::TcpReader};
 use compallm_core::model::Model;
 use file_temp::Pool;
 use futures_io::AsyncRead;
-use std::net::TcpStream;
+use midwess_uring::net::TcpStream;
 use std::{
     io,
     net::SocketAddr,
+    os::fd::OwnedFd,
     pin::Pin,
     sync::Arc,
     task::{Context, Poll},
@@ -21,7 +21,7 @@ pub enum ConnectionEvent {
 pub struct Connection {
     model: Arc<Model>,
     peer_addr: SocketAddr,
-    stream: RequestStream<Async<TcpStream>>,
+    stream: RequestStream<TcpReader>,
 }
 
 /// A connection and its component declarations.
@@ -43,14 +43,17 @@ impl<Declarations> ConfiguredConnection<Declarations> {
 impl Connection {
     pub(crate) fn new(
         model: Arc<Model>,
-        stream: TcpStream,
+        socket: OwnedFd,
         files: Option<Pool>,
         buffers: &BufferPool,
     ) -> io::Result<Self> {
+        let socket = std::net::TcpStream::from(socket);
+        let peer_addr = socket.peer_addr()?;
+        let reader = TcpReader::new(TcpStream::from_std(socket), buffers);
         Ok(Self {
             model,
-            peer_addr: stream.peer_addr()?,
-            stream: RequestStream::new(Async::new(stream)?, files, buffers),
+            peer_addr,
+            stream: RequestStream::new(reader, files, buffers),
         })
     }
 
@@ -141,9 +144,9 @@ impl Connection {
         self.stream.flush_retention().await
     }
 
-    /// Takes the live socket after any bytes read ahead have been consumed.
-    pub fn into_stream(self) -> io::Result<Async<TcpStream>> {
-        self.stream.into_inner()
+    /// Takes the native stream once all buffered bytes have been consumed and no read is pending.
+    pub fn into_stream(self) -> io::Result<TcpStream> {
+        self.stream.into_inner()?.into_inner()
     }
 }
 

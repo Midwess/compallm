@@ -18,6 +18,37 @@ use std::{
 };
 use tokio::sync::oneshot;
 
+#[test]
+fn initialization_failure_shuts_down_started_ring_workers() {
+    struct WorkerState(Arc<AtomicUsize>);
+
+    impl Drop for WorkerState {
+        fn drop(&mut self) {
+            self.0.fetch_add(1, Ordering::Relaxed);
+        }
+    }
+
+    let initializations = Arc::new(AtomicUsize::new(0));
+    let dropped = Arc::new(AtomicUsize::new(0));
+    let pool = UringPoolBuilder::new().num_threads(2).build_typed_with({
+        let initializations = Arc::clone(&initializations);
+        let dropped = Arc::clone(&dropped);
+        move || {
+            if initializations.fetch_add(1, Ordering::Relaxed) != 0 {
+                return Err(io::Error::from(io::ErrorKind::InvalidInput));
+            }
+
+            sec::uring_task::spawn_uring(async {}).detach();
+            let worker = Rc::new(WorkerState(dropped));
+            Ok(async move |()| Rc::strong_count(&worker))
+        }
+    });
+
+    assert!(matches!(pool, Err(error) if error.kind() == io::ErrorKind::InvalidInput));
+    assert_eq!(initializations.load(Ordering::Relaxed), 2);
+    assert_eq!(dropped.load(Ordering::Relaxed), 1);
+}
+
 #[tokio::test]
 async fn a_panicking_ring_job_releases_its_slot() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));

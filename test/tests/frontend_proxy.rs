@@ -69,16 +69,11 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         .await
         .unwrap()
     });
-    let frontend = Frontend::start(
-        std::path::Path::new("."),
-        3000,
-        FrontendSettings {
-            port,
-            managed: false,
-            ..Default::default()
-        },
-    )
-    .await
+    let frontend = Frontend::new(FrontendSettings {
+        host: "localhost".into(),
+        port,
+        ..Default::default()
+    })
     .unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();

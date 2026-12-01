@@ -34,6 +34,12 @@ impl Buffer {
         self.bytes.resize(len, 0);
     }
 
+    pub(super) fn take_for_read(&mut self, len: usize) -> Vec<u8> {
+        self.take_idle();
+        self.bytes.reserve(len);
+        mem::take(&mut self.bytes)
+    }
+
     fn take_idle(&mut self) {
         if self.bytes.capacity() == 0
             && let Some(bytes) = self.pool.0.borrow_mut().pop()

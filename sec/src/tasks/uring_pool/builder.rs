@@ -1,6 +1,5 @@
 use super::{TypedUringPool, UringPool, pool::Pool};
-use futures_util::{FutureExt, future::lazy};
-use std::{future::Future, io, rc::Rc, thread};
+use std::{future::Future, io, ops::AsyncFn, rc::Rc, thread};
 
 /// Configures the ring workers and the limits on queued and active jobs.
 #[must_use]
@@ -41,7 +40,7 @@ impl UringPoolBuilder {
     }
 
     pub fn build(self) -> io::Result<UringPool> {
-        self.start(|| |job: super::pool::Job, slot| job(slot))
+        self.start(|| Ok(|job: super::pool::Job, slot| job(slot)))
             .map(UringPool)
     }
 
@@ -53,19 +52,35 @@ impl UringPoolBuilder {
         Fut: Future<Output = T> + 'static,
         T: Send + 'static,
     {
+        self.build_typed_with(move || Ok(async move |input| handler(input).await))
+    }
+
+    /// Initializes one local async handler per ring worker before admitting jobs.
+    ///
+    /// The initializer runs inside the worker's ring runtime. If it returns an
+    /// error, startup shuts down the workers that have already started.
+    pub fn build_typed_with<I, H, T>(
+        self,
+        initialize: impl FnOnce() -> io::Result<H> + Clone + Send + 'static,
+    ) -> io::Result<TypedUringPool<I, T>>
+    where
+        I: Send + 'static,
+        H: AsyncFn(I) -> T + 'static,
+        T: Send + 'static,
+    {
         self.start(move || {
-            let handler = Rc::new(handler);
-            move |(input, reply), slot| {
+            let handler = Rc::new(initialize()?);
+            Ok(move |(input, reply), slot| {
                 let handler = Rc::clone(&handler);
-                super::job::start_job(slot, reply, lazy(move |_| handler(input)).flatten())
-            }
+                super::job::start_job(slot, reply, async move { handler(input).await })
+            })
         })
         .map(TypedUringPool)
     }
 
     fn start<J, Start>(
         self,
-        start_worker: impl FnOnce() -> Start + Clone + Send + 'static,
+        start_worker: impl FnOnce() -> io::Result<Start> + Clone + Send + 'static,
     ) -> io::Result<Pool<J>>
     where
         J: Send + 'static,

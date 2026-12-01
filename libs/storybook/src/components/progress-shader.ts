@@ -1,4 +1,10 @@
-import { ProgressMotion, progressTiming, type ProgressPhase, type ProgressSnapshot } from './progress-motion'
+import {
+  highlightFadeFraction,
+  ProgressMotion,
+  progressTiming,
+  type ProgressPhase,
+  type ProgressSnapshot,
+} from './progress-motion'
 import { Renderer, Triangle, Program, Mesh } from 'ogl'
 
 const vertex = `
@@ -14,26 +20,38 @@ precision highp float;
 uniform float uTime;
 uniform vec3 uColor;
 uniform float uProgress;
+uniform float uHighlightProgress;
 uniform float uOpacity;
 varying vec2 vUv;
-void main() {
-  float progress = uProgress;
-  float fade = uOpacity;
-  float mask = 1.0 - smoothstep(progress, progress + 0.001, vUv.x);
-  float depth = 1.0 - vUv.y;
+vec4 baseLayer(float progress, float depth) {
+  float capInset = min(progress, 0.018) * depth * depth;
+  float tip = progress - capInset;
+  float mask = 1.0 - smoothstep(tip, tip + 0.001, vUv.x);
   float behind = max(0.0, progress - vUv.x);
   float tail = 1.0 - smoothstep(0.0, 0.32, behind);
   tail *= tail;
   float breeze = 0.5 + 0.5 * sin(behind * 24.0 + depth * 2.0 + uTime * 1.6);
   float vertical = 1.0 - depth;
   float falloff = vertical * vertical * vertical * vertical;
-  float line = 1.0 - smoothstep(0.035, 0.065, depth);
+  float line = 1.0 - smoothstep(0.0225, 0.0525, depth);
   float horizontal = smoothstep(0.0, max(progress, 0.001), vUv.x);
   float curtain = vertical * (0.08 + horizontal * horizontal * 0.6);
-  float edgeGlow = falloff * tail * (0.35 + breeze * 0.06);
-  float alpha = max(line, curtain + edgeGlow);
+  float edgeGlow = falloff * tail * (0.43 + breeze * 0.06);
+  float glowFade = 1.0 - smoothstep(0.055, 0.36, depth);
+  float alpha = max(line, (curtain + edgeGlow) * glowFade);
   vec3 color = mix(uColor, vec3(1.0), line * tail * 0.18);
-  gl_FragColor = vec4(color, alpha * mask * fade);
+  return vec4(color, clamp(alpha, 0.0, 1.0) * mask);
+}
+
+void main() {
+  float depth = 1.0 - vUv.y;
+  vec4 base = baseLayer(uProgress, depth);
+  float highlightLine = 1.0 - smoothstep(0.0275, 0.0475, depth);
+  float fadeLength = max(0.001, min(1.0, uHighlightProgress) * ${highlightFadeFraction});
+  float highlightFade = smoothstep(0.0, fadeLength, uHighlightProgress - vUv.x);
+  vec3 highlightTint = mix(uColor, vec3(1.0, 0.53, 0.66), 0.65);
+  vec3 color = mix(base.rgb, highlightTint, highlightLine * highlightFade);
+  gl_FragColor = vec4(color, base.a * uOpacity);
 }`
 
 export type ProgressMessage =
@@ -54,7 +72,10 @@ function draw(now: number) {
   frame = 0
   if (!renderer || hidden || phase === 'idle' || renderer.gl.isContextLost()) return
   program.uniforms.uTime.value = (now / 1000) % (Math.PI * 10)
-  program.uniforms.uProgress.value = reduced ? (phase === 'loading' ? progressTiming.knee : 1) : timeline.value(now)
+  const progress = reduced ? (phase === 'loading' ? progressTiming.knee : 1) : timeline.value(now)
+  program.uniforms.uProgress.value = progress
+  program.uniforms.uHighlightProgress.value =
+    reduced && phase === 'finishing' ? 1 + highlightFadeFraction : timeline.highlightValue(now, progress)
   program.uniforms.uOpacity.value = reduced ? 1 : timeline.opacity(now)
   renderer.render({ scene: mesh })
   if (!reduced && (phase === 'loading' || timeline.opacity(now) > 0)) frame = requestAnimationFrame(draw)
@@ -87,6 +108,7 @@ self.onmessage = (event: MessageEvent<ProgressMessage>) => {
           uTime: { value: 0 },
           uColor: { value: [0.5, 0.4, 1] },
           uProgress: { value: 0 },
+          uHighlightProgress: { value: 0 },
           uOpacity: { value: 1 },
         },
       })

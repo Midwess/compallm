@@ -11,8 +11,8 @@ this file is the requested local architecture record.
 | Framework          | Svelte 5.59.1, SvelteKit 3.4.0, adapter-node 6.0.5, Vite                                      | Native runes, routing, SSR, async compilation, experimental forkPreloads.                                                                            |
 | Backend            | Rust/Loco/Axum                                                                                | Own authentication, authorization, validation, database access, mutations, and business invariants.                                                  |
 | Public requests    | Axum owns `/api` and `/api/*`; other paths stream to Svelte                                   | Preserve request/response streaming, backpressure, cancellation, status, cookies, and same-origin browser access.                                    |
-| Frontend process   | API configuration `settings.frontend.port`, default 4868                                      | Strict loopback binding. Managed startup uses built Node output; external supervision is configurable.                                               |
-| Port conflict      | Compose currently publishes PostgreSQL on 7887                                                | Svelte defaults to 4868. Never silently scan the frontend port.                                                                                      |
+| Frontend process   | API configuration `settings.frontend.port`, default 4186                                      | Separate Portal process with a strict port and configurable upstream host.                                                                           |
+| Port conflict      | Compose currently publishes PostgreSQL on 7887                                                | Svelte defaults to 4186. Never silently scan the frontend port.                                                                                      |
 | SSR data           | Request-local executor uses generated Houdini artifacts/types                                 | Verify identity per request; forward public Host/Origin and cookies; deliver renewal before headers. No shared user state.                           |
 | Initial rendering  | Server data seeds component-owned controllers before rendering                                | No mount gate and no duplicate initial request. Keep form baselines and confirmed cursors.                                                           |
 | Page coverage      | Authentication, invitation, workspace/sidebar, provider/model editors, settings and directory | Existing unavailable features remain unavailable. Credential ceremonies and onboarding presentation stay browser commands.                           |
@@ -41,10 +41,9 @@ Documents may be colocated with consumers; generated code always stays in contra
 
 ## Deployment and streaming
 
-The API starts portal/build/index.js by default and passes the actual bound API origin. FRONTEND_MANAGED=false lets an
-external supervisor own the Node process. AUTH_PUBLIC_ORIGIN defines the trusted public HTTPS origin in production.
-Vite remains optional development tooling; API-managed startup uses the built Node server in both environments.
-Rebuild/restart after frontend edits. Standalone Vite uses the configured frontend port and proxies API requests to Rust.
+Start Portal separately. The API forwards page requests to the configured frontend host and port.
+Set `AUTH_PUBLIC_ORIGIN` to the public HTTPS origin in production. Vite and the built Node server use port 4186 by default.
+Set `RUST_API_ORIGIN` where Portal runs if the API is reachable at a different address.
 
 Axum pipes bodies without collecting them. This supports SvelteKit response/data streaming. Arbitrary asynchronous
 component HTML streaming depends on framework support; it is not implied by enabling SSR. Initial identity, redirects,

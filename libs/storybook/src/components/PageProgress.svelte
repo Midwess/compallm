@@ -32,7 +32,7 @@
               phase = 'idle'
               started = null
             },
-            reduced ? progressTiming.settle : progressTiming.finish + progressTiming.settle + progressTiming.fade,
+            reduced ? progressTiming.settle : timeline.duration,
           )
         },
         Math.max(progressTiming.grace, progressTiming.minimumVisible - (performance.now() - started)),
@@ -165,7 +165,7 @@
   <div
     bind:this={fallback}
     aria-hidden="true"
-    class="absolute inset-x-0 top-0 h-0.5 origin-left bg-primary will-change-transform"
+    class="absolute inset-x-0 top-0 h-[1.5px] origin-left bg-primary will-change-transform"
     hidden={ready}
     style="transform:scaleX(0);opacity:0"
   ></div>

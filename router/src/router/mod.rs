@@ -3,16 +3,22 @@ use compallm_core::model::Model;
 use file_temp::Pool;
 use futures_channel::oneshot;
 use futures_util::{StreamExt, stream::FuturesUnordered};
-use sec::tasks::uring_pool::{TypedUringPool, TypedUringPoolHandle, UringPoolBuilder};
-use std::{future::Future, io, net::TcpStream, sync::Arc};
-
-thread_local! {
-    static BUFFERS: BufferPool = BufferPool::default();
-}
+use midwess_uring::net::TcpStream;
+use sec::{
+    Orchestrator, World,
+    tasks::uring_pool::{TypedUringPool, TypedUringPoolHandle, UringPoolBuilder},
+};
+use std::{
+    future::Future,
+    io,
+    ops::AsyncFn,
+    os::fd::{AsRawFd, BorrowedFd, OwnedFd},
+    sync::Arc,
+};
 
 struct ConnectionJob<C> {
     model: Arc<Model>,
-    stream: TcpStream,
+    socket: OwnedFd,
     context: C,
 }
 
@@ -27,13 +33,48 @@ impl<C: Send + 'static> ConnectionPool<C> {
         F: Fn(Connection, C) -> Fut + Clone + Send + 'static,
         Fut: Future<Output = io::Result<()>> + 'static,
     {
+        Self::with_worker(
+            builder,
+            || Ok(()),
+            async move |connection, context, _: &()| handler(connection, context).await,
+        )
+    }
+
+    /// Builds a SEC schedule and world once on each ring worker.
+    ///
+    /// Each connection handler borrows that worker's schedule and world.
+    /// An initialization error prevents the pool from accepting connections.
+    pub fn with_orchestrator(
+        builder: UringPoolBuilder,
+        initialize: impl FnOnce() -> io::Result<(Orchestrator, World)> + Clone + Send + 'static,
+        handler: impl AsyncFn(Connection, C, &Orchestrator, &World) -> io::Result<()>
+        + Clone
+        + Send
+        + 'static,
+    ) -> io::Result<Self> {
+        Self::with_worker(
+            builder,
+            initialize,
+            async move |connection, context, (schedule, world): &(Orchestrator, World)| {
+                handler(connection, context, schedule, world).await
+            },
+        )
+    }
+
+    fn with_worker<S: 'static>(
+        builder: UringPoolBuilder,
+        initialize: impl FnOnce() -> io::Result<S> + Clone + Send + 'static,
+        handler: impl AsyncFn(Connection, C, &S) -> io::Result<()> + Clone + Send + 'static,
+    ) -> io::Result<Self> {
         let files = Pool::default();
-        let pool = builder.build_typed(move |job: ConnectionJob<C>| {
-            let connection = BUFFERS.with(|buffers| {
-                Connection::new(job.model, job.stream, Some(files.clone()), buffers)
-            });
-            let result = connection.map(|connection| handler(connection, job.context));
-            async { result?.await }
+        let pool = builder.build_typed_with(move || {
+            let state = initialize()?;
+            let buffers = BufferPool::default();
+            Ok(async move |job: ConnectionJob<C>| {
+                let connection =
+                    Connection::new(job.model, job.socket, Some(files.clone()), &buffers)?;
+                handler(connection, job.context, &state).await
+            })
         })?;
         Ok(Self { pool })
     }
@@ -58,13 +99,20 @@ impl<C> Router<C> {
         &self.model
     }
 
-    /// Waits for admission queue capacity and hands the socket to a ring worker.
+    /// Hands a newly accepted stream to a ring worker after admission.
+    ///
+    /// The stream must have no outstanding I/O. The worker takes ownership of
+    /// a duplicate descriptor for the same socket.
     pub async fn on_connection(&mut self, stream: TcpStream, context: C) -> io::Result<()> {
+        // SAFETY: The stream owns this descriptor until the duplication completes.
+        let socket = unsafe { BorrowedFd::borrow_raw(stream.as_raw_fd()) }.try_clone_to_owned()?;
+        drop(stream);
+
         let result = self
             .pool
             .dispatch(ConnectionJob {
                 model: Arc::clone(&self.model),
-                stream,
+                socket,
                 context,
             })
             .await?;

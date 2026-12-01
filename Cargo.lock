@@ -5764,7 +5764,6 @@ dependencies = [
 name = "router"
 version = "0.1.0"
 dependencies = [
- "async-io",
  "compallm-core",
  "file-temp",
  "futures-channel",
@@ -5772,6 +5771,7 @@ dependencies = [
  "futures-util",
  "httparse",
  "memchr",
+ "midwess-uring",
  "reusable-box-future",
  "sec",
  "smallvec",

@@ -5,7 +5,7 @@ use tokio_uring::net::TcpStream;
 const MAX_REQUEST_LINE_BYTES: usize = 128 * 1024;
 
 pub(super) enum Target {
-    Axum(TcpStream, Prefix),
+    Http(TcpStream, Prefix),
     Llm(TcpStream, Prefix),
 }
 
@@ -41,7 +41,7 @@ pub(super) async fn inspect(socket: TcpStream, buffers: &RingBuffers) -> io::Res
     Ok(if is_llm {
         Target::Llm(socket, prefix)
     } else {
-        Target::Axum(socket, prefix)
+        Target::Http(socket, prefix)
     })
 }
 

@@ -92,17 +92,8 @@ impl Hooks for App {
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?,
         )
         .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
-        let app = app.fallback_service(frontend.router());
-
-        let app = app.layer(
-            tower_http::compression::CompressionLayer::new()
-                .no_deflate()
-                .no_zstd()
-                .quality(tower_http::CompressionLevel::Precise(4)),
-        );
-
         let shutdown_context = ctx.clone();
-        compallm_api::http::uring::serve(listener.into_std()?, app, async move {
+        compallm_api::http::uring::serve(listener.into_std()?, app, frontend, async move {
             loco_rs::boot::shutdown_signal().await;
             Self::on_shutdown(&shutdown_context).await;
         })
@@ -202,9 +193,15 @@ impl Hooks for App {
                         .no_deflate()
                         .no_zstd(),
                 )
-                .layer(tower_http::limit::RequestBodyLimitLayer::new(
-                    di.max_request_body_bytes(),
-                )),
+                .layer::<_, std::convert::Infallible>(
+                    tower_http::limit::RequestBodyLimitLayer::new(di.max_request_body_bytes()),
+                )
+                .layer(
+                    tower_http::compression::CompressionLayer::new()
+                        .no_deflate()
+                        .no_zstd()
+                        .quality(tower_http::CompressionLevel::Precise(4)),
+                ),
         );
         router = router.route(
             "/api/invitations/open",

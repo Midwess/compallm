@@ -39,10 +39,11 @@ hero = { workspace = true, features = ["cancellation", "tcp"] }
 
 base64.workspace = true
 
-reqwest = { workspace = true, features = ["stream"] }
 futures-util = { workspace = true, features = ["std"] }
+http = "1"
 httparse = "1"
-hyper = { version = "1", features = ["http1", "server"] }
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 memchr = "2"
 reusable-box-future = "0.2"
@@ -50,3 +51,4 @@ router = { path = "../router" }
 socket2 = "0.6"
 tokio-uring.workspace = true
 tower = { workspace = true, features = ["util"] }
+url.workspace = true

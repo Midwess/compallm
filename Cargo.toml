@@ -14,7 +14,6 @@ borrowed_box = "allow"
 bytes = { version = "1", default-features = false }
 futures-core = { version = "0.3", default-features = false }
 futures-io = { version = "0.3", default-features = false }
-reqwest = { version = "0.12", default-features = false }
 tokio-util = { version = "0.7", default-features = false }
 compallm-db-context = { path = "libs/db-context" }
 compallm-query-derive = { path = "libs/query-derive" }

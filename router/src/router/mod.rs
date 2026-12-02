@@ -22,13 +22,18 @@ fn orchestrator() -> io::Result<(Orchestrator, World)> {
 
 /// Returns whether the request target belongs to the LLM Router.
 pub fn is_llm_target(target: &str) -> bool {
-    if target.starts_with('/') {
-        target.split('?').next() == Some("/v1/llm")
-    } else {
+    let uri;
+    let path = if target.starts_with('/') {
         target
-            .parse::<Uri>()
-            .is_ok_and(|uri| uri.path() == "/v1/llm")
-    }
+    } else {
+        let Ok(parsed) = target.parse::<Uri>() else {
+            return false;
+        };
+        uri = parsed;
+        uri.path()
+    };
+    path.strip_prefix("/llm")
+        .is_some_and(|suffix| matches!(suffix.as_bytes().first(), None | Some(b'/' | b'?')))
 }
 
 /// Runs the Router schedule on the worker that owns the TCP connection.

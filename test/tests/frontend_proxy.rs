@@ -1,17 +1,24 @@
 use axum::{
     Router,
     body::{Body, Bytes},
-    extract::State,
+    extract::{ConnectInfo, State},
     http::{Request, StatusCode},
     response::Response,
-    routing::post,
+    routing::{get, post},
 };
 use compallm_api::http::{
     frontend::{Frontend, FrontendSettings},
     uring,
 };
 use futures_util::StreamExt;
-use std::{convert::Infallible, sync::Arc};
+use std::{
+    convert::Infallible,
+    net::SocketAddr,
+    sync::{
+        Arc,
+        atomic::{AtomicU16, Ordering},
+    },
+};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     sync::{Notify, oneshot},
@@ -21,16 +28,25 @@ use tokio::{
 async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
     let received = Arc::new(Notify::new());
     let finish = Arc::new(Notify::new());
+    let upstream_peer = Arc::new(AtomicU16::new(0));
     let upstream_listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let port = upstream_listener.local_addr().unwrap().port();
-    let state = (received.clone(), finish.clone());
+    let state = (received.clone(), finish.clone(), upstream_peer.clone());
     async fn upstream(
-        State((received, finish)): State<(Arc<Notify>, Arc<Notify>)>,
+        State((received, finish, upstream_peer)): State<(Arc<Notify>, Arc<Notify>, Arc<AtomicU16>)>,
+        ConnectInfo(peer): ConnectInfo<SocketAddr>,
         request: Request<Body>,
     ) -> Response {
+        upstream_peer.store(peer.port(), Ordering::Relaxed);
+        assert_eq!(
+            request.uri().path_and_query().unwrap().as_str(),
+            "/apiary?mode=stream"
+        );
         assert_eq!(request.headers()["x-forwarded-host"], "localhost:3000");
         assert_eq!(request.headers()["x-forwarded-proto"], "http");
+        assert_eq!(request.headers()["host"], "localhost:3000");
         assert!(request.headers().get("x-remove-me").is_none());
+        assert!(request.headers().get("x-remove-too").is_none());
         let mut body = request.into_body().into_data_stream();
         assert_eq!(body.next().await.unwrap().unwrap(), "first");
         received.notify_one();
@@ -66,8 +82,15 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         axum::serve(
             upstream_listener,
             Router::new()
-                .route("/page", post(upstream))
-                .with_state(state),
+                .route("/apiary", post(upstream))
+                .route(
+                    "/portal-peer",
+                    get(|ConnectInfo(peer): ConnectInfo<SocketAddr>| async move {
+                        peer.port().to_string()
+                    }),
+                )
+                .with_state(state)
+                .into_make_service_with_connect_info::<SocketAddr>(),
         )
         .await
         .unwrap()
@@ -81,15 +104,27 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     let (stop, shutdown) = oneshot::channel();
+    let api = Router::new()
+        .route("/api/peer", get(|| async { "api route" }))
+        .fallback(|| async { (StatusCode::NOT_FOUND, "api fallback") });
     let proxy = tokio::spawn(uring::serve(
         listener.into_std().unwrap(),
-        frontend.router(),
+        api,
+        frontend,
         async move {
             let _ = shutdown.await;
         },
     ));
     let mut stream = tokio::net::TcpStream::connect(address).await.unwrap();
-    stream.write_all(b"POST /page HTTP/1.1\r\nHost: localhost:3000\r\nTransfer-Encoding: chunked\r\nConnection: close, x-remove-me\r\nX-Remove-Me: private\r\nX-Forwarded-Host: attacker.invalid\r\n\r\n5\r\nfirst\r\n").await.unwrap();
+    let request = concat!(
+        "GET /api/peer HTTP/1.1\r\nHost: localhost:3000\r\n\r\n",
+        "GET /api/unknown HTTP/1.1\r\nHost: localhost:3000\r\n\r\n",
+        "POST /apiary?mode=stream HTTP/1.1\r\nHost: localhost:3000\r\n",
+        "Transfer-Encoding: chunked\r\nConnection: x-remove-me\r\nConnection: x-remove-too\r\n",
+        "X-Remove-Me: private\r\nX-Remove-Too: private\r\nX-Forwarded-Host: attacker.invalid\r\n\r\n",
+        "5\r\nfirst\r\n",
+    );
+    stream.write_all(request.as_bytes()).await.unwrap();
     use hero::cancellation::{CancellationToken, FutureExtension};
     let deadline = CancellationToken::timeout(std::time::Duration::from_secs(10));
     received.notified().with_cancel(&deadline).await.unwrap();
@@ -110,10 +145,17 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         }
     }
     let headers = String::from_utf8_lossy(&response).to_lowercase();
-    assert!(headers.starts_with("http/1.1 202"));
+    assert!(headers.starts_with("http/1.1 200"));
+    assert!(headers.contains("api routehttp/1.1 404"));
+    assert!(headers.contains("api fallbackhttp/1.1 202"));
     assert_eq!(headers.matches("set-cookie:").count(), 2);
     assert!(!headers.contains("late"));
     finish.notify_one();
+    let request = concat!(
+        "GET /api/peer HTTP/1.1\r\nHost: localhost:3000\r\n\r\n",
+        "GET /portal-peer HTTP/1.1\r\nHost: localhost:3000\r\nConnection: close\r\n\r\n",
+    );
+    stream.write_all(request.as_bytes()).await.unwrap();
     stream
         .read_to_end(&mut response)
         .with_cancel(&deadline)
@@ -121,6 +163,8 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         .unwrap()
         .unwrap();
     assert!(response.windows(4).any(|window| window == b"late"));
+    assert!(response.windows(9).any(|window| window == b"api route"));
+    assert!(response.ends_with(upstream_peer.load(Ordering::Relaxed).to_string().as_bytes()));
     stop.send(()).unwrap();
     proxy
         .with_cancel(&deadline)
@@ -129,5 +173,4 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         .unwrap()
         .unwrap();
     upstream.abort();
-    drop(frontend);
 }

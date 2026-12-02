@@ -1,11 +1,12 @@
-mod axum_connections;
+mod http_connections;
 mod request_target;
-mod tcp_stream;
+pub(super) mod tcp_stream;
 
+use super::frontend::Frontend;
 use axum::Router as AxumRouter;
-use axum_connections::AxumConnections;
 use futures_util::{StreamExt, stream::FuturesUnordered};
 use hero::cancellation::{CancellationToken, FutureExtension};
+use http_connections::HttpConnections;
 use router::connection::{ConnectionStorage, RingBuffers};
 use socket2::SockRef;
 use std::{
@@ -42,10 +43,11 @@ impl Drop for Listener {
     }
 }
 
-/// Serves the Axum application and SEC Router from one public listening socket.
+/// Serves the API, SEC Router, and Portal from one public listening socket.
 pub async fn serve(
     listener: StdListener,
     app: AxumRouter,
+    frontend: Frontend,
     shutdown: impl Future<Output = ()>,
 ) -> io::Result<()> {
     listener.set_nonblocking(false)?;
@@ -60,11 +62,12 @@ pub async fn serve(
     for index in 0..count {
         let worker = listener.socket.try_clone().and_then(|socket| {
             let (done, result) = oneshot::channel();
-            let (app, stop) = (app.clone(), listener.stop.child_token());
+            let (app, frontend, stop) =
+                (app.clone(), frontend.clone(), listener.stop.child_token());
             thread::Builder::new()
                 .name(format!("HTTP ring ({index})"))
                 .spawn(move || {
-                    let result = run_worker(socket, app, stop);
+                    let result = run_worker(socket, app, frontend, stop);
                     let _ = done.send(result);
                 })?;
             Ok(result)
@@ -104,7 +107,12 @@ pub async fn serve(
     }
 }
 
-fn run_worker(socket: StdListener, app: AxumRouter, stop: CancellationToken) -> io::Result<()> {
+fn run_worker(
+    socket: StdListener,
+    app: AxumRouter,
+    frontend: Frontend,
+    stop: CancellationToken,
+) -> io::Result<()> {
     let listener = TcpListener::from_std(socket);
 
     Runtime::new(&tokio_uring::builder())?.block_on(async {
@@ -123,7 +131,7 @@ fn run_worker(socket: StdListener, app: AxumRouter, stop: CancellationToken) -> 
         };
         let storage = ConnectionStorage::new(buffers.clone());
         let worker = Rc::new(Worker {
-            axum: AxumConnections::new(app, stop.clone()),
+            http: HttpConnections::new(app, frontend, buffers.clone(), stop.clone()),
             router: router::Router::new()?,
             storage,
             buffers,
@@ -168,7 +176,7 @@ fn log_connection(result: Option<Result<(), tokio::task::JoinError>>) {
 }
 
 struct Worker {
-    axum: AxumConnections,
+    http: HttpConnections,
     router: router::Router,
     storage: ConnectionStorage,
     buffers: RingBuffers,
@@ -220,10 +228,10 @@ impl Worker {
                     tracing::debug!(%error, "LLM connection ended");
                 }
             }
-            request_target::Target::Axum(socket, prefix) => {
+            request_target::Target::Http(socket, prefix) => {
                 drop(deadline);
                 if let Err(error) = self
-                    .axum
+                    .http
                     .serve(socket, peer, prefix, self.buffers.clone())
                     .await
                 {

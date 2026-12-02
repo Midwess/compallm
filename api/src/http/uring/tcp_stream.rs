@@ -13,7 +13,7 @@ use tokio_uring::net::TcpStream;
 
 const MAX_WRITE_BYTES: usize = 64 * 1024;
 
-pub(super) struct UringStream {
+pub(in crate::http) struct UringStream {
     socket: Rc<TcpStream>,
     buffers: RingBuffers,
     read: Option<ReusableLocalBoxFuture<io::Result<RingChunk>>>,
@@ -30,23 +30,25 @@ enum Input {
 }
 
 impl UringStream {
-    pub(super) fn new(socket: TcpStream, prefix: Prefix, buffers: RingBuffers) -> Self {
-        let input = if prefix.as_ref().is_empty() {
-            Input::Idle
-        } else {
-            Input::Buffered {
-                bytes: prefix,
-                offset: 0,
-            }
-        };
+    pub(in crate::http) fn new(socket: TcpStream, buffers: RingBuffers) -> Self {
         Self {
             socket: Rc::new(socket),
             buffers,
             read: None,
             write: None,
-            input,
+            input: Input::Idle,
             writing: false,
         }
+    }
+
+    pub(super) fn with_prefix(mut self, prefix: Prefix) -> Self {
+        if !prefix.as_ref().is_empty() {
+            self.input = Input::Buffered {
+                bytes: prefix,
+                offset: 0,
+            };
+        }
+        self
     }
 }
 

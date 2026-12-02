@@ -1,9 +1,7 @@
-use super::{
-    buffer::{BUFFER_BYTES, Buffer, BufferPool},
-    header::RequestHeader,
-};
+use super::buffer::{BUFFER_BYTES, Buffer, BufferPool};
 use file_temp::{Pool, VirTemp};
 use futures_io::AsyncRead;
+use http::HeaderMap;
 use reusable_box_future::ReusableLocalBoxFuture;
 use std::{
     future::poll_fn,
@@ -14,19 +12,30 @@ use std::{
 
 const RETENTION_LIMIT: usize = 64 * 1024 * 1024;
 
+/// Streams the original request bytes with the URL and headers supplied at construction.
 pub(super) struct RequestStream<R> {
     reader: R,
     retention: Retention,
-    preview: RequestHeader,
-    preview_offset: usize,
-    delivered_bytes: bool,
+    url: String,
+    headers: HeaderMap,
+    prefix: Option<(Buffer, usize)>,
     eof: bool,
 }
 
 impl<R> RequestStream<R> {
-    pub(super) fn new(reader: R, files: Pool, buffers: &BufferPool, prefix: &[u8]) -> Self {
-        let mut preview = buffers.acquire();
-        preview.append(prefix);
+    pub(super) fn new(
+        reader: R,
+        url: String,
+        headers: HeaderMap,
+        prefix: &[u8],
+        buffers: &BufferPool,
+        files: Pool,
+    ) -> Self {
+        let prefix = (!prefix.is_empty()).then(|| {
+            let mut buffer = buffers.acquire();
+            buffer.append(prefix);
+            (buffer, 0)
+        });
         Self {
             reader,
             retention: Retention {
@@ -36,15 +45,15 @@ impl<R> RequestStream<R> {
                 },
                 write: None,
             },
-            preview: RequestHeader::new(preview),
-            preview_offset: 0,
-            delivered_bytes: false,
+            url,
+            headers,
+            prefix,
             eof: false,
         }
     }
 
     pub(super) fn into_inner(self) -> io::Result<R> {
-        if self.preview_offset != self.preview.bytes().len() {
+        if self.prefix.is_some() {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
                 "consume buffered request bytes before taking the socket",
@@ -61,26 +70,12 @@ impl<R> RequestStream<R> {
         poll_fn(|cx| self.retention.poll_flush(cx)).await
     }
 
-    pub(super) fn url(&self) -> Option<&str> {
-        self.preview.url()
+    pub(super) fn url(&self) -> &str {
+        &self.url
     }
 
-    pub(super) fn header(&self) -> Option<&RequestHeader> {
-        self.preview.cached()
-    }
-}
-
-impl<R: AsyncRead + Unpin> RequestStream<R> {
-    pub(super) async fn read_url(&mut self) -> io::Result<&str> {
-        self.preview
-            .read_url(&mut self.reader, self.delivered_bytes)
-            .await
-    }
-
-    pub(super) async fn read_header(&mut self) -> io::Result<&RequestHeader> {
-        self.preview
-            .read_header(&mut self.reader, self.delivered_bytes)
-            .await
+    pub(super) fn headers(&self) -> &HeaderMap {
+        &self.headers
     }
 }
 
@@ -96,11 +91,14 @@ impl<R: AsyncRead + Unpin> AsyncRead for RequestStream<R> {
         }
         ready!(stream.retention.poll_write(cx));
 
-        let preview = &stream.preview.bytes()[stream.preview_offset..];
-        let count = if !preview.is_empty() {
-            let count = buffer.len().min(preview.len());
-            buffer[..count].copy_from_slice(&preview[..count]);
-            stream.preview_offset += count;
+        let count = if let Some((prefix, offset)) = &mut stream.prefix {
+            let remaining = &prefix.bytes[*offset..];
+            let count = buffer.len().min(remaining.len());
+            buffer[..count].copy_from_slice(&remaining[..count]);
+            *offset += count;
+            if *offset == prefix.bytes.len() {
+                stream.prefix = None;
+            }
             count
         } else if stream.eof {
             0
@@ -112,7 +110,6 @@ impl<R: AsyncRead + Unpin> AsyncRead for RequestStream<R> {
             stream.eof = true;
             let _ = ready!(stream.retention.poll_flush(cx));
         } else {
-            stream.delivered_bytes = true;
             stream.retention.record(&buffer[..count], cx);
         }
         Poll::Ready(Ok(count))

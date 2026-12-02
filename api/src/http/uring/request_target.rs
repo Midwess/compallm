@@ -1,12 +1,20 @@
+use http::{HeaderMap, HeaderName, HeaderValue, Method};
 use router::connection::{RING_BUFFER_BYTES, RingBuffers, RingChunk};
 use std::{io, net::Shutdown};
 use tokio_uring::net::TcpStream;
 
-const MAX_REQUEST_LINE_BYTES: usize = 128 * 1024;
+const MAX_HEAD_BYTES: usize = 128 * 1024;
+const MAX_FIELDS: usize = 64;
 
 pub(super) enum Target {
     Http(TcpStream, Prefix),
-    Llm(TcpStream, Prefix),
+    Llm {
+        socket: TcpStream,
+        prefix: Prefix,
+        method: Method,
+        url: String,
+        headers: HeaderMap,
+    },
 }
 
 pub(super) enum Prefix {
@@ -35,55 +43,101 @@ impl Drop for Pending {
 
 pub(super) async fn inspect(socket: TcpStream, buffers: &RingBuffers) -> io::Result<Target> {
     let mut pending = Pending(Some(socket));
-    let (is_llm, prefix) =
-        read_target(pending.0.as_ref().expect("request socket"), buffers).await?;
-    let socket = pending.0.take().expect("inspected request socket");
-    Ok(if is_llm {
-        Target::Llm(socket, prefix)
-    } else {
-        Target::Http(socket, prefix)
-    })
-}
-
-async fn read_target(socket: &TcpStream, buffers: &RingBuffers) -> io::Result<(bool, Prefix)> {
+    let socket = pending.0.as_ref().expect("request socket");
     let mut prefix = Prefix::Ring(buffers.read(socket, RING_BUFFER_BYTES).await?);
-    let mut line_start = 0;
-    let mut scan = 0;
-    loop {
-        let bytes = prefix.as_ref();
-        while let Some(offset) = memchr::memchr(b'\n', &bytes[scan..]) {
-            scan += offset + 1;
-            let line = &bytes[line_start..scan];
-            if matches!(line, b"\r\n" | b"\n") {
-                line_start = scan;
-                continue;
+
+    let mut start = 0;
+    while let Some(end) = read_line(socket, buffers, &mut prefix, start).await? {
+        let line = &prefix.as_ref()[start..end];
+        if matches!(line, b"\r\n" | b"\n") {
+            start = end;
+            continue;
+        }
+        let mut request = httparse::Request::new(&mut []);
+        if request.parse(line).is_ok()
+            && let Some(url) = request.path.filter(|url| router::is_llm_target(url))
+            && let Some(method) = request.method
+        {
+            let method = Method::from_bytes(method.as_bytes()).map_err(invalid_head)?;
+            let url = url.to_owned();
+            let mut start = end;
+            while let Some(line_end) = read_line(socket, buffers, &mut prefix, start).await? {
+                if matches!(&prefix.as_ref()[start..line_end], b"\r\n" | b"\n") {
+                    let headers = parse_headers(&prefix.as_ref()[end..line_end])?;
+                    return Ok(Target::Llm {
+                        socket: pending.0.take().expect("inspected request socket"),
+                        prefix,
+                        method,
+                        url,
+                        headers,
+                    });
+                }
+                start = line_end;
             }
-            let mut request = httparse::Request::new(&mut []);
-            return Ok((
-                request.parse(line).is_ok() && request.path.is_some_and(router::is_llm_target),
-                prefix,
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "incomplete or oversized request head",
             ));
         }
+        break;
+    }
+    Ok(Target::Http(
+        pending.0.take().expect("inspected request socket"),
+        prefix,
+    ))
+}
+
+async fn read_line(
+    socket: &TcpStream,
+    buffers: &RingBuffers,
+    prefix: &mut Prefix,
+    mut scan: usize,
+) -> io::Result<Option<usize>> {
+    loop {
+        let bytes = prefix.as_ref();
+        if let Some(offset) = memchr::memchr(b'\n', &bytes[scan..]) {
+            return Ok(Some(scan + offset + 1));
+        }
         scan = bytes.len();
-        let limit = (MAX_REQUEST_LINE_BYTES - scan).min(RING_BUFFER_BYTES);
+        let limit = (MAX_HEAD_BYTES - scan).min(RING_BUFFER_BYTES);
         if limit == 0 || scan == 0 {
-            return Ok((false, prefix));
+            return Ok(None);
         }
         let next = buffers.read(socket, limit).await?;
         let next_bytes = next.as_ref();
         if next_bytes.is_empty() {
-            return Ok((false, prefix));
+            return Ok(None);
         }
-        let mut accumulated = match prefix {
+        match prefix {
             Prefix::Ring(chunk) => {
                 let first = chunk.as_ref();
                 let mut bytes = Vec::with_capacity(first.len() + next_bytes.len());
                 bytes.extend_from_slice(first);
-                bytes
+                bytes.extend_from_slice(next_bytes);
+                *prefix = Prefix::Accumulated(bytes);
             }
-            Prefix::Accumulated(bytes) => bytes,
-        };
-        accumulated.extend_from_slice(next_bytes);
-        prefix = Prefix::Accumulated(accumulated);
+            Prefix::Accumulated(bytes) => bytes.extend_from_slice(next_bytes),
+        }
     }
+}
+
+fn parse_headers(bytes: &[u8]) -> io::Result<HeaderMap> {
+    let mut fields = [httparse::EMPTY_HEADER; MAX_FIELDS];
+    let httparse::Status::Complete((_, fields)) =
+        httparse::parse_headers(bytes, &mut fields).map_err(invalid_head)?
+    else {
+        return Err(io::ErrorKind::UnexpectedEof.into());
+    };
+    let mut headers = HeaderMap::with_capacity(fields.len());
+    for field in fields {
+        headers.append(
+            HeaderName::from_bytes(field.name.as_bytes()).map_err(invalid_head)?,
+            HeaderValue::from_bytes(field.value).map_err(invalid_head)?,
+        );
+    }
+    Ok(headers)
+}
+
+fn invalid_head(error: impl Into<Box<dyn std::error::Error + Send + Sync>>) -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, error)
 }

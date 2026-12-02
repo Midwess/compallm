@@ -7,15 +7,12 @@ publish = false
 
 [dependencies]
 futures-util = { workspace = true, features = ["io", "std"] }
-httparse = "1"
 http = "1"
-memchr = "2"
 file-temp = { path = "../libs/file-temp" }
 futures-io.workspace = true
 tokio-uring.workspace = true
 reusable-box-future = "0.2"
 sec = { path = "../sec" }
-smallvec = "1"
 
 [lints]
 workspace = true

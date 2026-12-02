@@ -216,8 +216,16 @@ impl Worker {
             return;
         };
         match inspected {
-            request_target::Target::Llm(socket, prefix) => {
-                let connection = self.storage.open(socket, peer, prefix.as_ref());
+            request_target::Target::Llm {
+                socket,
+                prefix,
+                method,
+                url,
+                headers,
+            } => {
+                let connection =
+                    self.storage
+                        .open(socket, peer, method, url, headers, prefix.as_ref());
                 drop(prefix);
                 if let Ok(Err(error)) = self
                     .router

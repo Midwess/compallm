@@ -1,5 +1,6 @@
-use super::{Connection, RingBuffers};
+use super::{Connection, RingBuffers, request_stream::RequestStream, tcp_reader::TcpReader};
 use file_temp::Pool;
+use http::{HeaderMap, Method};
 use std::{cell::RefCell, mem, net::SocketAddr, rc::Rc};
 use tokio_uring::net::TcpStream;
 
@@ -23,16 +24,26 @@ impl ConnectionStorage {
         }
     }
 
-    /// Builds a connection with the bytes already read from its TCP stream.
-    pub fn open(&self, stream: TcpStream, peer: SocketAddr, prefix: &[u8]) -> Connection {
-        Connection::new(
-            stream,
-            peer,
+    /// Builds a connection from parsed metadata and bytes already read from its TCP stream.
+    pub fn open(
+        &self,
+        socket: TcpStream,
+        peer: SocketAddr,
+        method: Method,
+        url: String,
+        headers: HeaderMap,
+        prefix: &[u8],
+    ) -> Connection {
+        let reader = TcpReader::new(socket, self.ring_buffers.clone());
+        let stream = RequestStream::new(
+            reader,
+            url,
+            headers,
             prefix,
-            self.files.clone(),
             &self.buffers,
-            self.ring_buffers.clone(),
-        )
+            self.files.clone(),
+        );
+        Connection::new(peer, method, stream)
     }
 }
 
@@ -60,11 +71,6 @@ impl Buffer {
             self.bytes.reserve_exact(BUFFER_BYTES.max(bytes.len()));
         }
         self.bytes.extend_from_slice(bytes);
-    }
-
-    pub(super) fn resize(&mut self, len: usize) {
-        self.take_idle();
-        self.bytes.resize(len, 0);
     }
 
     pub(super) fn append(&mut self, bytes: &[u8]) {

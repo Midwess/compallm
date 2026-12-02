@@ -81,13 +81,25 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         assert_eq!(read_response(&mut llm).await?.0, 501);
         assert_eq!(llm.read(&mut [0]).await?, 0);
 
+        let mut partial = TcpStream::connect(address).await?;
+        partial.write_all(b"GET /llm HTTP/1.1\r\nHost:").await?;
+
         let mut llm = TcpStream::connect(address).await?;
         llm.write_all(b"GET /llm/v1/models HTTP/1.1\r\nHost: localhost\r\n\r\n")
             .await?;
         assert_eq!(read_response(&mut llm).await?.0, 405);
 
+        let mut malformed = TcpStream::connect(address).await?;
+        malformed
+            .write_all(b"GET /llm HTTP/1.1\r\nBroken header\r\n\r\n")
+            .await?;
+        assert_eq!(malformed.read(&mut [0]).await?, 0);
+
+        partial.write_all(b" localhost\r\n\r\n").await?;
+        assert_eq!(read_response(&mut partial).await?.0, 405);
+
         let mut idle = TcpStream::connect(address).await?;
-        idle.write_all(b"GET /api/").await?;
+        idle.write_all(b"GET /llm HTTP/1.1\r\nHost:").await?;
         stop.send(()).expect("server awaiting shutdown");
         server.await??;
         match idle.read(&mut [0]).await {

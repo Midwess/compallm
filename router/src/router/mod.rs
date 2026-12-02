@@ -9,12 +9,10 @@ use std::io;
 pub use events::ConnectionEvent;
 
 fn orchestrator() -> io::Result<(Orchestrator, World)> {
-    use ConnectionEvent::{Connected, HeaderReady};
-    use handler::{llm, request_header};
+    use ConnectionEvent::Connected;
 
     let schedule = Orchestrator::new(sec::orchestrator! {
-        on Connected { async request_header::read; }
-        on HeaderReady { async llm::respond; }
+        on Connected { async handler::llm::respond; }
     })?;
 
     Ok((schedule, World::default()))

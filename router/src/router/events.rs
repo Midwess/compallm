@@ -2,5 +2,4 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ConnectionEvent {
     Connected,
-    HeaderReady,
 }

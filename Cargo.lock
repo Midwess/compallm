@@ -5723,11 +5723,8 @@ dependencies = [
  "futures-io",
  "futures-util",
  "http 1.5.0",
- "httparse",
- "memchr",
  "reusable-box-future",
  "sec",
- "smallvec",
  "tokio-uring",
 ]
 

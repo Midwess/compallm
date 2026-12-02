@@ -1,8 +1,6 @@
-use super::{
-    BufferPool, RequestHeader, RingBuffers, request_stream::RequestStream, tcp_reader::TcpReader,
-};
-use file_temp::Pool;
+use super::{request_stream::RequestStream, tcp_reader::TcpReader};
 use futures_io::AsyncRead;
+use http::{HeaderMap, Method};
 use std::{
     io,
     net::SocketAddr,
@@ -13,22 +11,20 @@ use tokio_uring::{BufResult, buf::BoundedBuf, net::TcpStream};
 
 pub struct Connection {
     peer_addr: SocketAddr,
+    method: Method,
     stream: RequestStream<TcpReader>,
 }
 
 impl Connection {
-    pub(crate) fn new(
-        socket: TcpStream,
+    pub(super) fn new(
         peer_addr: SocketAddr,
-        prefix: &[u8],
-        files: Pool,
-        buffers: &BufferPool,
-        ring_buffers: RingBuffers,
+        method: Method,
+        stream: RequestStream<TcpReader>,
     ) -> Self {
-        let reader = TcpReader::new(socket, ring_buffers);
         Self {
             peer_addr,
-            stream: RequestStream::new(reader, files, buffers, prefix),
+            method,
+            stream,
         }
     }
 
@@ -36,24 +32,16 @@ impl Connection {
         self.peer_addr
     }
 
-    /// Returns the cached HTTP/1 request target.
-    pub fn url(&self) -> Option<&str> {
+    pub fn method(&self) -> &Method {
+        &self.method
+    }
+
+    pub fn url(&self) -> &str {
         self.stream.url()
     }
 
-    /// Returns the cached HTTP/1 request head.
-    pub fn header(&self) -> Option<&RequestHeader> {
-        self.stream.header()
-    }
-
-    /// Caches the request target before the first stream read.
-    pub async fn read_url(&mut self) -> io::Result<&str> {
-        self.stream.read_url().await
-    }
-
-    /// Caches the request head before the first stream read.
-    pub async fn read_header(&mut self) -> io::Result<&RequestHeader> {
-        self.stream.read_header().await
+    pub fn headers(&self) -> &HeaderMap {
+        self.stream.headers()
     }
 
     /// Writes a complete buffer on the connection's ring and returns the buffer.

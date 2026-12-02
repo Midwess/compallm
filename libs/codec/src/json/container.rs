@@ -117,7 +117,7 @@ impl JsonContainer {
         }
     }
 
-    pub(crate) fn advance_opened_object(
+    pub(crate) fn advance_opened_value(
         &mut self,
         input: &mut &[u8],
         eof: bool,
@@ -128,7 +128,7 @@ impl JsonContainer {
         let source = *input;
         match self
             .decoder
-            .capture_opened_object(input, eof)
+            .capture_opened_value(input, eof)
             .inspect_err(|_| self.failed = true)?
         {
             DecoderStatus::Component(range) => {
@@ -151,6 +151,17 @@ impl JsonContainer {
             return Err(JsonDecodeError::InvalidState);
         }
         self.decoder.deserialize_current(source)
+    }
+
+    pub(crate) fn deserialize_current_seed<'de, S: serde::de::DeserializeSeed<'de>>(
+        &'de self,
+        source: &'de [u8],
+        seed: S,
+    ) -> Result<S::Value, JsonDecodeError> {
+        if self.failed {
+            return Err(JsonDecodeError::InvalidState);
+        }
+        self.decoder.deserialize_current_seed(source, seed)
     }
 
     pub fn view_current<'a>(

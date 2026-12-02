@@ -7,8 +7,63 @@ use codec::encoder::{Encoder, EncoderStatus};
 use codec::llm::text::component::TextRequestComponent;
 use std::fmt::Debug;
 
-pub fn round_trip<D, E>(protocol: &str, body: &[u8], decoder: D, mut encoder: E, components: usize)
+#[allow(dead_code)]
+pub fn assert_fragmented_matches<D>(body: &[u8], decoder: impl Fn() -> D)
 where
+    D: for<'a> Decoder<Component<'a> = TextRequestComponent<&'a str>> + 'static,
+    D::Error: Debug,
+{
+    let collect = |chunk| {
+        let mut decoder = decoder();
+        let mut components = Vec::new();
+        let mut chunks = body.chunks(chunk).peekable();
+        while let Some(mut input) = chunks.next() {
+            let eof = chunks.peek().is_none();
+            loop {
+                match decoder.next(&mut input, eof).unwrap() {
+                    DecoderStatus::Component(component) => components.push(component.into_owned()),
+                    DecoderStatus::NeedInput => {
+                        assert!(input.is_empty() && !eof);
+                        break;
+                    }
+                    DecoderStatus::Finished => {
+                        assert!(input.is_empty() && eof);
+                        decoder.finish().unwrap();
+                        return components;
+                    }
+                }
+            }
+        }
+        panic!("decoder did not finish");
+    };
+    assert_eq!(collect(1), collect(16 * 1024));
+}
+
+pub fn round_trip<D, E>(protocol: &str, body: &[u8], decoder: D, encoder: E, components: usize)
+where
+    D: for<'a> Decoder<Component<'a> = TextRequestComponent<&'a str>> + 'static,
+    D::Error: Debug,
+    for<'a> E: Encoder<TextRequestComponent<&'a str>>,
+    for<'a> <E as Encoder<TextRequestComponent<&'a str>>>::Error: Debug,
+{
+    round_trip_with_expected(
+        protocol,
+        body,
+        decoder,
+        encoder,
+        components,
+        &serde_json::from_slice(body).unwrap(),
+    );
+}
+
+pub fn round_trip_with_expected<D, E>(
+    protocol: &str,
+    body: &[u8],
+    decoder: D,
+    mut encoder: E,
+    components: usize,
+    expected: &serde_json::Value,
+) where
     D: for<'a> Decoder<Component<'a> = TextRequestComponent<&'a str>> + 'static,
     D::Error: Debug,
     for<'a> E: Encoder<TextRequestComponent<&'a str>>,
@@ -21,7 +76,11 @@ where
     let mut seen = 0;
     let mut decoder = decoder;
     #[cfg(feature = "copy-profile")]
-    codec::json::copy_profile::take_copied_input_bytes();
+    {
+        codec::json::copy_profile::take_copied_input_bytes();
+        codec::json::copy_profile::take_normalized_input_bytes();
+        codec::json::copy_profile::take_staged_output_bytes();
+    }
     let measurement = AllocationMeasurement::start();
     'reads: loop {
         let size = source.len().min(input_buffer.len());
@@ -63,11 +122,21 @@ where
     #[cfg(feature = "copy-profile")]
     {
         let copied = codec::json::copy_profile::take_copied_input_bytes();
-        assert_eq!(copied, 0);
+        let normalized = codec::json::copy_profile::take_normalized_input_bytes();
+        let staged = codec::json::copy_profile::take_staged_output_bytes();
+        assert_eq!(
+            copied, 0,
+            "contiguous {protocol} request copied into capture scratch"
+        );
         println!(
-            "{protocol} request (16 KiB): {copied}/{} copied ({:.2}%); {} allocations, {} reallocations, {} bytes requested",
+            "{protocol} encoder overflow: {staged}/{} bytes staged",
+            cursor + written
+        );
+        assert_eq!(staged, 0);
+        println!(
+            "{protocol} request (16 KiB): {copied} capture bytes + {normalized} normalized input bytes / {} ({:.2}%); {} allocations, {} reallocations, {} bytes requested",
             body.len(),
-            100.0 * copied as f64 / body.len() as f64,
+            100.0 * (copied + normalized) as f64 / body.len() as f64,
             count.allocations,
             count.reallocations,
             count.requested_bytes,
@@ -81,7 +150,7 @@ where
     assert_eq!(seen, components);
     assert_eq!((count.allocations, count.reallocations), (0, 0));
     assert_eq!(
-        serde_json::from_slice::<serde_json::Value>(&output[..cursor + written]).unwrap(),
-        serde_json::from_slice::<serde_json::Value>(body).unwrap(),
+        &serde_json::from_slice::<serde_json::Value>(&output[..cursor + written]).unwrap(),
+        expected,
     );
 }

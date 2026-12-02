@@ -15,6 +15,8 @@ pub struct AnthropicTextResponseEncoder {
     stop: bool,
     usage: bool,
     error: bool,
+    finish: Option<Option<&'static str>>,
+    finishing: bool,
 }
 
 impl AnthropicTextResponseEncoder {
@@ -70,7 +72,20 @@ impl AnthropicTextResponseEncoder {
             | TextResponseComponent::AnnotatedTextBlock { .. }
             | TextResponseComponent::ToolCall(_)
             | TextResponseComponent::ReasoningBlock(_) => self.choice || !self.writer.can_append(),
-            TextResponseComponent::StopReason { .. } => self.choice || self.stop,
+            TextResponseComponent::CompletionStatus { .. }
+            | TextResponseComponent::IncompleteReason { .. } => {
+                return Err(EncoderError::Unsupported(
+                    "standalone completion status or incomplete reason",
+                ));
+            }
+            TextResponseComponent::StopReason { .. }
+            | TextResponseComponent::FinishReason {
+                scope: crate::llm::text::component::ResponseScope::Response,
+                ..
+            } => self.choice || self.stop,
+            TextResponseComponent::FinishReason { .. } => {
+                return Err(EncoderError::Unsupported("Anthropic finish reason scope"));
+            }
             TextResponseComponent::Usage(_) => self.usage,
             TextResponseComponent::Error(_) => {
                 self.writer.started() && self.pending != Some(Field::Error)
@@ -103,7 +118,7 @@ impl AnthropicTextResponseEncoder {
                 self.writer
                     .value(Some("model"), &value.model.as_ref(), output, written)
             }
-            (C::Choice(_) | C::StopReason { .. }, 0) => {
+            (C::Choice(_) | C::StopReason { .. } | C::FinishReason { .. }, 0) => {
                 self.writer
                     .value(Some("role"), &"assistant", output, written)
             }
@@ -147,11 +162,11 @@ impl AnthropicTextResponseEncoder {
                 self.writer
                     .value(None, &ThinkingOutput::try_from(detail)?, output, written)
             }
-            (C::StopReason { .. }, 1) => {
+            (C::StopReason { .. } | C::FinishReason { .. }, 1) => {
                 self.writer
                     .value(Some("stop_reason"), &stop, output, written)
             }
-            (C::StopReason { .. }, 2) => self.writer.value(
+            (C::StopReason { .. } | C::FinishReason { .. }, 2) => self.writer.value(
                 Some("stop_sequence"),
                 &Option::<&str>::None,
                 output,
@@ -180,7 +195,10 @@ impl AnthropicTextResponseEncoder {
             TextResponseComponent::Choice(value) => {
                 (&value.native_finish_reason, &value.finish_reason)
             }
-            TextResponseComponent::StopReason { native, normalized } => (native, normalized),
+            TextResponseComponent::StopReason { native, normalized }
+            | TextResponseComponent::FinishReason {
+                native, normalized, ..
+            } => (native, normalized),
             _ => (&None, &None),
         };
         let stop = StopReason::encode(
@@ -210,6 +228,9 @@ impl AnthropicTextResponseEncoder {
         }
         let count = match field {
             Field::Metadata | Field::StopReason => 3,
+            Field::CompletionStatus | Field::IncompleteReason => {
+                return Err(EncoderError::InvalidState);
+            }
             Field::Choice => 4,
             Field::Error => 2,
             Field::Usage
@@ -226,6 +247,9 @@ impl AnthropicTextResponseEncoder {
         }
         match field {
             Field::Metadata => self.metadata = true,
+            Field::CompletionStatus | Field::IncompleteReason => {
+                return Err(EncoderError::InvalidState);
+            }
             Field::Choice => self.choice = true,
             Field::TextBlock
             | Field::AnnotatedTextBlock
@@ -263,9 +287,68 @@ impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for AnthropicTextResponseE
         if self.writer.failed() {
             return Err(EncoderError::InvalidState);
         }
+        if self.finishing && component.is_some() {
+            return Err(EncoderError::InvalidState);
+        }
+        if let Some(TextResponseComponent::FinishReason {
+            scope: crate::llm::text::component::ResponseScope::Response,
+            normalized,
+            native,
+        }) = component.as_deref()
+        {
+            if self.error
+                || self.pending.is_some()
+                || self.choice
+                || self.stop
+                || self.finish.is_some()
+            {
+                return Err(EncoderError::InvalidState);
+            }
+            let mapped = StopReason::encode(
+                native.as_ref().map(AsRef::as_ref),
+                normalized.as_ref().map(AsRef::as_ref),
+            );
+            let mapped = match mapped {
+                Some(value) => Some(value),
+                None if native.is_none() && normalized.is_none() => None,
+                None => return Err(EncoderError::Unsupported("Anthropic stop reason")),
+            };
+            self.finish = Some(mapped);
+            return Ok(EncoderStatus::ComponentFinished { written: 0 });
+        }
         match component {
             Some(component) => self.encode(component, output),
-            None => self.finalize(output),
+            None => {
+                self.finishing = true;
+                let written = if let Some(native) = self.finish {
+                    if !self.metadata || self.error {
+                        return Err(EncoderError::IncompleteInput);
+                    }
+                    let reason = TextResponseComponent::StopReason {
+                        native,
+                        normalized: None,
+                    };
+                    match self.encode(&reason, output)? {
+                        status @ EncoderStatus::NeedOutput { .. } => return Ok(status),
+                        EncoderStatus::ComponentFinished { written } => {
+                            self.finish = None;
+                            written
+                        }
+                        _ => return Err(EncoderError::InvalidState),
+                    }
+                } else {
+                    0
+                };
+                match self.finalize(&mut output[written..])? {
+                    EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
+                        written: written + count,
+                    }),
+                    EncoderStatus::Finished { written: count } => Ok(EncoderStatus::Finished {
+                        written: written + count,
+                    }),
+                    _ => Err(EncoderError::InvalidState),
+                }
+            }
         }
     }
 

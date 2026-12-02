@@ -44,14 +44,15 @@ pub(in crate::llm::text::protocol::copenai::request) enum RoleWire {
 #[serde_as]
 #[derive(Serialize)]
 #[serde(remote = "Content", untagged)]
-pub(super) enum ContentWire<T: Serialize> {
+pub(super) enum ContentWire<T: Serialize + AsRef<str>> {
     Null,
     Text(T),
     Object(#[serde(with = "ObjectMessageWire")] ObjectMessage<T>),
     Array(#[serde_as(as = "Vec<ObjectMessageWire<T>>")] Vec<ObjectMessage<T>>),
+    TextBlocksView(crate::json::JsonView<T>),
 }
 
-impl<T: Serialize> SerializeAs<Content<T>> for ContentWire<T> {
+impl<T: Serialize + AsRef<str>> SerializeAs<Content<T>> for ContentWire<T> {
     fn serialize_as<S: Serializer>(value: &Content<T>, serializer: S) -> Result<S::Ok, S::Error> {
         Self::serialize(value, serializer)
     }
@@ -221,7 +222,9 @@ impl ContentVisitor {
     >(
         deserializer: D,
     ) -> Result<Option<Content<&'de str>>, D::Error> {
-        deserializer.deserialize_any(ContentVisitor).map(Some)
+        deserializer
+            .deserialize_newtype_struct("codec::json::collection_or_value", ContentVisitor)
+            .map(Some)
     }
 }
 pub(in crate::llm::text::protocol::copenai::request) struct ContentVisitor;
@@ -242,23 +245,39 @@ impl<'de> serde::de::Visitor<'de> for ContentVisitor {
             .map(|v| Content::Object(v.into()))
     }
     fn visit_seq<A: serde::de::SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
-        let mut parts = Vec::new();
-        while let Some(part) = seq.next_element::<TextPart<'de>>()? {
-            parts.push(part.into());
+        use serde::de::Error;
+        struct Validate;
+        impl<'de> serde::de::DeserializeSeed<'de> for Validate {
+            type Value = ();
+            fn deserialize<D: Deserializer<'de>>(self, de: D) -> Result<(), D::Error> {
+                compallm_serde_rules::deserialize::validate_sequence::<TextPart<'de>, D>(de)
+            }
         }
-        Ok(Content::Array(parts))
+        let source = seq
+            .next_element::<&'de str>()?
+            .ok_or_else(|| A::Error::custom("missing text block source"))?;
+        seq.next_element_seed(Validate)?
+            .ok_or_else(|| A::Error::custom("missing text blocks"))?;
+        Ok(Content::TextBlocksView(
+            crate::json::JsonView::from_validated(source),
+        ))
     }
 }
 #[derive(Deserialize)]
-#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
-enum TextPart<'a> {
-    Text {
-        #[serde(borrow)]
-        text: &'a str,
-    },
+#[serde(deny_unknown_fields)]
+struct TextPart<'a> {
+    #[serde(rename = "type")]
+    _kind: TextKind,
+    #[serde(borrow, deserialize_with = "borrowed::text")]
+    text: &'a str,
+}
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum TextKind {
+    Text,
 }
 impl<'a> From<TextPart<'a>> for ObjectMessage<&'a str> {
-    fn from(TextPart::Text { text }: TextPart<'a>) -> Self {
+    fn from(TextPart { text, .. }: TextPart<'a>) -> Self {
         Self::Text { text }
     }
 }

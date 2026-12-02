@@ -3,6 +3,65 @@ use crate::json::{JsonEncoder, JsonToken};
 use crate::llm::text::component::TextResponseComponent;
 use serde::Serialize;
 
+pub(in crate::llm::text) struct ChoiceFinish {
+    pub index: Option<u32>,
+    normalized: String,
+    native: String,
+    has_normalized: bool,
+    has_native: bool,
+}
+
+impl Default for ChoiceFinish {
+    fn default() -> Self {
+        Self {
+            index: None,
+            normalized: String::from_utf8(vec![0; 4096]).expect("ASCII"),
+            native: String::from_utf8(vec![0; 4096]).expect("ASCII"),
+            has_normalized: false,
+            has_native: false,
+        }
+    }
+}
+
+impl ChoiceFinish {
+    pub fn store(
+        &mut self,
+        index: u32,
+        normalized: Option<&str>,
+        native: Option<&str>,
+    ) -> Result<EncoderStatus, EncoderError> {
+        if self.index.is_some() {
+            return Err(EncoderError::InvalidInput("duplicate choice finish reason"));
+        }
+        self.index = Some(index);
+        self.has_normalized = normalized.is_some();
+        self.has_native = native.is_some();
+        self.normalized.clear();
+        self.native.clear();
+        self.normalized.push_str(normalized.unwrap_or_default());
+        self.native.push_str(native.unwrap_or_default());
+        Ok(EncoderStatus::ComponentFinished { written: 0 })
+    }
+
+    pub fn reasons(&self, index: u32) -> Result<(Option<&str>, Option<&str>), EncoderError> {
+        if self.index.is_some_and(|pending| pending != index) {
+            return Err(EncoderError::InvalidInput(
+                "finish reason belongs to another choice",
+            ));
+        }
+        Ok((
+            self.has_normalized.then_some(self.normalized.as_str()),
+            self.has_native.then_some(self.native.as_str()),
+        ))
+    }
+
+    pub fn clear(&mut self) {
+        self.index = None;
+        self.has_normalized = false;
+        self.has_native = false;
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(in crate::llm::text) enum Field {
     Metadata,
@@ -12,6 +71,8 @@ pub(in crate::llm::text) enum Field {
     ToolCall,
     ReasoningBlock,
     StopReason,
+    CompletionStatus,
+    IncompleteReason,
     Usage,
     Error,
 }
@@ -25,7 +86,10 @@ impl Field {
             TextResponseComponent::AnnotatedTextBlock { .. } => Self::AnnotatedTextBlock,
             TextResponseComponent::ToolCall(_) => Self::ToolCall,
             TextResponseComponent::ReasoningBlock(_) => Self::ReasoningBlock,
-            TextResponseComponent::StopReason { .. } => Self::StopReason,
+            TextResponseComponent::StopReason { .. }
+            | TextResponseComponent::FinishReason { .. } => Self::StopReason,
+            TextResponseComponent::CompletionStatus { .. } => Self::CompletionStatus,
+            TextResponseComponent::IncompleteReason { .. } => Self::IncompleteReason,
             TextResponseComponent::Usage(_) => Self::Usage,
             TextResponseComponent::Error(_) => Self::Error,
         }

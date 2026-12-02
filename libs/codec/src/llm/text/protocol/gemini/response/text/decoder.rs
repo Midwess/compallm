@@ -22,6 +22,7 @@ pub struct GeminiTextResponseDecoder {
     usage: bool,
     error: bool,
     candidates: bool,
+    pending_choice: Option<usize>,
 }
 
 impl Default for GeminiTextResponseDecoder {
@@ -40,6 +41,7 @@ impl GeminiTextResponseDecoder {
         self.usage = false;
         self.error = false;
         self.candidates = false;
+        self.pending_choice = None;
     }
 
     pub fn new() -> Self {
@@ -52,6 +54,7 @@ impl GeminiTextResponseDecoder {
             usage: false,
             error: false,
             candidates: false,
+            pending_choice: None,
         }
     }
 }
@@ -67,6 +70,16 @@ impl Decoder for GeminiTextResponseDecoder {
     ) -> Result<DecoderStatus<Self::Component<'a>>, Self::Error> {
         use TextResponseComponent as C;
         self.state.begin(DecoderError::InvalidState)?;
+        if let Some(consumed) = self.pending_choice.take() {
+            let source = *input;
+            *input = source.get(consumed..).ok_or(DecoderError::InvalidState)?;
+            let mut candidate = self.reader.deserialize_current::<Candidate<'_>>(source)?;
+            candidate.finish_reason = None;
+            self.state.succeeded();
+            return Ok(DecoderStatus::Component(C::Choice(
+                candidate.try_into().map_err(DecoderError::InvalidInput)?,
+            )));
+        }
         let (field, source) = loop {
             let (step, source) = self.reader.advance(input, eof)?;
             match step {
@@ -147,11 +160,24 @@ impl Decoder for GeminiTextResponseDecoder {
             }
         };
         let component = match field {
-            Field::Candidate => C::Choice(
-                self.reader
+            Field::Candidate => {
+                let choice: crate::llm::text::component::ResponseChoice<_, _> = self
+                    .reader
                     .deserialize_current::<Candidate<'_>>(source)?
-                    .into(),
-            ),
+                    .try_into()
+                    .map_err(DecoderError::InvalidInput)?;
+                if choice.native_finish_reason.is_some() {
+                    self.pending_choice = Some(source.len() - input.len());
+                    *input = source;
+                    C::FinishReason {
+                        scope: crate::llm::text::component::ResponseScope::Choice(choice.index),
+                        normalized: choice.finish_reason,
+                        native: choice.native_finish_reason,
+                    }
+                } else {
+                    C::Choice(choice)
+                }
+            }
             Field::Usage => C::Usage(self.reader.deserialize_current::<Usage>(source)?.into()),
             Field::Error => C::Error(self.reader.deserialize_current::<Error<'_>>(source)?.into()),
         };
@@ -161,7 +187,7 @@ impl Decoder for GeminiTextResponseDecoder {
 
     fn finish(self) -> Result<(), Self::Error> {
         self.state.finish(
-            self.reader.closed(),
+            self.reader.closed() && self.pending_choice.is_none(),
             DecoderError::InvalidState,
             DecoderError::IncompleteInput,
         )?;

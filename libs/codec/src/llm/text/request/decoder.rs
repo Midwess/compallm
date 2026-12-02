@@ -39,7 +39,7 @@ pub(in crate::llm::text) struct TextRequestDecoder<F> {
 }
 
 impl<F: Copy> TextRequestDecoder<F> {
-    pub(in crate::llm::text) fn advance_opened_object<'input>(
+    pub(in crate::llm::text) fn advance_opened_value<'input>(
         &mut self,
         input: &mut &'input [u8],
         previous_source: &'input [u8],
@@ -60,7 +60,7 @@ impl<F: Copy> TextRequestDecoder<F> {
             .ok_or(DecoderError::InvalidState)?;
         let source = &previous_source[opening..];
         let mut value = source;
-        let status = self.json.advance_opened_object(&mut value, eof)?;
+        let status = self.json.advance_opened_value(&mut value, eof)?;
         *input = value;
         match status {
             DecoderStatus::Component(()) => {
@@ -184,6 +184,16 @@ impl<F: Copy> TextRequestDecoder<F> {
         source: &'a [u8],
     ) -> Result<T, DecoderError> {
         self.json.deserialize_current(source).map_err(Into::into)
+    }
+
+    pub(crate) fn deserialize_current_seed<'de, S: serde::de::DeserializeSeed<'de>>(
+        &'de self,
+        source: &'de [u8],
+        seed: S,
+    ) -> Result<S::Value, DecoderError> {
+        self.json
+            .deserialize_current_seed(source, seed)
+            .map_err(Into::into)
     }
 
     pub(in crate::llm::text) fn finish(self) -> Result<(), DecoderError> {

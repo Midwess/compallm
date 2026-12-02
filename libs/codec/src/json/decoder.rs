@@ -194,6 +194,14 @@ impl JsonDecoder {
         &'de self,
         source: &'de [u8],
     ) -> Result<T, JsonDecodeError> {
+        self.deserialize_current_seed(source, std::marker::PhantomData::<T>)
+    }
+
+    pub(crate) fn deserialize_current_seed<'de, S: serde::de::DeserializeSeed<'de>>(
+        &'de self,
+        source: &'de [u8],
+        seed: S,
+    ) -> Result<S::Value, JsonDecodeError> {
         if self.current_source != Some((source.as_ptr() as usize, source.len())) {
             return Err(JsonDecodeError::InvalidState);
         }
@@ -208,7 +216,7 @@ impl JsonDecoder {
             .inner
             .try_borrow_mut()
             .map_err(|_| JsonDecodeError::InvalidState)?;
-        self.parse.deserialize(bytes, &mut inner)
+        self.parse.deserialize_seed(bytes, &mut inner, seed)
     }
 
     pub fn view_current<'a>(
@@ -255,12 +263,15 @@ impl JsonDecoder {
         JsonParser::capture(&mut self.reader, &mut self.parse, input, eof, false)
     }
 
-    pub(super) fn capture_opened_object(
+    pub(super) fn capture_opened_value(
         &mut self,
         input: &mut &[u8],
         eof: bool,
     ) -> Result<DecoderStatus<std::ops::Range<usize>>, JsonDecodeError> {
-        if !input.starts_with(b"{") || !self.parse.unseed_object() {
+        let Some(&opening @ (b'{' | b'[')) = input.first() else {
+            return Err(JsonDecodeError::InvalidState);
+        };
+        if !self.parse.unseed_container(opening) {
             return Err(JsonDecodeError::InvalidState);
         }
         JsonParser::capture(&mut self.reader, &mut self.parse, input, eof, true)
@@ -302,7 +313,7 @@ impl JsonParser {
         parse: &mut ParseState,
         input: &mut &[u8],
         eof: bool,
-        opened_object: bool,
+        opened_value: bool,
     ) -> Result<DecoderStatus<std::ops::Range<usize>>, JsonDecodeError> {
         if reader.failed {
             return Err(JsonDecodeError::InvalidState);
@@ -329,7 +340,7 @@ impl JsonParser {
         }
         let start = original_length - input.len();
         let source = *input;
-        if opened_object {
+        if opened_value {
             *input = &source[1..];
         }
         loop {

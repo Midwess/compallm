@@ -118,6 +118,7 @@ impl<T: Serialize + AsRef<str>> Serialize for ToolsOutput<'_, T> {
                     )?;
                 }
             }
+
             Collection::View(view) => {
                 for item in view
                     .borrowed()

@@ -219,12 +219,14 @@ impl Decoder for AnthropicTextResponseDecoder {
                     T::ValueString(_, value) => Some(value),
                     _ => None,
                 };
-                C::StopReason {
+                C::FinishReason {
+                    scope: crate::llm::text::component::ResponseScope::Response,
                     normalized: native.map(StopReason::normalize),
                     native,
                 }
             }
-            Ready::MissingStop => C::StopReason {
+            Ready::MissingStop => C::FinishReason {
+                scope: crate::llm::text::component::ResponseScope::Response,
                 normalized: None,
                 native: None,
             },

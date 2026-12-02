@@ -72,8 +72,9 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
             "reasoning" => {
                 let details = value.summary.ok_or("missing reasoning summary array")?;
                 let details = if let Some(Text(data)) = value.encrypted_content {
-                    let encrypted =
+                    let mut encrypted =
                         SummaryVisitor::detail(ReasoningDetailContent::Encrypted { data });
+                    encrypted.id = Some(id);
                     match details {
                         Collection::Owned(mut details) if !details.is_empty() => {
                             details.push(encrypted);

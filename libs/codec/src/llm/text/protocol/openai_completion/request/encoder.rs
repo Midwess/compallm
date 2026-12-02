@@ -250,8 +250,8 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
             Some(C::TopK(_) | C::Provider(_)) => {
-                self.request.poison();
-                return Err(RequestEncodeError::InvalidState);
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
             Some(C::Stop(Stop::Text(value))) => {
                 JsonToken::ValueString(Some("stop"), value.as_ref())

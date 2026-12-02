@@ -22,6 +22,7 @@ pub struct OpenAIResponseRequestDecoder {
     have_token_limit: bool,
     have_model: bool,
     have_messages: bool,
+    reasoning_buffer: Vec<u8>,
 }
 
 impl OpenAIResponseRequestDecoder {
@@ -31,6 +32,7 @@ impl OpenAIResponseRequestDecoder {
             have_token_limit: false,
             have_model: false,
             have_messages: false,
+            reasoning_buffer: vec![0; 4096],
         }
     }
 }
@@ -96,6 +98,15 @@ impl Decoder for OpenAIResponseRequestDecoder {
                     };
                     self.request
                         .enter(field, mode, matches!(field, Field::Messages))?;
+                    if matches!(mode, CaptureMode::Value) {
+                        if let Some(source) =
+                            self.request.advance_opened_value(input, source, eof)?
+                        {
+                            break (Ready::Value(field), source);
+                        }
+                        self.request.complete();
+                        return Ok(DecoderStatus::NeedInput);
+                    }
                 }
             }
         };
@@ -162,7 +173,9 @@ impl Decoder for OpenAIResponseRequestDecoder {
             Ready::Value(field) => match field {
                 Field::Messages => {
                     let value = json.deserialize_current::<MessageInput<'_>>(source)?;
-                    let message = value.try_into().map_err(DecoderError::InvalidInput)?;
+                    let message = value
+                        .into_message(&mut self.reasoning_buffer)
+                        .map_err(DecoderError::InvalidInput)?;
                     self.have_messages = true;
                     C::Message(message)
                 }

@@ -1,7 +1,7 @@
 use super::super::wire::{Candidate, Error, Usage};
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
 use crate::llm::text::component::TextResponseComponent;
-use crate::llm::text::response::text::encoder::{Field, TextResponseWriter};
+use crate::llm::text::response::text::encoder::{ChoiceFinish, Field, TextResponseWriter};
 
 #[derive(Default)]
 pub struct GeminiTextResponseEncoder {
@@ -11,6 +11,7 @@ pub struct GeminiTextResponseEncoder {
     id_written: bool,
     usage: bool,
     error: bool,
+    finish: ChoiceFinish,
 }
 
 impl GeminiTextResponseEncoder {
@@ -31,8 +32,23 @@ impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for GeminiTextResponseEnco
         if self.writer.failed() {
             return Err(EncoderError::InvalidState);
         }
+        if let Some(TextResponseComponent::FinishReason {
+            scope: crate::llm::text::component::ResponseScope::Choice(index),
+            normalized,
+            native,
+        }) = component.as_deref()
+        {
+            if self.pending.is_some() || self.error || self.writer.finalizing() {
+                return Err(EncoderError::InvalidState);
+            }
+            return self.finish.store(
+                *index,
+                normalized.as_ref().map(AsRef::as_ref),
+                native.as_ref().map(AsRef::as_ref),
+            );
+        }
         let Some(component) = component else {
-            if self.pending.is_some() {
+            if self.pending.is_some() || self.finish.index.is_some() {
                 return Err(EncoderError::InvalidState);
             }
             if !self.writer.started() {
@@ -82,8 +98,13 @@ impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for GeminiTextResponseEnco
         }
         let complete = match component {
             C::Choice(value) => {
-                self.writer
-                    .value(None, &Candidate::try_from(&*value)?, output, &mut written)?
+                let (finish, native) = self.finish.reasons(value.index)?;
+                let mut candidate = Candidate::try_from(&*value)?;
+                if self.finish.index.is_some() {
+                    candidate.finish_reason =
+                        native.or_else(|| finish.map(super::super::wire::gemini_finish));
+                }
+                self.writer.value(None, &candidate, output, &mut written)?
             }
             C::Metadata(value) => {
                 if !self.id_written {
@@ -124,6 +145,7 @@ impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for GeminiTextResponseEnco
         }
         self.pending = None;
         match field {
+            Field::Choice => self.finish.clear(),
             Field::Metadata => self.metadata = true,
             Field::Usage => self.usage = true,
             Field::Error => self.error = true,

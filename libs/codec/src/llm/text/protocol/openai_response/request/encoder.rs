@@ -45,24 +45,36 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         component: &TextRequestComponent<S>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, RequestEncodeError> {
+        let TextRequestComponent::Message(message) = component else {
+            return Err(RequestEncodeError::InvalidState);
+        };
+        if message.reasoning.is_some() || message.reasoning_content.is_some() {
+            return Err(RequestEncodeError::InvalidState);
+        }
+        let encrypted = super::component::message::encrypted_output(message)
+            .map_err(|_| RequestEncodeError::InvalidState)?;
+        let prefix = usize::from(encrypted.is_some());
+        let count = super::component::message::item_count(message) + prefix;
+        if count == 0 {
+            return Err(RequestEncodeError::InvalidState);
+        }
         let mut written = match self.request.prepare_messages(output)? {
             EncoderStatus::ComponentFinished { written } => written,
             status => return Ok(status),
         };
-        let TextRequestComponent::Message(message) = component else {
-            return Err(RequestEncodeError::InvalidState);
-        };
-        let count = super::component::message::item_count(message);
-        if count == 0 {
-            return Err(RequestEncodeError::InvalidState);
-        }
         loop {
-            let value = MessageOutput::try_from((message, self.message_index))
-                .map_err(|_| RequestEncodeError::InvalidState)?;
-            match self
-                .request
-                .encode_value(None, &value, &mut output[written..])?
+            let status = if self.message_index == 0
+                && let Some(value) = &encrypted
             {
+                self.request
+                    .encode_value(None, value, &mut output[written..])?
+            } else {
+                let value = MessageOutput::try_from((message, self.message_index - prefix))
+                    .map_err(|_| RequestEncodeError::InvalidState)?;
+                self.request
+                    .encode_value(None, &value, &mut output[written..])?
+            };
+            match status {
                 EncoderStatus::NeedOutput { written: count } => {
                     return Ok(EncoderStatus::NeedOutput {
                         written: written + count,
@@ -244,11 +256,7 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 Some("top_p"),
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
-            Some(C::TopK(_) | C::Provider(_)) => {
-                self.request.poison();
-                return Err(RequestEncodeError::InvalidState);
-            }
-            Some(C::Stop(_) | C::StreamOptions(_)) => {
+            Some(C::TopK(_) | C::Provider(_) | C::Stop(_) | C::StreamOptions(_)) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }

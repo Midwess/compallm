@@ -70,8 +70,8 @@ impl ParseState {
         self.bytes.push(delimiter);
     }
 
-    pub(super) fn unseed_object(&mut self) -> bool {
-        if !self.active || self.bytes != b"{" {
+    pub(super) fn unseed_container(&mut self, opening: u8) -> bool {
+        if !self.active || self.bytes != [opening] {
             return false;
         }
         self.bytes.clear();
@@ -98,11 +98,12 @@ impl ParseState {
         self.active = false;
     }
 
-    pub(super) fn deserialize<'de, T: serde::Deserialize<'de>>(
+    pub(super) fn deserialize_seed<'de, S: serde::de::DeserializeSeed<'de>>(
         &'de self,
         bytes: &'de [u8],
         inner: &mut super::decoder::JsonParser,
-    ) -> Result<T, JsonDecodeError> {
+        seed: S,
+    ) -> Result<S::Value, JsonDecodeError> {
         let source = if self.bytes.is_empty() {
             bytes
         } else {
@@ -110,7 +111,7 @@ impl ParseState {
         };
         let source = std::str::from_utf8(source).map_err(|_| JsonDecodeError::InvalidToken)?;
         self.capture
-            .deserialize(source, inner)
+            .deserialize_seed(source, inner, seed)
             .map_err(JsonDecodeError::Deserialize)
     }
 

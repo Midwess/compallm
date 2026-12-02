@@ -1,5 +1,8 @@
 use super::super::request::{Message, ReasoningDetail, ToolCall};
-use super::{CitationFormat, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use super::{
+    CitationFormat, CompletionStatus, IncompleteReason, ResponseChoice, ResponseError,
+    ResponseMetadata, ResponseScope, ResponseUsage,
+};
 use crate::json::JsonView;
 
 /// A completed value from a non-streaming text response.
@@ -18,6 +21,19 @@ pub enum TextResponseComponent<S = String> {
     StopReason {
         normalized: Option<S>,
         native: Option<S>,
+    },
+    FinishReason {
+        scope: ResponseScope,
+        normalized: Option<S>,
+        native: Option<S>,
+    },
+    CompletionStatus {
+        scope: ResponseScope,
+        status: CompletionStatus,
+    },
+    IncompleteReason {
+        scope: ResponseScope,
+        reason: IncompleteReason<S>,
     },
     Usage(ResponseUsage<S>),
     Error(ResponseError<S>),
@@ -62,6 +78,22 @@ impl<S> TextResponseComponent<S> {
             Self::StopReason { normalized, native } => TextResponseComponent::StopReason {
                 normalized: normalized.map(&mut convert),
                 native: native.map(convert),
+            },
+            Self::FinishReason {
+                scope,
+                normalized,
+                native,
+            } => TextResponseComponent::FinishReason {
+                scope,
+                normalized: normalized.map(&mut convert),
+                native: native.map(convert),
+            },
+            Self::CompletionStatus { scope, status } => {
+                TextResponseComponent::CompletionStatus { scope, status }
+            }
+            Self::IncompleteReason { scope, reason } => TextResponseComponent::IncompleteReason {
+                scope,
+                reason: reason.map_text(convert),
             },
             Self::Error(value) => TextResponseComponent::Error(value.map_text(convert)),
         }

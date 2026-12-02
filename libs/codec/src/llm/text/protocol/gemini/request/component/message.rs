@@ -1,3 +1,5 @@
+use super::super::super::parts::{OutputParts, Parts, ResultPart};
+use super::{Calls, native_id};
 use crate::llm::text::component::{Content, Message, Role};
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
@@ -23,7 +25,7 @@ pub(in crate::llm::text::protocol::gemini::request) struct ContentInput<'a> {
     #[serde(default)]
     role: WireRole,
     #[serde(borrow)]
-    parts: [PartInput<'a>; 1],
+    parts: Parts<'a>,
 }
 
 #[derive(Deserialize)]
@@ -47,13 +49,59 @@ fn message(role: Role, text: &str) -> Message<&str> {
     }
 }
 
-impl<'a> From<ContentInput<'a>> for Message<&'a str> {
-    fn from(value: ContentInput<'a>) -> Self {
+impl<'a> TryFrom<ContentInput<'a>> for Message<&'a str> {
+    type Error = &'static str;
+    fn try_from(value: ContentInput<'a>) -> Result<Self, Self::Error> {
         let role = match value.role {
             WireRole::User => Role::User,
             WireRole::Model => Role::Assistant,
         };
-        message(role, value.parts[0].text.0)
+        (role, value.parts).try_into()
+    }
+}
+
+impl<'a> ContentInput<'a> {
+    pub fn result_count(&self) -> usize {
+        self.parts.results.len()
+    }
+
+    pub fn project(
+        mut self,
+        calls: &'a mut Calls,
+        result_index: usize,
+    ) -> Result<Message<&'a str>, &'static str> {
+        if !self.parts.results.is_empty() {
+            if !matches!(self.role, WireRole::User) || self.parts.has_non_result_parts() {
+                return Err("Gemini function responses require a user turn without other parts");
+            }
+            let result = self
+                .parts
+                .results
+                .get(result_index)
+                .ok_or("missing Gemini function result")?;
+            let mut value = message(Role::Tool, result.response.as_str());
+            value.tool_call_id = Some(calls.result(result.id, result.name)?);
+            return Ok(value);
+        }
+        let mut start = None;
+        for (call, _) in self.parts.calls.iter() {
+            if call.id.is_some_and(|id| native_id(id).is_none()) {
+                return Err("invalid Gemini wire call ID");
+            }
+            let index = calls.register(call.id, call.name)?;
+            start.get_or_insert(index);
+        }
+        if let Some(start) = start {
+            for index in 0..self.parts.calls.len() {
+                self.parts
+                    .calls
+                    .get_mut(index)
+                    .ok_or("missing Gemini call")?
+                    .0
+                    .id = Some(calls.id(start + index));
+            }
+        }
+        self.try_into()
     }
 }
 
@@ -71,7 +119,45 @@ struct PartOutput<'a> {
 #[derive(Serialize)]
 pub(in crate::llm::text::protocol::gemini::request) struct ContentOutput<'a> {
     role: WireRole,
-    parts: [PartOutput<'a>; 1],
+    parts: OutputParts<'a>,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub(in crate::llm::text::protocol::gemini::request) struct ToolResultOutput<'a> {
+    function_response: ResultPart<'a>,
+}
+
+impl<'a> ToolResultOutput<'a> {
+    pub fn new<S: AsRef<str>>(
+        value: &'a Message<S>,
+        calls: &'a Calls,
+    ) -> Result<(Self, usize), &'static str> {
+        let id = value
+            .tool_call_id
+            .as_ref()
+            .ok_or("missing Gemini tool result ID")?
+            .as_ref();
+        let (index, name, id) = calls.resolve(id)?;
+        let Some(Content::Text(text)) = &value.content else {
+            return Err("missing Gemini function response");
+        };
+        if value.tool_calls.is_some()
+            || value.reasoning.is_some()
+            || value.reasoning_content.is_some()
+            || value.reasoning_details.is_some()
+        {
+            return Err("unexpected Gemini tool result metadata");
+        }
+        let response = crate::json::JsonView::parse_object(text.as_ref())
+            .ok_or("expected Gemini response object")?;
+        Ok((
+            Self {
+                function_response: ResultPart { name, id, response },
+            },
+            index,
+        ))
+    }
 }
 
 #[derive(Serialize)]
@@ -102,11 +188,18 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a> {
     fn try_from(value: &'a Message<S>) -> Result<Self, Self::Error> {
         Ok(Self {
             role: match value.role {
-                Role::User => WireRole::User,
+                Role::User | Role::Tool => WireRole::User,
                 Role::Assistant => WireRole::Model,
                 _ => return Err(()),
             },
-            parts: parts(value)?,
+            parts: {
+                let mut parts = OutputParts::try_from(value)?;
+                parts.map_call_ids(|id| id.and_then(native_id));
+                if !parts.has_parts() {
+                    return Err(());
+                }
+                parts
+            },
         })
     }
 }

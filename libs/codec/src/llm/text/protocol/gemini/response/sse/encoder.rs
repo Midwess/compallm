@@ -1,3 +1,4 @@
+use super::super::super::parts::OutputParts;
 use super::super::wire::{Candidate, Error, Usage};
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
 use crate::llm::text::component::{Collection, SSETextResponseComponent};
@@ -12,7 +13,7 @@ struct Chunk<'a> {
     #[serde(skip_serializing_if = "str::is_empty")]
     model_version: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
-    candidates: Option<[Candidate<'a>; 1]>,
+    candidates: Option<[Candidate<'a, OutputParts<'a>>; 1]>,
     #[serde(skip_serializing_if = "Option::is_none")]
     usage_metadata: Option<Usage>,
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -20,6 +20,7 @@ pub use decoder::JsonDecoder;
 pub use encoder::{JsonEncodeError, JsonEncoder};
 pub use error::JsonDecodeError;
 pub use value::{JsonArgument, JsonValue};
+pub(crate) use view::TextOrArray;
 pub use view::{ArrayItems, JsonView, ObjectMembers};
 
 pub(super) struct JsonObjectView<'a>(pub JsonView<&'a str>);

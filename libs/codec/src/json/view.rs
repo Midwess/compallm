@@ -1,5 +1,10 @@
 use super::JsonDecodeError;
 
+pub(crate) enum TextOrArray<'a, T> {
+    Text(&'a str),
+    Array(JsonView<&'a str>, T),
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct JsonView<S = String> {
     source: S,
@@ -53,6 +58,56 @@ impl<'a> JsonView<&'a str> {
     ) -> Result<Self, D::Error> {
         deserializer.deserialize_newtype_struct(JSON_ARRAY_VIEW, ArrayVisitor)
     }
+
+    pub(crate) fn deserialize_text_or_array<'de: 'a, D, V>(
+        deserializer: D,
+        validation: V,
+    ) -> Result<TextOrArray<'a, V::Value>, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+        V: serde::de::DeserializeSeed<'de>,
+    {
+        struct TextOrArrayVisitor<V>(V);
+        impl<'de, V: serde::de::DeserializeSeed<'de>> serde::de::Visitor<'de> for TextOrArrayVisitor<V> {
+            type Value = TextOrArray<'de, V::Value>;
+
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("text or a validated array")
+            }
+
+            fn visit_borrowed_str<E: serde::de::Error>(
+                self,
+                text: &'de str,
+            ) -> Result<Self::Value, E> {
+                Ok(TextOrArray::Text(text))
+            }
+
+            fn visit_seq<Q: serde::de::SeqAccess<'de>>(
+                self,
+                mut seq: Q,
+            ) -> Result<Self::Value, Q::Error> {
+                use serde::de::Error;
+                let source = seq
+                    .next_element::<&'de str>()?
+                    .ok_or_else(|| Q::Error::custom("missing array source"))?;
+                let items = seq
+                    .next_element_seed(self.0)?
+                    .ok_or_else(|| Q::Error::custom("missing array items"))?;
+                Ok(TextOrArray::Array(JsonView::new(source), items))
+            }
+        }
+        deserializer.deserialize_newtype_struct(
+            "codec::json::collection_or_text",
+            TextOrArrayVisitor(validation),
+        )
+    }
+    pub(crate) fn parse_object(source: &'a str) -> Option<Self> {
+        let raw = serde_json::from_str::<&serde_json::value::RawValue>(source).ok()?;
+        let view = Self::new(raw.get());
+        view.members()?;
+        Some(view)
+    }
+
     pub(super) fn new(source: &'a str) -> Self {
         Self {
             source: source.trim_ascii(),
@@ -193,7 +248,7 @@ impl<S> JsonView<S> {
             validated: self.validated,
         }
     }
-    pub(super) fn from_validated(source: S) -> Self {
+    pub(crate) fn from_validated(source: S) -> Self {
         Self {
             source,
             validated: true,

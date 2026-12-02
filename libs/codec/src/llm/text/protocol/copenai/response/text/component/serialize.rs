@@ -6,24 +6,34 @@ use serde::Serialize;
 type Choice<S> = ResponseChoice<ResponseMessage<S>, S>;
 
 #[derive(Serialize)]
-pub(in crate::llm::text::protocol::copenai::response::text) struct ChoiceOutput<
-    'a,
-    S: Serialize + AsRef<str>,
->(#[serde(with = "ChoiceWire")] pub &'a Choice<S>);
-
-#[derive(Serialize)]
-#[serde(remote = "Choice")]
-struct ChoiceWire<S: Serialize + AsRef<str>> {
+#[serde(bound(serialize = "S: Serialize + AsRef<str>"))]
+pub(in crate::llm::text::protocol::copenai::response::text) struct ChoiceOutput<'a, S> {
     index: u32,
     #[serde(rename = "message", with = "ResponseMessageWire")]
-    output: ResponseMessage<S>,
-    finish_reason: Option<S>,
+    output: &'a ResponseMessage<S>,
+    finish_reason: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    native_finish_reason: Option<S>,
+    native_finish_reason: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    logprobs: Option<JsonView<S>>,
+    logprobs: Option<&'a JsonView<S>>,
 }
 
+impl<'a, S: Serialize + AsRef<str>> ChoiceOutput<'a, S> {
+    pub(in crate::llm::text::protocol::copenai::response::text) fn new(
+        choice: &'a Choice<S>,
+        finish: Option<&'a str>,
+        native: Option<&'a str>,
+    ) -> Self {
+        Self {
+            index: choice.index,
+            output: &choice.output,
+            finish_reason: finish.or_else(|| choice.finish_reason.as_ref().map(AsRef::as_ref)),
+            native_finish_reason: native
+                .or_else(|| choice.native_finish_reason.as_ref().map(AsRef::as_ref)),
+            logprobs: choice.logprobs.as_ref(),
+        }
+    }
+}
 #[derive(Serialize)]
 #[serde(remote = "ResponseMessage")]
 struct ResponseMessageWire<S: Serialize + AsRef<str>> {

@@ -1,16 +1,28 @@
+use super::super::parts::{OutputParts, Parts, single};
 use crate::llm::text::component::{
-    Content, Message, ResponseChoice, ResponseError, ResponseMessage, ResponseUsage, Role,
-    TextDelta,
+    ResponseChoice, ResponseError, ResponseMessage, ResponseUsage, Role, TextDelta,
 };
 use serde::{Deserialize, Serialize};
 
+pub(super) fn gemini_finish(reason: &str) -> &'static str {
+    match reason {
+        "stop" => "STOP",
+        "length" => "MAX_TOKENS",
+        "content_filter" => "SAFETY",
+        _ => "OTHER",
+    }
+}
+
 #[derive(Deserialize, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub(super) struct Candidate<'a> {
+#[serde(
+    rename_all = "camelCase",
+    bound(deserialize = "P: Deserialize<'de>, 'de: 'a")
+)]
+pub(super) struct Candidate<'a, P = Parts<'a>> {
     #[serde(default)]
     pub(super) index: u32,
-    #[serde(borrow, skip_serializing_if = "Option::is_none")]
-    pub(super) content: Option<ModelContent<'a>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(super) content: Option<ModelContent<P>>,
     #[serde(
         borrow,
         deserialize_with = "compallm_serde_rules::borrowed::optional_text",
@@ -27,22 +39,24 @@ enum ModelRole {
 }
 
 #[derive(Deserialize, Serialize)]
-pub(super) struct ModelContent<'a> {
+pub(super) struct ModelContent<P> {
     role: ModelRole,
-    #[serde(borrow)]
-    parts: [Part<'a>; 1],
+    parts: P,
 }
 
-#[derive(Deserialize, Serialize)]
-#[serde(deny_unknown_fields)]
-struct Part<'a> {
-    #[serde(borrow, deserialize_with = "compallm_serde_rules::borrowed::text")]
-    text: &'a str,
-}
+impl<'a> TryFrom<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a str> {
+    type Error = &'static str;
 
-impl<'a> From<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a str> {
-    fn from(value: Candidate<'a>) -> Self {
-        Self {
+    fn try_from(value: Candidate<'a>) -> Result<Self, Self::Error> {
+        let message = (
+            Role::Assistant,
+            value
+                .content
+                .map(|content| content.parts)
+                .unwrap_or_default(),
+        )
+            .try_into()?;
+        Ok(Self {
             index: value.index,
             finish_reason: value.finish_reason.map(|reason| match reason {
                 "STOP" => "stop",
@@ -58,33 +72,23 @@ impl<'a> From<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a st
                 id: None,
                 incomplete: false,
                 refusal: None,
-                message: Message {
-                    role: Role::Assistant,
-                    content: value
-                        .content
-                        .map(|content| Content::Text(content.parts[0].text)),
-                    tool_calls: None,
-                    tool_call_id: None,
-                    reasoning: None,
-                    reasoning_content: None,
-                    reasoning_details: None,
-                },
+                message,
             },
-        }
+        })
     }
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<ResponseMessage<S>, S>> for Candidate<'a> {
+impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<ResponseMessage<S>, S>>
+    for Candidate<'a, OutputParts<'a>>
+{
     type Error = crate::encoder::EncoderError;
 
     fn try_from(value: &'a ResponseChoice<ResponseMessage<S>, S>) -> Result<Self, Self::Error> {
         let message = &value.output.message;
         if message.role != Role::Assistant
-            || message.tool_calls.is_some()
             || message.tool_call_id.is_some()
             || message.reasoning.is_some()
             || message.reasoning_content.is_some()
-            || message.reasoning_details.is_some()
             || value.output.id.is_some()
             || value.output.incomplete
             || value.output.refusal.is_some()
@@ -92,11 +96,17 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<ResponseMessage<S>, S>> for C
         {
             return Err(Self::Error::Unsupported("Gemini text candidate metadata"));
         }
-        Self::from_text(value, &message.content)
+        Self::from_parts(
+            value,
+            OutputParts::try_from(message)
+                .map_err(|()| Self::Error::Unsupported("Gemini candidate parts"))?,
+        )
     }
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<TextDelta<S>, S>> for Candidate<'a> {
+impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<TextDelta<S>, S>>
+    for Candidate<'a, OutputParts<'a>>
+{
     type Error = crate::encoder::EncoderError;
 
     fn try_from(value: &'a ResponseChoice<TextDelta<S>, S>) -> Result<Self, Self::Error> {
@@ -105,37 +115,41 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<TextDelta<S>, S>> for Candida
             || delta.content_index.is_some()
             || delta.citation.is_some()
             || delta.refusal.is_some()
-            || delta.tool_calls.is_some()
             || delta.reasoning.is_some()
             || delta.reasoning_content.is_some()
-            || delta.reasoning_details.is_some()
             || value.logprobs.is_some()
         {
             return Err(Self::Error::Unsupported("Gemini text delta metadata"));
         }
-        Self::from_text(value, &delta.content)
+        let unsupported = || Self::Error::Unsupported("Gemini delta parts");
+        let call = single(delta.tool_calls.as_ref())
+            .map_err(|()| unsupported())?
+            .map(|call| {
+                if call.index != 0 {
+                    return Err(unsupported());
+                }
+                Ok((
+                    call.name.as_ref().ok_or_else(unsupported)?.as_ref(),
+                    call.id.as_ref().map(AsRef::as_ref),
+                    call.arguments.as_ref().map(AsRef::as_ref),
+                ))
+            })
+            .transpose()?;
+        let parts = OutputParts::model(&delta.content, delta.reasoning_details.as_ref(), call)
+            .map_err(|()| unsupported())?;
+        Self::from_parts(value, parts)
     }
 }
 
-impl<'a> Candidate<'a> {
-    fn from_text<S: AsRef<str>, T>(
+impl<'a> Candidate<'a, OutputParts<'a>> {
+    fn from_parts<S: AsRef<str>, T>(
         value: &'a ResponseChoice<T, S>,
-        content: &'a Option<Content<S>>,
+        parts: OutputParts<'a>,
     ) -> Result<Self, crate::encoder::EncoderError> {
-        let content = match content {
-            Some(Content::Text(text)) => Some(ModelContent {
-                role: ModelRole::Model,
-                parts: [Part {
-                    text: text.as_ref(),
-                }],
-            }),
-            None => None,
-            _ => {
-                return Err(crate::encoder::EncoderError::Unsupported(
-                    "Gemini candidate content",
-                ));
-            }
-        };
+        let content = parts.has_parts().then_some(ModelContent {
+            role: ModelRole::Model,
+            parts,
+        });
         let finish_reason = value
             .native_finish_reason
             .as_ref()
@@ -144,12 +158,7 @@ impl<'a> Candidate<'a> {
                 value
                     .finish_reason
                     .as_ref()
-                    .map(|reason| match reason.as_ref() {
-                        "stop" => "STOP",
-                        "length" => "MAX_TOKENS",
-                        "content_filter" => "SAFETY",
-                        _ => "OTHER",
-                    })
+                    .map(|reason| gemini_finish(reason.as_ref()))
             });
         Ok(Self {
             index: value.index,

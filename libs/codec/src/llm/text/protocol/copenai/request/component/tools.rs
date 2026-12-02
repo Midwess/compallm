@@ -16,7 +16,7 @@ pub(super) enum ToolTypeWire {
     deny_unknown_fields,
     bound(serialize = "T: Serialize + AsRef<str>")
 )]
-pub(in crate::llm::text::protocol::copenai::request) struct ToolWire<T = String> {
+pub(in crate::llm::text::protocol) struct ToolWire<T = String> {
     #[serde(rename = "type", with = "ToolTypeWire")]
     kind: ToolType,
     #[serde(with = "FunctionDefinitionWire")]
@@ -93,7 +93,7 @@ impl<'a> From<ChatTool<'a>> for ToolDefinition<&'a str> {
 #[serde_with::serde_as]
 #[derive(Deserialize)]
 #[serde(transparent)]
-pub(in crate::llm::text::protocol::copenai::request) struct ChatTools<'a>(
+pub(in crate::llm::text::protocol) struct ChatTools<'a>(
     #[serde(borrow)]
     #[serde_as(as = "CollectionWire<serde_with::FromInto<ChatTool<'a>>>")]
     pub Collection<ToolDefinition<&'a str>, &'a str>,

@@ -158,6 +158,7 @@ impl Chunk {
     ) -> StreamChoices<T> {
         match choices {
             Collection::View(view) => Collection::View(view.retain_validated(convert)),
+
             Collection::Single(choice) => {
                 Collection::Single(choice.map_output(TextDelta::map_text, &mut convert))
             }

@@ -8,13 +8,134 @@ use codec::llm::text::protocol::copenai::request::{
 
 #[test]
 fn request_round_trip() {
-    let body = br#"{"model":"model","messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say hello."},{"role":"assistant","content":"Hello!"}]}"#;
-    request_profile::round_trip(
+    let body = br#"{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "Can you check the weather and analyze the reasoning?"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check the weather for you.",
+      "tool_calls": [
+        {
+          "id": "call_abc123",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"location\": \"Boston, MA\"}"
+          }
+        }
+      ],
+      "reasoning": "Thinking process summary...",
+      "reasoning_content": "Detailed thinking content...",
+      "reasoning_details": [
+        {
+          "type": "summary",
+          "summary": "Step 1: Parse user location. Step 2: Call weather tool.",
+          "id": "detail_01",
+          "format": "text",
+          "index": 0
+        },
+        {
+          "type": "text",
+          "text": "Internal token reasoning block.",
+          "signature": "sig_xyz789"
+        },
+        {
+          "type": "encrypted",
+          "data": "base64_encoded_encrypted_reasoning_data_here=="
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"temperature\": 72, \"condition\": \"Sunny\"}",
+      "tool_call_id": "call_abc123"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the current weather for a given location.",
+        "parameters": "{\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\"}}, \"required\": [\"location\"]}",
+        "strict": true
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "max_completion_tokens": 1500,
+  "top_p": 1.0,
+  "stop": [
+    "<|endoftext|>",
+    "User:"
+  ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "weather_response",
+      "description": "Schema for weather output",
+      "strict": true,
+      "schema": "{\"type\": \"object\", \"properties\": {\"temp\": {\"type\": \"number\"}}, \"required\": [\"temp\"]}"
+    }
+  },
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "top_k": 50,
+  "provider": {
+    "require_parameter": true
+  }
+}"#;
+    let mut request: serde_json::Value = serde_json::from_slice(body).unwrap();
+    for path in [
+        "/tools/0/function/parameters",
+        "/response_format/json_schema/schema",
+    ] {
+        let field = request.pointer_mut(path).unwrap();
+        *field = serde_json::from_str(field.as_str().unwrap()).unwrap();
+    }
+    let wire = serde_json::to_vec_pretty(&request).unwrap();
+    let limit = request
+        .as_object_mut()
+        .unwrap()
+        .remove("max_completion_tokens")
+        .unwrap();
+    request["max_tokens"] = limit;
+    let provider = request["provider"].as_object_mut().unwrap();
+    let require_parameters = provider.remove("require_parameter").unwrap();
+    provider.insert("require_parameters".into(), require_parameters);
+    request_profile::round_trip_with_expected(
         "copenai",
+        &wire,
+        CompatibleOpenAIRequestDecoder::new(JsonDecoder::new()),
+        CompatibleOpenAIRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        16,
+        &request,
+    );
+    request_profile::assert_fragmented_matches(&wire, || {
+        CompatibleOpenAIRequestDecoder::new(JsonDecoder::new())
+    });
+}
+
+#[test]
+fn request_round_trip_with_reasoning_configuration() {
+    let body = br#"{"model":"gpt-4o","messages":[{"role":"user","content":"Can you check the weather and analyze the reasoning?"}],"reasoning":{"max_tokens":1024}}"#;
+    request_profile::round_trip(
+        "copenai reasoning configuration",
         body,
         CompatibleOpenAIRequestDecoder::new(JsonDecoder::new()),
         CompatibleOpenAIRequestEncoder::new(JsonEncoder::new(), Default::default()),
-        4,
+        3,
     );
 }
 

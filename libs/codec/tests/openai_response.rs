@@ -8,18 +8,149 @@ use codec::llm::text::protocol::openai_response::request::{
 
 #[test]
 fn request_round_trip() {
-    let body = br#"{"model":"model","input":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say hello."},{"role":"assistant","content":"Hello!"}]}"#;
+    let body = br#"{
+  "model": "gpt-4o",
+  "input": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "Can you check the weather and analyze the reasoning?"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check the weather for you."
+    },
+    {
+      "type": "function_call",
+      "call_id": "call_abc123",
+      "name": "get_weather",
+      "arguments": "{\"location\": \"Boston, MA\"}"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_abc123",
+      "output": "{\"temperature\": 72, \"condition\": \"Sunny\"}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "get_weather",
+      "description": "Get the current weather for a given location.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location"
+        ]
+      },
+      "strict": true
+    }
+  ],
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "max_output_tokens": 1500,
+  "top_p": 1.0,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "weather_response",
+      "description": "Schema for weather output",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "temp": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "temp"
+        ]
+      }
+    }
+  },
+  "stream": true
+}"#;
     request_profile::round_trip(
         "openai_response",
         body,
         OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
         OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
-        4,
+        13,
     );
+    request_profile::assert_fragmented_matches(body, || {
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new())
+    });
 }
 
 #[path = "support/response.rs"]
 mod response;
+
+#[test]
+fn encrypted_response_reasoning_replays_with_default_configuration() {
+    use codec::encoder::{Encoder, EncoderStatus};
+    use codec::llm::text::component::TextRequestComponent as Request;
+    use codec::llm::text::component::TextResponseComponent as Text;
+
+    let body = br#"{"object":"response","id":"resp_1","created_at":1,"model":"demo","status":"completed","output":[{"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"brief"}],"encrypted_content":"opaque+/="}]}"#;
+    let mut encoder = OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default());
+    let mut wire = Vec::new();
+    let mut write = |mut component: Option<&mut Request<&str>>| {
+        let mut buffer = [0; 7];
+        loop {
+            match encoder.next(component.as_deref_mut(), &mut buffer).unwrap() {
+                EncoderStatus::NeedOutput { written } => wire.extend_from_slice(&buffer[..written]),
+                EncoderStatus::ComponentFinished { written }
+                | EncoderStatus::Finished { written } => {
+                    wire.extend_from_slice(&buffer[..written]);
+                    break;
+                }
+            }
+        }
+    };
+    write(Some(&mut Request::Model("demo")));
+    response::decode(OpenAIResponseTextDecoder::new(), body, 7, |component| {
+        if let Text::Choice(choice) = component {
+            write(Some(&mut Request::Message(choice.output.message)));
+        }
+    })
+    .unwrap();
+    let user = br#"{"model":"demo","input":[{"role":"user","content":"Continue."}]}"#;
+    response::decode(
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
+        user,
+        7,
+        |mut component| {
+            if matches!(component, Request::Message(_)) {
+                write(Some(&mut component));
+            }
+        },
+    )
+    .unwrap();
+    write(None);
+    encoder.finish().unwrap();
+    let actual: serde_json::Value = serde_json::from_slice(&wire).unwrap();
+    let expected = serde_json::json!({"model":"demo","input":[
+        {"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"brief"}],"encrypted_content":"opaque+/="},
+        {"role":"user","content":"Continue."}
+    ]});
+    assert_eq!(actual, expected);
+    request_profile::round_trip(
+        "openai encrypted reasoning request",
+        &wire,
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
+        OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        3,
+    );
+}
 
 use codec::llm::text::protocol::openai_response::response::{sse::*, text::*};
 
@@ -33,6 +164,69 @@ fn json_response_round_trip() {
         RESPONSES_JSON,
         RESPONSES_ERROR,
     );
+}
+
+#[test]
+fn incomplete_reason_can_arrive_before_completion_status() {
+    use codec::llm::text::component::{CompletionStatus, ResponseScope};
+
+    let body = br#"{"object":"response","id":"resp_1","created_at":1,"model":"demo","incomplete_details":{"reason":"max_output_tokens"},"output":[],"status":"incomplete"}"#;
+    let mut completion = Vec::new();
+    decode(OpenAIResponseTextDecoder::new(), body, 1, |component| {
+        if matches!(
+            component,
+            Text::CompletionStatus { .. } | Text::IncompleteReason { .. }
+        ) {
+            completion.push(component.into_owned());
+        }
+    })
+    .unwrap();
+    assert_eq!(
+        completion,
+        [
+            Text::IncompleteReason {
+                scope: ResponseScope::Response,
+                reason: IncompleteReason::OutputLimit
+            },
+            Text::CompletionStatus {
+                scope: ResponseScope::Response,
+                status: CompletionStatus::Incomplete
+            },
+        ]
+    );
+    response::json_roundtrip::<OpenAIResponseTextDecoder, OpenAIResponseTextEncoder>(
+        body,
+        RESPONSES_ERROR,
+    );
+}
+
+#[test]
+fn single_chat_choice_length_maps_to_incomplete_responses_status() {
+    use codec::encoder::Encoder;
+    use codec::llm::text::protocol::copenai::response::text::CompatibleOpenAITextResponseDecoder;
+
+    let chat = br#"{"object":"chat.completion","id":"chat_1","created":1,"model":"demo","choices":[{"index":0,"message":{"role":"assistant","content":"partial"},"finish_reason":"length"}]}"#;
+    let mut encoder = OpenAIResponseTextEncoder::new();
+    let mut wire = Vec::new();
+    decode(
+        CompatibleOpenAITextResponseDecoder::new(),
+        chat,
+        7,
+        |mut component| {
+            if let Text::Choice(choice) = &mut component {
+                choice.output.id = Some("msg_1");
+            }
+            response::write_component(&mut encoder, Some(&mut component), 11, &mut wire);
+        },
+    )
+    .unwrap();
+    response::write_component::<Text<&str>>(&mut encoder, None, 11, &mut wire);
+    <OpenAIResponseTextEncoder as Encoder<Text<&str>>>::finish(encoder).unwrap();
+    let body: serde_json::Value = serde_json::from_slice(&wire).unwrap();
+    assert_eq!(body["status"], "incomplete");
+    assert_eq!(body["incomplete_details"]["reason"], "max_output_tokens");
+    assert_eq!(body["output"][0]["status"], "incomplete");
+    assert_eq!(body["output"][0]["content"][0]["text"], "partial");
 }
 
 use codec::decoder::{Decoder, DecoderStatus};
@@ -94,6 +288,7 @@ fn responses_sse_lifecycle_reaches_client_through_raw_forwarding() {
             Text::Metadata(value) => meta = Some(value),
             Text::Usage(value) => usage = Some(value),
             Text::Choice(value) => items.push(value.output),
+            Text::CompletionStatus { .. } | Text::IncompleteReason { .. } => {}
             other => panic!("unexpected snapshot component: {other:?}"),
         },
     )

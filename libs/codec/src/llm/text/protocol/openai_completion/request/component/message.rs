@@ -46,14 +46,15 @@ pub(in crate::llm::text::protocol::openai_completion::request) enum RoleWire {
 #[serde_as]
 #[derive(Serialize)]
 #[serde(remote = "Content", untagged)]
-pub(super) enum ContentWire<T: Serialize> {
+pub(super) enum ContentWire<T: Serialize + AsRef<str>> {
     Null,
     Text(T),
     Object(#[serde(with = "ObjectMessageWire")] ObjectMessage<T>),
     Array(#[serde_as(as = "Vec<ObjectMessageWire<T>>")] Vec<ObjectMessage<T>>),
+    TextBlocksView(crate::json::JsonView<T>),
 }
 
-impl<T: Serialize> SerializeAs<Content<T>> for ContentWire<T> {
+impl<T: Serialize + AsRef<str>> SerializeAs<Content<T>> for ContentWire<T> {
     fn serialize_as<S: Serializer>(value: &Content<T>, serializer: S) -> Result<S::Ok, S::Error> {
         Self::serialize(value, serializer)
     }

@@ -6,16 +6,123 @@ use codec::llm::text::protocol::openai_completion::request::{
     OpenAICompletionRequestDecoder, OpenAICompletionRequestEncoder,
 };
 
+const REQUEST: &[u8] = br#"{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant."
+    },
+    {
+      "role": "user",
+      "content": "Can you check the weather and analyze the reasoning?"
+    },
+    {
+      "role": "assistant",
+      "content": "Let me check the weather for you.",
+      "tool_calls": [
+        {
+          "id": "call_abc123",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"location\": \"Boston, MA\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": "{\"temperature\": 72, \"condition\": \"Sunny\"}",
+      "tool_call_id": "call_abc123"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the current weather for a given location.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "location"
+          ]
+        },
+        "strict": true
+      }
+    }
+  ],
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "max_completion_tokens": 1500,
+  "top_p": 1.0,
+  "stop": [
+    "<|endoftext|>",
+    "User:"
+  ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "weather_response",
+      "description": "Schema for weather output",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "temp": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "temp"
+        ]
+      }
+    }
+  },
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}"#;
+
 #[test]
 fn request_round_trip() {
-    let body = br#"{"model":"model","messages":[{"role":"system","content":"Answer briefly."},{"role":"user","content":"Say hello."},{"role":"assistant","content":"Hello!"}]}"#;
     request_profile::round_trip(
         "openai_completion",
-        body,
+        REQUEST,
         OpenAICompletionRequestDecoder::new(JsonDecoder::new()),
         OpenAICompletionRequestEncoder::new(JsonEncoder::new(), Default::default()),
-        4,
+        14,
     );
+}
+
+#[test]
+fn fragmented_request_matches_contiguous_request() {
+    let decode = |read_size| {
+        let mut components = Vec::new();
+        response::decode(
+            OpenAICompletionRequestDecoder::new(JsonDecoder::new()),
+            REQUEST,
+            read_size,
+            |component| components.push(component.into_owned()),
+        )
+        .unwrap();
+        components
+    };
+    assert_eq!(decode(1), decode(16 * 1024));
+    #[cfg(feature = "copy-profile")]
+    {
+        use codec::json::copy_profile::take_copied_input_bytes;
+        take_copied_input_bytes();
+        decode(16 * 1024);
+        assert_eq!(take_copied_input_bytes(), 0);
+    }
 }
 
 #[path = "support/response.rs"]

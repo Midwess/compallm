@@ -21,11 +21,11 @@ pub(super) use stop::Stops;
 pub(super) use stream_options::StreamOptionsWire;
 pub(super) use tool_choice::FunctionChoice;
 pub(super) use tool_choice::ToolChoiceWire;
-pub(super) use tools::ToolWire;
+pub(in crate::llm::text::protocol) use tools::ToolWire;
 
 pub(super) use message::MessageInput;
 pub(in crate::llm::text::protocol::copenai) use message::MessageWire;
 pub(in crate::llm::text::protocol::copenai) use message::{
     ReasoningInput, ReasoningWire as ReasoningDetailWire, ToolCallInput,
 };
-pub(super) use tools::ChatTools;
+pub(in crate::llm::text::protocol) use tools::ChatTools;

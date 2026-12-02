@@ -2,7 +2,7 @@ use super::super::text::GeminiTextResponseDecoder;
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::llm::text::component::{
     Collection, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage,
-    SSETextResponseComponent, TextDelta, TextResponseComponent,
+    SSETextResponseComponent, TextDelta, TextResponseComponent, ToolCallDelta,
 };
 use crate::llm::text::response::DecodeState;
 use crate::llm::text::response::sse::decoder::{SseFrameError, SseFramer};
@@ -17,6 +17,7 @@ struct Chunk {
     choice: Option<ResponseChoice<TextDelta<Span>, Span>>,
     usage: Option<ResponseUsage<Span>>,
     error: Option<ResponseError<Span>>,
+    finish: Option<(u32, Option<Span>, Option<Span>)>,
 }
 
 #[derive(Default)]
@@ -46,20 +47,66 @@ impl Parser {
                 TextResponseComponent::Metadata(value) => {
                     self.chunk.metadata = Some(value.map_text(retain))
                 }
+                TextResponseComponent::FinishReason {
+                    scope: crate::llm::text::component::ResponseScope::Choice(index),
+                    normalized,
+                    native,
+                } => {
+                    self.chunk.finish =
+                        Some((index, normalized.map(&mut retain), native.map(retain)));
+                }
                 TextResponseComponent::Choice(value) if self.chunk.choice.is_none() => {
                     self.chunk.choice = Some(value.map_output(
                         |output, retain| {
+                            let message = output.message;
                             TextDelta {
-                                role: output.message.content.as_ref().map(|_| output.message.role),
-                                content: output
-                                    .message
+                                role: (message.content.is_some()
+                                    || message.tool_calls.is_some()
+                                    || message.reasoning_details.is_some())
+                                .then_some(message.role),
+                                content: message
                                     .content
-                                    .map(|content| content.map_text(retain)),
+                                    .map(|content| content.map_text(&mut *retain)),
+                                tool_calls: message.tool_calls.map(|calls| match calls {
+                                    Collection::Single(call) => Collection::Single(ToolCallDelta {
+                                        index: 0,
+                                        id: (!call.id.is_empty()).then(|| retain(call.id)),
+                                        kind: Some(call.kind),
+                                        name: Some(retain(call.function.name)),
+                                        arguments: (!call.function.arguments.as_ref().is_empty())
+                                            .then(|| retain(call.function.arguments.as_ref())),
+                                    }),
+                                    _ => {
+                                        unreachable!("Gemini candidate only produces a single call")
+                                    }
+                                }),
+                                reasoning_details: message.reasoning_details.map(|details| {
+                                    match details {
+                                        Collection::Single(detail) => {
+                                            Collection::Single(detail.map_text(&mut *retain))
+                                        }
+                                        _ => unreachable!(
+                                            "Gemini candidate only produces a single thought"
+                                        ),
+                                    }
+                                }),
                                 ..Default::default()
                             }
                         },
                         &mut retain,
                     ));
+                    if let Some((index, normalized, native)) = self.chunk.finish.take() {
+                        let choice = self
+                            .chunk
+                            .choice
+                            .as_mut()
+                            .ok_or(DecoderError::InvalidState)?;
+                        if choice.index != index {
+                            return Err(DecoderError::InvalidState);
+                        }
+                        choice.finish_reason = normalized;
+                        choice.native_finish_reason = native;
+                    }
                 }
                 TextResponseComponent::Choice(_) => {
                     return Err(DecoderError::Unsupported("multiple Gemini SSE candidates"));

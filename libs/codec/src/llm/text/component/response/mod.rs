@@ -12,6 +12,19 @@ pub enum CitationFormat {
     OpenAIResponses,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResponseScope {
+    Response,
+    Choice(u32),
+    OutputItem(u32),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CompletionStatus {
+    Completed,
+    Incomplete,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum IncompleteReason<S = String> {
     OutputLimit,
@@ -21,12 +34,26 @@ pub enum IncompleteReason<S = String> {
 }
 
 impl<S> IncompleteReason<S> {
-    fn map_text<T>(self, convert: impl FnOnce(S) -> T) -> IncompleteReason<T> {
+    pub(super) fn map_text<T>(self, convert: impl FnOnce(S) -> T) -> IncompleteReason<T> {
         match self {
             Self::OutputLimit => IncompleteReason::OutputLimit,
             Self::ContentFilter => IncompleteReason::ContentFilter,
             Self::Other(value) => IncompleteReason::Other(convert(value)),
             Self::Unspecified => IncompleteReason::Unspecified,
+        }
+    }
+}
+
+impl IncompleteReason {
+    pub(crate) fn from_finish_reason(reason: &str) -> Option<Self> {
+        match reason {
+            "length"
+            | "max_tokens"
+            | "max_output_tokens"
+            | "MAX_TOKENS"
+            | "model_context_window_exceeded" => Some(Self::OutputLimit),
+            "content_filter" | "SAFETY" => Some(Self::ContentFilter),
+            _ => None,
         }
     }
 }

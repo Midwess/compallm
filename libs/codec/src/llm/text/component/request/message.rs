@@ -17,6 +17,8 @@ pub enum Content<S = String> {
     Text(S),
     Object(ObjectMessage<S>),
     Array(Vec<ObjectMessage<S>>),
+    /// A validated array of wire text blocks, retained as JSON without collecting the blocks.
+    TextBlocksView(crate::json::JsonView<S>),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -82,6 +84,7 @@ impl<S> Message<S> {
             tool_calls: self.tool_calls.map(|calls| match calls {
                 Collection::Single(call) => Collection::Single(call.map_text(&mut convert)),
                 Collection::View(view) => Collection::View(view.map_text(&mut convert)),
+
                 Collection::Owned(calls) => Collection::Owned(
                     calls
                         .into_iter()
@@ -95,6 +98,7 @@ impl<S> Message<S> {
             reasoning_details: self.reasoning_details.map(|details| match details {
                 Collection::Single(detail) => Collection::Single(detail.map_text(&mut convert)),
                 Collection::View(view) => Collection::View(view.map_text(&mut convert)),
+
                 Collection::Owned(details) => Collection::Owned(
                     details
                         .into_iter()
@@ -112,6 +116,7 @@ impl<S> Content<S> {
             Self::Null => Content::Null,
             Self::Text(text) => Content::Text(convert(text)),
             Self::Object(value) => Content::Object(value.map_text(&mut convert)),
+            Self::TextBlocksView(view) => Content::TextBlocksView(view.map_text(convert)),
             Self::Array(parts) => Content::Array(
                 parts
                     .into_iter()

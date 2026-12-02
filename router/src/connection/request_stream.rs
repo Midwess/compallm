@@ -24,17 +24,19 @@ pub(super) struct RequestStream<R> {
 }
 
 impl<R> RequestStream<R> {
-    pub(super) fn new(reader: R, files: Option<Pool>, buffers: &BufferPool) -> Self {
+    pub(super) fn new(reader: R, files: Pool, buffers: &BufferPool, prefix: &[u8]) -> Self {
+        let mut preview = buffers.acquire();
+        preview.append(prefix);
         Self {
             reader,
             retention: Retention {
                 state: RetentionState::Memory {
                     buffer: buffers.acquire(),
-                    files,
+                    files: Some(files),
                 },
                 write: None,
             },
-            preview: RequestHeader::new(buffers.acquire()),
+            preview: RequestHeader::new(preview),
             preview_offset: 0,
             delivered_bytes: false,
             eof: false,
@@ -49,6 +51,10 @@ impl<R> RequestStream<R> {
             ));
         }
         Ok(self.reader)
+    }
+
+    pub(super) fn reader(&self) -> &R {
+        &self.reader
     }
 
     pub(super) async fn flush_retention(&mut self) -> io::Result<()> {

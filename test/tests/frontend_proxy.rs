@@ -6,12 +6,15 @@ use axum::{
     response::Response,
     routing::post,
 };
-use compallm_api::http::frontend::{Frontend, FrontendSettings};
+use compallm_api::http::{
+    frontend::{Frontend, FrontendSettings},
+    uring,
+};
 use futures_util::StreamExt;
 use std::{convert::Infallible, sync::Arc};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
-    sync::Notify,
+    sync::{Notify, oneshot},
 };
 
 #[tokio::test]
@@ -77,7 +80,14 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
     .unwrap();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
-    let proxy = tokio::spawn(axum::serve(listener, frontend.router()).into_future());
+    let (stop, shutdown) = oneshot::channel();
+    let proxy = tokio::spawn(uring::serve(
+        listener.into_std().unwrap(),
+        frontend.router(),
+        async move {
+            let _ = shutdown.await;
+        },
+    ));
     let mut stream = tokio::net::TcpStream::connect(address).await.unwrap();
     stream.write_all(b"POST /page HTTP/1.1\r\nHost: localhost:3000\r\nTransfer-Encoding: chunked\r\nConnection: close, x-remove-me\r\nX-Remove-Me: private\r\nX-Forwarded-Host: attacker.invalid\r\n\r\n5\r\nfirst\r\n").await.unwrap();
     use hero::cancellation::{CancellationToken, FutureExtension};
@@ -111,7 +121,13 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         .unwrap()
         .unwrap();
     assert!(response.windows(4).any(|window| window == b"late"));
-    proxy.abort();
+    stop.send(()).unwrap();
+    proxy
+        .with_cancel(&deadline)
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
     upstream.abort();
     drop(frontend);
 }

@@ -1,7 +1,40 @@
-use std::{cell::RefCell, mem, rc::Rc};
+use super::{Connection, RingBuffers};
+use file_temp::Pool;
+use std::{cell::RefCell, mem, net::SocketAddr, rc::Rc};
+use tokio_uring::net::TcpStream;
 
 pub(super) const BUFFER_BYTES: usize = 128 * 1024;
 const MAX_IDLE_BUFFERS: usize = 16;
+
+/// Reusable storage for connections accepted on one worker.
+#[derive(Default)]
+pub struct ConnectionStorage {
+    buffers: BufferPool,
+    ring_buffers: RingBuffers,
+    files: Pool,
+}
+
+impl ConnectionStorage {
+    pub fn new(ring_buffers: RingBuffers) -> Self {
+        Self {
+            buffers: BufferPool::default(),
+            ring_buffers,
+            files: Pool::default(),
+        }
+    }
+
+    /// Builds a connection with the bytes already read from its TCP stream.
+    pub fn open(&self, stream: TcpStream, peer: SocketAddr, prefix: &[u8]) -> Connection {
+        Connection::new(
+            stream,
+            peer,
+            prefix,
+            self.files.clone(),
+            &self.buffers,
+            self.ring_buffers.clone(),
+        )
+    }
+}
 
 #[derive(Clone, Default)]
 pub(crate) struct BufferPool(Rc<RefCell<Vec<Vec<u8>>>>);
@@ -32,6 +65,13 @@ impl Buffer {
     pub(super) fn resize(&mut self, len: usize) {
         self.take_idle();
         self.bytes.resize(len, 0);
+    }
+
+    pub(super) fn append(&mut self, bytes: &[u8]) {
+        if !bytes.is_empty() {
+            self.take_idle();
+            self.bytes.extend_from_slice(bytes);
+        }
     }
 
     pub(super) fn take_for_read(&mut self, len: usize) -> Vec<u8> {

@@ -79,8 +79,6 @@ impl Hooks for App {
     }
 
     async fn serve(app: AxumRouter, ctx: &AppContext, serve_params: &ServeParams) -> Result<()> {
-        use std::net::SocketAddr;
-
         let listener = Self::tcp_listener(serve_params.port).await?;
         let frontend = compallm_api::http::frontend::Frontend::new(
             serde_json::from_value(
@@ -104,11 +102,7 @@ impl Hooks for App {
         );
 
         let shutdown_context = ctx.clone();
-        axum::serve(
-            listener,
-            app.into_make_service_with_connect_info::<SocketAddr>(),
-        )
-        .with_graceful_shutdown(async move {
+        compallm_api::http::uring::serve(listener.into_std()?, app, async move {
             loco_rs::boot::shutdown_signal().await;
             Self::on_shutdown(&shutdown_context).await;
         })

@@ -19,9 +19,10 @@ pub struct RequestHeader {
 
 impl RequestHeader {
     pub(super) fn new(preview: Buffer) -> Self {
+        let len = preview.bytes.len();
         Self {
             preview,
-            len: 0,
+            len,
             target: None,
             parsed: None,
         }
@@ -101,10 +102,12 @@ impl RequestHeader {
 
         let mut search_from = 0;
         loop {
-            if let Some(index) = memchr::memmem::find(&self.bytes()[search_from..], delimiter) {
+            let limit = self.len.min(MAX_HEADER_BYTES);
+            if let Some(index) = memchr::memmem::find(&self.bytes()[search_from..limit], delimiter)
+            {
                 return Ok(search_from + index + delimiter.len());
             }
-            if self.len == MAX_HEADER_BYTES {
+            if self.len >= MAX_HEADER_BYTES {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,
                     "request header too large",

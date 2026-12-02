@@ -1,6 +1,6 @@
 use crate::Pool;
-use midwess_uring::{BufResult, buf::BoundedBuf, fs::File as RingFile};
 use std::{fs::File, io};
+use tokio_uring::{BufResult, buf::BoundedBuf, fs::File as RingFile};
 
 /// A temporary file lease with its own logical length.
 pub struct VirTemp {

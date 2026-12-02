@@ -5,7 +5,7 @@ use app::App;
 use compallm_postgres::Migrator;
 use loco_rs::cli;
 use std::error::Error;
-#[tokio::main]
+#[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn Error>> {
     if std::env::args().nth(1).as_deref() == Some("generate") {
         if std::env::args().len() != 2 {

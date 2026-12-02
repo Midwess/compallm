@@ -9,7 +9,7 @@ publish = false
 async-lock = "3"
 compallm-utils = { workspace = true, features = ["rayon"] }
 crossbeam-queue = "0.3"
-midwess-uring.workspace = true
+tokio-uring.workspace = true
 rayon.workspace = true
 tempfile.workspace = true
 

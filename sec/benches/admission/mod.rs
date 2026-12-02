@@ -5,7 +5,6 @@ use super::{
 use async_channel::{Sender, TrySendError};
 use futures_channel::oneshot;
 use futures_lite::future::block_on;
-use midwess_uring::net::UnixStream;
 use sec::tasks::uring_task::UringRuntime;
 use std::{
     collections::VecDeque,
@@ -15,6 +14,7 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
+use tokio_uring::net::UnixStream;
 
 const WINDOW: usize = 32;
 const CAPACITY_PER_WORKER: usize = 64;
@@ -156,9 +156,10 @@ fn measure<J: Send + 'static>(
             let (sender, receiver) = (sender.clone(), receiver.clone());
             let (ready, started) = mpsc::sync_channel(1);
             let worker = thread::spawn(move || {
-                let setup = UringRuntime::new().and_then(|rt| Ok((rt, Worker::new(64)?)));
+                let setup = UringRuntime::new(&tokio_uring::builder())
+                    .and_then(|rt| Ok((rt, Worker::new(64)?)));
                 match setup {
-                    Ok((mut runtime, worker)) => {
+                    Ok((runtime, worker)) => {
                         if ready.send(Ok(())).is_ok() {
                             runtime.block_on(
                                 worker.run(receiver, &sender, |job, slot| start(job, index, slot)),

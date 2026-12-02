@@ -1,7 +1,4 @@
-#![cfg(target_os = "linux")]
-
 use hero::cancellation::{CancellationToken, FutureExtension};
-use midwess_uring::net::UnixStream;
 use sec::tasks::uring_pool::UringPoolBuilder;
 use std::{
     future::{Future, poll_fn},
@@ -17,6 +14,7 @@ use std::{
     time::Duration,
 };
 use tokio::sync::oneshot;
+use tokio_uring::net::UnixStream;
 
 #[test]
 fn initialization_failure_shuts_down_started_ring_workers() {
@@ -38,7 +36,7 @@ fn initialization_failure_shuts_down_started_ring_workers() {
                 return Err(io::Error::from(io::ErrorKind::InvalidInput));
             }
 
-            sec::uring_task::spawn_uring(async {}).detach();
+            drop(sec::uring_task::spawn_uring(async {}));
             let worker = Rc::new(WorkerState(dropped));
             Ok(async move |()| Rc::strong_count(&worker))
         }

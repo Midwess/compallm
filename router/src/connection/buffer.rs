@@ -74,9 +74,13 @@ impl Buffer {
         }
     }
 
-    pub(super) fn take_for_read(&mut self, len: usize) -> Vec<u8> {
+    pub(super) fn reserve(&mut self, len: usize) {
         self.take_idle();
         self.bytes.reserve(len);
+    }
+
+    pub(super) fn take_for_read(&mut self, len: usize) -> Vec<u8> {
+        self.reserve(len);
         mem::take(&mut self.bytes)
     }
 

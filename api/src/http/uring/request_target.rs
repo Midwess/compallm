@@ -23,15 +23,6 @@ impl AsRef<[u8]> for Prefix {
     }
 }
 
-impl Prefix {
-    fn into_vec(self) -> Vec<u8> {
-        match self {
-            Self::Ring(chunk) => chunk.as_ref().to_vec(),
-            Self::Accumulated(bytes) => bytes,
-        }
-    }
-}
-
 struct Pending(Option<TcpStream>);
 
 impl Drop for Pending {
@@ -60,32 +51,39 @@ async fn read_target(socket: &TcpStream, buffers: &RingBuffers) -> io::Result<(b
     let mut scan = 0;
     loop {
         let bytes = prefix.as_ref();
-        for (offset, &byte) in bytes[scan..].iter().enumerate() {
-            if byte == b'\n' {
-                let end = scan + offset + 1;
-                let line = &bytes[line_start..end];
-                if line == b"\r\n" || line == b"\n" {
-                    line_start = end;
-                    continue;
-                }
-                let mut request = httparse::Request::new(&mut []);
-                return Ok((
-                    request.parse(line).is_ok() && request.path.is_some_and(router::is_llm_target),
-                    prefix,
-                ));
+        while let Some(offset) = memchr::memchr(b'\n', &bytes[scan..]) {
+            scan += offset + 1;
+            let line = &bytes[line_start..scan];
+            if matches!(line, b"\r\n" | b"\n") {
+                line_start = scan;
+                continue;
             }
+            let mut request = httparse::Request::new(&mut []);
+            return Ok((
+                request.parse(line).is_ok() && request.path.is_some_and(router::is_llm_target),
+                prefix,
+            ));
         }
         scan = bytes.len();
         let limit = (MAX_REQUEST_LINE_BYTES - scan).min(RING_BUFFER_BYTES);
         if limit == 0 || scan == 0 {
             return Ok((false, prefix));
         }
-        let mut accumulated = prefix.into_vec();
-        let bytes = buffers.read(socket, limit).await?;
-        if bytes.as_ref().is_empty() {
-            return Ok((false, Prefix::Accumulated(accumulated)));
+        let next = buffers.read(socket, limit).await?;
+        let next_bytes = next.as_ref();
+        if next_bytes.is_empty() {
+            return Ok((false, prefix));
         }
-        accumulated.extend_from_slice(bytes.as_ref());
+        let mut accumulated = match prefix {
+            Prefix::Ring(chunk) => {
+                let first = chunk.as_ref();
+                let mut bytes = Vec::with_capacity(first.len() + next_bytes.len());
+                bytes.extend_from_slice(first);
+                bytes
+            }
+            Prefix::Accumulated(bytes) => bytes,
+        };
+        accumulated.extend_from_slice(next_bytes);
         prefix = Prefix::Accumulated(accumulated);
     }
 }

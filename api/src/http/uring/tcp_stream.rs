@@ -2,7 +2,7 @@ use super::request_target::Prefix;
 use reusable_box_future::ReusableLocalBoxFuture;
 use router::connection::{RING_BUFFER_BYTES, RingBuffers, RingChunk};
 use std::{
-    io,
+    io::{self, IoSlice},
     net::Shutdown,
     pin::Pin,
     rc::Rc,
@@ -31,15 +31,20 @@ enum Input {
 
 impl UringStream {
     pub(super) fn new(socket: TcpStream, prefix: Prefix, buffers: RingBuffers) -> Self {
+        let input = if prefix.as_ref().is_empty() {
+            Input::Idle
+        } else {
+            Input::Buffered {
+                bytes: prefix,
+                offset: 0,
+            }
+        };
         Self {
             socket: Rc::new(socket),
             buffers,
             read: None,
             write: None,
-            input: Input::Buffered {
-                bytes: prefix,
-                offset: 0,
-            },
+            input,
             writing: false,
         }
     }
@@ -58,8 +63,7 @@ impl AsyncRead for UringStream {
         if matches!(self.input, Input::Idle) {
             let socket = Rc::clone(&self.socket);
             let buffers = self.buffers.clone();
-            let limit = target.remaining().min(RING_BUFFER_BYTES);
-            let operation = async move { buffers.read(&socket, limit).await };
+            let operation = async move { buffers.read(&socket, RING_BUFFER_BYTES).await };
             match &mut self.read {
                 Some(read) => read.set(operation),
                 None => self.read = Some(ReusableLocalBoxFuture::new(operation)),
@@ -70,8 +74,13 @@ impl AsyncRead for UringStream {
         if matches!(self.input, Input::Reading) {
             let result = ready!(self.read.as_mut().expect("pending read").poll(cx));
             self.input = Input::Idle;
+            let bytes = result?;
+            if bytes.as_ref().is_empty() {
+                self.input = Input::Eof;
+                return Poll::Ready(Ok(()));
+            }
             self.input = Input::Buffered {
-                bytes: Prefix::Ring(result?),
+                bytes: Prefix::Ring(bytes),
                 offset: 0,
             };
         }
@@ -80,9 +89,7 @@ impl AsyncRead for UringStream {
             let available = &bytes.as_ref()[*offset..];
             let count = available.len().min(target.remaining());
             target.put_slice(&available[..count]);
-            if available.is_empty() {
-                self.input = Input::Eof;
-            } else if count == available.len() {
+            if count == available.len() {
                 self.input = Input::Idle;
             } else {
                 *offset += count;
@@ -94,16 +101,27 @@ impl AsyncRead for UringStream {
 
 impl AsyncWrite for UringStream {
     fn poll_write(
-        mut self: Pin<&mut Self>,
+        self: Pin<&mut Self>,
         cx: &mut Context<'_>,
         bytes: &[u8],
     ) -> Poll<io::Result<usize>> {
+        self.poll_write_vectored(cx, &[IoSlice::new(bytes)])
+    }
+
+    fn is_write_vectored(&self) -> bool {
+        true
+    }
+
+    fn poll_write_vectored(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        slices: &[IoSlice<'_>],
+    ) -> Poll<io::Result<usize>> {
         ready!(self.as_mut().poll_flush(cx))?;
-        let count = bytes.len().min(MAX_WRITE_BYTES);
-        if count == 0 {
+        let Some(chunk) = self.buffers.stage_write_vectored(slices, MAX_WRITE_BYTES) else {
             return Poll::Ready(Ok(0));
-        }
-        let chunk = self.buffers.stage_write(&bytes[..count]);
+        };
+        let count = chunk.as_ref().len();
         let socket = Rc::clone(&self.socket);
         let operation = async move { chunk.write_all(&socket).await };
         match &mut self.write {

@@ -1,5 +1,8 @@
 use super::buffer::{Buffer, BufferPool};
-use std::{io, mem};
+use std::{
+    io::{self, IoSlice},
+    mem,
+};
 use tokio_uring::{
     buf::{
         BoundedBuf,
@@ -73,18 +76,37 @@ impl RingBuffers {
         Ok(RingChunk { buffer, len })
     }
 
-    pub fn stage_write(&self, bytes: &[u8]) -> RingChunk {
-        let mut buffer = self.acquire(bytes.len());
-        match &mut buffer {
-            RingBuffer::Fixed(buffer) => buffer[..bytes.len()].copy_from_slice(bytes),
-            RingBuffer::Reusable(buffer) => {
-                buffer.append(bytes);
+    pub fn stage_write_vectored(&self, slices: &[IoSlice<'_>], limit: usize) -> Option<RingChunk> {
+        let mut len = 0;
+        for bytes in slices {
+            len += bytes.len().min(limit - len);
+            if len == limit {
+                break;
             }
         }
-        RingChunk {
-            buffer,
-            len: bytes.len(),
+        if len == 0 {
+            return None;
         }
+
+        let mut buffer = self.acquire(len);
+        if let RingBuffer::Reusable(buffer) = &mut buffer {
+            buffer.reserve(len);
+        }
+        let mut offset = 0;
+        for bytes in slices {
+            let count = bytes.len().min(len - offset);
+            let end = offset + count;
+            let bytes = &bytes[..count];
+            match &mut buffer {
+                RingBuffer::Fixed(buffer) => buffer[offset..end].copy_from_slice(bytes),
+                RingBuffer::Reusable(buffer) => buffer.bytes.extend_from_slice(bytes),
+            }
+            offset = end;
+            if offset == len {
+                break;
+            }
+        }
+        Some(RingChunk { buffer, len })
     }
 }
 

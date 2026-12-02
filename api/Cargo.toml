@@ -44,6 +44,7 @@ futures-util = { workspace = true, features = ["std"] }
 httparse = "1"
 hyper = { version = "1", features = ["http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
+memchr = "2"
 reusable-box-future = "0.2"
 router = { path = "../router" }
 socket2 = "0.6"

@@ -1587,6 +1587,7 @@ dependencies = [
  "juniper",
  "juniper_axum",
  "loco-rs",
+ "memchr",
  "midwess-hero",
  "reqwest",
  "reusable-box-future",

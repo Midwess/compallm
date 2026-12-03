@@ -31,6 +31,15 @@ pub(in crate::llm::text::protocol::copenai) struct MessageWire<T: Serialize + As
     reasoning_details: Option<Collection<ReasoningDetail<T>, T>>,
 }
 
+impl<S: Serialize + AsRef<str>> MessageWire<S> {
+    pub(super) fn serialize_request<T: Serializer>(
+        message: &Message<S>,
+        serializer: T,
+    ) -> Result<T::Ok, T::Error> {
+        serialize_chat_request_message(message, serializer, Self::serialize)
+    }
+}
+
 #[derive(Serialize, Deserialize)]
 #[serde(remote = "Role", rename_all = "snake_case")]
 pub(in crate::llm::text::protocol::copenai::request) enum RoleWire {
@@ -47,7 +56,7 @@ pub(in crate::llm::text::protocol::copenai::request) enum RoleWire {
 pub(super) enum ContentWire<T: Serialize + AsRef<str>> {
     Null,
     Text(T),
-    Object(#[serde(with = "ObjectMessageWire")] ObjectMessage<T>),
+    Object(#[serde_as(as = "ObjectMessageWire<T>")] ObjectMessage<T>),
     Array(#[serde_as(as = "Vec<ObjectMessageWire<T>>")] Vec<ObjectMessage<T>>),
     TextBlocksView(crate::json::JsonView<T>),
 }
@@ -58,38 +67,36 @@ impl<T: Serialize + AsRef<str>> SerializeAs<Content<T>> for ContentWire<T> {
     }
 }
 
-#[derive(Serialize)]
-#[serde(
-    remote = "ObjectMessage",
-    tag = "type",
-    rename_all = "snake_case",
-    deny_unknown_fields
-)]
-enum ObjectMessageWire<T: Serialize> {
-    Text {
-        text: T,
-    },
-    #[serde(skip)]
-    AnnotatedText {
-        text: T,
-        citations: crate::json::JsonView<T>,
-        format: crate::llm::text::component::CitationFormat,
-    },
-    #[serde(skip)]
-    ScoredText {
-        text: T,
-        citations: Option<crate::json::JsonView<T>>,
-        logprobs: crate::json::JsonView<T>,
-        format: crate::llm::text::component::CitationFormat,
-    },
-}
+struct ObjectMessageWire<T>(std::marker::PhantomData<T>);
 
-impl<T: Serialize> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {
+impl<T: AsRef<str>> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {
     fn serialize_as<S: Serializer>(
         value: &ObjectMessage<T>,
         serializer: S,
     ) -> Result<S::Ok, S::Error> {
-        Self::serialize(value, serializer)
+        use serde::ser::SerializeStruct;
+        let mut part = serializer.serialize_struct("Part", 2)?;
+        match value {
+            ObjectMessage::Text { text } => {
+                part.serialize_field("type", "text")?;
+                part.serialize_field("text", text.as_ref())?;
+            }
+            ObjectMessage::Image { source } => {
+                #[derive(Serialize)]
+                struct Image<U> {
+                    url: U,
+                }
+                part.serialize_field("type", "image_url")?;
+                part.serialize_field(
+                    "image_url",
+                    &Image {
+                        url: crate::llm::text::component::image::ImageUrl(source),
+                    },
+                )?;
+            }
+            _ => return Err(serde::ser::Error::custom("unsupported chat content part")),
+        }
+        part.end()
     }
 }
 
@@ -205,7 +212,15 @@ impl<'a> TryFrom<MessageInput<'a>> for Message<&'a str> {
                 || value.reasoning_details.is_some()))
             || (value.role == Role::Tool
                 && (value.tool_call_id.as_ref().is_none_or(|v| v.is_empty())
-                    || !matches!(value.content, Some(Content::Text(_)))))
+                    || !matches!(
+                        value.content,
+                        Some(
+                            Content::Text(_)
+                                | Content::TextBlocksView(_)
+                                | Content::Array(_)
+                                | Content::Object(_)
+                        )
+                    )))
             || (value.role != Role::Tool && value.tool_call_id.is_some())
             || (!has_content && !(value.role == Role::Assistant && history))
         {
@@ -216,10 +231,7 @@ impl<'a> TryFrom<MessageInput<'a>> for Message<&'a str> {
 }
 
 impl ContentVisitor {
-    pub(in crate::llm::text::protocol::copenai::request) fn deserialize<
-        'de,
-        D: Deserializer<'de>,
-    >(
+    pub(in crate::llm::text::protocol) fn deserialize<'de, D: Deserializer<'de>>(
         deserializer: D,
     ) -> Result<Option<Content<&'de str>>, D::Error> {
         deserializer
@@ -227,7 +239,7 @@ impl ContentVisitor {
             .map(Some)
     }
 }
-pub(in crate::llm::text::protocol::copenai::request) struct ContentVisitor;
+pub(in crate::llm::text::protocol) struct ContentVisitor;
 impl<'de> serde::de::Visitor<'de> for ContentVisitor {
     type Value = Content<&'de str>;
     fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -241,44 +253,86 @@ impl<'de> serde::de::Visitor<'de> for ContentVisitor {
     }
 
     fn visit_map<A: serde::de::MapAccess<'de>>(self, map: A) -> Result<Self::Value, A::Error> {
-        TextPart::deserialize(serde::de::value::MapAccessDeserializer::new(map))
-            .map(|v| Content::Object(v.into()))
+        use serde::de::Error;
+        ChatPart::deserialize(serde::de::value::MapAccessDeserializer::new(map))
+            .and_then(|part| part.try_into().map_err(A::Error::custom))
+            .map(Content::Object)
     }
     fn visit_seq<A: serde::de::SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
         use serde::de::Error;
-        struct Validate;
-        impl<'de> serde::de::DeserializeSeed<'de> for Validate {
-            type Value = ();
-            fn deserialize<D: Deserializer<'de>>(self, de: D) -> Result<(), D::Error> {
-                compallm_serde_rules::deserialize::validate_sequence::<TextPart<'de>, D>(de)
+        struct ReadParts(bool);
+        impl<'de> serde::de::DeserializeSeed<'de> for ReadParts {
+            type Value = Vec<ObjectMessage<&'de str>>;
+            fn deserialize<D: Deserializer<'de>>(self, de: D) -> Result<Self::Value, D::Error> {
+                struct Parts(bool);
+                impl<'de> serde::de::Visitor<'de> for Parts {
+                    type Value = Vec<ObjectMessage<&'de str>>;
+                    fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        f.write_str("chat content parts")
+                    }
+                    fn visit_seq<A: serde::de::SeqAccess<'de>>(
+                        self,
+                        mut seq: A,
+                    ) -> Result<Self::Value, A::Error> {
+                        let mut parts = Vec::new();
+                        while let Some(part) = seq.next_element::<ChatPart<'de>>()? {
+                            let part = ObjectMessage::try_from(part).map_err(A::Error::custom)?;
+                            if self.0 {
+                                parts.push(part);
+                            }
+                        }
+                        Ok(parts)
+                    }
+                }
+                de.deserialize_seq(Parts(self.0))
             }
         }
         let source = seq
             .next_element::<&'de str>()?
-            .ok_or_else(|| A::Error::custom("missing text block source"))?;
-        seq.next_element_seed(Validate)?
-            .ok_or_else(|| A::Error::custom("missing text blocks"))?;
-        Ok(Content::TextBlocksView(
-            crate::json::JsonView::from_validated(source),
-        ))
+            .ok_or_else(|| A::Error::custom("missing content source"))?;
+        let view = crate::json::JsonView::from_validated(source);
+        let has_images = view.items().into_iter().flatten().any(|part| {
+            part.members().into_iter().flatten().any(|(key, _)| {
+                key.decode_string(&mut [0; 9])
+                    .is_ok_and(|key| key == "image_url")
+            })
+        });
+        let parts = seq
+            .next_element_seed(ReadParts(has_images))?
+            .ok_or_else(|| A::Error::custom("missing content parts"))?;
+        Ok(if has_images {
+            Content::Array(parts)
+        } else {
+            Content::TextBlocksView(view)
+        })
     }
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct TextPart<'a> {
+struct ChatPart<'a> {
     #[serde(rename = "type")]
-    _kind: TextKind,
-    #[serde(borrow, deserialize_with = "borrowed::text")]
-    text: &'a str,
+    kind: PartKind,
+    #[serde(borrow)]
+    text: Option<borrowed::Text<'a>>,
+    #[serde(borrow)]
+    image_url: Option<crate::llm::text::component::image::ChatImage<'a>>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
-enum TextKind {
+enum PartKind {
     Text,
+    ImageUrl,
 }
-impl<'a> From<TextPart<'a>> for ObjectMessage<&'a str> {
-    fn from(TextPart { text, .. }: TextPart<'a>) -> Self {
-        Self::Text { text }
+impl<'a> TryFrom<ChatPart<'a>> for ObjectMessage<&'a str> {
+    type Error = &'static str;
+    fn try_from(part: ChatPart<'a>) -> Result<Self, Self::Error> {
+        match (part.kind, part.text, part.image_url) {
+            (PartKind::Text, Some(text), None) => Ok(Self::Text { text: text.0 }),
+            (PartKind::ImageUrl, None, Some(image)) => Ok(Self::Image {
+                source: image.try_into()?,
+            }),
+            _ => Err("invalid chat content part"),
+        }
     }
 }
 #[derive(Deserialize)]
@@ -388,5 +442,76 @@ impl<'a> TryFrom<ReasoningInput<'a>> for ReasoningDetail<&'a str> {
             format: v.format,
             index: v.index,
         })
+    }
+}
+
+pub(in crate::llm::text::protocol) fn serialize_chat_request_message<S, T>(
+    message: &Message<S>,
+    serializer: T,
+    serialize_message: impl FnOnce(&Message<S>, T) -> Result<T::Ok, T::Error>,
+) -> Result<T::Ok, T::Error>
+where
+    S: AsRef<str>,
+    T: Serializer,
+{
+    let parts = match &message.content {
+        Some(Content::Array(parts)) => parts.as_slice(),
+        Some(Content::Object(part)) => std::slice::from_ref(part),
+        _ => &[],
+    };
+    if message.role == Role::Tool
+        && parts
+            .iter()
+            .any(|part| !matches!(part, ObjectMessage::Text { .. }))
+    {
+        let id = message
+            .tool_call_id
+            .as_ref()
+            .map(AsRef::as_ref)
+            .filter(|id| !id.is_empty())
+            .ok_or_else(|| serde::ser::Error::custom("missing tool result ID"))?;
+        use serde::ser::SerializeStruct;
+        let mut wire = serializer.serialize_struct("ToolMessage", 3)?;
+        wire.serialize_field("role", "tool")?;
+        wire.serialize_field("tool_call_id", id)?;
+        wire.serialize_field("content", &ToolContent(parts))?;
+        wire.end()
+    } else {
+        serialize_message(message, serializer)
+    }
+}
+
+struct ToolContent<'a, S>(&'a [ObjectMessage<S>]);
+impl<S: AsRef<str>> Serialize for ToolContent<'_, S> {
+    fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
+        if self
+            .0
+            .iter()
+            .all(|part| !matches!(part, ObjectMessage::Text { .. }))
+        {
+            return serializer
+                .serialize_str(crate::llm::text::request::image::empty_tool_text(self.0));
+        }
+        use serde::ser::SerializeSeq;
+        let mut seq = serializer.serialize_seq(None)?;
+        for part in self.0 {
+            if let ObjectMessage::Text { text } = part {
+                seq.serialize_element(&TextPart::new(text.as_ref()))?;
+            }
+        }
+        seq.end()
+    }
+}
+
+#[derive(Serialize)]
+struct TextPart<'a> {
+    #[serde(rename = "type")]
+    kind: &'static str,
+    text: &'a str,
+}
+
+impl<'a> TextPart<'a> {
+    fn new(text: &'a str) -> Self {
+        Self { kind: "text", text }
     }
 }

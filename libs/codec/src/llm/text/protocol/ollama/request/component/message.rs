@@ -1,6 +1,6 @@
 use super::calls::{NativeCalls, OutputCalls};
 use super::identity::Calls;
-use crate::llm::text::component::{Content, Message, Role};
+use crate::llm::text::component::{Content, ImageSource, Message, ObjectMessage, Role};
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
 
@@ -21,6 +21,8 @@ pub(in crate::llm::text::protocol::ollama::request) struct MessageInput<'a> {
     content: Option<Text<'a>>,
     #[serde(borrow)]
     thinking: Option<Text<'a>>,
+    #[serde(borrow)]
+    images: Option<Vec<Text<'a>>>,
     #[serde(borrow)]
     tool_name: Option<Text<'a>>,
     #[serde(borrow)]
@@ -45,7 +47,11 @@ impl<'a> MessageInput<'a> {
         if (role == Role::Tool) != self.tool_name.is_some() {
             return Err("invalid Ollama tool result");
         }
-        if self.content.is_none() && self.tool_calls.is_none() && self.thinking.is_none() {
+        if self.content.is_none()
+            && self.tool_calls.is_none()
+            && self.thinking.is_none()
+            && self.images.as_ref().is_none_or(Vec::is_empty)
+        {
             return Err("missing Ollama message content");
         }
         let (tool_call_id, tool_calls) = match (self.tool_name, self.tool_calls) {
@@ -54,9 +60,27 @@ impl<'a> MessageInput<'a> {
             (None, None) => (None, None),
             _ => return Err("invalid Ollama tool result"),
         };
+        let content = if let Some(images) = self.images.filter(|images| !images.is_empty()) {
+            if role != Role::User || images.iter().any(|image| image.0.is_empty()) {
+                return Err("invalid Ollama image message");
+            }
+            let mut parts = Vec::new();
+            if let Some(text) = self.content {
+                parts.push(ObjectMessage::Text { text: text.0 });
+            }
+            parts.extend(images.into_iter().map(|image| ObjectMessage::Image {
+                source: ImageSource::Inline {
+                    mime_type: None,
+                    data: image.0,
+                },
+            }));
+            Some(Content::Array(parts))
+        } else {
+            self.content.map(|text| Content::Text(text.0))
+        };
         Ok(Message {
             role,
-            content: self.content.map(|text| Content::Text(text.0)),
+            content,
             tool_calls,
             tool_call_id,
             reasoning: None,
@@ -74,6 +98,8 @@ pub(in crate::llm::text::protocol::ollama::request) struct MessageOutput<'a, S> 
     content: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     thinking: Option<&'a str>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    images: Vec<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     tool_name: Option<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -84,6 +110,7 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
     pub fn new(
         value: &'a Message<S>,
         calls: &'a Calls,
+        text_buffer: &'a mut String,
     ) -> Result<(Self, Option<usize>), &'static str> {
         let role = match value.role {
             Role::System => WireRole::System,
@@ -92,10 +119,76 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
             Role::Tool => WireRole::Tool,
             Role::Developer => return Err("unsupported Ollama role"),
         };
+        let mut images = Vec::new();
         let content = match &value.content {
-            Some(Content::Text(text)) => Some(text.as_ref()),
+            Some(Content::Text(text) | Content::Object(ObjectMessage::Text { text })) => {
+                Some(text.as_ref())
+            }
             Some(Content::Null) | None => None,
-            _ => return Err("unsupported Ollama message content"),
+            Some(Content::Object(ObjectMessage::Image {
+                source: ImageSource::Inline { data, .. },
+            })) if value.role == Role::User => {
+                if data.as_ref().is_empty() {
+                    return Err("empty Ollama image");
+                }
+                images.push(data.as_ref());
+                None
+            }
+            Some(Content::Array(parts)) => {
+                text_buffer.clear();
+                let mut has_text = false;
+                for part in parts {
+                    match part {
+                        ObjectMessage::Text { text } => {
+                            has_text = true;
+                            text_buffer.push_str(text.as_ref());
+                        }
+                        ObjectMessage::Image {
+                            source: ImageSource::Inline { data, .. },
+                        } if value.role == Role::User && !data.as_ref().is_empty() => {
+                            images.push(data.as_ref())
+                        }
+                        _ => return Err("Ollama requires inline image data"),
+                    }
+                }
+                has_text.then_some(text_buffer.as_str())
+            }
+            Some(Content::TextBlocksView(view)) => {
+                text_buffer.clear();
+                let mut scratch = [0; 4096];
+                let mut large_text = Vec::new();
+                for part in view.borrowed().items().ok_or("expected text blocks")? {
+                    let mut text = None;
+                    let mut is_text = false;
+                    for (key, value) in part.members().ok_or("expected a text block")? {
+                        match key
+                            .decode_string(&mut [0; 4])
+                            .map_err(|_| "invalid text block key")?
+                        {
+                            "type" => {
+                                is_text =
+                                    value.decode_string(&mut [0; 4]).is_ok_and(|v| v == "text")
+                            }
+                            "text" => text = Some(value),
+                            _ => return Err("unsupported Ollama message content"),
+                        }
+                    }
+                    let text = text.filter(|_| is_text).ok_or("expected a text block")?;
+                    let buffer =
+                        if text.as_str().len() > scratch.len() && text.as_str().contains('\\') {
+                            large_text.resize(text.as_str().len(), 0);
+                            large_text.as_mut_slice()
+                        } else {
+                            &mut scratch
+                        };
+                    text_buffer.push_str(
+                        text.decode_string(buffer)
+                            .map_err(|_| "invalid text block")?,
+                    );
+                }
+                Some(text_buffer.as_str())
+            }
+            Some(Content::Object(_)) => return Err("unsupported Ollama message content"),
         };
         let thinking = value
             .reasoning_content
@@ -120,7 +213,11 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
             }
             (None, None)
         };
-        if content.is_none() && thinking.is_none() && value.tool_calls.is_none() {
+        if content.is_none()
+            && thinking.is_none()
+            && value.tool_calls.is_none()
+            && images.is_empty()
+        {
             return Err("empty Ollama message");
         }
         Ok((
@@ -128,6 +225,7 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
                 role,
                 content,
                 thinking,
+                images,
                 tool_name,
                 tool_calls: value.tool_calls.as_ref().map(OutputCalls),
             },

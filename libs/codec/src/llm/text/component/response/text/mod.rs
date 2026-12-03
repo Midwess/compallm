@@ -45,6 +45,25 @@ pub struct ResponseMessage<S = String> {
     pub incomplete: bool,
     pub message: Message<S>,
     pub refusal: Option<S>,
+    pub annotations: Option<JsonView<S>>,
+    pub gemini_grounding: GeminiGrounding<S>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GeminiGrounding<S = String> {
+    pub grounding_metadata: Option<JsonView<S>>,
+    pub citation_metadata: Option<JsonView<S>>,
+    pub single_text_part: bool,
+}
+
+impl<S> Default for GeminiGrounding<S> {
+    fn default() -> Self {
+        Self {
+            grounding_metadata: None,
+            citation_metadata: None,
+            single_text_part: false,
+        }
+    }
 }
 
 impl<S> TextResponseComponent<S> {
@@ -52,11 +71,25 @@ impl<S> TextResponseComponent<S> {
         match self {
             Self::Metadata(value) => TextResponseComponent::Metadata(value.map_text(convert)),
             Self::Choice(value) => TextResponseComponent::Choice(value.map_output(
-                |value, convert| ResponseMessage {
-                    id: value.id.map(&mut *convert),
-                    incomplete: value.incomplete,
-                    message: value.message.map_text(&mut *convert),
-                    refusal: value.refusal.map(convert),
+                |value, convert| {
+                    ResponseMessage {
+                        id: value.id.map(&mut *convert),
+                        incomplete: value.incomplete,
+                        message: value.message.map_text(&mut *convert),
+                        refusal: value.refusal.map(&mut *convert),
+                        annotations: value.annotations.map(|view| view.map_text(&mut *convert)),
+                        gemini_grounding: GeminiGrounding {
+                            grounding_metadata: value
+                                .gemini_grounding
+                                .grounding_metadata
+                                .map(|view| view.map_text(&mut *convert)),
+                            citation_metadata: value
+                                .gemini_grounding
+                                .citation_metadata
+                                .map(|view| view.map_text(convert)),
+                            single_text_part: value.gemini_grounding.single_text_part,
+                        },
+                    }
                 },
                 &mut convert,
             )),

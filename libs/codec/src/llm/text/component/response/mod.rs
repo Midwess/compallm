@@ -2,7 +2,7 @@ pub mod sse;
 pub mod text;
 
 pub use sse::{CitationDelta, SSETextResponseComponent, StreamChoices, TextDelta, ToolCallDelta};
-pub use text::{ResponseMessage, TextResponseComponent};
+pub use text::{GeminiGrounding, ResponseMessage, TextResponseComponent};
 
 use crate::json::JsonView;
 
@@ -87,7 +87,23 @@ pub struct ResponseUsage<S = String> {
     pub is_byok: Option<bool>,
     pub prompt_tokens_details: Option<JsonView<S>>,
     pub completion_tokens_details: Option<JsonView<S>>,
+    pub timing: ResponseTiming,
     pub cost_details: Option<JsonView<S>>,
+}
+
+/// Durations measured by the provider, in nanoseconds.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ResponseTiming {
+    pub total_duration: Option<u64>,
+    pub load_duration: Option<u64>,
+    pub prompt_eval_duration: Option<u64>,
+    pub eval_duration: Option<u64>,
+}
+
+impl ResponseTiming {
+    pub(crate) fn is_empty(self) -> bool {
+        self == Self::default()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -147,6 +163,7 @@ impl<S> ResponseUsage<S> {
             completion_tokens_details: self
                 .completion_tokens_details
                 .map(|value| value.map_text(&mut convert)),
+            timing: self.timing,
             cost_details: self.cost_details.map(|value| value.map_text(convert)),
         }
     }

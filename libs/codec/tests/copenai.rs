@@ -87,6 +87,7 @@ fn request_round_trip() {
       "schema": "{\"type\": \"object\", \"properties\": {\"temp\": {\"type\": \"number\"}}, \"required\": [\"temp\"]}"
     }
   },
+  "reasoning": {"max_tokens": 1024},
   "stream": true,
   "stream_options": {
     "include_usage": true
@@ -119,7 +120,7 @@ fn request_round_trip() {
         &wire,
         CompatibleOpenAIRequestDecoder::new(JsonDecoder::new()),
         CompatibleOpenAIRequestEncoder::new(JsonEncoder::new(), Default::default()),
-        16,
+        17,
         &request,
     );
     request_profile::assert_fragmented_matches(&wire, || {
@@ -144,7 +145,7 @@ mod response;
 
 use codec::llm::text::protocol::copenai::response::{sse::*, text::*};
 
-const COMPAT_JSON: &[u8] = br#"{"object":"chat.completion","id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"message":{"role":"assistant","content":"caf\u00e9\n","reasoning_details":[{"type":"reasoning.summary","summary":"brief"}]},"finish_reason":"stop"},{"index":1,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":1}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5}}"#;
+const COMPAT_JSON: &[u8] = br#"{"object":"chat.completion","id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"message":{"role":"assistant","content":"caf\u00e9\n","reasoning_details":[{"type":"reasoning.summary","summary":"brief"},{"type":"reasoning.text","text":"analysis","signature":"sig"},{"type":"reasoning.encrypted","data":"opaque"}],"reasoning":"brief","reasoning_content":"analysis"},"finish_reason":"stop","logprobs":{"content":[{"token":"hello","logprob":-0.5}]},"native_finish_reason":"end_turn"},{"index":1,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":1}"}}]},"finish_reason":"tool_calls"},{"index":2,"message":{"role":"assistant","content":null,"refusal":"Cannot answer."},"finish_reason":"content_filter"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens_details":{"reasoning_tokens":1},"is_byok":false,"cost":0.001,"cost_details":{"upstream_inference_cost":0.001}},"system_fingerprint":"fp_1","service_tier":"default"}"#;
 
 const CHAT_ERROR: &[u8] = br#"{"error":{"code":429,"message":"busy"}}"#;
 
@@ -156,9 +157,11 @@ fn json_response_round_trip() {
     >(COMPAT_JSON, CHAT_ERROR);
 }
 const COMPAT_SSE: &str = concat!(
-    r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":"}}],"reasoning_details":[{"type":"reasoning.summary","summary":"brief"}]}}]}"#,
+    r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":"}}],"reasoning_details":[{"type":"reasoning.summary","summary":"brief"},{"type":"reasoning.text","text":"analysis","signature":"sig"},{"type":"reasoning.encrypted","data":"opaque"}],"role":"assistant","content":"Checking. ","reasoning":"brief","reasoning_content":"analysis"}}]}"#,
     "\n\n",
-    r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"1}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5}}"#,
+    r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","system_fingerprint":"fp_1","service_tier":"default","choices":[{"index":1,"delta":{"role":"assistant","refusal":"Cannot answer."},"finish_reason":"content_filter","native_finish_reason":"refusal","logprobs":{"refusal":[]}}]}"#,
+    "\n\n",
+    r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"1}"}}]},"finish_reason":"tool_calls"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens_details":{"reasoning_tokens":1},"is_byok":false,"cost":0.001,"cost_details":{"upstream_inference_cost":0.001}}}"#,
     "\n\n",
 );
 

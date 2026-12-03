@@ -10,11 +10,9 @@ use codec::llm::text::protocol::openai_response::request::{
 fn request_round_trip() {
     let body = br#"{
   "model": "gpt-4o",
+  "previous_response_id": "resp_123",
+  "instructions": "You are a helpful assistant.",
   "input": [
-    {
-      "role": "system",
-      "content": "You are a helpful assistant."
-    },
     {
       "role": "user",
       "content": "Can you check the weather and analyze the reasoning?"
@@ -77,6 +75,7 @@ fn request_round_trip() {
       }
     }
   },
+  "reasoning": {"effort": "medium"},
   "stream": true
 }"#;
     request_profile::round_trip(
@@ -84,7 +83,7 @@ fn request_round_trip() {
         body,
         OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
         OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
-        13,
+        15,
     );
     request_profile::assert_fragmented_matches(body, || {
         OpenAIResponseRequestDecoder::new(JsonDecoder::new())
@@ -93,6 +92,21 @@ fn request_round_trip() {
 
 #[path = "support/response.rs"]
 mod response;
+
+#[test]
+fn summary_only_reasoning_request_round_trip() {
+    let body = br#"{"model":"demo","input":[{"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"First step."},{"type":"summary_text","text":"Second step."}]},{"role":"user","content":"Continue."}]}"#;
+    request_profile::round_trip(
+        "openai summary-only reasoning request",
+        body,
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
+        OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        3,
+    );
+    request_profile::assert_fragmented_matches(body, || {
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new())
+    });
+}
 
 #[test]
 fn encrypted_response_reasoning_replays_with_default_configuration() {
@@ -384,5 +398,197 @@ fn responses_sse_lifecycle_reaches_client_through_raw_forwarding() {
                 );
             }
         }
+    }
+}
+
+#[test]
+fn responses_sse_round_trips_annotations_refusal_reasoning_and_tool_calls() {
+    use OpenAIResponseSseEvent as E;
+    use codec::json::JsonView;
+
+    let mut items = Vec::new();
+    let mut metadata = None;
+    let mut usage = None;
+    decode(
+        OpenAIResponseTextDecoder::new(),
+        RESPONSES_JSON,
+        7,
+        |component| match component.into_owned() {
+            Text::Choice(choice) => items.push(choice.output),
+            Text::Metadata(value) => metadata = Some(value),
+            Text::Usage(value) => usage = Some(value),
+            _ => {}
+        },
+    )
+    .unwrap();
+    let mut metadata = metadata.unwrap();
+    metadata.incomplete = Some(IncompleteReason::OutputLimit);
+    let annotation = JsonView::try_from(
+        r#"{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}"#,
+    )
+    .unwrap();
+    let annotations = JsonView::try_from(
+        r#"[{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}]"#,
+    )
+    .unwrap();
+    let logprobs = JsonView::try_from(r#"[{"token":"partial","logprob":-0.5}]"#).unwrap();
+
+    for (read_size, write_size) in WINDOWS {
+        let mut encoder = OpenAIResponseSseEncoder::new();
+        let mut source = Vec::with_capacity(16 * 1024);
+        #[cfg(feature = "copy-profile")]
+        let measure = (write_size == 16 * 1024).then(|| {
+            codec::json::copy_profile::take_staged_output_bytes();
+            request_profile::AllocationMeasurement::start()
+        });
+        for mut event in [
+            E::Created(&metadata),
+            E::ItemAdded {
+                output_index: 0,
+                item_id: "msg_1",
+            },
+            E::PartAdded {
+                output_index: 0,
+                content_index: 0,
+                part: OutputPart::Text(""),
+            },
+            E::Delta {
+                output_index: 0,
+                content_index: 0,
+                part: OutputPart::ScoredText {
+                    text: "partial",
+                    annotations: None,
+                    logprobs,
+                },
+            },
+            E::AnnotationAdded {
+                output_index: 0,
+                content_index: 0,
+                annotation_index: 0,
+                annotation,
+            },
+            E::PartDone {
+                output_index: 0,
+                content_index: 0,
+                part: OutputPart::ScoredText {
+                    text: "partial",
+                    annotations: Some(annotations),
+                    logprobs,
+                },
+            },
+            E::ItemDone {
+                output_index: 0,
+                item: &items[0],
+            },
+            E::ItemAdded {
+                output_index: 1,
+                item_id: "msg_2",
+            },
+            E::PartAdded {
+                output_index: 1,
+                content_index: 0,
+                part: OutputPart::Refusal(""),
+            },
+            E::Delta {
+                output_index: 1,
+                content_index: 0,
+                part: OutputPart::Refusal("no"),
+            },
+            E::PartDone {
+                output_index: 1,
+                content_index: 0,
+                part: OutputPart::Refusal("no"),
+            },
+            E::ItemDone {
+                output_index: 1,
+                item: &items[1],
+            },
+            E::ReasoningAdded {
+                output_index: 2,
+                item_id: "rs_1",
+            },
+            E::SummaryAdded {
+                output_index: 2,
+                summary_index: 0,
+            },
+            E::SummaryDelta {
+                output_index: 2,
+                summary_index: 0,
+                text: "brief",
+            },
+            E::SummaryDone {
+                output_index: 2,
+                summary_index: 0,
+                text: "brief",
+            },
+            E::ItemDone {
+                output_index: 2,
+                item: &items[2],
+            },
+            E::FunctionAdded {
+                output_index: 3,
+                item_id: "fc_1",
+                call_id: "call_1",
+                name: "lookup",
+            },
+            E::FunctionDelta {
+                output_index: 3,
+                arguments: r#"{"q":"#,
+            },
+            E::FunctionDelta {
+                output_index: 3,
+                arguments: "1}",
+            },
+            E::FunctionDone {
+                output_index: 3,
+                arguments: r#"{"q":1}"#,
+            },
+            E::ItemDone {
+                output_index: 3,
+                item: &items[3],
+            },
+            E::Incomplete {
+                metadata: &metadata,
+                output: &items,
+                usage: usage.as_ref(),
+            },
+        ] {
+            write_component(&mut encoder, Some(&mut event), write_size, &mut source);
+        }
+        write_component::<E<'_, String>>(&mut encoder, None, write_size, &mut source);
+        <_ as Encoder<E<'_, String>>>::finish(encoder).unwrap();
+        #[cfg(feature = "copy-profile")]
+        if let Some(measure) = measure {
+            let count = measure.snapshot();
+            drop(measure);
+            let staged = codec::json::copy_profile::take_staged_output_bytes();
+            println!(
+                "OpenAI Responses SSE full encoder: {staged}/{} staged output bytes; {} allocations, {} reallocations",
+                source.len(),
+                count.allocations,
+                count.reallocations
+            );
+            let decoder = OpenAIResponseSseDecoder::new();
+            codec::json::copy_profile::take_copied_input_bytes();
+            let measure = request_profile::AllocationMeasurement::start();
+            decode(decoder, &source, read_size, |_| {}).unwrap();
+            let count = measure.snapshot();
+            drop(measure);
+            let copied = codec::json::copy_profile::take_copied_input_bytes();
+            println!(
+                "OpenAI Responses SSE full decoder: {copied}/{} capture bytes ({:.2}%); {} allocations, {} reallocations",
+                source.len(),
+                100.0 * copied as f64 / source.len() as f64,
+                count.allocations,
+                count.reallocations
+            );
+        }
+        let events = events::<OpenAIResponseSseDecoder>(&source, read_size).unwrap();
+        assert_eq!(events.last().unwrap().usage().unwrap().total_tokens, 5);
+        assert!(matches!(events.last().unwrap(), Stream::Completed { .. }));
+        assert_eq!(
+            forward_responses(&source, (read_size, write_size)).unwrap(),
+            source
+        );
     }
 }

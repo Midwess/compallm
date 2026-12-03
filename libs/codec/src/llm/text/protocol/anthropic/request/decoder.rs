@@ -66,9 +66,16 @@ impl Decoder for AnthropicRequestDecoder {
             } else {
                 *input = source.get(consumed..).ok_or(DecoderError::InvalidState)?;
             }
-            let message = self
+            let value = self
                 .request
-                .deserialize_current_seed(source, TurnComponent(index))?
+                .deserialize_current_seed(source, TurnComponent(index, false))?;
+            let value = if value.has_images() {
+                self.request
+                    .deserialize_current_seed(source, TurnComponent(index, true))?
+            } else {
+                value
+            };
+            let message = value
                 .into_message(&mut self.history)
                 .map_err(DecoderError::InvalidInput)?;
             self.request.complete();
@@ -233,6 +240,11 @@ impl Decoder for AnthropicRequestDecoder {
                 Field::Messages => {
                     let value = json.deserialize_current::<MessageInput<'_>>(source)?;
                     let count = value.component_count();
+                    let value = if value.has_images() {
+                        json.deserialize_current_seed(source, TurnComponent(0, true))?
+                    } else {
+                        value
+                    };
                     let message = value
                         .into_message(&mut self.history)
                         .map_err(DecoderError::InvalidInput)?;

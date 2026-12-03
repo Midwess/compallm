@@ -55,6 +55,7 @@ impl TryFrom<Usage> for ResponseUsage<&str> {
             is_byok: None,
             prompt_tokens_details: None,
             completion_tokens_details: None,
+            timing: Default::default(),
             cost_details: None,
         })
     }

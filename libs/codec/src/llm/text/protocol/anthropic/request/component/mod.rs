@@ -1,4 +1,5 @@
 mod history;
+mod image;
 mod message;
 mod output_config;
 mod reasoning;

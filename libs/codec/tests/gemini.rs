@@ -167,6 +167,68 @@ fn json_response_round_trip() {
     response::json_roundtrip::<GeminiTextResponseDecoder, GeminiTextResponseEncoder>(body, error);
 }
 
+#[test]
+fn grounding_round_trips_and_projects_valid_chat_citations() {
+    use codec::encoder::Encoder;
+    use codec::llm::text::component::TextResponseComponent as C;
+    use codec::llm::text::protocol::copenai::response::text::{
+        CompatibleOpenAITextResponseDecoder, CompatibleOpenAITextResponseEncoder,
+    };
+    use codec::llm::text::protocol::gemini::response::text::{
+        GeminiTextResponseDecoder, GeminiTextResponseEncoder,
+    };
+
+    let body = br#"{"responseId":"resp_1","modelVersion":"gemini","candidates":[{
+      "index":0,"content":{"role":"model","parts":[{"text":"Caf\u00e9 rain"}]},
+      "finishReason":"STOP",
+      "groundingMetadata":{"webSearchQueries":["forecast"],
+        "groundingChunks":[{"web":{"uri":"https://example.com/weather","title":"Weather"}}],
+        "groundingSupports":[
+          {"segment":{"partIndex":0,"startIndex":6,"endIndex":10,"text":"rain"},"groundingChunkIndices":[0,99]},
+          {"segment":{"partIndex":0,"startIndex":4,"endIndex":10},"groundingChunkIndices":[0]},
+          {"segment":{"partIndex":1,"startIndex":6,"endIndex":10},"groundingChunkIndices":[0]}
+        ]},"citationMetadata":{"citationSources":[]}
+    }]}"#;
+    let gemini_error = br#"{"error":{"code":429,"message":"busy"}}"#;
+    response::json_roundtrip::<GeminiTextResponseDecoder, GeminiTextResponseEncoder>(
+        body,
+        gemini_error,
+    );
+
+    let mut chat = CompatibleOpenAITextResponseEncoder::new();
+    let mut wire = Vec::new();
+    response::decode(
+        GeminiTextResponseDecoder::new(),
+        body,
+        1,
+        |mut component| {
+            if let C::Metadata(metadata) = &mut component {
+                metadata.created = Some(1);
+            }
+            response::write_component(&mut chat, Some(&mut component), 7, &mut wire);
+        },
+    )
+    .unwrap();
+    response::write_component::<C<&str>>(&mut chat, None, 7, &mut wire);
+    <_ as Encoder<C<&str>>>::finish(chat).unwrap();
+    let actual: serde_json::Value = serde_json::from_slice(&wire).unwrap();
+    assert_eq!(
+        actual["choices"][0]["message"]["annotations"],
+        serde_json::json!([
+            {"type":"url_citation","url_citation":{"start_index":5,"end_index":9,"url":"https://example.com/weather","title":"Weather"}}
+        ])
+    );
+    assert!(
+        actual["choices"][0]["message"]
+            .get("groundingMetadata")
+            .is_none()
+    );
+    response::json_roundtrip::<
+        CompatibleOpenAITextResponseDecoder,
+        CompatibleOpenAITextResponseEncoder,
+    >(&wire, br#"{"error":{"code":429,"message":"busy"}}"#);
+}
+
 #[cfg(feature = "copy-profile")]
 #[test]
 fn json_response_profile() {
@@ -380,6 +442,15 @@ fn parallel_request_preserves_each_signature_and_groups_results() {
         .unwrap()
         .append(second["functionDeclarations"].as_array_mut().unwrap());
     assert_eq!(actual, expected);
+    request_profile::profile_round_trip(
+        "gemini parallel tool calls and grouped results",
+        body,
+        GeminiRequestDecoder::new(JsonDecoder::new(), "gemini"),
+        GeminiRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        6,
+        &expected,
+        false,
+    );
 }
 
 #[test]
@@ -397,6 +468,39 @@ fn weather_function_response_round_trip() {
         "\n",
         &format!("data: {error}\n\n"),
         429,
+    );
+}
+
+#[test]
+fn sse_response_preserves_multiple_candidates() {
+    use codec::llm::text::component::Collection;
+    use codec::llm::text::protocol::gemini::response::sse::{
+        GeminiSseResponseDecoder, GeminiSseResponseEncoder,
+    };
+
+    let prefix = concat!(
+        r#"data: {"responseId":"resp_1","candidates":[{"index":2,"content":{"role":"model","parts":[{"text":"First choice"},{"functionCall":{"id":"call_1","name":"weather","args":{"day":"today"}},"thoughtSignature":"first-signature"},{"functionCall":{"id":"call_2","name":"weather","args":{"day":"tomorrow"}}}]},"finishReason":"STOP"},{"index":5,"content":{"role":"model","parts":[{"text":"Second choice"}]},"finishReason":"MAX_TOKENS"}]}"#,
+        "\n\n"
+    );
+    let end = "data: {\"usageMetadata\":{\"promptTokenCount\":3,\"candidatesTokenCount\":2,\"totalTokenCount\":5}}\n\n";
+    response::sse_roundtrip::<GeminiSseResponseDecoder, GeminiSseResponseEncoder>(
+        &format!("{prefix}{}", end.trim_end()),
+        "\n\n",
+        "data: {\"error\":{\"code\":429,\"message\":\"busy\"}}\n\n",
+        429,
+    );
+    let events =
+        response::events::<GeminiSseResponseDecoder>(format!("{prefix}{end}").as_bytes(), 1)
+            .unwrap();
+    let Some(Collection::Owned(choices)) = events[0].choices() else {
+        panic!("expected multiple choices");
+    };
+    assert_eq!(
+        choices
+            .iter()
+            .map(|choice| (choice.index, choice.finish_reason.as_deref()))
+            .collect::<Vec<_>>(),
+        [(2, Some("stop")), (5, Some("length"))]
     );
 }
 

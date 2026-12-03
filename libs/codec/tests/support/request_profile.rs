@@ -60,9 +60,27 @@ pub fn round_trip_with_expected<D, E>(
     protocol: &str,
     body: &[u8],
     decoder: D,
+    encoder: E,
+    components: usize,
+    expected: &serde_json::Value,
+) where
+    D: for<'a> Decoder<Component<'a> = TextRequestComponent<&'a str>> + 'static,
+    D::Error: Debug,
+    for<'a> E: Encoder<TextRequestComponent<&'a str>>,
+    for<'a> <E as Encoder<TextRequestComponent<&'a str>>>::Error: Debug,
+{
+    profile_round_trip(protocol, body, decoder, encoder, components, expected, true);
+}
+
+#[allow(dead_code)]
+pub fn profile_round_trip<D, E>(
+    protocol: &str,
+    body: &[u8],
+    decoder: D,
     mut encoder: E,
     components: usize,
     expected: &serde_json::Value,
+    assert_no_allocations: bool,
 ) where
     D: for<'a> Decoder<Component<'a> = TextRequestComponent<&'a str>> + 'static,
     D::Error: Debug,
@@ -148,7 +166,9 @@ pub fn round_trip_with_expected<D, E>(
         count.allocations, count.reallocations, count.requested_bytes,
     );
     assert_eq!(seen, components);
-    assert_eq!((count.allocations, count.reallocations), (0, 0));
+    if assert_no_allocations {
+        assert_eq!((count.allocations, count.reallocations), (0, 0));
+    }
     assert_eq!(
         &serde_json::from_slice::<serde_json::Value>(&output[..cursor + written]).unwrap(),
         expected,

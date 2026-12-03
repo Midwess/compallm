@@ -22,6 +22,8 @@ pub struct OpenAIResponseRequestEncoder<'model> {
     has_messages: bool,
     reasoning_effort: Option<crate::llm::text::component::ReasoningEffort>,
     reasoning_written: bool,
+    instructions_written: bool,
+    previous_response_id_written: bool,
 }
 
 impl<'model> OpenAIResponseRequestEncoder<'model> {
@@ -37,6 +39,8 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
             has_messages: false,
             reasoning_effort: configuration.reasoning_effort,
             reasoning_written: false,
+            instructions_written: false,
+            previous_response_id_written: false,
         }
     }
 
@@ -51,9 +55,9 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         if message.reasoning.is_some() || message.reasoning_content.is_some() {
             return Err(RequestEncodeError::InvalidState);
         }
-        let encrypted = super::component::message::encrypted_output(message)
+        let reasoning = super::component::message::reasoning_output(message)
             .map_err(|_| RequestEncodeError::InvalidState)?;
-        let prefix = usize::from(encrypted.is_some());
+        let prefix = usize::from(reasoning.is_some());
         let count = super::component::message::item_count(message) + prefix;
         if count == 0 {
             return Err(RequestEncodeError::InvalidState);
@@ -64,7 +68,7 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         };
         loop {
             let status = if self.message_index == 0
-                && let Some(value) = &encrypted
+                && let Some(value) = &reasoning
             {
                 self.request
                     .encode_value(None, value, &mut output[written..])?
@@ -99,6 +103,8 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         result: Result<EncoderStatus, RequestEncodeError>,
     ) -> Result<EncoderStatus, RequestEncodeError> {
         if matches!(&result, Ok(EncoderStatus::ComponentFinished { .. })) {
+            self.previous_response_id_written |=
+                self.request.field() == Some(Field::PreviousResponseId);
             self.has_model |= self.request.field() == Some(Field::Model);
             self.reasoning_written |= self.request.field() == Some(Field::Reasoning);
         }
@@ -172,13 +178,26 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             return Ok(EncoderStatus::Finished { written: 0 });
         }
         if let Some(component) = component.as_deref() {
-            let field = Field::from(component);
+            let field = if matches!(component, C::Message(message) if message.role == crate::llm::text::component::Role::System)
+                && !self.instructions_written
+                && !self.request.messages_started()
+            {
+                Field::Instructions
+            } else {
+                Field::from(component)
+            };
             if self.request.field().is_none() {
                 match component {
                     C::Model(value)
                         if self.has_model
                             || value.as_ref().is_empty()
                             || self.model == Some("") =>
+                    {
+                        self.request.poison();
+                        return Err(RequestEncodeError::InvalidState);
+                    }
+                    C::PreviousResponseId(id)
+                        if id.as_ref().is_empty() || self.previous_response_id_written =>
                     {
                         self.request.poison();
                         return Err(RequestEncodeError::InvalidState);
@@ -198,8 +217,33 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         }
 
         let mut token = match component.as_deref() {
+            Some(C::PreviousResponseId(id)) => {
+                JsonToken::ValueString(Some("previous_response_id"), id.as_ref())
+            }
             Some(C::Model(value)) => {
                 JsonToken::ValueString(Some("model"), self.model.unwrap_or_else(|| value.as_ref()))
+            }
+            Some(C::Message(message)) if self.request.field() == Some(Field::Instructions) => {
+                use crate::llm::text::component::Content;
+                let result = match &message.content {
+                    Some(Content::Text(text))
+                        if message.tool_calls.is_none()
+                            && message.tool_call_id.is_none()
+                            && message.reasoning.is_none()
+                            && message.reasoning_content.is_none()
+                            && message.reasoning_details.is_none() =>
+                    {
+                        self.request.encode_token(
+                            &mut JsonToken::ValueString(Some("instructions"), text.as_ref()),
+                            output,
+                        )
+                    }
+                    _ => Err(RequestEncodeError::InvalidState),
+                };
+                if matches!(result, Ok(EncoderStatus::ComponentFinished { .. })) {
+                    self.instructions_written = true;
+                }
+                return self.complete_component(result);
             }
             Some(component @ C::Message(_)) => {
                 let result = self.encode_message(component, output);
@@ -256,7 +300,13 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 Some("top_p"),
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
-            Some(C::TopK(_) | C::Provider(_) | C::Stop(_) | C::StreamOptions(_)) => {
+            Some(
+                C::TopK(_)
+                | C::Provider(_)
+                | C::Stop(_)
+                | C::StreamOptions(_)
+                | C::PreviousCompletionId(_),
+            ) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
@@ -287,6 +337,9 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
     Model,
+    Instructions,
+    PreviousResponseId,
+    PreviousCompletionId,
     Messages,
     Tools,
     ToolChoice,
@@ -307,6 +360,8 @@ impl<S> From<&TextRequestComponent<S>> for Field {
         use TextRequestComponent as C;
         match component {
             C::Model(_) => Self::Model,
+            C::PreviousResponseId(_) => Self::PreviousResponseId,
+            C::PreviousCompletionId(_) => Self::PreviousCompletionId,
             C::Message(_) => Self::Messages,
             C::Tools(_) => Self::Tools,
             C::ToolChoice(_) => Self::ToolChoice,

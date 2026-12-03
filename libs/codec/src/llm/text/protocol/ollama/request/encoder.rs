@@ -1,9 +1,10 @@
-use super::component::{Calls, MessageOutput, Options, Thinking, retain_stop};
+use super::component::{Calls, MessageOutput, Options, Thinking};
 use crate::encoder::{Encoder, EncoderStatus};
 use crate::json::{JsonEncoder, JsonToken};
 use crate::llm::text::component::{ResponseFormat, TextRequestComponent};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::stop::retain_stops;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct OllamaRequestEncoderConfiguration<'model> {
@@ -32,6 +33,7 @@ pub struct OllamaRequestEncoder<'model> {
     format: bool,
     options: Options<'static>,
     stop_buffer: Vec<u8>,
+    text_buffer: String,
     stop: bool,
     options_written: bool,
 }
@@ -53,6 +55,7 @@ impl<'model> OllamaRequestEncoder<'model> {
             format: false,
             options: Options::default(),
             stop_buffer: vec![0; 4096],
+            text_buffer: "\0".repeat(4096),
             stop: false,
             options_written: false,
         }
@@ -95,8 +98,9 @@ impl<'model> OllamaRequestEncoder<'model> {
                 Ok(status)
             }
             Some(C::Message(message)) => {
-                let (value, matched) = MessageOutput::new(message, &self.calls)
-                    .map_err(|_| RequestEncodeError::InvalidState)?;
+                let (value, matched) =
+                    MessageOutput::new(message, &self.calls, &mut self.text_buffer)
+                        .map_err(|_| RequestEncodeError::InvalidState)?;
                 self.request.set_field(Field::Messages)?;
                 let written = match self.request.prepare_messages(output)? {
                     EncoderStatus::ComponentFinished { written } => written,
@@ -148,7 +152,7 @@ impl<'model> OllamaRequestEncoder<'model> {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Stop(value)) if !self.stop && self.request.field().is_none() => {
-                retain_stop(value, &mut self.stop_buffer)?;
+                retain_stops(value, &mut self.stop_buffer, usize::MAX)?;
                 self.stop = true;
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
@@ -189,7 +193,12 @@ impl<'model> OllamaRequestEncoder<'model> {
                 Ok(status)
             }
             Some(
-                C::ToolChoice(_) | C::ParallelToolCalls(_) | C::Provider(_) | C::StreamOptions(_),
+                C::ToolChoice(_)
+                | C::ParallelToolCalls(_)
+                | C::Provider(_)
+                | C::StreamOptions(_)
+                | C::PreviousResponseId(_)
+                | C::PreviousCompletionId(_),
             ) if self.request.field().is_none() => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }

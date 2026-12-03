@@ -20,7 +20,11 @@ pub(in crate::llm::text::protocol::openai_completion::request) struct Request<
 #[serde(remote = "TextRequestComponent", untagged)]
 enum RequestWire<S: AsRef<str>> {
     Model(S),
-    Message(#[serde(with = "MessageWire")] Message<S>),
+    #[serde(skip)]
+    PreviousResponseId(S),
+    #[serde(skip)]
+    PreviousCompletionId(S),
+    Message(#[serde(serialize_with = "MessageWire::serialize_request")] Message<S>),
     Tools(#[serde_as(as = "CollectionWire<ToolWire<S>>")] Collection<ToolDefinition<S>, S>),
     ToolChoice(#[serde_as(as = "ToolChoiceWire")] ToolChoice<S>),
     ParallelToolCalls(bool),

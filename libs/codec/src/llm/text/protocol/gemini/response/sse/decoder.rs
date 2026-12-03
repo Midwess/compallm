@@ -14,7 +14,7 @@ type Span = Range<usize>;
 #[derive(Default)]
 struct Chunk {
     metadata: Option<ResponseMetadata<Span>>,
-    choice: Option<ResponseChoice<TextDelta<Span>, Span>>,
+    choices: super::super::super::parts::Items<ResponseChoice<TextDelta<Span>, Span>>,
     usage: Option<ResponseUsage<Span>>,
     error: Option<ResponseError<Span>>,
     finish: Option<(u32, Option<Span>, Option<Span>)>,
@@ -55,8 +55,8 @@ impl Parser {
                     self.chunk.finish =
                         Some((index, normalized.map(&mut retain), native.map(retain)));
                 }
-                TextResponseComponent::Choice(value) if self.chunk.choice.is_none() => {
-                    self.chunk.choice = Some(value.map_output(
+                TextResponseComponent::Choice(value) => {
+                    let mut choice = value.map_output(
                         |output, retain| {
                             let message = output.message;
                             TextDelta {
@@ -67,49 +67,57 @@ impl Parser {
                                 content: message
                                     .content
                                     .map(|content| content.map_text(&mut *retain)),
-                                tool_calls: message.tool_calls.map(|calls| match calls {
-                                    Collection::Single(call) => Collection::Single(ToolCallDelta {
-                                        index: 0,
-                                        id: (!call.id.is_empty()).then(|| retain(call.id)),
-                                        kind: Some(call.kind),
-                                        name: Some(retain(call.function.name)),
-                                        arguments: (!call.function.arguments.as_ref().is_empty())
-                                            .then(|| retain(call.function.arguments.as_ref())),
-                                    }),
-                                    _ => {
-                                        unreachable!("Gemini candidate only produces a single call")
-                                    }
+                                tool_calls: message.tool_calls.map(|calls| {
+                                    let mut index = 0;
+                                    calls.map(
+                                        |call| {
+                                            let delta = ToolCallDelta {
+                                                index,
+                                                id: (!call.id.is_empty()).then(|| retain(call.id)),
+                                                kind: Some(call.kind),
+                                                name: Some(retain(call.function.name)),
+                                                arguments: (!call
+                                                    .function
+                                                    .arguments
+                                                    .as_ref()
+                                                    .is_empty())
+                                                .then(|| retain(call.function.arguments.as_ref())),
+                                            };
+                                            index += 1;
+                                            delta
+                                        },
+                                        |_| unreachable!("Gemini candidate uses typed calls"),
+                                    )
                                 }),
                                 reasoning_details: message.reasoning_details.map(|details| {
                                     match details {
                                         Collection::Single(detail) => {
                                             Collection::Single(detail.map_text(&mut *retain))
                                         }
-                                        _ => unreachable!(
-                                            "Gemini candidate only produces a single thought"
+                                        Collection::Owned(details) => Collection::Owned(
+                                            details
+                                                .into_iter()
+                                                .map(|detail| detail.map_text(&mut *retain))
+                                                .collect(),
                                         ),
+                                        Collection::View(_) => {
+                                            unreachable!("Gemini candidate uses typed reasoning")
+                                        }
                                     }
                                 }),
                                 ..Default::default()
                             }
                         },
                         &mut retain,
-                    ));
+                    );
                     if let Some((index, normalized, native)) = self.chunk.finish.take() {
-                        let choice = self
-                            .chunk
-                            .choice
-                            .as_mut()
-                            .ok_or(DecoderError::InvalidState)?;
                         if choice.index != index {
                             return Err(DecoderError::InvalidState);
                         }
                         choice.finish_reason = normalized;
                         choice.native_finish_reason = native;
                     }
-                }
-                TextResponseComponent::Choice(_) => {
-                    return Err(DecoderError::Unsupported("multiple Gemini SSE candidates"));
+                    self.chunk.choices.push(choice);
                 }
                 TextResponseComponent::Usage(value) => {
                     self.chunk.usage = Some(value.map_text(retain))
@@ -125,7 +133,7 @@ impl Parser {
     fn component(&self) -> Option<SSETextResponseComponent<&str>> {
         let chunk = &self.chunk;
         if chunk.metadata.is_none()
-            && chunk.choice.is_none()
+            && chunk.choices.is_empty()
             && chunk.usage.is_none()
             && chunk.error.is_none()
         {
@@ -145,10 +153,16 @@ impl Parser {
                 service_tier: None,
                 incomplete: None,
             });
-        let choices = chunk.choice.clone().map_or_else(
-            || Collection::Owned(Vec::new()),
-            |value| Collection::Single(value.map_output(TextDelta::map_text, &mut { borrow })),
-        );
+        let mut choices = chunk
+            .choices
+            .iter()
+            .cloned()
+            .map(|choice| choice.map_output(TextDelta::map_text, &mut { borrow }));
+        let choices = match choices.next() {
+            None => Collection::Owned(Vec::new()),
+            Some(first) if chunk.choices.len() == 1 => Collection::Single(first),
+            Some(first) => Collection::Owned(std::iter::once(first).chain(choices).collect()),
+        };
         Some(SSETextResponseComponent::from_chunk(
             metadata,
             choices,
@@ -227,7 +241,7 @@ impl Decoder for GeminiSseResponseDecoder {
             self.parser.read(&[], true)?;
             self.reset = true;
             if self.parser.chunk.metadata.is_some()
-                || self.parser.chunk.choice.is_some()
+                || !self.parser.chunk.choices.is_empty()
                 || self.parser.chunk.usage.is_some()
                 || self.parser.chunk.error.is_some()
             {

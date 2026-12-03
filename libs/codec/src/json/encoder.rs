@@ -59,7 +59,7 @@ impl JsonEncoder {
         Self::default()
     }
 
-    pub(super) fn reset_document(&mut self) -> Result<(), JsonEncodeError> {
+    pub(crate) fn reset_document(&mut self) -> Result<(), JsonEncodeError> {
         if self.failed || self.active || self.serializing || self.depth != 0 || !self.root {
             return Err(JsonEncodeError::InvalidState);
         }

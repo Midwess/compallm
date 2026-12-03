@@ -23,6 +23,9 @@ pub enum Content<S = String> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ObjectMessage<S = String> {
+    Image {
+        source: ImageSource<S>,
+    },
     Text {
         text: S,
     },
@@ -37,6 +40,12 @@ pub enum ObjectMessage<S = String> {
         logprobs: crate::json::JsonView<S>,
         format: super::super::response::CitationFormat,
     },
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ImageSource<S = String> {
+    Url(S),
+    Inline { mime_type: Option<S>, data: S },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -130,6 +139,15 @@ impl<S> Content<S> {
 impl<S> ObjectMessage<S> {
     fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ObjectMessage<T> {
         match self {
+            Self::Image { source } => ObjectMessage::Image {
+                source: match source {
+                    ImageSource::Url(url) => ImageSource::Url(convert(url)),
+                    ImageSource::Inline { mime_type, data } => ImageSource::Inline {
+                        mime_type: mime_type.map(&mut convert),
+                        data: convert(data),
+                    },
+                },
+            },
             Self::Text { text } => ObjectMessage::Text {
                 text: convert(text),
             },

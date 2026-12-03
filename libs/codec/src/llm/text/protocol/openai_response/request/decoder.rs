@@ -22,6 +22,8 @@ pub struct OpenAIResponseRequestDecoder {
     have_token_limit: bool,
     have_model: bool,
     have_messages: bool,
+    have_instructions: bool,
+    have_previous_response_id: bool,
     reasoning_buffer: Vec<u8>,
 }
 
@@ -32,6 +34,8 @@ impl OpenAIResponseRequestDecoder {
             have_token_limit: false,
             have_model: false,
             have_messages: false,
+            have_instructions: false,
+            have_previous_response_id: false,
             reasoning_buffer: vec![0; 4096],
         }
     }
@@ -116,6 +120,31 @@ impl Decoder for OpenAIResponseRequestDecoder {
                 let component = match json.current(source)? {
                     JsonToken::ValueString(Some("model"), value) if !value.is_empty() => {
                         C::Model(value)
+                    }
+                    JsonToken::ValueString(Some("previous_response_id"), id)
+                        if !id.is_empty() && !self.have_previous_response_id =>
+                    {
+                        self.have_previous_response_id = true;
+                        C::PreviousResponseId(id)
+                    }
+                    JsonToken::ValueString(Some("previous_response_id"), _) => {
+                        return Err(DecoderError::InvalidInput(
+                            "empty or duplicate previous_response_id",
+                        ));
+                    }
+                    JsonToken::ValueString(Some("instructions"), text)
+                        if !self.have_messages && !self.have_instructions =>
+                    {
+                        self.have_instructions = true;
+                        C::Message(Message {
+                            role: Role::System,
+                            content: Some(Content::Text(text)),
+                            tool_calls: None,
+                            tool_call_id: None,
+                            reasoning: None,
+                            reasoning_content: None,
+                            reasoning_details: None,
+                        })
                     }
                     JsonToken::ValueString(Some("input"), text) => {
                         self.have_messages = true;

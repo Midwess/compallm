@@ -160,7 +160,7 @@ impl JsonDecoder {
         Ok(())
     }
 
-    pub(super) fn reset_document(&mut self) {
+    pub(crate) fn reset_document(&mut self) {
         self.reader.reset();
         self.parse.discard();
         self.current = None;

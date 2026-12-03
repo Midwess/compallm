@@ -3,10 +3,20 @@ use crate::llm::text::component::{
     Collection, Content, FunctionCall, Message, ReasoningDetail, ReasoningDetailContent, Role,
     ToolCall, ToolType,
 };
+use crate::llm::text::component::{ImageSource, ObjectMessage};
 use compallm_serde_rules::borrowed::Text;
 use serde::de::{Error, SeqAccess, Visitor};
 use serde::ser::SerializeSeq;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct InlineData<'a> {
+    #[serde(borrow)]
+    pub mime_type: Text<'a>,
+    #[serde(borrow)]
+    pub data: Text<'a>,
+}
 
 const CALL_SIGNATURE: &str = "gemini-function-call";
 
@@ -123,6 +133,8 @@ pub(super) struct ResultPart<'a> {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Part<'a> {
     #[serde(borrow)]
+    inline_data: Option<InlineData<'a>>,
+    #[serde(borrow)]
     text: Option<Text<'a>>,
     thought: Option<bool>,
     #[serde(borrow)]
@@ -135,15 +147,23 @@ struct Part<'a> {
 
 #[derive(Default)]
 pub(super) struct Parts<'a> {
-    text: Option<&'a str>,
+    content: Items<ObjectMessage<&'a str>>,
     thought: Option<(&'a str, Option<&'a str>)>,
     pub(super) calls: Items<(Call<'a>, Option<&'a str>)>,
     pub(super) results: Items<ResultPart<'a>>,
 }
 
 impl Parts<'_> {
+    pub(super) fn is_single_text_part(&self) -> bool {
+        self.content.len() == 1
+            && matches!(self.content.get(0), Some(ObjectMessage::Text { .. }))
+            && self.thought.is_none()
+            && self.calls.is_empty()
+            && self.results.is_empty()
+    }
+
     pub(super) fn has_non_result_parts(&self) -> bool {
-        self.text.is_some() || self.thought.is_some() || !self.calls.is_empty()
+        !self.content.is_empty() || self.thought.is_some() || !self.calls.is_empty()
     }
 }
 
@@ -164,25 +184,35 @@ impl<'de: 'a, 'a> Deserialize<'de> for Parts<'a> {
                         part.thought_signature,
                         part.function_call,
                         part.function_response,
+                        part.inline_data,
                     ) {
-                        (Some(Text(text)), None | Some(false), None, None, None)
-                            if parts.text.is_none() =>
-                        {
-                            parts.text = Some(text)
+                        (Some(Text(text)), None | Some(false), None, None, None, None) => {
+                            parts.content.push(ObjectMessage::Text { text })
                         }
-                        (Some(Text(text)), Some(true), signature, None, None)
+                        (None, None, None, None, None, Some(image))
+                            if image.mime_type.0.starts_with("image/")
+                                && !image.data.0.is_empty() =>
+                        {
+                            parts.content.push(ObjectMessage::Image {
+                                source: ImageSource::Inline {
+                                    mime_type: Some(image.mime_type.0),
+                                    data: image.data.0,
+                                },
+                            });
+                        }
+                        (Some(Text(text)), Some(true), signature, None, None, None)
                             if parts.thought.is_none() =>
                         {
                             parts.thought = Some((text, signature.map(|v| v.0)))
                         }
-                        (None, None, signature, Some(call), None) => {
+                        (None, None, signature, Some(call), None, None) => {
                             parts.calls.push((call, signature.map(|text| text.0)))
                         }
-                        (None, None, None, None, Some(result)) => parts.results.push(result),
+                        (None, None, None, None, Some(result), None) => parts.results.push(result),
                         _ => return Err(A::Error::custom("unsupported Gemini part combination")),
                     }
                 }
-                if parts.text.is_none()
+                if parts.content.is_empty()
                     && parts.thought.is_none()
                     && parts.calls.is_empty()
                     && parts.results.is_empty()
@@ -203,7 +233,7 @@ impl<'a> TryFrom<(Role, Parts<'a>)> for Message<&'a str> {
             return Err("Gemini model parts require the model role");
         }
         let (role, content, tool_call_id) = if let Some(result) = parts.results.get(0) {
-            if role != Role::User || parts.text.is_some() || parts.results.len() != 1 {
+            if role != Role::User || !parts.content.is_empty() || parts.results.len() != 1 {
                 return Err("Gemini function response requires a standalone user message");
             }
             (
@@ -212,7 +242,19 @@ impl<'a> TryFrom<(Role, Parts<'a>)> for Message<&'a str> {
                 Some(result.id.unwrap_or(result.name)),
             )
         } else {
-            (role, parts.text.map(Content::Text), None)
+            (
+                role,
+                match parts.content.collection::<&str>() {
+                    None => None,
+                    Some(Collection::Single(ObjectMessage::Text { text })) => {
+                        Some(Content::Text(text))
+                    }
+                    Some(Collection::Single(part)) => Some(Content::Object(part)),
+                    Some(Collection::Owned(parts)) => Some(Content::Array(parts)),
+                    Some(Collection::View(_)) => unreachable!(),
+                },
+                None,
+            )
         };
         let mut reasoning = Items::default();
         if let Some((text, signature)) = parts.thought {
@@ -314,15 +356,6 @@ impl Serialize for OutputParts<'_> {
     }
 }
 
-pub(super) fn single<T, S>(value: Option<&Collection<T, S>>) -> Result<Option<&T>, ()> {
-    match value {
-        None => Ok(None),
-        Some(Collection::Single(value)) => Ok(Some(value)),
-        Some(Collection::Owned(values)) if values.len() <= 1 => Ok(values.first()),
-        _ => Err(()),
-    }
-}
-
 impl<'a> OutputParts<'a> {
     pub(super) fn map_call_ids(&mut self, map: impl Fn(Option<&'a str>) -> Option<&'a str>) {
         for index in 0..self.calls.len() {
@@ -341,17 +374,13 @@ impl<'a> OutputParts<'a> {
     pub(super) fn model<S: AsRef<str>>(
         content: &'a Option<Content<S>>,
         reasoning: Option<&'a Collection<ReasoningDetail<S>, S>>,
-        call: Option<(&'a str, Option<&'a str>, Option<&'a str>)>,
+        calls: Items<(&'a str, Option<&'a str>, Option<&'a str>)>,
     ) -> Result<Self, ()> {
         let text = match content {
             Some(Content::Text(text)) => Some(text.as_ref()),
             None => None,
             _ => return Err(()),
         };
-        let mut calls = Items::default();
-        if let Some(call) = call {
-            calls.push(call);
-        }
         Self::model_calls(text, reasoning, calls)
     }
 

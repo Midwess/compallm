@@ -1,4 +1,4 @@
-use super::super::super::parts::OutputParts;
+use super::super::super::parts::{Items, OutputParts};
 use super::super::wire::{Candidate, Error, Usage};
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
 use crate::llm::text::component::{Collection, SSETextResponseComponent};
@@ -13,11 +13,24 @@ struct Chunk<'a> {
     #[serde(skip_serializing_if = "str::is_empty")]
     model_version: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
-    candidates: Option<[Candidate<'a, OutputParts<'a>>; 1]>,
+    candidates: Option<Candidates<'a>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     usage_metadata: Option<Usage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     error: Option<Error<'a>>,
+}
+
+struct Candidates<'a>(Items<Candidate<'a, OutputParts<'a>>>);
+
+impl Serialize for Candidates<'_> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeSeq;
+        let mut seq = serializer.serialize_seq(Some(self.0.len()))?;
+        for candidate in self.0.iter() {
+            seq.serialize_element(candidate)?;
+        }
+        seq.end()
+    }
 }
 
 impl<'a, S: AsRef<str>> TryFrom<&'a SSETextResponseComponent<S>> for Chunk<'a> {
@@ -35,12 +48,19 @@ impl<'a, S: AsRef<str>> TryFrom<&'a SSETextResponseComponent<S>> for Chunk<'a> {
         }
         let candidates = match value.choices() {
             None => None,
-            Some(Collection::Single(choice)) => Some([Candidate::try_from(choice)?]),
-            Some(Collection::Owned(choices)) => match choices.as_slice() {
-                [] => None,
-                [choice] => Some([Candidate::try_from(choice)?]),
-                _ => return Err(EncoderError::Unsupported("multiple Gemini SSE candidates")),
-            },
+            Some(Collection::Single(choice)) => {
+                let mut candidates = Items::default();
+                candidates.push(Candidate::try_from(choice)?);
+                Some(Candidates(candidates))
+            }
+            Some(Collection::Owned(choices)) if choices.is_empty() => None,
+            Some(Collection::Owned(choices)) => {
+                let mut candidates = Items::default();
+                for choice in choices {
+                    candidates.push(Candidate::try_from(choice)?);
+                }
+                Some(Candidates(candidates))
+            }
             Some(Collection::View(_)) => {
                 return Err(EncoderError::Unsupported("Gemini SSE candidate view"));
             }

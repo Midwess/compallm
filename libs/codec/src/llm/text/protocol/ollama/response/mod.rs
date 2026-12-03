@@ -2,3 +2,5 @@
 
 pub mod ndjson;
 pub mod text;
+
+mod wire;

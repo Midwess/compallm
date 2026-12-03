@@ -4,9 +4,10 @@ use super::component::{
 };
 use crate::encoder::{Encoder, EncoderStatus};
 use crate::json::{JsonEncoder, JsonToken};
-use crate::llm::text::component::{Message, ReasoningEffort, Role, TextRequestComponent};
+use crate::llm::text::component::{ReasoningEffort, Role, TextRequestComponent};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::result_group::ResultGroup;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct AnthropicRequestEncoderConfiguration<'model> {
@@ -29,20 +30,6 @@ pub struct AnthropicRequestEncoder<'model> {
     results: ResultGroup,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-enum ResultGroup {
-    #[default]
-    Idle,
-    Messages,
-    Object,
-    Role,
-    Content,
-    Result,
-    Open,
-    CloseArray,
-    CloseObject,
-}
-
 impl<'model> AnthropicRequestEncoder<'model> {
     pub fn new(
         json: JsonEncoder,
@@ -63,133 +50,19 @@ impl<'model> AnthropicRequestEncoder<'model> {
         }
     }
 
-    fn encode_result<S: AsRef<str>>(
-        &mut self,
-        message: &Message<S>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, RequestEncodeError> {
-        use ResultGroup as G;
-        let block =
-            BlockOutput::tool_result(message).map_err(|_| RequestEncodeError::InvalidState)?;
-        if matches!(self.results, G::CloseArray | G::CloseObject)
-            || (self.results == G::Idle && self.request.field().is_some())
-        {
-            return Err(RequestEncodeError::InvalidState);
-        }
-        self.request.set_field(Field::Messages)?;
-        if self.results == G::Idle {
-            self.results = G::Messages;
-        } else if self.results == G::Open {
-            self.results = G::Result;
-        }
-        let mut written = 0;
-        loop {
-            let next = match self.results {
-                G::Messages => G::Object,
-                G::Object => G::Role,
-                G::Role => G::Content,
-                G::Content => G::Result,
-                G::Result => G::Open,
-                _ => return Err(RequestEncodeError::InvalidState),
-            };
-            let out = &mut output[written..];
-            let status = match self.results {
-                G::Messages => self.request.prepare_messages(out),
-                G::Object => self
-                    .request
-                    .encode_token(&mut JsonToken::ObjectStart(None), out),
-                G::Role => self
-                    .request
-                    .encode_token(&mut JsonToken::ValueString(Some("role"), "user"), out),
-                G::Content => self
-                    .request
-                    .encode_token(&mut JsonToken::ArrayStart(Some("content")), out),
-                G::Result => self.request.encode_value(None, &block, out),
-                _ => return Err(RequestEncodeError::InvalidState),
-            }?;
-            match status {
-                EncoderStatus::NeedOutput { written: count } => {
-                    return Ok(EncoderStatus::NeedOutput {
-                        written: written + count,
-                    });
-                }
-                EncoderStatus::ComponentFinished { written: count } => {
-                    written += count;
-                    self.results = next;
-                    if next == G::Open {
-                        self.has_messages = true;
-                        return Ok(EncoderStatus::ComponentFinished { written });
-                    }
-                }
-                EncoderStatus::Finished { .. } => return Err(RequestEncodeError::InvalidState),
-            }
-        }
-    }
-
-    fn close_results(&mut self, output: &mut [u8]) -> Result<EncoderStatus, RequestEncodeError> {
-        use ResultGroup as G;
-        if self.results == G::Open {
-            self.request.set_field(Field::Messages)?;
-            self.results = G::CloseArray;
-        }
-        let mut written = 0;
-        while self.results != G::Idle {
-            let (mut token, next) = match self.results {
-                G::CloseArray => (JsonToken::ArrayEnd, G::CloseObject),
-                G::CloseObject => (JsonToken::ObjectEnd, G::Idle),
-                _ => return Err(RequestEncodeError::InvalidState),
-            };
-            match self
-                .request
-                .encode_token(&mut token, &mut output[written..])?
-            {
-                EncoderStatus::NeedOutput { written: count } => {
-                    return Ok(EncoderStatus::NeedOutput {
-                        written: written + count,
-                    });
-                }
-                EncoderStatus::ComponentFinished { written: count } => {
-                    written += count;
-                    self.results = next;
-                }
-                EncoderStatus::Finished { .. } => return Err(RequestEncodeError::InvalidState),
-            }
-            if self.results == G::Idle {
-                self.request.clear_field();
-            }
-        }
-        Ok(EncoderStatus::ComponentFinished { written })
-    }
-
     fn encode_message<S: serde::Serialize + AsRef<str>>(
         &mut self,
         component: &TextRequestComponent<S>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, RequestEncodeError> {
-        let written = match self.request.prepare_messages(output)? {
-            EncoderStatus::ComponentFinished { written } => written,
-            status => return Ok(status),
+        let TextRequestComponent::Message(message) = component else {
+            return Err(RequestEncodeError::InvalidState);
         };
-        match self.request.encode_value(
-            None,
-            &MessageOutput::try_from(match component {
-                TextRequestComponent::Message(message) => message,
-                _ => return Err(RequestEncodeError::InvalidState),
-            })
-            .map_err(|_| RequestEncodeError::InvalidState)?,
-            &mut output[written..],
-        )? {
-            EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
-                written: written + count,
-            }),
-            EncoderStatus::ComponentFinished { written: count } => {
-                self.has_messages = true;
-                Ok(EncoderStatus::ComponentFinished {
-                    written: written + count,
-                })
-            }
-            EncoderStatus::Finished { .. } => Err(RequestEncodeError::InvalidState),
-        }
+        let value =
+            MessageOutput::try_from(message).map_err(|_| RequestEncodeError::InvalidState)?;
+        let status = self.request.encode_message_item(&value, output)?;
+        self.has_messages |= matches!(status, EncoderStatus::ComponentFinished { .. });
+        Ok(status)
     }
 
     fn complete_component(
@@ -283,11 +156,18 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         if let Some(TextRequestComponent::Message(message)) = component.as_deref()
             && message.role == Role::Tool
         {
-            let result = self.encode_result(message, output);
+            let result = BlockOutput::tool_result(message)
+                .map_err(|_| RequestEncodeError::InvalidState)
+                .and_then(|block| {
+                    self.results
+                        .append(&mut self.request, "content", &block, output)
+                });
+            self.has_messages |= matches!(result, Ok(EncoderStatus::ComponentFinished { .. }));
             return self.complete_component(result);
         }
         let prefix = match self
-            .close_results(output)
+            .results
+            .close(&mut self.request, output)
             .inspect_err(|_| self.request.poison())?
         {
             EncoderStatus::ComponentFinished { written } => written,
@@ -432,7 +312,12 @@ impl AnthropicRequestEncoder<'_> {
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
             Some(C::TopK(value)) => JsonToken::ValueNumber(Some("top_k"), (*value).into()),
-            Some(C::Provider(_) | C::StreamOptions(_)) => {
+            Some(
+                C::Provider(_)
+                | C::StreamOptions(_)
+                | C::PreviousResponseId(_)
+                | C::PreviousCompletionId(_),
+            ) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
@@ -536,7 +421,10 @@ impl<S> TryFrom<&TextRequestComponent<S>> for Field {
             C::ResponseFormat(_) => Self::ResponseFormat,
             C::TopP(_) => Self::TopP,
             C::TopK(_) => Self::TopK,
-            C::Provider(_) | C::StreamOptions(_) => Self::Omitted,
+            C::Provider(_)
+            | C::StreamOptions(_)
+            | C::PreviousResponseId(_)
+            | C::PreviousCompletionId(_) => Self::Omitted,
         })
     }
 }

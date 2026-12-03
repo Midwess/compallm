@@ -1,12 +1,14 @@
 use super::component::{
     Calls, ContentOutput, GenerationConfig, InstructionOutput, Scalars, Tool, ToolConfig,
-    ToolResultOutput, retain_stops,
+    ToolResultOutput,
 };
 use crate::encoder::{Encoder, EncoderStatus};
-use crate::json::{JsonEncoder, JsonToken};
+use crate::json::JsonEncoder;
 use crate::llm::text::component::{ReasoningEffort, ResponseFormat, Role, TextRequestComponent};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::result_group::ResultGroup;
+use crate::llm::text::request::stop::retain_stops;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct GeminiRequestEncoderConfiguration<'model> {
@@ -39,20 +41,6 @@ pub struct GeminiRequestEncoder<'model> {
     generation_written: bool,
     calls: Option<Calls>,
     results: ResultGroup,
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-enum ResultGroup {
-    #[default]
-    Idle,
-    Messages,
-    Object,
-    Role,
-    Content,
-    Result,
-    Open,
-    CloseArray,
-    CloseObject,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -95,102 +83,6 @@ impl<'model> GeminiRequestEncoder<'model> {
         self.request.finish()
     }
 
-    fn encode_result<S: serde::Serialize>(
-        &mut self,
-        block: &S,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, RequestEncodeError> {
-        use ResultGroup as G;
-        if matches!(self.results, G::CloseArray | G::CloseObject)
-            || (self.results == G::Idle && self.request.field().is_some())
-        {
-            return Err(RequestEncodeError::InvalidState);
-        }
-        self.request.set_field(Field::Contents)?;
-        if self.results == G::Idle {
-            self.results = G::Messages;
-        } else if self.results == G::Open {
-            self.results = G::Result;
-        }
-        let mut written = 0;
-        loop {
-            let next = match self.results {
-                G::Messages => G::Object,
-                G::Object => G::Role,
-                G::Role => G::Content,
-                G::Content => G::Result,
-                G::Result => G::Open,
-                _ => return Err(RequestEncodeError::InvalidState),
-            };
-            let out = &mut output[written..];
-            let status = match self.results {
-                G::Messages => self.request.prepare_messages(out),
-                G::Object => self
-                    .request
-                    .encode_token(&mut JsonToken::ObjectStart(None), out),
-                G::Role => self
-                    .request
-                    .encode_token(&mut JsonToken::ValueString(Some("role"), "user"), out),
-                G::Content => self
-                    .request
-                    .encode_token(&mut JsonToken::ArrayStart(Some("parts")), out),
-                G::Result => self.request.encode_value(None, &block, out),
-                _ => return Err(RequestEncodeError::InvalidState),
-            }?;
-            match status {
-                EncoderStatus::NeedOutput { written: count } => {
-                    return Ok(EncoderStatus::NeedOutput {
-                        written: written + count,
-                    });
-                }
-                EncoderStatus::ComponentFinished { written: count } => {
-                    written += count;
-                    self.results = next;
-                    if next == G::Open {
-                        self.have_contents = true;
-                        return Ok(EncoderStatus::ComponentFinished { written });
-                    }
-                }
-                EncoderStatus::Finished { .. } => return Err(RequestEncodeError::InvalidState),
-            }
-        }
-    }
-
-    fn close_results(&mut self, output: &mut [u8]) -> Result<EncoderStatus, RequestEncodeError> {
-        use ResultGroup as G;
-        if self.results == G::Open {
-            self.request.set_field(Field::Contents)?;
-            self.results = G::CloseArray;
-        }
-        let mut written = 0;
-        while self.results != G::Idle {
-            let (mut token, next) = match self.results {
-                G::CloseArray => (JsonToken::ArrayEnd, G::CloseObject),
-                G::CloseObject => (JsonToken::ObjectEnd, G::Idle),
-                _ => return Err(RequestEncodeError::InvalidState),
-            };
-            match self
-                .request
-                .encode_token(&mut token, &mut output[written..])?
-            {
-                EncoderStatus::NeedOutput { written: count } => {
-                    return Ok(EncoderStatus::NeedOutput {
-                        written: written + count,
-                    });
-                }
-                EncoderStatus::ComponentFinished { written: count } => {
-                    written += count;
-                    self.results = next;
-                }
-                EncoderStatus::Finished { .. } => return Err(RequestEncodeError::InvalidState),
-            }
-            if self.results == G::Idle {
-                self.request.clear_field();
-            }
-        }
-        Ok(EncoderStatus::ComponentFinished { written })
-    }
-
     fn encode<S: AsRef<str>>(
         &mut self,
         component: Option<&TextRequestComponent<S>>,
@@ -208,16 +100,19 @@ impl<'model> GeminiRequestEncoder<'model> {
             let result = (|| {
                 let (block, index) = ToolResultOutput::new(message, &calls)
                     .map_err(|_| RequestEncodeError::InvalidState)?;
-                let status = self.encode_result(&block, output)?;
+                let status = self
+                    .results
+                    .append(&mut self.request, "parts", &block, output)?;
                 if matches!(status, EncoderStatus::ComponentFinished { .. }) {
                     calls.consume(index);
+                    self.have_contents = true;
                 }
                 Ok(status)
             })();
             self.calls = Some(calls);
             return result;
         }
-        let prefix = match self.close_results(output)? {
+        let prefix = match self.results.close(&mut self.request, output)? {
             EncoderStatus::ComponentFinished { written } => written,
             status => return Ok(status),
         };
@@ -242,9 +137,14 @@ impl<'model> GeminiRequestEncoder<'model> {
     ) -> Result<EncoderStatus, RequestEncodeError> {
         use TextRequestComponent as C;
         match component {
-            Some(C::ParallelToolCalls(_) | C::Provider(_) | C::Stream(_) | C::StreamOptions(_))
-                if self.request.field().is_none() =>
-            {
+            Some(
+                C::ParallelToolCalls(_)
+                | C::Provider(_)
+                | C::Stream(_)
+                | C::StreamOptions(_)
+                | C::PreviousResponseId(_)
+                | C::PreviousCompletionId(_),
+            ) if self.request.field().is_none() => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Model(model))
@@ -284,7 +184,7 @@ impl<'model> GeminiRequestEncoder<'model> {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Stop(stop)) if self.can_set_generation() && !self.have_stop => {
-                retain_stops(stop, &mut self.stop_buffer)?;
+                retain_stops(stop, &mut self.stop_buffer, 5)?;
                 self.have_stop = true;
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }

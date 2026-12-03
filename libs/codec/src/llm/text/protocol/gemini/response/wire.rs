@@ -1,6 +1,6 @@
-use super::super::parts::{OutputParts, Parts, single};
+use super::super::parts::{Items, OutputParts, Parts};
 use crate::llm::text::component::{
-    ResponseChoice, ResponseError, ResponseMessage, ResponseUsage, Role, TextDelta,
+    GeminiGrounding, ResponseChoice, ResponseError, ResponseMessage, ResponseUsage, Role, TextDelta,
 };
 use serde::{Deserialize, Serialize};
 
@@ -30,6 +30,10 @@ pub(super) struct Candidate<'a, P = Parts<'a>> {
         skip_serializing_if = "Option::is_none"
     )]
     pub(super) finish_reason: Option<&'a str>,
+    #[serde(borrow, skip_serializing_if = "Option::is_none")]
+    grounding_metadata: Option<crate::json::JsonView<&'a str>>,
+    #[serde(borrow, skip_serializing_if = "Option::is_none")]
+    citation_metadata: Option<crate::json::JsonView<&'a str>>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -48,6 +52,10 @@ impl<'a> TryFrom<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a
     type Error = &'static str;
 
     fn try_from(value: Candidate<'a>) -> Result<Self, Self::Error> {
+        let single_text_part = value
+            .content
+            .as_ref()
+            .is_some_and(|content| content.parts.is_single_text_part());
         let message = (
             Role::Assistant,
             value
@@ -72,6 +80,12 @@ impl<'a> TryFrom<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a
                 id: None,
                 incomplete: false,
                 refusal: None,
+                annotations: None,
+                gemini_grounding: GeminiGrounding {
+                    grounding_metadata: value.grounding_metadata,
+                    citation_metadata: value.citation_metadata,
+                    single_text_part,
+                },
                 message,
             },
         })
@@ -96,11 +110,24 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<ResponseMessage<S>, S>>
         {
             return Err(Self::Error::Unsupported("Gemini text candidate metadata"));
         }
-        Self::from_parts(
+        let mut candidate = Self::from_parts(
             value,
             OutputParts::try_from(message)
                 .map_err(|()| Self::Error::Unsupported("Gemini candidate parts"))?,
-        )
+        )?;
+        candidate.grounding_metadata = value
+            .output
+            .gemini_grounding
+            .grounding_metadata
+            .as_ref()
+            .map(crate::json::JsonView::borrowed);
+        candidate.citation_metadata = value
+            .output
+            .gemini_grounding
+            .citation_metadata
+            .as_ref()
+            .map(crate::json::JsonView::borrowed);
+        Ok(candidate)
     }
 }
 
@@ -122,21 +149,31 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<TextDelta<S>, S>>
             return Err(Self::Error::Unsupported("Gemini text delta metadata"));
         }
         let unsupported = || Self::Error::Unsupported("Gemini delta parts");
-        let call = single(delta.tool_calls.as_ref())
-            .map_err(|()| unsupported())?
-            .map(|call| {
-                if call.index != 0 {
-                    return Err(unsupported());
-                }
-                Ok((
-                    call.name.as_ref().ok_or_else(unsupported)?.as_ref(),
-                    call.id.as_ref().map(AsRef::as_ref),
-                    call.arguments.as_ref().map(AsRef::as_ref),
-                ))
-            })
-            .transpose()?;
-        let parts = OutputParts::model(&delta.content, delta.reasoning_details.as_ref(), call)
-            .map_err(|()| unsupported())?;
+        let calls = match &delta.tool_calls {
+            None => &[][..],
+            Some(crate::llm::text::component::Collection::Single(call)) => {
+                std::slice::from_ref(call)
+            }
+            Some(crate::llm::text::component::Collection::Owned(calls)) => calls,
+            _ => return Err(unsupported()),
+        };
+        let mut descriptors = Items::default();
+        for (index, call) in calls.iter().enumerate() {
+            if usize::try_from(call.index).ok() != Some(index) {
+                return Err(unsupported());
+            }
+            descriptors.push((
+                call.name.as_ref().ok_or_else(unsupported)?.as_ref(),
+                call.id.as_ref().map(AsRef::as_ref),
+                call.arguments.as_ref().map(AsRef::as_ref),
+            ));
+        }
+        let parts = OutputParts::model(
+            &delta.content,
+            delta.reasoning_details.as_ref(),
+            descriptors,
+        )
+        .map_err(|()| unsupported())?;
         Self::from_parts(value, parts)
     }
 }
@@ -164,6 +201,8 @@ impl<'a> Candidate<'a, OutputParts<'a>> {
             index: value.index,
             content,
             finish_reason,
+            grounding_metadata: None,
+            citation_metadata: None,
         })
     }
 }
@@ -188,6 +227,7 @@ impl From<Usage> for ResponseUsage<&str> {
             is_byok: None,
             prompt_tokens_details: None,
             completion_tokens_details: None,
+            timing: Default::default(),
             cost_details: None,
         }
     }

@@ -1,6 +1,8 @@
 use super::history::{HistoryScratch, write_calls, write_reasoning};
+use super::image::{AnthropicImage, AnthropicSource};
 use super::tool_result::{ResultInput, ResultOutput};
 use crate::json::{JsonArgument, JsonView, TextOrArray};
+use crate::llm::text::component::ObjectMessage;
 use crate::llm::text::component::{
     Collection, Content, FunctionCall, Message, ReasoningDetail, ReasoningDetailContent, Role,
     ToolCall, ToolType,
@@ -28,6 +30,8 @@ pub(in crate::llm::text::protocol::anthropic::request) struct MessageInput<'a> {
 struct Blocks<'a> {
     text: Option<&'a str>,
     multiple_text: bool,
+    parts: Vec<ObjectMessage<&'a str>>,
+    has_images: bool,
     call: Option<ToolCall<&'a str>>,
     result: Option<(&'a str, Content<&'a str>)>,
     reasoning: Option<ReasoningDetailContent<&'a str>>,
@@ -40,6 +44,7 @@ struct Blocks<'a> {
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum Kind {
+    Image,
     Text,
     ToolUse,
     ToolResult,
@@ -50,6 +55,8 @@ enum Kind {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Block<'a> {
+    #[serde(borrow)]
+    source: Option<AnthropicSource<'a>>,
     #[serde(rename = "type")]
     kind: Kind,
     #[serde(borrow)]
@@ -75,25 +82,26 @@ struct Block<'a> {
 
 impl<'de: 'a, 'a> Deserialize<'de> for Blocks<'a> {
     fn deserialize<D: Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
-        read_content(de, 0)
+        read_content(de, 0, false)
     }
 }
 
 fn read_content<'de, D: Deserializer<'de>>(
     de: D,
     result_index: usize,
+    collect_parts: bool,
 ) -> Result<Blocks<'de>, D::Error> {
-    struct ReadBlocks(usize);
+    struct ReadBlocks(usize, bool);
     impl<'de> DeserializeSeed<'de> for ReadBlocks {
         type Value = Blocks<'de>;
         fn deserialize<D: Deserializer<'de>>(
             self,
             deserializer: D,
         ) -> Result<Self::Value, D::Error> {
-            deserializer.deserialize_seq(ContentVisitor(self.0))
+            deserializer.deserialize_seq(ContentVisitor(self.0, self.1))
         }
     }
-    struct ContentVisitor(usize);
+    struct ContentVisitor(usize, bool);
     impl<'de> Visitor<'de> for ContentVisitor {
         type Value = Blocks<'de>;
 
@@ -106,6 +114,7 @@ fn read_content<'de, D: Deserializer<'de>>(
             while let Some(block) = seq.next_element::<Block<'de>>()? {
                 let Block {
                     kind,
+                    source,
                     text,
                     id,
                     name,
@@ -120,6 +129,32 @@ fn read_content<'de, D: Deserializer<'de>>(
                 if is_error.is_some() && !matches!(kind, Kind::ToolResult) {
                     return Err(A::Error::custom("is_error requires a tool result"));
                 }
+                if matches!(kind, Kind::Image) {
+                    if text.is_some()
+                        || id.is_some()
+                        || name.is_some()
+                        || input.is_some()
+                        || tool_use_id.is_some()
+                        || content.is_some()
+                        || thinking.is_some()
+                        || signature.is_some()
+                        || data.is_some()
+                    {
+                        return Err(A::Error::custom("invalid Anthropic image block"));
+                    }
+                    let source = source
+                        .ok_or_else(|| A::Error::custom("missing image source"))?
+                        .try_into()
+                        .map_err(A::Error::custom)?;
+                    blocks.has_images = true;
+                    if self.1 {
+                        blocks.parts.push(ObjectMessage::Image { source });
+                    }
+                    continue;
+                }
+                if source.is_some() {
+                    return Err(A::Error::custom("unexpected image source"));
+                }
                 match (
                     kind,
                     text,
@@ -133,6 +168,9 @@ fn read_content<'de, D: Deserializer<'de>>(
                     data,
                 ) {
                     (Kind::Text, Some(text), None, None, None, None, None, None, None, None) => {
+                        if self.1 {
+                            blocks.parts.push(ObjectMessage::Text { text });
+                        }
                         blocks.multiple_text |= blocks.text.is_some();
                         blocks.text = Some(text);
                     }
@@ -169,7 +207,7 @@ fn read_content<'de, D: Deserializer<'de>>(
                         None,
                         None,
                         None,
-                    ) if !id.is_empty() && blocks.text.is_none() => {
+                    ) if !id.is_empty() && blocks.text.is_none() && !blocks.has_images => {
                         if blocks.result_count == self.0 {
                             blocks.result =
                                 Some((id, content.map_or(Content::Text(""), |value| value.0)));
@@ -216,7 +254,7 @@ fn read_content<'de, D: Deserializer<'de>>(
         }
     }
     Ok(
-        match JsonView::deserialize_text_or_array(de, ReadBlocks(result_index))? {
+        match JsonView::deserialize_text_or_array(de, ReadBlocks(result_index, collect_parts))? {
             TextOrArray::Text(text) => Blocks {
                 text: Some(text),
                 ..Default::default()
@@ -230,17 +268,20 @@ fn read_content<'de, D: Deserializer<'de>>(
 }
 
 impl MessageInput<'_> {
+    pub(in crate::llm::text::protocol::anthropic::request) fn has_images(&self) -> bool {
+        self.content.has_images
+    }
     pub(in crate::llm::text::protocol::anthropic::request) fn component_count(&self) -> usize {
         let count = self.content.result_count;
         if count == 0 {
             1
         } else {
-            count + usize::from(self.content.text.is_some())
+            count + usize::from(self.content.text.is_some() || self.content.has_images)
         }
     }
 }
 
-pub(in crate::llm::text::protocol::anthropic::request) struct TurnComponent(pub usize);
+pub(in crate::llm::text::protocol::anthropic::request) struct TurnComponent(pub usize, pub bool);
 
 impl<'de> DeserializeSeed<'de> for TurnComponent {
     type Value = MessageInput<'de>;
@@ -253,7 +294,7 @@ impl<'de> DeserializeSeed<'de> for TurnComponent {
             Content,
         }
 
-        struct ResultVisitor(usize);
+        struct ResultVisitor(usize, bool);
         impl<'de> Visitor<'de> for ResultVisitor {
             type Value = MessageInput<'de>;
 
@@ -265,14 +306,14 @@ impl<'de> DeserializeSeed<'de> for TurnComponent {
                 self,
                 mut map: A,
             ) -> Result<Self::Value, A::Error> {
-                struct ResultContent(usize);
+                struct ResultContent(usize, bool);
                 impl<'de> DeserializeSeed<'de> for ResultContent {
                     type Value = Blocks<'de>;
                     fn deserialize<D: Deserializer<'de>>(
                         self,
                         de: D,
                     ) -> Result<Self::Value, D::Error> {
-                        read_content(de, self.0)
+                        read_content(de, self.0, self.1)
                     }
                 }
                 let mut role = None;
@@ -281,7 +322,7 @@ impl<'de> DeserializeSeed<'de> for TurnComponent {
                     match field {
                         Field::Role if role.is_none() => role = Some(map.next_value()?),
                         Field::Content if content.is_none() => {
-                            content = Some(map.next_value_seed(ResultContent(self.0))?)
+                            content = Some(map.next_value_seed(ResultContent(self.0, self.1))?)
                         }
                         _ => return Err(A::Error::custom("duplicate Anthropic message field")),
                     }
@@ -292,7 +333,11 @@ impl<'de> DeserializeSeed<'de> for TurnComponent {
                 })
             }
         }
-        de.deserialize_struct("MessageInput", &["role", "content"], ResultVisitor(self.0))
+        de.deserialize_struct(
+            "MessageInput",
+            &["role", "content"],
+            ResultVisitor(self.0, self.1),
+        )
     }
 }
 
@@ -305,6 +350,8 @@ impl<'a> MessageInput<'a> {
         let Blocks {
             text,
             multiple_text,
+            parts,
+            has_images,
             result_count,
             call,
             result,
@@ -314,6 +361,22 @@ impl<'a> MessageInput<'a> {
             source,
             ..
         } = value.content;
+        if has_images
+            && (!matches!(value.role, MessageRole::User) || call.is_some() || reasoning.is_some())
+        {
+            return Err("Anthropic images require a user message");
+        }
+        if has_images && result.is_none() {
+            return Ok(Message {
+                role: Role::User,
+                content: Some(Content::Array(parts)),
+                tool_calls: None,
+                tool_call_id: None,
+                reasoning: None,
+                reasoning_content: None,
+                reasoning_details: None,
+            });
+        }
         if multiple_text && !matches!(value.role, MessageRole::User) {
             return Err("multiple Anthropic text blocks require a user message");
         }
@@ -422,6 +485,7 @@ pub(in crate::llm::text::protocol::anthropic::request) enum BlockOutput<'a, S> {
 enum ContentOutput<'a, S> {
     Text(&'a str),
     TextBlocks(ResultOutput<'a, S>),
+    Media(&'a [ObjectMessage<S>]),
     Assistant {
         text: Option<&'a str>,
         calls: &'a [ToolCall<S>],
@@ -436,6 +500,36 @@ impl<T: AsRef<str>> Serialize for ContentOutput<'_, T> {
         match self {
             Self::Text(text) => serializer.serialize_str(text),
             Self::TextBlocks(blocks) => blocks.serialize(serializer),
+            Self::Media(parts) => {
+                #[derive(Serialize)]
+                #[serde(
+                    tag = "type",
+                    rename_all = "lowercase",
+                    bound(serialize = "T: AsRef<str>")
+                )]
+                enum Part<'a, T> {
+                    Text { text: &'a str },
+                    Image { source: AnthropicImage<'a, T> },
+                }
+                let mut seq = serializer.serialize_seq(Some(parts.len()))?;
+                for part in *parts {
+                    let wire = match part {
+                        ObjectMessage::Text { text } => Part::Text {
+                            text: text.as_ref(),
+                        },
+                        ObjectMessage::Image { source } => Part::Image {
+                            source: AnthropicImage(source),
+                        },
+                        _ => {
+                            return Err(serde::ser::Error::custom(
+                                "unsupported Anthropic content part",
+                            ));
+                        }
+                    };
+                    seq.serialize_element(&wire)?;
+                }
+                seq.end()
+            }
             Self::Assistant {
                 text,
                 calls,
@@ -576,9 +670,22 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for MessageOutput<'a, S> {
                 content @ (Content::TextBlocksView(_) | Content::Object(_) | Content::Array(_)),
             ) = &value.content
         {
+            let content = match content {
+                Content::Object(part @ ObjectMessage::Image { .. }) => {
+                    ContentOutput::Media(std::slice::from_ref(part))
+                }
+                Content::Array(parts)
+                    if parts
+                        .iter()
+                        .any(|part| matches!(part, ObjectMessage::Image { .. })) =>
+                {
+                    ContentOutput::Media(parts)
+                }
+                _ => ContentOutput::TextBlocks(ResultOutput::try_from(content)?),
+            };
             return Ok(Self {
                 role: "user",
-                content: ContentOutput::TextBlocks(ResultOutput::try_from(content)?),
+                content,
             });
         }
         let text = match &value.content {

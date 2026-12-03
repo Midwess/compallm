@@ -1,6 +1,6 @@
 use super::super::super::parts::{OutputParts, Parts, ResultPart};
 use super::{Calls, native_id};
-use crate::llm::text::component::{Content, Message, Role};
+use crate::llm::text::component::{Content, ImageSource, Message, ObjectMessage, Role};
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
 
@@ -117,9 +117,68 @@ struct PartOutput<'a> {
 }
 
 #[derive(Serialize)]
-pub(in crate::llm::text::protocol::gemini::request) struct ContentOutput<'a> {
+#[serde(bound(serialize = "S: AsRef<str>"))]
+pub(in crate::llm::text::protocol::gemini::request) struct ContentOutput<'a, S: AsRef<str>> {
     role: WireRole,
-    parts: OutputParts<'a>,
+    parts: RequestParts<'a, S>,
+}
+
+#[derive(Serialize)]
+#[serde(untagged, bound(serialize = "S: AsRef<str>"))]
+enum RequestParts<'a, S> {
+    Ordinary(OutputParts<'a>),
+    Multipart(MediaParts<'a, S>),
+}
+
+struct MediaParts<'a, S>(&'a [ObjectMessage<S>]);
+impl<S: AsRef<str>> Serialize for MediaParts<'_, S> {
+    fn serialize<T: serde::Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
+        use serde::ser::SerializeSeq;
+        #[derive(Serialize)]
+        #[serde(untagged)]
+        enum Part<'a> {
+            Text {
+                text: &'a str,
+            },
+            Image {
+                #[serde(rename = "inlineData")]
+                inline_data: Image<'a>,
+            },
+        }
+        #[derive(Serialize)]
+        #[serde(rename_all = "camelCase")]
+        struct Image<'a> {
+            mime_type: &'a str,
+            data: &'a str,
+        }
+        let mut seq = serializer.serialize_seq(Some(self.0.len()))?;
+        for part in self.0 {
+            let wire = match part {
+                ObjectMessage::Text { text } => Part::Text {
+                    text: text.as_ref(),
+                },
+                ObjectMessage::Image {
+                    source:
+                        ImageSource::Inline {
+                            mime_type: Some(mime),
+                            data,
+                        },
+                } => Part::Image {
+                    inline_data: Image {
+                        mime_type: mime.as_ref(),
+                        data: data.as_ref(),
+                    },
+                },
+                _ => {
+                    return Err(serde::ser::Error::custom(
+                        "Gemini requires inline image data with a MIME type",
+                    ));
+                }
+            };
+            seq.serialize_element(&wire)?;
+        }
+        seq.end()
+    }
 }
 
 #[derive(Serialize)]
@@ -182,7 +241,7 @@ fn parts<S: AsRef<str>>(value: &Message<S>) -> Result<[PartOutput<'_>; 1], ()> {
     }])
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a> {
+impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a, S> {
     type Error = ();
 
     fn try_from(value: &'a Message<S>) -> Result<Self, Self::Error> {
@@ -193,12 +252,31 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a> {
                 _ => return Err(()),
             },
             parts: {
+                if value.role == Role::User
+                    && value.tool_calls.is_none()
+                    && value.tool_call_id.is_none()
+                    && value.reasoning.is_none()
+                    && value.reasoning_content.is_none()
+                    && value.reasoning_details.is_none()
+                {
+                    let parts = match &value.content {
+                        Some(Content::Array(parts)) => Some(parts.as_slice()),
+                        Some(Content::Object(part)) => Some(std::slice::from_ref(part)),
+                        _ => None,
+                    };
+                    if let Some(parts) = parts {
+                        return Ok(Self {
+                            role: WireRole::User,
+                            parts: RequestParts::Multipart(MediaParts(parts)),
+                        });
+                    }
+                }
                 let mut parts = OutputParts::try_from(value)?;
                 parts.map_call_ids(|id| id.and_then(native_id));
                 if !parts.has_parts() {
                     return Err(());
                 }
-                parts
+                RequestParts::Ordinary(parts)
             },
         })
     }

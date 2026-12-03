@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10829712604302139287'
+  name: ibm-granite-granite-13b-instruct-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: watsonx/watsonx@1
+  model: ibm-granite/granite-13b-instruct-v2
+  price:
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from watsonx/ibm-granite-13b-instruct-v2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from watsonx/ibm-granite-13b-instruct-v2@1.
+      estimate: true

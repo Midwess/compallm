@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5328733969663924616'
+  name: ovhcloud-mistral-7b-instruct-v0-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Mistral-7B-Instruct-v0.3
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+      note: Reference tariff from ovhcloud/mistral-7b-instruct-v0-3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+      note: Reference tariff from ovhcloud/mistral-7b-instruct-v0-3@1.
+      estimate: true

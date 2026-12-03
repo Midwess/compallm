@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2013863255882447849'
+  name: deepgram-base-phonecall
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/base-phonecall
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/base-phonecall@1.
+      estimate: true

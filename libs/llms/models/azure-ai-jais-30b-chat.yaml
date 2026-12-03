@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9458585942632923775'
+  name: azure-ai-jais-30b-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: jais-30b-chat
+  price:
+    output_tokens:
+      amount: '9.71000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+      note: Reference tariff from azure-ai/jais-30b-chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+      note: Reference tariff from azure-ai/jais-30b-chat@1.
+      estimate: true

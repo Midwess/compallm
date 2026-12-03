@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13285258414530657584'
+  name: zai-glm-4-7-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zai/zai@1
+  model: zai/glm-4.7-flash
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/zai-org-glm-4-7-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/zai-org-glm-4-7-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/zai-org-glm-4-7-flash@1.
+      estimate: true

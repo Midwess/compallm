@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '770317409753064742'
+  name: deepseek-ai-deepseek-v3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/deepseek-v3.1
+  price:
+    cache_read_tokens:
+      amount: '0.13000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/deepseek-ai-deepseek-v3-1@1.
+      estimate: true
+    output_tokens:
+      amount: '0.95000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/deepseek-ai-deepseek-v3-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/deepseek-ai-deepseek-v3-1@1.
+      estimate: true

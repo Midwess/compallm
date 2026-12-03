@@ -1,0 +1,48 @@
+# Transcribe (`transcribe`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: transcribe
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '1355939779399470925'
+  name: transcribe
+  namespace: transcribe
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    starttranscriptionjob: transcribe/starttranscriptionjob@1
+---
+# Registry: transcribe/StartTranscriptionJob
+# Provider source: https://aws.amazon.com/transcribe/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4135628374336533916'
+  name: starttranscriptionjob
+  namespace: transcribe
+  revision: '1'
+use: base-models/transcribe-starttranscriptionjob@1
+set:
+  provider: transcribe/transcribe@1
+  model: StartTranscriptionJob
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/transcribe-starttranscriptionjob@1
+    fields:
+    - input_duration_ms
+    estimate: true

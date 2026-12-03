@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13956859598987788181'
+  name: meta-llama-llama-2-7b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/llama-2-7b
+  price:
+    output_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/llama-2-7b
+      note: Reference tariff from replicate/meta-llama-2-7b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/llama-2-7b
+      note: Reference tariff from replicate/meta-llama-2-7b@1.
+      estimate: true

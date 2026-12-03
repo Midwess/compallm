@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6204173194485125994'
+  name: mistralai-mistral-7b-instruct-v0-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anyscale/anyscale@1
+  model: mistralai/mistral-7b-instruct-v0.1
+  price:
+    output_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mistral-7B-Instruct-v0.1
+      note: Reference tariff from anyscale/mistralai-mistral-7b-instruct-v0-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mistral-7B-Instruct-v0.1
+      note: Reference tariff from anyscale/mistralai-mistral-7b-instruct-v0-1@1.
+      estimate: true

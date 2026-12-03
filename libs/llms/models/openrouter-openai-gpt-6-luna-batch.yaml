@@ -1,0 +1,94 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11992214296488758797'
+  name: openrouter-openai-gpt-6-luna-batch
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: openai/gpt-6-luna:batch
+  price: unknown
+rules:
+  provider-override-1:
+    when: usage.input_tokens >= 272000 && (request.batch == true)
+    priority: 272200
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.01'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+        cache_write_tokens:
+          amount: '0.125'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+        output_tokens:
+          amount: '0.375'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+        uncached_input_tokens:
+          amount: '0.1'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.005'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+        cache_write_tokens:
+          amount: '0.0625'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+        output_tokens:
+          amount: '0.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.
+        uncached_input_tokens:
+          amount: '0.05'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-6-luna-batch@1.

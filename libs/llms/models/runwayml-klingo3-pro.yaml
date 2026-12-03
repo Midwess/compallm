@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1360543302601219743'
+  name: runwayml-klingo3-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: klingO3_pro
+  price:
+    output_duration_ms:
+      amount: '0.17'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/klingo3-pro@1.
+      estimate: true

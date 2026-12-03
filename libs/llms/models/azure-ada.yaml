@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1178084604209643634'
+  name: azure-ada
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: ada
+  price:
+    input_tokens:
+      amount: '0.11000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/ada@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/ada@1.
+      estimate: true

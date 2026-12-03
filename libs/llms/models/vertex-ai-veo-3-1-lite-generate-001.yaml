@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14986905976854318875'
+  name: vertex-ai-veo-3-1-lite-generate-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: veo-3.1-lite-generate-001
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#veo
+      note: Reference tariff from vertex-ai/veo-3-1-lite-generate-001@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#veo
+          note: Reference tariff from vertex-ai/veo-3-1-lite-generate-001@1.
+          estimate: true

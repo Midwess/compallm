@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13870213509730466315'
+  name: sao10k-l3-8b-lunaris
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: sao10k/l3-8b-lunaris
+  price:
+    output_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/sao10k-l3-8b-lunaris@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/sao10k-l3-8b-lunaris@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3926354252038128917'
+  namespace: base-models
+  name: accounts-fireworks-models-codegemma-7b
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/codegemma-7b
+  price:
+    uncached_input_tokens:
+      amount: '0.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://agent2l.com/models/codegemma-7b
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/codegemma-7b. Archived price for the exact Fireworks model offer.
+    output_tokens:
+      amount: '0.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://agent2l.com/models/codegemma-7b
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/codegemma-7b. Archived price for the exact Fireworks model offer.

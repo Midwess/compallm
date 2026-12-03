@@ -1,0 +1,208 @@
+# BigModel (Zhipu AI) (`bigmodel`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: bigmodel
+# Provider documentation: https://docs.bigmodel.cn/cn/guide/develop/responses/introduction
+# Provider setup fields: api_key
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7753626146404690000'
+  name: bigmodel
+  namespace: bigmodel
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://open.bigmodel.cn
+  models:
+    glm-5-3: bigmodel/glm-5-3@1
+    glm-5-3-flash: bigmodel/glm-5-3-flash@1
+    glm-5-3-flashx: bigmodel/glm-5-3-flashx@1
+---
+# Registry: bigmodel/glm-5.3
+# Provider source: https://docs.bigmodel.cn/cn/guide/start/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15360700881619023009'
+  name: glm-5-3
+  namespace: bigmodel
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: bigmodel/bigmodel@1
+  model: glm-5.3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2857142857142857000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.1428571428571428000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bigmodel/glm-5.3-flash
+# Provider source: https://docs.bigmodel.cn/cn/guide/start/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16805004192622876109'
+  name: glm-5-3-flash
+  namespace: bigmodel
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: bigmodel/bigmodel@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    video: {}
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.032857142857142855000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1142857142857143000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bigmodel/glm-5.3-flashx
+# Provider source: https://docs.bigmodel.cn/cn/guide/start/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1585289291743076565'
+  name: glm-5-3-flashx
+  namespace: bigmodel
+  revision: '1'
+use: base-models/bigmodel-glm-5-3-flashx@1
+set:
+  provider: bigmodel/bigmodel@1
+  model: glm-5.3-flashx
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    video: {}
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.08142857142857142000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2857142857142857000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/bigmodel-glm-5-3-flashx@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

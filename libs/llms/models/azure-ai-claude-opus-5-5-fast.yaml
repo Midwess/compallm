@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9505220035399796919'
+  name: azure-ai-claude-opus-5-5-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: claude-opus-5-5-fast
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement
+      note: Reference tariff from azure-ai/claude-opus-5-5-fast@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement
+      note: Reference tariff from azure-ai/claude-opus-5-5-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '40.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement
+      note: Reference tariff from azure-ai/claude-opus-5-5-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement
+      note: Reference tariff from azure-ai/claude-opus-5-5-fast@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '16.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/foundry/concepts/model-lifecycle-retirement
+          note: Reference tariff from azure-ai/claude-opus-5-5-fast@1.
+          estimate: true

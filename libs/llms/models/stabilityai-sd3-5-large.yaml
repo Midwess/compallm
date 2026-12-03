@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6781578712888394921'
+  name: stabilityai-sd3-5-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: stability-ai/stability-ai@1
+  model: stabilityai/sd3.5-large
+  price:
+    output_images:
+      amount: '0.065'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from stability-ai/sd3-5-large@1.
+      estimate: true

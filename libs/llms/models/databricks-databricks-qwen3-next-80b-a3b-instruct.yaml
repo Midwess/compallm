@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16174662059618271795'
+  name: databricks-databricks-qwen3-next-80b-a3b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-qwen3-next-80b-a3b-instruct
+  price:
+    output_tokens:
+      amount: '17.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-qwen3-next-80b-a3b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-qwen3-next-80b-a3b-instruct@1.
+      estimate: true

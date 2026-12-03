@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '822835899516714794'
+  name: google-gemini-decision-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-decision-1
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-decision-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-decision-1@1.
+      estimate: true

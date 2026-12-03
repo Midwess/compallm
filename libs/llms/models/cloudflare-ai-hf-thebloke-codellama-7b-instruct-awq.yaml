@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7743097066100618928'
+  name: cloudflare-ai-hf-thebloke-codellama-7b-instruct-awq
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@hf/thebloke/codellama-7b-instruct-awq'
+  price:
+    output_tokens:
+      amount: '1.923000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/hf-thebloke-codellama-7b-instruct-awq@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.923000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/hf-thebloke-codellama-7b-instruct-awq@1.
+      estimate: true

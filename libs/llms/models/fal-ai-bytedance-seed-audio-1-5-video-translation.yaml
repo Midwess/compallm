@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '865504593337987465'
+  name: fal-ai-bytedance-seed-audio-1-5-video-translation
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bytedance/seed-audio-1.5/video-translation
+  price:
+    output_duration_ms:
+      amount: '0.015'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/bytedance/seed-audio-1.5/video-translation
+      note: Reference tariff from fal-ai/bytedance-seed-audio-1-5-video-translation@1.
+      estimate: true

@@ -5,6 +5,7 @@
 
 pub mod authentication;
 pub mod authorization;
+pub mod catalog;
 pub mod compression;
 pub mod mail;
 pub mod model;

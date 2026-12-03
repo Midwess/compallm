@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12007598218427181430'
+  name: xai-grok-text-to-speech
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: xai/grok-text-to-speech
+  price:
+    input_characters:
+      amount: '0.000015'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/xai/grok-text-to-speech
+      note: Reference tariff from replicate/xai-grok-text-to-speech@1.
+      estimate: true

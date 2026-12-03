@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6516977029122980454'
+  name: openrouter-cloudflare-clef
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: cloudflare/clef
+  price:
+    input_tokens:
+      amount: '0.192000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/cloudflare/clef
+      note: Reference tariff from openrouter/cloudflare-clef@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/cloudflare/clef
+      note: Reference tariff from openrouter/cloudflare-clef@1.
+      estimate: true

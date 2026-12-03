@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5310830750883536622'
+  name: google-gemini-3-pro-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3-pro-preview
+  price:
+    cache_read_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for gemini-3-pro-preview.
+    output_tokens:
+      amount: '12'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for gemini-3-pro-preview.
+    uncached_input_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for gemini-3-pro-preview.

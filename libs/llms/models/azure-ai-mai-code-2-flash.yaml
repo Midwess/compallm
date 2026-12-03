@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5580894286958853619'
+  name: azure-ai-mai-code-2-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: MAI-Code-2-Flash
+  price:
+    cache_read_tokens:
+      amount: '0.005000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20'MAI%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-code-2-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20'MAI%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-code-2-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20'MAI%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-code-2-flash@1.
+      estimate: true

@@ -52,6 +52,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let command = match cli.command {
         Some(PostgresCommand::GenerateEntity) => {
             // Parse SeaORM's defaults instead of duplicating its codegen options.
+            let ignored_tables = SchemaAliases::ignored_tables();
             let generator = sea_orm_cli::Cli::try_parse_from([
                 "sea-orm-cli",
                 "generate",
@@ -63,7 +64,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
                 "--output-dir",
                 concat!(env!("CARGO_MANIFEST_DIR"), "/src/schema"),
                 "--ignore-tables",
-                "seaql_migrations",
+                &ignored_tables,
                 "--date-time-crate",
                 "chrono",
             ])?;

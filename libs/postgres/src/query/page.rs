@@ -304,6 +304,7 @@ impl TryFrom<Value> for CursorValue {
             Value::Enum(sea_orm::sea_query::OptionEnum::Some(v)) => v.value.into_owned(),
             Value::Uuid(Some(v)) => v.to_string(),
             Value::Decimal(Some(v)) => v.to_string(),
+            Value::BigDecimal(Some(v)) => v.to_plain_string(),
             Value::ChronoDate(Some(v)) => v.to_string(),
             Value::ChronoTime(Some(v)) => v.to_string(),
             Value::ChronoDateTime(Some(v)) => v.to_string(),

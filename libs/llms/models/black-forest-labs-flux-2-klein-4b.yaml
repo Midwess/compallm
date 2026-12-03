@@ -1,0 +1,31 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13734768272556088450'
+  name: black-forest-labs-flux-2-klein-4b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: black-forest-labs/flux-2-klein-4b
+  capabilities:
+    image_generation: {}
+  price:
+    input_megapixels:
+      amount: '1'
+      per:
+        quantity: '1000'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-klein-4b
+      note: Reference tariff from replicate/black-forest-labs-flux-2-klein-4b@1.
+      estimate: true
+    output_megapixels:
+      amount: '1'
+      per:
+        quantity: '1000'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-klein-4b
+      note: Reference tariff from replicate/black-forest-labs-flux-2-klein-4b@1.
+      estimate: true

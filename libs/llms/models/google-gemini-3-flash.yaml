@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13747998415306312795'
+  name: google-gemini-3-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: google/gemini-3-flash
+  price:
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/google/gemini-3-flash
+      note: Reference tariff from replicate/google-gemini-3-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/google/gemini-3-flash
+      note: Reference tariff from replicate/google-gemini-3-flash@1.
+      estimate: true

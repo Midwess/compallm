@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10812951756526960836'
+  name: azure-apac-gpt-6-1-sol
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: apac/gpt-6.1-sol
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.24000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+          estimate: true
+        output_tokens:
+          amount: '18.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/apac-gpt-6-1-sol@1.
+          estimate: true

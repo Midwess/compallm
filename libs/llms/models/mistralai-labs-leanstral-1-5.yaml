@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9059446479594146073'
+  name: mistralai-labs-leanstral-1-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/labs-leanstral-1-5
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/leanstral-1-5
+      note: Reference tariff from mistral/labs-leanstral-1-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/leanstral-1-5
+      note: Reference tariff from mistral/labs-leanstral-1-5@1.
+      estimate: true

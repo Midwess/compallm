@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '49893220801023130'
+  name: fal-ai-google-gemini-omni-flash-v1-1-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: google/gemini-omni-flash/v1.1/image-to-video
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/google/gemini-omni-flash/v1.1/image-to-video
+      note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-1-image-to-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.15'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/google/gemini-omni-flash/v1.1/image-to-video
+          note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-1-image-to-video@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.3'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/google/gemini-omni-flash/v1.1/image-to-video
+          note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-1-image-to-video@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/google/gemini-omni-flash/v1.1/image-to-video
+          note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-1-image-to-video@1.
+          estimate: true

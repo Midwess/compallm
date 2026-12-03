@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9393163337737181812'
+  name: azure-ai-mistral-nemo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: mistral-nemo
+  price:
+    output_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+      note: Reference tariff from azure-ai/mistral-nemo@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/retired-models
+      note: Reference tariff from azure-ai/mistral-nemo@1.
+      estimate: true

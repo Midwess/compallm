@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5416313646997178585'
+  name: fal-ai-flux-lora-canny
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flux-lora-canny
+  price:
+    processed_megapixels:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flux-lora-canny
+      note: Reference tariff from fal-ai/fal-ai-flux-lora-canny@1.
+      estimate: true

@@ -1,0 +1,107 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6878981493955476813'
+  name: bedrock-guardrails
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: guardrails
+  price:
+    content_filter_images:
+      amount: '0.00075'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    content_filter_text_units:
+      amount: '0.15'
+      per:
+        quantity: '1000'
+        unit: policy_unit
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    contextual_grounding_units:
+      amount: '0.10'
+      per:
+        quantity: '1000'
+        unit: policy_unit
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    denied_topic_units:
+      amount: '0.15'
+      per:
+        quantity: '1000'
+        unit: policy_unit
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    sensitive_information_units:
+      amount: '0.10'
+      per:
+        quantity: '1000'
+        unit: policy_unit
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    guardrail_regex_checks:
+      amount: '0'
+      per:
+        quantity: '1'
+        unit: request
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    guardrail_word_checks:
+      amount: '0'
+      per:
+        quantity: '1'
+        unit: request
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+    automated_reasoning_units:
+      amount: '0.17'
+      per:
+        quantity: '1000'
+        unit: policy_unit
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+      note: Reference tariff from bedrock/guardrails@1.
+      estimate: true
+rules:
+  invoke-guardrail-checks:
+    when: request.guardrail_api == "invoke_guardrail_checks"
+    priority: 100
+    set:
+      price:
+        content_filter_text_units:
+          amount: '0.07'
+          per:
+            quantity: '1000'
+            unit: policy_unit
+          currency: USD
+          source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+          note: Reference tariff from bedrock/guardrails@1.
+          estimate: true
+        prompt_attack_units:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: policy_unit
+          currency: USD
+          source: https://aws.amazon.com/bedrock/pricing/#Amazon_Bedrock_Guardrails
+          note: Reference tariff from bedrock/guardrails@1.
+          estimate: true

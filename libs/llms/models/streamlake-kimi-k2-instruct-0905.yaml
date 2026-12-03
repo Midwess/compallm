@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '628507393679243835'
+  name: streamlake-kimi-k2-instruct-0905
+  namespace: base-models
+  revision: '1'
+set:
+  provider: streamlake/streamlake@1
+  model: Kimi-K2-Instruct-0905
+  price:
+    cache_read_tokens:
+      amount: '0.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/kimi-k2-instruct-0905@1.
+      estimate: true
+    output_tokens:
+      amount: '2.286000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/kimi-k2-instruct-0905@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.571000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/kimi-k2-instruct-0905@1.
+      estimate: true

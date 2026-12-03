@@ -1,0 +1,16 @@
+# Oobabooga (`oobabooga`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: oobabooga
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3348892438802926779'
+  name: oobabooga
+  namespace: oobabooga
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

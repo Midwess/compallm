@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1018263923827728366'
+  name: bedrock-ai21-jamba-1-5-mini-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: ai21.jamba-1-5-mini-v1:0
+  price:
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-ai21-labs-jamba-1-5-mini.md
+      note: Reference tariff from bedrock/ai21-jamba-1-5-mini-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-ai21-labs-jamba-1-5-mini.md
+      note: Reference tariff from bedrock/ai21-jamba-1-5-mini-v1-0@1.
+      estimate: true

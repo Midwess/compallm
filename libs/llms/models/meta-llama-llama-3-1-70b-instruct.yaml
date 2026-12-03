@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12167121157875990499'
+  name: meta-llama-llama-3-1-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: meta-llama/llama-3.1-70b-instruct
+  price:
+    output_tokens:
+      amount: '0.72000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/meta-llama3-1-70b-instruct-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.72000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/meta-llama3-1-70b-instruct-v1-0@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/meta-llama3-1-70b-instruct-v1-0@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/meta-llama3-1-70b-instruct-v1-0@1.
+          estimate: true

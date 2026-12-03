@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8075094185895059220'
+  name: fal-ai-fal-ai-ideogram-v3-generate-transparent
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/ideogram/v3/generate-transparent
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/ideogram/v3/generate-transparent
+      note: Reference tariff from fal-ai/fal-ai-ideogram-v3-generate-transparent@1.
+      estimate: true

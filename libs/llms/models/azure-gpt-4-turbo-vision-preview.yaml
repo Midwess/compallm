@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '236242466955835218'
+  name: azure-gpt-4-turbo-vision-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-4-turbo-vision-preview
+  price:
+    output_tokens:
+      amount: '33.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-4-turbo-vision-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '11.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-4-turbo-vision-preview@1.
+      estimate: true

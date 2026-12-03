@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3444223232560351667'
+  name: openai-gpt-5-2-pro-2025-12-11
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-5.2-pro-2025-12-11
+  limits:
+    input: 272000
+    output: 128000
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    forced_tool_choice: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  price:
+    output_tokens:
+      amount: '168.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-2-pro-2025-12-11@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '21.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-2-pro-2025-12-11@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '84.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-2-pro-2025-12-11@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '10.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-2-pro-2025-12-11@1.
+          estimate: true

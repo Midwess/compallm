@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7519101161026417778'
+  name: ollama-codegemma
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ollama/ollama@1
+  model: codegemma
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/codegemma@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/codegemma@1.
+      estimate: true

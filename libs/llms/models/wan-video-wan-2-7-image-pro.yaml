@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5975540584327092104'
+  name: wan-video-wan-2-7-image-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wan-video/wan-2.7-image-pro
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/wan-video/wan-2.7-image-pro
+      note: Reference tariff from replicate/wan-video-wan-2-7-image-pro@1.
+      estimate: true

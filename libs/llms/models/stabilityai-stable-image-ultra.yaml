@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16604423683546715362'
+  name: stabilityai-stable-image-ultra
+  namespace: base-models
+  revision: '1'
+set:
+  provider: stability-ai/stability-ai@1
+  model: stabilityai/stable-image-ultra
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from stability-ai/stable-image-ultra@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5414463912794535957'
+  name: microsoft-mai-code-1-1-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: github/github@1
+  model: microsoft/mai-code-1.1-flash
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+      note: Reference tariff from github/mai-code-1-1-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+      note: Reference tariff from github/mai-code-1-1-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+      note: Reference tariff from github/mai-code-1-1-flash@1.
+      estimate: true

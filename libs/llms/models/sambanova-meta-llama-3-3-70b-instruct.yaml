@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3547406467768571457'
+  name: sambanova-meta-llama-3-3-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sambanova/sambanova@1
+  model: Meta-Llama-3.3-70B-Instruct
+  price:
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/meta-llama-3-3-70b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/meta-llama-3-3-70b-instruct@1.
+      estimate: true

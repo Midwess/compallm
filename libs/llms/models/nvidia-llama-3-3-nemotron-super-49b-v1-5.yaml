@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17129928077477468549'
+  name: nvidia-llama-3-3-nemotron-super-49b-v1-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: nvidia/llama-3.3-nemotron-super-49b-v1.5
+  price:
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/nvidia-llama-3-3-nemotron-super-49b-v1-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/nvidia-llama-3-3-nemotron-super-49b-v1-5@1.
+      estimate: true

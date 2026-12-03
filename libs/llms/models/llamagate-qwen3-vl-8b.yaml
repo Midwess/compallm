@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3412602277457705957'
+  name: llamagate-qwen3-vl-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: llamagate/llamagate@1
+  model: qwen3-vl-8b
+  price:
+    output_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/qwen3-vl-8b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/qwen3-vl-8b@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17271881150677379587'
+  name: aihubmix-gpt-5-4-low
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.4-low
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/gpt-5-4-low@1.
+      estimate: true
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/gpt-5-4-low@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/gpt-5-4-low@1.
+      estimate: true

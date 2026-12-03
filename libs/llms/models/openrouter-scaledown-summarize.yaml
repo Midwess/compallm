@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18382799196610800795'
+  name: openrouter-scaledown-summarize
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: scaledown/summarize
+  price:
+    uncached_input_tokens:
+      amount: '0.04'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/scaledown-summarize@1.

@@ -1,0 +1,44 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15459331423456530517'
+  name: mistralai-mistral-small-4-119b-2603
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: mistralai/mistral-small-4-119b-2603
+  price: unknown
+rules:
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0075'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/mistralai-mistral-small-2603-batch@1.
+        output_tokens:
+          amount: '0.3'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/mistralai-mistral-small-2603-batch@1.
+        uncached_input_tokens:
+          amount: '0.075'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/mistralai-mistral-small-2603-batch@1.

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15028334140802219389'
+  name: empiriolabs-stepaudio-3-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: stepaudio-3-chat
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/stepaudio-3-chat
+      note: Reference tariff from empiriolabs/stepaudio-3-chat@1.
+      estimate: true
+    output_tokens:
+      amount: '3.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/stepaudio-3-chat
+      note: Reference tariff from empiriolabs/stepaudio-3-chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/stepaudio-3-chat
+      note: Reference tariff from empiriolabs/stepaudio-3-chat@1.
+      estimate: true

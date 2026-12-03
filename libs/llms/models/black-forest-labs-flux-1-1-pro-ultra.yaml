@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8447013526396849716'
+  name: black-forest-labs-flux-1-1-pro-ultra
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: black-forest-labs/flux-1.1-pro-ultra
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-1.1-pro-ultra
+      note: Reference tariff from replicate/black-forest-labs-flux-1-1-pro-ultra@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7448548294717319209'
+  name: together-hexgrad-kokoro-82m
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: hexgrad/Kokoro-82M
+  price:
+    input_characters:
+      amount: '0.000004'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/hexgrad-kokoro-82m@1.
+      estimate: true

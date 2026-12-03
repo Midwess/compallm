@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13562043264137228209'
+  name: tencent-hy3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: tencent/hy3
+  price:
+    cache_read_tokens:
+      amount: '0.03905000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/hy3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.6248000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/hy3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1562000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/hy3@1.
+      estimate: true

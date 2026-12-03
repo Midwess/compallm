@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18280766138169656071'
+  namespace: base-models
+  name: google-gemma-2-9b-it
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: google/gemma-2-9b-it
+  price:
+    uncached_input_tokens:
+      amount: '0.431'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-9b-it
+      note: Featherless metered API reference rate for google/gemma-2-9b-it. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+    output_tokens:
+      amount: '1.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-9b-it
+      note: Featherless metered API reference rate for google/gemma-2-9b-it. The reference uses the underlying checkpoint offered in the provider’s fast deployment.

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17414589383605204629'
+  name: snowflake-mistral-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: mistral-large
+  price:
+    cache_read_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-large.
+    output_tokens:
+      amount: '6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-large.
+    uncached_input_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-large.

@@ -1,0 +1,371 @@
+# Heroku (`heroku`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: heroku
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5800929499539339090'
+  name: heroku
+  namespace: heroku
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    claude-3-5-haiku: heroku/claude-3-5-haiku@1
+    claude-3-5-sonnet-latest: heroku/claude-3-5-sonnet-latest@1
+    claude-3-7-sonnet: heroku/claude-3-7-sonnet@1
+    claude-4-sonnet: heroku/claude-4-sonnet@1
+---
+# Registry: heroku/claude-3-5-haiku
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6653766063603237109'
+  name: claude-3-5-haiku
+  namespace: heroku
+  revision: '1'
+use: base-models/heroku-claude-3-5-haiku@1
+set:
+  provider: heroku/heroku@1
+  model: claude-3-5-haiku
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+    output_tokens:
+      amount: '4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+    cache_read_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+    cache_write_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/heroku-claude-3-5-haiku@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: heroku/claude-3-5-sonnet-latest
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6985447843149530647'
+  name: claude-3-5-sonnet-latest
+  namespace: heroku
+  revision: '1'
+use: base-models/claude-3-5-sonnet-20241022@1
+set:
+  price:
+    output_tokens:
+      amount: '15.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: AWS Bedrock historical Claude 3.5 Sonnet v2 price list reference rate for claude-3-5-sonnet-20241022. The dated Claude release is the latest 3.5 Sonnet checkpoint listed by Anthropic.
+    uncached_input_tokens:
+      amount: '3.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: AWS Bedrock historical Claude 3.5 Sonnet v2 price list reference rate for claude-3-5-sonnet-20241022. The dated Claude release is the latest 3.5 Sonnet checkpoint listed by Anthropic.
+  provider: heroku/heroku@1
+  model: claude-3-5-sonnet-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 8192
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/claude-3-5-sonnet-20241022@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: heroku/claude-3-7-sonnet
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5262612290173201008'
+  name: claude-3-7-sonnet
+  namespace: heroku
+  revision: '1'
+use: base-models/heroku-claude-3-7-sonnet@1
+set:
+  provider: heroku/heroku@1
+  model: claude-3-7-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+    cache_read_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+    cache_write_tokens:
+      amount: '3.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/heroku-claude-3-7-sonnet@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: heroku/claude-4-sonnet
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7877422280147065003'
+  name: claude-4-sonnet
+  namespace: heroku
+  revision: '1'
+use: base-models/heroku-claude-4-sonnet@1
+set:
+  provider: heroku/heroku@1
+  model: claude-4-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    cache_read_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    cache_write_tokens:
+      amount: '3.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  reference-cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600
+    priority: 100
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+fallback:
+  price:
+  - use: base-models/heroku-claude-4-sonnet@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

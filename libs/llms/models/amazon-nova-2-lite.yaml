@@ -1,0 +1,1052 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7713643777852176395'
+  name: amazon-nova-2-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon/nova-2-lite
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+      estimate: true
+rules:
+  bedrock-ap-northeast-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.099000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.311000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.396000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-ap-northeast-1-amazon-nova-2-lite-v1-0-69332c55ba:
+    when: response.region == "ap-northeast-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.17325000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.79425000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.693000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-ca-central-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "ca-central-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.088000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.97000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.352000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-ca-central-1-amazon-nova-2-lite-v1-0-d1f6ee0466:
+    when: response.region == "ca-central-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.154000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.1975000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.616000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-ca-west-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "ca-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0935000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.091000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.374000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-ca-west-1-amazon-nova-2-lite-v1-0-6c46a75685:
+    when: response.region == "ca-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.163625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.40925000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6545000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-central-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.10725000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.597000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.429000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-central-1-amazon-nova-2-lite-v1-0-62ddc57854:
+    when: response.region == "eu-central-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.187688000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '6.29475000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.75075000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-north-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "eu-north-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.09075000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.992000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.363000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-north-1-amazon-nova-2-lite-v1-0-2b49481a5f:
+    when: response.region == "eu-north-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.158813000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.236000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.63525000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-south-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "eu-south-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.132000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '4.411000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.528000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-south-1-amazon-nova-2-lite-v1-0-b12c0b9815:
+    when: response.region == "eu-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.231000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '7.71925000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.924000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-south-2-amazon-nova-2-lite-v1-0:
+    when: response.region == "eu-south-2"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.09075000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.205000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.363000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-south-2-amazon-nova-2-lite-v1-0-37cc7d4da5:
+    when: response.region == "eu-south-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.158813000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.60875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.63525000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-south-2/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-west-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0935000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.157000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.374000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-west-1-amazon-nova-2-lite-v1-0-0b22c707fe:
+    when: response.region == "eu-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.163625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.52475000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6545000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-west-3-amazon-nova-2-lite-v1-0:
+    when: response.region == "eu-west-3"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.121000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '4.059000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.484000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-eu-west-3-amazon-nova-2-lite-v1-0-bc06dd21bf:
+    when: response.region == "eu-west-3" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.21175000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '7.10325000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.847000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-east-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "us-east-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0825000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-east-1-amazon-nova-2-lite-v1-0-a86a6291c0:
+    when: response.region == "us-east-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.144375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '4.8125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.5775000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-east-2-amazon-nova-2-lite-v1-0:
+    when: response.region == "us-east-2"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0825000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-east-2-amazon-nova-2-lite-v1-0-1be2212105:
+    when: response.region == "us-east-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.144375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '4.8125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.5775000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-west-1-amazon-nova-2-lite-v1-0:
+    when: response.region == "us-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.10725000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.351000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.429000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-west-1-amazon-nova-2-lite-v1-0-33f8490506:
+    when: response.region == "us-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.187688000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '5.86425000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.75075000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-west-2-amazon-nova-2-lite-v1-0:
+    when: response.region == "us-west-2"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0825000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+  bedrock-us-west-2-amazon-nova-2-lite-v1-0-481fe92bc2:
+    when: response.region == "us-west-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.144375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        output_tokens:
+          amount: '4.8125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.5775000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-lite-v1:0
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.13125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+          estimate: true
+        output_tokens:
+          amount: '4.375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.525000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/amazon-nova-2-lite-v1-0@1.
+          estimate: true

@@ -1,0 +1,360 @@
+# Nace (`nace`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nace
+# Provider documentation: https://console.nace.ai/docs/drex
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4756625966987163971'
+  name: nace
+  namespace: nace
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    drex-latest: nace/drex-latest@1
+    drex-max: nace/drex-max@1
+    drex-max-v1-1: nace/drex-max-v1-1@1
+    drex-v1-0: nace/drex-v1-0@1
+    drex-v1-5: nace/drex-v1-5@1
+    drex-v2-0: nace/drex-v2-0@1
+    parse-high: nace/parse-high@1
+    parse-low: nace/parse-low@1
+    parse-medium: nace/parse-medium@1
+---
+# Registry: nace/drex-latest
+# Provider source: https://console.nace.ai/docs/drex/reference/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17142234492971841653'
+  name: drex-latest
+  namespace: nace
+  revision: '1'
+set:
+  provider: nace/nace@1
+  model: drex-latest
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: nace/drex-max
+# Provider source: https://console.nace.ai/docs/drex/guides/drex-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13343503482976588680'
+  name: drex-max
+  namespace: nace
+  revision: '1'
+use: base-models/nace-drex-max@1
+set:
+  provider: nace/nace@1
+  model: drex-max
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nace-drex-max@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nace/drex-max-v1.1
+# Provider source: https://console.nace.ai/docs/drex/guides/drex-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16829995382156362625'
+  name: drex-max-v1-1
+  namespace: nace
+  revision: '1'
+use: base-models/nace-drex-max-v1-1@1
+set:
+  provider: nace/nace@1
+  model: drex-max-v1.1
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nace-drex-max-v1-1@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nace/drex-v1.0
+# Provider source: https://console.nace.ai/docs/drex/reference/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12160653145281941596'
+  name: drex-v1-0
+  namespace: nace
+  revision: '1'
+use: base-models/nace-drex-v1-0@1
+set:
+  provider: nace/nace@1
+  model: drex-v1.0
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nace-drex-v1-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nace/drex-v1.5
+# Provider source: https://console.nace.ai/docs/drex/reference/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6566227747054718066'
+  name: drex-v1-5
+  namespace: nace
+  revision: '1'
+use: base-models/nace-drex-v1-5@1
+set:
+  provider: nace/nace@1
+  model: drex-v1.5
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nace-drex-v1-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nace/drex-v2.0
+# Provider source: https://console.nace.ai/docs/drex/reference/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10888028317240295932'
+  name: drex-v2-0
+  namespace: nace
+  revision: '1'
+use: base-models/nace-drex-v2-0@1
+set:
+  provider: nace/nace@1
+  model: drex-v2.0
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nace-drex-v2-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nace/parse-high
+# Provider source: https://console.nace.ai/docs/perception/pricing
+# Upstream operation paths in registry: /v1/ocr
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2088684755271239744'
+  name: parse-high
+  namespace: nace
+  revision: '1'
+use: base-models/nace-parse-high@1
+set:
+  provider: nace/nace@1
+  model: parse-high
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+  price:
+    ocr_pages:
+      amount: '0.007'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+fallback:
+  price:
+  - use: base-models/nace-parse-high@1
+    fields:
+    - ocr_pages
+    estimate: true
+---
+# Registry: nace/parse-low
+# Provider source: https://console.nace.ai/docs/perception/pricing
+# Upstream operation paths in registry: /v1/ocr
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10321429526887560454'
+  name: parse-low
+  namespace: nace
+  revision: '1'
+use: base-models/nace-parse-low@1
+set:
+  provider: nace/nace@1
+  model: parse-low
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+  price:
+    ocr_pages:
+      amount: '0.0035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+fallback:
+  price:
+  - use: base-models/nace-parse-low@1
+    fields:
+    - ocr_pages
+    estimate: true
+---
+# Registry: nace/parse-medium
+# Provider source: https://console.nace.ai/docs/perception/pricing
+# Upstream operation paths in registry: /v1/ocr
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '949826293156762875'
+  name: parse-medium
+  namespace: nace
+  revision: '1'
+use: base-models/nace-parse-medium@1
+set:
+  provider: nace/nace@1
+  model: parse-medium
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+  price:
+    ocr_pages:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+fallback:
+  price:
+  - use: base-models/nace-parse-medium@1
+    fields:
+    - ocr_pages
+    estimate: true

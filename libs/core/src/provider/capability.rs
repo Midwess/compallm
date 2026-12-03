@@ -59,9 +59,8 @@ pub enum EffortLevel {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct ThinkingBudget {
-    pub min_tokens: u32,
+    pub min_tokens: Option<u32>,
     pub max_tokens: u32,
-    pub default_tokens: Option<u32>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

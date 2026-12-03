@@ -1,0 +1,162 @@
+# OpenInfer (`openinfer`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: openinfer
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17610272035284971531'
+  name: openinfer
+  namespace: openinfer
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.openinfer.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    oi-glm-5-3-flash: openinfer/oi-glm-5-3-flash@1
+    oi-qwen3-5-27b: openinfer/oi-qwen3-5-27b@1
+    oi-qwen3-5-9b: openinfer/oi-qwen3-5-9b@1
+---
+# Registry: openinfer/@oi/GLM-5.3-Flash
+# Provider source: https://api.openinfer.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10532142991394850570'
+  name: oi-glm-5-3-flash
+  namespace: openinfer
+  revision: '1'
+use: base-models/openinfer-oi-glm-5-3-flash@1
+set:
+  provider: openinfer/openinfer@1
+  model: '@oi/GLM-5.3-Flash'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 393216
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '0.195000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openinfer-oi-glm-5-3-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: openinfer/@oi/Qwen3.5-27B
+# Provider source: https://api.openinfer.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11192881902722369317'
+  name: oi-qwen3-5-27b
+  namespace: openinfer
+  revision: '1'
+use: base-models/openinfer-oi-qwen3-5-27b@1
+set:
+  provider: openinfer/openinfer@1
+  model: '@oi/Qwen3.5-27B'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.195000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openinfer-oi-qwen3-5-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: openinfer/@oi/Qwen3.5-9B
+# Provider source: https://api.openinfer.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16638629968985072453'
+  name: oi-qwen3-5-9b
+  namespace: openinfer
+  revision: '1'
+use: base-models/openinfer-oi-qwen3-5-9b@1
+set:
+  provider: openinfer/openinfer@1
+  model: '@oi/Qwen3.5-9B'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 100000
+    output: 100000
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openinfer-oi-qwen3-5-9b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

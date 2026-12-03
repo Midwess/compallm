@@ -1,0 +1,735 @@
+# AI21 (`ai21`) / AI21 Chat (`ai21_chat`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: ai21, ai21_chat
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17626468944082581114'
+  name: ai21
+  namespace: ai21
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.ai21.com/studio/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    j2-light: ai21/j2-light@1
+    j2-mid: ai21/j2-mid@1
+    j2-ultra: ai21/j2-ultra@1
+    jamba-1-5: ai21/jamba-1-5@1
+    jamba-1-5-large: ai21/jamba-1-5-large@1
+    jamba-1-5-large-001: ai21/jamba-1-5-large-001@1
+    jamba-1-5-mini: ai21/jamba-1-5-mini@1
+    jamba-1-5-mini-001: ai21/jamba-1-5-mini-001@1
+    jamba-large-1-6: ai21/jamba-large-1-6@1
+    jamba-large-1-7: ai21/jamba-large-1-7@1
+    jamba-mini-1-6: ai21/jamba-mini-1-6@1
+    jamba-mini-1-7: ai21/jamba-mini-1-7@1
+---
+# Registry: j2-light
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17213004414158582100'
+  name: j2-light
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-j2-light@1
+set:
+  provider: ai21/ai21@1
+  model: j2-light
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-j2-light@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: j2-mid
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13364691396887711540'
+  name: j2-mid
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-j2-mid@1
+set:
+  provider: ai21/ai21@1
+  model: j2-mid
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-j2-mid@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: j2-ultra
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12339737928180833462'
+  name: j2-ultra
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-j2-ultra@1
+set:
+  provider: ai21/ai21@1
+  model: j2-ultra
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-j2-ultra@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-1.5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9861333770012224380'
+  name: jamba-1-5
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-1-5@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-1.5
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-1.5-large
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6899158144958685454'
+  name: jamba-1-5-large
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-1-5-large@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-1.5-large
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5-large@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-1.5-large@001
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8512429235262220119'
+  name: jamba-1-5-large-001
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-1-5-large-001@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-1.5-large@001
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5-large-001@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-1.5-mini
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2764859967913953853'
+  name: jamba-1-5-mini
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-1-5-mini@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-1.5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-1.5-mini@001
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11620537996102987658'
+  name: jamba-1-5-mini-001
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-1-5-mini-001@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-1.5-mini@001
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5-mini-001@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-large-1.6
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8904170866936925089'
+  name: jamba-large-1-6
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-large-1-6@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-large-1.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-large-1-6@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-large-1.7
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3563948768608693874'
+  name: jamba-large-1-7
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-large-1-7@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-large-1.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-large-1-7@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-mini-1.6
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15293483391053355130'
+  name: jamba-mini-1-6
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-mini-1-6@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-mini-1.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-mini-1-6@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: jamba-mini-1.7
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2117062751656521257'
+  name: jamba-mini-1-7
+  namespace: ai21
+  revision: '1'
+use: base-models/ai21-jamba-mini-1-7@1
+set:
+  provider: ai21/ai21@1
+  model: jamba-mini-1.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-mini-1-7@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '999233438033367863'
+  name: openrouter-google-gemini-3-5-flash-lite-batch
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: google/gemini-3.5-flash-lite:batch
+  price: unknown
+rules:
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.015'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/google-gemini-3-5-flash-lite-batch@1.
+        non_reasoning_output_tokens:
+          amount: '1.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/google-gemini-3-5-flash-lite-batch@1.
+        reasoning_tokens:
+          amount: '1.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/google-gemini-3-5-flash-lite-batch@1.
+        uncached_input_tokens:
+          amount: '0.15'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/google-gemini-3-5-flash-lite-batch@1.

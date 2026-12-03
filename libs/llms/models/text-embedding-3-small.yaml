@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10063453622891578977'
+  name: text-embedding-3-small
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: text-embedding-3-small
+  price:
+    input_tokens:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: OpenAI API Standard reference rate for text-embedding-3-small.

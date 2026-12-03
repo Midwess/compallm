@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15885722403720083719'
+  name: bedrock-us-amazon-nova-canvas-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us.amazon.nova-canvas-v1:0
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/us-amazon-nova-canvas-v1-0@1.
+      estimate: true

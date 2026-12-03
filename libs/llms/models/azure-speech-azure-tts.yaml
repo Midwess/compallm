@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6569679816300245304'
+  name: azure-speech-azure-tts
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: speech/azure-tts
+  price:
+    input_characters:
+      amount: '0.000015'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/calculator/
+      note: Reference tariff from azure/speech-azure-tts@1.
+      estimate: true

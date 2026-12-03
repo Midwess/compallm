@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13062235945497807478'
+  namespace: base-models
+  name: accounts-fireworks-models-yi-large
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/yi-large
+  price:
+    uncached_input_tokens:
+      amount: '3.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ctrlaltdebrief.com/tools/pricing/models/yi-large
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/yi-large. Archived price for the exact Fireworks model offer.
+    output_tokens:
+      amount: '3.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ctrlaltdebrief.com/tools/pricing/models/yi-large
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/yi-large. Archived price for the exact Fireworks model offer.

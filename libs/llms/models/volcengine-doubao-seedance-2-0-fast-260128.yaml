@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14540105679643852275'
+  name: volcengine-doubao-seedance-2-0-fast-260128
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedance-2-0-fast-260128
+  price:
+    output_duration_ms:
+      amount: '0.114171429'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seedance-2-0-fast-260128@1.
+      estimate: true
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.053089714'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.volcengine.com/docs/82379/1544106
+          note: Reference tariff from volcengine/doubao-seedance-2-0-fast-260128@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.114171429'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.volcengine.com/docs/82379/1544106
+          note: Reference tariff from volcengine/doubao-seedance-2-0-fast-260128@1.
+          estimate: true

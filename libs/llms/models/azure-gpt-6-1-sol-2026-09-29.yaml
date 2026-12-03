@@ -1,0 +1,171 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7160700475088023261'
+  name: azure-gpt-6-1-sol-2026-09-29
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-6.1-sol-2026-09-29
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+      estimate: true
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+      note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        output_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        output_tokens:
+          amount: '7.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        output_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/models
+          note: Reference tariff from azure/gpt-6-1-sol-2026-09-29@1.
+          estimate: true

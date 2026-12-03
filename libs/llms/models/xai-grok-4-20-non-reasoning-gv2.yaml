@@ -1,0 +1,80 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16091027375060917604'
+  name: xai-grok-4-20-non-reasoning-gv2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: xai/grok-4.20-non-reasoning-gv2
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+      estimate: true
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+      estimate: true
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+          estimate: true
+        output_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-20-non-reasoning-gv2@1.
+          estimate: true

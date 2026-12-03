@@ -1,0 +1,16 @@
+# sagemaker-nova
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: sagemaker_nova
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '6326536963743179774'
+  name: sagemaker-nova
+  namespace: sagemaker-nova
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

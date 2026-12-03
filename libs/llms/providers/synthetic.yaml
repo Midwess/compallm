@@ -1,0 +1,23 @@
+# Synthetic (`synthetic`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: synthetic
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '1573702542744584758'
+  name: synthetic
+  namespace: synthetic
+  revision: '1'
+set:
+  config_url: https://api.synthetic.new/openai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.synthetic.new/openai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models: {}

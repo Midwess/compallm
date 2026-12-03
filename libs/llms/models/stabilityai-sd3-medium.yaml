@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8749662141960945617'
+  name: stabilityai-sd3-medium
+  namespace: base-models
+  revision: '1'
+set:
+  provider: stability-ai/stability-ai@1
+  model: stabilityai/sd3-medium
+  price:
+    output_images:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from stability-ai/sd3-medium@1.
+      estimate: true

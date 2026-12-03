@@ -1,0 +1,5758 @@
+# EmpirioLabs AI (`empiriolabs`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: empiriolabs
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17110894436339472082'
+  name: empiriolabs
+  namespace: empiriolabs
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.empiriolabs.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    aplomb-1: empiriolabs/aplomb-1@1
+    deepseek-v4-1-flash-1017: empiriolabs/deepseek-v4-1-flash-1017@1
+    deepseek-v4-flash-0731: empiriolabs/deepseek-v4-flash-0731@1
+    deepseek-v4-flash-0731-variant1: empiriolabs/deepseek-v4-flash-0731-variant1@1
+    deepseek-v4-pro: empiriolabs/deepseek-v4-pro@1
+    deepseek-v4-pro-0813: empiriolabs/deepseek-v4-pro-0813@1
+    deepseek-v4-pro-variant1: empiriolabs/deepseek-v4-pro-variant1@1
+    deepseek-v4-pro-variant2: empiriolabs/deepseek-v4-pro-variant2@1
+    deepseek-v4-pro-variant3: empiriolabs/deepseek-v4-pro-variant3@1
+    fugu-max: empiriolabs/fugu-max@1
+    fugu-ultra-v1-0: empiriolabs/fugu-ultra-v1-0@1
+    fugu-ultra-v1-1: empiriolabs/fugu-ultra-v1-1@1
+    fugu-ultra-v2-0: empiriolabs/fugu-ultra-v2-0@1
+    gemma-4-26b-a4b: empiriolabs/gemma-4-26b-a4b@1
+    glm-4-6v-flashx: empiriolabs/glm-4-6v-flashx@1
+    glm-4-7-flashx: empiriolabs/glm-4-7-flashx@1
+    glm-5-1: empiriolabs/glm-5-1@1
+    glm-5-2: empiriolabs/glm-5-2@1
+    glm-5-2-variant1: empiriolabs/glm-5-2-variant1@1
+    glm-5-2-variant2: empiriolabs/glm-5-2-variant2@1
+    glm-5-3: empiriolabs/glm-5-3@1
+    glm-5-3-flash: empiriolabs/glm-5-3-flash@1
+    kimi-k2-6: empiriolabs/kimi-k2-6@1
+    kimi-k2-7-code: empiriolabs/kimi-k2-7-code@1
+    kimi-k2-7-code-highspeed: empiriolabs/kimi-k2-7-code-highspeed@1
+    kimi-k2-7-code-variant1: empiriolabs/kimi-k2-7-code-variant1@1
+    kimi-k3: empiriolabs/kimi-k3@1
+    kimi-k3-1-pro: empiriolabs/kimi-k3-1-pro@1
+    mimo-v2-6-flash: empiriolabs/mimo-v2-6-flash@1
+    mimo-v2-6-pro: empiriolabs/mimo-v2-6-pro@1
+    mimo-v2-6-pro-ultraspeed: empiriolabs/mimo-v2-6-pro-ultraspeed@1
+    minimax-m2-7: empiriolabs/minimax-m2-7@1
+    minimax-m2-7-highspeed: empiriolabs/minimax-m2-7-highspeed@1
+    minimax-m3: empiriolabs/minimax-m3@1
+    minimax-m3-1-flash: empiriolabs/minimax-m3-1-flash@1
+    minimax-m3-priority: empiriolabs/minimax-m3-priority@1
+    mistral-small-4: empiriolabs/mistral-small-4@1
+    muse-glimmer-30b: empiriolabs/muse-glimmer-30b@1
+    muse-spark-1-1: empiriolabs/muse-spark-1-1@1
+    muse-spark-1-2: empiriolabs/muse-spark-1-2@1
+    muse-spark-1-3: empiriolabs/muse-spark-1-3@1
+    nova-lite-1-0: empiriolabs/nova-lite-1-0@1
+    nova-lite-2: empiriolabs/nova-lite-2@1
+    nova-micro-1-0: empiriolabs/nova-micro-1-0@1
+    nova-pro-1-0: empiriolabs/nova-pro-1-0@1
+    perplexity-advanced-deep-research: empiriolabs/perplexity-advanced-deep-research@1
+    perplexity-deep-research: empiriolabs/perplexity-deep-research@1
+    perplexity-pro-search: empiriolabs/perplexity-pro-search@1
+    perplexity-sonar: empiriolabs/perplexity-sonar@1
+    perplexity-sonar-pro: empiriolabs/perplexity-sonar-pro@1
+    perplexity-sonar-reasoning-pro: empiriolabs/perplexity-sonar-reasoning-pro@1
+    qwen3-5-122b-a10b: empiriolabs/qwen3-5-122b-a10b@1
+    qwen3-5-27b: empiriolabs/qwen3-5-27b@1
+    qwen3-5-35b-a3b: empiriolabs/qwen3-5-35b-a3b@1
+    qwen3-5-397b-a17b: empiriolabs/qwen3-5-397b-a17b@1
+    qwen3-5-4b: empiriolabs/qwen3-5-4b@1
+    qwen3-5-9b: empiriolabs/qwen3-5-9b@1
+    qwen3-5-flash: empiriolabs/qwen3-5-flash@1
+    qwen3-5-flash-variant1: empiriolabs/qwen3-5-flash-variant1@1
+    qwen3-5-omni-flash: empiriolabs/qwen3-5-omni-flash@1
+    qwen3-5-omni-plus: empiriolabs/qwen3-5-omni-plus@1
+    qwen3-5-plus: empiriolabs/qwen3-5-plus@1
+    qwen3-5-plus-variant1: empiriolabs/qwen3-5-plus-variant1@1
+    qwen3-6-27b: empiriolabs/qwen3-6-27b@1
+    qwen3-6-35b-a3b: empiriolabs/qwen3-6-35b-a3b@1
+    qwen3-6-flash: empiriolabs/qwen3-6-flash@1
+    qwen3-6-flash-variant1: empiriolabs/qwen3-6-flash-variant1@1
+    qwen3-6-plus: empiriolabs/qwen3-6-plus@1
+    qwen3-6-plus-variant1: empiriolabs/qwen3-6-plus-variant1@1
+    qwen3-7-flash: empiriolabs/qwen3-7-flash@1
+    qwen3-7-flash-variant1: empiriolabs/qwen3-7-flash-variant1@1
+    qwen3-7-max: empiriolabs/qwen3-7-max@1
+    qwen3-7-max-variant1: empiriolabs/qwen3-7-max-variant1@1
+    qwen3-7-plus: empiriolabs/qwen3-7-plus@1
+    qwen3-7-plus-variant1: empiriolabs/qwen3-7-plus-variant1@1
+    qwen3-8-27b: empiriolabs/qwen3-8-27b@1
+    qwen3-8-flash: empiriolabs/qwen3-8-flash@1
+    qwen3-8-max: empiriolabs/qwen3-8-max@1
+    qwen3-8-max-0902: empiriolabs/qwen3-8-max-0902@1
+    qwen3-8-max-variant1: empiriolabs/qwen3-8-max-variant1@1
+    qwen3-8-omni-flash: empiriolabs/qwen3-8-omni-flash@1
+    seed-2-0-code: empiriolabs/seed-2-0-code@1
+    seed-2-0-lite: empiriolabs/seed-2-0-lite@1
+    seed-2-0-mini: empiriolabs/seed-2-0-mini@1
+    seed-2-0-pro: empiriolabs/seed-2-0-pro@1
+    seed-2-1-turbo: empiriolabs/seed-2-1-turbo@1
+    skylark-embedding-vision: empiriolabs/skylark-embedding-vision@1
+    step-3-5-flash: empiriolabs/step-3-5-flash@1
+    step-3-5-flash-2603: empiriolabs/step-3-5-flash-2603@1
+    step-3-7-flash: empiriolabs/step-3-7-flash@1
+    step-5-preview: empiriolabs/step-5-preview@1
+    stepaudio-2-5-chat: empiriolabs/stepaudio-2-5-chat@1
+    stepaudio-3-chat: empiriolabs/stepaudio-3-chat@1
+    text-embedding-v4: empiriolabs/text-embedding-v4@1
+    tongyi-embedding-vision-flash: empiriolabs/tongyi-embedding-vision-flash@1
+    tongyi-embedding-vision-plus: empiriolabs/tongyi-embedding-vision-plus@1
+---
+# Registry: empiriolabs/aplomb-1
+# Provider source: https://empiriolabs.ai/models/aplomb-1
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages, /v1/decisions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12907525909234450208'
+  name: aplomb-1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-aplomb-1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: aplomb-1
+  operations:
+  - chat
+  - responses
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    decisions: {}
+    vision: {}
+    audio: {}
+  limits:
+    input: 1000000
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-aplomb-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-1-flash-1017
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-1-flash-1017
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11565108852398019015'
+  name: deepseek-v4-1-flash-1017
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-flash-0731
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-flash-0731
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8451579224322470933'
+  name: deepseek-v4-flash-0731
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '0.424000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.272000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-flash-0731:variant1
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-flash-0731
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5526338292915921638'
+  name: deepseek-v4-flash-0731-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-deepseek-v4-flash-0731-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-flash-0731:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '0.44000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-deepseek-v4-flash-0731-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-pro
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17953439816938727017'
+  name: deepseek-v4-pro
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '1.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-pro-0813
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-pro-0813
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9963914599461202679'
+  name: deepseek-v4-pro-0813
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-pro:variant1
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5080662147262110197'
+  name: deepseek-v4-pro-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-deepseek-v4-pro-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-pro:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-deepseek-v4-pro-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-pro:variant2
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12552826955680224460'
+  name: deepseek-v4-pro-variant2
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-deepseek-v4-pro-variant2@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-pro:variant2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    cache_read_tokens:
+      amount: '0.138000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.301000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-deepseek-v4-pro-variant2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/deepseek-v4-pro:variant3
+# Provider source: https://empiriolabs.ai/models/deepseek-v4-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3315309479759741852'
+  name: deepseek-v4-pro-variant3
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-deepseek-v4-pro-variant3@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-pro:variant3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-deepseek-v4-pro-variant3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/fugu-max
+# Provider source: https://empiriolabs.ai/models/fugu-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10237730297495991056'
+  name: fugu-max
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/sakana-fugu-max@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: fugu-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/sakana-fugu-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/fugu-ultra-v1-0
+# Provider source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11576969209946704023'
+  name: fugu-ultra-v1-0
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/sakana-fugu-ultra@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: fugu-ultra-v1-0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '45.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '3.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '67.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/sakana-fugu-ultra@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/fugu-ultra-v1-1
+# Provider source: https://empiriolabs.ai/models/fugu-ultra-v1-1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17474901951152413415'
+  name: fugu-ultra-v1-1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/sakana-fugu-ultra@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: fugu-ultra-v1-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '45.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/sakana-fugu-ultra@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/fugu-ultra-v2-0
+# Provider source: https://empiriolabs.ai/models/fugu-ultra-v2-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15608975011782757161'
+  name: fugu-ultra-v2-0
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/sakana-fugu-ultra-v2@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: fugu-ultra-v2-0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '45.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/sakana-fugu-ultra-v2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/gemma-4-26b-a4b
+# Provider source: https://empiriolabs.ai/models/gemma-4-26b-a4b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10289797893621296118'
+  name: gemma-4-26b-a4b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: gemma-4-26b-a4b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-4-6v-flashx
+# Provider source: https://empiriolabs.ai/models/glm-4-6v-flashx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5637741199472544566'
+  name: glm-4-6v-flashx
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-glm-4-6v-flashx@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-4-6v-flashx
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.036000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-glm-4-6v-flashx@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-4-7-flashx
+# Provider source: https://empiriolabs.ai/models/glm-4-7-flashx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11280233545524779430'
+  name: glm-4-7-flashx
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/zai-glm-4-7-flashx@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-4-7-flashx
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 202752
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.063000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7-flashx@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-5-1
+# Provider source: https://empiriolabs.ai/models/glm-5-1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15250303251098561072'
+  name: glm-5-1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/zai-glm-5-1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 202745
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.165000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.825000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.301000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-32k-tokens:
+    when: usage.input_tokens > 32000
+    priority: 132
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.22000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.851000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-5-2
+# Provider source: https://empiriolabs.ai/models/glm-5-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10452299480003725873'
+  name: glm-5-2
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-5-2:variant1
+# Provider source: https://empiriolabs.ai/models/glm-5-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15619947061133180578'
+  name: glm-5-2-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-glm-5-2-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-5-2:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.275000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.851000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-glm-5-2-variant1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-5-2:variant2
+# Provider source: https://empiriolabs.ai/models/glm-5-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8752085982199641207'
+  name: glm-5-2-variant2
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-glm-5-2-variant2@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-5-2:variant2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-glm-5-2-variant2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-5-3
+# Provider source: https://empiriolabs.ai/models/glm-5-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14766520096193761015'
+  name: glm-5-3
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-5-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/glm-5-3-flash
+# Provider source: https://empiriolabs.ai/models/glm-5-3-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5547318142972505830'
+  name: glm-5-3-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: glm-5-3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/kimi-k2-6
+# Provider source: https://empiriolabs.ai/models/kimi-k2-6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4622310618288302930'
+  name: kimi-k2-6
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: kimi-k2-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 16000
+  price:
+    cache_read_tokens:
+      amount: '0.1788000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.8939000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.7131000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/kimi-k2-7-code
+# Provider source: https://empiriolabs.ai/models/kimi-k2-7-code
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10852808102404138966'
+  name: kimi-k2-7-code
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: kimi-k2-7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/kimi-k2-7-code-highspeed
+# Provider source: https://empiriolabs.ai/models/kimi-k2-7-code-highspeed
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3561607671435003892'
+  name: kimi-k2-7-code-highspeed
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code-highspeed@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: kimi-k2-7-code-highspeed
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code-highspeed@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/kimi-k2-7-code:variant1
+# Provider source: https://empiriolabs.ai/models/kimi-k2-7-code
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8283565520956368064'
+  name: kimi-k2-7-code-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-kimi-k2-7-code-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: kimi-k2-7-code:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.1788000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.8939000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.7131000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-kimi-k2-7-code-variant1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/kimi-k3
+# Provider source: https://empiriolabs.ai/models/kimi-k3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '350876275199114803'
+  name: kimi-k3
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/kimi-k3-1-pro
+# Provider source: https://empiriolabs.ai/models/kimi-k3-1-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9745777517988867578'
+  name: kimi-k3-1-pro
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: kimi-k3-1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/mimo-v2-6-flash
+# Provider source: https://empiriolabs.ai/models/mimo-v2-6-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12059413022965871679'
+  name: mimo-v2-6-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/xiaomi-mimo-v2-6-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: mimo-v2-6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomi-mimo-v2-6-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/mimo-v2-6-pro
+# Provider source: https://empiriolabs.ai/models/mimo-v2-6-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2617956664335851835'
+  name: mimo-v2-6-pro
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/xiaomi-mimo-v2-6-pro@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: mimo-v2-6-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.435000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.87000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomi-mimo-v2-6-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/mimo-v2-6-pro-ultraspeed
+# Provider source: https://empiriolabs.ai/models/mimo-v2-6-pro-ultraspeed
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4900494269105080789'
+  name: mimo-v2-6-pro-ultraspeed
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/xiaomi-mimo-v2-6-pro-ultraspeed@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: mimo-v2-6-pro-ultraspeed
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '4.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomi-mimo-v2-6-pro-ultraspeed@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/minimax-m2-7
+# Provider source: https://empiriolabs.ai/models/minimax-m2-7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8819044916754717729'
+  name: minimax-m2-7
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-minimax-m2-7@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m2-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 204800
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-minimax-m2-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/minimax-m2-7-highspeed
+# Provider source: https://empiriolabs.ai/models/minimax-m2-7-highspeed
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11489907206279941579'
+  name: minimax-m2-7-highspeed
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-minimax-m2-7-highspeed@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m2-7-highspeed
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 204800
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-minimax-m2-7-highspeed@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/minimax-m3
+# Provider source: https://empiriolabs.ai/models/minimax-m3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15215603406186086624'
+  name: minimax-m3
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.045000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.225000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-512k-tokens:
+    when: usage.input_tokens > 512000
+    priority: 612
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.09000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.45000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/minimax-m3-1-flash
+# Provider source: https://empiriolabs.ai/models/minimax-m3-1-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10224692695107674491'
+  name: minimax-m3-1-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m3-1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.01125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/minimax-m3:priority
+# Provider source: https://empiriolabs.ai/models/minimax-m3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16071146924095480859'
+  name: minimax-m3-priority
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-minimax-m3-priority@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m3:priority
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048458
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.0675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-512k-tokens:
+    when: usage.input_tokens > 512000
+    priority: 612
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.135000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.675000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.7000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-minimax-m3-priority@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/mistral-small-4
+# Provider source: https://empiriolabs.ai/models/mistral-small-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1357868157042104834'
+  name: mistral-small-4
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/mistralai-mistral-small-2603@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: mistral-small-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-2603@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/muse-glimmer-30b
+# Provider source: https://empiriolabs.ai/models/muse-glimmer-30b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14999097552851843643'
+  name: muse-glimmer-30b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/meta-llama-muse-glimmer-30b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: muse-glimmer-30b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-glimmer-30b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/muse-spark-1-1
+# Provider source: https://empiriolabs.ai/models/muse-spark-1-1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1607368160455306556'
+  name: muse-spark-1-1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/meta-llama-muse-spark-1-1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: muse-spark-1-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-1-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/muse-spark-1-2
+# Provider source: https://empiriolabs.ai/models/muse-spark-1-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1400325906231390447'
+  name: muse-spark-1-2
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/meta-llama-muse-spark-1-2@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: muse-spark-1-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-1-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/muse-spark-1-3
+# Provider source: https://empiriolabs.ai/models/muse-spark-1-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7567922718957637312'
+  name: muse-spark-1-3
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/meta-llama-muse-spark-1-3@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: muse-spark-1-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-1-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/nova-lite-1-0
+# Provider source: https://empiriolabs.ai/models/nova-lite-1-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14162901200560749754'
+  name: nova-lite-1-0
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-nova-lite-1-0@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-lite-1-0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 317379
+    output: 10000
+  price:
+    cache_read_tokens:
+      amount: '0.0386000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.069000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-nova-lite-1-0@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/nova-lite-2
+# Provider source: https://empiriolabs.ai/models/nova-lite-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10980383429821491218'
+  name: nova-lite-2
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-nova-lite-2@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-lite-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.2128000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-nova-lite-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/nova-micro-1-0
+# Provider source: https://empiriolabs.ai/models/nova-micro-1-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3685330586826691377'
+  name: nova-micro-1-0
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-nova-micro-1-0@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-micro-1-0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 133003
+    output: 10000
+  price:
+    cache_read_tokens:
+      amount: '0.0224000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-nova-micro-1-0@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/nova-pro-1-0
+# Provider source: https://empiriolabs.ai/models/nova-pro-1-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15405278598601179320'
+  name: nova-pro-1-0
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-nova-pro-1-0@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-pro-1-0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 317319
+    output: 10000
+  price:
+    uncached_input_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '9.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-nova-pro-1-0@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/perplexity-advanced-deep-research
+# Provider source: https://empiriolabs.ai/models/perplexity-advanced-deep-research
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8311280512541989501'
+  name: perplexity-advanced-deep-research
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-perplexity-advanced-deep-research@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-advanced-deep-research
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    output: 16000
+  price:
+    uncached_input_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '60.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-perplexity-advanced-deep-research@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/perplexity-deep-research
+# Provider source: https://empiriolabs.ai/models/perplexity-deep-research
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9745161876616216856'
+  name: perplexity-deep-research
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-perplexity-deep-research@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-deep-research
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    input: 919327
+  price:
+    uncached_input_tokens:
+      amount: '4.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '19.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-perplexity-deep-research@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/perplexity-pro-search
+# Provider source: https://empiriolabs.ai/models/perplexity-pro-search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14554405905668200210'
+  name: perplexity-pro-search
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-perplexity-pro-search@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-pro-search
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '7.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '39.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-perplexity-pro-search@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/perplexity-sonar
+# Provider source: https://empiriolabs.ai/models/perplexity-sonar
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14077085353864496823'
+  name: perplexity-sonar
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-perplexity-sonar@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-sonar
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    input: 919327
+  price:
+    uncached_input_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-perplexity-sonar@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/perplexity-sonar-pro
+# Provider source: https://empiriolabs.ai/models/perplexity-sonar-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13109611167539700080'
+  name: perplexity-sonar-pro
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-perplexity-sonar-pro@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-sonar-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    input: 919328
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '7.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '36.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-perplexity-sonar-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/perplexity-sonar-reasoning-pro
+# Provider source: https://empiriolabs.ai/models/perplexity-sonar-reasoning-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6613437632235806507'
+  name: perplexity-sonar-reasoning-pro
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-perplexity-sonar-reasoning-pro@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-sonar-reasoning-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    input: 919330
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '4.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '19.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-perplexity-sonar-reasoning-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-122b-a10b
+# Provider source: https://empiriolabs.ai/models/qwen3-5-122b-a10b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6986706743604531353'
+  name: qwen3-5-122b-a10b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-122b-a10b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-122b-a10b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 258048
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.115000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.917000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.287000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.294000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-122b-a10b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-27b
+# Provider source: https://empiriolabs.ai/models/qwen3-5-27b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '418837328248908263'
+  name: qwen3-5-27b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-27b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 258048
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.086000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.688000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.258000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.064000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-35b-a3b
+# Provider source: https://empiriolabs.ai/models/qwen3-5-35b-a3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '942397336827387761'
+  name: qwen3-5-35b-a3b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-35b-a3b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 258048
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.057000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.459000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.229000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.835000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-397b-a17b
+# Provider source: https://empiriolabs.ai/models/qwen3-5-397b-a17b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1923028321882795222'
+  name: qwen3-5-397b-a17b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-397b-a17b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 258048
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.172000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.032000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.43000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.58000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-4b
+# Provider source: https://empiriolabs.ai/models/qwen3-5-4b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1657638345535368599'
+  name: qwen3-5-4b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-4b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-4b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-4b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-9b
+# Provider source: https://empiriolabs.ai/models/qwen3-5-9b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1489438521201803757'
+  name: qwen3-5-9b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-9b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-9b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.045000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-9b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-flash
+# Provider source: https://empiriolabs.ai/models/qwen3-5-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6919752978336083503'
+  name: qwen3-5-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 995904
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.368000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-flash:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-5-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7396035937322810799'
+  name: qwen3-5-flash-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-5-flash-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-flash:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 995904
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.029000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.287000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.115000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.147000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.172000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.72000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-5-flash-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-omni-flash
+# Provider source: https://empiriolabs.ai/models/qwen3-5-omni-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14918221139622591046'
+  name: qwen3-5-omni-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-omni-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-omni-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    tool_call: {}
+  limits:
+    input: 196608
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-omni-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-omni-plus
+# Provider source: https://empiriolabs.ai/models/qwen3-5-omni-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5092250665841178890'
+  name: qwen3-5-omni-plus
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-omni-plus@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-omni-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 196608
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '2.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '16.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-omni-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-plus
+# Provider source: https://empiriolabs.ai/models/qwen3-5-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6673891957679570933'
+  name: qwen3-5-plus
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-5-plus@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.36000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.45000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.76000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-5-plus:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-5-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18155609181119322660'
+  name: qwen3-5-plus-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-5-plus-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-plus:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.115000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.688000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.287000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.72000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.573000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.44000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-5-plus-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-6-27b
+# Provider source: https://empiriolabs.ai/models/qwen3-6-27b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2026803295343949796'
+  name: qwen3-6-27b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-6-27b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 229376
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.412564000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.475384000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-6-35b-a3b
+# Provider source: https://empiriolabs.ai/models/qwen3-6-35b-a3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3412116599623897481'
+  name: qwen3-6-35b-a3b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-6-35b-a3b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.42000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-6-flash
+# Provider source: https://empiriolabs.ai/models/qwen3-6-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13789476491441175910'
+  name: qwen3-6-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-6-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-flash@1
+    fields:
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-6-flash:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-6-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13128494578889179733'
+  name: qwen3-6-flash-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-6-flash-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-flash:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.165000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.99000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.66000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.961000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-6-flash-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-6-plus
+# Provider source: https://empiriolabs.ai/models/qwen3-6-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1657459055651326458'
+  name: qwen3-6-plus
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-6-plus@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-plus@1
+    fields:
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-6-plus:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-6-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2779988703888571249'
+  name: qwen3-6-plus-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-6-plus-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-plus:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.276000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.651000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.101000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.602000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-6-plus-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-7-flash
+# Provider source: https://empiriolabs.ai/models/qwen3-7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1567122837726031835'
+  name: qwen3-7-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-7-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-32k-tokens:
+    when: usage.input_tokens > 32000
+    priority: 132
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.02000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-7-flash:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6947480373461425116'
+  name: qwen3-7-flash-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-7-flash-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-7-flash:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.11000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.033000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.165000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.66000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-32k-tokens:
+    when: usage.input_tokens > 32000
+    priority: 132
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.017000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.083000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.33000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-7-flash-variant1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-7-max
+# Provider source: https://empiriolabs.ai/models/qwen3-7-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3251568279042330197'
+  name: qwen3-7-max
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-7-max@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-7-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-max@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-7-max:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-7-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3601026047334331836'
+  name: qwen3-7-max-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-7-max-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-7-max:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '1.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.951000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-7-max-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-7-plus
+# Provider source: https://empiriolabs.ai/models/qwen3-7-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10860828889324735089'
+  name: qwen3-7-plus
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-7-plus@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-7-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-plus@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-7-plus:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-7-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6855678501604133426'
+  name: qwen3-7-plus-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-7-plus-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-7-plus:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 983616
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.056000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.276000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.101000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.166000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.826000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.301000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-7-plus-variant1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-8-27b
+# Provider source: https://empiriolabs.ai/models/qwen3-8-27b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5893975651827662867'
+  name: qwen3-8-27b
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-8-flash
+# Provider source: https://empiriolabs.ai/models/qwen3-8-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15050497586258080268'
+  name: qwen3-8-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.47000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-8-max
+# Provider source: https://empiriolabs.ai/models/qwen3-8-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7537394934248785071'
+  name: qwen3-8-max
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-8-max@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-8-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-8-max-0902
+# Provider source: https://empiriolabs.ai/models/qwen3-8-max-0902
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '910975195838704486'
+  name: qwen3-8-max-0902
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-8-max-0902@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-8-max-0902
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max-0902@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-8-max:variant1
+# Provider source: https://empiriolabs.ai/models/qwen3-8-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10609761355646636463'
+  name: qwen3-8-max-variant1
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-qwen3-8-max-variant1@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-8-max:variant1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 983616
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.951000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-qwen3-8-max-variant1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/qwen3-8-omni-flash
+# Provider source: https://empiriolabs.ai/models/qwen3-8-omni-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7066384757461196048'
+  name: qwen3-8-omni-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/qwen-qwen3-8-omni-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-8-omni-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1006592
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.94000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-omni-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/seed-2-0-code
+# Provider source: https://empiriolabs.ai/models/seed-2-0-code
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4553220091482662448'
+  name: seed-2-0-code
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-code@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: seed-2-0-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 229096
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-code@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/seed-2-0-lite
+# Provider source: https://empiriolabs.ai/models/seed-2-0-lite
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11294061091761544384'
+  name: seed-2-0-lite
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-lite@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: seed-2-0-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 229096
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.31000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.62000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-lite@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/seed-2-0-mini
+# Provider source: https://empiriolabs.ai/models/seed-2-0-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2787016991460874755'
+  name: seed-2-0-mini
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-mini@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: seed-2-0-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 229156
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.24000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/seed-2-0-pro
+# Provider source: https://empiriolabs.ai/models/seed-2-0-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6100107514763550253'
+  name: seed-2-0-pro
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-pro@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: seed-2-0-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 229096
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.79000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.26000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.58000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/seed-2-1-turbo
+# Provider source: https://empiriolabs.ai/models/seed-2-1-turbo
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6911695658639204611'
+  name: seed-2-1-turbo
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-1-turbo@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: seed-2-1-turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 229093
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-1-turbo@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/skylark-embedding-vision
+# Provider source: https://empiriolabs.ai/models/skylark-embedding-vision
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10077835929999810843'
+  name: skylark-embedding-vision
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-skylark-embedding-vision@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: skylark-embedding-vision
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 8000
+  price:
+    input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-skylark-embedding-vision@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/step-3-5-flash
+# Provider source: https://empiriolabs.ai/models/step-3-5-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11628200585996710953'
+  name: step-3-5-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/stepfun-ai-step-3-5-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: step-3-5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-3-5-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/step-3-5-flash-2603
+# Provider source: https://empiriolabs.ai/models/step-3-5-flash-2603
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3576438090954682167'
+  name: step-3-5-flash-2603
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/stepfun-ai-step-3-5-flash-2603@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: step-3-5-flash-2603
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-3-5-flash-2603@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/step-3-7-flash
+# Provider source: https://empiriolabs.ai/models/step-3-7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3528290523052686288'
+  name: step-3-7-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/stepfun-ai-step-3-7-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: step-3-7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/step-5-preview
+# Provider source: https://empiriolabs.ai/models/step-5-preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14954694306574076295'
+  name: step-5-preview
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/stepfun-ai-step-5-preview@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: step-5-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1024000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-5-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/stepaudio-2-5-chat
+# Provider source: https://empiriolabs.ai/models/stepaudio-2-5-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11581364302689574709'
+  name: stepaudio-2-5-chat
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-stepaudio-2-5-chat@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: stepaudio-2-5-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    audio: {}
+    search:
+      webSearch: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-stepaudio-2-5-chat@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/stepaudio-3-chat
+# Provider source: https://empiriolabs.ai/models/stepaudio-3-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1260795253136214987'
+  name: stepaudio-3-chat
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-stepaudio-3-chat@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: stepaudio-3-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    audio: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-stepaudio-3-chat@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/text-embedding-v4
+# Provider source: https://empiriolabs.ai/models/text-embedding-v4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5029183816635289697'
+  name: text-embedding-v4
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-text-embedding-v4@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: text-embedding-v4
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-text-embedding-v4@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/tongyi-embedding-vision-flash
+# Provider source: https://empiriolabs.ai/models/tongyi-embedding-vision-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18239339960349854574'
+  name: tongyi-embedding-vision-flash
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-tongyi-embedding-vision-flash@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: tongyi-embedding-vision-flash
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 1024
+  price:
+    input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-tongyi-embedding-vision-flash@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: empiriolabs/tongyi-embedding-vision-plus
+# Provider source: https://empiriolabs.ai/models/tongyi-embedding-vision-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10384057429751500686'
+  name: tongyi-embedding-vision-plus
+  namespace: empiriolabs
+  revision: '1'
+use: base-models/empiriolabs-tongyi-embedding-vision-plus@1
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: tongyi-embedding-vision-plus
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 1024
+  price:
+    input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/empiriolabs-tongyi-embedding-vision-plus@1
+    fields:
+    - input_tokens
+    estimate: true

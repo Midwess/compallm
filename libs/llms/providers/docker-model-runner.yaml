@@ -1,0 +1,18 @@
+# Docker Model Runner (`docker_model_runner`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: docker_model_runner
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3417131828348459841'
+  name: docker-model-runner
+  namespace: docker-model-runner
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models: {}

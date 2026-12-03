@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8914121712410821736'
+  name: bedrock-us-stability-stable-image-style-guide-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us.stability.stable-image-style-guide-v1:0
+  price:
+    edited_images:
+      amount: '0.07'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-stability-stable-image-style-guide-v1-0@1.
+      estimate: true

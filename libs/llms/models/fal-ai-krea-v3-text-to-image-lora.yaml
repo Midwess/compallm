@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13268466272757718600'
+  name: fal-ai-krea-v3-text-to-image-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: krea/v3/text-to-image/lora
+  price:
+    output_images:
+      amount: '0.12'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://fal.ai/models/krea/v3/text-to-image/lora
+      note: Reference tariff from fal-ai/krea-v3-text-to-image-lora@1.

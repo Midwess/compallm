@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '611096083940669998'
+  name: tencent-hy4-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: tencent/hy4-flash
+  price:
+    cache_read_tokens:
+      amount: '0.003000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/models/fireworks/hy4-flash
+      note: Reference tariff from fireworks/accounts-fireworks-models-hy4-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.281000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/models/fireworks/hy4-flash
+      note: Reference tariff from fireworks/accounts-fireworks-models-hy4-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/models/fireworks/hy4-flash
+      note: Reference tariff from fireworks/accounts-fireworks-models-hy4-flash@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.00375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://fireworks.ai/models/fireworks/hy4-flash
+          note: Reference tariff from fireworks/accounts-fireworks-models-hy4-flash@1.
+          estimate: true
+        output_tokens:
+          amount: '0.35125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://fireworks.ai/models/fireworks/hy4-flash
+          note: Reference tariff from fireworks/accounts-fireworks-models-hy4-flash@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.0875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://fireworks.ai/models/fireworks/hy4-flash
+          note: Reference tariff from fireworks/accounts-fireworks-models-hy4-flash@1.
+          estimate: true

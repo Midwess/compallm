@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4324778906185913325'
+  name: morph-morph-dsv41flash-abliterated
+  namespace: base-models
+  revision: '1'
+set:
+  provider: morph/morph@1
+  model: morph-dsv41flash-abliterated
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.morphllm.com/pricing
+      note: Reference tariff from morph/morph-dsv41flash-abliterated@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.morphllm.com/pricing
+      note: Reference tariff from morph/morph-dsv41flash-abliterated@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.morphllm.com/pricing
+      note: Reference tariff from morph/morph-dsv41flash-abliterated@1.
+      estimate: true

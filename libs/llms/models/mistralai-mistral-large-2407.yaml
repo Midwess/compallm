@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10081993128221652539'
+  name: mistralai-mistral-large-2407
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: mistralai/mistral-large-2407
+  price:
+    cache_read_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-large-2407@1.
+    output_tokens:
+      amount: '6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-large-2407@1.
+    uncached_input_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-large-2407@1.

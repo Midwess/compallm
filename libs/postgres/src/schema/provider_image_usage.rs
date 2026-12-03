@@ -28,8 +28,8 @@ pub struct Model {
 pub enum Relation {
     #[sea_orm(
         belongs_to = "super::model_router::Entity",
-        from = "(Column::OrganizationId, Column::ProviderModelId, Column::ModelRouterId)",
-        to = "(super::model_router::Column::Id, super::model_router::Column::OrganizationId, super::model_router::Column::ProviderModelId, super::model_router::Column::Id, super::model_router::Column::OrganizationId, super::model_router::Column::ProviderModelId, super::model_router::Column::Id, super::model_router::Column::OrganizationId, super::model_router::Column::ProviderModelId)",
+        from = "(Column::OrganizationId, Column::ProviderId, Column::ProviderModelId, Column::ModelRouterId)",
+        to = "(super::model_router::Column::OrganizationId, super::model_router::Column::IntegratedProviderId, super::model_router::Column::TargetId, super::model_router::Column::Id)",
         on_update = "NoAction",
         on_delete = "Restrict"
     )]
@@ -42,22 +42,6 @@ pub enum Relation {
         on_delete = "Cascade"
     )]
     ModelUsage,
-    #[sea_orm(
-        belongs_to = "super::provider_models::Entity",
-        from = "(Column::OrganizationId, Column::ProviderId, Column::ProviderModelId)",
-        to = "(super::provider_models::Column::Id, super::provider_models::Column::OrganizationId, super::provider_models::Column::ProviderId, super::provider_models::Column::Id, super::provider_models::Column::OrganizationId, super::provider_models::Column::ProviderId, super::provider_models::Column::Id, super::provider_models::Column::OrganizationId, super::provider_models::Column::ProviderId)",
-        on_update = "NoAction",
-        on_delete = "Restrict"
-    )]
-    ProviderModels,
-    #[sea_orm(
-        belongs_to = "super::providers::Entity",
-        from = "(Column::OrganizationId, Column::ProviderId)",
-        to = "(super::providers::Column::Id, super::providers::Column::OrganizationId, super::providers::Column::Id, super::providers::Column::OrganizationId)",
-        on_update = "NoAction",
-        on_delete = "Restrict"
-    )]
-    Providers,
 }
 
 impl Related<super::model_router::Entity> for Entity {
@@ -69,18 +53,6 @@ impl Related<super::model_router::Entity> for Entity {
 impl Related<super::model_usage::Entity> for Entity {
     fn to() -> RelationDef {
         Relation::ModelUsage.def()
-    }
-}
-
-impl Related<super::provider_models::Entity> for Entity {
-    fn to() -> RelationDef {
-        Relation::ProviderModels.def()
-    }
-}
-
-impl Related<super::providers::Entity> for Entity {
-    fn to() -> RelationDef {
-        Relation::Providers.def()
     }
 }
 

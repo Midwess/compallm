@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14465502538864036800'
+  namespace: base-models
+  name: qwen-qwq-32b-preview
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: Qwen/QwQ-32B-Preview
+  price:
+    uncached_input_tokens:
+      amount: '0.16'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QwQ-32B-Preview
+      note: AIHubMix public API reference rate for Qwen/QwQ-32B-Preview.
+    output_tokens:
+      amount: '0.16'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QwQ-32B-Preview
+      note: AIHubMix public API reference rate for Qwen/QwQ-32B-Preview.

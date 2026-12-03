@@ -1,0 +1,44 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17132472573333519434'
+  name: openrouter-openai-gpt-5-4-nano-batch
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: openai/gpt-5.4-nano:batch
+  price: unknown
+rules:
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.01'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-4-nano-batch@1.
+        output_tokens:
+          amount: '0.625'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-4-nano-batch@1.
+        uncached_input_tokens:
+          amount: '0.1'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-4-nano-batch@1.

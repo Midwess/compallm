@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11150756519437141816'
+  name: gradium-gradium-tts-202602
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gradium/gradium@1
+  model: gradium-tts-202602
+  price:
+    input_characters:
+      amount: '0.00007'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://gradium.ai/pricing
+      note: Reference tariff from gradium/gradium-tts-202602@1.
+      estimate: true

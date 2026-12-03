@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8640418029985851405'
+  name: aws-polly-long-form
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aws-polly/aws-polly@1
+  model: long-form
+  price:
+    input_characters:
+      amount: '0.0001'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://aws.amazon.com/polly/pricing/
+      note: Reference tariff from aws-polly/long-form@1.
+      estimate: true

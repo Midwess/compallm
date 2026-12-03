@@ -11,8 +11,8 @@ impl TryFrom<&Provider> for Resource {
     fn try_from(provider: &Provider) -> Result<Self, Self::Error> {
         Self::new(
             EntityType::Provider,
-            provider.organization_id,
-            provider.id,
+            provider.organization_id(),
+            provider.id(),
             HashMap::new(),
             HashSet::new(),
         )
@@ -24,15 +24,15 @@ impl TryFrom<&ProviderModel> for Resource {
     fn try_from(model: &ProviderModel) -> Result<Self, Self::Error> {
         let provider = Self::new(
             EntityType::Provider,
-            model.organization_id,
-            model.provider_id,
+            model.organization_id(),
+            model.provider_id(),
             HashMap::new(),
             HashSet::new(),
         )?;
         let mut resource = Self::new(
             EntityType::ProviderModel,
-            model.organization_id,
-            model.id,
+            model.organization_id(),
+            model.id(),
             HashMap::from([
                 (
                     "enabled".into(),

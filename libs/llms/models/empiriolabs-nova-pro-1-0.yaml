@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8286273413976783695'
+  name: empiriolabs-nova-pro-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-pro-1-0
+  price:
+    output_tokens:
+      amount: '9.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-pro-1-0
+      note: Reference tariff from empiriolabs/nova-pro-1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-pro-1-0
+      note: Reference tariff from empiriolabs/nova-pro-1-0@1.
+      estimate: true

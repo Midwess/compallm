@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8959571707011361240'
+  name: inference-net-schematron-v2-small
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: inference-net/schematron-v2-small
+  price:
+    cache_read_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/inference-net-schematron-v2-small@1.
+    output_tokens:
+      amount: '0.23'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/inference-net-schematron-v2-small@1.
+    uncached_input_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/inference-net-schematron-v2-small@1.

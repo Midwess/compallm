@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12929629136257526559'
+  name: black-forest-labs-flux-2-klein-9b-base-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: black-forest-labs/flux-2-klein-9b-base-lora
+  price:
+    input_megapixels:
+      amount: '0.011'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-klein-9b-base-lora
+      note: Reference tariff from replicate/black-forest-labs-flux-2-klein-9b-base-lora@1.
+      estimate: true
+    output_megapixels:
+      amount: '0.021'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-klein-9b-base-lora
+      note: Reference tariff from replicate/black-forest-labs-flux-2-klein-9b-base-lora@1.
+      estimate: true

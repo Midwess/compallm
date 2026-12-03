@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '238718383281857352'
+  name: runwayml-eleven-v4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: eleven_v4
+  price:
+    input_characters:
+      amount: '0.00005'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/eleven-v4@1.
+      estimate: true

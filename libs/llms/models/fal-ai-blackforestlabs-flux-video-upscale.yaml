@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1120275232189203381'
+  name: fal-ai-blackforestlabs-flux-video-upscale
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: blackforestlabs/flux-video-upscale
+  price:
+    output_duration_ms:
+      amount: '0.474'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/blackforestlabs/flux-video-upscale
+      note: Reference tariff from fal-ai/blackforestlabs-flux-video-upscale@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.12'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-video-upscale
+          note: Reference tariff from fal-ai/blackforestlabs-flux-video-upscale@1.
+          estimate: true
+  output-cost-per-second-2k:
+    when: request.video.resolution == "2k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.21'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-video-upscale
+          note: Reference tariff from fal-ai/blackforestlabs-flux-video-upscale@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.474'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-video-upscale
+          note: Reference tariff from fal-ai/blackforestlabs-flux-video-upscale@1.
+          estimate: true

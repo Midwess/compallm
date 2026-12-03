@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1411699469296804288'
+  name: bytedance-dreamina-3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: bytedance/dreamina-3.1
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/bytedance/dreamina-3.1
+      note: Reference tariff from replicate/bytedance-dreamina-3-1@1.
+      estimate: true

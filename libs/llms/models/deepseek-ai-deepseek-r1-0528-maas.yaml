@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12722053352635132982'
+  name: deepseek-ai-deepseek-r1-0528-maas
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: deepseek-ai/deepseek-r1-0528-maas
+  price:
+    output_tokens:
+      amount: '5.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deepseek-ai-deepseek-r1-0528-maas@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.35000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deepseek-ai-deepseek-r1-0528-maas@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '2.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/deepseek-ai-deepseek-r1-0528-maas@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.675000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/deepseek-ai-deepseek-r1-0528-maas@1.
+          estimate: true

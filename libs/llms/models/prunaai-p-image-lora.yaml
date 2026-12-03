@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17966737604653152147'
+  name: prunaai-p-image-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: prunaai/p-image-lora
+  price:
+    output_images:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/prunaai/p-image-lora
+      note: Reference tariff from replicate/prunaai-p-image-lora@1.
+      estimate: true

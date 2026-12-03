@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4855349285460288747'
+  name: watsonx-whisper-large-v3-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: watsonx/watsonx@1
+  model: whisper-large-v3-turbo
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      note: Reference tariff from watsonx/whisper-large-v3-turbo@1.
+      estimate: true

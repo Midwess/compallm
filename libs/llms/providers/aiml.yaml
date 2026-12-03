@@ -1,0 +1,456 @@
+# AI/ML API (`aiml`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: aiml
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '6033756455757502577'
+  name: aiml
+  namespace: aiml
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.aimlapi.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    dall-e-2: aiml/dall-e-2@1
+    dall-e-3: aiml/dall-e-3@1
+    flux-dev: aiml/flux-dev@1
+    flux-kontext-max-text-to-image: aiml/flux-kontext-max-text-to-image@1
+    flux-kontext-pro-text-to-image: aiml/flux-kontext-pro-text-to-image@1
+    flux-pro: aiml/flux-pro@1
+    flux-pro-v1-1: aiml/flux-pro-v1-1@1
+    flux-pro-v1-1-ultra: aiml/flux-pro-v1-1-ultra@1
+    flux-realism: aiml/flux-realism@1
+    flux-schnell: aiml/flux-schnell@1
+    google-imagen-4-0-ultra-generate-001: aiml/google-imagen-4-0-ultra-generate-001@1
+    google-nano-banana-pro: aiml/google-nano-banana-pro@1
+    openai-gpt-image-2: aiml/openai-gpt-image-2@1
+---
+# Registry: aiml/dall-e-2
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5477544589009679478'
+  name: dall-e-2
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-dall-e-2@1
+set:
+  provider: aiml/aiml@1
+  model: dall-e-2
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.026'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-dall-e-2@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/dall-e-3
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4201750264590378595'
+  name: dall-e-3
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-dall-e-3@1
+set:
+  provider: aiml/aiml@1
+  model: dall-e-3
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.052'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-dall-e-3@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux/dev
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2011521280486218173'
+  name: flux-dev
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-dev@1
+set:
+  provider: aiml/aiml@1
+  model: flux/dev
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.033'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-dev@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux/kontext-max/text-to-image
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10286612065434380633'
+  name: flux-kontext-max-text-to-image
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-kontext-max-text-to-image@1
+set:
+  provider: aiml/aiml@1
+  model: flux/kontext-max/text-to-image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.104'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-kontext-max-text-to-image@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux/kontext-pro/text-to-image
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17398095491637031575'
+  name: flux-kontext-pro-text-to-image
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-kontext-pro-text-to-image@1
+set:
+  provider: aiml/aiml@1
+  model: flux/kontext-pro/text-to-image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.052'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-kontext-pro-text-to-image@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux-pro
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11477728821223577032'
+  name: flux-pro
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-pro@1
+set:
+  provider: aiml/aiml@1
+  model: flux-pro
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.065'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux-pro/v1.1
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '996403040079166266'
+  name: flux-pro-v1-1
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-pro-v1-1@1
+set:
+  provider: aiml/aiml@1
+  model: flux-pro/v1.1
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.052'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-pro-v1-1@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux-pro/v1.1-ultra
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17177492165085428181'
+  name: flux-pro-v1-1-ultra
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-pro-v1-1-ultra@1
+set:
+  provider: aiml/aiml@1
+  model: flux-pro/v1.1-ultra
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.063'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-pro-v1-1-ultra@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux-realism
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8466709028684366791'
+  name: flux-realism
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-realism@1
+set:
+  provider: aiml/aiml@1
+  model: flux-realism
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.046'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-realism@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/flux/schnell
+# Provider source: https://docs.aimlapi.com/
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3910260172415086281'
+  name: flux-schnell
+  namespace: aiml
+  revision: '1'
+use: base-models/aiml-flux-schnell@1
+set:
+  provider: aiml/aiml@1
+  model: flux/schnell
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/aiml-flux-schnell@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/google/imagen-4.0-ultra-generate-001
+# Provider source: https://docs.aimlapi.com/api-references/image-models/google/imagen-4-ultra-generate
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4051216863765989986'
+  name: google-imagen-4-0-ultra-generate-001
+  namespace: aiml
+  revision: '1'
+use: base-models/google-imagen-4-0-ultra-generate-001@1
+set:
+  provider: aiml/aiml@1
+  model: google/imagen-4.0-ultra-generate-001
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.078'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/google-imagen-4-0-ultra-generate-001@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/google/nano-banana-pro
+# Provider source: https://docs.aimlapi.com/api-references/image-models/google/gemini-3-pro-image-preview
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14144410796144447959'
+  name: google-nano-banana-pro
+  namespace: aiml
+  revision: '1'
+use: base-models/google-nano-banana-pro@1
+set:
+  provider: aiml/aiml@1
+  model: google/nano-banana-pro
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.195'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/google-nano-banana-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: aiml/openai/gpt-image-2
+# Provider source: https://docs.aimlapi.com/api-references/image-models/openai/gpt-image-2
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15308539644322613867'
+  name: openai-gpt-image-2
+  namespace: aiml
+  revision: '1'
+use: base-models/openai-gpt-image-2@1
+set:
+  provider: aiml/aiml@1
+  model: openai/gpt-image-2
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.054'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/openai-gpt-image-2@1
+    fields:
+    - cache_read_image_tokens
+    - cache_read_tokens
+    - input_image_tokens
+    - output_image_tokens
+    - uncached_input_tokens
+    estimate: true

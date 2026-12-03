@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12048718708963671836'
+  name: coralbricks-glm-5-3-fp4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: coralbricks/coralbricks@1
+  model: glm-5.3-fp4
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.coralbricks.ai/pricing
+      note: Reference tariff from coralbricks/glm-5-3-fp4@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '1.68000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.coralbricks.ai/pricing
+      note: Reference tariff from coralbricks/glm-5-3-fp4@1.
+      estimate: true
+    output_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.coralbricks.ai/pricing
+      note: Reference tariff from coralbricks/glm-5-3-fp4@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.coralbricks.ai/pricing
+      note: Reference tariff from coralbricks/glm-5-3-fp4@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5778770786614165177'
+  name: zerogpu-lfm2-5-1-2b-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zerogpu/zerogpu@1
+  model: LFM2.5-1.2B-Thinking
+  price:
+    output_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/lfm2-5-1-2b-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/lfm2-5-1-2b-thinking@1.
+      estimate: true

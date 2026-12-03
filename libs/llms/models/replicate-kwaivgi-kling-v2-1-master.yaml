@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14149481574213325847'
+  name: replicate-kwaivgi-kling-v2-1-master
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: kwaivgi/kling-v2.1-master
+  price:
+    output_duration_ms:
+      amount: '0.28'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/kwaivgi/kling-v2.1-master
+      note: Reference tariff from replicate/kwaivgi-kling-v2-1-master@1.
+      estimate: true

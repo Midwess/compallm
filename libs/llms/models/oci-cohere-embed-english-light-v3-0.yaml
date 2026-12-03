@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17390128911251644686'
+  name: oci-cohere-embed-english-light-v3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: cohere.embed-english-light-v3.0
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/cohere-embed-english-light-v3-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/cohere-embed-english-light-v3-0@1.
+      estimate: true

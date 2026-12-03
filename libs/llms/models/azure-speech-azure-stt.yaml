@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5570005211598376059'
+  name: azure-speech-azure-stt
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: speech/azure-stt
+  price:
+    input_duration_ms:
+      amount: '0.0002777778'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/
+      note: Reference tariff from azure/speech-azure-stt@1.
+      estimate: true

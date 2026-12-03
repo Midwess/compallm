@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16711442015978750348'
+  name: aiml-flux-realism
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: flux-realism
+  price:
+    output_images:
+      amount: '0.046'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aimlapi.com/
+      note: Reference tariff from aiml/flux-realism@1.
+      estimate: true

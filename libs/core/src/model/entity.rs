@@ -1,66 +1,130 @@
-use crate::provider::capability::*;
-use hero::distributed_id::{generator::DistributedIdError, try_gen_id};
-use std::sync::LazyLock;
+use std::{num::NonZeroU64, sync::LazyLock};
 
 use cedar_policy::SchemaFragment;
+use hero::distributed_id::{generator::DistributedIdError, try_gen_id};
+use rust_decimal::Decimal;
 
-use crate::authorization::{
-    SystemPolicy,
-    policy::{EntityType, Policy},
+use crate::{
+    authorization::{
+        SystemPolicy,
+        policy::{EntityType, Policy},
+    },
+    catalog::{
+        Capability, EstimatedCostPolicy, RetryAfterResponseStarted, RetryError, SelectionStrategy,
+        UnknownCostPolicy,
+    },
 };
 
-use crate::provider::{Capability, ModelLimits, ServiceKind};
-
-/// An organization-owned logical model and its organization-facing prices.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Model {
-    pub id: u64,
-    pub organization_id: u64,
+    organization_id: u64,
+    identity: Option<ModelRevision>,
+    configuration: ModelConfiguration,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ModelRevision {
+    pub resource_id: NonZeroU64,
+    pub row_id: NonZeroU64,
+    pub revision: NonZeroU64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ModelConfiguration {
     pub name: String,
-    pub service_kind: ServiceKind,
     pub enabled: bool,
-    pub text: TextCapabilities,
-    pub vision: CapabilitySupport<VisionCapability>,
-    pub pdf: CapabilitySupport<PdfCapability>,
-    pub audio: AudioCapabilities,
-    pub video: CapabilitySupport<VideoCapability>,
-    pub image_generation: CapabilitySupport<ImageGenerationCapability>,
-    pub tools: ToolCapabilities,
-    pub structured_output: CapabilitySupport<StructuredOutputCapability>,
-    pub search: CapabilitySupport<SearchCapability>,
-    pub limits: ModelLimits,
-    pub billing: Option<crate::provider::ModelBilling>,
+    pub catalog_id: Option<u64>,
+    pub price_book_id: Option<u64>,
+    pub selection_strategy: Option<SelectionStrategy>,
+    pub required_capabilities: Vec<Capability>,
+    pub retry: RetryPolicy,
+    pub unknown_cost_policy: Option<UnknownCostPolicy>,
+    pub estimated_cost_policy: Option<EstimatedCostPolicy>,
+    pub targets: Vec<ModelTarget>,
+}
+
+impl ModelConfiguration {
+    pub fn new(name: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            enabled: true,
+            catalog_id: None,
+            price_book_id: None,
+            selection_strategy: None,
+            required_capabilities: Vec::new(),
+            retry: RetryPolicy::default(),
+            unknown_cost_policy: None,
+            estimated_cost_policy: None,
+            targets: Vec::new(),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct RetryPolicy {
+    pub errors: Vec<RetryError>,
+    pub max_attempts: Option<u32>,
+    pub retries_per_target: Option<u32>,
+    pub timeout_ms: Option<u32>,
+    pub after_response_started: Option<RetryAfterResponseStarted>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ModelTarget {
+    pub name: String,
+    pub provider_id: u64,
+    pub installed_model_id: u64,
+    pub installed: bool,
+    pub model_catalog_id: u64,
+    pub priority: Option<i32>,
+    pub weight: Option<Decimal>,
+    pub enabled: bool,
 }
 
 impl Model {
-    fn capability_fields(&self) -> CapabilityFields<'_> {
-        CapabilityFields {
-            text: &self.text,
-            vision: &self.vision,
-            pdf: &self.pdf,
-            audio: &self.audio,
-            video: &self.video,
-            image_generation: &self.image_generation,
-            tools: &self.tools,
-            structured_output: &self.structured_output,
-            search: &self.search,
+    pub fn new(organization_id: u64, configuration: ModelConfiguration) -> Self {
+        Self {
+            organization_id,
+            identity: None,
+            configuration,
         }
     }
-    pub fn validate_capabilities(&self) -> Result<(), validify::ValidationErrors> {
-        self.capability_fields().validate(self.billing.as_ref())
+
+    pub fn from_revision(
+        organization_id: u64,
+        identity: ModelRevision,
+        configuration: ModelConfiguration,
+    ) -> Self {
+        Self {
+            organization_id,
+            identity: Some(identity),
+            configuration,
+        }
     }
-    pub fn supported_capabilities(&self) -> Vec<Capability> {
-        self.capability_fields().supported()
+
+    pub fn organization_id(&self) -> u64 {
+        self.organization_id
     }
-    pub fn unknown_capabilities(&self) -> Vec<Capability> {
-        self.capability_fields().unknown()
+
+    pub fn revision(&self) -> Option<ModelRevision> {
+        self.identity
     }
-    pub fn unsupported_capabilities(&self) -> Vec<Capability> {
-        self.capability_fields().unsupported()
+
+    pub fn configuration(&self) -> &ModelConfiguration {
+        &self.configuration
     }
 
     pub async fn initialize_id(&mut self) -> Result<(), DistributedIdError> {
-        self.id = try_gen_id().await?;
+        let id = loop {
+            if let Some(id) = NonZeroU64::new(try_gen_id().await?) {
+                break id;
+            }
+        };
+        self.identity = Some(ModelRevision {
+            resource_id: id,
+            row_id: id,
+            revision: NonZeroU64::MIN,
+        });
         Ok(())
     }
 }

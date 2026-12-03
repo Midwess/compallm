@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11807362117010861881'
+  name: runwayml-happyhorse-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: happyhorse_1_0
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/happyhorse-1-0@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.3'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/happyhorse-1-0@1.
+          estimate: true

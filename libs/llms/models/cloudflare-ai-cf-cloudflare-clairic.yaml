@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3207728085341168594'
+  name: cloudflare-ai-cf-cloudflare-clairic
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clairic'
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/models/clairic/
+      note: Reference tariff from cloudflare-ai/cf-cloudflare-clairic@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/models/clairic/
+      note: Reference tariff from cloudflare-ai/cf-cloudflare-clairic@1.
+      estimate: true

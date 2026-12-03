@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12345976794051603176'
+  name: minimax-minimax-h3-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/minimax-h3-image
+  price:
+    input_image_tokens:
+      amount: '1.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+      note: Reference tariff from minimax/minimax-h3-image@1.
+      estimate: true
+    output_image_tokens:
+      amount: '3.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+      note: Reference tariff from minimax/minimax-h3-image@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+      note: Reference tariff from minimax/minimax-h3-image@1.
+      estimate: true

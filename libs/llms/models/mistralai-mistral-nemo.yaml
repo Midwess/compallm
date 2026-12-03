@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16259429903787877286'
+  name: mistralai-mistral-nemo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: mistralai/mistral-nemo
+  price:
+    output_tokens:
+      amount: '0.03'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-nemo@1.
+    uncached_input_tokens:
+      amount: '0.029'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-nemo@1.

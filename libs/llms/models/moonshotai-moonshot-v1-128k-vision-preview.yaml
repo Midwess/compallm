@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16662941442631920865'
+  name: moonshotai-moonshot-v1-128k-vision-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: moonshot/moonshot@1
+  model: moonshotai/moonshot-v1-128k-vision-preview
+  price:
+    output_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.moonshot.ai/docs/pricing
+      note: Reference tariff from moonshot/moonshot-v1-128k-vision-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.moonshot.ai/docs/pricing
+      note: Reference tariff from moonshot/moonshot-v1-128k-vision-preview@1.
+      estimate: true

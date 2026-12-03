@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4825181264784118865'
+  name: nvidia-cosmos3-super-reasoner
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: nvidia/cosmos3-super-reasoner
+  price:
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/models/catalog/image2text/nvidia%2FCosmos3-Super-Reasoner
+      note: Reference tariff from nebius/nvidia-cosmos3-super-reasoner@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/models/catalog/image2text/nvidia%2FCosmos3-Super-Reasoner
+      note: Reference tariff from nebius/nvidia-cosmos3-super-reasoner@1.
+      estimate: true

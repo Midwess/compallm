@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6522214144829835045'
+  name: runwayml-gemini-2-5-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_2.5_flash
+  price:
+    output_images:
+      amount: '0.05'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/gemini-2-5-flash@1.
+      estimate: true

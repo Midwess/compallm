@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '522174382960409475'
+  name: darkbloom-gemma-4-26b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: darkbloom/darkbloom@1
+  model: gemma-4-26b
+  price:
+    output_tokens:
+      amount: '0.165000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.darkbloom.dev/
+      note: Reference tariff from darkbloom/gemma-4-26b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.darkbloom.dev/
+      note: Reference tariff from darkbloom/gemma-4-26b@1.
+      estimate: true

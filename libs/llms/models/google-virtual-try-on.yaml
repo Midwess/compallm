@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9491249033574426878'
+  name: google-virtual-try-on
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: google/virtual-try-on
+  price:
+    output_images:
+      amount: '0.075'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/google/virtual-try-on
+      note: Reference tariff from fal-ai/google-virtual-try-on@1.
+      estimate: true

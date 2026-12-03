@@ -1,0 +1,74 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '860406530806302282'
+  name: bedrock-amazon-titan-text-lite-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.titan-text-lite-v1
+  price:
+    output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/amazon-titan-text-lite-v1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/amazon-titan-text-lite-v1@1.
+      estimate: true
+rules:
+  bedrock-us-gov-east-1-amazon-titan-text-lite-v1:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/amazon.titan-text-lite-v1
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/amazon.titan-text-lite-v1
+          estimate: true
+  bedrock-us-gov-west-1-amazon-titan-text-lite-v1:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.titan-text-lite-v1
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.titan-text-lite-v1
+          estimate: true

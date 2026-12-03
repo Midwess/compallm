@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6878138162928750222'
+  name: amazon-ergo-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon/ergo-1.0
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+      note: Reference tariff from bedrock/global-amazon-ergo-1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '1.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+      note: Reference tariff from bedrock/global-amazon-ergo-1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+      note: Reference tariff from bedrock/global-amazon-ergo-1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+      note: Reference tariff from bedrock/global-amazon-ergo-1-0@1.
+      estimate: true

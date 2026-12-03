@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16464073139556451162'
+  name: kyma-nemotron-3-5-super-vl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: nemotron-3.5-super-vl
+  price:
+    cache_read_tokens:
+      amount: '0.0135000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/nemotron-3-5-super-vl@1.
+      estimate: true
+    output_tokens:
+      amount: '0.4725000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/nemotron-3-5-super-vl@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.081000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/nemotron-3-5-super-vl@1.
+      estimate: true

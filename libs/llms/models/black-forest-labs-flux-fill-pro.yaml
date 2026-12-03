@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8247672800677222281'
+  name: black-forest-labs-flux-fill-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: black-forest-labs/flux-fill-pro
+  price:
+    output_images:
+      amount: '0.05'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-fill-pro
+      note: Reference tariff from replicate/black-forest-labs-flux-fill-pro@1.
+      estimate: true

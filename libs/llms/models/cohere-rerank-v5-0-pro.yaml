@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3423066026322703401'
+  name: cohere-rerank-v5-0-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/rerank-v5.0-pro
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/blog/rerank-5
+      note: Reference tariff from cohere/rerank-v5-0-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/blog/rerank-5
+      note: Reference tariff from cohere/rerank-v5-0-pro@1.
+      estimate: true

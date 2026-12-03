@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6647018711255556350'
+  name: deepseek-ai-deepseek-r1-0528-qwen3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: deepseek-ai/deepseek-r1-0528-qwen3-8b
+  price:
+    output_tokens:
+      amount: '0.09000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/deepseek-deepseek-r1-0528-qwen3-8b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/deepseek-deepseek-r1-0528-qwen3-8b@1.
+      estimate: true

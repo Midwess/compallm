@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9505814703308869453'
+  name: fal-ai-minimax-h3-max-turbo-text-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: minimax/h3-max-turbo/text-to-video
+  price:
+    output_duration_ms:
+      amount: '0.04'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/minimax/h3-max-turbo/text-to-video
+      note: Reference tariff from fal-ai/minimax-h3-max-turbo-text-to-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/minimax/h3-max-turbo/text-to-video
+          note: Reference tariff from fal-ai/minimax-h3-max-turbo-text-to-video@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.025'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/minimax/h3-max-turbo/text-to-video
+          note: Reference tariff from fal-ai/minimax-h3-max-turbo-text-to-video@1.
+          estimate: true
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.04'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/minimax/h3-max-turbo/text-to-video
+          note: Reference tariff from fal-ai/minimax-h3-max-turbo-text-to-video@1.
+          estimate: true

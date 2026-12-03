@@ -1,0 +1,6173 @@
+# GMI Cloud (`gmi`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: gmi
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13109659376417724228'
+  name: gmi
+  namespace: gmi
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.gmi-serving.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    anthropic-claude-opus-4: gmi/anthropic-claude-opus-4@1
+    anthropic-claude-opus-4-5: gmi/anthropic-claude-opus-4-5@1
+    anthropic-claude-sonnet-4: gmi/anthropic-claude-sonnet-4@1
+    anthropic-claude-sonnet-4-5: gmi/anthropic-claude-sonnet-4-5@1
+    deepseek-ai-deepseek-prover-v2-671b: gmi/deepseek-ai-deepseek-prover-v2-671b@1
+    deepseek-ai-deepseek-r1: gmi/deepseek-ai-deepseek-r1@1
+    deepseek-ai-deepseek-r1-0528: gmi/deepseek-ai-deepseek-r1-0528@1
+    deepseek-ai-deepseek-r1-distill-llama-70b: gmi/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    deepseek-ai-deepseek-r1-distill-llama-8b: gmi/deepseek-ai-deepseek-r1-distill-llama-8b@1
+    deepseek-ai-deepseek-r1-distill-qwen-14b: gmi/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+    deepseek-ai-deepseek-r1-distill-qwen-32b: gmi/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    deepseek-ai-deepseek-r1-distill-qwen-7b: gmi/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+    deepseek-ai-deepseek-v3-0324: gmi/deepseek-ai-deepseek-v3-0324@1
+    deepseek-ai-deepseek-v3-1: gmi/deepseek-ai-deepseek-v3-1@1
+    deepseek-ai-deepseek-v3-1-terminus: gmi/deepseek-ai-deepseek-v3-1-terminus@1
+    deepseek-ai-deepseek-v3-2: gmi/deepseek-ai-deepseek-v3-2@1
+    deepseek-ai-deepseek-v3-2-exp: gmi/deepseek-ai-deepseek-v3-2-exp@1
+    deepseek-ai-deepseek-v3-2-speciale: gmi/deepseek-ai-deepseek-v3-2-speciale@1
+    deepseek-ai-deepseek-v4-1-flash: gmi/deepseek-ai-deepseek-v4-1-flash@1
+    deepseek-ai-deepseek-v4-1-flash-1017: gmi/deepseek-ai-deepseek-v4-1-flash-1017@1
+    deepseek-ai-deepseek-v4-flash: gmi/deepseek-ai-deepseek-v4-flash@1
+    deepseek-ai-deepseek-v4-flash-0731: gmi/deepseek-ai-deepseek-v4-flash-0731@1
+    deepseek-ai-deepseek-v4-flash-vision-exp: gmi/deepseek-ai-deepseek-v4-flash-vision-exp@1
+    deepseek-ai-deepseek-v4-pro-0813: gmi/deepseek-ai-deepseek-v4-pro-0813@1
+    gmicloud-ripple-65b-preview: gmi/gmicloud-ripple-65b-preview@1
+    google-gemini-3-1-flash-lite-preview: gmi/google-gemini-3-1-flash-lite-preview@1
+    google-gemini-3-1-pro-preview: gmi/google-gemini-3-1-pro-preview@1
+    google-gemini-3-5-flash: gmi/google-gemini-3-5-flash@1
+    google-gemini-3-5-flash-lite: gmi/google-gemini-3-5-flash-lite@1
+    google-gemini-3-6-flash: gmi/google-gemini-3-6-flash@1
+    google-gemini-3-7-flash: gmi/google-gemini-3-7-flash@1
+    google-gemini-3-8-flash: gmi/google-gemini-3-8-flash@1
+    google-gemini-3-flash-preview: gmi/google-gemini-3-flash-preview@1
+    google-gemini-4-argon: gmi/google-gemini-4-argon@1
+    google-gemini-4-carbon: gmi/google-gemini-4-carbon@1
+    google-gemini-4-hydrogen: gmi/google-gemini-4-hydrogen@1
+    google-gemma-4-26b-a4b-it: gmi/google-gemma-4-26b-a4b-it@1
+    google-gemma-4-31b-it: gmi/google-gemma-4-31b-it@1
+    meta-llama-llama-3-3-70b-instruct: gmi/meta-llama-llama-3-3-70b-instruct@1
+    meta-llama-llama-4-maverick-17b-128e-instruct-fp8: gmi/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+    meta-llama-llama-4-scout-17b-16e-instruct: gmi/meta-llama-llama-4-scout-17b-16e-instruct@1
+    minimaxai-minimax-m2: gmi/minimaxai-minimax-m2@1
+    minimaxai-minimax-m2-1: gmi/minimaxai-minimax-m2-1@1
+    minimaxai-minimax-m2-5: gmi/minimaxai-minimax-m2-5@1
+    minimaxai-minimax-m2-7: gmi/minimaxai-minimax-m2-7@1
+    minimaxai-minimax-m3: gmi/minimaxai-minimax-m3@1
+    minimaxai-minimax-m3-1-flash: gmi/minimaxai-minimax-m3-1-flash@1
+    moonshotai-kimi-k2-5: gmi/moonshotai-kimi-k2-5@1
+    moonshotai-kimi-k2-6: gmi/moonshotai-kimi-k2-6@1
+    moonshotai-kimi-k2-7-code: gmi/moonshotai-kimi-k2-7-code@1
+    moonshotai-kimi-k2-7-code-highspeed: gmi/moonshotai-kimi-k2-7-code-highspeed@1
+    moonshotai-kimi-k2-instruct-0905: gmi/moonshotai-kimi-k2-instruct-0905@1
+    moonshotai-kimi-k2-thinking: gmi/moonshotai-kimi-k2-thinking@1
+    moonshotai-kimi-k3: gmi/moonshotai-kimi-k3@1
+    moonshotai-kimi-k3-1-pro: gmi/moonshotai-kimi-k3-1-pro@1
+    nvidia-nemotron-3-ultra-550b-a55b: gmi/nvidia-nemotron-3-ultra-550b-a55b@1
+    nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16: gmi/nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16@1
+    nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-bf16: gmi/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-bf16@1
+    openai-gpt-4o: gmi/openai-gpt-4o@1
+    openai-gpt-4o-mini: gmi/openai-gpt-4o-mini@1
+    openai-gpt-5: gmi/openai-gpt-5@1
+    openai-gpt-5-1: gmi/openai-gpt-5-1@1
+    openai-gpt-5-2: gmi/openai-gpt-5-2@1
+    openai-gpt-5-4: gmi/openai-gpt-5-4@1
+    openai-gpt-5-4-mini: gmi/openai-gpt-5-4-mini@1
+    openai-gpt-5-4-nano: gmi/openai-gpt-5-4-nano@1
+    openai-gpt-5-4-pro: gmi/openai-gpt-5-4-pro@1
+    openai-gpt-5-5: gmi/openai-gpt-5-5@1
+    openai-gpt-5-6-luna: gmi/openai-gpt-5-6-luna@1
+    openai-gpt-5-6-sol: gmi/openai-gpt-5-6-sol@1
+    openai-gpt-5-6-terra: gmi/openai-gpt-5-6-terra@1
+    openai-gpt-6-1-sol: gmi/openai-gpt-6-1-sol@1
+    openai-gpt-6-astra: gmi/openai-gpt-6-astra@1
+    openai-gpt-6-luna: gmi/openai-gpt-6-luna@1
+    openai-gpt-6-sol: gmi/openai-gpt-6-sol@1
+    openai-gpt-oss-120b: gmi/openai-gpt-oss-120b@1
+    openai-gpt-oss-20b: gmi/openai-gpt-oss-20b@1
+    qwen-qwen3-235b-a22b-fp8: gmi/qwen-qwen3-235b-a22b-fp8@1
+    qwen-qwen3-235b-a22b-instruct-2507-fp8: gmi/qwen-qwen3-235b-a22b-instruct-2507-fp8@1
+    qwen-qwen3-235b-a22b-thinking-2507-fp8: gmi/qwen-qwen3-235b-a22b-thinking-2507-fp8@1
+    qwen-qwen3-30b-a3b: gmi/qwen-qwen3-30b-a3b@1
+    qwen-qwen3-32b-fp8: gmi/qwen-qwen3-32b-fp8@1
+    qwen-qwen3-5-122b-a10b: gmi/qwen-qwen3-5-122b-a10b@1
+    qwen-qwen3-5-27b: gmi/qwen-qwen3-5-27b@1
+    qwen-qwen3-5-35b-a3b: gmi/qwen-qwen3-5-35b-a3b@1
+    qwen-qwen3-5-397b-a17b: gmi/qwen-qwen3-5-397b-a17b@1
+    qwen-qwen3-6-35b-a3b: gmi/qwen-qwen3-6-35b-a3b@1
+    qwen-qwen3-6-plus: gmi/qwen-qwen3-6-plus@1
+    qwen-qwen3-6-plus-2026-04-02: gmi/qwen-qwen3-6-plus-2026-04-02@1
+    qwen-qwen3-7-max: gmi/qwen-qwen3-7-max@1
+    qwen-qwen3-8-27b: gmi/qwen-qwen3-8-27b@1
+    qwen-qwen3-8-flash: gmi/qwen-qwen3-8-flash@1
+    qwen-qwen3-8-max: gmi/qwen-qwen3-8-max@1
+    qwen-qwen3-8-max-0902: gmi/qwen-qwen3-8-max-0902@1
+    qwen-qwen3-coder-480b-a35b-instruct-fp8: gmi/qwen-qwen3-coder-480b-a35b-instruct-fp8@1
+    qwen-qwen3-next-80b-a3b-instruct: gmi/qwen-qwen3-next-80b-a3b-instruct@1
+    qwen-qwen3-next-80b-a3b-thinking: gmi/qwen-qwen3-next-80b-a3b-thinking@1
+    qwen-qwen3-vl-235b-a22b-instruct-fp8: gmi/qwen-qwen3-vl-235b-a22b-instruct-fp8@1
+    stepfun-ai-step-3-7-flash: gmi/stepfun-ai-step-3-7-flash@1
+    stepfun-ai-step-5-preview: gmi/stepfun-ai-step-5-preview@1
+    tencent-hunyuanocr: gmi/tencent-hunyuanocr@1
+    tencent-hy3: gmi/tencent-hy3@1
+    tencent-hy3-preview: gmi/tencent-hy3-preview@1
+    tencent-hy4: gmi/tencent-hy4@1
+    tencent-hy4-flash: gmi/tencent-hy4-flash@1
+    tencent-hy4-preview: gmi/tencent-hy4-preview@1
+    x-ai-grok-4-5: gmi/x-ai-grok-4-5@1
+    xai-grok4-6: gmi/xai-grok4-6@1
+    xai-grok4-7: gmi/xai-grok4-7@1
+    xiaomimimo-mimo-v2-5: gmi/xiaomimimo-mimo-v2-5@1
+    xiaomimimo-mimo-v2-5-pro: gmi/xiaomimimo-mimo-v2-5-pro@1
+    xiaomimimo-mimo-v2-6-flash: gmi/xiaomimimo-mimo-v2-6-flash@1
+    xiaomimimo-mimo-v2-6-pro: gmi/xiaomimimo-mimo-v2-6-pro@1
+    zai-org-glm-4-5-air-fp8: gmi/zai-org-glm-4-5-air-fp8@1
+    zai-org-glm-4-5-fp8: gmi/zai-org-glm-4-5-fp8@1
+    zai-org-glm-4-6: gmi/zai-org-glm-4-6@1
+    zai-org-glm-4-7-flash: gmi/zai-org-glm-4-7-flash@1
+    zai-org-glm-4-7-fp8: gmi/zai-org-glm-4-7-fp8@1
+    zai-org-glm-5-1-fp8: gmi/zai-org-glm-5-1-fp8@1
+    zai-org-glm-5-2-fp8: gmi/zai-org-glm-5-2-fp8@1
+    zai-org-glm-5-3: gmi/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: gmi/zai-org-glm-5-3-flash@1
+    zai-org-glm-5-fp8: gmi/zai-org-glm-5-fp8@1
+---
+# Registry: gmi/anthropic/claude-opus-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2891704620775183351'
+  name: anthropic-claude-opus-4
+  namespace: gmi
+  revision: '1'
+use: base-models/anthropic-claude-opus-4@1
+set:
+  provider: gmi/gmi@1
+  model: anthropic/claude-opus-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '75.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/anthropic/claude-opus-4.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9946203174574406449'
+  name: anthropic-claude-opus-4-5
+  namespace: gmi
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: gmi/gmi@1
+  model: anthropic/claude-opus-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/anthropic/claude-sonnet-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9324185295712969197'
+  name: anthropic-claude-sonnet-4
+  namespace: gmi
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4@1
+set:
+  provider: gmi/gmi@1
+  model: anthropic/claude-sonnet-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/anthropic/claude-sonnet-4.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4480426588210766119'
+  name: anthropic-claude-sonnet-4-5
+  namespace: gmi
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: gmi/gmi@1
+  model: anthropic/claude-sonnet-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-Prover-V2-671B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16223498093926339200'
+  name: deepseek-ai-deepseek-prover-v2-671b
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-prover-v2-671b@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-Prover-V2-671B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-prover-v2-671b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16013777198677616607'
+  name: deepseek-ai-deepseek-r1
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1-0528
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13846231686401847001'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-0528@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1-0528
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.23000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.57000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-0528@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3882302001985367866'
+  name: deepseek-ai-deepseek-r1-distill-llama-70b
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4092975972323106336'
+  name: deepseek-ai-deepseek-r1-distill-llama-8b
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-8b@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+  operations:
+  - chat
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.39000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4986363507263348628'
+  name: deepseek-ai-deepseek-r1-distill-qwen-14b
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7681576788768081664'
+  name: deepseek-ai-deepseek-r1-distill-qwen-32b
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2531848386902544301'
+  name: deepseek-ai-deepseek-r1-distill-qwen-7b
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+  operations:
+  - chat
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V3-0324
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6641045299086777218'
+  name: deepseek-ai-deepseek-v3-0324
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-0324@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V3-0324
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 163840
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.88000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-0324@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V3.1
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13343224066975857528'
+  name: deepseek-ai-deepseek-v3-1
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-1@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 163840
+  price:
+    uncached_input_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V3.1-Terminus
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18133422290713703215'
+  name: deepseek-ai-deepseek-v3-1-terminus
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-1-terminus@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V3.1-Terminus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-1-terminus@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V3.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17275948166615129075'
+  name: deepseek-ai-deepseek-v3-2
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-2@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V3.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 163840
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V3.2-Exp
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7747953712209265430'
+  name: deepseek-ai-deepseek-v3-2-exp
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-2-exp@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V3.2-Exp
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 163840
+  price:
+    uncached_input_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.41000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-2-exp@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V3.2-Speciale
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6067870613356206622'
+  name: deepseek-ai-deepseek-v3-2-speciale
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-2-speciale@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V3.2-Speciale
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 163840
+  price:
+    uncached_input_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-2-speciale@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V4.1-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14282307899729224372'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.0036000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/deepseek-v4.1-flash-1017
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12498386710477438940'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/deepseek-v4.1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.0036000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V4-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10360391129934068442'
+  name: deepseek-ai-deepseek-v4-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V4-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.0182000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.091000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.182000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V4-Flash-0731
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6474750457943198604'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V4-Flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0091000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.286000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.858000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/deepseek-v4-flash-vision-exp
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7248733526799891658'
+  name: deepseek-ai-deepseek-v4-flash-vision-exp
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-vision-exp@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/deepseek-v4-flash-vision-exp
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.014000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.44000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-vision-exp@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/deepseek-ai/DeepSeek-V4-Pro-0813
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2065903163342335411'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: gmi
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: gmi/gmi@1
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.0352000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.056000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.168000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/gmicloud/Ripple-65B-Preview
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14403108400599863945'
+  name: gmicloud-ripple-65b-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/gmi-gmicloud-ripple-65b-preview@1
+set:
+  provider: gmi/gmi@1
+  model: gmicloud/Ripple-65B-Preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/gmi-gmicloud-ripple-65b-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.1-flash-lite-preview
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5054546542572638317'
+  name: google-gemini-3-1-flash-lite-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-1-flash-lite-preview@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.1-flash-lite-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-flash-lite-preview@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.1-pro-preview
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3838801304884613373'
+  name: google-gemini-3-1-pro-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-1-pro-preview@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.1-pro-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-pro-preview@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.5-flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10962368265976221180'
+  name: google-gemini-3-5-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-5-flash@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '9.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.5-flash-lite
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4452843408265939508'
+  name: google-gemini-3-5-flash-lite
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-5-flash-lite@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.5-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash-lite@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.6-flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12493646117413859961'
+  name: google-gemini-3-6-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-6-flash@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-6-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.7-flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7666212445735776117'
+  name: google-gemini-3-7-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3.8-flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2021142145176834247'
+  name: google-gemini-3-8-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-8-flash@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3.8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-3-flash-preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11859429747429041883'
+  name: google-gemini-3-flash-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-3-flash-preview@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-3-flash-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 65536}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-flash-preview@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-4-argon
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12653234437370123076'
+  name: google-gemini-4-argon
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-4-argon@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-4-argon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-argon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-4-carbon
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5463618958984079780'
+  name: google-gemini-4-carbon
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-4-carbon@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-4-carbon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-carbon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemini-4-hydrogen
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '943060060569936689'
+  name: google-gemini-4-hydrogen
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemini-4-hydrogen@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemini-4-hydrogen
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.875000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-hydrogen@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemma-4-26b-a4b-it
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7451382860908325310'
+  name: google-gemma-4-26b-a4b-it
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemma-4-26b-a4b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/google/gemma-4-31b-it
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10141494493436091305'
+  name: google-gemma-4-31b-it
+  namespace: gmi
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: gmi/gmi@1
+  model: google/gemma-4-31b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/meta-llama/Llama-3.3-70B-Instruct
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15529652489165023183'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: gmi
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: gmi/gmi@1
+  model: meta-llama/Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15791606326123349660'
+  name: meta-llama-llama-4-maverick-17b-128e-instruct-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/meta-llama/Llama-4-Scout-17B-16E-Instruct
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17660300257210784128'
+  name: meta-llama-llama-4-scout-17b-16e-instruct
+  namespace: gmi
+  revision: '1'
+use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+set:
+  provider: gmi/gmi@1
+  model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/MiniMaxAI/MiniMax-M2
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '984699061507142150'
+  name: minimaxai-minimax-m2
+  namespace: gmi
+  revision: '1'
+use: base-models/minimax-minimax-m2@1
+set:
+  provider: gmi/gmi@1
+  model: MiniMaxAI/MiniMax-M2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 196608
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/MiniMaxAI/MiniMax-M2.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11667915534930069555'
+  name: minimaxai-minimax-m2-1
+  namespace: gmi
+  revision: '1'
+use: base-models/minimax-minimax-m2-1@1
+set:
+  provider: gmi/gmi@1
+  model: MiniMaxAI/MiniMax-M2.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 196608
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/MiniMaxAI/MiniMax-M2.5
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2270876586999734200'
+  name: minimaxai-minimax-m2-5
+  namespace: gmi
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: gmi/gmi@1
+  model: MiniMaxAI/MiniMax-M2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 196608
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/MiniMaxAI/MiniMax-M2.7
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3041615220221722438'
+  name: minimaxai-minimax-m2-7
+  namespace: gmi
+  revision: '1'
+use: base-models/minimax-minimax-m2-7@1
+set:
+  provider: gmi/gmi@1
+  model: MiniMaxAI/MiniMax-M2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 196608
+  price:
+    cache_read_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.84000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/MiniMaxAI/MiniMax-M3
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1062321259365050187'
+  name: minimaxai-minimax-m3
+  namespace: gmi
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: gmi/gmi@1
+  model: MiniMaxAI/MiniMax-M3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.048000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/MiniMaxAI/MiniMax-M3.1-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14494465782043107341'
+  name: minimaxai-minimax-m3-1-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: gmi/gmi@1
+  model: MiniMaxAI/MiniMax-M3.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.01125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/Kimi-K2.5
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1858757337853261916'
+  name: moonshotai-kimi-k2-5
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-5@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/Kimi-K2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/Kimi-K2.6
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7970182983666509466'
+  name: moonshotai-kimi-k2-6
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/Kimi-K2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.144000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.855000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/kimi-k2.7-code
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4870085711851739986'
+  name: moonshotai-kimi-k2-7-code
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/kimi-k2.7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/kimi-k2.7-code-highspeed
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14010914669830196410'
+  name: moonshotai-kimi-k2-7-code-highspeed
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code-highspeed@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/kimi-k2.7-code-highspeed
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code-highspeed@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/Kimi-K2-Instruct-0905
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14873732083099599277'
+  name: moonshotai-kimi-k2-instruct-0905
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-instruct-0905@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/Kimi-K2-Instruct-0905
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.57000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-instruct-0905@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/Kimi-K2-Thinking
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6341504483200744934'
+  name: moonshotai-kimi-k2-thinking
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-thinking@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/Kimi-K2-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-thinking@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/kimi-k3
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8604901159803796316'
+  name: moonshotai-kimi-k3
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/moonshotai/kimi-k3.1-pro
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8759298749449622238'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: gmi
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: gmi/gmi@1
+  model: moonshotai/kimi-k3.1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/nvidia/nemotron-3-ultra-550b-a55b
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17494776076568413206'
+  name: nvidia-nemotron-3-ultra-550b-a55b
+  namespace: gmi
+  revision: '1'
+use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: gmi/gmi@1
+  model: nvidia/nemotron-3-ultra-550b-a55b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13663193434906397139'
+  name: nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16
+  namespace: gmi
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16@1
+set:
+  provider: gmi/gmi@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-lightning-30b-a3b-bf16@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9945791220793376426'
+  name: nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-bf16
+  namespace: gmi
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-bf16@1
+set:
+  provider: gmi/gmi@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-bf16@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-4o
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7788355760196753934'
+  name: openai-gpt-4o
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-4o@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-4o
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-4o-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17250489673120660111'
+  name: openai-gpt-4o-mini
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-4o-mini@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-4o-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1641694958912615415'
+  name: openai-gpt-5
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7422185365095929120'
+  name: openai-gpt-5-1
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-1@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3866069879733459754'
+  name: openai-gpt-5-2
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-2@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 409600
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.4
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9866582898493953883'
+  name: openai-gpt-5-4
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-4@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 409600
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.4-mini
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16321724772078064272'
+  name: openai-gpt-5-4-mini
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-4-mini@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.4-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 409600
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.4-nano
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9009480499128209906'
+  name: openai-gpt-5-4-nano
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.4-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 409600
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.4-pro
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14441737272879255875'
+  name: openai-gpt-5-4-pro
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-4-pro@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 409600
+  price:
+    uncached_input_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '180.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.5
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '390982777156806921'
+  name: openai-gpt-5-5
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.6-luna
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5687565134992531819'
+  name: openai-gpt-5-6-luna
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.6-sol
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1805741970545193222'
+  name: openai-gpt-5-6-sol
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.6-sol
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-5.6-terra
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10150634663260235529'
+  name: openai-gpt-5-6-terra
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-5.6-terra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-6.1-sol
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13037546650160844597'
+  name: openai-gpt-6-1-sol
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-6.1-sol
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-6-astra
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17530829538611157813'
+  name: openai-gpt-6-astra
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-6-astra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-6-luna
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6161045962396694630'
+  name: openai-gpt-6-luna
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-6-sol
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8252247536530445996'
+  name: openai-gpt-6-sol
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-6-sol@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-6-sol
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-oss-120b
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '537273121827759084'
+  name: openai-gpt-oss-120b
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/openai/gpt-oss-20b
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17380446561421873856'
+  name: openai-gpt-oss-20b
+  namespace: gmi
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: gmi/gmi@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-235B-A22B-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5871148516050814958'
+  name: qwen-qwen3-235b-a22b-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-235B-A22B-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-235B-A22B-Instruct-2507-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18134023067926026866'
+  name: qwen-qwen3-235b-a22b-instruct-2507-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-instruct-2507-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-235B-A22B-Instruct-2507-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.0175000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.0875000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-instruct-2507-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-235B-A22B-Thinking-2507-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15244450035442521338'
+  name: qwen-qwen3-235b-a22b-thinking-2507-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-thinking-2507-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-235B-A22B-Thinking-2507-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262141
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-thinking-2507-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-30B-A3B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2497585850145529050'
+  name: qwen-qwen3-30b-a3b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-30B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 40946
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-32B-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13960016023176138282'
+  name: qwen-qwen3-32b-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-32b-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-32B-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-32b-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.5-122B-A10B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9465485436940091683'
+  name: qwen-qwen3-5-122b-a10b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-5-122b-a10b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.5-122B-A10B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-122b-a10b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.5-27B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4549550329023605443'
+  name: qwen-qwen3-5-27b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-5-27b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.5-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.5-35B-A3B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4417750953817667830'
+  name: qwen-qwen3-5-35b-a3b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-5-35b-a3b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.5-35B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.5-397B-A17B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14269985588372460947'
+  name: qwen-qwen3-5-397b-a17b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.5-397B-A17B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.6-35B-A3B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4167338414046078597'
+  name: qwen-qwen3-6-35b-a3b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-6-35b-a3b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.6-35B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.248000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.485000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.6-Plus
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8670164352256036354'
+  name: qwen-qwen3-6-plus
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-6-plus@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.6-Plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-plus@1
+    fields:
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.6-Plus-2026-04-02
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11887088276362238460'
+  name: qwen-qwen3-6-plus-2026-04-02
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-6-plus-2026-04-02@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.6-Plus-2026-04-02
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-plus-2026-04-02@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.7-Max
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5804761139240505441'
+  name: qwen-qwen3-7-max
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-7-max@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.7-Max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-max@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.8-27B
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17355611450397147114'
+  name: qwen-qwen3-8-27b
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.8-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.8-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5956071364252707579'
+  name: qwen-qwen3-8-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.8-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.016000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.47000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.8-Max
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7907997181547522546'
+  name: qwen-qwen3-8-max
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-8-max@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.8-Max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3.8-Max-0902
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9283497466191126713'
+  name: qwen-qwen3-8-max-0902
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-8-max-0902@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3.8-Max-0902
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.206000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.951000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max-0902@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4706732959371070404'
+  name: qwen-qwen3-coder-480b-a35b-instruct-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-coder-480b-a35b-instruct-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262128
+  price:
+    cache_read_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-480b-a35b-instruct-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-Next-80B-A3B-Instruct
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9689836219920682995'
+  name: qwen-qwen3-next-80b-a3b-instruct
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-Next-80B-A3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-Next-80B-A3B-Thinking
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5588367773599080785'
+  name: qwen-qwen3-next-80b-a3b-thinking
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-Next-80B-A3B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/Qwen/Qwen3-VL-235B-A22B-Instruct-FP8
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15449267012589123088'
+  name: qwen-qwen3-vl-235b-a22b-instruct-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/qwen-qwen3-vl-235b-a22b-instruct-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: Qwen/Qwen3-VL-235B-A22B-Instruct-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 262144
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-235b-a22b-instruct-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/stepfun-ai/Step-3.7-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4880071934100503279'
+  name: stepfun-ai-step-3-7-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/stepfun-ai-step-3-7-flash@1
+set:
+  provider: gmi/gmi@1
+  model: stepfun-ai/Step-3.7-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/stepfun-ai/Step-5-Preview
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6763240477583530094'
+  name: stepfun-ai-step-5-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/stepfun-ai-step-5-preview@1
+set:
+  provider: gmi/gmi@1
+  model: stepfun-ai/Step-5-Preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-5-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/tencent/HunyuanOCR
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10232425803971398867'
+  name: tencent-hunyuanocr
+  namespace: gmi
+  revision: '1'
+use: base-models/tencent-hunyuanocr@1
+set:
+  provider: gmi/gmi@1
+  model: tencent/HunyuanOCR
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hunyuanocr@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/tencent/Hy3
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8254527624710133815'
+  name: tencent-hy3
+  namespace: gmi
+  revision: '1'
+use: base-models/tencent-hy3@1
+set:
+  provider: gmi/gmi@1
+  model: tencent/Hy3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.58000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/tencent/hy3-preview
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17120818188441078824'
+  name: tencent-hy3-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/tencent-hy3-preview@1
+set:
+  provider: gmi/gmi@1
+  model: tencent/hy3-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy3-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/tencent/hy4
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2142727791064657821'
+  name: tencent-hy4
+  namespace: gmi
+  revision: '1'
+use: base-models/tencent-hy4@1
+set:
+  provider: gmi/gmi@1
+  model: tencent/hy4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.021000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.417000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2505000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/tencent/hy4-flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9548300650648108006'
+  name: tencent-hy4-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/tencent-hy4-flash@1
+set:
+  provider: gmi/gmi@1
+  model: tencent/hy4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.003000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.281000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/tencent/hy4-preview
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1254163563432338153'
+  name: tencent-hy4-preview
+  namespace: gmi
+  revision: '1'
+use: base-models/tencent-hy4-preview@1
+set:
+  provider: gmi/gmi@1
+  model: tencent/hy4-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.834000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.501000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy4-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/x-ai/grok-4.5
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8038921205726477632'
+  name: x-ai-grok-4-5
+  namespace: gmi
+  revision: '1'
+use: base-models/xai-grok-4-5@1
+set:
+  provider: gmi/gmi@1
+  model: x-ai/grok-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 2000000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-5@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/xai/grok4.6
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12636375739036413074'
+  name: xai-grok4-6
+  namespace: gmi
+  revision: '1'
+use: base-models/xai-grok4-6@1
+set:
+  provider: gmi/gmi@1
+  model: xai/grok4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 2000000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok4-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/xai/grok4.7
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16323005875747066456'
+  name: xai-grok4-7
+  namespace: gmi
+  revision: '1'
+use: base-models/xai-grok4-7@1
+set:
+  provider: gmi/gmi@1
+  model: xai/grok4.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok4-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/XiaomiMiMo/MiMo-V2.5
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '224043871849364474'
+  name: xiaomimimo-mimo-v2-5
+  namespace: gmi
+  revision: '1'
+use: base-models/xiaomimimo-mimo-v2-5@1
+set:
+  provider: gmi/gmi@1
+  model: XiaomiMiMo/MiMo-V2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.00238000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.119000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.238000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomimimo-mimo-v2-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/XiaomiMiMo/MiMo-V2.5-Pro
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2286658213493159179'
+  name: xiaomimimo-mimo-v2-5-pro
+  namespace: gmi
+  revision: '1'
+use: base-models/xiaomimimo-mimo-v2-5-pro@1
+set:
+  provider: gmi/gmi@1
+  model: XiaomiMiMo/MiMo-V2.5-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.00252000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3045000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.609000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomimimo-mimo-v2-5-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/XiaomiMiMo/MiMo-V2.6-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16548717042876470979'
+  name: xiaomimimo-mimo-v2-6-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/xiaomimimo-mimo-v2-6-flash@1
+set:
+  provider: gmi/gmi@1
+  model: XiaomiMiMo/MiMo-V2.6-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.00224000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.112000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.224000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomimimo-mimo-v2-6-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/XiaomiMiMo/MiMo-V2.6-Pro
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '705003849301555936'
+  name: xiaomimimo-mimo-v2-6-pro
+  namespace: gmi
+  revision: '1'
+use: base-models/xiaomimimo-mimo-v2-6-pro@1
+set:
+  provider: gmi/gmi@1
+  model: XiaomiMiMo/MiMo-V2.6-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1050000
+  price:
+    cache_read_tokens:
+      amount: '0.00288000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.348000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.696000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xiaomimimo-mimo-v2-6-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-4.5-Air-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15858232948095667119'
+  name: zai-org-glm-4-5-air-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-4-5-air-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-4.5-Air-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131076
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5-air-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-4.5-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17852658726238473840'
+  name: zai-org-glm-4-5-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-4-5-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-4.5-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-4.6
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7751527006218590009'
+  name: zai-org-glm-4-6
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-4-6@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 204800
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-4.7-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14363380139089755411'
+  name: zai-org-glm-4-7-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-4-7-flash@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-4.7-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 202752
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-4.7-FP8
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17093884268465668616'
+  name: zai-org-glm-4-7-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-4-7-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-4.7-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 202752
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-5.1-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13504258526750627001'
+  name: zai-org-glm-5-1-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-5-1-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-5.1-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 202752
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-1-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-5.2-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11940521197378963163'
+  name: zai-org-glm-5-2-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-5-2-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-5.2-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-5.3
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7496234110466541308'
+  name: zai-org-glm-5-3
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-5.3-Flash
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1949724704730151160'
+  name: zai-org-glm-5-3-flash
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gmi/zai-org/GLM-5-FP8
+# Provider source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3649041663470148099'
+  name: zai-org-glm-5-fp8
+  namespace: gmi
+  revision: '1'
+use: base-models/zai-glm-5-fp8@1
+set:
+  provider: gmi/gmi@1
+  model: zai-org/GLM-5-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 202752
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.92000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1652285119868918468'
+  name: qwen-qwen3-vl-32b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3-vl-32b-instruct
+  price:
+    output_tokens:
+      amount: '0.64000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-vl-32b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.16000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-vl-32b-instruct@1.
+      estimate: true

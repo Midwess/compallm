@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13103685509947949673'
+  name: openrouter-upstage-solar-pro-4-contributor
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: upstage/solar-pro-4-contributor
+  price:
+    cache_read_tokens:
+      amount: '0.018'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/upstage-solar-pro-4-contributor@1.
+    output_tokens:
+      amount: '0.36'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/upstage-solar-pro-4-contributor@1.
+    uncached_input_tokens:
+      amount: '0.09'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/upstage-solar-pro-4-contributor@1.

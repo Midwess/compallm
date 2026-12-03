@@ -1,0 +1,16 @@
+# Maritalk (`maritalk`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: maritalk
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10145309367741719392'
+  name: maritalk
+  namespace: maritalk
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

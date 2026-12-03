@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3827101647085775718'
+  name: black-forest-labs-flux-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: black-forest-labs/flux-pro
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.05'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://bfl.ai/pricing
+      note: Reference tariff from black-forest-labs/flux-pro@1.
+      estimate: true

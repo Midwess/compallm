@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9460396248127632719'
+  name: kyma-glm-5-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: glm-5.2
+  price:
+    cache_read_tokens:
+      amount: '0.29835000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/glm-5-2@1.
+      estimate: true
+    output_tokens:
+      amount: '3.083000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/glm-5-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.9029000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/glm-5-2@1.
+      estimate: true

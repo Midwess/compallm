@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7297067930806965878'
+  name: refuseless-deepseek-v4-1-flash-abliterated
+  namespace: base-models
+  revision: '1'
+set:
+  provider: refuseless/refuseless@1
+  model: deepseek-v4.1-flash-abliterated
+  price:
+    cache_read_tokens:
+      amount: '0.035000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://refuseless.com/pricing
+      note: Reference tariff from refuseless/deepseek-v4-1-flash-abliterated@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://refuseless.com/pricing
+      note: Reference tariff from refuseless/deepseek-v4-1-flash-abliterated@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://refuseless.com/pricing
+      note: Reference tariff from refuseless/deepseek-v4-1-flash-abliterated@1.
+      estimate: true

@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3172867011522170860'
+  name: snowflake-claude-3-7-sonnet
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: claude-3-7-sonnet
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/claude-3-7-sonnet@1.
+      estimate: true
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/claude-3-7-sonnet@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/claude-3-7-sonnet@1.
+      estimate: true

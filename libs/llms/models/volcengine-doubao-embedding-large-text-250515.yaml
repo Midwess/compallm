@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6434382422769478925'
+  name: volcengine-doubao-embedding-large-text-250515
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-embedding-large-text-250515
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from volcengine/doubao-embedding-large-text-250515@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from volcengine/doubao-embedding-large-text-250515@1.
+      estimate: true

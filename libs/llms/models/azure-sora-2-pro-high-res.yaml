@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14501846916618508245'
+  name: azure-sora-2-pro-high-res
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: sora-2-pro-high-res
+  price:
+    output_duration_ms:
+      amount: '0.5'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://ai.azure.com/catalog/models/sora-2-pro
+      note: Reference tariff from azure/sora-2-pro-high-res@1.
+      estimate: true

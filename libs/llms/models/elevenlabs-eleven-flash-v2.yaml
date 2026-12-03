@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18438444574976764167'
+  name: elevenlabs-eleven-flash-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: elevenlabs/elevenlabs@1
+  model: elevenlabs/eleven_flash_v2
+  price:
+    input_characters:
+      amount: '0.00004'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://elevenlabs.io/pricing/api
+      note: Reference tariff from elevenlabs/eleven-flash-v2@1.
+      estimate: true

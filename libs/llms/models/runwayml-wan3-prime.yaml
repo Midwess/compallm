@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3009475691943865526'
+  name: runwayml-wan3-prime
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: wan3_prime
+  price:
+    output_duration_ms:
+      amount: '0.14'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/wan3-prime@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.28'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/wan3-prime@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.068'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/wan3-prime@1.
+          estimate: true

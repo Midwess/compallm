@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '590214878422329353'
+  name: assemblyai-universal-3-5-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: assemblyai/assemblyai@1
+  model: universal-3-5-pro
+  price:
+    input_duration_ms:
+      amount: '0.00005833'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.assemblyai.com/pricing
+      note: Reference tariff from assemblyai/universal-3-5-pro@1.
+      estimate: true

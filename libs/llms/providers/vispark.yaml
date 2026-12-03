@@ -1,0 +1,226 @@
+# Vispark (`vispark`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: vispark
+# Provider documentation: https://lab.vispark.in/#vision
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3133550899272905349'
+  name: vispark
+  namespace: vispark
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.lab.vispark.in/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    vision-large: vispark/vision-large@1
+    vision-medium: vispark/vision-medium@1
+    vision-small: vispark/vision-small@1
+---
+# Registry: vispark/vision-large
+# Provider source: https://api.lab.vispark.in/v1/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '552095286780829716'
+  name: vision-large
+  namespace: vispark
+  revision: '1'
+use: base-models/vispark-vision-large@1
+set:
+  provider: vispark/vispark@1
+  model: vision-large
+  operations:
+  - chat
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    audio: {}
+    video: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '7.37000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '22.11000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/vispark-vision-large@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: vispark/vision-medium
+# Provider source: https://api.lab.vispark.in/v1/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5003123596584174515'
+  name: vision-medium
+  namespace: vispark
+  revision: '1'
+use: base-models/vispark-vision-medium@1
+set:
+  provider: vispark/vispark@1
+  model: vision-medium
+  operations:
+  - chat
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    audio: {}
+    video: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/vispark-vision-medium@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: vispark/vision-small
+# Provider source: https://api.lab.vispark.in/v1/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6275214048293808428'
+  name: vision-small
+  namespace: vispark
+  revision: '1'
+use: base-models/vispark-vision-small@1
+set:
+  provider: vispark/vispark@1
+  model: vision-small
+  operations:
+  - chat
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    audio: {}
+    video: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/vispark-vision-small@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

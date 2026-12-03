@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4095602012225859520'
+  name: qwen-qwen3-6-27b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiand/aiand@1
+  model: qwen/qwen3.6-27b
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/qwen-qwen3-6-27b@1.
+      estimate: true
+    output_tokens:
+      amount: '3.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/qwen-qwen3-6-27b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.32000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/qwen-qwen3-6-27b@1.
+      estimate: true

@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12583293357857496046'
+  name: fal-ai-kling-v4-flash-text-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: kling/v4/flash/text-to-video
+  price:
+    output_duration_ms:
+      amount: '0.094'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/kling/v4/flash/text-to-video
+      note: Reference tariff from fal-ai/kling-v4-flash-text-to-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.094'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/kling/v4/flash/text-to-video
+          note: Reference tariff from fal-ai/kling-v4-flash-text-to-video@1.
+          estimate: true

@@ -1,0 +1,943 @@
+# Minimax (`minimax`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: minimax
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '2503097836471016754'
+  name: minimax
+  namespace: minimax
+  revision: '1'
+set:
+  config_url: https://api.minimax.io/v1/models
+  connection:
+    protocol: minimax
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    minimax-h3: minimax/minimax-h3@1
+    minimax-h3-image: minimax/minimax-h3-image@1
+    minimax-h3-image-highspeed: minimax/minimax-h3-image-highspeed@1
+    minimax-h3-max: minimax/minimax-h3-max@1
+    minimax-m2: minimax/minimax-m2@1
+    minimax-m2-1: minimax/minimax-m2-1@1
+    minimax-m2-1-lightning: minimax/minimax-m2-1-lightning@1
+    minimax-m2-5: minimax/minimax-m2-5@1
+    minimax-m2-5-lightning: minimax/minimax-m2-5-lightning@1
+    minimax-m3: minimax/minimax-m3@1
+    minimax-m3-1-flash: minimax/minimax-m3-1-flash@1
+    speech-02-hd: minimax/speech-02-hd@1
+    speech-02-turbo: minimax/speech-02-turbo@1
+    speech-2-6-hd: minimax/speech-2-6-hd@1
+    speech-2-6-turbo: minimax/speech-2-6-turbo@1
+---
+# Registry: minimax/MiniMax-H3
+# Provider source: https://platform.minimax.io/docs/guides/pricing-paygo
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5354458174344834318'
+  name: minimax-h3
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-h3@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-H3
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    input_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_duration_ms:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+    input_video_duration_ms:
+      amount: '80'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://platform.minimax.io/docs/pricing/overview#models/video
+rules:
+  output-cost-per-second-2k:
+    when: request.video.resolution == "2k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.13'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/minimax-minimax-h3@1
+    fields:
+    - input_images
+    - input_video_duration_ms
+    - output_duration_ms
+    estimate: true
+---
+# Registry: minimax/MiniMax-H3-Image
+# Provider source: https://platform.minimax.io/docs/guides/image-generation
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13227925722662645295'
+  name: minimax-h3-image
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-h3-image@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-H3-Image
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    uncached_input_tokens:
+      amount: '2.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+    output_image_tokens:
+      amount: '3.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+fallback:
+  price:
+  - use: base-models/minimax-minimax-h3-image@1
+    fields:
+    - input_image_tokens
+    - output_image_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-H3-Image-Highspeed
+# Provider source: https://platform.minimax.io/docs/guides/image-generation
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4247664017802933349'
+  name: minimax-h3-image-highspeed
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-h3-image-highspeed@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-H3-Image-Highspeed
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    uncached_input_tokens:
+      amount: '2.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+    output_image_tokens:
+      amount: '7.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/image-generation
+fallback:
+  price:
+  - use: base-models/minimax-minimax-h3-image-highspeed@1
+    fields:
+    - input_image_tokens
+    - output_image_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-H3-Max
+# Provider source: https://platform.minimax.io/docs/guides/pricing-paygo
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10072823057737356935'
+  name: minimax-h3-max
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-h3-max@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-H3-Max
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    input_images:
+      amount: '0.074'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_duration_ms:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+    input_video_duration_ms:
+      amount: '143'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://platform.minimax.io/docs/pricing/overview#models/video
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/minimax-minimax-h3-max@1
+    fields:
+    - input_images
+    - input_video_duration_ms
+    - output_duration_ms
+    estimate: true
+---
+# Registry: minimax/MiniMax-M2
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14284287787234548024'
+  name: minimax-m2
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m2@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 204800
+    input: 200000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-M2.1
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8612805479801288649'
+  name: minimax-m2-1
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m2-1@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M2.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-M2.1-lightning
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10065360464860230651'
+  name: minimax-m2-1-lightning
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m2-1-lightning@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M2.1-lightning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-1-lightning@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-M2.5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3328659061905827611'
+  name: minimax-m2-5
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-M2.5-lightning
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11358660300877902682'
+  name: minimax-m2-5-lightning
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m2-5-lightning@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M2.5-lightning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5-lightning@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-M3
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8846687236283541851'
+  name: minimax-m3
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  cache-read-input-token-cost-above-512k-tokens:
+    when: usage.input_tokens > 512000
+    priority: 612
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.12000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/MiniMax-M3.1-Flash
+# Provider source: https://platform.minimax.io/docs/guides/pricing-paygo
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4380336142919073333'
+  name: minimax-m3-1-flash
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: minimax/minimax@1
+  model: MiniMax-M3.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: minimax/speech-02-hd
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5328345631522505404'
+  name: speech-02-hd
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-speech-02-hd@1
+set:
+  provider: minimax/minimax@1
+  model: speech-02-hd
+  operations:
+  - audio_speech
+  price:
+    input_characters:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/minimax-speech-02-hd@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: minimax/speech-02-turbo
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3935222975670083706'
+  name: speech-02-turbo
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-speech-02-turbo@1
+set:
+  provider: minimax/minimax@1
+  model: speech-02-turbo
+  operations:
+  - audio_speech
+  price:
+    input_characters:
+      amount: '0.00006'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/minimax-speech-02-turbo@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: minimax/speech-2.6-hd
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4245248956313741889'
+  name: speech-2-6-hd
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-speech-2-6-hd@1
+set:
+  provider: minimax/minimax@1
+  model: speech-2.6-hd
+  operations:
+  - audio_speech
+  price:
+    input_characters:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/minimax-speech-2-6-hd@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: minimax/speech-2.6-turbo
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13061523808949749989'
+  name: speech-2-6-turbo
+  namespace: minimax
+  revision: '1'
+use: base-models/minimax-speech-2-6-turbo@1
+set:
+  provider: minimax/minimax@1
+  model: speech-2.6-turbo
+  operations:
+  - audio_speech
+  price:
+    input_characters:
+      amount: '0.00006'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/minimax-speech-2-6-turbo@1
+    fields:
+    - input_characters
+    estimate: true

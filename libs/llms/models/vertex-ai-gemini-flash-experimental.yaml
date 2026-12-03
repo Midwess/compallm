@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7886241535601371738'
+  name: vertex-ai-gemini-flash-experimental
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: gemini-flash-experimental
+  price:
+    input_characters:
+      amount: '0'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-flash-experimental@1.
+      estimate: true
+    input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-flash-experimental@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-flash-experimental@1.
+      estimate: true

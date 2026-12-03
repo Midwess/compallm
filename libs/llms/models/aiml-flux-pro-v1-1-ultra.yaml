@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4692811303050507569'
+  name: aiml-flux-pro-v1-1-ultra
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: flux-pro/v1.1-ultra
+  price:
+    output_images:
+      amount: '0.063'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from aiml/flux-pro-v1-1-ultra@1.
+      estimate: true

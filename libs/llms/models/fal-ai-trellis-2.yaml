@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9149331230644181100'
+  name: fal-ai-trellis-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/trellis-2
+  price:
+    output_images:
+      amount: '0.3'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/trellis-2
+      note: Reference tariff from fal-ai/fal-ai-trellis-2@1.
+      estimate: true
+rules:
+  output-cost-per-image-1024:
+    when: request.image.resolution == "1024"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.3'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/fal-ai/trellis-2
+          note: Reference tariff from fal-ai/fal-ai-trellis-2@1.
+          estimate: true
+  output-cost-per-image-1536:
+    when: request.image.resolution == "1536"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.35'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/fal-ai/trellis-2
+          note: Reference tariff from fal-ai/fal-ai-trellis-2@1.
+          estimate: true
+  output-cost-per-image-512:
+    when: request.image.resolution == "512"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.25'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/fal-ai/trellis-2
+          note: Reference tariff from fal-ai/fal-ai-trellis-2@1.
+          estimate: true

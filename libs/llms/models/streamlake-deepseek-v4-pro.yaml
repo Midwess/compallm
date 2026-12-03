@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9950352664746133254'
+  name: streamlake-deepseek-v4-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v4-pro
+  price:
+    cache_read_tokens:
+      amount: '0.145000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/deepseek-v4-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '3.48000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/deepseek-v4-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.74000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/deepseek-v4-pro@1.
+      estimate: true

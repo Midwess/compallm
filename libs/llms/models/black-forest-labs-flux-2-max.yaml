@@ -1,0 +1,37 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17402052766256456985'
+  name: black-forest-labs-flux-2-max
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: black-forest-labs/flux.2-max
+  price:
+    output_megapixels:
+      amount: '0.07'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://docs.together.ai/docs/serverless/models#image-models
+      note: Reference tariff from together/black-forest-labs-flux-2-max@1.
+      estimate: true
+rules:
+  above-default-image-steps:
+    when: request.image.steps > 50
+    priority: 100
+    set:
+      price:
+        output_megapixel_steps:
+          amount: '0.07'
+          per:
+            quantity: '50'
+            unit: megapixel_step
+          currency: USD
+          source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
+          note: Reference tariff from together/black-forest-labs-flux-2-max@1.
+          estimate: true
+        output_megapixels:
+          coveredBy: output_megapixel_steps

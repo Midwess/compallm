@@ -1,0 +1,1295 @@
+# VoyageAI by MongoDB (`voyage`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: voyage
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '15770662272766526179'
+  name: voyage-ai
+  namespace: voyage-ai
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    rerank-1: voyage-ai/rerank-1@1
+    rerank-2: voyage-ai/rerank-2@1
+    rerank-2-5: voyage-ai/rerank-2-5@1
+    rerank-2-5-lite: voyage-ai/rerank-2-5-lite@1
+    rerank-2-lite: voyage-ai/rerank-2-lite@1
+    rerank-3: voyage-ai/rerank-3@1
+    rerank-3-lite: voyage-ai/rerank-3-lite@1
+    rerank-lite-1: voyage-ai/rerank-lite-1@1
+    voyage-2: voyage-ai/voyage-2@1
+    voyage-3: voyage-ai/voyage-3@1
+    voyage-3-5: voyage-ai/voyage-3-5@1
+    voyage-3-5-lite: voyage-ai/voyage-3-5-lite@1
+    voyage-3-large: voyage-ai/voyage-3-large@1
+    voyage-3-lite: voyage-ai/voyage-3-lite@1
+    voyage-4: voyage-ai/voyage-4@1
+    voyage-4-large: voyage-ai/voyage-4-large@1
+    voyage-4-lite: voyage-ai/voyage-4-lite@1
+    voyage-code-2: voyage-ai/voyage-code-2@1
+    voyage-code-3: voyage-ai/voyage-code-3@1
+    voyage-code-4: voyage-ai/voyage-code-4@1
+    voyage-context-3: voyage-ai/voyage-context-3@1
+    voyage-context-4: voyage-ai/voyage-context-4@1
+    voyage-finance-2: voyage-ai/voyage-finance-2@1
+    voyage-large-2: voyage-ai/voyage-large-2@1
+    voyage-large-2-instruct: voyage-ai/voyage-large-2-instruct@1
+    voyage-law-2: voyage-ai/voyage-law-2@1
+    voyage-lite-01: voyage-ai/voyage-lite-01@1
+    voyage-lite-02-instruct: voyage-ai/voyage-lite-02-instruct@1
+    voyage-multilingual-2: voyage-ai/voyage-multilingual-2@1
+    voyage-multimodal-3: voyage-ai/voyage-multimodal-3@1
+    voyage-multimodal-3-5: voyage-ai/voyage-multimodal-3-5@1
+---
+# Registry: voyage/rerank-1
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9208294179294912296'
+  name: rerank-1
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-1@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-1
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 8000
+    output: 8000
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-1@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-2
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17612434323485609629'
+  name: rerank-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-2
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 16000
+    output: 16000
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-2.5
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7405955802659914914'
+  name: rerank-2-5
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-2-5@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-2.5
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-2-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-2.5-lite
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8142929379145480004'
+  name: rerank-2-5-lite
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-2-5-lite@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-2.5-lite
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-2-5-lite@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-2-lite
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14103188116867137110'
+  name: rerank-2-lite
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-2-lite@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-2-lite
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 8000
+    output: 8000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-2-lite@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-3
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17635360755783931513'
+  name: rerank-3
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-3@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-3
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-3-lite
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7260263531117448372'
+  name: rerank-3-lite
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-3-lite@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-3-lite
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-3-lite@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/rerank-lite-1
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18124334820272054316'
+  name: rerank-lite-1
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-rerank-lite-1@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: rerank-lite-1
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 4000
+    output: 4000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-rerank-lite-1@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6657530637007749121'
+  name: voyage-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-2
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 4000
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11225311940198807646'
+  name: voyage-3
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-3@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-3
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-3.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6770275680158731963'
+  name: voyage-3-5
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-3-5@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-3.5
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-3-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-3.5-lite
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15863615009896321441'
+  name: voyage-3-5-lite
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-3-5-lite@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-3.5-lite
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-3-5-lite@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-3-large
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2609425692794509207'
+  name: voyage-3-large
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-3-large@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-3-large
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-3-large@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-3-lite
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3240378300087648541'
+  name: voyage-3-lite
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-3-lite@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-3-lite
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-3-lite@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-4
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7109893133216491655'
+  name: voyage-4
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-4@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-4
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-4@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-4-large
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '628301709532819824'
+  name: voyage-4-large
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-4-large@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-4-large
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-4-large@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-4-lite
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15510103425197847890'
+  name: voyage-4-lite
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-4-lite@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-4-lite
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-4-lite@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-code-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4161115237615529018'
+  name: voyage-code-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-code-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-code-2
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 16000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-code-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-code-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4673618663596149437'
+  name: voyage-code-3
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-code-3@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-code-3
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-code-3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-code-4
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2483240468719752939'
+  name: voyage-code-4
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-code-4@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-code-4
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-code-4@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-context-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12925628805337970492'
+  name: voyage-context-3
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-context-3@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-context-3
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 120000
+  price:
+    input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-context-3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-context-4
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5515061408102428625'
+  name: voyage-context-4
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-context-4@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-context-4
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 120000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-context-4@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-finance-2
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11133721795765699725'
+  name: voyage-finance-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-finance-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-finance-2
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-finance-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-large-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15634333010579718544'
+  name: voyage-large-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-large-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-large-2
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 16000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-large-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-large-2-instruct
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15838120288838570225'
+  name: voyage-large-2-instruct
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-large-2-instruct@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-large-2-instruct
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 16000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-large-2-instruct@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-law-2
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1509765770665268502'
+  name: voyage-law-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-law-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-law-2
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 16000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-law-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-lite-01
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1633971280228456183'
+  name: voyage-lite-01
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-lite-01@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-lite-01
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 4000
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-lite-01@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-lite-02-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9932306460059275888'
+  name: voyage-lite-02-instruct
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-lite-02-instruct@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-lite-02-instruct
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 4000
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-lite-02-instruct@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-multilingual-2
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6057855026190302094'
+  name: voyage-multilingual-2
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-multilingual-2@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-multilingual-2
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-multilingual-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-multimodal-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11900309346513480988'
+  name: voyage-multimodal-3
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-multimodal-3@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-multimodal-3
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-multimodal-3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: voyage/voyage-multimodal-3.5
+# Provider source: https://docs.voyageai.com/docs/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18435982897465848022'
+  name: voyage-multimodal-3-5
+  namespace: voyage-ai
+  revision: '1'
+use: base-models/voyageai-voyage-multimodal-3-5@1
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyage-multimodal-3.5
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/voyageai-voyage-multimodal-3-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

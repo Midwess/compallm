@@ -272,6 +272,18 @@ impl AuthenticationContext {
         settings.validate_origin(headers)?;
         self.renew(None).await
     }
+
+    fn should_clear_session_cookies(&self) -> bool {
+        if self.headers.contains_key(AUTHORIZATION) {
+            return false;
+        }
+        if let Some(Ok(selected)) = self.selected.get() {
+            return !matches!(selected.token, AccessToken::EmailOtp(_));
+        }
+        let (access, refresh) = self.settings.names();
+        !matches!(header::cookie(&self.headers, access), Ok(None))
+            || !matches!(header::cookie(&self.headers, refresh), Ok(None))
+    }
 }
 
 impl UserContext {
@@ -314,7 +326,7 @@ pub(super) fn finalize(
                 }
             }
             Err(RequestError::Unauthenticated | RequestError::Expired)
-                if !context.headers.contains_key(AUTHORIZATION) && staged.is_empty() =>
+                if staged.is_empty() && context.should_clear_session_cookies() =>
             {
                 for value in context.settings.clear_headers()?.get_all(SET_COOKIE) {
                     if !cookie_is_overridden(value, &staged, response.headers()) {

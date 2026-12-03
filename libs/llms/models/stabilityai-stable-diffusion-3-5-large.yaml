@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8587279858333957574'
+  name: stabilityai-stable-diffusion-3-5-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: stabilityai/stable-diffusion-3.5-large
+  price:
+    output_images:
+      amount: '0.065'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/stability-ai/stable-diffusion-3.5-large
+      note: Reference tariff from replicate/stability-ai-stable-diffusion-3-5-large@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10196238505071142030'
+  name: elevenlabs-dubbing
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: elevenlabs/dubbing
+  price:
+    output_audio_duration_ms:
+      amount: '0.0366667'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/elevenlabs/dubbing
+      note: Reference tariff from replicate/elevenlabs-dubbing@1.
+      estimate: true

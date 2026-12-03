@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '66881361789271020'
+  name: clarifai-qwen-qwencoder-qwen3-coder-30b-a3b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwenCoder.Qwen3-Coder-30B-A3B-Instruct
+  price:
+    output_tokens:
+      amount: '0.28'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-coder-30b-a3b-instruct.
+    uncached_input_tokens:
+      amount: '0.07'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-coder-30b-a3b-instruct.

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6110951479325568592'
+  name: together-together-tev1-4b-experimental
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: together/Tev1-4B-experimental
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/together-tev1-4b-experimental@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/together-tev1-4b-experimental@1.
+      estimate: true

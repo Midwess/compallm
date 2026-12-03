@@ -1,0 +1,5719 @@
+# Together AI (`together_ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: together_ai
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13176620317058425595'
+  name: together
+  namespace: together
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.together.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    arize-ai-qwen-2-1-5b-instruct: together/arize-ai-qwen-2-1-5b-instruct@1
+    black-forest-labs-flux-1-1-pro: together/black-forest-labs-flux-1-1-pro@1
+    black-forest-labs-flux-1-kontext-max: together/black-forest-labs-flux-1-kontext-max@1
+    black-forest-labs-flux-1-kontext-pro: together/black-forest-labs-flux-1-kontext-pro@1
+    black-forest-labs-flux-2-dev: together/black-forest-labs-flux-2-dev@1
+    black-forest-labs-flux-2-flex: together/black-forest-labs-flux-2-flex@1
+    black-forest-labs-flux-2-max: together/black-forest-labs-flux-2-max@1
+    black-forest-labs-flux-2-pro: together/black-forest-labs-flux-2-pro@1
+    bytedance-seed-seedream-3-0: together/bytedance-seed-seedream-3-0@1
+    bytedance-seed-seedream-4-0: together/bytedance-seed-seedream-4-0@1
+    bytedance-seedream-5-0-lite: together/bytedance-seedream-5-0-lite@1
+    cartesia-sonic: together/cartesia-sonic@1
+    cartesia-sonic-3: together/cartesia-sonic-3@1
+    deepseek-ai-deepseek-v4-1-flash: together/deepseek-ai-deepseek-v4-1-flash@1
+    deepseek-ai-deepseek-v4-1-flash-1017: together/deepseek-ai-deepseek-v4-1-flash-1017@1
+    deepseek-ai-deepseek-v4-1-flash-1017-fast: together/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+    deepseek-ai-deepseek-v4-pro-0813: together/deepseek-ai-deepseek-v4-pro-0813@1
+    elorian-labs-glimpse-1-0: together/elorian-labs-glimpse-1-0@1
+    google-flash-image-2-5: together/google-flash-image-2-5@1
+    google-flash-image-3-1: together/google-flash-image-3-1@1
+    google-flash-image-3-1-lite: together/google-flash-image-3-1-lite@1
+    google-gemini-3-pro-image: together/google-gemini-3-pro-image@1
+    hexgrad-kokoro-82m: together/hexgrad-kokoro-82m@1
+    ideogram-ideogram-3-0: together/ideogram-ideogram-3-0@1
+    ideogram-ideogram-4-0: together/ideogram-ideogram-4-0@1
+    meta-models-muse-glimmer-30b: together/meta-models-muse-glimmer-30b@1
+    meta-models-muse-spark-open-816b-a42b: together/meta-models-muse-spark-open-816b-a42b@1
+    minimaxai-minimax-m3-1-flash: together/minimaxai-minimax-m3-1-flash@1
+    moonshotai-kimi-k3: together/moonshotai-kimi-k3@1
+    moonshotai-kimi-k3-1-pro: together/moonshotai-kimi-k3-1-pro@1
+    nvidia-nemotron-3-5-asr-streaming-0-6b: together/nvidia-nemotron-3-5-asr-streaming-0-6b@1
+    nvidia-nemotron-3-asr-streaming-0-6b: together/nvidia-nemotron-3-asr-streaming-0-6b@1
+    nvidia-nvidia-nemotron-3-5-super-vl: together/nvidia-nvidia-nemotron-3-5-super-vl@1
+    nvidia-parakeet-tdt-0-6b-v3: together/nvidia-parakeet-tdt-0-6b-v3@1
+    openai-gpt-image-1-5: together/openai-gpt-image-1-5@1
+    openai-gpt-image-2: together/openai-gpt-image-2@1
+    openai-gpt-oss-120b: together/openai-gpt-oss-120b@1
+    openai-whisper-large-v3: together/openai-whisper-large-v3@1
+    prism-ml-ternary-bonsai-27b: together/prism-ml-ternary-bonsai-27b@1
+    prunaai-p-image-ideogram: together/prunaai-p-image-ideogram@1
+    qwen-qwen-image: together/qwen-qwen-image@1
+    qwen-qwen-image-2-0: together/qwen-qwen-image-2-0@1
+    qwen-qwen-image-2-0-pro: together/qwen-qwen-image-2-0-pro@1
+    qwen-qwen3-5-9b: together/qwen-qwen3-5-9b@1
+    qwen-qwen3-6-plus: together/qwen-qwen3-6-plus@1
+    qwen-qwen3-7-max: together/qwen-qwen3-7-max@1
+    qwen-qwen3-7-plus: together/qwen-qwen3-7-plus@1
+    qwen-qwen3-8-flash: together/qwen-qwen3-8-flash@1
+    qwen-qwen3-tts-12hz-1-7b: together/qwen-qwen3-tts-12hz-1-7b@1
+    qwen-qwen4-max: together/qwen-qwen4-max@1
+    reflection-beam-1-0-501b-a23b: together/reflection-beam-1-0-501b-a23b@1
+    ricursive-ai-ripple-65b-preview: together/ricursive-ai-ripple-65b-preview@1
+    rundiffusion-juggernaut-lightning-flux: together/rundiffusion-juggernaut-lightning-flux@1
+    rundiffusion-juggernaut-pro-flux: together/rundiffusion-juggernaut-pro-flux@1
+    stabilityai-stable-diffusion-xl-base-1-0: together/stabilityai-stable-diffusion-xl-base-1-0@1
+    tencent-hy4: together/tencent-hy4@1
+    thinkingmachines-inkling: together/thinkingmachines-inkling@1
+    thinkingmachines-inkling-12831ad796: together/thinkingmachines-inkling-12831ad796@1
+    thinkingmachines-inkling-2-small: together/thinkingmachines-inkling-2-small@1
+    together-tev1-4b-experimental: together/together-tev1-4b-experimental@1
+    wan-ai-wan2-6-image: together/wan-ai-wan2-6-image@1
+    zai-org-glm-5-2: together/zai-org-glm-5-2@1
+    zai-org-glm-5-3: together/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: together/zai-org-glm-5-3-flash@1
+---
+# Registry: together_ai/arcee-ai/trinity-mini
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-11-23
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15895377647329835715'
+  name: arcee-ai-trinity-mini
+  namespace: together
+  revision: '1'
+use: base-models/arcee-ai-trinity-mini@1
+set:
+  provider: together/together@1
+  model: arcee-ai/trinity-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.045000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/arcee-ai-trinity-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/arize-ai/qwen-2-1.5b-instruct
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2349373767729674255'
+  name: arize-ai-qwen-2-1-5b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/together-arize-ai-qwen-2-1-5b-instruct@1
+set:
+  provider: together/together@1
+  model: arize-ai/qwen-2-1.5b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/together-arize-ai-qwen-2-1-5b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/BAAI/bge-base-en-v1.5
+# Upstream deprecation: 2026-02-25
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1742115604999839700'
+  name: baai-bge-base-en-v1-5
+  namespace: together
+  revision: '1'
+use: base-models/baai-bge-base-en-v1-5@1
+set:
+  provider: together/together@1
+  model: BAAI/bge-base-en-v1.5
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 768
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.008000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/baai-bge-base-en-v1-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.1.1-pro
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14806012635708244216'
+  name: black-forest-labs-flux-1-1-pro
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-1-1-pro@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.1.1-pro
+  operations:
+  - image_generation
+  price:
+    output_megapixels:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: megapixel
+      source: https://docs.together.ai/docs/serverless/models#image-models
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-1-1-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.1-kontext-max
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4455026536448961682'
+  name: black-forest-labs-flux-1-kontext-max
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-1-kontext-max@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.1-kontext-max
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_megapixels:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: megapixel
+      source: https://docs.together.ai/docs/serverless/models#image-models
+rules:
+  above-default-image-steps:
+    when: request.image.steps > 28
+    priority: 100
+    set:
+      price:
+        output_megapixels:
+          coveredBy: output_megapixel_steps
+        output_megapixel_steps:
+          amount: '0.08'
+          currency: USD
+          per:
+            quantity: '28'
+            unit: megapixel_step
+          source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-1-kontext-max@1
+    fields:
+    - output_megapixel_steps
+    - output_megapixels
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.1-kontext-pro
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12358517267920404841'
+  name: black-forest-labs-flux-1-kontext-pro
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-1-kontext-pro@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.1-kontext-pro
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_megapixels:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: megapixel
+      source: https://docs.together.ai/docs/serverless/models#image-models
+rules:
+  above-default-image-steps:
+    when: request.image.steps > 28
+    priority: 100
+    set:
+      price:
+        output_megapixels:
+          coveredBy: output_megapixel_steps
+        output_megapixel_steps:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '28'
+            unit: megapixel_step
+          source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-1-kontext-pro@1
+    fields:
+    - output_megapixel_steps
+    - output_megapixels
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.2-dev
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8593254373378183676'
+  name: black-forest-labs-flux-2-dev
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-2-dev@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.2-dev
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.0154'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-2-dev@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.2-flex
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8925641914569451646'
+  name: black-forest-labs-flux-2-flex
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-2-flex@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.2-flex
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-2-flex@1
+    fields:
+    - input_megapixels
+    - output_megapixels
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.2-max
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3032331556259163416'
+  name: black-forest-labs-flux-2-max
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-2-max@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.2-max
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_megapixels:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: megapixel
+      source: https://docs.together.ai/docs/serverless/models#image-models
+rules:
+  above-default-image-steps:
+    when: request.image.steps > 50
+    priority: 100
+    set:
+      price:
+        output_megapixels:
+          coveredBy: output_megapixel_steps
+        output_megapixel_steps:
+          amount: '0.07'
+          currency: USD
+          per:
+            quantity: '50'
+            unit: megapixel_step
+          source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-2-max@1
+    fields:
+    - output_megapixel_steps
+    - output_megapixels
+    estimate: true
+---
+# Registry: together_ai/black-forest-labs/FLUX.2-pro
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16260240528547110206'
+  name: black-forest-labs-flux-2-pro
+  namespace: together
+  revision: '1'
+use: base-models/black-forest-labs-flux-2-pro@1
+set:
+  provider: together/together@1
+  model: black-forest-labs/FLUX.2-pro
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-2-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/ByteDance-Seed/Seedream-3.0
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5789391341447948452'
+  name: bytedance-seed-seedream-3-0
+  namespace: together
+  revision: '1'
+use: base-models/together-bytedance-seed-seedream-3-0@1
+set:
+  provider: together/together@1
+  model: ByteDance-Seed/Seedream-3.0
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.018'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/together-bytedance-seed-seedream-3-0@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/ByteDance-Seed/Seedream-4.0
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15036411782037636578'
+  name: bytedance-seed-seedream-4-0
+  namespace: together
+  revision: '1'
+use: base-models/together-bytedance-seed-seedream-4-0@1
+set:
+  provider: together/together@1
+  model: ByteDance-Seed/Seedream-4.0
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/together-bytedance-seed-seedream-4-0@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/ByteDance/Seedream-5.0-lite
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '213017464165623057'
+  name: bytedance-seedream-5-0-lite
+  namespace: together
+  revision: '1'
+use: base-models/bytedance-seedream-5-0-lite@1
+set:
+  provider: together/together@1
+  model: ByteDance/Seedream-5.0-lite
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/bytedance-seedream-5-0-lite@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/canopylabs/orpheus-3b-0.1-ft
+# Provider source: https://www.together.ai/pricing
+# Upstream deprecation: 2026-12-01
+# Upstream successor: together_ai/hexgrad/Kokoro-82M
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5660174981624803959'
+  name: canopylabs-orpheus-3b-0-1-ft
+  namespace: together
+  revision: '1'
+use: base-models/together-canopylabs-orpheus-3b-0-1-ft@1
+set:
+  provider: together/together@1
+  model: canopylabs/orpheus-3b-0.1-ft
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000015'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/together-canopylabs-orpheus-3b-0-1-ft@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: together_ai/cartesia/sonic
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14255801051339984884'
+  name: cartesia-sonic
+  namespace: together
+  revision: '1'
+use: base-models/together-cartesia-sonic@1
+set:
+  provider: together/together@1
+  model: cartesia/sonic
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000065'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/together-cartesia-sonic@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: together_ai/cartesia/sonic-3
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12673749491207211334'
+  name: cartesia-sonic-3
+  namespace: together
+  revision: '1'
+use: base-models/together-cartesia-sonic-3@1
+set:
+  provider: together/together@1
+  model: cartesia/sonic-3
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000065'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/together-cartesia-sonic-3@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-R1-0528
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5771122738273714521'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-0528@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-R1-0528
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 163840
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-0528@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V3
+# Upstream deprecation: 2026-10-30
+# Upstream successor: together_ai/deepseek-ai/DeepSeek-V4-Pro-0813
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18444604050837332558'
+  name: deepseek-ai-deepseek-v3
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 65536
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V3.1
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-05-14
+# Upstream successor: together_ai/deepseek-ai/DeepSeek-V4-Pro-0813
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4706636923328580591'
+  name: deepseek-ai-deepseek-v3-1
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-1@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequencyPenalty: {type: number, min: 0, max: 2, step: 0.01}
+        maxTokens: {type: number}
+        max_tokens: {type: number, min: 1}
+        responseFormat: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        topP: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V4.1-Flash
+# Provider source: https://docs.together.ai/docs/serverless/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14242625483743144184'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017
+# Provider source: https://docs.together.ai/docs/serverless/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2142147794091397621'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast
+# Provider source: https://docs.together.ai/docs/serverless/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17190446340084411743'
+  name: deepseek-ai-deepseek-v4-1-flash-1017-fast
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.012000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V4-Flash-0731
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-10-22
+# Upstream successor: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17147750046051687686'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V4-Flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/deepseek-ai/DeepSeek-V4-Pro-0813
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-12-09
+# Upstream successor: together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5341635744810056173'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: together
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: together/together@1
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/elorian-labs/glimpse-1.0
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11648322797591300166'
+  name: elorian-labs-glimpse-1-0
+  namespace: together
+  revision: '1'
+use: base-models/elorian-labs-glimpse-1-0@1
+set:
+  capabilities:
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  provider: together/together@1
+  model: elorian-labs/glimpse-1.0
+  operations:
+  - chat
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/elorian-labs-glimpse-1-0@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/essentialai/rnj-1-instruct
+# Provider source: https://www.together.ai/models/rnj-1-instruct
+# Upstream deprecation: 2026-11-14
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '286503875880507320'
+  name: essentialai-rnj-1-instruct
+  namespace: together
+  revision: '1'
+use: base-models/together-essentialai-rnj-1-instruct@1
+set:
+  provider: together/together@1
+  model: essentialai/rnj-1-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/together-essentialai-rnj-1-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/google/flash-image-2.5
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16317497597217139070'
+  name: google-flash-image-2-5
+  namespace: together
+  revision: '1'
+use: base-models/google-flash-image-2-5@1
+set:
+  provider: together/together@1
+  model: google/flash-image-2.5
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.039'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/google-flash-image-2-5@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/google/flash-image-3.1
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1385224277921626429'
+  name: google-flash-image-3-1
+  namespace: together
+  revision: '1'
+use: base-models/google-flash-image-3-1@1
+set:
+  provider: together/together@1
+  model: google/flash-image-3.1
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04657'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/google-flash-image-3-1@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/google/flash-image-3.1-lite
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8209395678107570007'
+  name: google-flash-image-3-1-lite
+  namespace: together
+  revision: '1'
+use: base-models/google-flash-image-3-1-lite@1
+set:
+  provider: together/together@1
+  model: google/flash-image-3.1-lite
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.069'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/google-flash-image-3-1-lite@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/google/gemini-3-pro-image
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15832823391864229563'
+  name: google-gemini-3-pro-image
+  namespace: together
+  revision: '1'
+use: base-models/google-gemini-3-pro-image@1
+set:
+  provider: together/together@1
+  model: google/gemini-3-pro-image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.134'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/google-gemini-3-pro-image@1
+    fields:
+    - cache_read_tokens
+    - input_images
+    - output_image_tokens
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/google/gemma-4-31B-it
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-09-15
+# Upstream successor: together_ai/zai-org/GLM-5.3-Flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9464157122975226506'
+  name: google-gemma-4-31b-it
+  namespace: together
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: together/together@1
+  model: google/gemma-4-31B-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.39000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.97000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/hexgrad/Kokoro-82M
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12468753468408844037'
+  name: hexgrad-kokoro-82m
+  namespace: together
+  revision: '1'
+use: base-models/together-hexgrad-kokoro-82m@1
+set:
+  provider: together/together@1
+  model: hexgrad/Kokoro-82M
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/together-hexgrad-kokoro-82m@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: together_ai/ideogram/ideogram-3.0
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4036250524289705947'
+  name: ideogram-ideogram-3-0
+  namespace: together
+  revision: '1'
+use: base-models/ideogram-ideogram-3-0@1
+set:
+  provider: together/together@1
+  model: ideogram/ideogram-3.0
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/ideogram-ideogram-3-0@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/ideogram/ideogram-4.0
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '855280900150561324'
+  name: ideogram-ideogram-4-0
+  namespace: together
+  revision: '1'
+use: base-models/ideogram-ideogram-4-0@1
+set:
+  provider: together/together@1
+  model: ideogram/ideogram-4.0
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/ideogram-ideogram-4-0@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Llama-3.1-405B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-11-23
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8809057546581854689'
+  name: meta-llama-llama-3-1-405b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-405b-instruct@1
+set:
+  provider: together/together@1
+  model: meta-llama/Llama-3.1-405B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-405b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Llama-3.2-1B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/meta-models/Muse-Glimmer-30B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17243803595402496368'
+  name: meta-llama-llama-3-2-1b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-1b-instruct@1
+set:
+  provider: together/together@1
+  model: meta-llama/Llama-3.2-1B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-1b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Llama-3.2-3B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/meta-models/Muse-Glimmer-30B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9611415873018389856'
+  name: meta-llama-llama-3-2-3b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-3b-instruct@1
+set:
+  provider: together/together@1
+  model: meta-llama/Llama-3.2-3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-10-22
+# Upstream successor: together_ai/meta-models/Muse-Glimmer-30B
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5073683126103782459'
+  name: meta-llama-llama-3-3-70b-instruct-turbo
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct-turbo@1
+set:
+  provider: together/together@1
+  model: meta-llama/Llama-3.3-70B-Instruct-Turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Llama-4-Scout-17B-16E-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-06
+# Upstream successor: together_ai/meta-models/Muse-Spark-Open-816B-A42B
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18422834375805794564'
+  name: meta-llama-llama-4-scout-17b-16e-instruct
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+set:
+  provider: together/together@1
+  model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.59000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-25
+# Upstream successor: together_ai/meta-llama/Llama-3.3-70B-Instruct-Turbo
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4146301498930645648'
+  name: meta-llama-meta-llama-3-1-70b-instruct-turbo
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-1-70b-instruct-turbo@1
+set:
+  provider: together/together@1
+  model: meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.88000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.88000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        repetition_penalty: {type: number, min: 1, max: 2}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-1-70b-instruct-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Meta-Llama-3.1-8B
+# Provider source: https://api.together.xyz/v1/models
+# Upstream deprecation: 2026-11-23
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14407609685321037166'
+  name: meta-llama-meta-llama-3-1-8b
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-1-8b@1
+set:
+  provider: together/together@1
+  model: meta-llama/Meta-Llama-3.1-8B
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-03-06
+# Upstream successor: together_ai/meta-models/Muse-Glimmer-30B
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5911079407267096481'
+  name: meta-llama-meta-llama-3-1-8b-instruct-turbo
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-1-8b-instruct-turbo@1
+set:
+  provider: together/together@1
+  model: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        repetition_penalty: {type: number, min: 1, max: 2}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-1-8b-instruct-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-models/Muse-Glimmer-30B
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '339778483568957797'
+  name: meta-models-muse-glimmer-30b
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-muse-glimmer-30b@1
+set:
+  provider: together/together@1
+  model: meta-models/Muse-Glimmer-30B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-glimmer-30b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/meta-models/Muse-Spark-Open-816B-A42B
+# Provider source: https://docs.together.ai/docs/serverless-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13156948261211827791'
+  name: meta-models-muse-spark-open-816b-a42b
+  namespace: together
+  revision: '1'
+use: base-models/meta-llama-muse-spark-open-816b-a42b@1
+set:
+  provider: together/together@1
+  model: meta-models/Muse-Spark-Open-816B-A42B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-open-816b-a42b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/MiniMaxAI/MiniMax-M2.7
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-28
+# Upstream successor: together_ai/MiniMaxAI/MiniMax-M3.1-Flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15815656686597449293'
+  name: minimaxai-minimax-m2-7
+  namespace: together
+  revision: '1'
+use: base-models/minimax-minimax-m2-7@1
+set:
+  provider: together/together@1
+  model: MiniMaxAI/MiniMax-M2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 196608
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/MiniMaxAI/MiniMax-M3
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-11-07
+# Upstream successor: together_ai/MiniMaxAI/MiniMax-M3.1-Flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12798151132880538651'
+  name: minimaxai-minimax-m3
+  namespace: together
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: together/together@1
+  model: MiniMaxAI/MiniMax-M3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 524288
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 524288}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/MiniMaxAI/MiniMax-M3.1-Flash
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15685113611448989337'
+  name: minimaxai-minimax-m3-1-flash
+  namespace: together
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: together/together@1
+  model: MiniMaxAI/MiniMax-M3.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/mistralai/Ministral-3-14B-Instruct-2512
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-25
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2941505566082767305'
+  name: mistralai-ministral-3-14b-instruct-2512
+  namespace: together
+  revision: '1'
+use: base-models/mistralai-ministral-3-14b-instruct-2512@1
+set:
+  provider: together/together@1
+  model: mistralai/Ministral-3-14B-Instruct-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-14b-instruct-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/mistralai/Mistral-7B-Instruct-v0.3
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-01-29
+# Upstream successor: together_ai/mistralai/Ministral-3-14B-Instruct-2512
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1351859254307922155'
+  name: mistralai-mistral-7b-instruct-v0-3
+  namespace: together
+  revision: '1'
+use: base-models/mistralai-mistral-7b-instruct-v0-3@1
+set:
+  provider: together/together@1
+  model: mistralai/Mistral-7B-Instruct-v0.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-7b-instruct-v0-3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/mistralai/Mistral-Small-24B-Instruct-2501
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-04-02
+# Upstream successor: mistral/mistral-small-2603
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3909293222985444857'
+  name: mistralai-mistral-small-24b-instruct-2501
+  namespace: together
+  revision: '1'
+use: base-models/mistralai-mistral-small-24b-instruct-2501@1
+set:
+  provider: together/together@1
+  model: mistralai/Mistral-Small-24B-Instruct-2501
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-24b-instruct-2501@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/mistralai/Mixtral-8x7B-Instruct-v0.1
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-04-16
+# Upstream successor: mistral/mistral-small-2603
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17838834461716680389'
+  name: mistralai-mixtral-8x7b-instruct-v0-1
+  namespace: together
+  revision: '1'
+use: base-models/mistralai-mixtral-8x7b-instruct-v0-1@1
+set:
+  provider: together/together@1
+  model: mistralai/Mixtral-8x7B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        repetition_penalty: {type: number, min: 1, max: 2}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/mistralai-mixtral-8x7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/moonshotai/Kimi-K2.5-fp4
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-11-23
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3436078851641153477'
+  name: moonshotai-kimi-k2-5-fp4
+  namespace: together
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-5-fp4@1
+set:
+  provider: together/together@1
+  model: moonshotai/Kimi-K2.5-fp4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-5-fp4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/moonshotai/Kimi-K2.6
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-08-19
+# Upstream successor: together_ai/moonshotai/Kimi-K3.1-Pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13518460661849397073'
+  name: moonshotai-kimi-k2-6
+  namespace: together
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: together/together@1
+  model: moonshotai/Kimi-K2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/moonshotai/Kimi-K2.7-Code
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-08-27
+# Upstream successor: together_ai/moonshotai/Kimi-K3.1-Pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18251144597559165423'
+  name: moonshotai-kimi-k2-7-code
+  namespace: together
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: together/together@1
+  model: moonshotai/Kimi-K2.7-Code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/moonshotai/Kimi-K2-Instruct
+# Provider source: https://www.together.ai/models/kimi-k2-instruct
+# Upstream deprecation: 2026-10-30
+# Upstream successor: together_ai/moonshotai/Kimi-K3.1-Pro
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2939780053908137064'
+  name: moonshotai-kimi-k2-instruct
+  namespace: together
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-instruct@1
+set:
+  provider: together/together@1
+  model: moonshotai/Kimi-K2-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/moonshotai/Kimi-K3
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18080991396988046292'
+  name: moonshotai-kimi-k3
+  namespace: together
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: together/together@1
+  model: moonshotai/Kimi-K3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/moonshotai/Kimi-K3.1-Pro
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10902215570078241964'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: together
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: together/together@1
+  model: moonshotai/Kimi-K3.1-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/nvidia/nemotron-3.5-asr-streaming-0.6b
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7886932654263169798'
+  name: nvidia-nemotron-3-5-asr-streaming-0-6b
+  namespace: together
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-asr-streaming-0-6b@1
+set:
+  provider: together/together@1
+  model: nvidia/nemotron-3.5-asr-streaming-0.6b
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000025'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-asr-streaming-0-6b@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: together_ai/nvidia/nemotron-3-asr-streaming-0.6b
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2825044074864618472'
+  name: nvidia-nemotron-3-asr-streaming-0-6b
+  namespace: together
+  revision: '1'
+use: base-models/nvidia-nemotron-3-asr-streaming-0-6b@1
+set:
+  provider: together/together@1
+  model: nvidia/nemotron-3-asr-streaming-0.6b
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000025'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-asr-streaming-0-6b@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: together_ai/nvidia/nemotron-3-ultra-550b-a55b
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-08-27
+# Upstream successor: together_ai/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14846298104185149284'
+  name: nvidia-nemotron-3-ultra-550b-a55b
+  namespace: together
+  revision: '1'
+use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: together/together@1
+  model: nvidia/nemotron-3-ultra-550b-a55b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 512288
+    output: 512288
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '256315110959787650'
+  name: nvidia-nvidia-nemotron-3-5-super-vl
+  namespace: together
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-super-vl@1
+set:
+  provider: together/together@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Super-VL
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-super-vl@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/nvidia/NVIDIA-Nemotron-Nano-9B-v2
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-25
+# Upstream successor: together_ai/Qwen/Qwen3.5-9B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7163040814549271807'
+  name: nvidia-nvidia-nemotron-nano-9b-v2
+  namespace: together
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-nano-9b-v2@1
+set:
+  provider: together/together@1
+  model: nvidia/NVIDIA-Nemotron-Nano-9B-v2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-nano-9b-v2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/nvidia/parakeet-tdt-0.6b-v3
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1039413767692227737'
+  name: nvidia-parakeet-tdt-0-6b-v3
+  namespace: together
+  revision: '1'
+use: base-models/nvidia-parakeet-tdt-0-6b-v3@1
+set:
+  provider: together/together@1
+  model: nvidia/parakeet-tdt-0.6b-v3
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000025'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/nvidia-parakeet-tdt-0-6b-v3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: together_ai/openai/gpt-image-1.5
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7383161328794718859'
+  name: openai-gpt-image-1-5
+  namespace: together
+  revision: '1'
+use: base-models/openai-gpt-image-1-5@1
+set:
+  provider: together/together@1
+  model: openai/gpt-image-1.5
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.034'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/openai-gpt-image-1-5@1
+    fields:
+    - cache_read_image_tokens
+    - cache_read_tokens
+    - input_image_tokens
+    - output_image_tokens
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/openai/gpt-image-2
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11879891540279973580'
+  name: openai-gpt-image-2
+  namespace: together
+  revision: '1'
+use: base-models/openai-gpt-image-2@1
+set:
+  provider: together/together@1
+  model: openai/gpt-image-2
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.053'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/openai-gpt-image-2@1
+    fields:
+    - cache_read_image_tokens
+    - cache_read_tokens
+    - input_image_tokens
+    - output_image_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/openai/gpt-oss-120b
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-12-09
+# Upstream successor: together_ai/zai-org/GLM-5.3-Flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1154867744505170245'
+  name: openai-gpt-oss-120b
+  namespace: together
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: together/together@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/openai/gpt-oss-20b
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-09-15
+# Upstream successor: together_ai/Qwen/Qwen3.5-9B
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1802910053109593015'
+  name: openai-gpt-oss-20b
+  namespace: together
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: together/together@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/openai/whisper-large-v3
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4172474316667569644'
+  name: openai-whisper-large-v3
+  namespace: together
+  revision: '1'
+use: base-models/openai-whisper-large-v3@1
+set:
+  provider: together/together@1
+  model: openai/whisper-large-v3
+  operations:
+  - audio_transcription
+  price:
+    input_duration_ms:
+      amount: '0.000025'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/openai-whisper-large-v3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: together_ai/Prism-ML/Ternary-Bonsai-27B
+# Provider source: https://docs.together.ai/docs/serverless-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6837563202124478297'
+  name: prism-ml-ternary-bonsai-27b
+  namespace: together
+  revision: '1'
+use: base-models/together-prism-ml-ternary-bonsai-27b@1
+set:
+  provider: together/together@1
+  model: Prism-ML/Ternary-Bonsai-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/together-prism-ml-ternary-bonsai-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/prunaai/p-image-ideogram
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14139205835796133355'
+  name: prunaai-p-image-ideogram
+  namespace: together
+  revision: '1'
+use: base-models/prunaai-p-image-ideogram@1
+set:
+  provider: together/together@1
+  model: prunaai/p-image-ideogram
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.00225'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/prunaai-p-image-ideogram@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen-Image
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4159377080825733468'
+  name: qwen-qwen-image
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen-image@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen-Image
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.0058'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen-Image-2.0
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12215116921661636346'
+  name: qwen-qwen-image-2-0
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen-image-2-0@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen-Image-2.0
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-2-0@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen-Image-2.0-Pro
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5556372982718852844'
+  name: qwen-qwen-image-2-0-pro
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen-image-2-0-pro@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen-Image-2.0-Pro
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.075'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-2-0-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen2-1.5B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/Qwen/Qwen3.5-9B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15768316752800782220'
+  name: qwen-qwen2-1-5b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen2-1-5b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen2-1.5B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-1-5b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen2.5-14B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/Qwen/Qwen3.5-9B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12791069989570201469'
+  name: qwen-qwen2-5-14b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen2-5-14b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen2.5-14B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-14b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen2.5-72B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/Qwen/Qwen4-Max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5105293911999088660'
+  name: qwen-qwen2-5-72b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen2-5-72b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen2.5-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-72b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen2.5-72B-Instruct-Turbo
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-06
+# Upstream successor: together_ai/Qwen/Qwen4-Max
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13451076321469918327'
+  name: qwen-qwen2-5-72b-instruct-turbo
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen2-5-72b-instruct-turbo@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen2.5-72B-Instruct-Turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-72b-instruct-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen2.5-7B-Instruct-Turbo
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-11-23
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2600297003609200795'
+  name: qwen-qwen2-5-7b-instruct-turbo
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen2-5-7b-instruct-turbo@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen2.5-7B-Instruct-Turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-7b-instruct-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen2.5-VL-72B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-01-05
+# Upstream successor: together_ai/Qwen/Qwen4-Max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2492911972903178716'
+  name: qwen-qwen2-5-vl-72b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen2-5-vl-72b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen2.5-VL-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '1.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-vl-72b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.5-397B-A17B
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-06-29
+# Upstream successor: together_ai/Qwen/Qwen4-Max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11374592923558061333'
+  name: qwen-qwen3-5-397b-a17b
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.5-397B-A17B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.5-9B
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17634956202881868672'
+  name: qwen-qwen3-5-9b
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-5-9b@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.5-9B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-9b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.6-Plus
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12046894374660646118'
+  name: qwen-qwen3-6-plus
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-6-plus@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.6-Plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1000000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-plus@1
+    fields:
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.7-Max
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4151499593570766892'
+  name: qwen-qwen3-7-max
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-7-max@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.7-Max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1000000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-max@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.7-Plus
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7322679859154603074'
+  name: qwen-qwen3-7-plus
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-7-plus@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.7-Plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    uncached_input_tokens:
+      amount: '0.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1000000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-plus@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.8-2.4T-A95B
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-11-04
+# Upstream successor: together_ai/Qwen/Qwen3.7-Max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2416961345170235018'
+  name: qwen-qwen3-8-2-4t-a95b
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-8-2-4t-a95b@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.8-2.4T-A95B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    prompt_caching: {}
+  limits:
+    input: 1010000
+    output: 1010000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1010000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-2-4t-a95b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3.8-Flash
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8802334221563765202'
+  name: qwen-qwen3-8-flash
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3.8-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.47000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1000000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-06-04
+# Upstream successor: together_ai/Qwen/Qwen4-Max
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8437522288376599266'
+  name: qwen-qwen3-coder-480b-a35b-instruct-fp8
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-coder-480b-a35b-instruct-fp8@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-480b-a35b-instruct-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-Coder-Next-FP8
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-05-14
+# Upstream successor: together_ai/Qwen/Qwen3.8-Flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11682616291926187846'
+  name: qwen-qwen3-coder-next-fp8
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-coder-next-fp8@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-Coder-Next-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-next-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-Next-80B-A3B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-04-02
+# Upstream successor: together_ai/Qwen/Qwen3.8-Flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17438955387370475366'
+  name: qwen-qwen3-next-80b-a3b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-Next-80B-A3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 262144}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-Next-80B-A3B-Thinking
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-25
+# Upstream successor: together_ai/Qwen/Qwen3.8-Flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14475128860733400007'
+  name: qwen-qwen3-next-80b-a3b-thinking
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-Next-80B-A3B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 262144}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-TTS-12Hz-1.7B
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12804166372635391346'
+  name: qwen-qwen3-tts-12hz-1-7b
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-tts-12hz-1-7b@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-TTS-12Hz-1.7B
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-tts-12hz-1-7b@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-VL-32B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-25
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6202462653924998527'
+  name: qwen-qwen3-vl-32b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-vl-32b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-VL-32B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen3-VL-8B-Instruct
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-04-16
+# Upstream successor: together_ai/Qwen/Qwen3.5-9B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5924603377790518772'
+  name: qwen-qwen3-vl-8b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen3-vl-8b-instruct@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen3-VL-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.68000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-8b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Qwen/Qwen4-Max
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12275406747910507075'
+  name: qwen-qwen4-max
+  namespace: together
+  revision: '1'
+use: base-models/qwen-qwen4-max@1
+set:
+  provider: together/together@1
+  model: Qwen/Qwen4-Max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen4-max@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/reflection/Beam-1.0-501B-A23B
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4951054605785224790'
+  name: reflection-beam-1-0-501b-a23b
+  namespace: together
+  revision: '1'
+use: base-models/reflection-beam-1-0-501b-a23b@1
+set:
+  provider: together/together@1
+  model: reflection/Beam-1.0-501B-A23B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/reflection-beam-1-0-501b-a23b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/ricursive-ai/Ripple-65B-Preview
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4348965431132507501'
+  name: ricursive-ai-ripple-65b-preview
+  namespace: together
+  revision: '1'
+use: base-models/ricursiveai-ripple-65b-preview@1
+set:
+  provider: together/together@1
+  model: ricursive-ai/Ripple-65B-Preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/ricursiveai-ripple-65b-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Rundiffusion/Juggernaut-Lightning-Flux
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11285813828763530034'
+  name: rundiffusion-juggernaut-lightning-flux
+  namespace: together
+  revision: '1'
+use: base-models/together-rundiffusion-juggernaut-lightning-flux@1
+set:
+  provider: together/together@1
+  model: Rundiffusion/Juggernaut-Lightning-Flux
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.0017'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/together-rundiffusion-juggernaut-lightning-flux@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/RunDiffusion/Juggernaut-pro-flux
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15764514305489590157'
+  name: rundiffusion-juggernaut-pro-flux
+  namespace: together
+  revision: '1'
+use: base-models/together-rundiffusion-juggernaut-pro-flux@1
+set:
+  provider: together/together@1
+  model: RunDiffusion/Juggernaut-pro-flux
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.0049'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/together-rundiffusion-juggernaut-pro-flux@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/Salesforce/Llama-Rank-V1
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-02-06
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12364911379880063171'
+  name: salesforce-llama-rank-v1
+  namespace: together
+  revision: '1'
+use: base-models/together-salesforce-llama-rank-v1@1
+set:
+  provider: together/together@1
+  model: Salesforce/Llama-Rank-V1
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/together-salesforce-llama-rank-v1@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: together_ai/stabilityai/stable-diffusion-xl-base-1.0
+# Provider source: https://www.together.ai/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13697457267165393092'
+  name: stabilityai-stable-diffusion-xl-base-1-0
+  namespace: together
+  revision: '1'
+use: base-models/stabilityai-stable-diffusion-xl-base-1-0@1
+set:
+  provider: together/together@1
+  model: stabilityai/stable-diffusion-xl-base-1.0
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.0019'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-stable-diffusion-xl-base-1-0@1
+    fields:
+    - input_pixels
+    estimate: true
+---
+# Registry: together_ai/tencent/Hy4
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7642855735160941638'
+  name: tencent-hy4
+  namespace: together
+  revision: '1'
+use: base-models/tencent-hy4@1
+set:
+  provider: together/together@1
+  model: tencent/Hy4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.834000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.501000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/thinkingmachines/Inkling
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-12-09
+# Upstream successor: together_ai/thinkingmachines/Inkling-2-Small
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17725049947819792486'
+  name: thinkingmachines-inkling
+  namespace: together
+  revision: '1'
+use: base-models/thinkingmachines-inkling@1
+set:
+  provider: together/together@1
+  model: thinkingmachines/Inkling
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 524288
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 524288}
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/thinkingmachines/inkling
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-12-09
+# Upstream successor: together_ai/thinkingmachines/Inkling-2-Small
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '894961281354537652'
+  name: thinkingmachines-inkling-12831ad796
+  namespace: together
+  revision: '1'
+use: base-models/thinkingmachines-inkling@1
+set:
+  provider: together/together@1
+  model: thinkingmachines/inkling
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 524288
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/thinkingmachines/Inkling-2-Small
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17550959795148629785'
+  name: thinkingmachines-inkling-2-small
+  namespace: together
+  revision: '1'
+use: base-models/thinkingmachines-inkling-2-small@1
+set:
+  provider: together/together@1
+  model: thinkingmachines/Inkling-2-Small
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling-2-small@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/together/Tev1-4B-experimental
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-12-09
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7075349785821648870'
+  name: together-tev1-4b-experimental
+  namespace: together
+  revision: '1'
+use: base-models/together-together-tev1-4b-experimental@1
+set:
+  provider: together/together@1
+  model: together/Tev1-4B-experimental
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/together-together-tev1-4b-experimental@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/togethercomputer/CodeLlama-34b-Instruct
+# Upstream deprecation: 2026-10-30
+# Upstream successor: together_ai/meta-models/Muse-Glimmer-30B
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8526725537411247506'
+  name: togethercomputer-codellama-34b-instruct
+  namespace: together
+  revision: '1'
+use: base-models/together-togethercomputer-codellama-34b-instruct@1
+set:
+  provider: together/together@1
+  model: togethercomputer/CodeLlama-34b-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000000000001000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+    output_tokens:
+      amount: '0.8000000000000001000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/together-togethercomputer-codellama-34b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/Wan-AI/Wan2.6-image
+# Provider source: https://api.together.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5596208670193499967'
+  name: wan-ai-wan2-6-image
+  namespace: together
+  revision: '1'
+use: base-models/together-wan-ai-wan2-6-image@1
+set:
+  provider: together/together@1
+  model: Wan-AI/Wan2.6-image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/together-wan-ai-wan2-6-image@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-4.5-Air-FP8
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-04-02
+# Upstream successor: together_ai/zai-org/GLM-5.3-Flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11277023822996733025'
+  name: zai-org-glm-4-5-air-fp8
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-4-5-air-fp8@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-4.5-Air-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5-air-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-4.6
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-29
+# Upstream successor: together_ai/zai-org/GLM-5.3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12179954236532051903'
+  name: zai-org-glm-4-6
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-4-6@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 202752
+    output: 202752
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-4.7
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-04-02
+# Upstream successor: together_ai/zai-org/GLM-5.3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4299457717801053814'
+  name: zai-org-glm-4-7
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-4-7@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-4.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  limits:
+    input: 202752
+    output: 202752
+  price:
+    uncached_input_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-5
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-06-22
+# Upstream successor: together_ai/zai-org/GLM-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10486318541037046934'
+  name: zai-org-glm-5
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-5@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 202752
+    output: 202752
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-5.1
+# Provider source: https://api.together.ai/v1/models
+# Upstream deprecation: 2026-07-10
+# Upstream successor: together_ai/zai-org/GLM-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16588906587324941811'
+  name: zai-org-glm-5-1
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-5-1@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 202752
+    output: 202752
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-5.2
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4913873324172035267'
+  name: zai-org-glm-5-2
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-5.3
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3609085897119968660'
+  name: zai-org-glm-5-3
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: together_ai/zai-org/GLM-5.3-Flash
+# Provider source: https://api.together.ai/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14146450144527511642'
+  name: zai-org-glm-5-3-flash
+  namespace: together
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: together/together@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

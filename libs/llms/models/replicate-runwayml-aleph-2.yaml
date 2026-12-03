@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1476063434244926605'
+  name: replicate-runwayml-aleph-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: runwayml/aleph-2
+  price:
+    output_duration_ms:
+      amount: '0.336'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/runwayml/aleph-2
+      note: Reference tariff from replicate/runwayml-aleph-2@1.
+      estimate: true

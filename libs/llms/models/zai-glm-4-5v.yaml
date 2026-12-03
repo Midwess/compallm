@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11232459392160632348'
+  name: zai-glm-4-5v
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zai/zai@1
+  model: zai/glm-4.5v
+  price:
+    output_tokens:
+      amount: '1.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-4-5v@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-4-5v@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3844233829052331490'
+  name: qwen-z-image-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: qwen/z-image-turbo
+  price:
+    processed_megapixels:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/z-image/turbo
+      note: Reference tariff from fal-ai/fal-ai-z-image-turbo@1.
+      estimate: true

@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12213872556692844540'
+  name: aihubmix-qwen3-6-max-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.6-max-preview
+  price:
+    cache_read_tokens:
+      amount: '0.1268000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-6-max-preview@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '1.585000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-6-max-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '7.608000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-6-max-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.268000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-6-max-preview@1.
+      estimate: true

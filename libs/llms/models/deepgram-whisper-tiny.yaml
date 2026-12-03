@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3994142355530102842'
+  name: deepgram-whisper-tiny
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/whisper-tiny
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/whisper-tiny@1.
+      estimate: true

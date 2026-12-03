@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3294083317022803517'
+  name: meta-llama-llama3-405b-instruct-maas
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: meta-llama/llama3-405b-instruct-maas
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing#partner-models
+      note: Reference tariff from vertex-ai/meta-llama3-405b-instruct-maas@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing#partner-models
+      note: Reference tariff from vertex-ai/meta-llama3-405b-instruct-maas@1.
+      estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16470779474117589006'
+  name: lemonade-gemma-3-4b-it-gguf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: lemonade/lemonade@1
+  model: Gemma-3-4b-it-GGUF
+  price:
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lemonade/gemma-3-4b-it-gguf@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lemonade/gemma-3-4b-it-gguf@1.
+      estimate: true

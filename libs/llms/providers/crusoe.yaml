@@ -1,0 +1,393 @@
+# Crusoe (`crusoe`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: crusoe
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13836700296732336512'
+  name: crusoe
+  namespace: crusoe
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.inference.crusoecloud.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-ai-deepseek-r1-0528: crusoe/deepseek-ai-deepseek-r1-0528@1
+    deepseek-ai-deepseek-v3-0324: crusoe/deepseek-ai-deepseek-v3-0324@1
+    google-gemma-3-12b-it: crusoe/google-gemma-3-12b-it@1
+    meta-llama-llama-3-3-70b-instruct: crusoe/meta-llama-llama-3-3-70b-instruct@1
+    moonshotai-kimi-k2-thinking: crusoe/moonshotai-kimi-k2-thinking@1
+    openai-gpt-oss-120b: crusoe/openai-gpt-oss-120b@1
+    qwen-qwen3-235b-a22b-instruct-2507: crusoe/qwen-qwen3-235b-a22b-instruct-2507@1
+---
+# Registry: crusoe/deepseek-ai/DeepSeek-R1-0528
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13351495908631711208'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: crusoe
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-0528@1
+set:
+  provider: crusoe/crusoe@1
+  model: deepseek-ai/DeepSeek-R1-0528
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+  limits:
+    input: 163840
+    output: 163840
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 163840}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-0528@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: crusoe/deepseek-ai/DeepSeek-V3-0324
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12960047616864930890'
+  name: deepseek-ai-deepseek-v3-0324
+  namespace: crusoe
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-0324@1
+set:
+  provider: crusoe/crusoe@1
+  model: deepseek-ai/DeepSeek-V3-0324
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 163840
+    output: 163840
+  price:
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 163840}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-0324@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: crusoe/google/gemma-3-12b-it
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13799453602124269609'
+  name: google-gemma-3-12b-it
+  namespace: crusoe
+  revision: '1'
+use: base-models/google-gemma-3-12b-it@1
+set:
+  provider: crusoe/crusoe@1
+  model: google/gemma-3-12b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/google-gemma-3-12b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: crusoe/meta-llama/Llama-3.3-70B-Instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9073883650076812672'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: crusoe
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: crusoe/crusoe@1
+  model: meta-llama/Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: crusoe/moonshotai/Kimi-K2-Thinking
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17953393181275075219'
+  name: moonshotai-kimi-k2-thinking
+  namespace: crusoe
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-thinking@1
+set:
+  provider: crusoe/crusoe@1
+  model: moonshotai/Kimi-K2-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-thinking@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: crusoe/openai/gpt-oss-120b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '235492322311437525'
+  name: openai-gpt-oss-120b
+  namespace: crusoe
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: crusoe/crusoe@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: crusoe/Qwen/Qwen3-235B-A22B-Instruct-2507
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13003505404500471501'
+  name: qwen-qwen3-235b-a22b-instruct-2507
+  namespace: crusoe
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+set:
+  provider: crusoe/crusoe@1
+  model: Qwen/Qwen3-235B-A22B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

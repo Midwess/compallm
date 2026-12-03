@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17704435114284461306'
+  name: inferenceapis-kimi-k2-7-code
+  namespace: base-models
+  revision: '1'
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: kimi-k2.7-code
+  price:
+    cache_read_tokens:
+      amount: '0.18000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inferenceapis.com/pricing
+      note: Reference tariff from inferenceapis/kimi-k2-7-code@1.
+      estimate: true
+    output_tokens:
+      amount: '4.42000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inferenceapis.com/pricing
+      note: Reference tariff from inferenceapis/kimi-k2-7-code@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.89000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inferenceapis.com/pricing
+      note: Reference tariff from inferenceapis/kimi-k2-7-code@1.
+      estimate: true

@@ -1,0 +1,166 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2578327138229088697'
+  name: azure-gpt-4o-realtime-preview-2024-12-17
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-4o-realtime-preview-2024-12-17
+  price:
+    cache_read_audio_tokens:
+      amount: '2.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-4o-realtime-preview-2024-12-17@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-4o-realtime-preview-2024-12-17@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '40.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-4o-realtime-preview-2024-12-17@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '80.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-4o-realtime-preview-2024-12-17@1.
+      estimate: true
+    output_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-4o-realtime-preview-2024-12-17@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-4o-realtime-preview-2024-12-17@1.
+      estimate: true
+rules:
+  azure-eu-gpt-4o-realtime-preview-2024-12-17:
+    when: response.inference_geography == "eu"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '2.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        input_audio_tokens:
+          amount: '44.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        output_audio_tokens:
+          amount: '88.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        output_tokens:
+          amount: '22.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+  azure-us-gpt-4o-realtime-preview-2024-12-17:
+    when: response.inference_geography == "us"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '2.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        input_audio_tokens:
+          amount: '44.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        output_audio_tokens:
+          amount: '88.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        output_tokens:
+          amount: '22.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-4o-realtime-preview-2024-12-17
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-4o-realtime-preview-2024-12-17
+          estimate: true

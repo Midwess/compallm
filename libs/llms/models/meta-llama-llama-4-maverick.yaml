@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5452253793947707274'
+  name: meta-llama-llama-4-maverick
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: meta-llama/llama-4-maverick
+  price:
+    cache_read_tokens:
+      amount: '0.17'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/meta-llama-llama-4-maverick@1.
+    output_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/meta-llama-llama-4-maverick@1.
+    uncached_input_tokens:
+      amount: '0.35'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/meta-llama-llama-4-maverick@1.

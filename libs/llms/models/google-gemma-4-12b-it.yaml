@@ -1,0 +1,103 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5587349908837195570'
+  name: google-gemma-4-12b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sail/sail@1
+  model: google/gemma-4-12b-it
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.sailresearch.com/models
+      note: Reference tariff from sail/google-gemma-4-12b-it@1.
+      estimate: true
+    output_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.sailresearch.com/models
+      note: Reference tariff from sail/google-gemma-4-12b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.sailresearch.com/models
+      note: Reference tariff from sail/google-gemma-4-12b-it@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-balanced:
+    when: response.service_tier == "balanced"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.07000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/google-gemma-4-12b-it@1.
+          estimate: true
+        output_tokens:
+          amount: '2.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/google-gemma-4-12b-it@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/google-gemma-4-12b-it@1.
+          estimate: true
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/google-gemma-4-12b-it@1.
+          estimate: true
+        output_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/google-gemma-4-12b-it@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/google-gemma-4-12b-it@1.
+          estimate: true

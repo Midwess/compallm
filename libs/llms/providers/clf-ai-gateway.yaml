@@ -1,0 +1,687 @@
+# CLF AI Gateway (`clf_ai_gateway`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: clf_ai_gateway
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '2791703177860897895'
+  name: clf-ai-gateway
+  namespace: clf-ai-gateway
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash: clf-ai-gateway/deepseek-v4-1-flash@1
+    deepseek-v4-flash: clf-ai-gateway/deepseek-v4-flash@1
+    deepseek-v4-pro: clf-ai-gateway/deepseek-v4-pro@1
+    glm-4-7-flash: clf-ai-gateway/glm-4-7-flash@1
+    glm-5-2: clf-ai-gateway/glm-5-2@1
+    glm-5-3: clf-ai-gateway/glm-5-3@1
+    glm-5-3-flash: clf-ai-gateway/glm-5-3-flash@1
+    kimi-k2-6: clf-ai-gateway/kimi-k2-6@1
+    kimi-k2-7-code: clf-ai-gateway/kimi-k2-7-code@1
+    qwen3-8-27b: clf-ai-gateway/qwen3-8-27b@1
+---
+# Registry: clf_ai_gateway/deepseek-v4.1-flash
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16041131868574567689'
+  name: deepseek-v4-1-flash
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/clf-ai-gateway-deepseek-v4-1-flash@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.002000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.48000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/clf-ai-gateway-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/deepseek-v4-flash
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '528185583461024094'
+  name: deepseek-v4-flash
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/clf-ai-gateway-deepseek-v4-flash@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.005000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.176000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.528000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/clf-ai-gateway-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/deepseek-v4-pro
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12640445143104449647'
+  name: deepseek-v4-pro
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/clf-ai-gateway-deepseek-v4-pro@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.017000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.528000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.584000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/clf-ai-gateway-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/glm-4.7-flash
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2602761927093769861'
+  name: glm-4-7-flash
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/zai-glm-4-7-flash@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: glm-4.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.024000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/glm-5.2
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1124960235796659213'
+  name: glm-5-2
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/clf-ai-gateway-glm-5-2@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.104000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.76000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/clf-ai-gateway-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/glm-5.3
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6539067210372444351'
+  name: glm-5-3
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.104000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.76000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/glm-5.3-flash
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18405576999049897366'
+  name: glm-5-3-flash
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.012000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/kimi-k2.6
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '45059230579805762'
+  name: kimi-k2-6
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: kimi-k2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.064000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/kimi-k2.7-code
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9114990300101409361'
+  name: kimi-k2-7-code
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/clf-ai-gateway-kimi-k2-7-code@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: kimi-k2.7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.076000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/clf-ai-gateway-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: clf_ai_gateway/qwen3.8-27b
+# Provider source: https://clfaigateway.dev/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15358836341374146884'
+  name: qwen3-8-27b
+  namespace: clf-ai-gateway
+  revision: '1'
+use: base-models/clf-ai-gateway-qwen3-8-27b@1
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: qwen3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - xhigh
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/clf-ai-gateway-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

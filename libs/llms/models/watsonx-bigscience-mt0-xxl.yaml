@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6486634783622918585'
+  name: watsonx-bigscience-mt0-xxl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: watsonx/watsonx@1
+  model: bigscience/mt0-xxl
+  price:
+    output_tokens:
+      amount: '1.908000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+      note: Reference tariff from watsonx/bigscience-mt0-xxl@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.908000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+      note: Reference tariff from watsonx/bigscience-mt0-xxl@1.
+      estimate: true

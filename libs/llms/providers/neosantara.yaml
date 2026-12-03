@@ -1,0 +1,23 @@
+# Neosantara (`neosantara`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: neosantara
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '1967943364955592029'
+  name: neosantara
+  namespace: neosantara
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.neosantara.xyz/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models: {}

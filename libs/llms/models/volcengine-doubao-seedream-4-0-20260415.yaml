@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10482729042786540170'
+  name: volcengine-doubao-seedream-4-0-20260415
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-4-0-20260415
+  price:
+    output_images:
+      amount: '0.028571429'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seedream-4-0-20260415@1.
+      estimate: true

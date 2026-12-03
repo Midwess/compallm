@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3550545926663071976'
+  name: qwen-qwen3-vl-30b-a3b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: qwen/qwen3-vl-30b-a3b-instruct
+  price:
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-vl-30b-a3b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-vl-30b-a3b-instruct@1.
+      estimate: true

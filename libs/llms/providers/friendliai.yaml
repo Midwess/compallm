@@ -1,0 +1,360 @@
+# FriendliAI (`friendliai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: friendliai
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4723356854655335491'
+  name: friendliai
+  namespace: friendliai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.friendli.ai/serverless/v1
+  models:
+    google-gemma-4-31b-it: friendliai/google-gemma-4-31b-it@1
+    zai-org-glm-5-2: friendliai/zai-org-glm-5-2@1
+    zai-org-glm-5-3: friendliai/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: friendliai/zai-org-glm-5-3-flash@1
+---
+# Registry: friendliai/google/gemma-4-31B-it
+# Provider source: https://api.friendli.ai/serverless/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9022250061746164891'
+  name: google-gemma-4-31b-it
+  namespace: friendliai
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: friendliai/friendliai@1
+  model: google/gemma-4-31B-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+      native: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: friendliai/zai-org/GLM-5.1
+# Provider source: https://api.friendli.ai/serverless/v1/models
+# Upstream deprecation: 2026-11-20
+# Upstream successor: friendliai/zai-org/GLM-5.3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12850819600776899159'
+  name: zai-org-glm-5-1
+  namespace: friendliai
+  revision: '1'
+use: base-models/zai-glm-5-1@1
+set:
+  provider: friendliai/friendliai@1
+  model: zai-org/GLM-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 202752
+    output: 202752
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 202752}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: friendliai/zai-org/GLM-5.2
+# Provider source: https://api.friendli.ai/serverless/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8501464426879855835'
+  name: zai-org-glm-5-2
+  namespace: friendliai
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: friendliai/friendliai@1
+  model: zai-org/GLM-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: friendliai/zai-org/GLM-5.3
+# Provider source: https://api.friendli.ai/serverless/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17255990157740260140'
+  name: zai-org-glm-5-3
+  namespace: friendliai
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: friendliai/friendliai@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.234000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: friendliai/zai-org/GLM-5.3-Flash
+# Provider source: https://api.friendli.ai/serverless/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15101325234291724145'
+  name: zai-org-glm-5-3-flash
+  namespace: friendliai
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: friendliai/friendliai@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    video: {}
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

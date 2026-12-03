@@ -74,7 +74,6 @@ pub async fn create(
             model.connection.authentication = connection.authentication.clone();
         }
         model.connection.endpoint = connection.endpoint.clone();
-        model.organization_id = permission.organization_id();
         model.validate()?;
         models.push(model);
     }
@@ -112,22 +111,34 @@ pub async fn create(
         })?,
     )
     .map_err(|_| Error::message("The API key could not be protected."))?;
-    let provider = compallm_core::provider::Provider {
-        id: 0,
-        organization_id: permission.organization_id(),
-        name: input.name,
-        description: template.description,
-        logo_url,
-        template_id: Some(input.provider_catalog_id),
+    let mut provider = compallm_core::provider::Provider::new(
+        permission.organization_id(),
+        input.name,
         connection,
-        headers: input
-            .headers
-            .into_iter()
-            .map(|v| (v.key, v.value))
-            .collect(),
-        api_key: key,
-        models,
-    };
+        key,
+    );
+    provider.description = template.description;
+    provider.logo_url = logo_url;
+    provider.set_catalog_origin(Some(template.revision_id));
+    if provider
+        .connection
+        .base_url
+        .as_deref()
+        .map(|url| url.trim_end_matches('/'))
+        == template
+            .connection
+            .base_url
+            .as_deref()
+            .map(|url| url.trim_end_matches('/'))
+    {
+        provider.config_url = template.config_url;
+    }
+    provider.headers = input
+        .headers
+        .into_iter()
+        .map(|v| (v.key, v.value))
+        .collect();
+    provider.models = models;
     let created = service
         .create(&permission, provider)
         .await

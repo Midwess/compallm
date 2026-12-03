@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6794310554378701825'
+  name: stabilityai-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: stability-ai/stability-ai@1
+  model: stabilityai/fast
+  price:
+    edited_images:
+      amount: '0.002'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from stability-ai/fast@1.
+      estimate: true

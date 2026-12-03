@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7539068239442732599'
+  name: minimax-minimax-m3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/minimax-m3
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m3@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m3@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-512k-tokens:
+    when: usage.input_tokens > 512000
+    priority: 612
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from minimax/minimax-m3@1.
+          estimate: true
+        output_tokens:
+          amount: '2.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from minimax/minimax-m3@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from minimax/minimax-m3@1.
+          estimate: true

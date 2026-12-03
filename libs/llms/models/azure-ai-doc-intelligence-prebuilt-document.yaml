@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10825669436361397927'
+  name: azure-ai-doc-intelligence-prebuilt-document
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: doc-intelligence/prebuilt-document
+  price:
+    ocr_pages:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/ai-document-intelligence/
+      note: Reference tariff from azure-ai/doc-intelligence-prebuilt-document@1.
+      estimate: true

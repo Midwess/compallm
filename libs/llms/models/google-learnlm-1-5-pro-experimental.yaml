@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10642918305923070765'
+  name: google-learnlm-1-5-pro-experimental
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/learnlm-1.5-pro-experimental
+  price:
+    input_characters:
+      amount: '0'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://aistudio.google.com
+      note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+      estimate: true
+    input_images:
+      amount: '0'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://aistudio.google.com
+      note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aistudio.google.com
+      note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aistudio.google.com
+      note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+      estimate: true
+rules:
+  input-cost-per-character-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        input_characters:
+          amount: '0'
+          per:
+            quantity: '1'
+            unit: character
+          currency: USD
+          source: https://aistudio.google.com
+          note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+          estimate: true
+        input_images:
+          amount: '0'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://aistudio.google.com
+          note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+          estimate: true
+        output_tokens:
+          amount: '0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://aistudio.google.com
+          note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://aistudio.google.com
+          note: Reference tariff from gemini/learnlm-1-5-pro-experimental@1.
+          estimate: true

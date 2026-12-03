@@ -1,0 +1,422 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3994473026385111596'
+  name: bedrock-moonshotai-kimi-k3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: moonshotai.kimi-k3
+  price:
+    cache_read_tokens:
+      amount: '0.33000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '4.125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+      estimate: true
+    output_tokens:
+      amount: '16.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+      estimate: true
+rules:
+  bedrock-us-gov-east-1-moonshotai-kimi-k3:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.396000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        cache_write_tokens:
+          amount: '4.95000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        output_tokens:
+          amount: '19.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-east-1-moonshotai-kimi-k3-1dd341b036:
+    when: response.region == "us-gov-east-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.693000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        cache_write_tokens:
+          amount: '8.6625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        output_tokens:
+          amount: '34.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '6.93000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-east-1-moonshotai-kimi-k3-77f925dbe8:
+    when: response.region == "us-gov-east-1" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '9.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.98000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-east-1-moonshotai-kimi-k3-dde352b600:
+    when: response.region == "us-gov-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.198000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        cache_write_tokens:
+          amount: '2.475000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        output_tokens:
+          amount: '9.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.98000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-west-1-moonshotai-kimi-k3:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.396000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        cache_write_tokens:
+          amount: '4.95000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        output_tokens:
+          amount: '19.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-west-1-moonshotai-kimi-k3-2841a02daf:
+    when: response.region == "us-gov-west-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.198000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        cache_write_tokens:
+          amount: '2.475000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        output_tokens:
+          amount: '9.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.98000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-west-1-moonshotai-kimi-k3-a33ac28db8:
+    when: response.region == "us-gov-west-1" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '9.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.98000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+  bedrock-us-gov-west-1-moonshotai-kimi-k3-be10829f34:
+    when: response.region == "us-gov-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.693000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        cache_write_tokens:
+          amount: '8.6625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        output_tokens:
+          amount: '34.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+        uncached_input_tokens:
+          amount: '6.93000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/moonshotai.kimi-k3
+          estimate: true
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.165000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '2.0625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+        output_tokens:
+          amount: '8.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5775000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '7.21875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+        output_tokens:
+          amount: '28.875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.775000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k3@1.
+          estimate: true

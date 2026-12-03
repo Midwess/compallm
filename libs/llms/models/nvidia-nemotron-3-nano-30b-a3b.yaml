@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15036185945418743562'
+  name: nvidia-nemotron-3-nano-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: nvidia/nemotron-3-nano-30b-a3b
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/nvidia-nemotron-3-nano-30b-a3b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/nvidia-nemotron-3-nano-30b-a3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/nvidia-nemotron-3-nano-30b-a3b@1.
+      estimate: true

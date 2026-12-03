@@ -1,0 +1,57 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5483123206175588857'
+  name: kyma-grok-build
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: grok-build
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/grok-build@1.
+      estimate: true
+    output_tokens:
+      amount: '2.777000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/grok-build@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.389000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/grok-build@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        output_tokens:
+          amount: '5.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/grok-build@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/grok-build@1.
+          estimate: true

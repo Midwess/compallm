@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17519267424594143552'
+  name: qwen-qwen-audio-3-1-tts-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen-audio-3.1-tts-plus
+  price:
+    input_characters:
+      amount: '0.00003'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen-audio-3-1-tts-plus@1.
+      estimate: true

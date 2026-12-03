@@ -1714,9 +1714,8 @@ type ThemePreferences {
 }
 
 type ThinkingBudget {
-  minTokens: Float!
+  minTokens: Float
   maxTokens: Float!
-  defaultTokens: Float
 }
 
 type ThinkingConfiguration {

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5442807226788317109'
+  name: fal-ai-stepx-edit2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/stepx-edit2
+  price:
+    processed_megapixels:
+      amount: '0.2'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/stepx-edit2
+      note: Reference tariff from fal-ai/fal-ai-stepx-edit2@1.
+      estimate: true

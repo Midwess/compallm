@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10030568835419031501'
+  name: perplexity-deepseek-v4-flash-0731
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/deepseek-v4-flash-0731
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-deepseek-v4-flash-0731@1.
+      estimate: true
+    output_tokens:
+      amount: '0.26000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-deepseek-v4-flash-0731@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.13000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-deepseek-v4-flash-0731@1.
+      estimate: true

@@ -1,0 +1,77 @@
+# bedrock-invoke
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: bedrock-invoke
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '1250590548934471487'
+  name: bedrock-invoke
+  namespace: bedrock-invoke
+  revision: '1'
+set:
+  config_url: unknown
+  authentication:
+    type: adapter
+    name: aws_bedrock_invoke
+  models: {}
+---
+# Registry: bedrock/invoke/anthropic.claude-3-5-sonnet-20240620-v1:0
+# Upstream deprecation: 2026-11-13
+# Upstream successor: anthropic.claude-sonnet-5-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7368138698533650517'
+  name: anthropic-claude-3-5-sonnet-20240620-v1-0
+  namespace: bedrock-invoke
+  revision: '1'
+use: base-models/anthropic-claude-3-5-sonnet-20240620@1
+set:
+  provider: bedrock-invoke/bedrock-invoke@1
+  model: anthropic.claude-3-5-sonnet-20240620-v1:0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-3-5-sonnet-20240620@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

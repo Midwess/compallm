@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13219492434642035367'
+  name: fal-ai-speridlabs-iris-z-text-to-rgbd
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: speridlabs/iris-z/text-to-rgbd
+  price:
+    processed_megapixels:
+      amount: '0.14'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/speridlabs/iris-z/text-to-rgbd
+      note: Reference tariff from fal-ai/speridlabs-iris-z-text-to-rgbd@1.
+      estimate: true

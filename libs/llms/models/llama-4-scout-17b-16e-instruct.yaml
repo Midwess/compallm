@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4116200007561191170'
+  namespace: base-models
+  name: llama-4-scout-17b-16e-instruct
+  revision: '1'
+set:
+  provider: vercel-ai-gateway/vercel-ai-gateway@1
+  model: meta/llama-4-scout
+  price:
+    uncached_input_tokens:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://vercel.com/ai-gateway/models/meta/llama-4-scout
+      note: Vercel AI Gateway public API reference rate for meta/llama-4-scout. Reference for the underlying Scout checkpoint. NVIDIA publishes the FP8 quantization.
+    output_tokens:
+      amount: '0.66'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://vercel.com/ai-gateway/models/meta/llama-4-scout
+      note: Vercel AI Gateway public API reference rate for meta/llama-4-scout. Reference for the underlying Scout checkpoint. NVIDIA publishes the FP8 quantization.

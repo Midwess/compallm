@@ -1,0 +1,32 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4512553713720666108'
+  name: meta-llama-meta-llama-3-1-8b-instruct-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: meta-llama/meta-llama-3.1-8b-instruct-turbo
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    output_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/meta-llama-meta-llama-3-1-8b-instruct-turbo@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/meta-llama-meta-llama-3-1-8b-instruct-turbo@1.
+      estimate: true

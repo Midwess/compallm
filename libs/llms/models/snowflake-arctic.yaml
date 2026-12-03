@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5913907659140278271'
+  namespace: base-models
+  name: snowflake-arctic
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: snowflake-arctic
+  price:
+    uncached_input_tokens:
+      amount: '1.68'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://cloudprice.net/models/snowflake-arctic
+      note: CloudPrice historical Snowflake USD comparison reference rate for snowflake-arctic. USD estimate at $2 per credit using the historical 0.84-credit rates for input and output.
+    output_tokens:
+      amount: '1.68'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://cloudprice.net/models/snowflake-arctic
+      note: CloudPrice historical Snowflake USD comparison reference rate for snowflake-arctic. USD estimate at $2 per credit using the historical 0.84-credit rates for input and output.

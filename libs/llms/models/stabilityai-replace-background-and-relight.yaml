@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1059509578749226572'
+  name: stabilityai-replace-background-and-relight
+  namespace: base-models
+  revision: '1'
+set:
+  provider: stability-ai/stability-ai@1
+  model: stabilityai/replace-background-and-relight
+  price:
+    edited_images:
+      amount: '0.008'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from stability-ai/replace-background-and-relight@1.
+      estimate: true

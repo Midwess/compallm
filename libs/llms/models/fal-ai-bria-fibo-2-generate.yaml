@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14342496069217789451'
+  name: fal-ai-bria-fibo-2-generate
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/fibo-2/generate
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/bria/fibo-2/generate
+      note: Reference tariff from fal-ai/bria-fibo-2-generate@1.
+      estimate: true

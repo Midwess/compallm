@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12615852405714793307'
+  name: libertai-gemma-4-31b-it-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: libertai/libertai@1
+  model: gemma-4-31b-it-thinking
+  price:
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/gemma-4-31b-it-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/gemma-4-31b-it-thinking@1.
+      estimate: true

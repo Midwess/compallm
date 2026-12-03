@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17570478670977900483'
+  name: bytedance-seed-seed-2-0-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: bytedance-seed/seed-2.0-mini
+  price:
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/seed-2-0-mini
+      note: Reference tariff from empiriolabs/seed-2-0-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/seed-2-0-mini
+      note: Reference tariff from empiriolabs/seed-2-0-mini@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        output_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/seed-2-0-mini
+          note: Reference tariff from empiriolabs/seed-2-0-mini@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.24000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/seed-2-0-mini
+          note: Reference tariff from empiriolabs/seed-2-0-mini@1.
+          estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '382341385386356031'
+  name: fireworks-accounts-fireworks-models-qwen3-30b-a3b-thinking-2507
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/qwen3-30b-a3b-thinking-2507
+  price:
+    output_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-qwen3-30b-a3b-thinking-2507@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-qwen3-30b-a3b-thinking-2507@1.
+      estimate: true

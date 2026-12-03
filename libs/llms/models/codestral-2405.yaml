@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10311802912850443642'
+  namespace: base-models
+  name: codestral-2405
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: codestral-2405
+  price:
+    uncached_input_tokens:
+      amount: '0.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Codestral pricing reference rate for codestral-2405.
+    output_tokens:
+      amount: '0.60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Codestral pricing reference rate for codestral-2405.

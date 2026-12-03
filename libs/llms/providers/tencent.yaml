@@ -1,0 +1,1178 @@
+# Tencent TokenHub (`tencent`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: tencent
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3051038772930895737'
+  name: tencent
+  namespace: tencent
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://tokenhub-intl.tencentcloudmaas.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash: tencent/deepseek-v4-1-flash@1
+    deepseek-v4-flash: tencent/deepseek-v4-flash@1
+    deepseek-v4-pro: tencent/deepseek-v4-pro@1
+    deepseek-v4-pro-0813: tencent/deepseek-v4-pro-0813@1
+    glm-5-2: tencent/glm-5-2@1
+    glm-5-3: tencent/glm-5-3@1
+    glm-5-3-flash: tencent/glm-5-3-flash@1
+    glm-5-3-flashx: tencent/glm-5-3-flashx@1
+    hy4: tencent/hy4@1
+    hy4-preview: tencent/hy4-preview@1
+    kimi-k2-7-code: tencent/kimi-k2-7-code@1
+    kimi-k2-7-code-highspeed: tencent/kimi-k2-7-code-highspeed@1
+    kimi-k2-8-preview: tencent/kimi-k2-8-preview@1
+    kimi-k3: tencent/kimi-k3@1
+    minimax-m3: tencent/minimax-m3@1
+    seedream-image-v5-0-flash: tencent/seedream-image-v5-0-flash@1
+    seedream-image-v5-0-lite: tencent/seedream-image-v5-0-lite@1
+    seedream-image-v5-0-pro: tencent/seedream-image-v5-0-pro@1
+---
+# Registry: tencent/deepseek-v4.1-flash
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11717630886209315174'
+  name: deepseek-v4-1-flash
+  namespace: tencent
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: tencent/tencent@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/deepseek-v4-flash
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17207148960599558534'
+  name: deepseek-v4-flash
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-deepseek-v4-flash@1
+set:
+  provider: tencent/tencent@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.0028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 384000}
+fallback:
+  price:
+  - use: base-models/tencent-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/deepseek-v4-pro
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4328250966684715745'
+  name: deepseek-v4-pro
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-deepseek-v4-pro@1
+set:
+  provider: tencent/tencent@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.145000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.74000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.48000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 384000}
+fallback:
+  price:
+  - use: base-models/tencent-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/deepseek-v4-pro-0813
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3157724621904731829'
+  name: deepseek-v4-pro-0813
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-deepseek-v4-pro-0813@1
+set:
+  provider: tencent/tencent@1
+  model: deepseek-v4-pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/glm-5.2
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12442683508251390514'
+  name: glm-5-2
+  namespace: tencent
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: tencent/tencent@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/glm-5.3
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5811159572080702333'
+  name: glm-5-3
+  namespace: tencent
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: tencent/tencent@1
+  model: glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/glm-5.3-flash
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8117439769501918728'
+  name: glm-5-3-flash
+  namespace: tencent
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: tencent/tencent@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/glm-5.3-flashx
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9457576720457806280'
+  name: glm-5-3-flashx
+  namespace: tencent
+  revision: '1'
+use: base-models/zai-glm-5-3-flashx@1
+set:
+  provider: tencent/tencent@1
+  model: glm-5.3-flashx
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.37000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flashx@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/hy4
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12444283936590789684'
+  name: hy4
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-hy4@1
+set:
+  provider: tencent/tencent@1
+  model: hy4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 960000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.021000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.417000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2505000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/hy4-preview
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6989057996057722385'
+  name: hy4-preview
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-hy4-preview@1
+set:
+  provider: tencent/tencent@1
+  model: hy4-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 960000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.021000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.417000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2505000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-hy4-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/kimi-k2.7-code
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15026050140765852491'
+  name: kimi-k2-7-code
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-kimi-k2-7-code@1
+set:
+  provider: tencent/tencent@1
+  model: kimi-k2.7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/kimi-k2.7-code-highspeed
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3337168426858804070'
+  name: kimi-k2-7-code-highspeed
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-kimi-k2-7-code-highspeed@1
+set:
+  provider: tencent/tencent@1
+  model: kimi-k2.7-code-highspeed
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-kimi-k2-7-code-highspeed@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/kimi-k2.8-preview
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10805405441503680314'
+  name: kimi-k2-8-preview
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-kimi-k2-8-preview@1
+set:
+  provider: tencent/tencent@1
+  model: kimi-k2.8-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/tencent-kimi-k2-8-preview@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/kimi-k3
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17883668615790643475'
+  name: kimi-k3
+  namespace: tencent
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: tencent/tencent@1
+  model: kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/minimax-m3
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8423381903277774526'
+  name: minimax-m3
+  namespace: tencent
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: tencent/tencent@1
+  model: minimax-m3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: tencent/seedream-image-v5.0-flash
+# Provider source: https://cloud.tencent.com/document/product/1823/130055
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11189526972910346677'
+  name: seedream-image-v5-0-flash
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-seedream-image-v5-0-flash@1
+set:
+  provider: tencent/tencent@1
+  model: seedream-image-v5.0-flash
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.018'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_image_tokens:
+      amount: '1.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.tencent.com/document/product/1823/130055
+fallback:
+  price:
+  - use: base-models/tencent-seedream-image-v5-0-flash@1
+    fields:
+    - output_image_tokens
+    - output_images
+    estimate: true
+---
+# Registry: tencent/seedream-image-v5.0-lite
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4129716876926343987'
+  name: seedream-image-v5-0-lite
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-seedream-image-v5-0-lite@1
+set:
+  provider: tencent/tencent@1
+  model: seedream-image-v5.0-lite
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_image_tokens:
+      amount: '1.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+fallback:
+  price:
+  - use: base-models/tencent-seedream-image-v5-0-lite@1
+    fields:
+    - output_image_tokens
+    - output_images
+    estimate: true
+---
+# Registry: tencent/seedream-image-v5.0-pro
+# Provider source: https://www.tencentcloud.com/document/product/1300/78937
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1567437692528175243'
+  name: seedream-image-v5-0-pro
+  namespace: tencent
+  revision: '1'
+use: base-models/tencent-seedream-image-v5-0-pro@1
+set:
+  provider: tencent/tencent@1
+  model: seedream-image-v5.0-pro
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_image_tokens:
+      amount: '1.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+fallback:
+  price:
+  - use: base-models/tencent-seedream-image-v5-0-pro@1
+    fields:
+    - output_image_tokens
+    - output_images
+    estimate: true

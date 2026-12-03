@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12032873990474234151'
+  name: nace-parse-medium
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nace/nace@1
+  model: parse-medium
+  price:
+    ocr_pages:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://console.nace.ai/docs/perception/pricing
+      note: Reference tariff from nace/parse-medium@1.
+      estimate: true

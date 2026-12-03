@@ -1,0 +1,237 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18021982858717747297'
+  name: bedrock-mistral-mistral-large-2402-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: mistral.mistral-large-2402-v1:0
+  price:
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-large.md
+      note: Reference tariff from bedrock/mistral-mistral-large-2402-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-mistral-ai-mistral-large.md
+      note: Reference tariff from bedrock/mistral-mistral-large-2402-v1-0@1.
+      estimate: true
+rules:
+  bedrock-ap-south-1-mistral-mistral-large-2402-v1-0:
+    when: response.region == "ap-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '14.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-ap-southeast-2-mistral-mistral-large-2402-v1-0:
+    when: response.region == "ap-southeast-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '15.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-southeast-2/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-southeast-2/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-ca-central-1-mistral-mistral-large-2402-v1-0:
+    when: response.region == "ca-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '13.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-eu-west-1-mistral-mistral-large-2402-v1-0:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '13.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-eu-west-2-mistral-mistral-large-2402-v1-0:
+    when: response.region == "eu-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '15.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-2/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-2/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-eu-west-3-mistral-mistral-large-2402-v1-0:
+    when: response.region == "eu-west-3"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '15.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-sa-east-1-mistral-mistral-large-2402-v1-0:
+    when: response.region == "sa-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '20.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '6.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-us-east-1-mistral-mistral-large-2402-v1-0:
+    when: response.region == "us-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/mistral.mistral-large-2402-v1:0
+          estimate: true
+  bedrock-us-west-2-mistral-mistral-large-2402-v1-0:
+    when: response.region == "us-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/mistral.mistral-large-2402-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/mistral.mistral-large-2402-v1:0
+          estimate: true

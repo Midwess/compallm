@@ -1,0 +1,121 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7194050102949410557'
+  name: bedrock-amazon-nova-2-multimodal-embeddings-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.nova-2-multimodal-embeddings-v1:0
+  price:
+    input_duration_ms:
+      amount: '0.00014'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/model-catalog/serverless/amazon.nova-2-multimodal-embeddings-v1:0
+      note: Reference tariff from bedrock/amazon-nova-2-multimodal-embeddings-v1-0@1.
+      estimate: true
+    input_images:
+      amount: '0.00006'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/model-catalog/serverless/amazon.nova-2-multimodal-embeddings-v1:0
+      note: Reference tariff from bedrock/amazon-nova-2-multimodal-embeddings-v1-0@1.
+      estimate: true
+    input_tokens:
+      amount: '0.135000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/model-catalog/serverless/amazon.nova-2-multimodal-embeddings-v1:0
+      note: Reference tariff from bedrock/amazon-nova-2-multimodal-embeddings-v1-0@1.
+      estimate: true
+    input_video_duration_ms:
+      amount: '0.7'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/model-catalog/serverless/amazon.nova-2-multimodal-embeddings-v1:0
+      note: Reference tariff from bedrock/amazon-nova-2-multimodal-embeddings-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/model-catalog/serverless/amazon.nova-2-multimodal-embeddings-v1:0
+      note: Reference tariff from bedrock/amazon-nova-2-multimodal-embeddings-v1-0@1.
+      estimate: true
+rules:
+  bedrock-us-gov-west-1-amazon-nova-2-multimodal-embeddings-v1-0:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        input_duration_ms:
+          amount: '0.000168'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.nova-2-multimodal-embeddings-v1:0
+          estimate: true
+        input_images:
+          amount: '0.000072'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.nova-2-multimodal-embeddings-v1:0
+          estimate: true
+        input_tokens:
+          amount: '0.162000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.nova-2-multimodal-embeddings-v1:0
+          estimate: true
+        input_video_duration_ms:
+          amount: '0.84'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-west-1/index.json
+          note: Reference tariff from bedrock/amazon-nova-2-multimodal-embeddings-v1-0@1.
+          estimate: true
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.nova-2-multimodal-embeddings-v1:0
+          estimate: true
+  bedrock-us-gov-west-1-amazon-nova-2-multimodal-embeddings-v1-0-a33ac28db8:
+    when: response.region == "us-gov-west-1" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        input_tokens:
+          amount: '0.081000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.nova-2-multimodal-embeddings-v1:0
+          estimate: true

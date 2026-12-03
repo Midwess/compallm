@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1645357538827790637'
+  name: perplexity-mixtral-8x7b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: mixtral-8x7b-instruct
+  price:
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/mixtral-8x7b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/mixtral-8x7b-instruct@1.
+      estimate: true

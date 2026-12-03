@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12156936972987577670'
+  name: bedrock-amazon-titan-embed-g1-text-02
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.titan-embed-g1-text-02
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/amazon-titan-embed-g1-text-02@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/amazon-titan-embed-g1-text-02@1.
+      estimate: true

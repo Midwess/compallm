@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12980825843449518383'
+  name: replicate-flux-kontext-apps-multi-image-list
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: flux-kontext-apps/multi-image-list
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/flux-kontext-apps/multi-image-list
+      note: Reference tariff from replicate/flux-kontext-apps-multi-image-list@1.
+      estimate: true

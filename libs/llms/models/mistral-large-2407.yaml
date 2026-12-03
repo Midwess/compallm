@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17999675787754127989'
+  namespace: base-models
+  name: mistral-large-2407
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-large-2407
+  price:
+    uncached_input_tokens:
+      amount: '2.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Mistral Large 2 pricing reference rate for mistral-large-2407.
+    output_tokens:
+      amount: '6.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Mistral Large 2 pricing reference rate for mistral-large-2407.

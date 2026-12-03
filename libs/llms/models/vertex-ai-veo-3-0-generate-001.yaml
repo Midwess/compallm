@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '172161703727454685'
+  name: vertex-ai-veo-3-0-generate-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: veo-3.0-generate-001
+  price:
+    output_duration_ms:
+      amount: '0.4'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#veo
+      note: Reference tariff from vertex-ai/veo-3-0-generate-001@1.
+      estimate: true

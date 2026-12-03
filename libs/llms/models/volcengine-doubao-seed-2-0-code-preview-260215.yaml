@@ -1,0 +1,81 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10062215990233921594'
+  name: volcengine-doubao-seed-2-0-code-preview-260215
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-0-code-preview-260215
+  price: unknown
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '2.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.volcengine.com/docs/82379/1330310
+          note: Reference tariff from volcengine/doubao-seed-2-0-code-preview-260215@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.46000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.volcengine.com/docs/82379/1330310
+          note: Reference tariff from volcengine/doubao-seed-2-0-code-preview-260215@1.
+          estimate: true
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '3.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.volcengine.com/docs/82379/1330310
+          note: Reference tariff from volcengine/doubao-seed-2-0-code-preview-260215@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.volcengine.com/docs/82379/1330310
+          note: Reference tariff from volcengine/doubao-seed-2-0-code-preview-260215@1.
+          estimate: true
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '7.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.volcengine.com/docs/82379/1330310
+          note: Reference tariff from volcengine/doubao-seed-2-0-code-preview-260215@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.volcengine.com/docs/82379/1330310
+          note: Reference tariff from volcengine/doubao-seed-2-0-code-preview-260215@1.
+          estimate: true

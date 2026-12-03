@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2013661898767950658'
+  name: google-lyria-3-pro-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/lyria-3-pro-preview
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/lyria-3-pro-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/lyria-3-pro-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/lyria-3-pro-preview@1.
+      estimate: true

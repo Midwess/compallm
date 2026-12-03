@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3517444812741533467'
+  name: fal-ai-veed-fabric-1-0-text
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: veed/fabric-1.0/text
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/veed/fabric-1.0/text
+      note: Reference tariff from fal-ai/veed-fabric-1-0-text@1.
+      estimate: true
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/veed/fabric-1.0/text
+          note: Reference tariff from fal-ai/veed-fabric-1-0-text@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.15'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/veed/fabric-1.0/text
+          note: Reference tariff from fal-ai/veed-fabric-1-0-text@1.
+          estimate: true

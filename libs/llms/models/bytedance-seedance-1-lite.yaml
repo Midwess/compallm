@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3723955586399118716'
+  name: bytedance-seedance-1-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: bytedance/seedance-1-lite
+  price:
+    output_duration_ms:
+      amount: '0.036'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/bytedance/seedance-1-lite
+      note: Reference tariff from replicate/bytedance-seedance-1-lite@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.072'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/bytedance/seedance-1-lite
+          note: Reference tariff from replicate/bytedance-seedance-1-lite@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.018'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/bytedance/seedance-1-lite
+          note: Reference tariff from replicate/bytedance-seedance-1-lite@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.036'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/bytedance/seedance-1-lite
+          note: Reference tariff from replicate/bytedance-seedance-1-lite@1.
+          estimate: true

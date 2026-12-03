@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6833857841252273613'
+  name: wan-video-wan2-6-i2v-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wan-video/wan2.6-i2v-flash
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/wan-video/wan2.6-i2v-flash
+      note: Reference tariff from replicate/wan-video-wan2-6-i2v-flash@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.075'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/wan-video/wan2.6-i2v-flash
+          note: Reference tariff from replicate/wan-video-wan2-6-i2v-flash@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/wan-video/wan2.6-i2v-flash
+          note: Reference tariff from replicate/wan-video-wan2-6-i2v-flash@1.
+          estimate: true

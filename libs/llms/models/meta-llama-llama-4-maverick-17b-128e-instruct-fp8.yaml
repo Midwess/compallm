@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2032930862982979365'
+  name: meta-llama-llama-4-maverick-17b-128e-instruct-fp8
+  namespace: base-models
+  revision: '1'
+set:
+  provider: meta-llama/meta-llama@1
+  model: meta-llama/llama-4-maverick-17b-128e-instruct-fp8
+  price:
+    cache_read_tokens:
+      amount: '0.134375'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev io-net published offer for meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.
+    output_tokens:
+      amount: '0.82625'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev io-net published offer for meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.
+    uncached_input_tokens:
+      amount: '0.26875'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev io-net published offer for meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.

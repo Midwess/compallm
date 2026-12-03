@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6754437472983110944'
+  name: databricks-databricks-gemini-2-5-flash-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-2-5-flash-lite
+  price:
+    input_audio_tokens:
+      amount: '0.37499000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-flash-lite@1.
+      estimate: true
+    output_tokens:
+      amount: '7.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-flash-lite@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.786000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-flash-lite@1.
+      estimate: true

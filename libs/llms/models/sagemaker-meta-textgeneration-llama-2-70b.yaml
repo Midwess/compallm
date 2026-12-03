@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9845828282602791586'
+  name: sagemaker-meta-textgeneration-llama-2-70b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-70b
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from sagemaker/meta-textgeneration-llama-2-70b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from sagemaker/meta-textgeneration-llama-2-70b@1.
+      estimate: true

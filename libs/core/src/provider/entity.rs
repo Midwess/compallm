@@ -17,13 +17,14 @@ use super::configuration::{
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Provider {
-    pub id: u64,
-    pub organization_id: u64,
+    id: u64,
+    organization_id: u64,
     pub name: String,
     pub description: Option<String>,
     pub logo_url: Option<String>,
-    pub template_id: Option<String>,
+    catalog_origin_id: Option<u64>,
     pub connection: Connection,
+    pub config_url: Option<String>,
     pub headers: Headers,
     pub api_key: ProviderApiKey,
     pub models: Vec<ProviderModel>,
@@ -31,9 +32,9 @@ pub struct Provider {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ProviderModel {
-    pub id: u64,
-    pub organization_id: u64,
-    pub provider_id: u64,
+    id: u64,
+    organization_id: u64,
+    provider_id: u64,
     pub name: String,
     pub display_name: Option<String>,
     pub description: Option<String>,
@@ -59,6 +60,48 @@ pub struct ProviderModel {
 }
 
 impl Provider {
+    pub fn new(
+        organization_id: u64,
+        name: String,
+        connection: Connection,
+        api_key: ProviderApiKey,
+    ) -> Self {
+        Self {
+            id: 0,
+            organization_id,
+            name,
+            description: None,
+            logo_url: None,
+            catalog_origin_id: None,
+            connection,
+            config_url: None,
+            headers: Headers::default(),
+            api_key,
+            models: Vec::new(),
+        }
+    }
+
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+
+    pub fn organization_id(&self) -> u64 {
+        self.organization_id
+    }
+
+    pub fn with_id(mut self, id: std::num::NonZeroU64) -> Self {
+        self.id = id.get();
+        self
+    }
+
+    pub fn catalog_origin_id(&self) -> Option<u64> {
+        self.catalog_origin_id
+    }
+
+    pub fn set_catalog_origin(&mut self, id: Option<u64>) {
+        self.catalog_origin_id = id;
+    }
+
     /// Initialize a new aggregate identity and derive configured-model ownership.
     pub async fn initialize_ids(&mut self) -> Result<(), DistributedIdError> {
         self.id = try_gen_id().await?;
@@ -72,6 +115,60 @@ impl Provider {
 }
 
 impl ProviderModel {
+    pub fn new(
+        name: String,
+        service_kind: ServiceKind,
+        protocol: Protocol,
+        connection: Connection,
+    ) -> Self {
+        Self {
+            id: 0,
+            organization_id: 0,
+            provider_id: 0,
+            name,
+            display_name: None,
+            description: None,
+            template: None,
+            enabled: true,
+            service_kind,
+            protocol,
+            connection,
+            headers: Headers::default(),
+            body_defaults: BodyDefaults::default(),
+            text: TextCapabilities::default(),
+            vision: CapabilitySupport::Unknown,
+            pdf: CapabilitySupport::Unknown,
+            audio: AudioCapabilities::default(),
+            video: CapabilitySupport::Unknown,
+            image_generation: CapabilitySupport::Unknown,
+            tools: ToolCapabilities::default(),
+            structured_output: CapabilitySupport::Unknown,
+            search: CapabilitySupport::Unknown,
+            limits: ModelLimits::default(),
+            billing: None,
+            route_selection: None,
+        }
+    }
+
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+
+    pub fn organization_id(&self) -> u64 {
+        self.organization_id
+    }
+
+    pub fn provider_id(&self) -> u64 {
+        self.provider_id
+    }
+
+    pub fn with_installation(mut self, id: std::num::NonZeroU64, provider: &Provider) -> Self {
+        self.id = id.get();
+        self.organization_id = provider.organization_id;
+        self.provider_id = provider.id;
+        self
+    }
+
     pub(crate) fn capability_fields(&self) -> CapabilityFields<'_> {
         CapabilityFields {
             text: &self.text,

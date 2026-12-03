@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16188642731175512939'
+  name: fal-ai-nvidia-cosmos-3-super-text-to-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: nvidia/cosmos-3-super/text-to-image
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/nvidia/cosmos-3-super/text-to-image
+      note: Reference tariff from fal-ai/nvidia-cosmos-3-super-text-to-image@1.
+      estimate: true

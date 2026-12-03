@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5124956724256783940'
+  name: bytedance-seed-seed-2-1-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: bytedance-seed/seed-2.1-turbo
+  price:
+    cache_read_tokens:
+      amount: '0.08625000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-turbo-260628@1.
+      estimate: true
+    output_tokens:
+      amount: '2.15625000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-turbo-260628@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.43125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-turbo-260628@1.
+      estimate: true

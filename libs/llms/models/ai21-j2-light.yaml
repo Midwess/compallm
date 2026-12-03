@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17118659146500179091'
+  name: ai21-j2-light
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ai21/ai21@1
+  model: ai21/j2-light
+  price:
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ai21/j2-light@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ai21/j2-light@1.
+      estimate: true

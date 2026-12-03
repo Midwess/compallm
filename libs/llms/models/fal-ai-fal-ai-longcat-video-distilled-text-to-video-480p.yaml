@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16637612110383645292'
+  name: fal-ai-fal-ai-longcat-video-distilled-text-to-video-480p
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/longcat-video/distilled/text-to-video/480p
+  price:
+    output_duration_ms:
+      amount: '0.005'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/longcat-video/distilled/text-to-video/480p
+      note: Reference tariff from fal-ai/fal-ai-longcat-video-distilled-text-to-video-480p@1.
+      estimate: true

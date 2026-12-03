@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7972721428116752139'
+  name: azure-ai-llama-4-scout-17b-16e-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: Llama-4-Scout-17B-16E-Instruct
+  price:
+    output_tokens:
+      amount: '0.78000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/blog/introducing-the-llama-4-herd-in-azure-ai-foundry-and-azure-databricks/
+      note: Reference tariff from azure-ai/llama-4-scout-17b-16e-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/blog/introducing-the-llama-4-herd-in-azure-ai-foundry-and-azure-databricks/
+      note: Reference tariff from azure-ai/llama-4-scout-17b-16e-instruct@1.
+      estimate: true

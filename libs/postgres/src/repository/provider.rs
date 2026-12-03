@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use anyhow::Context;
 use compallm_core::{
     persistent::{
@@ -7,45 +9,99 @@ use compallm_core::{
     provider::Provider,
 };
 use sea_orm::{
-    ActiveModelTrait, ActiveValue::Set, ColumnTrait, DbErr, EntityTrait, ModelTrait, QueryFilter,
-    QueryOrder, QuerySelect, RuntimeErr,
+    ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder, QuerySelect,
+    RuntimeErr, Set, prelude::BigDecimal,
 };
 
 use crate::{
-    mappers::provider::ProviderInsert, postgres_connection::PostgresConnection,
-    schema::ProviderSchema,
+    catalog::{entities::provider as catalog, repository::load_models, write::install_model},
+    mappers::provider::{InstalledModel, InstalledProvider, ProviderSnapshot},
+    postgres_connection::PostgresConnection,
+    schema::{integrated_provider_models as memberships, integrated_providers as installations},
 };
-
-type Providers = <ProviderSchema as ModelTrait>::Entity;
-type ProviderColumn = <Providers as EntityTrait>::Column;
-type ProviderActiveModel = <Providers as EntityTrait>::ActiveModel;
 
 #[derive(Default)]
 pub struct ProviderRepository;
 
-impl ProviderRepository {
-    fn database_id(id: u64, field: &str) -> Result<i64, ProviderRepositoryError> {
-        if id == 0 {
-            return Err(ProviderRepositoryError::database(anyhow::anyhow!(
-                "{field} must be positive"
-            )));
-        }
-        crate::to_bigint(id)
-            .with_context(|| format!("{field} exceeds PostgreSQL BIGINT"))
-            .map_err(Into::into)
+fn database_id(id: u64) -> Result<i64, ProviderRepositoryError> {
+    if id == 0 {
+        return Err(anyhow::anyhow!("identity must be positive").into());
     }
+    Ok(crate::to_bigint(id).context("installation identity exceeds BIGINT")?)
+}
 
-    fn write_error(error: DbErr) -> ProviderRepositoryError {
-        if let DbErr::Exec(RuntimeErr::SqlxError(driver))
-        | DbErr::Query(RuntimeErr::SqlxError(driver)) = &error
-            && let sea_orm::sqlx::Error::Database(database) = driver.as_ref()
-            && database.is_unique_violation()
-            && database.constraint() == Some("providers_organization_id_name_unique")
-        {
-            return ProviderRepositoryError::NameAlreadyExists;
-        }
-        ProviderRepositoryError::database(error)
+fn write_error(error: DbErr) -> ProviderRepositoryError {
+    if let DbErr::Exec(RuntimeErr::SqlxError(driver)) | DbErr::Query(RuntimeErr::SqlxError(driver)) =
+        &error
+        && let sea_orm::sqlx::Error::Database(database) = driver.as_ref()
+        && database.is_unique_violation()
+        && database
+            .constraint()
+            .is_some_and(|name| name.starts_with("integrated_providers_organization"))
+    {
+        return ProviderRepositoryError::NameAlreadyExists;
     }
+    ProviderRepositoryError::database(error)
+}
+
+async fn hydrate(
+    connection: &PostgresConnection,
+    rows: Vec<installations::Model>,
+    with_models: bool,
+) -> Result<Vec<Provider>, ProviderRepositoryError> {
+    if rows.is_empty() {
+        return Ok(Vec::new());
+    }
+    let configs = catalog::Entity::find()
+        .filter(catalog::Column::Id.is_in(rows.iter().map(|row| row.provider_catalog_id.clone())))
+        .all(connection)
+        .await
+        .map_err(write_error)?;
+    let configs = configs
+        .into_iter()
+        .map(|row| (row.id.0.clone(), row))
+        .collect::<HashMap<_, _>>();
+
+    let ids = rows.iter().map(|row| row.id).collect::<Vec<_>>();
+    let mut providers = rows
+        .into_iter()
+        .map(|row| {
+            let config = configs
+                .get(&row.provider_catalog_id)
+                .context("missing installed provider configuration")?;
+            Provider::try_from(InstalledProvider(row, config.clone()))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+
+    if with_models {
+        let rows = memberships::Entity::find()
+            .filter(memberships::Column::IntegratedProviderId.is_in(ids.iter().copied()))
+            .order_by_asc(memberships::Column::Id)
+            .all(connection)
+            .await
+            .map_err(write_error)?;
+        let model_ids = rows
+            .iter()
+            .map(|row| row.model_catalog_id.clone())
+            .collect::<Vec<_>>();
+        let models = load_models(connection, &model_ids)
+            .await
+            .map_err(write_error)?;
+        let positions = ids
+            .into_iter()
+            .enumerate()
+            .map(|(index, id)| (id, index))
+            .collect::<HashMap<_, _>>();
+        for membership in rows {
+            let model = models
+                .get(&membership.model_catalog_id)
+                .context("missing installed model configuration")?;
+            let provider = &mut providers[positions[&membership.integrated_provider_id]];
+            let selected = InstalledModel(&membership, provider, model).try_into()?;
+            provider.models.push(selected);
+        }
+    }
+    Ok(providers)
 }
 
 #[async_trait::async_trait]
@@ -55,66 +111,155 @@ impl CoreProviderRepository for ProviderRepository {
         organization_id: u64,
         limit: u64,
     ) -> Result<Vec<Provider>, ProviderRepositoryError> {
-        let organization_id = Self::database_id(organization_id, "organization ID")?;
         let context = DbContext::current()?;
-        let db = PostgresConnection::from_context(&context)?;
-
-        Providers::find()
-            .filter(ProviderColumn::OrganizationId.eq(organization_id))
-            .order_by_asc(ProviderColumn::Id)
+        let connection = PostgresConnection::from_context(&context)?;
+        let rows = installations::Entity::find()
+            .filter(installations::Column::OrganizationId.eq(database_id(organization_id)?))
+            .order_by_asc(installations::Column::Id)
             .limit(limit)
-            .all(db)
+            .all(connection)
             .await
-            .map_err(ProviderRepositoryError::database)?
-            .into_iter()
-            .map(Provider::try_from)
-            .collect()
+            .map_err(write_error)?;
+        hydrate(connection, rows, false).await
     }
 
-    async fn insert(&self, provider: Provider) -> Result<Provider, ProviderRepositoryError> {
-        let input = ProviderInsert::try_from(provider)?;
-        let context = DbContext::current()?;
-        let db = PostgresConnection::from_context(&context)?;
+    async fn insert(&self, mut provider: Provider) -> Result<Provider, ProviderRepositoryError> {
+        let organization = database_id(provider.organization_id())?;
+        let id = database_id(provider.id())?;
+        if provider.models.iter().any(|model| {
+            model.id() == 0
+                || model.organization_id() != provider.organization_id()
+                || model.provider_id() != provider.id()
+        }) {
+            return Err(anyhow::anyhow!("invalid installed model identity or ownership").into());
+        }
 
-        let stored = if input.model_writes.is_empty() {
-            input.provider.insert(db).await.map_err(Self::write_error)?
-        } else {
-            compallm_core::transaction!(context, {
-                let current = DbContext::current()?;
-                let db = PostgresConnection::from_context(&current)?;
-                let stored = input.provider.insert(db).await.map_err(Self::write_error)?;
-                <crate::ProviderModelSchema as ModelTrait>::Entity::insert_many(input.model_writes)
-                    .exec_without_returning(db)
+        provider.models.retain(|model| model.enabled);
+        let db = DbContext::current()?;
+        compallm_core::transaction!(db, {
+            let context = DbContext::current()?;
+            let connection = PostgresConnection::from_context(&context)?;
+            let origin = provider.catalog_origin_id().map(BigDecimal::from);
+            let catalog_id = BigDecimal::from(provider.id());
+            let snapshot = ProviderSnapshot {
+                id: catalog_id.clone(),
+                resource_id: catalog_id.clone(),
+                revision: BigDecimal::from(1),
+                origin,
+                namespace: format!("org-{organization}"),
+                resource_key: format!("provider-{id}"),
+            };
+            catalog::ActiveModel::try_from((snapshot, &provider))?
+                .insert(connection)
+                .await
+                .map_err(write_error)?;
+            installations::ActiveModel {
+                id: Set(id),
+                organization_id: Set(organization),
+                name: Set(provider.name.clone()),
+                provider_catalog_id: Set(catalog_id.clone()),
+                credentials: Set(Some(String::from(provider.api_key.clone()))),
+            }
+            .insert(connection)
+            .await
+            .map_err(write_error)?;
+
+            let mut model_rows = Vec::with_capacity(provider.models.len());
+            for model in &provider.models {
+                let base = model
+                    .template
+                    .as_ref()
+                    .and_then(|template| template.revision_id)
+                    .map(BigDecimal::from);
+                let config =
+                    install_model(connection, model, catalog_id.clone(), organization, base)
+                        .await
+                        .map_err(write_error)?;
+                model_rows.push(memberships::ActiveModel {
+                    id: Set(database_id(model.id())?),
+                    integrated_provider_id: Set(id),
+                    model_catalog_id: Set(config),
+                });
+            }
+            if !model_rows.is_empty() {
+                memberships::Entity::insert_many(model_rows)
+                    .exec_without_returning(connection)
                     .await
-                    .map_err(Self::write_error)?;
-                Ok::<_, ProviderRepositoryError>(stored)
-            })?
-        };
-        let mut provider = Provider::try_from(stored)?;
-        provider.models = input.models;
-        Ok(provider)
+                    .map_err(write_error)?;
+            }
+            Ok(provider)
+        })
     }
 
-    async fn update(&self, provider: Provider) -> Result<Provider, ProviderRepositoryError> {
-        let organization_id = Self::database_id(provider.organization_id, "organization ID")?;
-        let provider_id = Self::database_id(provider.id, "provider ID")?;
-        let context = DbContext::current()?;
-        let db = PostgresConnection::from_context(&context)?;
-
-        let model = Providers::find_by_id(provider_id)
-            .filter(ProviderColumn::OrganizationId.eq(organization_id))
-            .one(db)
+    async fn update(&self, mut provider: Provider) -> Result<Provider, ProviderRepositoryError> {
+        let organization = database_id(provider.organization_id())?;
+        let id = database_id(provider.id())?;
+        let db = DbContext::current()?;
+        compallm_core::transaction!(db, {
+            let context = DbContext::current()?;
+            let connection = PostgresConnection::from_context(&context)?;
+            let row = installations::Entity::find_by_id(id)
+                .filter(installations::Column::OrganizationId.eq(organization))
+                .lock_exclusive()
+                .one(connection)
+                .await
+                .map_err(write_error)?
+                .ok_or(ProviderRepositoryError::NotFound)?;
+            let config = catalog::Entity::find_by_id(crate::catalog::entities::CatalogId(
+                row.provider_catalog_id.clone(),
+            ))
+            .one(connection)
             .await
-            .map_err(ProviderRepositoryError::database)?
-            .ok_or(ProviderRepositoryError::NotFound)?;
-        let mut model: ProviderActiveModel = model.into();
-        model.name = Set(provider.name);
-        model.connection =
-            Set(serde_json::to_value(provider.connection).context("invalid provider connection")?);
-        model.headers =
-            Set(serde_json::to_value(provider.headers).context("invalid provider headers")?);
-        model.credentials = Set(provider.api_key.into());
-        Provider::try_from(model.update(db).await.map_err(Self::write_error)?)
+            .map_err(write_error)?
+            .context("missing installed provider configuration")?;
+            let current = Provider::try_from(InstalledProvider(row.clone(), config.clone()))?;
+            if current.connection.base_url != provider.connection.base_url
+                && current.config_url == provider.config_url
+            {
+                provider.config_url = None;
+            }
+
+            let mut update: installations::ActiveModel = row.into();
+            if (
+                current.connection,
+                current.headers,
+                current.description,
+                current.logo_url,
+                current.config_url,
+            ) != (
+                provider.connection.clone(),
+                provider.headers.clone(),
+                provider.description.clone(),
+                provider.logo_url.clone(),
+                provider.config_url.clone(),
+            ) {
+                let next_id = BigDecimal::from(
+                    crate::next_id()
+                        .await
+                        .context("provider revision identity")?,
+                );
+                let snapshot = ProviderSnapshot {
+                    id: next_id.clone(),
+                    resource_id: config.resource_id,
+                    revision: config.revision + BigDecimal::from(1),
+                    origin: config.based_on_id,
+                    namespace: config.namespace,
+                    resource_key: config.resource_key,
+                };
+                catalog::ActiveModel::try_from((snapshot, &provider))?
+                    .insert(connection)
+                    .await
+                    .map_err(write_error)?;
+                update.provider_catalog_id = Set(next_id);
+            }
+            update.name = Set(provider.name.clone());
+            update.credentials = Set(Some(String::from(provider.api_key.clone())));
+            let row = update.update(connection).await.map_err(write_error)?;
+            hydrate(connection, vec![row], true)
+                .await?
+                .pop()
+                .ok_or(ProviderRepositoryError::NotFound)
+        })
     }
 
     async fn delete(
@@ -122,62 +267,52 @@ impl CoreProviderRepository for ProviderRepository {
         organization_id: u64,
         provider_id: u64,
     ) -> Result<Provider, ProviderRepositoryError> {
-        let organization_id = Self::database_id(organization_id, "organization ID")?;
-        let provider_id = Self::database_id(provider_id, "provider ID")?;
-        let context = DbContext::current()?;
-        let db = PostgresConnection::from_context(&context)?;
-
-        let mut providers = Providers::delete_many()
-            .filter(ProviderColumn::Id.eq(provider_id))
-            .filter(ProviderColumn::OrganizationId.eq(organization_id))
-            .exec_with_returning(db)
-            .await
-            .map_err(ProviderRepositoryError::database)?;
-        Provider::try_from(providers.pop().ok_or(ProviderRepositoryError::NotFound)?)
+        let organization = database_id(organization_id)?;
+        let id = database_id(provider_id)?;
+        let db = DbContext::current()?;
+        compallm_core::transaction!(db, {
+            let context = DbContext::current()?;
+            let connection = PostgresConnection::from_context(&context)?;
+            let rows = installations::Entity::delete_many()
+                .filter(installations::Column::Id.eq(id))
+                .filter(installations::Column::OrganizationId.eq(organization))
+                .exec_with_returning(connection)
+                .await
+                .map_err(write_error)?;
+            hydrate(connection, rows, false)
+                .await?
+                .pop()
+                .ok_or(ProviderRepositoryError::NotFound)
+        })
     }
 }
 
 impl ProviderRepository {
     pub async fn find_by_id(&self, id: u64) -> Result<Option<Provider>, ProviderRepositoryError> {
         let context = DbContext::current()?;
-        let db = PostgresConnection::from_context(&context)?;
-        let Some(row) = Providers::find_by_id(Self::database_id(id, "provider ID")?)
-            .one(db)
+        let connection = PostgresConnection::from_context(&context)?;
+        let row = installations::Entity::find_by_id(database_id(id)?)
+            .one(connection)
             .await
-            .map_err(Self::write_error)?
-        else {
-            return Ok(None);
-        };
-        let mut value = Provider::try_from(row)?;
-        type ModelEntity = <crate::ProviderModelSchema as ModelTrait>::Entity;
-        type ModelColumn = <ModelEntity as EntityTrait>::Column;
-        value.models = ModelEntity::find()
-            .filter(ModelColumn::ProviderId.eq(id as i64))
-            .order_by_asc(ModelColumn::Id)
-            .all(db)
-            .await
-            .map_err(Self::write_error)?
-            .into_iter()
-            .map(TryInto::try_into)
-            .collect::<Result<_, _>>()?;
-        Ok(Some(value))
+            .map_err(write_error)?;
+        Ok(hydrate(connection, row.into_iter().collect(), true)
+            .await?
+            .pop())
     }
-}
 
-impl ProviderRepository {
     pub async fn list(
         &self,
         pagination: compallm_query::Pagination,
         scope: &str,
     ) -> Result<compallm_query::Connection<Provider>, crate::query::QueryCompileError> {
         use crate::query::IntoSeaQuery;
-        let context = DbContext::current()
-            .map_err(|_| DbErr::Custom("provider context unavailable".into()))?;
-        let db = PostgresConnection::from_context(&context)
-            .map_err(|_| DbErr::Custom("provider connection unavailable".into()))?;
-        let result = Box::new(compallm_query::Query::default())
+
+        let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
+        let connection = PostgresConnection::from_context(&context)
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
+        let page = Box::new(compallm_query::Query::default())
             .plan_page(
-                Providers::find(),
+                installations::Entity::find(),
                 pagination,
                 vec![compallm_query::OrderBy {
                     field: "id".into(),
@@ -186,43 +321,23 @@ impl ProviderRepository {
                 100,
                 scope,
             )?
-            .fetch(db)
+            .fetch(connection)
             .await?;
-        let mut edges: Vec<compallm_query::Edge<Provider>> = result
+        let (cursors, rows): (Vec<_>, Vec<_>) = page
             .edges
             .into_iter()
-            .map(|edge| {
-                Ok(compallm_query::Edge {
-                    cursor: edge.cursor,
-                    node: Provider::try_from(edge.node)
-                        .map_err(|_| DbErr::Custom("invalid stored provider".into()))?,
-                })
-            })
-            .collect::<Result<_, DbErr>>()?;
-        if !edges.is_empty() {
-            type Models = <crate::ProviderModelSchema as ModelTrait>::Entity;
-            type MC = <Models as EntityTrait>::Column;
-            let ids = edges.iter().map(|v| v.node.id as i64).collect::<Vec<_>>();
-            let rows = Models::find()
-                .filter(MC::ProviderId.is_in(ids))
-                .order_by_asc(MC::Id)
-                .all(db)
-                .await?;
-            let mut grouped =
-                std::collections::HashMap::<u64, Vec<compallm_core::provider::ProviderModel>>::new(
-                );
-            for row in rows {
-                let model = compallm_core::provider::ProviderModel::try_from(row)
-                    .map_err(|_| DbErr::Custom("invalid configured model".into()))?;
-                grouped.entry(model.provider_id).or_default().push(model);
-            }
-            for edge in &mut edges {
-                edge.node.models = grouped.remove(&edge.node.id).unwrap_or_default();
-            }
-        }
+            .map(|edge| (edge.cursor, edge.node))
+            .unzip();
+        let nodes = hydrate(connection, rows, true)
+            .await
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
         Ok(compallm_query::Connection {
-            edges,
-            page_info: result.page_info,
+            edges: cursors
+                .into_iter()
+                .zip(nodes)
+                .map(|(cursor, node)| compallm_query::Edge { cursor, node })
+                .collect(),
+            page_info: page.page_info,
         })
     }
 }

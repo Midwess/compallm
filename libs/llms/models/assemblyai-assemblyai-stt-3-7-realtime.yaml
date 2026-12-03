@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2034439047971958122'
+  name: assemblyai-assemblyai-stt-3-7-realtime
+  namespace: base-models
+  revision: '1'
+set:
+  provider: assemblyai/assemblyai@1
+  model: assemblyai-stt-3-7-realtime
+  price:
+    input_duration_ms:
+      amount: '0.00008333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.assemblyai.com/pricing
+      note: Reference tariff from assemblyai/assemblyai-stt-3-7-realtime@1.
+      estimate: true

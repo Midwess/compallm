@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9355501152637119078'
+  name: bedrock-ai21-jamba-instruct-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: ai21.jamba-instruct-v1:0
+  price:
+    output_tokens:
+      amount: '0.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/ai21-jamba-instruct-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/ai21-jamba-instruct-v1-0@1.
+      estimate: true

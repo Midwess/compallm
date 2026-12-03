@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '618136642426736091'
+  name: wally-deepseek-v4-1-flash-f2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: wally/wally@1
+  model: deepseek-v4.1-flash-f2
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.runanywhere.ai/v1/models
+      note: Reference tariff from wally/deepseek-v4-1-flash-f2@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.runanywhere.ai/v1/models
+      note: Reference tariff from wally/deepseek-v4-1-flash-f2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.runanywhere.ai/v1/models
+      note: Reference tariff from wally/deepseek-v4-1-flash-f2@1.
+      estimate: true

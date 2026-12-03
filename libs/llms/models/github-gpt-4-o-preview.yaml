@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15591626158466665163'
+  name: github-gpt-4-o-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: github/github@1
+  model: gpt-4-o-preview
+  price:
+    cache_read_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    output_tokens:
+      amount: '10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    uncached_input_tokens:
+      amount: '2.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.

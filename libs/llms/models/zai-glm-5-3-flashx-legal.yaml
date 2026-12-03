@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16804717383209142295'
+  name: zai-glm-5-3-flashx-legal
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: zai/glm-5.3-flashx-legal
+  price:
+    cache_read_tokens:
+      amount: '0.075'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/z-ai-glm-5-3-flashx-legal@1.
+    output_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/z-ai-glm-5-3-flashx-legal@1.
+    uncached_input_tokens:
+      amount: '0.37'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/z-ai-glm-5-3-flashx-legal@1.

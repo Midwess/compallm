@@ -1,0 +1,76 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7854322460367060499'
+  name: azure-ai-microsoft-decision-1-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: Microsoft-Decision-1.1
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=contains(productName,'Decision')
+      note: Reference tariff from azure-ai/microsoft-decision-1-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=contains(productName,'Decision')
+      note: Reference tariff from azure-ai/microsoft-decision-1-1@1.
+      estimate: true
+rules:
+  azure-ai-eu-microsoft-decision-1-1:
+    when: response.inference_geography == "eu"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure_ai/eu/Microsoft-Decision-1.1
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure_ai/eu/Microsoft-Decision-1.1
+          estimate: true
+  azure-ai-us-microsoft-decision-1-1:
+    when: response.inference_geography == "us"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure_ai/us/Microsoft-Decision-1.1
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.046000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure_ai/us/Microsoft-Decision-1.1
+          estimate: true

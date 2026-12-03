@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5029802066185596898'
+  name: fal-ai-trellis
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/trellis
+  price:
+    output_images:
+      amount: '0.02'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/trellis
+      note: Reference tariff from fal-ai/fal-ai-trellis@1.
+      estimate: true

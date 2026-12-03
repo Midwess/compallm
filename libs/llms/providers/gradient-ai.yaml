@@ -1,0 +1,817 @@
+# GradientAI (`gradient_ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: gradient_ai
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '9483383376450738531'
+  name: gradient-ai
+  namespace: gradient-ai
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    alibaba-qwen3-32b: gradient-ai/alibaba-qwen3-32b@1
+    anthropic-claude-3-5-haiku: gradient-ai/anthropic-claude-3-5-haiku@1
+    anthropic-claude-3-5-sonnet: gradient-ai/anthropic-claude-3-5-sonnet@1
+    anthropic-claude-3-7-sonnet: gradient-ai/anthropic-claude-3-7-sonnet@1
+    anthropic-claude-3-opus: gradient-ai/anthropic-claude-3-opus@1
+    deepseek-r1-distill-llama-70b: gradient-ai/deepseek-r1-distill-llama-70b@1
+    llama3-3-70b-instruct: gradient-ai/llama3-3-70b-instruct@1
+    llama3-8b-instruct: gradient-ai/llama3-8b-instruct@1
+    mistral-nemo-instruct-2407: gradient-ai/mistral-nemo-instruct-2407@1
+    openai-gpt-4o: gradient-ai/openai-gpt-4o@1
+    openai-gpt-4o-mini: gradient-ai/openai-gpt-4o-mini@1
+    openai-o3: gradient-ai/openai-o3@1
+    openai-o3-mini: gradient-ai/openai-o3-mini@1
+---
+# Registry: gradient_ai/alibaba-qwen3-32b
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7028241251077508935'
+  name: alibaba-qwen3-32b
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-alibaba-qwen3-32b@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: alibaba-qwen3-32b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 40960
+  price:
+    uncached_input_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-32b.
+    output_tokens:
+      amount: '0.28'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-32b.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-alibaba-qwen3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/anthropic-claude-3.5-haiku
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12187034094565045052'
+  name: anthropic-claude-3-5-haiku
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-anthropic-claude-3-5-haiku@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: anthropic-claude-3.5-haiku
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 200000
+    output: 1024
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 1024}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-anthropic-claude-3-5-haiku@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/anthropic-claude-3.5-sonnet
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5585766336926012592'
+  name: anthropic-claude-3-5-sonnet
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-anthropic-claude-3-5-sonnet@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: anthropic-claude-3.5-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 200000
+    output: 1024
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 1024}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-anthropic-claude-3-5-sonnet@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/anthropic-claude-3.7-sonnet
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7826632043750314959'
+  name: anthropic-claude-3-7-sonnet
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-anthropic-claude-3-7-sonnet@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: anthropic-claude-3.7-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 200000
+    output: 1024
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 1024}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-anthropic-claude-3-7-sonnet@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/anthropic-claude-3-opus
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17808377344240000032'
+  name: anthropic-claude-3-opus
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-anthropic-claude-3-opus@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: anthropic-claude-3-opus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 200000
+    output: 1024
+  price:
+    uncached_input_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '75.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 1024}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-anthropic-claude-3-opus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/deepseek-r1-distill-llama-70b
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15466436728792602347'
+  name: deepseek-r1-distill-llama-70b
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-deepseek-r1-distill-llama-70b@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: deepseek-r1-distill-llama-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 8000
+  price:
+    uncached_input_tokens:
+      amount: '0.99000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.99000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/gradient-ai-deepseek-r1-distill-llama-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/llama3.3-70b-instruct
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11717140009556740684'
+  name: llama3-3-70b-instruct
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-llama3-3-70b-instruct@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: llama3.3-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 2048
+  price:
+    uncached_input_tokens:
+      amount: '0.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 2048}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-llama3-3-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/llama3-8b-instruct
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11057434699544305113'
+  name: llama3-8b-instruct
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-llama3-8b-instruct@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: llama3-8b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 512}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-llama3-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/mistral-nemo-instruct-2407
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5116461422633969960'
+  name: mistral-nemo-instruct-2407
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-mistral-nemo-instruct-2407@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: mistral-nemo-instruct-2407
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 512}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-mistral-nemo-instruct-2407@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/openai-gpt-4o
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11599722614075810497'
+  name: openai-gpt-4o
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-openai-gpt-4o@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: openai-gpt-4o
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    cache_read_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-openai-gpt-4o@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/openai-gpt-4o-mini
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5600653302472305339'
+  name: openai-gpt-4o-mini
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-openai-gpt-4o-mini@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: openai-gpt-4o-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+    output_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+    cache_read_tokens:
+      amount: '0.075'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-openai-gpt-4o-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/openai-o3
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4557865371453975469'
+  name: openai-o3
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-openai-o3@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: openai-o3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 200000
+    output: 100000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 100000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-openai-o3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gradient_ai/openai-o3-mini
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1701198542639403082'
+  name: openai-o3-mini
+  namespace: gradient-ai
+  revision: '1'
+use: base-models/gradient-ai-openai-o3-mini@1
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: openai-o3-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 200000
+    output: 100000
+  price:
+    uncached_input_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 100000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gradient-ai-openai-o3-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

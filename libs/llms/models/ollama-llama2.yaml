@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1740681892802696927'
+  name: ollama-llama2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ollama/ollama@1
+  model: llama2
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/llama2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/llama2@1.
+      estimate: true

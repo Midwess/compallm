@@ -320,20 +320,26 @@ export function fieldErrorMotion(node: HTMLElement) {
   }
 }
 
-export function entranceMotion(node: HTMLElement, { order, subtle }: { order: number; subtle: boolean }) {
-  const preset = subtle ? animation.textEntrance : animation.cascade
+export function entranceMotion(
+  node: HTMLElement,
+  { order, subtle, axis }: { order: number; subtle: boolean; axis: 'vertical' | 'horizontal' },
+) {
   const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+  if (media.matches) return
+  const preset = subtle ? animation.textEntrance : animation.cascade
+  const horizontal = axis === 'horizontal'
+  const offset = horizontal ? `translateX(${animation.distance}px)` : `translateY(${preset.distance}px)`
   const controls = animate(
     node,
-    media.matches ? { opacity: 1, y: 0 } : { opacity: [0, 1], y: [preset.distance, 0] },
-    media.matches
-      ? { duration: 0 }
+    { opacity: [horizontal ? 0.85 : 0, 1], transform: [offset, 'none'] },
+    horizontal
+      ? animation.enter
       : { duration: preset.duration, ease: [...preset.ease], delay: preset.delay + order * preset.stagger },
   )
   const finish = () => {
     if (media.matches) {
       controls.stop()
-      animate(node, { opacity: 1, y: 0 }, { duration: 0 })
+      animate(node, { opacity: 1, transform: 'none' }, { duration: 0 })
     }
   }
   media.addEventListener('change', finish)

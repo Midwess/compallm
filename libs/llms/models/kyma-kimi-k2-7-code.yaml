@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4790570311792619632'
+  name: kyma-kimi-k2-7-code
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: kimi-k2.7-code
+  price:
+    output_tokens:
+      amount: '4.774000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/kimi-k2-7-code@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.009000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/kimi-k2-7-code@1.
+      estimate: true

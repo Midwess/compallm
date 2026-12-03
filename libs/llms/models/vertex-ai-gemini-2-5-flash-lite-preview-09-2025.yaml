@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4928384462360384815'
+  name: vertex-ai-gemini-2-5-flash-lite-preview-09-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: gemini-2.5-flash-lite-preview-09-2025
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.googleblog.com/en/continuing-to-bring-you-our-latest-models-with-an-improved-gemini-2-5-flash-and-flash-lite-release/
+      note: Reference tariff from vertex-ai/gemini-2-5-flash-lite-preview-09-2025@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.googleblog.com/en/continuing-to-bring-you-our-latest-models-with-an-improved-gemini-2-5-flash-and-flash-lite-release/
+      note: Reference tariff from vertex-ai/gemini-2-5-flash-lite-preview-09-2025@1.
+      estimate: true
+    maps_queries:
+      amount: '0.025'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      source: https://developers.googleblog.com/en/continuing-to-bring-you-our-latest-models-with-an-improved-gemini-2-5-flash-and-flash-lite-release/
+      note: Reference tariff from vertex-ai/gemini-2-5-flash-lite-preview-09-2025@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.googleblog.com/en/continuing-to-bring-you-our-latest-models-with-an-improved-gemini-2-5-flash-and-flash-lite-release/
+      note: Reference tariff from vertex-ai/gemini-2-5-flash-lite-preview-09-2025@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.googleblog.com/en/continuing-to-bring-you-our-latest-models-with-an-improved-gemini-2-5-flash-and-flash-lite-release/
+      note: Reference tariff from vertex-ai/gemini-2-5-flash-lite-preview-09-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.googleblog.com/en/continuing-to-bring-you-our-latest-models-with-an-improved-gemini-2-5-flash-and-flash-lite-release/
+      note: Reference tariff from vertex-ai/gemini-2-5-flash-lite-preview-09-2025@1.
+      estimate: true

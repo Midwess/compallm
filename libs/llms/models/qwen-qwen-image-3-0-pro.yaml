@@ -1,0 +1,46 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14644135688057898551'
+  name: qwen-qwen-image-3-0-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen-image-3.0-pro
+  capabilities:
+    image_generation: {}
+  price:
+    input_images:
+      amount: '0.003'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0-pro.
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0-pro.
+rules:
+  reference-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 100
+    set:
+      price:
+        output_images:
+          amount: '0.075'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+          note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0-pro.

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2078193842568642430'
+  name: jinaai-jina-clip-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: jina-ai/jina-ai@1
+  model: jinaai/jina-clip-v2
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.jina.ai/v1/models
+      note: Reference tariff from jina-ai/jina-clip-v2@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.jina.ai/v1/models
+      note: Reference tariff from jina-ai/jina-clip-v2@1.
+      estimate: true

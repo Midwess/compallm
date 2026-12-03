@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16693223846833004389'
+  name: fal-ai-fal-ai-id-v2v-relight
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/id-v2v/relight
+  price:
+    output_duration_ms:
+      amount: '0.2'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/id-v2v/relight
+      note: Reference tariff from fal-ai/fal-ai-id-v2v-relight@1.
+      estimate: true

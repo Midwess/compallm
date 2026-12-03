@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6957594752412393024'
+  name: fal-ai-fal-ai-moondream3-preview-query
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/moondream3-preview/query
+  price:
+    output_tokens:
+      amount: '3.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fal.ai/models/fal-ai/moondream3-preview/query
+      note: Reference tariff from fal-ai/fal-ai-moondream3-preview-query@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fal.ai/models/fal-ai/moondream3-preview/query
+      note: Reference tariff from fal-ai/fal-ai-moondream3-preview-query@1.
+      estimate: true

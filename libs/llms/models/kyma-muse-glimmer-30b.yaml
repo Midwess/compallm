@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16344757120570386666'
+  name: kyma-muse-glimmer-30b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: muse-glimmer-30b
+  price:
+    output_tokens:
+      amount: '1.821000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/muse-glimmer-30b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.4554000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/muse-glimmer-30b@1.
+      estimate: true

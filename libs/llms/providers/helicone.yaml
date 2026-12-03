@@ -1,0 +1,23 @@
+# Helicone (`helicone`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: helicone
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7145496466475589624'
+  name: helicone
+  namespace: helicone
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://ai-gateway.helicone.ai/
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models: {}

@@ -1,0 +1,1719 @@
+# ModelScope (`modelscope`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: modelscope
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8892992405523930558'
+  name: modelscope
+  namespace: modelscope
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models:
+    deepseek-ai-deepseek-r1-0528: modelscope/deepseek-ai-deepseek-r1-0528@1
+    deepseek-ai-deepseek-r1-distill-llama-70b: modelscope/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    deepseek-ai-deepseek-r1-distill-llama-8b: modelscope/deepseek-ai-deepseek-r1-distill-llama-8b@1
+    deepseek-ai-deepseek-r1-distill-qwen-1-5b: modelscope/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1
+    deepseek-ai-deepseek-r1-distill-qwen-14b: modelscope/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+    deepseek-ai-deepseek-r1-distill-qwen-32b: modelscope/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    deepseek-ai-deepseek-r1-distill-qwen-7b: modelscope/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+    deepseek-ai-deepseek-v3-2: modelscope/deepseek-ai-deepseek-v3-2@1
+    deepseek-ai-deepseek-v4-flash: modelscope/deepseek-ai-deepseek-v4-flash@1
+    qwen-qvq-72b-preview: modelscope/qwen-qvq-72b-preview@1
+    qwen-qwen-image-edit: modelscope/qwen-qwen-image-edit@1
+    qwen-qwen3-0-6b: modelscope/qwen-qwen3-0-6b@1
+    qwen-qwen3-1-7b: modelscope/qwen-qwen3-1-7b@1
+    qwen-qwen3-14b: modelscope/qwen-qwen3-14b@1
+    qwen-qwen3-235b-a22b: modelscope/qwen-qwen3-235b-a22b@1
+    qwen-qwen3-235b-a22b-instruct-2507: modelscope/qwen-qwen3-235b-a22b-instruct-2507@1
+    qwen-qwen3-235b-a22b-thinking-2507: modelscope/qwen-qwen3-235b-a22b-thinking-2507@1
+    qwen-qwen3-30b-a3b: modelscope/qwen-qwen3-30b-a3b@1
+    qwen-qwen3-30b-a3b-thinking-2507: modelscope/qwen-qwen3-30b-a3b-thinking-2507@1
+    qwen-qwen3-32b: modelscope/qwen-qwen3-32b@1
+    qwen-qwen3-4b: modelscope/qwen-qwen3-4b@1
+    qwen-qwen3-5-122b-a10b: modelscope/qwen-qwen3-5-122b-a10b@1
+    qwen-qwen3-5-27b: modelscope/qwen-qwen3-5-27b@1
+    qwen-qwen3-5-35b-a3b: modelscope/qwen-qwen3-5-35b-a3b@1
+    qwen-qwen3-5-397b-a17b: modelscope/qwen-qwen3-5-397b-a17b@1
+    qwen-qwen3-8b: modelscope/qwen-qwen3-8b@1
+    qwen-qwen3-coder-30b-a3b-instruct: modelscope/qwen-qwen3-coder-30b-a3b-instruct@1
+    qwen-qwen3-coder-480b-a35b-instruct: modelscope/qwen-qwen3-coder-480b-a35b-instruct@1
+    qwen-qwen3-next-80b-a3b-instruct: modelscope/qwen-qwen3-next-80b-a3b-instruct@1
+    qwen-qwen3-next-80b-a3b-thinking: modelscope/qwen-qwen3-next-80b-a3b-thinking@1
+    qwen-qwen3-vl-235b-a22b-instruct: modelscope/qwen-qwen3-vl-235b-a22b-instruct@1
+    qwen-qwen3-vl-8b-instruct: modelscope/qwen-qwen3-vl-8b-instruct@1
+    qwen-qwen3-vl-8b-thinking: modelscope/qwen-qwen3-vl-8b-thinking@1
+    qwen-qwq-32b: modelscope/qwen-qwq-32b@1
+    qwen-qwq-32b-preview: modelscope/qwen-qwq-32b-preview@1
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-0528
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16978790046098108473'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-0528@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-0528
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-r1-0528.
+    output_tokens:
+      amount: '2.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-r1-0528.
+    cache_read_tokens:
+      amount: '0.35'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-r1-0528.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-0528@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3460494816762084574'
+  name: deepseek-ai-deepseek-r1-distill-llama-70b
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for deepseek-r1-distill-llama-70b.
+    output_tokens:
+      amount: '0.13'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for deepseek-r1-distill-llama-70b.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12877994277142994957'
+  name: deepseek-ai-deepseek-r1-distill-llama-8b
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-8b@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Llama-8B.
+    output_tokens:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Llama-8B.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8511765569212655414'
+  name: deepseek-ai-deepseek-r1-distill-qwen-1-5b
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B.
+    output_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11533471201737436597'
+  name: deepseek-ai-deepseek-r1-distill-qwen-14b
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-14B.
+    output_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-14B.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10116212666633496966'
+  name: deepseek-ai-deepseek-r1-distill-qwen-32b
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-32B.
+    output_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-32B.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7294632351105163981'
+  name: deepseek-ai-deepseek-r1-distill-qwen-7b
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-7B.
+    output_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference estimate using nscale published rate in the catalog for deepseek-ai/DeepSeek-R1-Distill-Qwen-7B.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-V3.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5070733604766238985'
+  name: deepseek-ai-deepseek-v3-2
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-2@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-V3.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.26'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v3.2.
+    output_tokens:
+      amount: '0.38'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v3.2.
+    cache_read_tokens:
+      amount: '0.13'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v3.2.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-V4-Flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15161907124952612262'
+  name: deepseek-ai-deepseek-v4-flash
+  namespace: modelscope
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/DeepSeek-V4-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    cache_read_tokens:
+      amount: '0.006'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference estimate using deepseek published rate in the catalog for deepseek-v4-flash.
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference estimate using deepseek published rate in the catalog for deepseek-v4-flash.
+    output_tokens:
+      amount: '1.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference estimate using deepseek published rate in the catalog for deepseek-v4-flash.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/QVQ-72B-Preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12153117053345133370'
+  name: qwen-qvq-72b-preview
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qvq-72b-preview@1
+set:
+  price:
+    output_tokens:
+      amount: '1.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QVQ-72B-Preview
+      note: AIHubMix public API reference rate for Qwen/QVQ-72B-Preview.
+    uncached_input_tokens:
+      amount: '1.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QVQ-72B-Preview
+      note: AIHubMix public API reference rate for Qwen/QVQ-72B-Preview.
+  provider: modelscope/modelscope@1
+  model: Qwen/QVQ-72B-Preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen-qvq-72b-preview@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen-Image-Edit
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1019423355900158902'
+  name: qwen-qwen-image-edit
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen-image-edit@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen-Image-Edit
+  operations:
+  - image_edit
+  price:
+    processed_megapixels:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: megapixel
+      estimate: true
+      source: https://fal.ai/models/fal-ai/qwen-image-edit
+      note: Reference estimate using fal published editing offer for fal-ai/qwen-image-edit.
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-edit@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-0.6B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17005825800081086050'
+  name: qwen-qwen3-0-6b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-0-6b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.008'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-0.6B
+      note: Featherless metered API reference rate for Qwen/Qwen3-0.6B.
+    output_tokens:
+      amount: '0.08'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-0.6B
+      note: Featherless metered API reference rate for Qwen/Qwen3-0.6B.
+    uncached_input_tokens:
+      amount: '0.04'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-0.6B
+      note: Featherless metered API reference rate for Qwen/Qwen3-0.6B.
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-0.6B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-0-6b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-1.7B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15463136092746835924'
+  name: qwen-qwen3-1-7b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-1-7b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.064'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-1.7B
+      note: Featherless metered API reference rate for Qwen/Qwen3-1.7B.
+    output_tokens:
+      amount: '1.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-1.7B
+      note: Featherless metered API reference rate for Qwen/Qwen3-1.7B.
+    uncached_input_tokens:
+      amount: '0.32'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-1.7B
+      note: Featherless metered API reference rate for Qwen/Qwen3-1.7B.
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-1.7B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-1-7b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-14B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18227325364967823108'
+  name: qwen-qwen3-14b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-14b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-14B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-14b.
+    output_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-14b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-14b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-235B-A22B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6193897581183809765'
+  name: qwen-qwen3-235b-a22b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-235B-A22B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.287'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+    output_tokens:
+      amount: '1.147'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+    cache_read_tokens:
+      amount: '0.0574'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-235B-A22B-Instruct-2507
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11820781526240804796'
+  name: qwen-qwen3-235b-a22b-instruct-2507
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-235B-A22B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for Qwen/Qwen3-235B-A22B-Instruct-2507.
+    output_tokens:
+      amount: '0.55'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for Qwen/Qwen3-235B-A22B-Instruct-2507.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-235B-A22B-Thinking-2507
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1863911549694545438'
+  name: qwen-qwen3-235b-a22b-thinking-2507
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-thinking-2507@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-235B-A22B-Thinking-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+    cache_read_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-thinking-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-30B-A3B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13175780633209607862'
+  name: qwen-qwen3-30b-a3b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-30B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-30B-A3B-Thinking-2507
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5107970200981119856'
+  name: qwen-qwen3-30b-a3b-thinking-2507
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b-thinking-2507@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-30B-A3B-Thinking-2507
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.10869565'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev qiniu-ai published offer for qwen3-30b-a3b-thinking-2507.
+    output_tokens:
+      amount: '1.08695652'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev qiniu-ai published offer for qwen3-30b-a3b-thinking-2507.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b-thinking-2507@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-32B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13577090365870694350'
+  name: qwen-qwen3-32b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-32b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-32b.
+    output_tokens:
+      amount: '0.28'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-32b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-4B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10081081923536808812'
+  name: qwen-qwen3-4b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-4b-ba48b13f7b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-4B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/Qwen3-4B.
+    output_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/Qwen3-4B.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-4b-ba48b13f7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3.5-122B-A10B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13642134807576116662'
+  name: qwen-qwen3-5-122b-a10b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-5-122b-a10b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3.5-122B-A10B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.26'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-122b-a10b.
+    output_tokens:
+      amount: '2.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-122b-a10b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-122b-a10b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3.5-27B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15395795992624446465'
+  name: qwen-qwen3-5-27b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-5-27b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3.5-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.26'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-27b.
+    output_tokens:
+      amount: '2.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-27b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3.5-35B-A3B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8396112929781506374'
+  name: qwen-qwen3-5-35b-a3b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-5-35b-a3b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3.5-35B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.14'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-35b-a3b.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-35b-a3b.
+    cache_read_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-35b-a3b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3.5-397B-A17B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3637805580542164285'
+  name: qwen-qwen3-5-397b-a17b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3.5-397B-A17B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-397b-a17b.
+    output_tokens:
+      amount: '3.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-397b-a17b.
+    cache_read_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3.5-397b-a17b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-8B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10011696612609106498'
+  name: qwen-qwen3-8b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-8b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-8B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.47'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-8b.
+    output_tokens:
+      amount: '0.47'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-8b.
+    cache_read_tokens:
+      amount: '0.235'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-8b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-Coder-30B-A3B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17896804024055591532'
+  name: qwen-qwen3-coder-30b-a3b-instruct
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-coder-30b-a3b-instruct@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-Coder-30B-A3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-coder-30b-a3b-instruct.
+    output_tokens:
+      amount: '0.28'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-coder-30b-a3b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-30b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-Coder-480B-A35B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14789977659221066038'
+  name: qwen-qwen3-coder-480b-a35b-instruct
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-coder-480b-a35b-instruct@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-Coder-480B-A35B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    cache_read_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-480b-a35b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-Next-80B-A3B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12964404487626636671'
+  name: qwen-qwen3-next-80b-a3b-instruct
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-Next-80B-A3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-instruct.
+    output_tokens:
+      amount: '1.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-Next-80B-A3B-Thinking
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14685149728106607194'
+  name: qwen-qwen3-next-80b-a3b-thinking
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-Next-80B-A3B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-thinking.
+    output_tokens:
+      amount: '1.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-thinking.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-VL-235B-A22B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16175789798997176204'
+  name: qwen-qwen3-vl-235b-a22b-instruct
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-vl-235b-a22b-instruct@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-VL-235B-A22B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-vl-235b-a22b-instruct.
+    output_tokens:
+      amount: '1.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-vl-235b-a22b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-235b-a22b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-VL-8B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4024336163274999535'
+  name: qwen-qwen3-vl-8b-instruct
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-vl-8b-instruct@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-VL-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-vl-8b-instruct.
+    output_tokens:
+      amount: '0.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-vl-8b-instruct.
+    cache_read_tokens:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-vl-8b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-8b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-VL-8B-Thinking
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14457002561916466330'
+  name: qwen-qwen3-vl-8b-thinking
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwen3-vl-8b-thinking@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/Qwen3-VL-8B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.072'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio US (Virginia) thinking offer for qwen3-vl-8b-thinking.
+    output_tokens:
+      amount: '0.717'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio US (Virginia) thinking offer for qwen3-vl-8b-thinking.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-8b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/QwQ-32B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '664332453135168972'
+  name: qwen-qwq-32b
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwq-32b@1
+set:
+  provider: modelscope/modelscope@1
+  model: Qwen/QwQ-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+    output_tokens:
+      amount: '0.45'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+fallback:
+  price:
+  - use: base-models/qwen-qwq-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/QwQ-32B-Preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15768845348339079983'
+  name: qwen-qwq-32b-preview
+  namespace: modelscope
+  revision: '1'
+use: base-models/qwen-qwq-32b-preview@1
+set:
+  price:
+    output_tokens:
+      amount: '0.16'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QwQ-32B-Preview
+      note: AIHubMix public API reference rate for Qwen/QwQ-32B-Preview.
+    uncached_input_tokens:
+      amount: '0.16'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QwQ-32B-Preview
+      note: AIHubMix public API reference rate for Qwen/QwQ-32B-Preview.
+  provider: modelscope/modelscope@1
+  model: Qwen/QwQ-32B-Preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen-qwq-32b-preview@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

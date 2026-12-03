@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4473442613888080908'
+  name: clarifai-openai-chat-completion-gpt-oss-20b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-oss-20b
+  price:
+    cache_read_tokens:
+      amount: '0.09'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    output_tokens:
+      amount: '0.36'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    uncached_input_tokens:
+      amount: '0.17'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.

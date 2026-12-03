@@ -1,0 +1,78 @@
+# Linkup (`linkup`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: linkup
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8079109656429499890'
+  name: linkup
+  namespace: linkup
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: linkup/search@1
+    search-deep: linkup/search-deep@1
+---
+# Registry: linkup/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4252861520445900711'
+  name: search
+  namespace: linkup
+  revision: '1'
+use: base-models/linkup-search@1
+set:
+  provider: linkup/linkup@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.00587'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/linkup-search@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: linkup/search-deep
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16170755257881836804'
+  name: search-deep
+  namespace: linkup
+  revision: '1'
+use: base-models/linkup-search-deep@1
+set:
+  provider: linkup/linkup@1
+  model: search-deep
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.05867'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/linkup-search-deep@1
+    fields:
+    - search_queries
+    estimate: true

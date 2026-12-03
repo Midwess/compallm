@@ -1,0 +1,126 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17441310365451244493'
+  name: bedrock-us-gov-xai-grok-4-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us-gov.xai.grok-4.7
+  price:
+    cache_read_tokens:
+      amount: '0.66000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+      note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+      estimate: true
+    output_tokens:
+      amount: '7.92000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+      note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.64000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+      note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.155000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '13.86000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.62000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-gov-east-1/index.json
+          note: Reference tariff from bedrock/us-gov-xai-grok-4-7@1.
+          estimate: true

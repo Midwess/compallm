@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2265679271479161099'
+  name: wan-video-wan-2-7-videoedit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wan-video/wan-2.7-videoedit
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/wan-video/wan-2.7-videoedit
+      note: Reference tariff from replicate/wan-video-wan-2-7-videoedit@1.
+      estimate: true

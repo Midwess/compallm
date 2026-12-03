@@ -1,0 +1,393 @@
+# Soniox (`soniox`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: soniox
+# Provider setup fields: api_key
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10794685673094491628'
+  name: soniox
+  namespace: soniox
+  revision: '1'
+set:
+  config_url: https://api.soniox.com/v1/models
+  connection:
+    baseUrl: https://api.soniox.com
+  models:
+    stt-async-v5: soniox/stt-async-v5@1
+    stt-async-v6: soniox/stt-async-v6@1
+    stt-rt-preview: soniox/stt-rt-preview@1
+    stt-rt-v3-preview: soniox/stt-rt-v3-preview@1
+    stt-rt-v5: soniox/stt-rt-v5@1
+    stt-rt-v6: soniox/stt-rt-v6@1
+---
+# Registry: soniox/stt-async-v4
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2026-06-30
+# Upstream successor: soniox/stt-async-v5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13374139921615732510'
+  name: stt-async-v4
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-async-v4@1
+set:
+  provider: soniox/soniox@1
+  model: stt-async-v4
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  limits:
+    input: 8000
+    output: 8000
+  price:
+    input_duration_ms:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-async-v4@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-async-v5
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2026-12-15
+# Upstream successor: soniox/stt-async-v6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4514337246635462909'
+  name: stt-async-v5
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-async-v5@1
+set:
+  provider: soniox/soniox@1
+  model: stt-async-v5
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  limits:
+    input: 8000
+    output: 8000
+  price:
+    input_duration_ms:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-async-v5@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-async-v6
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8834609301592057390'
+  name: stt-async-v6
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-async-v6@1
+set:
+  provider: soniox/soniox@1
+  model: stt-async-v6
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  limits:
+    input: 8000
+    output: 8000
+  price:
+    input_duration_ms:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-async-v6@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-preview
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '816099118545845704'
+  name: stt-rt-preview
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-preview@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-preview
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-preview@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-preview-v2
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+# Upstream deprecation: 2025-10-31
+# Upstream successor: soniox/stt-rt-v3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2450394932193716044'
+  name: stt-rt-preview-v2
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-preview-v2@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-preview-v2
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-preview-v2@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-v3
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+# Upstream deprecation: 2026-02-28
+# Upstream successor: soniox/stt-rt-v4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9083169156769160762'
+  name: stt-rt-v3
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-v3@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-v3
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-v3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-v3-preview
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '264656538834190262'
+  name: stt-rt-v3-preview
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-v3-preview@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-v3-preview
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-v3-preview@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-v4
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+# Upstream deprecation: 2026-06-30
+# Upstream successor: soniox/stt-rt-v5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8442487888141776214'
+  name: stt-rt-v4
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-v4@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-v4
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-v4@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-v5
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+# Upstream deprecation: 2026-12-15
+# Upstream successor: soniox/stt-rt-v6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9044482864155971765'
+  name: stt-rt-v5
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-v5@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-v5
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-v5@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: soniox/stt-rt-v6
+# Provider source: https://soniox.com/pricing
+# Upstream operation paths in registry: /v1/realtime
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17484359237943222213'
+  name: stt-rt-v6
+  namespace: soniox
+  revision: '1'
+use: base-models/soniox-stt-rt-v6@1
+set:
+  provider: soniox/soniox@1
+  model: stt-rt-v6
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/soniox-stt-rt-v6@1
+    fields:
+    - input_duration_ms
+    estimate: true

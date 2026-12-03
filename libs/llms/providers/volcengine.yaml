@@ -1,0 +1,1821 @@
+# Volcengine (`volcengine`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: volcengine
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5489748438415017304'
+  name: volcengine
+  namespace: volcengine
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://ark.cn-beijing.volces.com/api/v3
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v3-2-251201: volcengine/deepseek-v3-2-251201@1
+    dola-seedream-5-0-flash-260915: volcengine/dola-seedream-5-0-flash-260915@1
+    dola-seedream-5-0-pro-260628: volcengine/dola-seedream-5-0-pro-260628@1
+    dola-seedream-5-5-261028: volcengine/dola-seedream-5-5-261028@1
+    doubao-embedding: volcengine/doubao-embedding@1
+    doubao-embedding-large: volcengine/doubao-embedding-large@1
+    doubao-embedding-large-text-240915: volcengine/doubao-embedding-large-text-240915@1
+    doubao-embedding-large-text-250515: volcengine/doubao-embedding-large-text-250515@1
+    doubao-embedding-text-240715: volcengine/doubao-embedding-text-240715@1
+    doubao-seed-2-0-code-preview-260215: volcengine/doubao-seed-2-0-code-preview-260215@1
+    doubao-seed-2-0-lite-260215: volcengine/doubao-seed-2-0-lite-260215@1
+    doubao-seed-2-0-mini-260215: volcengine/doubao-seed-2-0-mini-260215@1
+    doubao-seed-2-0-pro-260215: volcengine/doubao-seed-2-0-pro-260215@1
+    doubao-seed-2-1-lite-260915: volcengine/doubao-seed-2-1-lite-260915@1
+    doubao-seed-2-1-pro-260628: volcengine/doubao-seed-2-1-pro-260628@1
+    doubao-seed-2-1-pro-260915: volcengine/doubao-seed-2-1-pro-260915@1
+    doubao-seed-2-1-turbo-260628: volcengine/doubao-seed-2-1-turbo-260628@1
+    doubao-seedance-2-0-260128: volcengine/doubao-seedance-2-0-260128@1
+    doubao-seedance-2-0-fast-260128: volcengine/doubao-seedance-2-0-fast-260128@1
+    doubao-seedance-2-0-mini-260615: volcengine/doubao-seedance-2-0-mini-260615@1
+    doubao-seedance-2-5-260628: volcengine/doubao-seedance-2-5-260628@1
+    doubao-seedream-4-0-20260415: volcengine/doubao-seedream-4-0-20260415@1
+    doubao-seedream-4-0-260415: volcengine/doubao-seedream-4-0-260415@1
+    doubao-seedream-5-0-flash-260915: volcengine/doubao-seedream-5-0-flash-260915@1
+    doubao-seedream-5-0-pro-260628: volcengine/doubao-seedream-5-0-pro-260628@1
+    doubao-seedream-5-5-261028: volcengine/doubao-seedream-5-5-261028@1
+    glm-4-7-251222: volcengine/glm-4-7-251222@1
+    kimi-k2-thinking-251104: volcengine/kimi-k2-thinking-251104@1
+    seedream-4-0-250828: volcengine/seedream-4-0-250828@1
+    seedream-4-5-251128: volcengine/seedream-4-5-251128@1
+    seedream-5-0-lite-260128: volcengine/seedream-5-0-lite-260128@1
+---
+# Registry: deepseek-v3-2-251201
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13605780636705485163'
+  name: deepseek-v3-2-251201
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-deepseek-v3-2-251201@1
+set:
+  provider: volcengine/volcengine@1
+  model: deepseek-v3-2-251201
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 98304
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32768}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/volcengine-deepseek-v3-2-251201@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/dola-seedream-5-0-flash-260915
+# Provider source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1085464602587080866'
+  name: dola-seedream-5-0-flash-260915
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-dola-seedream-5-0-flash-260915@1
+set:
+  provider: volcengine/volcengine@1
+  model: dola-seedream-5-0-flash-260915
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.018'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-dola-seedream-5-0-flash-260915@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/dola-seedream-5-0-pro-260628
+# Provider source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8008803943279791794'
+  name: dola-seedream-5-0-pro-260628
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-dola-seedream-5-0-pro-260628@1
+set:
+  provider: volcengine/volcengine@1
+  model: dola-seedream-5-0-pro-260628
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_images:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.045'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.09'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-dola-seedream-5-0-pro-260628@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/dola-seedream-5-5-261028
+# Provider source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1336788852240489895'
+  name: dola-seedream-5-5-261028
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-dola-seedream-5-5-261028@1
+set:
+  provider: volcengine/volcengine@1
+  model: dola-seedream-5-5-261028
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.008'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.02'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.035'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-dola-seedream-5-5-261028@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: doubao-embedding
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8948847283532560494'
+  name: doubao-embedding
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-embedding@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-embedding
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2560
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-embedding@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: doubao-embedding-large
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13923590080722852755'
+  name: doubao-embedding-large
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-embedding-large@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-embedding-large
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2048
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-embedding-large@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: doubao-embedding-large-text-240915
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1154851659283042915'
+  name: doubao-embedding-large-text-240915
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-embedding-large-text-240915@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-embedding-large-text-240915
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 4096
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-embedding-large-text-240915@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: doubao-embedding-large-text-250515
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9134292610097113484'
+  name: doubao-embedding-large-text-250515
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-embedding-large-text-250515@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-embedding-large-text-250515
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2048
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-embedding-large-text-250515@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: doubao-embedding-text-240715
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11270112841908350788'
+  name: doubao-embedding-text-240715
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-embedding-text-240715@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-embedding-text-240715
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2560
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-embedding-text-240715@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-0-code-preview-260215
+# Provider source: https://docs.volcengine.com/docs/82379/1330310
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13697697330737077471'
+  name: doubao-seed-2-0-code-preview-260215
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seed-2-0-code-preview-260215@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-0-code-preview-260215
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.46000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.7000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seed-2-0-code-preview-260215@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-0-lite-260215
+# Provider source: https://docs.volcengine.com/docs/82379/1330310
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10520585479419234385'
+  name: doubao-seed-2-0-lite-260215
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seed-2-0-lite-260215@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-0-lite-260215
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.087000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.52000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.13000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.78000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.26000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seed-2-0-lite-260215@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-0-mini-260215
+# Provider source: https://docs.volcengine.com/docs/82379/1330310
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15433475896421053192'
+  name: doubao-seed-2-0-mini-260215
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seed-2-0-mini-260215@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-0-mini-260215
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.029000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.29000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.058000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.58000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.12000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seed-2-0-mini-260215@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-0-pro-260215
+# Provider source: https://docs.volcengine.com/docs/82379/1330310
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5403401887515053881'
+  name: doubao-seed-2-0-pro-260215
+  namespace: volcengine
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-pro@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-0-pro-260215
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.46000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.7000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-1-lite-260915
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18267983021978386698'
+  name: doubao-seed-2-1-lite-260915
+  namespace: volcengine
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-1-lite@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-1-lite-260915
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    prompt_caching: {}
+  limits:
+    input: 1024000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.023000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_audio_tokens:
+      amount: '1.725000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.115000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.388126000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_audio_tokens:
+      amount: '0.345'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-1-lite@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-1-pro-260628
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7404567573471272527'
+  name: doubao-seed-2-1-pro-260628
+  namespace: volcengine
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-1-pro@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-1-pro-260628
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.1725000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.8625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.3125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-1-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-1-pro-260915
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6790265473991080993'
+  name: doubao-seed-2-1-pro-260915
+  namespace: volcengine
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-1-pro@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-1-pro-260915
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    prompt_caching: {}
+  limits:
+    input: 1024000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.1725000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.8625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.3125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-1-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seed-2-1-turbo-260628
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5471761997999899451'
+  name: doubao-seed-2-1-turbo-260628
+  namespace: volcengine
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-1-turbo@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seed-2-1-turbo-260628
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.08625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.43125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.15625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-1-turbo@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/doubao-seedance-2-0-260128
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1644803625629148974'
+  name: doubao-seedance-2-0-260128
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedance-2-0-260128@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedance-2-0-260128
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    output_duration_ms:
+      amount: '0.141942857'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.354085714'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.066003429'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.722057143'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.141942857'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedance-2-0-260128@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: volcengine/doubao-seedance-2-0-fast-260128
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15150962692522996013'
+  name: doubao-seedance-2-0-fast-260128
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedance-2-0-fast-260128@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedance-2-0-fast-260128
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    output_duration_ms:
+      amount: '0.114171429'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.053089714'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.114171429'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedance-2-0-fast-260128@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: volcengine/doubao-seedance-2-0-mini-260615
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3707432149789144256'
+  name: doubao-seedance-2-0-mini-260615
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedance-2-0-mini-260615@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedance-2-0-mini-260615
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.070971429'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.033001714'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.070971429'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedance-2-0-mini-260615@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: volcengine/doubao-seedance-2-5-260628
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16698723839547281479'
+  name: doubao-seedance-2-5-260628
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedance-2-5-260628@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedance-2-5-260628
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    output_duration_ms:
+      amount: '0.216'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.5346'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.096075'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.216'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedance-2-5-260628@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: volcengine/doubao-seedream-4-0-20260415
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18197559237555238142'
+  name: doubao-seedream-4-0-20260415
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedream-4-0-20260415@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-4-0-20260415
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.028571429'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedream-4-0-20260415@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/doubao-seedream-4-0-260415
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13418669468075367244'
+  name: doubao-seedream-4-0-260415
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedream-4-0-260415@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-4-0-260415
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.028571429'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedream-4-0-260415@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/doubao-seedream-5-0-flash-260915
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10345884818584184548'
+  name: doubao-seedream-5-0-flash-260915
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedream-5-0-flash-260915@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-5-0-flash-260915
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.017142857'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedream-5-0-flash-260915@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/doubao-seedream-5-0-pro-260628
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '606288797849684328'
+  name: doubao-seedream-5-0-pro-260628
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedream-5-0-pro-260628@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-5-0-pro-260628
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.002857143'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_images:
+      amount: '0.085714286'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.042857143'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.085714286'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedream-5-0-pro-260628@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/doubao-seedream-5-5-261028
+# Provider source: https://www.volcengine.com/docs/82379/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1300012146111757023'
+  name: doubao-seedream-5-5-261028
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-doubao-seedream-5-5-261028@1
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-5-5-261028
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.007142857'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_images:
+      amount: '0.032857143'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.018571429'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.032857143'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-doubao-seedream-5-5-261028@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: glm-4-7-251222
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7690205723914197962'
+  name: glm-4-7-251222
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-glm-4-7-251222@1
+set:
+  provider: volcengine/volcengine@1
+  model: glm-4-7-251222
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 204800
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/volcengine-glm-4-7-251222@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kimi-k2-thinking-251104
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18398634052513469754'
+  name: kimi-k2-thinking-251104
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-kimi-k2-thinking-251104@1
+set:
+  provider: volcengine/volcengine@1
+  model: kimi-k2-thinking-251104
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 229376
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32768}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/volcengine-kimi-k2-thinking-251104@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: volcengine/seedream-4-0-250828
+# Provider source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17551092641556061114'
+  name: seedream-4-0-250828
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-seedream-4-0-250828@1
+set:
+  provider: volcengine/volcengine@1
+  model: seedream-4-0-250828
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-seedream-4-0-250828@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/seedream-4-5-251128
+# Provider source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16205996772879436730'
+  name: seedream-4-5-251128
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-seedream-4-5-251128@1
+set:
+  provider: volcengine/volcengine@1
+  model: seedream-4-5-251128
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-seedream-4-5-251128@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: volcengine/seedream-5-0-lite-260128
+# Provider source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+# Upstream operation paths in registry: /v1/images/generations, /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18305384097809383866'
+  name: seedream-5-0-lite-260128
+  namespace: volcengine
+  revision: '1'
+use: base-models/volcengine-seedream-5-0-lite-260128@1
+set:
+  provider: volcengine/volcengine@1
+  model: seedream-5-0-lite-260128
+  operations:
+  - image_generation
+  - image_edit
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/volcengine-seedream-5-0-lite-260128@1
+    fields:
+    - output_images
+    estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6906884512799946761'
+  name: google-nano-banana-2-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: google/nano-banana-2-lite
+  price:
+    output_images:
+      amount: '0.034'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/google/nano-banana-2-lite
+      note: Reference tariff from replicate/google-nano-banana-2-lite@1.
+      estimate: true

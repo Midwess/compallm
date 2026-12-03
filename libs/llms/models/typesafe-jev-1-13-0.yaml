@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3781783806749756131'
+  name: typesafe-jev-1-13-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: typesafe/typesafe@1
+  model: jev-1.13.0
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.typesafe.ai/models
+      note: Reference tariff from typesafe/jev-1-13-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.typesafe.ai/models
+      note: Reference tariff from typesafe/jev-1-13-0@1.
+      estimate: true

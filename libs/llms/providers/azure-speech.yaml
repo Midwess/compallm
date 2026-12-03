@@ -1,0 +1,17 @@
+# azure-speech
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: azure_speech
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16607062436546401211'
+  name: azure-speech
+  namespace: azure-speech
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

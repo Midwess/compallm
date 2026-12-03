@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2070547110138887107'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: meta-llama/meta-llama@1
+  model: meta-llama/llama-3.3-70b-instruct
+  price:
+    cache_read_tokens:
+      amount: '0.295'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.3-70b-instruct.
+    output_tokens:
+      amount: '0.79'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.3-70b-instruct.
+    uncached_input_tokens:
+      amount: '0.59'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.3-70b-instruct.

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12464351179754542208'
+  name: chatgpt-gpt-5-3-instant
+  namespace: base-models
+  revision: '1'
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.3-instant
+  price:
+    cache_read_tokens:
+      amount: '0.175'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+    output_tokens:
+      amount: '14'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+    uncached_input_tokens:
+      amount: '1.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.

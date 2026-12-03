@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16544774045168284751'
+  name: qwen-qwen2-1-5b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: qwen/qwen2-1.5b-instruct
+  price:
+    output_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/qwen-qwen2-1-5b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/qwen-qwen2-1-5b-instruct@1.
+      estimate: true

@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14679832247792180691'
+  name: databricks-databricks-gemini-2-5-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-2-5-pro
+  price:
+    cache_read_tokens:
+      amount: '2.232'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-pro@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '22.321'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '142.857000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '17.857000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-2-5-pro@1.
+      estimate: true

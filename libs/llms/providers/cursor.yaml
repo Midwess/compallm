@@ -1,0 +1,18 @@
+# Cursor BYOK (`cursor`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: cursor
+# Provider setup fields: api_key
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7105724863819145825'
+  name: cursor
+  namespace: cursor
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.cursor.com
+  models: {}

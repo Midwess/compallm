@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13840697120982351145'
+  name: mistralai-mistral-vibe-cli-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/mistral-vibe-cli-fast
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+      note: Reference tariff from mistral/mistral-vibe-cli-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+      note: Reference tariff from mistral/mistral-vibe-cli-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+      note: Reference tariff from mistral/mistral-vibe-cli-fast@1.
+      estimate: true

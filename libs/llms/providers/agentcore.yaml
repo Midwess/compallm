@@ -1,0 +1,48 @@
+# AgentCore (`agentcore`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: agentcore
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '116078653499440214'
+  name: agentcore
+  namespace: agentcore
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: agentcore/search@1
+---
+# Registry: agentcore/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6662704312651561845'
+  name: search
+  namespace: agentcore
+  revision: '1'
+use: base-models/agentcore-search@1
+set:
+  provider: agentcore/agentcore@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 25
+  price:
+    search_queries:
+      amount: '0.007'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/agentcore-search@1
+    fields:
+    - search_queries
+    estimate: true

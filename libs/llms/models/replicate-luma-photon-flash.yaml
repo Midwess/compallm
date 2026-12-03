@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17385333587088681369'
+  name: replicate-luma-photon-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: luma/photon-flash
+  price:
+    output_images:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/luma/photon-flash
+      note: Reference tariff from replicate/luma-photon-flash@1.
+      estimate: true

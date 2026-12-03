@@ -46,7 +46,7 @@ impl<'a> CreationService<'a> {
         let organization_id = providers
             .first()
             .ok_or_else(|| invalid("missing_provider"))?
-            .organization_id;
+            .organization_id();
         let mut names = HashSet::new();
         for provider in &mut providers {
             provider.name = provider.name.trim().to_owned();
@@ -54,7 +54,7 @@ impl<'a> CreationService<'a> {
                 model.name = model.name.trim().to_owned();
             }
             provider.validate()?;
-            if provider.organization_id != organization_id {
+            if provider.organization_id() != organization_id {
                 return Err(invalid("organization_mismatch").into());
             }
             if !names.insert(provider.name.clone()) {

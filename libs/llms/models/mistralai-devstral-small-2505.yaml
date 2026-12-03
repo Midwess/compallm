@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5839494754731722538'
+  name: mistralai-devstral-small-2505
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: mistralai/devstral-small-2505
+  price:
+    cache_read_tokens:
+      amount: '0.03'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for mistralai/devstral-small-2505.
+    output_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for mistralai/devstral-small-2505.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for mistralai/devstral-small-2505.

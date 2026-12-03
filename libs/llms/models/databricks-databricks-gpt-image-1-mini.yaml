@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11323513965964174770'
+  name: databricks-databricks-gpt-image-1-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-image-1-mini
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gpt-image-1-mini@1.
+      estimate: true

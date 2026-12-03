@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16828613627117992157'
+  name: black-forest-labs-flux-1-1-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: black-forest-labs/flux.1.1-pro
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-1.1-pro
+      note: Reference tariff from replicate/black-forest-labs-flux-1-1-pro@1.
+      estimate: true

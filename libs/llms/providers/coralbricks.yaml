@@ -1,0 +1,435 @@
+# CoralBricks (`coralbricks`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: coralbricks
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3811296744355577651'
+  name: coralbricks
+  namespace: coralbricks
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://inference.coralbricks.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash: coralbricks/deepseek-v4-1-flash@1
+    deepseek-v4-1-flash-fast: coralbricks/deepseek-v4-1-flash-fast@1
+    deepseek-v4-1-flash-fast-fp4: coralbricks/deepseek-v4-1-flash-fast-fp4@1
+    glm-5-3: coralbricks/glm-5-3@1
+    glm-5-3-fast: coralbricks/glm-5-3-fast@1
+    glm-5-3-fp4: coralbricks/glm-5-3-fp4@1
+---
+# Registry: coralbricks/deepseek-v4.1-flash
+# Provider source: https://www.coralbricks.ai/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '78744204784643956'
+  name: deepseek-v4-1-flash
+  namespace: coralbricks
+  revision: '1'
+use: base-models/coralbricks-deepseek-v4-1-flash@1
+set:
+  provider: coralbricks/coralbricks@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/coralbricks-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: coralbricks/deepseek-v4.1-flash-fast
+# Provider source: https://www.coralbricks.ai/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13563519989002919999'
+  name: deepseek-v4-1-flash-fast
+  namespace: coralbricks
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: coralbricks/coralbricks@1
+  model: deepseek-v4.1-flash-fast
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: coralbricks/deepseek-v4.1-flash-fast-fp4
+# Provider source: https://www.coralbricks.ai/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13682703951869380609'
+  name: deepseek-v4-1-flash-fast-fp4
+  namespace: coralbricks
+  revision: '1'
+use: base-models/coralbricks-deepseek-v4-1-flash-fast-fp4@1
+set:
+  provider: coralbricks/coralbricks@1
+  model: deepseek-v4.1-flash-fast-fp4
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/coralbricks-deepseek-v4-1-flash-fast-fp4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: coralbricks/glm-5.3
+# Provider source: https://www.coralbricks.ai/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3681956795424806822'
+  name: glm-5-3
+  namespace: coralbricks
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: coralbricks/coralbricks@1
+  model: glm-5.3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.68000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: coralbricks/glm-5.3-fast
+# Provider source: https://www.coralbricks.ai/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12563662121799485360'
+  name: glm-5-3-fast
+  namespace: coralbricks
+  revision: '1'
+use: base-models/coralbricks-glm-5-3-fast@1
+set:
+  provider: coralbricks/coralbricks@1
+  model: glm-5.3-fast
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.68000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/coralbricks-glm-5-3-fast@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: coralbricks/glm-5.3-fp4
+# Provider source: https://www.coralbricks.ai/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13403796413486502692'
+  name: glm-5-3-fp4
+  namespace: coralbricks
+  revision: '1'
+use: base-models/coralbricks-glm-5-3-fp4@1
+set:
+  provider: coralbricks/coralbricks@1
+  model: glm-5.3-fp4
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.68000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/coralbricks-glm-5-3-fp4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

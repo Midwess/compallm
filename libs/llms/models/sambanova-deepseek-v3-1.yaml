@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13091613995130654271'
+  name: sambanova-deepseek-v3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sambanova/sambanova@1
+  model: DeepSeek-V3.1
+  price:
+    output_tokens:
+      amount: '4.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/deepseek-v3-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/deepseek-v3-1@1.
+      estimate: true

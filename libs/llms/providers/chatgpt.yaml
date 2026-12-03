@@ -1,0 +1,2007 @@
+# ChatGPT Subscription (`chatgpt`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: chatgpt
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '2366494882352748111'
+  name: chatgpt
+  namespace: chatgpt
+  revision: '1'
+set:
+  config_url: unknown
+  authentication:
+    type: adapter
+    name: chatgpt
+  models:
+    gpt-5-1-codex-max: chatgpt/gpt-5-1-codex-max@1
+    gpt-5-1-codex-mini: chatgpt/gpt-5-1-codex-mini@1
+    gpt-5-2: chatgpt/gpt-5-2@1
+    gpt-5-2-codex: chatgpt/gpt-5-2-codex@1
+    gpt-5-3-chat-latest: chatgpt/gpt-5-3-chat-latest@1
+    gpt-5-3-codex: chatgpt/gpt-5-3-codex@1
+    gpt-5-3-instant: chatgpt/gpt-5-3-instant@1
+    gpt-5-4-pro: chatgpt/gpt-5-4-pro@1
+    gpt-5-6-luna: chatgpt/gpt-5-6-luna@1
+    gpt-5-6-sol: chatgpt/gpt-5-6-sol@1
+    gpt-5-6-terra: chatgpt/gpt-5-6-terra@1
+    gpt-6-1-sol: chatgpt/gpt-6-1-sol@1
+    gpt-6-1-terra: chatgpt/gpt-6-1-terra@1
+    gpt-6-2-astra: chatgpt/gpt-6-2-astra@1
+    gpt-6-2-astra-law: chatgpt/gpt-6-2-astra-law@1
+    gpt-6-2-sol: chatgpt/gpt-6-2-sol@1
+    gpt-6-astra: chatgpt/gpt-6-astra@1
+    gpt-6-astra-law: chatgpt/gpt-6-astra-law@1
+    gpt-6-luna: chatgpt/gpt-6-luna@1
+    gpt-6-rosalind: chatgpt/gpt-6-rosalind@1
+    gpt-6-sol: chatgpt/gpt-6-sol@1
+    gpt-rosalind-discovery: chatgpt/gpt-rosalind-discovery@1
+---
+# Registry: chatgpt/gpt-5.1-codex-max
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3885081446211363297'
+  name: gpt-5-1-codex-max
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-1-codex-max@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.1-codex-max
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.125'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.1-codex-max
+      note: Reference estimate using openai published rate in the catalog for gpt-5.1-codex-max.
+    uncached_input_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.1-codex-max
+      note: Reference estimate using openai published rate in the catalog for gpt-5.1-codex-max.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.1-codex-max
+      note: Reference estimate using openai published rate in the catalog for gpt-5.1-codex-max.
+  request:
+    parameters:
+      responses:
+        metadata: {type: json}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-1-codex-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.1-codex-mini
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2760712865588043331'
+  name: gpt-5-1-codex-mini
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-1-codex-mini@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.1-codex-mini
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini
+      note: Reference estimate using openai published rate in the catalog for gpt-5.1-codex-mini.
+    uncached_input_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini
+      note: Reference estimate using openai published rate in the catalog for gpt-5.1-codex-mini.
+    output_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini
+      note: Reference estimate using openai published rate in the catalog for gpt-5.1-codex-mini.
+  request:
+    parameters:
+      responses:
+        metadata: {type: json}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-1-codex-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.2
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7774246596755921604'
+  name: gpt-5-2
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-2@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.2
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      defaultEffort: none
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 64000
+  price: {}
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+      responses:
+        metadata: {type: json}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '43.75'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '4.375'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '350'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.2-codex
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1733595590157679786'
+  name: gpt-5-2-codex
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-2-codex@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.2-codex
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.175'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.2-codex
+      note: Reference estimate using openai published rate in the catalog for gpt-5.2-codex.
+    uncached_input_tokens:
+      amount: '1.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.2-codex
+      note: Reference estimate using openai published rate in the catalog for gpt-5.2-codex.
+    output_tokens:
+      amount: '14'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.2-codex
+      note: Reference estimate using openai published rate in the catalog for gpt-5.2-codex.
+  request:
+    parameters:
+      responses:
+        metadata: {type: json}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-2-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.3-chat-latest
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6772198041227500548'
+  name: gpt-5-3-chat-latest
+  namespace: chatgpt
+  revision: '1'
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.3-chat-latest
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.175'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+    uncached_input_tokens:
+      amount: '1.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+    output_tokens:
+      amount: '14'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 64000}
+---
+# Registry: chatgpt/gpt-5.3-codex
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '490014814373390741'
+  name: gpt-5-3-codex
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.3-codex
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price: {}
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '43.75'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '4.375'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '350'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.3-codex-spark
+# Upstream operation paths in registry: /v1/responses
+# Upstream deprecation: 2026-09-14
+# Upstream successor: chatgpt/gpt-6.2-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12387355888083016629'
+  name: gpt-5-3-codex-spark
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex-spark@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.175'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://opencode.ai/docs/console/models/
+      note: OpenCode Zen public API reference rate for openai/gpt-5.3-codex-spark.
+    output_tokens:
+      amount: '14'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://opencode.ai/docs/console/models/
+      note: OpenCode Zen public API reference rate for openai/gpt-5.3-codex-spark.
+    uncached_input_tokens:
+      amount: '1.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://opencode.ai/docs/console/models/
+      note: OpenCode Zen public API reference rate for openai/gpt-5.3-codex-spark.
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.3-codex-spark
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 128000
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex-spark@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.3-instant
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6997554540396812639'
+  name: gpt-5-3-instant
+  namespace: chatgpt
+  revision: '1'
+use: base-models/chatgpt-gpt-5-3-instant@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.3-instant
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.175'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+    uncached_input_tokens:
+      amount: '1.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+    output_tokens:
+      amount: '14'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest
+      note: Reference estimate using openai published rate in the catalog for gpt-5.3-chat-latest.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/chatgpt-gpt-5-3-instant@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.4
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+# Upstream deprecation: 2026-08-31
+# Upstream successor: chatgpt/gpt-6-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13586408322888424533'
+  name: gpt-5-4
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-4@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.4
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      defaultEffort: none
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.4.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.4.
+    cache_read_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.4.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  reference-long-context:
+    when: usage.input_tokens > 272000
+    priority: 101
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '5'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using OpenAI API Standard for gpt-5.4.
+        output_tokens:
+          amount: '22.5'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using OpenAI API Standard for gpt-5.4.
+        cache_read_tokens:
+          amount: '0.5'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using OpenAI API Standard for gpt-5.4.
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.4-pro
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1418242843661296762'
+  name: gpt-5-4-pro
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-4-pro@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.4-pro
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 128000
+  price: {}
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  chat-legacy:
+    when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat" && request.legacy_rate_card == true
+    priority: 100
+    set:
+      price:
+        provider_requests:
+          amount: '50'
+          per:
+            quantity: '1'
+            unit: request
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+          estimate: true
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.5
+# Provider source: https://platform.openai.com/docs/models/gpt-5.5
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+# Upstream deprecation: 2026-10-14
+# Upstream successor: chatgpt/gpt-6.1-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1764047931922840603'
+  name: gpt-5-5
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.5
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.5.
+    output_tokens:
+      amount: '30'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.5.
+    cache_read_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.5.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  reference-long-context:
+    when: usage.input_tokens > 272000
+    priority: 101
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '10'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using OpenAI API Standard for gpt-5.5.
+        output_tokens:
+          amount: '45'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using OpenAI API Standard for gpt-5.5.
+        cache_read_tokens:
+          amount: '1'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using OpenAI API Standard for gpt-5.5.
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.6-luna
+# Provider source: https://platform.openai.com/docs/models/gpt-5.6-luna
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17785721681062996149'
+  name: gpt-5-6-luna
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.6-luna
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '0.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '30'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.6-sol
+# Provider source: https://platform.openai.com/docs/models/gpt-5.6-sol
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11183413091269514898'
+  name: gpt-5-6-sol
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.6-sol
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '125'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '12.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '750'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+  chat-credit:
+    when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat"
+    priority: 100
+    set:
+      price:
+        provider_requests:
+          amount: '10'
+          per:
+            quantity: '1'
+            unit: request
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+          estimate: true
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-5.6-terra
+# Provider source: https://platform.openai.com/docs/models/gpt-5.6-terra
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10601688570734496844'
+  name: gpt-5-6-terra
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-5.6-terra
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '50'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '300'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6.1-sol
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17233482241610786174'
+  name: gpt-6-1-sol
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6.1-sol
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '50'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '2.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6.1-terra
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1804791534798534440'
+  name: gpt-6-1-terra
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-1-terra@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6.1-terra
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '25'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '1.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '125'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6.2-astra
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6723420330548915771'
+  name: gpt-6-2-astra
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-2-astra@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6.2-astra
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '200'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '10'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '1000'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6.2-astra-law
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14264922095131655325'
+  name: gpt-6-2-astra-law
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-2-astra-law@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6.2-astra-law
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '200'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '10'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '1000'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-astra-law@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6.2-sol
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11554692007554453714'
+  name: gpt-6-2-sol
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-2-sol@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6.2-sol
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '50'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '2.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+  chat-credit:
+    when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat"
+    priority: 100
+    set:
+      price:
+        provider_requests:
+          amount: '10'
+          per:
+            quantity: '1'
+            unit: request
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+          estimate: true
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6-astra
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17326973371719951016'
+  name: gpt-6-astra
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6-astra
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '25'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '1250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6-astra-law
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3959949620612784522'
+  name: gpt-6-astra-law
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-astra-law@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6-astra-law
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '25'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '1250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra-law@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6-luna
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5922054720972660138'
+  name: gpt-6-luna
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6-luna
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '0.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '12.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6-rosalind
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11271832935941525860'
+  name: gpt-6-rosalind
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-rosalind@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6-rosalind
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  price:
+    cache_read_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+    cache_write_tokens:
+      amount: '12.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+    uncached_input_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+    output_tokens:
+      amount: '50'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+rules:
+  reference-cache-creation-input-token-cost-above-12hr:
+    when: request.cache_ttl_seconds == 43200
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '25'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+  reference-cache-creation-input-token-cost-above-12hr-above-272k-tokens:
+    when: usage.input_tokens > 272000 && request.cache_ttl_seconds == 43200
+    priority: 4372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '50'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+  reference-cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '25'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+        cache_read_tokens:
+          amount: '2'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+        uncached_input_tokens:
+          amount: '20'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+        output_tokens:
+          amount: '75'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference estimate using openai published rate in the catalog for gpt-6-rosalind.
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-rosalind@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-6-sol
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8763420629273042598'
+  name: gpt-6-sol
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-6-sol@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-6-sol
+  operations:
+  - responses
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: true
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price: {}
+rules:
+  work-and-codex-standard:
+    when: request.billing_plan == "chatgpt_flexible" && request.product in ["chatgpt_work", "codex"] && response.service_tier == "standard"
+    priority: 100
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '50'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        cache_read_tokens:
+          amount: '5'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+        output_tokens:
+          amount: '250'
+          per:
+            quantity: '1000000'
+            unit: token
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+  chat-credit:
+    when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat"
+    priority: 100
+    set:
+      price:
+        provider_requests:
+          amount: '10'
+          per:
+            quantity: '1'
+            unit: request
+          creditUnit: chatgpt_credit
+          source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
+          estimate: true
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: chatgpt/gpt-rosalind-discovery
+# Provider source: https://developers.openai.com/api/docs/pricing
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3193158750317906339'
+  name: gpt-rosalind-discovery
+  namespace: chatgpt
+  revision: '1'
+use: base-models/openai-gpt-rosalind-discovery@1
+set:
+  provider: chatgpt/chatgpt@1
+  model: gpt-rosalind-discovery
+  operations:
+  - responses
+  price:
+    uncached_input_tokens:
+      amount: '5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing#life-sciences-models
+      note: Reference estimate using OpenAI API Standard short context for gpt-rosalind-discovery.
+    output_tokens:
+      amount: '25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing#life-sciences-models
+      note: Reference estimate using OpenAI API Standard short context for gpt-rosalind-discovery.
+    cache_read_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing#life-sciences-models
+      note: Reference estimate using OpenAI API Standard short context for gpt-rosalind-discovery.
+fallback:
+  price:
+  - use: base-models/openai-gpt-rosalind-discovery@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

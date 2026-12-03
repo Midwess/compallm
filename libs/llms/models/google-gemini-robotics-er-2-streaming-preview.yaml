@@ -1,0 +1,81 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9997475570890639041'
+  name: google-gemini-robotics-er-2-streaming-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-robotics-er-2-streaming-preview
+  price:
+    input_audio_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-streaming-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-streaming-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-streaming-preview@1.
+      estimate: true
+rules:
+  search-high:
+    when: request.search_context_size == "high"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-streaming-preview@1.
+          estimate: true
+  search-low:
+    when: request.search_context_size == "low"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-streaming-preview@1.
+          estimate: true
+  search-medium:
+    when: request.search_context_size == "medium"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-streaming-preview@1.
+          estimate: true

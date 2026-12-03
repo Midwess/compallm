@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9196098787439717966'
+  name: fal-ai-bria-genfill-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/genfill/v2
+  price:
+    processed_megapixels:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/bria/genfill/v2
+      note: Reference tariff from fal-ai/bria-genfill-v2@1.
+      estimate: true

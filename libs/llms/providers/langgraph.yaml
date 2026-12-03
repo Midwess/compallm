@@ -1,0 +1,17 @@
+# LangGraph (`langgraph`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: langgraph
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '18066437211225800068'
+  name: langgraph
+  namespace: langgraph
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: http://localhost:2024
+  models: {}

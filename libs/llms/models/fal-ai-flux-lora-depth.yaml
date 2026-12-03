@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16110012707844843574'
+  name: fal-ai-flux-lora-depth
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flux-lora-depth
+  price:
+    processed_megapixels:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flux-lora-depth
+      note: Reference tariff from fal-ai/fal-ai-flux-lora-depth@1.
+      estimate: true

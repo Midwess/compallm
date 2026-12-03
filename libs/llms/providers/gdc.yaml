@@ -1,0 +1,16 @@
+# Google Distributed Cloud (GDC)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: gdc
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4373426570135225109'
+  name: gdc
+  namespace: gdc
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11175818660055219063'
+  name: gnani-prisma-v3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gnani/gnani@1
+  model: gnani-prisma-v3-0
+  price:
+    input_duration_ms:
+      amount: '27'
+      currency: INR
+      per:
+        quantity: '3600000'
+        unit: millisecond
+      estimate: true
+      source: https://www.callmissed.com/models/gnani-prisma-v3-0
+      note: CallMissed reference rate for gnani-prisma-v3-0.

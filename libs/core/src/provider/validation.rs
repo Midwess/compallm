@@ -129,10 +129,17 @@ impl Validate for Connection {
 
 impl Validate for Provider {
     fn validate(&self) -> Result<(), ValidationErrors> {
-        if self.organization_id == 0 || input::nonblank(&self.name).is_err() {
+        if self.organization_id() == 0 || input::nonblank(&self.name).is_err() {
             return Err(invalid("invalid_provider"));
         }
         self.connection.validate()?;
+        if self
+            .config_url
+            .as_deref()
+            .is_some_and(|url| input::base_url(url).is_err())
+        {
+            return Err(invalid("invalid_provider_discovery_url"));
+        }
         headers(&self.headers)?;
         if !self.models.iter().any(|model| model.enabled) {
             return Err(invalid("missing_enabled_model"));
@@ -224,11 +231,10 @@ impl Validate for ProviderModel {
                 return Err(invalid("invalid_effort"));
             }
             if let Some(budget) = &thinking.budget
-                && (budget.min_tokens == 0
-                    || budget.max_tokens < budget.min_tokens
-                    || budget.default_tokens.is_some_and(|value| {
-                        value < budget.min_tokens || value > budget.max_tokens
-                    }))
+                && (budget.max_tokens == 0
+                    || budget
+                        .min_tokens
+                        .is_some_and(|min| min == 0 || min > budget.max_tokens))
             {
                 return Err(invalid("invalid_thinking_budget"));
             }

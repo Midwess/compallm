@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3617231211732339927'
+  name: clarifai-xai-chat-completion-grok-2-1212
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-2-1212
+  price:
+    output_tokens:
+      amount: '10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://grok.com/news/grok-1212#api-access
+      note: Reference estimate using xAI published launch rate for grok-2-1212.
+    uncached_input_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://grok.com/news/grok-1212#api-access
+      note: Reference estimate using xAI published launch rate for grok-2-1212.

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14694583851018536984'
+  name: azure-ai-mistral-ocr-2505
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: mistral-ocr-2505
+  price:
+    ocr_pages:
+      amount: '0.001'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/mistral-ai/
+      note: Reference tariff from azure-ai/mistral-ocr-2505@1.
+      estimate: true

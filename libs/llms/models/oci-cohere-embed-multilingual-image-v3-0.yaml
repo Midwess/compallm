@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7226010286905100582'
+  name: oci-cohere-embed-multilingual-image-v3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: cohere.embed-multilingual-image-v3.0
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+      note: Reference tariff from oci/cohere-embed-multilingual-image-v3-0@1.
+      estimate: true

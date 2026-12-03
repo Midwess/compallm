@@ -119,58 +119,16 @@ fn provider_image_usage_table() -> TableCreateStatement {
         .foreign_key(
             ForeignKey::create()
                 .name("provider_image_usage_route_scope_fkey")
-                .from(
-                    ProviderImageUsage::Table,
-                    (
-                        ProviderImageUsage::OrganizationId,
-                        ProviderImageUsage::ProviderModelId,
-                        ProviderImageUsage::ModelRouterId,
-                    ),
-                )
-                .to(
-                    ModelRouter::Table,
-                    (
-                        ModelRouter::OrganizationId,
-                        ModelRouter::ProviderModelId,
-                        ModelRouter::Id,
-                    ),
-                )
-                .on_delete(ForeignKeyAction::Restrict)
-                .on_update(ForeignKeyAction::NoAction),
-        )
-        .foreign_key(
-            ForeignKey::create()
-                .name("provider_image_usage_provider_model_scope_fkey")
-                .from(
-                    ProviderImageUsage::Table,
-                    (
-                        ProviderImageUsage::OrganizationId,
-                        ProviderImageUsage::ProviderId,
-                        ProviderImageUsage::ProviderModelId,
-                    ),
-                )
-                .to(
-                    ProviderModels::Table,
-                    (
-                        ProviderModels::OrganizationId,
-                        ProviderModels::ProviderId,
-                        ProviderModels::Id,
-                    ),
-                )
-                .on_delete(ForeignKeyAction::Restrict)
-                .on_update(ForeignKeyAction::NoAction),
-        )
-        .foreign_key(
-            ForeignKey::create()
-                .name("provider_image_usage_provider_scope_fkey")
-                .from(
-                    ProviderImageUsage::Table,
-                    (
-                        ProviderImageUsage::OrganizationId,
-                        ProviderImageUsage::ProviderId,
-                    ),
-                )
-                .to(Providers::Table, (Providers::OrganizationId, Providers::Id))
+                .from_tbl(ProviderImageUsage::Table)
+                .from_col(ProviderImageUsage::OrganizationId)
+                .from_col(ProviderImageUsage::ProviderId)
+                .from_col(ProviderImageUsage::ProviderModelId)
+                .from_col(ProviderImageUsage::ModelRouterId)
+                .to_tbl(ModelRouter::Table)
+                .to_col(ModelRouter::OrganizationId)
+                .to_col(ModelRouter::IntegratedProviderId)
+                .to_col(ModelRouter::TargetId)
+                .to_col(ModelRouter::Id)
                 .on_delete(ForeignKeyAction::Restrict)
                 .on_update(ForeignKeyAction::NoAction),
         )
@@ -244,19 +202,7 @@ enum ModelUsage {
 enum ModelRouter {
     Table,
     OrganizationId,
-    ProviderModelId,
-    Id,
-}
-#[derive(DeriveIden)]
-enum ProviderModels {
-    Table,
-    OrganizationId,
-    ProviderId,
-    Id,
-}
-#[derive(DeriveIden)]
-enum Providers {
-    Table,
-    OrganizationId,
+    IntegratedProviderId,
+    TargetId,
     Id,
 }

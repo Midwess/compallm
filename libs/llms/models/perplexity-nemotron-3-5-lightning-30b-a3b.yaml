@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15160390867794875540'
+  name: perplexity-nemotron-3-5-lightning-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/nemotron-3.5-lightning-30b-a3b
+  price:
+    cache_read_tokens:
+      amount: '0.00115000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-nemotron-3-5-lightning-30b-a3b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.17000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-nemotron-3-5-lightning-30b-a3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0115000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-nemotron-3-5-lightning-30b-a3b@1.
+      estimate: true

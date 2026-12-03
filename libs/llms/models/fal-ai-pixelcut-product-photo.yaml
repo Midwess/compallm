@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8423720963520345136'
+  name: fal-ai-pixelcut-product-photo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: pixelcut/product-photo
+  price:
+    output_images:
+      amount: '0.024'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/pixelcut/product-photo
+      note: Reference tariff from fal-ai/pixelcut-product-photo@1.
+      estimate: true

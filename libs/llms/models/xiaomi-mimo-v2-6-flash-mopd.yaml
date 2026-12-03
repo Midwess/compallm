@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2413930398617015351'
+  name: xiaomi-mimo-v2-6-flash-mopd
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: xiaomi/mimo-v2.6-flash-mopd
+  price:
+    cache_read_tokens:
+      amount: '0.025'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/xiaomi-mimo-v2-6-flash-mopd@1.
+    output_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/xiaomi-mimo-v2-6-flash-mopd@1.
+    uncached_input_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/xiaomi-mimo-v2-6-flash-mopd@1.

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9546849965068732717'
+  name: fal-ai-nvidia-cosmos-3-super-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: nvidia/cosmos-3-super/image-to-video
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/nvidia/cosmos-3-super/image-to-video
+      note: Reference tariff from fal-ai/nvidia-cosmos-3-super-image-to-video@1.
+      estimate: true

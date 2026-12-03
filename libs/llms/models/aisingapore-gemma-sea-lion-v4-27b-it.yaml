@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3488601462562904752'
+  name: aisingapore-gemma-sea-lion-v4-27b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: aisingapore/gemma-sea-lion-v4-27b-it
+  price:
+    output_tokens:
+      amount: '0.555000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-aisingapore-gemma-sea-lion-v4-27b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.351000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-aisingapore-gemma-sea-lion-v4-27b-it@1.
+      estimate: true

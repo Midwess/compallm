@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12997845002296184109'
+  name: aiml-flux-schnell
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: flux/schnell
+  price:
+    output_images:
+      amount: '0.004'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aimlapi.com/
+      note: Reference tariff from aiml/flux-schnell@1.
+      estimate: true

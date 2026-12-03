@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2905270494441406654'
+  name: fal-ai-fal-ai-krea-wan-14b-video-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/krea-wan-14b/video-to-video
+  price:
+    output_duration_ms:
+      amount: '0.025'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/krea-wan-14b/video-to-video
+      note: Reference tariff from fal-ai/fal-ai-krea-wan-14b-video-to-video@1.
+      estimate: true

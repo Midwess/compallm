@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13280685273783723935'
+  name: bytedance-ui-tars-1-5-7b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: bytedance/ui-tars-1.5-7b
+  price:
+    cache_read_tokens:
+      amount: '0.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/bytedance-ui-tars-1-5-7b@1.
+    output_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/bytedance-ui-tars-1-5-7b@1.
+    uncached_input_tokens:
+      amount: '0.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/bytedance-ui-tars-1-5-7b@1.

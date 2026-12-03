@@ -1,0 +1,103 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7272658296029516832'
+  name: azure-codex-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: codex-mini
+  price:
+    cache_read_tokens:
+      amount: '0.375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/codex-mini@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/codex-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/codex-mini@1.
+      estimate: true
+rules:
+  azure-eu-codex-mini:
+    when: response.inference_geography == "eu"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.413000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/codex-mini
+          estimate: true
+        output_tokens:
+          amount: '6.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/codex-mini
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/codex-mini
+          estimate: true
+  azure-us-codex-mini:
+    when: response.inference_geography == "us"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.413000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/codex-mini
+          estimate: true
+        output_tokens:
+          amount: '6.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/codex-mini
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/codex-mini
+          estimate: true

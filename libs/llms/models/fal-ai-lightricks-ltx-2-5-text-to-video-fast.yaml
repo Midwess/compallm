@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3374775440526139936'
+  name: fal-ai-lightricks-ltx-2-5-text-to-video-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: lightricks/ltx-2.5/text-to-video/fast
+  price:
+    output_duration_ms:
+      amount: '0.13'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast
+      note: Reference tariff from fal-ai/lightricks-ltx-2-5-text-to-video-fast@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.13'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast
+          note: Reference tariff from fal-ai/lightricks-ltx-2-5-text-to-video-fast@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.3'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast
+          note: Reference tariff from fal-ai/lightricks-ltx-2-5-text-to-video-fast@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.09'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast
+          note: Reference tariff from fal-ai/lightricks-ltx-2-5-text-to-video-fast@1.
+          estimate: true

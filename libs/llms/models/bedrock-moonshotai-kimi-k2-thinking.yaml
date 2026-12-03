@@ -1,0 +1,329 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16662343175668428182'
+  name: bedrock-moonshotai-kimi-k2-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: moonshotai.kimi-k2-thinking
+  price:
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json
+      note: Reference tariff from bedrock/moonshotai-kimi-k2-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json
+      note: Reference tariff from bedrock/moonshotai-kimi-k2-thinking@1.
+      estimate: true
+rules:
+  bedrock-ap-northeast-1-moonshotai-kimi-k2-thinking:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.73000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-ap-northeast-1-moonshotai-kimi-k2-thinking-0493af5ae2:
+    when: response.region == "ap-northeast-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.52000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-ap-south-1-moonshotai-kimi-k2-thinking:
+    when: response.region == "ap-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.94000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.71000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-ap-south-1-moonshotai-kimi-k2-thinking-83f81fe35c:
+    when: response.region == "ap-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.47000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-sa-east-1-moonshotai-kimi-k2-thinking:
+    when: response.region == "sa-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.73000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-sa-east-1-moonshotai-kimi-k2-thinking-03e3abef2a:
+    when: response.region == "sa-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.52000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-us-east-1-moonshotai-kimi-k2-thinking:
+    when: response.region == "us-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-us-east-1-moonshotai-kimi-k2-thinking-49df9ad808:
+    when: response.region == "us-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-us-east-2-moonshotai-kimi-k2-thinking:
+    when: response.region == "us-east-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-us-east-2-moonshotai-kimi-k2-thinking-50a9a557c3:
+    when: response.region == "us-east-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-2/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-us-west-2-moonshotai-kimi-k2-thinking:
+    when: response.region == "us-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/moonshotai.kimi-k2-thinking
+          estimate: true
+  bedrock-us-west-2-moonshotai-kimi-k2-thinking-9e6bfa279f:
+    when: response.region == "us-west-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/moonshotai.kimi-k2-thinking
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/moonshotai.kimi-k2-thinking
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k2-thinking@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json
+          note: Reference tariff from bedrock/moonshotai-kimi-k2-thinking@1.
+          estimate: true

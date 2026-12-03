@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10527550794260370642'
+  name: clarifai-gcp-generate-gemini-2-5-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: gcp.generate.gemini-2_5-pro
+  price:
+    cache_read_tokens:
+      amount: '0.125'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+    output_tokens:
+      amount: '10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+    uncached_input_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+rules:
+  reference-cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+        output_tokens:
+          amount: '15'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+        uncached_input_tokens:
+          amount: '2.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.

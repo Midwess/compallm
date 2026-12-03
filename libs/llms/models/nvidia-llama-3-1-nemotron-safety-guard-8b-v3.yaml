@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18119324539362354630'
+  namespace: base-models
+  name: nvidia-llama-3-1-nemotron-safety-guard-8b-v3
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3
+  price:
+    uncached_input_tokens:
+      amount: '0.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3.
+    output_tokens:
+      amount: '0.32'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3.

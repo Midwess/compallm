@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12029414728322915909'
+  name: libertai-hermes-3-8b-tee
+  namespace: base-models
+  revision: '1'
+set:
+  provider: libertai/libertai@1
+  model: hermes-3-8b-tee
+  price:
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/hermes-3-8b-tee@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/hermes-3-8b-tee@1.
+      estimate: true

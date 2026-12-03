@@ -31,8 +31,8 @@ pub enum Relation {
     OrganizationOnboardingSettings,
     #[sea_orm(has_many = "super::organization_roles::Entity")]
     OrganizationRoles,
-    #[sea_orm(has_many = "super::providers::Entity")]
-    Providers,
+    #[sea_orm(has_many = "super::integrated_providers::Entity")]
+    IntegratedProviders,
     #[sea_orm(has_many = "super::user_sessions::Entity")]
     UserSessions,
 }
@@ -73,9 +73,9 @@ impl Related<super::organization_roles::Entity> for Entity {
     }
 }
 
-impl Related<super::providers::Entity> for Entity {
+impl Related<super::integrated_providers::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::Providers.def()
+        Relation::IntegratedProviders.def()
     }
 }
 

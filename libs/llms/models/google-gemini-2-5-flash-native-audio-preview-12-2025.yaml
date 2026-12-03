@@ -1,0 +1,56 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9950177220006149491'
+  name: google-gemini-2-5-flash-native-audio-preview-12-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-2.5-flash-native-audio-preview-12-2025
+  price:
+    input_audio_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-flash-native-audio-preview-12-2025@1.
+      estimate: true
+    input_video_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-flash-native-audio-preview-12-2025@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-flash-native-audio-preview-12-2025@1.
+      estimate: true
+    output_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-flash-native-audio-preview-12-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-flash-native-audio-preview-12-2025@1.
+      estimate: true

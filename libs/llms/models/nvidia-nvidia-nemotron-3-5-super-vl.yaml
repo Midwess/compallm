@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15386054898335459596'
+  name: nvidia-nvidia-nemotron-3-5-super-vl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: nvidia/nvidia-nemotron-3.5-super-vl
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+      note: Reference tariff from deepinfra/nvidia-nvidia-nemotron-3-5-super-vl@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+      note: Reference tariff from deepinfra/nvidia-nvidia-nemotron-3-5-super-vl@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+      note: Reference tariff from deepinfra/nvidia-nvidia-nemotron-3-5-super-vl@1.
+      estimate: true

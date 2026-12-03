@@ -11,11 +11,11 @@ impl TryFrom<&Model> for Resource {
     fn try_from(model: &Model) -> Result<Self, Self::Error> {
         Self::new(
             EntityType::Model,
-            model.organization_id,
-            model.id,
+            model.organization_id(),
+            model.revision().map_or(0, |value| value.resource_id.get()),
             HashMap::from([(
                 "enabled".into(),
-                RestrictedExpression::new_bool(model.enabled),
+                RestrictedExpression::new_bool(model.configuration().enabled),
             )]),
             HashSet::new(),
         )

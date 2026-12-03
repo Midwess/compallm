@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7064866775534611804'
+  name: libertai-qwen3-6-35b-a3b-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: libertai/libertai@1
+  model: qwen3.6-35b-a3b-thinking
+  price:
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/qwen3-6-35b-a3b-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/qwen3-6-35b-a3b-thinking@1.
+      estimate: true

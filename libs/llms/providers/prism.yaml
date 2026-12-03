@@ -1,0 +1,153 @@
+# Prism (`prism`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: prism
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17155592503467697588'
+  name: prism
+  namespace: prism
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.prisminference.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash: prism/deepseek-v4-1-flash@1
+    deepseek-v4-flash: prism/deepseek-v4-flash@1
+---
+# Registry: prism/deepseek-v4.1-flash
+# Provider source: https://prisminference.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13582712076967860151'
+  name: deepseek-v4-1-flash
+  namespace: prism
+  revision: '1'
+use: base-models/prism-deepseek-v4-1-flash@1
+set:
+  provider: prism/prism@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/prism-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: prism/deepseek-v4-flash
+# Provider source: https://prisminference.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1059066394286922957'
+  name: deepseek-v4-flash
+  namespace: prism
+  revision: '1'
+use: base-models/prism-deepseek-v4-flash@1
+set:
+  provider: prism/prism@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/prism-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

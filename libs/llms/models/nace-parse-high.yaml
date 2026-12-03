@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12907982322585113218'
+  name: nace-parse-high
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nace/nace@1
+  model: parse-high
+  price:
+    ocr_pages:
+      amount: '0.007'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://console.nace.ai/docs/perception/pricing
+      note: Reference tariff from nace/parse-high@1.
+      estimate: true

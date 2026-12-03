@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4457025327377189630'
+  name: replicate-a16z-infra-llama-2-13b-chat-2a7f981751ec7fdf87b5b91ad4db53683a98082e9ff7bfd12c8cd5ea85980a52
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: a16z-infra/llama-2-13b-chat:2a7f981751ec7fdf87b5b91ad4db53683a98082e9ff7bfd12c8cd5ea85980a52
+  price:
+    output_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-13b-chat-v1.
+    uncached_input_tokens:
+      amount: '0.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-13b-chat-v1.

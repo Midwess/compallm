@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2951220892200545726'
+  name: kyma-gemma-4-31b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: gemma-4-31b
+  price:
+    cache_read_tokens:
+      amount: '0.1642000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gemma-4-31b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.4689000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gemma-4-31b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1642000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gemma-4-31b@1.
+      estimate: true

@@ -1,0 +1,98 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18040043220759983329'
+  name: vertex-ai-gemini-2-0-flash-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: gemini-2.0-flash-lite
+  price:
+    cache_read_audio_tokens:
+      amount: '0.01875'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.01875000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '0.075000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+      estimate: true
+    input_characters:
+      amount: '0.00000001875'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+      estimate: true
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.075000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+      estimate: true
+rules:
+  input-cost-per-audio-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        input_audio_tokens:
+          amount: '0.0375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+          estimate: true
+        output_tokens:
+          amount: '0.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.0375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-2-0-flash-lite@1.
+          estimate: true

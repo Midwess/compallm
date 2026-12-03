@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15894390302898982601'
+  name: fal-ai-uso
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/uso
+  price:
+    processed_megapixels:
+      amount: '0.1'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/uso
+      note: Reference tariff from fal-ai/fal-ai-uso@1.
+      estimate: true

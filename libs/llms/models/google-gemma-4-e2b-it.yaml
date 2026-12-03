@@ -1,0 +1,251 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6160748081736180833'
+  name: google-gemma-4-e2b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: google/gemma-4-e2b-it
+  price:
+    output_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+      estimate: true
+rules:
+  bedrock-mantle-eu-central-1-google-gemma-4-e2b:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.096000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-4-e2b
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-4-e2b
+          estimate: true
+  bedrock-mantle-eu-central-1-google-gemma-4-e2b-62ddc57854:
+    when: response.region == "eu-central-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.168000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-4-e2b
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.084000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-4-e2b
+          estimate: true
+  bedrock-mantle-eu-central-1-google-gemma-4-e2b-f3ffb0d402:
+    when: response.region == "eu-central-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-4-e2b
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.024000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-4-e2b
+          estimate: true
+  bedrock-mantle-us-gov-west-1-google-gemma-4-e2b:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.096000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+  bedrock-mantle-us-gov-west-1-google-gemma-4-e2b-2841a02daf:
+    when: response.region == "us-gov-west-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.024000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+  bedrock-mantle-us-gov-west-1-google-gemma-4-e2b-a33ac28db8:
+    when: response.region == "us-gov-west-1" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+  bedrock-mantle-us-gov-west-1-google-gemma-4-e2b-be10829f34:
+    when: response.region == "us-gov-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.168000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.084000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/google.gemma-4-e2b
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '0.04000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '0.04000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+          estimate: true
+  input-cost-per-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '0.14000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.07000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-4-e2b@1.
+          estimate: true

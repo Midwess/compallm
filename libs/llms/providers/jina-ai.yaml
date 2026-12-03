@@ -1,0 +1,442 @@
+# Jina AI (`jina_ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: jina_ai
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5210877088997137730'
+  name: jina-ai
+  namespace: jina-ai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.jina.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    jina-clip-v2: jina-ai/jina-clip-v2@1
+    jina-embeddings-v3: jina-ai/jina-embeddings-v3@1
+    jina-embeddings-v5-omni-nano: jina-ai/jina-embeddings-v5-omni-nano@1
+    jina-embeddings-v5-omni-small: jina-ai/jina-embeddings-v5-omni-small@1
+    jina-embeddings-v5-text-nano: jina-ai/jina-embeddings-v5-text-nano@1
+    jina-embeddings-v5-text-small: jina-ai/jina-embeddings-v5-text-small@1
+    jina-reranker-m0: jina-ai/jina-reranker-m0@1
+    jina-reranker-v2-base-multilingual: jina-ai/jina-reranker-v2-base-multilingual@1
+    jina-reranker-v3: jina-ai/jina-reranker-v3@1
+    jina-reranker-v3-5: jina-ai/jina-reranker-v3-5@1
+---
+# Registry: jina-clip-v2
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10882264437153279054'
+  name: jina-clip-v2
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-clip-v2@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-clip-v2
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-clip-v2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-embeddings-v3
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3245700184388911010'
+  name: jina-embeddings-v3
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-embeddings-v3@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-embeddings-v3
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-embeddings-v3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-embeddings-v5-omni-nano
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17442862482335975809'
+  name: jina-embeddings-v5-omni-nano
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-embeddings-v5-omni-nano@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-embeddings-v5-omni-nano
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 768
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-embeddings-v5-omni-nano@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-embeddings-v5-omni-small
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16649012783857038397'
+  name: jina-embeddings-v5-omni-small
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-embeddings-v5-omni-small@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-embeddings-v5-omni-small
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-embeddings-v5-omni-small@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-embeddings-v5-text-nano
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13197988261759838213'
+  name: jina-embeddings-v5-text-nano
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-embeddings-v5-text-nano@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-embeddings-v5-text-nano
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-embeddings-v5-text-nano@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-embeddings-v5-text-small
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '921835914652644693'
+  name: jina-embeddings-v5-text-small
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-embeddings-v5-text-small@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-embeddings-v5-text-small
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-embeddings-v5-text-small@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-reranker-m0
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17267648754053098187'
+  name: jina-reranker-m0
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-reranker-m0@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-reranker-m0
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 10240
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-reranker-m0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-reranker-v2-base-multilingual
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9592934893905657862'
+  name: jina-reranker-v2-base-multilingual
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-reranker-v2-base-multilingual@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-reranker-v2-base-multilingual
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 1024
+    output: 1024
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-reranker-v2-base-multilingual@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-reranker-v3
+# Provider source: https://jina.ai/reranker/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10577161208507927364'
+  name: jina-reranker-v3
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-reranker-v3@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-reranker-v3
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 131072
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-reranker-v3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: jina-reranker-v3.5
+# Provider source: https://api.jina.ai/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14761979535329564498'
+  name: jina-reranker-v3-5
+  namespace: jina-ai
+  revision: '1'
+use: base-models/jinaai-jina-reranker-v3-5@1
+set:
+  provider: jina-ai/jina-ai@1
+  model: jina-reranker-v3.5
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 131072
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/jinaai-jina-reranker-v3-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

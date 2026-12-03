@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12543015497674287484'
+  name: qwen-qwen3-5-omni-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen/qwen3.5-omni-plus
+  price:
+    output_tokens:
+      amount: '16.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-omni-plus
+      note: Reference tariff from empiriolabs/qwen3-5-omni-plus@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-omni-plus
+      note: Reference tariff from empiriolabs/qwen3-5-omni-plus@1.
+      estimate: true

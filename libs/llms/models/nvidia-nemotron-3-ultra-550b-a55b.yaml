@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9248471216711384518'
+  name: nvidia-nemotron-3-ultra-550b-a55b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: nvidia/nemotron-3-ultra-550b-a55b
+  price:
+    cache_read_tokens:
+      amount: '0.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-ultra-550b-a55b.
+    output_tokens:
+      amount: '2.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-ultra-550b-a55b.
+    uncached_input_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-ultra-550b-a55b.

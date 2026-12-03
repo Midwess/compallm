@@ -1,0 +1,364 @@
+# AWS - Sagemaker (`sagemaker`) / Sagemaker Chat (`sagemaker_chat`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: sagemaker, sagemaker_chat
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7049707600785552258'
+  name: sagemaker
+  namespace: sagemaker
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    meta-textgeneration-llama-2-13b: sagemaker/meta-textgeneration-llama-2-13b@1
+    meta-textgeneration-llama-2-13b-f: sagemaker/meta-textgeneration-llama-2-13b-f@1
+    meta-textgeneration-llama-2-70b: sagemaker/meta-textgeneration-llama-2-70b@1
+    meta-textgeneration-llama-2-70b-b-f: sagemaker/meta-textgeneration-llama-2-70b-b-f@1
+    meta-textgeneration-llama-2-7b: sagemaker/meta-textgeneration-llama-2-7b@1
+    meta-textgeneration-llama-2-7b-f: sagemaker/meta-textgeneration-llama-2-7b-f@1
+---
+# Registry: sagemaker/meta-textgeneration-llama-2-13b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8715569966054966031'
+  name: meta-textgeneration-llama-2-13b
+  namespace: sagemaker
+  revision: '1'
+use: base-models/sagemaker-meta-textgeneration-llama-2-13b@1
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-13b
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sagemaker-meta-textgeneration-llama-2-13b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sagemaker/meta-textgeneration-llama-2-13b-f
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18091503761239422434'
+  name: meta-textgeneration-llama-2-13b-f
+  namespace: sagemaker
+  revision: '1'
+use: base-models/sagemaker-meta-textgeneration-llama-2-13b-f@1
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-13b-f
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sagemaker-meta-textgeneration-llama-2-13b-f@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sagemaker/meta-textgeneration-llama-2-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9727589100912528729'
+  name: meta-textgeneration-llama-2-70b
+  namespace: sagemaker
+  revision: '1'
+use: base-models/sagemaker-meta-textgeneration-llama-2-70b@1
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-70b
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sagemaker-meta-textgeneration-llama-2-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sagemaker/meta-textgeneration-llama-2-70b-b-f
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4480282492138300011'
+  name: meta-textgeneration-llama-2-70b-b-f
+  namespace: sagemaker
+  revision: '1'
+use: base-models/sagemaker-meta-textgeneration-llama-2-70b-b-f@1
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-70b-b-f
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sagemaker-meta-textgeneration-llama-2-70b-b-f@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sagemaker/meta-textgeneration-llama-2-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16477653899095054629'
+  name: meta-textgeneration-llama-2-7b
+  namespace: sagemaker
+  revision: '1'
+use: base-models/sagemaker-meta-textgeneration-llama-2-7b@1
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-7b
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sagemaker-meta-textgeneration-llama-2-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sagemaker/meta-textgeneration-llama-2-7b-f
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6322539347103458816'
+  name: meta-textgeneration-llama-2-7b-f
+  namespace: sagemaker
+  revision: '1'
+use: base-models/sagemaker-meta-textgeneration-llama-2-7b-f@1
+set:
+  provider: sagemaker/sagemaker@1
+  model: meta-textgeneration-llama-2-7b-f
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sagemaker-meta-textgeneration-llama-2-7b-f@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

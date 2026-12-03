@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13665091973508459712'
+  name: meta-llama-llama-2-13b-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/llama-2-13b-chat
+  price:
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/llama-2-13b-chat
+      note: Reference tariff from replicate/meta-llama-2-13b-chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/llama-2-13b-chat
+      note: Reference tariff from replicate/meta-llama-2-13b-chat@1.
+      estimate: true

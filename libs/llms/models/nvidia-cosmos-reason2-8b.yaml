@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5822273271559628947'
+  namespace: base-models
+  name: nvidia-cosmos-reason2-8b
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/Cosmos-Reason2-8B
+  price:
+    provider_requests:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: request
+      estimate: true
+      source: https://www.openrobotics.dev/models/nvidia/cosmos-reason-2
+      note: OpenRobotics hosted inference reference rate for nvidia/Cosmos-Reason2-8B.

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18326167858183574265'
+  name: fal-ai-rundiffusion-fal-rundiffusion-photo-flux
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: rundiffusion-fal/rundiffusion-photo-flux
+  price:
+    processed_megapixels:
+      amount: '0.045'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/rundiffusion-fal/rundiffusion-photo-flux
+      note: Reference tariff from fal-ai/rundiffusion-fal-rundiffusion-photo-flux@1.
+      estimate: true

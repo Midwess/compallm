@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9607168412922086866'
+  name: snowflake-llama3-1-70b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.1-70b
+  price:
+    output_tokens:
+      amount: '0.72000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/llama3-1-70b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.72000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/llama3-1-70b@1.
+      estimate: true

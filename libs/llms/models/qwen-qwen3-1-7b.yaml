@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10378161847848797437'
+  namespace: base-models
+  name: qwen-qwen3-1-7b
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: Qwen/Qwen3-1.7B
+  price:
+    uncached_input_tokens:
+      amount: '0.32'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-1.7B
+      note: Featherless metered API reference rate for Qwen/Qwen3-1.7B.
+    output_tokens:
+      amount: '1.60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-1.7B
+      note: Featherless metered API reference rate for Qwen/Qwen3-1.7B.
+    cache_read_tokens:
+      amount: '0.064'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-1.7B
+      note: Featherless metered API reference rate for Qwen/Qwen3-1.7B.

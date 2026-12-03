@@ -1,0 +1,329 @@
+# ResetData (`resetdata`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: resetdata
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13009003319946211705'
+  name: resetdata
+  namespace: resetdata
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.resetdata.ai/api/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-deepseek-v4-flash: resetdata/deepseek-deepseek-v4-flash@1
+    google-gemma-4-26b-a4b-it: resetdata/google-gemma-4-26b-a4b-it@1
+    openai-whisper-large-v3-turbo: resetdata/openai-whisper-large-v3-turbo@1
+    qwen-qwen3-8-27b: resetdata/qwen-qwen3-8-27b@1
+    qwen-qwen3-coder-30b-a3b-instruct: resetdata/qwen-qwen3-coder-30b-a3b-instruct@1
+    zai-glm-5-3: resetdata/zai-glm-5-3@1
+---
+# Registry: resetdata/deepseek/deepseek-v4-flash
+# Provider source: https://docs.resetdata.ai/models/overview
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15099188123103036976'
+  name: deepseek-deepseek-v4-flash
+  namespace: resetdata
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: resetdata/resetdata@1
+  model: deepseek/deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.01351000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.07432000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1486000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: resetdata/google/gemma-4-26b-a4b-it
+# Provider source: https://docs.resetdata.ai/models/overview
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '724946144739105345'
+  name: google-gemma-4-26b-a4b-it
+  namespace: resetdata
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: resetdata/resetdata@1
+  model: google/gemma-4-26b-a4b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.06054000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3328000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: resetdata/openai/whisper-large-v3-turbo
+# Provider source: https://docs.resetdata.ai/guides/audio/
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '78752506294374730'
+  name: openai-whisper-large-v3-turbo
+  namespace: resetdata
+  revision: '1'
+use: base-models/openai-whisper-large-v3-turbo@1
+set:
+  provider: resetdata/resetdata@1
+  model: openai/whisper-large-v3-turbo
+  operations:
+  - audio_transcription
+  price:
+    input_duration_ms:
+      amount: '0.000003378'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/openai-whisper-large-v3-turbo@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: resetdata/qwen/qwen3.8-27b
+# Provider source: https://docs.resetdata.ai/models/overview
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10248488901145137112'
+  name: qwen-qwen3-8-27b
+  namespace: resetdata
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: resetdata/resetdata@1
+  model: qwen/qwen3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.2905000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.453000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: resetdata/qwen/qwen3-coder-30b-a3b-instruct
+# Provider source: https://docs.resetdata.ai/models/overview
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '315866921759493156'
+  name: qwen-qwen3-coder-30b-a3b-instruct
+  namespace: resetdata
+  revision: '1'
+use: base-models/qwen-qwen3-coder-30b-a3b-instruct@1
+set:
+  provider: resetdata/resetdata@1
+  model: qwen/qwen3-coder-30b-a3b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.07061000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2723000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-30b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: resetdata/zai/glm-5.3
+# Provider source: https://docs.resetdata.ai/models/overview
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7857124488315484742'
+  name: zai-glm-5-3
+  namespace: resetdata
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: resetdata/resetdata@1
+  model: zai/glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 524288
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.1757000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.189000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.736000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

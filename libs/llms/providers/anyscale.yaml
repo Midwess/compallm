@@ -1,0 +1,634 @@
+# Anyscale (`anyscale`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: anyscale
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4989535672768688217'
+  name: anyscale
+  namespace: anyscale
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.endpoints.anyscale.com/v1
+  models:
+    codellama-codellama-34b-instruct-hf: anyscale/codellama-codellama-34b-instruct-hf@1
+    codellama-codellama-70b-instruct-hf: anyscale/codellama-codellama-70b-instruct-hf@1
+    google-gemma-7b-it: anyscale/google-gemma-7b-it@1
+    huggingfaceh4-zephyr-7b-beta: anyscale/huggingfaceh4-zephyr-7b-beta@1
+    meta-llama-llama-2-13b-chat-hf: anyscale/meta-llama-llama-2-13b-chat-hf@1
+    meta-llama-llama-2-70b-chat-hf: anyscale/meta-llama-llama-2-70b-chat-hf@1
+    meta-llama-llama-2-7b-chat-hf: anyscale/meta-llama-llama-2-7b-chat-hf@1
+    meta-llama-meta-llama-3-70b-instruct: anyscale/meta-llama-meta-llama-3-70b-instruct@1
+    meta-llama-meta-llama-3-8b-instruct: anyscale/meta-llama-meta-llama-3-8b-instruct@1
+    mistralai-mistral-7b-instruct-v0-1: anyscale/mistralai-mistral-7b-instruct-v0-1@1
+    mistralai-mixtral-8x22b-instruct-v0-1: anyscale/mistralai-mixtral-8x22b-instruct-v0-1@1
+    mistralai-mixtral-8x7b-instruct-v0-1: anyscale/mistralai-mixtral-8x7b-instruct-v0-1@1
+---
+# Registry: anyscale/codellama/CodeLlama-34b-Instruct-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1830877401135057757'
+  name: codellama-codellama-34b-instruct-hf
+  namespace: anyscale
+  revision: '1'
+use: base-models/anyscale-codellama-codellama-34b-instruct-hf@1
+set:
+  provider: anyscale/anyscale@1
+  model: codellama/CodeLlama-34b-Instruct-hf
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anyscale-codellama-codellama-34b-instruct-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/codellama/CodeLlama-70b-Instruct-hf
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/codellama-CodeLlama-70b-Instruct-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5532280968747490118'
+  name: codellama-codellama-70b-instruct-hf
+  namespace: anyscale
+  revision: '1'
+use: base-models/anyscale-codellama-codellama-70b-instruct-hf@1
+set:
+  provider: anyscale/anyscale@1
+  model: codellama/CodeLlama-70b-Instruct-hf
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anyscale-codellama-codellama-70b-instruct-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/google/gemma-7b-it
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/google-gemma-7b-it
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14870467087072687744'
+  name: google-gemma-7b-it
+  namespace: anyscale
+  revision: '1'
+use: base-models/google-gemma-7b-it@1
+set:
+  provider: anyscale/anyscale@1
+  model: google/gemma-7b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/google-gemma-7b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/HuggingFaceH4/zephyr-7b-beta
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14896166787556644742'
+  name: huggingfaceh4-zephyr-7b-beta
+  namespace: anyscale
+  revision: '1'
+use: base-models/huggingfaceh4-zephyr-7b-beta@1
+set:
+  provider: anyscale/anyscale@1
+  model: HuggingFaceH4/zephyr-7b-beta
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/huggingfaceh4-zephyr-7b-beta@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/meta-llama/Llama-2-13b-chat-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7240932628621105977'
+  name: meta-llama-llama-2-13b-chat-hf
+  namespace: anyscale
+  revision: '1'
+use: base-models/meta-llama-llama-2-13b-chat-hf@1
+set:
+  provider: anyscale/anyscale@1
+  model: meta-llama/Llama-2-13b-chat-hf
+  operations:
+  - chat
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-13b-chat-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/meta-llama/Llama-2-70b-chat-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17724951117036464668'
+  name: meta-llama-llama-2-70b-chat-hf
+  namespace: anyscale
+  revision: '1'
+use: base-models/meta-llama-llama-2-70b-chat-hf@1
+set:
+  provider: anyscale/anyscale@1
+  model: meta-llama/Llama-2-70b-chat-hf
+  operations:
+  - chat
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-70b-chat-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/meta-llama/Llama-2-7b-chat-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5287062649070706020'
+  name: meta-llama-llama-2-7b-chat-hf
+  namespace: anyscale
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-chat-hf@1
+set:
+  provider: anyscale/anyscale@1
+  model: meta-llama/Llama-2-7b-chat-hf
+  operations:
+  - chat
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-chat-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/meta-llama/Meta-Llama-3-70B-Instruct
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/meta-llama-Meta-Llama-3-70B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18219550176826875110'
+  name: meta-llama-meta-llama-3-70b-instruct
+  namespace: anyscale
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-70b-instruct@1
+set:
+  provider: anyscale/anyscale@1
+  model: meta-llama/Meta-Llama-3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/meta-llama/Meta-Llama-3-8B-Instruct
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/meta-llama-Meta-Llama-3-8B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18224162088693067485'
+  name: meta-llama-meta-llama-3-8b-instruct
+  namespace: anyscale
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-8b-instruct@1
+set:
+  provider: anyscale/anyscale@1
+  model: meta-llama/Meta-Llama-3-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/mistralai/Mistral-7B-Instruct-v0.1
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mistral-7B-Instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17713541963786748059'
+  name: mistralai-mistral-7b-instruct-v0-1
+  namespace: anyscale
+  revision: '1'
+use: base-models/mistralai-mistral-7b-instruct-v0-1@1
+set:
+  provider: anyscale/anyscale@1
+  model: mistralai/Mistral-7B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/mistralai/Mixtral-8x22B-Instruct-v0.1
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mixtral-8x22B-Instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8980988739380372188'
+  name: mistralai-mixtral-8x22b-instruct-v0-1
+  namespace: anyscale
+  revision: '1'
+use: base-models/mistralai-mixtral-8x22b-instruct-v0-1@1
+set:
+  provider: anyscale/anyscale@1
+  model: mistralai/Mixtral-8x22B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 65536
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mixtral-8x22b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: anyscale/mistralai/Mixtral-8x7B-Instruct-v0.1
+# Provider source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mixtral-8x7B-Instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '411108017843684676'
+  name: mistralai-mixtral-8x7b-instruct-v0-1
+  namespace: anyscale
+  revision: '1'
+use: base-models/mistralai-mixtral-8x7b-instruct-v0-1@1
+set:
+  provider: anyscale/anyscale@1
+  model: mistralai/Mixtral-8x7B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mixtral-8x7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

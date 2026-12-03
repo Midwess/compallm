@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5665290272981832600'
+  name: databricks-databricks-claude-sonnet-4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-4
+  price:
+    cache_read_tokens:
+      amount: '4.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-claude-sonnet-4@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '53.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-claude-sonnet-4@1.
+      estimate: true
+    output_tokens:
+      amount: '214.286000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-claude-sonnet-4@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '42.857000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-claude-sonnet-4@1.
+      estimate: true

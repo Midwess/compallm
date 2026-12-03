@@ -1,0 +1,174 @@
+# TypeSafe (`typesafe`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: typesafe
+# Provider documentation: https://docs.typesafe.ai/models
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8499724629185353858'
+  name: typesafe
+  namespace: typesafe
+  revision: '1'
+set:
+  config_url: https://api.typesafe.ai/v1/models
+  models:
+    jev-1-13-0: typesafe/jev-1-13-0@1
+    jev-1-14-0: typesafe/jev-1-14-0@1
+    jev-latest: typesafe/jev-latest@1
+    jev-preview: typesafe/jev-preview@1
+---
+# Registry: typesafe/jev-1.13.0
+# Provider source: https://docs.typesafe.ai/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1310596041640927586'
+  name: jev-1-13-0
+  namespace: typesafe
+  revision: '1'
+use: base-models/typesafe-jev-1-13-0@1
+set:
+  provider: typesafe/typesafe@1
+  model: jev-1.13.0
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 65536
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/typesafe-jev-1-13-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: typesafe/jev-1.14.0
+# Provider source: https://docs.typesafe.ai/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15468817600476524434'
+  name: jev-1-14-0
+  namespace: typesafe
+  revision: '1'
+use: base-models/typesafe-jev-1-14-0@1
+set:
+  provider: typesafe/typesafe@1
+  model: jev-1.14.0
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 65536
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/typesafe-jev-1-14-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: typesafe/jev-latest
+# Provider source: https://docs.typesafe.ai/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15554673754327991245'
+  name: jev-latest
+  namespace: typesafe
+  revision: '1'
+set:
+  provider: typesafe/typesafe@1
+  model: jev-latest
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 65536
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: typesafe/jev-preview
+# Provider source: https://docs.typesafe.ai/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15126075683349915317'
+  name: jev-preview
+  namespace: typesafe
+  revision: '1'
+use: base-models/typesafe-jev-preview@1
+set:
+  provider: typesafe/typesafe@1
+  model: jev-preview
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 65536
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/typesafe-jev-preview@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

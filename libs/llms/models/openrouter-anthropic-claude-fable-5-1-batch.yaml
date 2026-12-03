@@ -1,0 +1,67 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10349294646382323839'
+  name: openrouter-anthropic-claude-fable-5-1-batch
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: anthropic/claude-fable-5.1:batch
+  price: unknown
+rules:
+  cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600 && (request.batch == true)
+    priority: 500
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/anthropic-claude-fable-5-1-batch@1.
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.125'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/anthropic-claude-fable-5-1-batch@1.
+        cache_write_tokens:
+          amount: '6.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/anthropic-claude-fable-5-1-batch@1.
+        output_tokens:
+          amount: '25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/anthropic-claude-fable-5-1-batch@1.
+        uncached_input_tokens:
+          amount: '5'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/anthropic-claude-fable-5-1-batch@1.

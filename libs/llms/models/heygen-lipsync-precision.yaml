@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3905042654895543021'
+  name: heygen-lipsync-precision
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: heygen/lipsync-precision
+  price:
+    output_duration_ms:
+      amount: '0.0667'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/heygen/lipsync-precision
+      note: Reference tariff from replicate/heygen-lipsync-precision@1.
+      estimate: true

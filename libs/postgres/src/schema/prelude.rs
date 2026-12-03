@@ -18,12 +18,11 @@ pub use super::organization_roles::Entity as OrganizationRoles;
 pub use super::organizations::Entity as Organizations;
 pub use super::provider_audio_usage::Entity as ProviderAudioUsage;
 pub use super::provider_image_usage::Entity as ProviderImageUsage;
-pub use super::catalog_model_records::Entity as ProviderModelTemplates;
-pub use super::provider_models::Entity as ProviderModels;
-pub use super::catalog_provider_book::Entity as ProviderTemplates;
 pub use super::provider_token_usage::Entity as ProviderTokenUsage;
 pub use super::provider_video_usage::Entity as ProviderVideoUsage;
-pub use super::providers::Entity as Providers;
 pub use super::user_preferences::Entity as UserPreferences;
 pub use super::user_sessions::Entity as UserSessions;
 pub use super::users::Entity as Users;
+
+pub use super::integrated_provider_models::Entity as IntegratedProviderModels;
+pub use super::integrated_providers::Entity as IntegratedProviders;

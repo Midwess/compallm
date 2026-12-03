@@ -1,0 +1,92 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5192025851346886794'
+  name: azure-gpt-realtime-1-5-2026-02-23
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-realtime-1.5-2026-02-23
+  price:
+    cache_read_audio_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    cache_read_image_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    cache_write_audio_tokens:
+      amount: '4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '32.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    input_image_tokens:
+      amount: '5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '64.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    output_tokens:
+      amount: '16.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure/gpt-realtime-1-5-2026-02-23@1.
+      estimate: true

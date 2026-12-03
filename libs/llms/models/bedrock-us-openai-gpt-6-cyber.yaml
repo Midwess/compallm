@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9990583104143089773'
+  name: bedrock-us-openai-gpt-6-cyber
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us.openai.gpt-6-cyber
+  price:
+    cache_read_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+      note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '27.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+      note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+      estimate: true
+    output_tokens:
+      amount: '110.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+      note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '22.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+      note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '4.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+          note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '55.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+          note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+          estimate: true
+        output_tokens:
+          amount: '165.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+          note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '44.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html
+          note: Reference tariff from bedrock/us-openai-gpt-6-cyber@1.
+          estimate: true

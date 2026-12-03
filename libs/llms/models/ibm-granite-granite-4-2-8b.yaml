@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '957063322960914991'
+  name: ibm-granite-granite-4-2-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: ibm-granite/granite-4.2-8b
+  price:
+    cache_read_tokens:
+      amount: '0.015'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/ibm-granite-granite-4-2-8b@1.
+    output_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/ibm-granite-granite-4-2-8b@1.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/ibm-granite-granite-4-2-8b@1.

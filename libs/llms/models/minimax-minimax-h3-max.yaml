@@ -1,0 +1,67 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '912141739481726104'
+  name: minimax-minimax-h3-max
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/minimax-h3-max
+  price:
+    input_images:
+      amount: '0.074'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/pricing-paygo
+      note: Reference tariff from minimax/minimax-h3-max@1.
+      estimate: true
+    input_video_duration_ms:
+      amount: '143'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://platform.minimax.io/docs/pricing/overview#models/video
+      note: Reference tariff from minimax/minimax-h3-max@1.
+      estimate: true
+    output_duration_ms:
+      amount: '0.08'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/pricing-paygo
+      note: Reference tariff from minimax/minimax-h3-max@1.
+      estimate: true
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://platform.minimax.io/docs/guides/pricing-paygo
+          note: Reference tariff from minimax/minimax-h3-max@1.
+          estimate: true
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://platform.minimax.io/docs/guides/pricing-paygo
+          note: Reference tariff from minimax/minimax-h3-max@1.
+          estimate: true

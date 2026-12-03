@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15157286453816782785'
+  name: heygen-video-agent
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: heygen/video-agent
+  price:
+    output_duration_ms:
+      amount: '0.0333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/heygen/video-agent
+      note: Reference tariff from replicate/heygen-video-agent@1.
+      estimate: true

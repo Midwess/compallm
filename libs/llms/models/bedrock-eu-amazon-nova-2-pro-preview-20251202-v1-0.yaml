@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9130652318007728436'
+  name: bedrock-eu-amazon-nova-2-pro-preview-20251202-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: eu.amazon.nova-2-pro-preview-20251202-v1:0
+  price:
+    cache_read_tokens:
+      amount: '0.34375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/nova/pricing/
+      note: Reference tariff from bedrock/eu-amazon-nova-2-pro-preview-20251202-v1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/nova/pricing/
+      note: Reference tariff from bedrock/eu-amazon-nova-2-pro-preview-20251202-v1-0@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '1.375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/nova/pricing/
+      note: Reference tariff from bedrock/eu-amazon-nova-2-pro-preview-20251202-v1-0@1.
+      estimate: true
+    input_image_tokens:
+      amount: '1.375'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/nova/pricing/
+      note: Reference tariff from bedrock/eu-amazon-nova-2-pro-preview-20251202-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '11.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/nova/pricing/
+      note: Reference tariff from bedrock/eu-amazon-nova-2-pro-preview-20251202-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/nova/pricing/
+      note: Reference tariff from bedrock/eu-amazon-nova-2-pro-preview-20251202-v1-0@1.
+      estimate: true

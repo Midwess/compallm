@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14287416538431406796'
+  name: fal-ai-flashhead
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flashhead
+  price:
+    output_duration_ms:
+      amount: '0.005'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flashhead
+      note: Reference tariff from fal-ai/fal-ai-flashhead@1.
+      estimate: true

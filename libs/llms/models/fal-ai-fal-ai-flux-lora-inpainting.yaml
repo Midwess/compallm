@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18230766260517141472'
+  name: fal-ai-fal-ai-flux-lora-inpainting
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flux-lora/inpainting
+  price:
+    processed_megapixels:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flux-lora/inpainting
+      note: Reference tariff from fal-ai/fal-ai-flux-lora-inpainting@1.
+      estimate: true

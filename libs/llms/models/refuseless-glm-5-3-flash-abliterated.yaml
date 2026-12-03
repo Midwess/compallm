@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16322559505821361309'
+  name: refuseless-glm-5-3-flash-abliterated
+  namespace: base-models
+  revision: '1'
+set:
+  provider: refuseless/refuseless@1
+  model: glm-5.3-flash-abliterated
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://refuseless.com/pricing
+      note: Reference tariff from refuseless/glm-5-3-flash-abliterated@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://refuseless.com/pricing
+      note: Reference tariff from refuseless/glm-5-3-flash-abliterated@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://refuseless.com/pricing
+      note: Reference tariff from refuseless/glm-5-3-flash-abliterated@1.
+      estimate: true

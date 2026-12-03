@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6851802017913311943'
+  namespace: base-models
+  name: writer-palmyra-fin-70b-32k
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: Writer/Palmyra-Fin-70B-32K
+  price:
+    uncached_input_tokens:
+      amount: '12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Fin-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Fin-70B-32K.
+    output_tokens:
+      amount: '20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Fin-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Fin-70B-32K.

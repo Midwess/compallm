@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7225461171323387015'
+  name: fal-ai-fal-ai-infinity-star-text-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/infinity-star/text-to-video
+  price:
+    output_videos:
+      amount: '0.07'
+      per:
+        quantity: '1'
+        unit: video
+      currency: USD
+      source: https://fal.ai/models/fal-ai/infinity-star/text-to-video
+      note: Reference tariff from fal-ai/fal-ai-infinity-star-text-to-video@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3133338052780459585'
+  name: mistralai-voxtral-mini-tts-3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/voxtral-mini-tts-3-0
+  price:
+    input_characters:
+      amount: '0.000013'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://docs.mistral.ai/models/voxtral-mini-tts-3-0
+      note: Reference tariff from mistral/voxtral-mini-tts-3-0@1.
+      estimate: true

@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17275558004912912096'
+  name: fal-ai-fal-ai-ltx-2-3-text-to-video-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/ltx-2.3/text-to-video/fast
+  price:
+    output_duration_ms:
+      amount: '0.06'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/ltx-2.3/text-to-video/fast
+      note: Reference tariff from fal-ai/fal-ai-ltx-2-3-text-to-video-fast@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.06'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/fal-ai/ltx-2.3/text-to-video/fast
+          note: Reference tariff from fal-ai/fal-ai-ltx-2-3-text-to-video-fast@1.
+          estimate: true

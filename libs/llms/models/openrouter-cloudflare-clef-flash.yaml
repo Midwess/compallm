@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5538271483455381469'
+  name: openrouter-cloudflare-clef-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: cloudflare/clef-flash
+  price:
+    input_tokens:
+      amount: '0.019000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/cloudflare/clef-flash
+      note: Reference tariff from openrouter/cloudflare-clef-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/cloudflare/clef-flash
+      note: Reference tariff from openrouter/cloudflare-clef-flash@1.
+      estimate: true

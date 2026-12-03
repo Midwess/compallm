@@ -1,0 +1,24 @@
+# Eden AI (`edenai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: edenai
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16104926701789504534'
+  name: edenai
+  namespace: edenai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models: {}

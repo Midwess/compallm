@@ -1,0 +1,18 @@
+# aws-textract
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: aws_textract
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4014701872359833312'
+  name: aws-textract
+  namespace: aws-textract
+  revision: '1'
+set:
+  config_url: unknown
+  authentication:
+    type: adapter
+    name: aws_sigv4
+  models: {}

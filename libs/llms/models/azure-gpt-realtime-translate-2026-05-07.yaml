@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17866528836011982381'
+  name: azure-gpt-realtime-translate-2026-05-07
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-realtime-translate-2026-05-07
+  price:
+    input_duration_ms:
+      amount: '0.0005666666666666667'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://ai.azure.com/catalog/models/gpt-realtime-translate
+      note: Reference tariff from azure/gpt-realtime-translate-2026-05-07@1.
+      estimate: true

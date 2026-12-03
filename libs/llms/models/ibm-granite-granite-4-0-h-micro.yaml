@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '497480905061176449'
+  name: ibm-granite-granite-4-0-h-micro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: ibm-granite/granite-4.0-h-micro
+  price:
+    output_tokens:
+      amount: '0.112000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-ibm-granite-granite-4-0-h-micro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.017000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-ibm-granite-granite-4-0-h-micro@1.
+      estimate: true

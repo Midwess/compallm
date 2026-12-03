@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6200792697473464129'
+  name: kyma-step-3-7-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: step-3.7-flash
+  price:
+    cache_read_tokens:
+      amount: '0.054000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/step-3-7-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '1.282000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/step-3-7-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2229000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/step-3-7-flash@1.
+      estimate: true

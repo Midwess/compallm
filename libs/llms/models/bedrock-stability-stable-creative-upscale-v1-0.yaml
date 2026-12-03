@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7602484941750241812'
+  name: bedrock-stability-stable-creative-upscale-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: stability.stable-creative-upscale-v1:0
+  price:
+    edited_images:
+      amount: '0.6'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/stability-stable-creative-upscale-v1-0@1.
+      estimate: true

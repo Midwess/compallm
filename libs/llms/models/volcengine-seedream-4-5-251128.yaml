@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14819679864397612774'
+  name: volcengine-seedream-4-5-251128
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: seedream-4-5-251128
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+      note: Reference tariff from volcengine/seedream-4-5-251128@1.
+      estimate: true

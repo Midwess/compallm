@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4451799114052683246'
+  name: clarifai-xai-image-generation-grok-2-image-1212
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: xai.image-generation.grok-2-image-1212
+  price:
+    output_images:
+      amount: '0.07'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-image-1212.

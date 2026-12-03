@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16715649594994965500'
+  name: ibm-granite-granite-speech-3-3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: ibm-granite/granite-speech-3.3-8b
+  price:
+    output_tokens:
+      amount: '4.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/ibm-granite/granite-speech-3.3-8b
+      note: Reference tariff from replicate/ibm-granite-granite-speech-3-3-8b@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5885094172454353129'
+  name: qwen-qwen-max
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen-max
+  price:
+    output_tokens:
+      amount: '6.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/models
+      note: Reference tariff from dashscope/qwen-max@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/models
+      note: Reference tariff from dashscope/qwen-max@1.
+      estimate: true

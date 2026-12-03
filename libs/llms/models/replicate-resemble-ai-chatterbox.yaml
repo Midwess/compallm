@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15668871675065040393'
+  name: replicate-resemble-ai-chatterbox
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: resemble-ai/chatterbox
+  price:
+    input_characters:
+      amount: '0.000025'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/resemble-ai/chatterbox
+      note: Reference tariff from replicate/resemble-ai-chatterbox@1.
+      estimate: true

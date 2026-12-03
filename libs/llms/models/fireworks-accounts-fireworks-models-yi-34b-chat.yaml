@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7216585313632081391'
+  name: fireworks-accounts-fireworks-models-yi-34b-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/yi-34b-chat
+  price:
+    output_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-yi-34b-chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-yi-34b-chat@1.
+      estimate: true

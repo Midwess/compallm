@@ -1,0 +1,88 @@
+# Recraft (`recraft`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: recraft
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '18379281869347373018'
+  name: recraft
+  namespace: recraft
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://external.api.recraft.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    recraftv2: recraft/recraftv2@1
+    recraftv3: recraft/recraftv3@1
+---
+# Registry: recraft/recraftv2
+# Provider source: https://www.recraft.ai/docs#pricing
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18439470203242084293'
+  name: recraftv2
+  namespace: recraft
+  revision: '1'
+use: base-models/recraft-recraftv2@1
+set:
+  provider: recraft/recraft@1
+  model: recraftv2
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.022'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/recraft-recraftv2@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: recraft/recraftv3
+# Provider source: https://www.recraft.ai/docs#pricing
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17338087619611509597'
+  name: recraftv3
+  namespace: recraft
+  revision: '1'
+use: base-models/recraft-recraftv3@1
+set:
+  provider: recraft/recraft@1
+  model: recraftv3
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/recraft-recraftv3@1
+    fields:
+    - output_images
+    estimate: true

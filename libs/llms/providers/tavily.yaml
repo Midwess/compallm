@@ -1,0 +1,86 @@
+# Tavily (`tavily`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: tavily
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7407572179683120757'
+  name: tavily
+  namespace: tavily
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.tavily.com
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    search: tavily/search@1
+    search-advanced: tavily/search-advanced@1
+---
+# Registry: tavily/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10462832157755787740'
+  name: search
+  namespace: tavily
+  revision: '1'
+use: base-models/tavily-search@1
+set:
+  provider: tavily/tavily@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 20
+  price:
+    search_queries:
+      amount: '0.008'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/tavily-search@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: tavily/search-advanced
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9945254740311456853'
+  name: search-advanced
+  namespace: tavily
+  revision: '1'
+use: base-models/tavily-search-advanced@1
+set:
+  provider: tavily/tavily@1
+  model: search-advanced
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 20
+  price:
+    search_queries:
+      amount: '0.016'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/tavily-search-advanced@1
+    fields:
+    - search_queries
+    estimate: true

@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6288318336641646456'
+  name: empiriolabs-qwen3-6-flash-variant1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-6-flash:variant1
+  price:
+    output_tokens:
+      amount: '0.99000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-6-flash
+      note: Reference tariff from empiriolabs/qwen3-6-flash-variant1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.165000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-6-flash
+      note: Reference tariff from empiriolabs/qwen3-6-flash-variant1@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        output_tokens:
+          amount: '3.961000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-6-flash
+          note: Reference tariff from empiriolabs/qwen3-6-flash-variant1@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.66000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-6-flash
+          note: Reference tariff from empiriolabs/qwen3-6-flash-variant1@1.
+          estimate: true

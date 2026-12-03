@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1203786861745460490'
+  name: google-nano-banana-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: google/nano-banana-pro
+  price:
+    output_images:
+      amount: '0.195'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aimlapi.com/api-references/image-models/google/gemini-3-pro-image-preview
+      note: Reference tariff from aiml/google-nano-banana-pro@1.
+      estimate: true

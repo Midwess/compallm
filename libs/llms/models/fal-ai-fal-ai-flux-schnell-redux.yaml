@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '481264386088105358'
+  name: fal-ai-fal-ai-flux-schnell-redux
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flux/schnell/redux
+  price:
+    processed_megapixels:
+      amount: '0.025'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flux/schnell/redux
+      note: Reference tariff from fal-ai/fal-ai-flux-schnell-redux@1.
+      estimate: true

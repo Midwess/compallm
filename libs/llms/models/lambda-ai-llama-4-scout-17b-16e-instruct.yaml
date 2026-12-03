@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17231248921936953275'
+  name: lambda-ai-llama-4-scout-17b-16e-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: lambda-ai/lambda-ai@1
+  model: llama-4-scout-17b-16e-instruct
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lambda-ai/llama-4-scout-17b-16e-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lambda-ai/llama-4-scout-17b-16e-instruct@1.
+      estimate: true

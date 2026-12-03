@@ -1,0 +1,470 @@
+# Cerebras (`cerebras`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: cerebras
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '1600287944225783640'
+  name: cerebras
+  namespace: cerebras
+  revision: '1'
+set:
+  config_url: https://api.cerebras.ai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.cerebras.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    gemma-4-31b: cerebras/gemma-4-31b@1
+    gpt-oss-120b: cerebras/gpt-oss-120b@1
+    llama-3-1-70b: cerebras/llama-3-1-70b@1
+    llama-3-1-8b: cerebras/llama-3-1-8b@1
+    qwen-3-8-27b: cerebras/qwen-3-8-27b@1
+---
+# Registry: cerebras/gemma-4-31b
+# Provider source: https://api.cerebras.ai/public/v1/models/gemma-4-31b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7734638196764126107'
+  name: gemma-4-31b
+  namespace: cerebras
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: cerebras/cerebras@1
+  model: gemma-4-31b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 40960
+  price:
+    uncached_input_tokens:
+      amount: '0.99000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.49000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 40960}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/gpt-oss-120b
+# Provider source: https://www.cerebras.ai/blog/openai-gpt-oss-120b-runs-fastest-on-cerebras
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6504243874929346200'
+  name: gpt-oss-120b
+  namespace: cerebras
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: cerebras/cerebras@1
+  model: gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/llama-3.1-70b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14386219451177773160'
+  name: llama-3-1-70b
+  namespace: cerebras
+  revision: '1'
+use: base-models/cerebras-llama-3-1-70b@1
+set:
+  provider: cerebras/cerebras@1
+  model: llama-3.1-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cerebras-llama-3-1-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/llama-3.1-8b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3154540422417492128'
+  name: llama-3-1-8b
+  namespace: cerebras
+  revision: '1'
+use: base-models/cerebras-llama-3-1-8b@1
+set:
+  provider: cerebras/cerebras@1
+  model: llama-3.1-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cerebras-llama-3-1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/llama-3.3-70b
+# Upstream deprecation: 2026-02-16
+# Upstream successor: cerebras/gpt-oss-120b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9417114595257451301'
+  name: llama-3-3-70b
+  namespace: cerebras
+  revision: '1'
+use: base-models/cerebras-llama-3-3-70b@1
+set:
+  provider: cerebras/cerebras@1
+  model: llama-3.3-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+    structured_output: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.85000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/cerebras-llama-3-3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/llama3.1-8b
+# Upstream deprecation: 2026-05-27
+# Upstream successor: cerebras/gpt-oss-120b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4157354428667439657'
+  name: llama3-1-8b
+  namespace: cerebras
+  revision: '1'
+use: base-models/cerebras-llama3-1-8b@1
+set:
+  provider: cerebras/cerebras@1
+  model: llama3.1-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/cerebras-llama3-1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/qwen-3-32b
+# Provider source: https://inference-docs.cerebras.ai/support/pricing
+# Upstream deprecation: 2026-02-16
+# Upstream successor: cerebras/gpt-oss-120b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14511037776419177300'
+  name: qwen-3-32b
+  namespace: cerebras
+  revision: '1'
+use: base-models/qwen-qwen3-32b@1
+set:
+  provider: cerebras/cerebras@1
+  model: qwen-3-32b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+    vision: {}
+    structured_output: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cerebras/qwen-3.8-27b
+# Provider source: https://api.cerebras.ai/public/v1/models/qwen-3.8-27b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14534702632930642501'
+  name: qwen-3-8-27b
+  namespace: cerebras
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: cerebras/cerebras@1
+  model: qwen-3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsDeveloperRole: false
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 65536
+    input: 65536
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.99000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.49000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

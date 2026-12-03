@@ -1,0 +1,103 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11606690146007171469'
+  name: anthropic-claude-fable-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anthropic/anthropic@1
+  model: anthropic/claude-fable-5
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-fable-5@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '12.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-fable-5@1.
+      estimate: true
+    output_tokens:
+      amount: '50.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-fable-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-fable-5@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-fable-5@1.
+          estimate: true
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-fable-5@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '6.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-fable-5@1.
+          estimate: true
+        output_tokens:
+          amount: '25.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-fable-5@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-fable-5@1.
+          estimate: true

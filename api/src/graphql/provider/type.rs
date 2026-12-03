@@ -50,12 +50,12 @@ impl Provider {
     }
     /// Stable provider identity, serialized as a string.
     fn id(&self) -> ID {
-        ID::new(self.0.id.to_string())
+        ID::new(self.0.id().to_string())
     }
 
     /// Owning organization; a supplied identifier never grants access.
     fn organization_id(&self) -> ID {
-        ID::new(self.0.organization_id.to_string())
+        ID::new(self.0.organization_id().to_string())
     }
 
     /// Provider display name within its organization.
@@ -98,17 +98,17 @@ impl ProviderModel {
 
     /// Stable configured-model identity, serialized as a string.
     fn id(&self) -> ID {
-        ID::new(self.0.id.to_string())
+        ID::new(self.0.id().to_string())
     }
 
     /// Owning organization identity.
     fn organization_id(&self) -> ID {
-        ID::new(self.0.organization_id.to_string())
+        ID::new(self.0.organization_id().to_string())
     }
 
     /// Owning provider identity.
     fn provider_id(&self) -> ID {
-        ID::new(self.0.provider_id.to_string())
+        ID::new(self.0.provider_id().to_string())
     }
 
     /// Configured upstream model name.

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16903751738055176354'
+  name: stepfun-ai-step-3-5-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: stepfun-ai/step-3.5-flash
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/step-3-5-flash
+      note: Reference tariff from empiriolabs/step-3-5-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/step-3-5-flash
+      note: Reference tariff from empiriolabs/step-3-5-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/step-3-5-flash
+      note: Reference tariff from empiriolabs/step-3-5-flash@1.
+      estimate: true

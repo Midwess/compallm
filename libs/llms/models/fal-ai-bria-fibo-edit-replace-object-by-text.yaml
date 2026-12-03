@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11105402122097423060'
+  name: fal-ai-bria-fibo-edit-replace-object-by-text
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/fibo-edit/replace_object_by_text
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/bria/fibo-edit/replace_object_by_text
+      note: Reference tariff from fal-ai/bria-fibo-edit-replace-object-by-text@1.
+      estimate: true

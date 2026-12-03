@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17720931687220197607'
+  name: nvidia-llama-3-1-nemotron-ultra-253b-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: nvidia/llama-3.1-nemotron-ultra-253b-v1
+  price:
+    output_tokens:
+      amount: '1.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for nvidia/Llama-3.1-Nemotron-Ultra-253B-v1.
+    uncached_input_tokens:
+      amount: '0.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for nvidia/Llama-3.1-Nemotron-Ultra-253B-v1.

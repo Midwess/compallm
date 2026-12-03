@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2760962869510320292'
+  name: google-gemini-omni-1-2-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-omni-1.2-flash
+  price:
+    input_image_tokens:
+      amount: '1.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-omni-1-2-flash@1.
+      estimate: true
+    input_video_tokens:
+      amount: '1.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-omni-1-2-flash@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-omni-1-2-flash@1.
+      estimate: true
+    output_video_tokens:
+      amount: '12'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-omni-1-2-flash@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-omni-1-2-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-omni-1-2-flash@1.
+      estimate: true

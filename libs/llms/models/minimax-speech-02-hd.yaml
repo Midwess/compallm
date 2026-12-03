@@ -1,0 +1,21 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8984404818807080061'
+  name: minimax-speech-02-hd
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/speech-02-hd
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.0001'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      note: Reference tariff from minimax/speech-02-hd@1.
+      estimate: true

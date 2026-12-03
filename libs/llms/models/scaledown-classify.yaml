@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17536378281266349735'
+  name: scaledown-classify
+  namespace: base-models
+  revision: '1'
+set:
+  provider: scaledown/scaledown@1
+  model: classify
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from scaledown/classify@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from scaledown/classify@1.
+      estimate: true

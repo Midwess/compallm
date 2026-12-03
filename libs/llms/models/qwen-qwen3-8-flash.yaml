@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3632343294709108841'
+  name: qwen-qwen3-8-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3.8-flash
+  price:
+    cache_read_tokens:
+      amount: '0.016000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-8-flash@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-8-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.47000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-8-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-8-flash@1.
+      estimate: true

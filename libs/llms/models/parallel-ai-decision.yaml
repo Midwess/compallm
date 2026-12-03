@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18263838338429302700'
+  name: parallel-ai-decision
+  namespace: base-models
+  revision: '1'
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: decision
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.parallel.ai/getting-started/pricing#decisions-api
+      note: Reference tariff from parallel-ai/decision@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.parallel.ai/getting-started/pricing#decisions-api
+      note: Reference tariff from parallel-ai/decision@1.
+      estimate: true

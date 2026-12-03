@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8012062851087534424'
+  name: xiaomimimo-mimo-v2-6-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gmi/gmi@1
+  model: xiaomimimo/mimo-v2.6-pro
+  price:
+    cache_read_tokens:
+      amount: '0.00288000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xiaomimimo-mimo-v2-6-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '0.696000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xiaomimimo-mimo-v2-6-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.348000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xiaomimimo-mimo-v2-6-pro@1.
+      estimate: true

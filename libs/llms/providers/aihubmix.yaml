@@ -1,0 +1,4417 @@
+# AIHubMix (`aihubmix`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: aihubmix
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4302751407651770055'
+  name: aihubmix
+  namespace: aihubmix
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://aihubmix.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    agnes-2-5-flash: aihubmix/agnes-2-5-flash@1
+    agnes-2-5-pro: aihubmix/agnes-2-5-pro@1
+    cc-glm-5-1: aihubmix/cc-glm-5-1@1
+    claude-fable-5: aihubmix/claude-fable-5@1
+    claude-haiku-4-5: aihubmix/claude-haiku-4-5@1
+    claude-opus-4-8-think: aihubmix/claude-opus-4-8-think@1
+    claude-opus-5: aihubmix/claude-opus-5@1
+    claude-sonnet-5: aihubmix/claude-sonnet-5@1
+    coding-glm-5-3: aihubmix/coding-glm-5-3@1
+    coding-kimi-k3: aihubmix/coding-kimi-k3@1
+    coding-xiaomi-mimo-v2-5: aihubmix/coding-xiaomi-mimo-v2-5@1
+    coding-xiaomi-mimo-v2-5-pro: aihubmix/coding-xiaomi-mimo-v2-5-pro@1
+    coding-xiaomi-mimo-v2-omni: aihubmix/coding-xiaomi-mimo-v2-omni@1
+    command-a-plus-05-2026: aihubmix/command-a-plus-05-2026@1
+    deepseek-v4-flash: aihubmix/deepseek-v4-flash@1
+    deepseek-v4-pro: aihubmix/deepseek-v4-pro@1
+    doubao-seed-2-0-code-preview: aihubmix/doubao-seed-2-0-code-preview@1
+    doubao-seed-2-0-lite-260428: aihubmix/doubao-seed-2-0-lite-260428@1
+    doubao-seed-2-0-mini: aihubmix/doubao-seed-2-0-mini@1
+    doubao-seed-2-0-pro: aihubmix/doubao-seed-2-0-pro@1
+    doubao-seed-2-1-turbo: aihubmix/doubao-seed-2-1-turbo@1
+    ernie-5-1: aihubmix/ernie-5-1@1
+    gemini-3-1-pro-preview: aihubmix/gemini-3-1-pro-preview@1
+    gemini-3-1-pro-preview-customtools: aihubmix/gemini-3-1-pro-preview-customtools@1
+    gemini-3-5-flash-lite: aihubmix/gemini-3-5-flash-lite@1
+    gemini-3-7-flash: aihubmix/gemini-3-7-flash@1
+    gemini-3-flash-preview: aihubmix/gemini-3-flash-preview@1
+    gemini-3-flash-preview-search: aihubmix/gemini-3-flash-preview-search@1
+    gemma-4-26b-a4b-it: aihubmix/gemma-4-26b-a4b-it@1
+    gemma-4-31b-it: aihubmix/gemma-4-31b-it@1
+    glm-5-2-fast-preview: aihubmix/glm-5-2-fast-preview@1
+    glm-5-3: aihubmix/glm-5-3@1
+    glm-5-3-flash: aihubmix/glm-5-3-flash@1
+    glm-5v-turbo: aihubmix/glm-5v-turbo@1
+    gpt-5-3-codex: aihubmix/gpt-5-3-codex@1
+    gpt-5-4-high: aihubmix/gpt-5-4-high@1
+    gpt-5-4-low: aihubmix/gpt-5-4-low@1
+    gpt-5-4-mini: aihubmix/gpt-5-4-mini@1
+    gpt-5-4-nano: aihubmix/gpt-5-4-nano@1
+    gpt-5-5: aihubmix/gpt-5-5@1
+    gpt-5-5-pro: aihubmix/gpt-5-5-pro@1
+    gpt-5-6-luna: aihubmix/gpt-5-6-luna@1
+    gpt-5-6-sol-disc: aihubmix/gpt-5-6-sol-disc@1
+    gpt-5-6-terra: aihubmix/gpt-5-6-terra@1
+    gpt-chat-latest: aihubmix/gpt-chat-latest@1
+    grok-4-20-non-reasoning: aihubmix/grok-4-20-non-reasoning@1
+    grok-4-20-reasoning: aihubmix/grok-4-20-reasoning@1
+    grok-4-6: aihubmix/grok-4-6@1
+    grok-build-0-1: aihubmix/grok-build-0-1@1
+    hy3: aihubmix/hy3@1
+    hy4-preview: aihubmix/hy4-preview@1
+    kimi-k2-6: aihubmix/kimi-k2-6@1
+    kimi-k2-7-code-highspeed: aihubmix/kimi-k2-7-code-highspeed@1
+    kimi-k3: aihubmix/kimi-k3@1
+    longcat-2-0: aihubmix/longcat-2-0@1
+    mai-thinking-1: aihubmix/mai-thinking-1@1
+    mimo-v2-omni: aihubmix/mimo-v2-omni@1
+    mimo-v2-pro: aihubmix/mimo-v2-pro@1
+    minimax-m2-7: aihubmix/minimax-m2-7@1
+    minimax-m3: aihubmix/minimax-m3@1
+    muse-spark-1-2: aihubmix/muse-spark-1-2@1
+    qwen3-5-122b-a10b: aihubmix/qwen3-5-122b-a10b@1
+    qwen3-5-397b-a17b: aihubmix/qwen3-5-397b-a17b@1
+    qwen3-6-27b: aihubmix/qwen3-6-27b@1
+    qwen3-6-35b-a3b: aihubmix/qwen3-6-35b-a3b@1
+    qwen3-6-max-preview: aihubmix/qwen3-6-max-preview@1
+    qwen3-7-plus: aihubmix/qwen3-7-plus@1
+    qwen3-8-2-4t-a95b: aihubmix/qwen3-8-2-4t-a95b@1
+    qwen3-8-flash: aihubmix/qwen3-8-flash@1
+    qwen3-8-max: aihubmix/qwen3-8-max@1
+    qwen3-coder-next: aihubmix/qwen3-coder-next@1
+    step-3-7-flash: aihubmix/step-3-7-flash@1
+---
+# Registry: aihubmix/agnes-2.5-flash
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17524137902935880507'
+  name: agnes-2-5-flash
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-agnes-2-5-flash@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: agnes-2.5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+  limits:
+    input: 512000
+    output: 65500
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65500}
+fallback:
+  price:
+  - use: base-models/aihubmix-agnes-2-5-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/agnes-2.5-pro
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17791791131897178177'
+  name: agnes-2-5-pro
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-agnes-2-5-pro@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: agnes-2.5-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.00378000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/aihubmix-agnes-2-5-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/cc-glm-5.1
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12447441081114971964'
+  name: cc-glm-5-1
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-cc-glm-5-1@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: cc-glm-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 200000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/aihubmix-cc-glm-5-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/claude-fable-5
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15419136548767308695'
+  name: claude-fable-5
+  namespace: aihubmix
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: claude-fable-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '13.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '11.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '55.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/claude-haiku-4-5
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13042621454283492272'
+  name: claude-haiku-4-5
+  namespace: aihubmix
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: claude-haiku-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 4096
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.11000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/claude-opus-4-8-think
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16276868248984899931'
+  name: claude-opus-4-8-think
+  namespace: aihubmix
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: claude-opus-4-8-think
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/claude-opus-5
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18377565199661463800'
+  name: claude-opus-5
+  namespace: aihubmix
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/claude-sonnet-5
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3293538563322467721'
+  name: claude-sonnet-5
+  namespace: aihubmix
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/coding-glm-5.3
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8350023558854352386'
+  name: coding-glm-5-3
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-coding-glm-5-3@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/aihubmix-coding-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/coding-kimi-k3
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10822646717217296009'
+  name: coding-kimi-k3
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-coding-kimi-k3@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.066000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.44000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.61333000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/aihubmix-coding-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/coding-xiaomi-mimo-v2.5
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11709499551912352816'
+  name: coding-xiaomi-mimo-v2-5
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-coding-xiaomi-mimo-v2-5@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-xiaomi-mimo-v2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.0016000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/aihubmix-coding-xiaomi-mimo-v2-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/coding-xiaomi-mimo-v2.5-pro
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '43939949431336379'
+  name: coding-xiaomi-mimo-v2-5-pro
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-coding-xiaomi-mimo-v2-5-pro@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-xiaomi-mimo-v2.5-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.0016000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/aihubmix-coding-xiaomi-mimo-v2-5-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/coding-xiaomi-mimo-v2-omni
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11166145041485663523'
+  name: coding-xiaomi-mimo-v2-omni
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-coding-xiaomi-mimo-v2-omni@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-xiaomi-mimo-v2-omni
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.016000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/aihubmix-coding-xiaomi-mimo-v2-omni@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/command-a-plus-05-2026
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12193249883138098438'
+  name: command-a-plus-05-2026
+  namespace: aihubmix
+  revision: '1'
+use: base-models/cohere-command-a-plus-05-2026@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  provider: aihubmix/aihubmix@1
+  model: command-a-plus-05-2026
+  operations:
+  - chat
+  limits:
+    input: 128000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/cohere-command-a-plus-05-2026@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/deepseek-v4-flash
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7545276124091746641'
+  name: deepseek-v4-flash
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-deepseek-v4-flash@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.0284000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.142000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.284000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 384000}
+fallback:
+  price:
+  - use: base-models/aihubmix-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/deepseek-v4-pro
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15491601745995772740'
+  name: deepseek-v4-pro
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-deepseek-v4-pro@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.14027000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.69000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 384000}
+fallback:
+  price:
+  - use: base-models/aihubmix-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/doubao-seed-2-0-code-preview
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11908576660491788080'
+  name: doubao-seed-2-0-code-preview
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-doubao-seed-2-0-code-preview@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-0-code-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.09644000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4822000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.411000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/aihubmix-doubao-seed-2-0-code-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/doubao-seed-2-0-lite-260428
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16235019855265041467'
+  name: doubao-seed-2-0-lite-260428
+  namespace: aihubmix
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-lite@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-0-lite-260428
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.018082000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.09041000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.54246000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-lite@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/doubao-seed-2-0-mini
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4080218439993004111'
+  name: doubao-seed-2-0-mini
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-doubao-seed-2-0-mini@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-0-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.006027000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.030136000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.30136000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/aihubmix-doubao-seed-2-0-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/doubao-seed-2-0-pro
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5951258737936517742'
+  name: doubao-seed-2-0-pro
+  namespace: aihubmix
+  revision: '1'
+use: base-models/bytedance-seed-seed-2-0-pro@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-0-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.09644000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4822000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.411000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/bytedance-seed-seed-2-0-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/doubao-seed-2-1-turbo
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12440969829001771795'
+  name: doubao-seed-2-1-turbo
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-doubao-seed-2-1-turbo@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-1-turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.09295000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.46475000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.32375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+fallback:
+  price:
+  - use: base-models/aihubmix-doubao-seed-2-1-turbo@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/ernie-5.1
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1317846929760371996'
+  name: ernie-5-1
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-ernie-5-1@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: ernie-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 119000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.5634000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5634000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5353000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/aihubmix-ernie-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemini-3.1-pro-preview
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3901578356358251686'
+  name: gemini-3-1-pro-preview
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemini-3-1-pro-preview@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3.1-pro-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-pro-preview@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemini-3.1-pro-preview-customtools
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12523519197515860433'
+  name: gemini-3-1-pro-preview-customtools
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemini-3-1-pro-preview-customtools@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3.1-pro-preview-customtools
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-pro-preview-customtools@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemini-3.5-flash-lite
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13939092537477595374'
+  name: gemini-3-5-flash-lite
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemini-3-5-flash-lite@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3.5-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.499999000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash-lite@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemini-3.7-flash
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7798003332147698432'
+  name: gemini-3-7-flash
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemini-3-flash-preview
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8627790345597523472'
+  name: gemini-3-flash-preview
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemini-3-flash-preview@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3-flash-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-flash-preview@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemini-3-flash-preview-search
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16540864900997242874'
+  name: gemini-3-flash-preview-search
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-gemini-3-flash-preview-search@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3-flash-preview-search
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/aihubmix-gemini-3-flash-preview-search@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemma-4-26b-a4b-it
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4489810625866842085'
+  name: gemma-4-26b-a4b-it
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemma-4-26b-a4b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+  limits:
+    input: 262144
+    output: 131100
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.39998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131100}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gemma-4-31b-it
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2421030555317475498'
+  name: gemma-4-31b-it
+  namespace: aihubmix
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemma-4-31b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+  limits:
+    input: 262144
+    output: 131100
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.39998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131100}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/glm-5.2-fast-preview
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8983873586546571078'
+  name: glm-5-2-fast-preview
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-glm-5-2-fast-preview@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: glm-5.2-fast-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.5635000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.254000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.889000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/aihubmix-glm-5-2-fast-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/glm-5.3
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3673373220144966725'
+  name: glm-5-3
+  namespace: aihubmix
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.2817000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.1268000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.9438000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/glm-5.3-flash
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9600140258564083809'
+  name: glm-5-3-flash
+  namespace: aihubmix
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.02817000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.11268000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.39438000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/glm-5v-turbo
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17315582626774568487'
+  name: glm-5v-turbo
+  namespace: aihubmix
+  revision: '1'
+use: base-models/zai-glm-5v-turbo@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: glm-5v-turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 200000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.169008000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.7042000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.09848000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5v-turbo@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.3-codex
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16973111096930346820'
+  name: gpt-5-3-codex
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.3-codex
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 400000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.175000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.4-high
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8283232812913976709'
+  name: gpt-5-4-high
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-gpt-5-4-high@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.4-high
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/aihubmix-gpt-5-4-high@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.4-low
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12497832161547696466'
+  name: gpt-5-4-low
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-gpt-5-4-low@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.4-low
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/aihubmix-gpt-5-4-low@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.4-mini
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6938721916258317208'
+  name: gpt-5-4-mini
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-4-mini@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.4-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 400000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.4-nano
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6234745243896365396'
+  name: gpt-5-4-nano
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.4-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 400000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.5
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10006289323025535475'
+  name: gpt-5-5
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.5-pro
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10871406765691394205'
+  name: gpt-5-5-pro
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-5-pro@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.5-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsMinimalEffort: false
+      supportsLowEffort: false
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '180.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.6-luna
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7023304030936779791'
+  name: gpt-5-6-luna
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.6-sol-disc
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8667891751806579460'
+  name: gpt-5-6-sol-disc
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-gpt-5-6-sol-disc@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.6-sol-disc
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/aihubmix-gpt-5-6-sol-disc@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-5.6-terra
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14531467275411552311'
+  name: gpt-5-6-terra
+  namespace: aihubmix
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-5.6-terra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/gpt-chat-latest
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6942846296027977006'
+  name: gpt-chat-latest
+  namespace: aihubmix
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: gpt-chat-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 400000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+---
+# Registry: aihubmix/grok-4-20-non-reasoning
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13765513430961474158'
+  name: grok-4-20-non-reasoning
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-grok-4-20-non-reasoning@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: grok-4-20-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/aihubmix-grok-4-20-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/grok-4-20-reasoning
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3671051636729460004'
+  name: grok-4-20-reasoning
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-grok-4-20-reasoning@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: grok-4-20-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/aihubmix-grok-4-20-reasoning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/grok-4.6
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5653553790437808867'
+  name: grok-4-6
+  namespace: aihubmix
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: grok-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 500000}
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/grok-build-0.1
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8566951555214174476'
+  name: grok-build-0-1
+  namespace: aihubmix
+  revision: '1'
+use: base-models/xai-grok-build-0-1@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: grok-build-0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+fallback:
+  price:
+  - use: base-models/xai-grok-build-0-1@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/hy3
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1528662438980342214'
+  name: hy3
+  namespace: aihubmix
+  revision: '1'
+use: base-models/tencent-hy3@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: hy3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03905000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1562000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6248000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/tencent-hy3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/hy4-preview
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6325151001231886956'
+  name: hy4-preview
+  namespace: aihubmix
+  revision: '1'
+use: base-models/tencent-hy4-preview@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: hy4-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.04225000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.845000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.535000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/tencent-hy4-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/kimi-k2.6
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18161164761078657228'
+  name: kimi-k2-6
+  namespace: aihubmix
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: kimi-k2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.160835000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.9995000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/kimi-k2.7-code-highspeed
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17174997142047858792'
+  name: kimi-k2-7-code-highspeed
+  namespace: aihubmix
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code-highspeed@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: kimi-k2.7-code-highspeed
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.32167000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.999000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code-highspeed@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/kimi-k3
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9125984749574948630'
+  name: kimi-k3
+  namespace: aihubmix
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/longcat-2.0
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11938267380612879665'
+  name: longcat-2-0
+  namespace: aihubmix
+  revision: '1'
+use: base-models/meituan-longcat-2-0@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: longcat-2.0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.015492000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.7746000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.0984000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/meituan-longcat-2-0@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/mai-thinking-1
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13229107460681719478'
+  name: mai-thinking-1
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-mai-thinking-1@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: mai-thinking-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 256000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/aihubmix-mai-thinking-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/mimo-v2-omni
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6479177696833309832'
+  name: mimo-v2-omni
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-mimo-v2-omni@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: mimo-v2-omni
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.088000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.44000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/aihubmix-mimo-v2-omni@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/mimo-v2-pro
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15241714370375172498'
+  name: mimo-v2-pro
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-mimo-v2-pro@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: mimo-v2-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/aihubmix-mimo-v2-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/minimax-m2.7
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9797052662518836568'
+  name: minimax-m2-7
+  namespace: aihubmix
+  revision: '1'
+use: base-models/minimax-minimax-m2-7@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: minimax-m2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 204800
+    output: 204800
+  price:
+    cache_read_tokens:
+      amount: '0.05916000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2958000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.1832000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 204800}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/minimax-m3
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4425665833348682968'
+  name: minimax-m3
+  namespace: aihubmix
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: minimax-m3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 524288
+  price:
+    uncached_input_tokens:
+      amount: '0.288000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.152000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 524288}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/muse-spark-1.2
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12355918096394697225'
+  name: muse-spark-1-2
+  namespace: aihubmix
+  revision: '1'
+use: base-models/meta-llama-muse-spark-1-2@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: muse-spark-1.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '1.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-1-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.5-122b-a10b
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3505653543472777116'
+  name: qwen3-5-122b-a10b
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-5-122b-a10b@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.5-122b-a10b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.1126000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9008000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-122b-a10b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.5-397b-a17b
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10099040291076211905'
+  name: qwen3-5-397b-a17b
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.5-397b-a17b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.1644000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9864000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.6-27b
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10062769859289278409'
+  name: qwen3-6-27b
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-qwen3-6-27b@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.6-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.422000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.532000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/aihubmix-qwen3-6-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.6-35b-a3b
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10442482752941296247'
+  name: qwen3-6-35b-a3b
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-6-35b-a3b@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.254000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.524000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.6-max-preview
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1551492218057996197'
+  name: qwen3-6-max-preview
+  namespace: aihubmix
+  revision: '1'
+use: base-models/aihubmix-qwen3-6-max-preview@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.6-max-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.1268000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.585000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.268000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.608000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/aihubmix-qwen3-6-max-preview@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.7-plus
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2533157087743288824'
+  name: qwen3-7-plus
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-7-plus@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.7-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.0564000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.3525000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.282000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.128000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-plus@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.8-2.4t-a95b
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6415020831887693764'
+  name: qwen3-8-2-4t-a95b
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-8-2-4t-a95b@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.8-2.4t-a95b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-2-4t-a95b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.8-flash
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14470173485977266711'
+  name: qwen3-8-flash
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.014075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.175937000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1126000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.380025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3.8-max
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17159069617374371954'
+  name: qwen3-8-max
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-8-max@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3.8-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.169000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.1125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.69000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/qwen3-coder-next
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17309628626513516539'
+  name: qwen3-coder-next
+  namespace: aihubmix
+  revision: '1'
+use: base-models/qwen-qwen3-coder-next@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen3-coder-next
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.137000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.548000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-next@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aihubmix/step-3.7-flash
+# Provider source: https://aihubmix.com/api/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16726170683898857773'
+  name: step-3-7-flash
+  namespace: aihubmix
+  revision: '1'
+use: base-models/stepfun-ai-step-3-7-flash@1
+set:
+  provider: aihubmix/aihubmix@1
+  model: step-3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

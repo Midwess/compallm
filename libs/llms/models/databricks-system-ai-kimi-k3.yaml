@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16548085119506689819'
+  name: databricks-system-ai-kimi-k3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: system.ai.kimi-k3
+  price:
+    output_tokens:
+      amount: '15.00002000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+    uncached_input_tokens:
+      amount: '2.99999000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.

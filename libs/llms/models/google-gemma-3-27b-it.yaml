@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4916746453697203591'
+  name: google-gemma-3-27b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemma-3-27b-it
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/google-gemma-3-27b-it@1.
+      estimate: true
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/google-gemma-3-27b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/google-gemma-3-27b-it@1.
+      estimate: true

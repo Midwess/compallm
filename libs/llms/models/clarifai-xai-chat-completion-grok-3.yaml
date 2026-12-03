@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6888123007122645204'
+  name: clarifai-xai-chat-completion-grok-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-3
+  price:
+    cache_read_tokens:
+      amount: '0.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for grok-3.
+    output_tokens:
+      amount: '15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for grok-3.
+    uncached_input_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for grok-3.

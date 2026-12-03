@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12536939976092950020'
+  name: vertex-ai-virtual-try-on-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: virtual-try-on-001
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/virtual-try-on-001@1.
+      estimate: true

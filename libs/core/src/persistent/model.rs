@@ -9,6 +9,8 @@ pub enum ModelRepositoryError {
     NotFound,
     #[error("model name is already in use")]
     NameAlreadyExists,
+    #[error("model revision changed")]
+    RevisionConflict,
     #[error("database operation failed")]
     Database(#[from] anyhow::Error),
 }

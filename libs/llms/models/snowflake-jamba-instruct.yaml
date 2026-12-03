@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18358973615939630840'
+  name: snowflake-jamba-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: jamba-instruct
+  price:
+    output_tokens:
+      amount: '0.7'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba-Instruct.
+    uncached_input_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba-Instruct.

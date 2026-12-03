@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4407554393733390509'
+  name: openai-text-embedding-3-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/text-embedding-3-large
+  price:
+    input_tokens:
+      amount: '0.13000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/text-embedding-3-large@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/text-embedding-3-large@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        input_tokens:
+          amount: '0.065000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/text-embedding-3-large@1.
+          estimate: true
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/text-embedding-3-large@1.
+          estimate: true

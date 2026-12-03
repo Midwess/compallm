@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15796855895934015794'
+  name: heroku-claude-4-sonnet
+  namespace: base-models
+  revision: '1'
+set:
+  provider: heroku/heroku@1
+  model: claude-4-sonnet
+  price:
+    cache_read_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    cache_write_tokens:
+      amount: '3.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    output_tokens:
+      amount: '15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    uncached_input_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+rules:
+  reference-cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600
+    priority: 100
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference estimate using Claude API standard list for Claude Sonnet 4.

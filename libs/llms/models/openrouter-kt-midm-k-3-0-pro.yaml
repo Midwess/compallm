@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15387063702404553977'
+  name: openrouter-kt-midm-k-3-0-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: kt/midm-k-3.0-pro
+  price:
+    cache_read_tokens:
+      amount: '0.04'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/kt-midm-k-3-0-pro@1.
+    output_tokens:
+      amount: '0.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/kt-midm-k-3-0-pro@1.
+    uncached_input_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/kt-midm-k-3-0-pro@1.

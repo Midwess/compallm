@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5880806987894778707'
+  name: cloudflare-ai-clef-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: clef-flash
+  price:
+    input_tokens:
+      amount: '0.038000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+      note: Reference tariff from cloudflare-ai/clef-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+      note: Reference tariff from cloudflare-ai/clef-flash@1.
+      estimate: true

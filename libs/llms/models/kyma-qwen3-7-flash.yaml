@@ -1,0 +1,78 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3996644287126303597'
+  name: kyma-qwen3-7-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: qwen3.7-flash
+  price:
+    cache_read_tokens:
+      amount: '0.0081000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen3-7-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.1886000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen3-7-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0435000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen3-7-flash@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        output_tokens:
+          amount: '1.08000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/qwen3-7-flash@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.27000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/qwen3-7-flash@1.
+          estimate: true
+  input-cost-per-token-above-32k-tokens:
+    when: usage.input_tokens > 32000
+    priority: 132
+    set:
+      price:
+        output_tokens:
+          amount: '0.54000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/qwen3-7-flash@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.135000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/qwen3-7-flash@1.
+          estimate: true

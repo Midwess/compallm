@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15797595186007047853'
+  name: clf-ai-gateway-deepseek-v4-1-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: deepseek-v4.1-flash
+  price:
+    cache_read_tokens:
+      amount: '0.002000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/deepseek-v4-1-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.48000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/deepseek-v4-1-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/deepseek-v4-1-flash@1.
+      estimate: true

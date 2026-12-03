@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4721645165122054894'
+  name: fal-ai-creatify-boreal
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: creatify/boreal
+  price:
+    output_duration_ms:
+      amount: '0.01'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/creatify/boreal
+      note: Reference tariff from fal-ai/creatify-boreal@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.03'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/creatify/boreal
+          note: Reference tariff from fal-ai/creatify-boreal@1.
+          estimate: true
+  output-cost-per-second-2k:
+    when: request.video.resolution == "2k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.12'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/creatify/boreal
+          note: Reference tariff from fal-ai/creatify-boreal@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.01'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/creatify/boreal
+          note: Reference tariff from fal-ai/creatify-boreal@1.
+          estimate: true

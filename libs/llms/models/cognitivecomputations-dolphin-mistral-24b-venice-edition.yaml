@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10339865017543763509'
+  name: cognitivecomputations-dolphin-mistral-24b-venice-edition
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: cognitivecomputations/dolphin-mistral-24b-venice-edition
+  price:
+    output_tokens:
+      amount: '0.9'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/cognitivecomputations-dolphin-mistral-24b-venice-edition@1.
+    uncached_input_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/cognitivecomputations-dolphin-mistral-24b-venice-edition@1.

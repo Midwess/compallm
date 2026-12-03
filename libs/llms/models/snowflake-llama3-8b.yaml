@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4217501386343888636'
+  name: snowflake-llama3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: llama3-8b
+  price:
+    output_tokens:
+      amount: '0.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 8B Instruct.
+    uncached_input_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 8B Instruct.

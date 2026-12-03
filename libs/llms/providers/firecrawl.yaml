@@ -1,0 +1,153 @@
+# Firecrawl (`firecrawl`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: firecrawl
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8918498497462261580'
+  name: firecrawl
+  namespace: firecrawl
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: firecrawl/search@1
+---
+# Registry: firecrawl/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7901527621736928062'
+  name: search
+  namespace: firecrawl
+  revision: '1'
+use: base-models/firecrawl-search@1
+set:
+  provider: firecrawl/firecrawl@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries: unknown
+rules:
+  price-range-1:
+    when: request.max_results >= 1 && request.max_results <= 10
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00166'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-2:
+    when: request.max_results >= 11 && request.max_results <= 20
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00332'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-3:
+    when: request.max_results >= 21 && request.max_results <= 30
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00498'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-4:
+    when: request.max_results >= 31 && request.max_results <= 40
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00664'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-5:
+    when: request.max_results >= 41 && request.max_results <= 50
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.0083'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-6:
+    when: request.max_results >= 51 && request.max_results <= 60
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00996'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-7:
+    when: request.max_results >= 61 && request.max_results <= 70
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.01162'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-8:
+    when: request.max_results >= 71 && request.max_results <= 80
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.01328'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-9:
+    when: request.max_results >= 81 && request.max_results <= 90
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.01494'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-10:
+    when: request.max_results >= 91 && request.max_results <= 100
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.0166'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+fallback:
+  price:
+  - use: base-models/firecrawl-search@1
+    fields:
+    - search_queries
+    estimate: true

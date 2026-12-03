@@ -1,0 +1,48 @@
+# TinyFish (`tinyfish`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: tinyfish
+# Provider documentation: https://docs.tinyfish.ai/search-api
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8513155809301481817'
+  name: tinyfish
+  namespace: tinyfish
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: tinyfish/search@1
+---
+# Registry: tinyfish/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14851277244635306374'
+  name: search
+  namespace: tinyfish
+  revision: '1'
+use: base-models/tinyfish-search@1
+set:
+  provider: tinyfish/tinyfish@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/tinyfish-search@1
+    fields:
+    - search_queries
+    estimate: true

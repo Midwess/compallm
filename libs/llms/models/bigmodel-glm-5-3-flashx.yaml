@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3273197737060152487'
+  name: bigmodel-glm-5-3-flashx
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bigmodel/bigmodel@1
+  model: glm-5.3-flashx
+  price:
+    cache_read_tokens:
+      amount: '0.08142857142857142000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.bigmodel.cn/cn/guide/start/pricing
+      note: Reference tariff from bigmodel/glm-5-3-flashx@1.
+      estimate: true
+    output_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.bigmodel.cn/cn/guide/start/pricing
+      note: Reference tariff from bigmodel/glm-5-3-flashx@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2857142857142857000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.bigmodel.cn/cn/guide/start/pricing
+      note: Reference tariff from bigmodel/glm-5-3-flashx@1.
+      estimate: true

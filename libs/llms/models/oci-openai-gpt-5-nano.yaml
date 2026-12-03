@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11392075740138389841'
+  name: oci-openai-gpt-5-nano
+  namespace: base-models
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: openai.gpt-5-nano
+  price:
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/openai-gpt-5-nano@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/openai-gpt-5-nano@1.
+      estimate: true

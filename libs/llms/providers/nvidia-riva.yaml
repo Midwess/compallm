@@ -1,0 +1,17 @@
+# Nvidia Riva (`nvidia_riva`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nvidia_riva
+# Provider setup fields: api_base
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17762272160412655391'
+  name: nvidia-riva
+  namespace: nvidia-riva
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

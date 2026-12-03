@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6502499502342865599'
+  name: fal-ai-flux-general
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flux-general
+  price:
+    processed_megapixels:
+      amount: '0.075'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flux-general
+      note: Reference tariff from fal-ai/fal-ai-flux-general@1.
+      estimate: true

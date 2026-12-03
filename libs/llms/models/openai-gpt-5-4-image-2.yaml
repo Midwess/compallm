@@ -1,0 +1,44 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3616464732789633191'
+  name: openai-gpt-5-4-image-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: openai/gpt-5.4-image-2
+  price: unknown
+rules:
+  provider-tariff:
+    when: request.operation in ["chat", "completion", "responses"]
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '2'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-4-image-2@1.
+        output_tokens:
+          amount: '15'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-4-image-2@1.
+        uncached_input_tokens:
+          amount: '8'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-4-image-2@1.

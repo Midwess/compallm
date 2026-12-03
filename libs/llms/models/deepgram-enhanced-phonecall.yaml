@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5604616666828408026'
+  name: deepgram-enhanced-phonecall
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/enhanced-phonecall
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/enhanced-phonecall@1.
+      estimate: true

@@ -1,0 +1,789 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3237293810198100912'
+  name: google-gemma-3-4b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: google/gemma-3-4b-it
+  price:
+    output_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+      estimate: true
+rules:
+  bedrock-mantle-ap-northeast-1-google-gemma-3-4b-it:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-northeast-1-google-gemma-3-4b-it-0493af5ae2:
+    when: response.region == "ap-northeast-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-northeast-1-google-gemma-3-4b-it-69332c55ba:
+    when: response.region == "ap-northeast-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.17000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-south-1-google-gemma-3-4b-it:
+    when: response.region == "ap-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-south-1-google-gemma-3-4b-it-3382ff0bc5:
+    when: response.region == "ap-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.16000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-south-1-google-gemma-3-4b-it-83f81fe35c:
+    when: response.region == "ap-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-southeast-2-google-gemma-3-4b-it:
+    when: response.region == "ap-southeast-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.0824000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.0412000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-southeast-2-google-gemma-3-4b-it-91b0036a95:
+    when: response.region == "ap-southeast-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.0412000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.0206000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-southeast-2-google-gemma-3-4b-it-bcbd72d43b:
+    when: response.region == "ap-southeast-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.1442000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.0721000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-southeast-3-google-gemma-3-4b-it:
+    when: response.region == "ap-southeast-3"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.096000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-southeast-3-google-gemma-3-4b-it-5d9501c227:
+    when: response.region == "ap-southeast-3" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.024000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-ap-southeast-3-google-gemma-3-4b-it-7f6fa1b936:
+    when: response.region == "ap-southeast-3" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.168000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.084000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-central-1-google-gemma-3-4b-it:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.096000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-central-1-google-gemma-3-4b-it-62ddc57854:
+    when: response.region == "eu-central-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.168000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.084000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-central-1-google-gemma-3-4b-it-f3ffb0d402:
+    when: response.region == "eu-central-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.024000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-north-1-google-gemma-3-4b-it:
+    when: response.region == "eu-north-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.096000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-north-1-google-gemma-3-4b-it-2b49481a5f:
+    when: response.region == "eu-north-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.168000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.084000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-north-1-google-gemma-3-4b-it-d85ac60ac1:
+    when: response.region == "eu-north-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.048000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.024000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-south-1-google-gemma-3-4b-it:
+    when: response.region == "eu-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-south-1-google-gemma-3-4b-it-15e7e7f1b8:
+    when: response.region == "eu-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-south-1-google-gemma-3-4b-it-b12c0b9815:
+    when: response.region == "eu-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.16000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-west-1-google-gemma-3-4b-it:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-west-1-google-gemma-3-4b-it-0b22c707fe:
+    when: response.region == "eu-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.16000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-west-1-google-gemma-3-4b-it-768e48af8e:
+    when: response.region == "eu-west-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-west-2-google-gemma-3-4b-it:
+    when: response.region == "eu-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.06000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-west-2-google-gemma-3-4b-it-505c96c395:
+    when: response.region == "eu-west-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.06000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-eu-west-2-google-gemma-3-4b-it-ecaf84dc53:
+    when: response.region == "eu-west-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.21000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-sa-east-1-google-gemma-3-4b-it:
+    when: response.region == "sa-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-sa-east-1-google-gemma-3-4b-it-03e3abef2a:
+    when: response.region == "sa-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/google.gemma-3-4b-it
+          estimate: true
+  bedrock-mantle-sa-east-1-google-gemma-3-4b-it-3f2cc48f64:
+    when: response.region == "sa-east-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.17000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/google.gemma-3-4b-it
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/google.gemma-3-4b-it
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '0.04000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '0.04000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+          estimate: true
+  input-cost-per-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '0.14000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.07000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/google-gemma-3-4b-it@1.
+          estimate: true

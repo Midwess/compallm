@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13863501884837065835'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/deepseek-v4-flash-0731
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/deepseek-ai-deepseek-v4-flash-0731@1.
+      estimate: true
+    output_tokens:
+      amount: '0.26000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/deepseek-ai-deepseek-v4-flash-0731@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.13000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/deepseek-ai-deepseek-v4-flash-0731@1.
+      estimate: true

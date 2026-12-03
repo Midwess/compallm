@@ -1,0 +1,25 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8889204192301490745'
+  name: openai-gpt-live-transcribe
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-live-transcribe
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000283333333333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-live-transcribe@1.
+      estimate: true

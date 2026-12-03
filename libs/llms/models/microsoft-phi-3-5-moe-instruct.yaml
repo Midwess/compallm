@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10475785329526581624'
+  namespace: base-models
+  name: microsoft-phi-3-5-moe-instruct
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: microsoft/Phi-3.5-MoE-instruct
+  price:
+    uncached_input_tokens:
+      amount: '0.16000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://prices.azure.com/api/retail/prices?%24filter=contains%28meterName%2C%20%27Phi%27%29
+      note: Microsoft Azure East US standard inference reference rate for microsoft/Phi-3.5-MoE-instruct.
+    output_tokens:
+      amount: '0.64000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://prices.azure.com/api/retail/prices?%24filter=contains%28meterName%2C%20%27Phi%27%29
+      note: Microsoft Azure East US standard inference reference rate for microsoft/Phi-3.5-MoE-instruct.

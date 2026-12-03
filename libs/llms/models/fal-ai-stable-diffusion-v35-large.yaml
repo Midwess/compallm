@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14459117787876033955'
+  name: fal-ai-stable-diffusion-v35-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/stable-diffusion-v35-large
+  price:
+    processed_megapixels:
+      amount: '0.065'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/stable-diffusion-v35-large
+      note: Reference tariff from fal-ai/fal-ai-stable-diffusion-v35-large@1.
+      estimate: true

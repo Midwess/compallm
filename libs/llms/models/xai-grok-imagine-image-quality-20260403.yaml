@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8345780164556577'
+  name: xai-grok-imagine-image-quality-20260403
+  namespace: base-models
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: xai/grok-imagine-image-quality-20260403
+  price:
+    input_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+      note: Reference tariff from xai/grok-imagine-image-quality-20260403@1.
+      estimate: true
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+          note: Reference tariff from xai/grok-imagine-image-quality-20260403@1.
+          estimate: true
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.06'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+          note: Reference tariff from xai/grok-imagine-image-quality-20260403@1.
+          estimate: true

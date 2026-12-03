@@ -1,0 +1,2734 @@
+# Snowflake (`snowflake`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: snowflake
+# Provider setup fields: api_base, api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3398491981084248499'
+  name: snowflake
+  namespace: snowflake
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    claude-3-5-sonnet: snowflake/claude-3-5-sonnet@1
+    claude-3-7-sonnet: snowflake/claude-3-7-sonnet@1
+    claude-4-opus: snowflake/claude-4-opus@1
+    claude-4-sonnet: snowflake/claude-4-sonnet@1
+    claude-haiku-4-5: snowflake/claude-haiku-4-5@1
+    claude-haiku-5-5: snowflake/claude-haiku-5-5@1
+    claude-opus-4-5: snowflake/claude-opus-4-5@1
+    claude-opus-4-6: snowflake/claude-opus-4-6@1
+    claude-opus-4-7: snowflake/claude-opus-4-7@1
+    claude-opus-4-8: snowflake/claude-opus-4-8@1
+    claude-opus-5: snowflake/claude-opus-5@1
+    claude-opus-5-5: snowflake/claude-opus-5-5@1
+    claude-sonnet-4-5: snowflake/claude-sonnet-4-5@1
+    claude-sonnet-4-6: snowflake/claude-sonnet-4-6@1
+    claude-sonnet-5: snowflake/claude-sonnet-5@1
+    claude-sonnet-5-5: snowflake/claude-sonnet-5-5@1
+    deepseek-r1: snowflake/deepseek-r1@1
+    gemma-7b: snowflake/gemma-7b@1
+    jamba-1-5-large: snowflake/jamba-1-5-large@1
+    jamba-1-5-mini: snowflake/jamba-1-5-mini@1
+    jamba-instruct: snowflake/jamba-instruct@1
+    llama2-70b-chat: snowflake/llama2-70b-chat@1
+    llama3-1-405b: snowflake/llama3-1-405b@1
+    llama3-1-70b: snowflake/llama3-1-70b@1
+    llama3-1-8b: snowflake/llama3-1-8b@1
+    llama3-2-1b: snowflake/llama3-2-1b@1
+    llama3-2-3b: snowflake/llama3-2-3b@1
+    llama3-3-70b: snowflake/llama3-3-70b@1
+    llama3-70b: snowflake/llama3-70b@1
+    llama3-8b: snowflake/llama3-8b@1
+    llama4-maverick: snowflake/llama4-maverick@1
+    mistral-7b: snowflake/mistral-7b@1
+    mistral-large: snowflake/mistral-large@1
+    mistral-large2: snowflake/mistral-large2@1
+    mixtral-8x7b: snowflake/mixtral-8x7b@1
+    openai-gpt-4-1: snowflake/openai-gpt-4-1@1
+    openai-gpt-5: snowflake/openai-gpt-5@1
+    openai-gpt-5-mini: snowflake/openai-gpt-5-mini@1
+    openai-gpt-5-nano: snowflake/openai-gpt-5-nano@1
+    reka-core: snowflake/reka-core@1
+    reka-flash: snowflake/reka-flash@1
+    snowflake-arctic: snowflake/snowflake-arctic@1
+    snowflake-arctic-embed-l-v2-0: snowflake/snowflake-arctic-embed-l-v2-0@1
+    snowflake-arctic-embed-m-v2-0: snowflake/snowflake-arctic-embed-m-v2-0@1
+    snowflake-llama-3-1-405b: snowflake/snowflake-llama-3-1-405b@1
+    snowflake-llama-3-3-70b: snowflake/snowflake-llama-3-3-70b@1
+---
+# Registry: snowflake/claude-3-5-sonnet
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18133656713506537224'
+  name: claude-3-5-sonnet
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-claude-3-5-sonnet@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-3-5-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call:
+      supportsComputerUse: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-claude-3-5-sonnet@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-3-7-sonnet
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18286784554390854921'
+  name: claude-3-7-sonnet
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-claude-3-7-sonnet@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-3-7-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-claude-3-7-sonnet@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-4-opus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17054419711256747973'
+  name: claude-4-opus
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-claude-4-opus@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-4-opus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-claude-4-opus@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-4-sonnet
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12624349923249927772'
+  name: claude-4-sonnet
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-claude-4-sonnet@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-4-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-claude-4-sonnet@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-haiku-4-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2019135725275674614'
+  name: claude-haiku-4-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-haiku-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 4096
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-haiku-5-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16511843450997977013'
+  name: claude-haiku-5-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-haiku-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.126000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-opus-4-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17944760590351292830'
+  name: claude-opus-4-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-opus-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-opus-4-6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3140813275037345485'
+  name: claude-opus-4-6
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-opus-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-opus-4-7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9832961970390441947'
+  name: claude-opus-4-7
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-opus-4-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-opus-4-8
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10059021455418267851'
+  name: claude-opus-4-8
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-opus-4-8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-opus-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17593952011794223441'
+  name: claude-opus-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-opus-5-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5472018727251587528'
+  name: claude-opus-5-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-opus-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-sonnet-4-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11925672230206777828'
+  name: claude-sonnet-4-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-sonnet-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-sonnet-4-6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11358630466147382969'
+  name: claude-sonnet-4-6
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-sonnet-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 200000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-sonnet-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2914230102465361566'
+  name: claude-sonnet-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/claude-sonnet-5-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14462610756742726804'
+  name: claude-sonnet-5-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: claude-sonnet-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/deepseek-r1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17748507889575607061'
+  name: deepseek-r1
+  namespace: snowflake
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: snowflake/snowflake@1
+  model: deepseek-r1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/gemma-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6671758335941288283'
+  name: gemma-7b
+  namespace: snowflake
+  revision: '1'
+use: base-models/gemma-7b-it@1
+set:
+  price:
+    output_tokens:
+      amount: '0.10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aihubmix.com/model/gemma-7b-it
+      note: Gemma 7B instruction-tuned chat reference from AIHubMix.
+    uncached_input_tokens:
+      amount: '0.10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aihubmix.com/model/gemma-7b-it
+      note: Gemma 7B instruction-tuned chat reference from AIHubMix.
+  provider: snowflake/snowflake@1
+  model: gemma-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8000
+    output: 8192
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gemma-7b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/jamba-1.5-large
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5591823009521070040'
+  name: jamba-1-5-large
+  namespace: snowflake
+  revision: '1'
+use: base-models/ai21-jamba-1-5-large@1
+set:
+  provider: snowflake/snowflake@1
+  model: jamba-1.5-large
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 256000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba 1.5 Large.
+    output_tokens:
+      amount: '8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba 1.5 Large.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5-large@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/jamba-1.5-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8243630194010833291'
+  name: jamba-1-5-mini
+  namespace: snowflake
+  revision: '1'
+use: base-models/ai21-jamba-1-5-mini@1
+set:
+  provider: snowflake/snowflake@1
+  model: jamba-1.5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 256000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba 1.5 Mini.
+    output_tokens:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba 1.5 Mini.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ai21-jamba-1-5-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/jamba-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11622976058455662946'
+  name: jamba-instruct
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-jamba-instruct@1
+set:
+  provider: snowflake/snowflake@1
+  model: jamba-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 256000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba-Instruct.
+    output_tokens:
+      amount: '0.7'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba-Instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-jamba-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama2-70b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16364277569902698510'
+  name: llama2-70b-chat
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama2-70b-chat@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama2-70b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.95'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+    output_tokens:
+      amount: '2.56'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama2-70b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3.1-405b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3738173970429292169'
+  name: llama3-1-405b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-1-405b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.1-405b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-1-405b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3.1-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9654723075155684736'
+  name: llama3-1-70b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-1-70b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.1-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-1-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3.1-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6318597702039018576'
+  name: llama3-1-8b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-1-8b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.1-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3.2-1b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4855117120505762501'
+  name: llama3-2-1b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-2-1b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.2-1b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-2-1b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3.2-3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8498268474107566229'
+  name: llama3-2-3b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-2-3b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.2-3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-2-3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3.3-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2413698314129475856'
+  name: llama3-3-70b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-3-70b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3.3-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11576101629382498036'
+  name: llama3-70b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-70b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '2.65'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 70B Instruct.
+    output_tokens:
+      amount: '3.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 70B Instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama3-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7761287043529654'
+  name: llama3-8b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama3-8b@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama3-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 8B Instruct.
+    output_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 8B Instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-llama3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/llama4-maverick
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2836215071984215359'
+  name: llama4-maverick
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-llama4-maverick@1
+set:
+  provider: snowflake/snowflake@1
+  model: llama4-maverick
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.97000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-llama4-maverick@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/mistral-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6985082703900880348'
+  name: mistral-7b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-mistral-7b@1
+set:
+  provider: snowflake/snowflake@1
+  model: mistral-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-mistral-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/mistral-large
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '525766762343279606'
+  name: mistral-large
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-mistral-large@1
+set:
+  provider: snowflake/snowflake@1
+  model: mistral-large
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-large.
+    output_tokens:
+      amount: '6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-large.
+    cache_read_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-large.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-mistral-large@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/mistral-large2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18273031539252413604'
+  name: mistral-large2
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-mistral-large2@1
+set:
+  provider: snowflake/snowflake@1
+  model: mistral-large2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-mistral-large2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/mixtral-8x7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7081581549210263410'
+  name: mixtral-8x7b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-mixtral-8x7b@1
+set:
+  provider: snowflake/snowflake@1
+  model: mixtral-8x7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.45'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Mixtral 8x7B Instruct.
+    output_tokens:
+      amount: '0.7'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Mixtral 8x7B Instruct.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-mixtral-8x7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/openai-gpt-4.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9966116943996424147'
+  name: openai-gpt-4-1
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-openai-gpt-4-1@1
+set:
+  provider: snowflake/snowflake@1
+  model: openai-gpt-4.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 300000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-openai-gpt-4-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/openai-gpt-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7581251729371588115'
+  name: openai-gpt-5
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-openai-gpt-5@1
+set:
+  provider: snowflake/snowflake@1
+  model: openai-gpt-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 300000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-openai-gpt-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/openai-gpt-5-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10664525051281901104'
+  name: openai-gpt-5-mini
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-openai-gpt-5-mini@1
+set:
+  provider: snowflake/snowflake@1
+  model: openai-gpt-5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-openai-gpt-5-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/openai-gpt-5-nano
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3092741616872788637'
+  name: openai-gpt-5-nano
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-openai-gpt-5-nano@1
+set:
+  provider: snowflake/snowflake@1
+  model: openai-gpt-5-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 5000000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.44000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/snowflake-openai-gpt-5-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/reka-core
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10004610088770528061'
+  name: reka-core
+  namespace: snowflake
+  revision: '1'
+use: base-models/reka-core@1
+set:
+  price:
+    output_tokens:
+      amount: '6.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.usagepricing.com/blueprint/activity/reka-ai-2026-10-15-gateway-open-models-catalog
+      note: Historical text-token rate from Reka’s archived API pricing table.
+    uncached_input_tokens:
+      amount: '2.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.usagepricing.com/blueprint/activity/reka-ai-2026-10-15-gateway-open-models-catalog
+      note: Historical text-token rate from Reka’s archived API pricing table.
+  provider: snowflake/snowflake@1
+  model: reka-core
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32000
+    output: 8192
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/reka-core@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/reka-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7895495973273222267'
+  name: reka-flash
+  namespace: snowflake
+  revision: '1'
+use: base-models/reka-flash@1
+set:
+  price:
+    output_tokens:
+      amount: '2.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.usagepricing.com/blueprint/activity/reka-ai-2026-10-15-gateway-open-models-catalog
+      note: Historical text-token rate from Reka’s archived API pricing table.
+    uncached_input_tokens:
+      amount: '0.80'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.usagepricing.com/blueprint/activity/reka-ai-2026-10-15-gateway-open-models-catalog
+      note: Historical text-token rate from Reka’s archived API pricing table.
+  provider: snowflake/snowflake@1
+  model: reka-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 100000
+    output: 8192
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/reka-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/snowflake-arctic
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2365070720032895145'
+  name: snowflake-arctic
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-arctic@1
+set:
+  price:
+    output_tokens:
+      amount: '1.68'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://cloudprice.net/models/snowflake-arctic
+      note: CloudPrice historical Snowflake USD comparison reference rate for snowflake-arctic. USD estimate at $2 per credit using the historical 0.84-credit rates for input and output.
+    uncached_input_tokens:
+      amount: '1.68'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://cloudprice.net/models/snowflake-arctic
+      note: CloudPrice historical Snowflake USD comparison reference rate for snowflake-arctic. USD estimate at $2 per credit using the historical 0.84-credit rates for input and output.
+  provider: snowflake/snowflake@1
+  model: snowflake-arctic
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 8192
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-arctic@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/snowflake-arctic-embed-l-v2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10359534981390431946'
+  name: snowflake-arctic-embed-l-v2-0
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-snowflake-arctic-embed-l-v2-0@1
+set:
+  provider: snowflake/snowflake@1
+  model: snowflake-arctic-embed-l-v2.0
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/snowflake-snowflake-arctic-embed-l-v2-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: snowflake/snowflake-arctic-embed-m-v2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16401042840531223021'
+  name: snowflake-arctic-embed-m-v2-0
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-snowflake-arctic-embed-m-v2-0@1
+set:
+  provider: snowflake/snowflake@1
+  model: snowflake-arctic-embed-m-v2.0
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/snowflake-snowflake-arctic-embed-m-v2-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: snowflake/snowflake-llama-3.1-405b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12485888765005110429'
+  name: snowflake-llama-3-1-405b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-snowflake-llama-3-1-405b@1
+set:
+  provider: snowflake/snowflake@1
+  model: snowflake-llama-3.1-405b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '2.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-west-2/index.json
+      note: Reference estimate using Amazon Bedrock US West (Oregon) price list for Llama 3.1 405B Instruct.
+    output_tokens:
+      amount: '2.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-west-2/index.json
+      note: Reference estimate using Amazon Bedrock US West (Oregon) price list for Llama 3.1 405B Instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-snowflake-llama-3-1-405b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: snowflake/snowflake-llama-3.3-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12782133864043530801'
+  name: snowflake-llama-3-3-70b
+  namespace: snowflake
+  revision: '1'
+use: base-models/snowflake-snowflake-llama-3-3-70b@1
+set:
+  provider: snowflake/snowflake@1
+  model: snowflake-llama-3.3-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/snowflake-snowflake-llama-3-3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

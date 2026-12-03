@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7419145793078864327'
+  name: qwen-qwen3-embedding-0-6b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: qwen/qwen3-embedding-0.6b
+  price:
+    input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/qwen-qwen3-embedding-0-6b@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/qwen-qwen3-embedding-0-6b@1.
+      estimate: true

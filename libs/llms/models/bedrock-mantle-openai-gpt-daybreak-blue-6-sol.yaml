@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10961140134702807772'
+  name: bedrock-mantle-openai-gpt-daybreak-blue-6-sol
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: openai.gpt-daybreak-blue-6-sol
+  price:
+    cache_read_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+      note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '2.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+      note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+      estimate: true
+    output_tokens:
+      amount: '11.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+      note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+      note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.44000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+          note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '5.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+          note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+          estimate: true
+        output_tokens:
+          amount: '16.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+          note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html
+          note: Reference tariff from bedrock-mantle/openai-gpt-daybreak-blue-6-sol@1.
+          estimate: true

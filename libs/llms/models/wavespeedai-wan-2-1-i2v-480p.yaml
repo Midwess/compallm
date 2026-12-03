@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9539131596735785128'
+  name: wavespeedai-wan-2-1-i2v-480p
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wavespeedai/wan-2.1-i2v-480p
+  price:
+    output_duration_ms:
+      amount: '0.09'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/wavespeedai/wan-2.1-i2v-480p
+      note: Reference tariff from replicate/wavespeedai-wan-2-1-i2v-480p@1.
+      estimate: true

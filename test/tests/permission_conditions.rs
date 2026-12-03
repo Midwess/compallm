@@ -9,30 +9,23 @@ use compallm_core::{
         condition::{CheckPermission, ForAction},
         policy::Action,
     },
-    model::Model,
+    model::{Model, ModelConfiguration, ModelRevision},
     organization::OrganizationMember,
-    provider::ServiceKind,
 };
 
 fn model(organization_id: u64, id: u64, enabled: bool) -> Model {
-    Model {
-        id,
+    let id = std::num::NonZeroU64::new(id).unwrap();
+    let mut configuration = ModelConfiguration::new("chat");
+    configuration.enabled = enabled;
+    Model::from_revision(
         organization_id,
-        name: String::new(),
-        service_kind: ServiceKind::Llm,
-        enabled,
-        text:Default::default(),
-        vision:Default::default(),
-        pdf:Default::default(),
-        audio:Default::default(),
-        video:Default::default(),
-        image_generation:Default::default(),
-        tools:Default::default(),
-        structured_output:Default::default(),
-        search:Default::default(),
-        limits: Default::default(),
-        billing:Some(serde_json::from_value(serde_json::json!({"request":{"rate":{"amount":"0","currency":"USD","quantity":1}}})).unwrap()),
-    }
+        ModelRevision {
+            resource_id: id,
+            row_id: id,
+            revision: std::num::NonZeroU64::MIN,
+        },
+        configuration,
+    )
 }
 
 #[test]

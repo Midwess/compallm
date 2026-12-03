@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12959242551165221265'
+  name: empiriolabs-perplexity-sonar-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-sonar-pro
+  price:
+    output_tokens:
+      amount: '36.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/perplexity-sonar-pro
+      note: Reference tariff from empiriolabs/perplexity-sonar-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '7.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/perplexity-sonar-pro
+      note: Reference tariff from empiriolabs/perplexity-sonar-pro@1.
+      estimate: true

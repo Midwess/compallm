@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7289643944018059962'
+  name: bedrock-stability-stable-image-search-recolor-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: stability.stable-image-search-recolor-v1:0
+  price:
+    edited_images:
+      amount: '0.07'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/stability-stable-image-search-recolor-v1-0@1.
+      estimate: true

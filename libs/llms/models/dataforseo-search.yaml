@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8833468495357285020'
+  name: dataforseo-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dataforseo/dataforseo@1
+  model: search
+  price:
+    search_queries:
+      amount: '0.003'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from dataforseo/search@1.
+      estimate: true

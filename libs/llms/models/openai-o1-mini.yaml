@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13794604142407672708'
+  name: openai-o1-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: openai/o1-mini
+  price:
+    non_reasoning_output_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from replicate/openai-o1-mini@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from replicate/openai-o1-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from replicate/openai-o1-mini@1.
+      estimate: true

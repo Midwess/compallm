@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '885614359383233941'
+  name: google-gemini-omni-flash-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-omni-flash-preview
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+  price:
+    input_audio_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/gemini-omni-flash-preview@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/gemini-omni-flash-preview@1.
+      estimate: true
+    output_video_tokens:
+      amount: '17.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/gemini-omni-flash-preview@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/gemini-omni-flash-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/gemini-omni-flash-preview@1.
+      estimate: true

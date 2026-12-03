@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17454496320593544804'
+  name: wan-video-wan-2-7-t2v
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wan-video/wan-2.7-t2v
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/wan-video/wan-2.7-t2v
+      note: Reference tariff from replicate/wan-video-wan-2-7-t2v@1.
+      estimate: true

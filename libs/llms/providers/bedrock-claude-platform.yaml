@@ -1,0 +1,1769 @@
+# bedrock-claude-platform
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: bedrock-claude-platform
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '11137815791238046131'
+  name: bedrock-claude-platform
+  namespace: bedrock-claude-platform
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: anthropic
+  authentication:
+    type: adapter
+    name: aws_claude_platform
+  models:
+    claude-fable-5: bedrock-claude-platform/claude-fable-5@1
+    claude-fable-5-1: bedrock-claude-platform/claude-fable-5-1@1
+    claude-fable-5-2: bedrock-claude-platform/claude-fable-5-2@1
+    claude-haiku-4-5: bedrock-claude-platform/claude-haiku-4-5@1
+    claude-haiku-5-5: bedrock-claude-platform/claude-haiku-5-5@1
+    claude-opus-4-5: bedrock-claude-platform/claude-opus-4-5@1
+    claude-opus-4-6: bedrock-claude-platform/claude-opus-4-6@1
+    claude-opus-4-7: bedrock-claude-platform/claude-opus-4-7@1
+    claude-opus-4-8: bedrock-claude-platform/claude-opus-4-8@1
+    claude-opus-5: bedrock-claude-platform/claude-opus-5@1
+    claude-opus-5-5: bedrock-claude-platform/claude-opus-5-5@1
+    claude-sonnet-4-6: bedrock-claude-platform/claude-sonnet-4-6@1
+    claude-sonnet-5: bedrock-claude-platform/claude-sonnet-5@1
+    claude-sonnet-5-5: bedrock-claude-platform/claude-sonnet-5-5@1
+---
+# Registry: bedrock/claude_platform/claude-fable-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9816084551998123827'
+  name: claude-fable-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-fable-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-fable-5-1
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18262017448248776717'
+  name: claude-fable-5-1
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-1@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-fable-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-fable-5-2
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4738149182144945268'
+  name: claude-fable-5-2
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-2@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-fable-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-haiku-4-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11745116669875287648'
+  name: claude-haiku-4-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-haiku-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 4096
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-haiku-5-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13183015642875815349'
+  name: claude-haiku-5-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-haiku-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: false
+      defaultEffort: medium
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-100k-tokens:
+    when: usage.input_tokens > 100000
+    priority: 200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-100k-tokens-batches:
+    when: usage.input_tokens > 100000 && request.batch == true
+    priority: 10200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.3125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.025000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-1hr-above-100k-tokens:
+    when: usage.input_tokens > 100000 && request.cache_ttl_seconds == 3600
+    priority: 4200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.0625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.005000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-opus-4-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+# Upstream deprecation: 2027-01-22
+# Upstream successor: bedrock/claude_platform/claude-opus-5-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7289856529871720012'
+  name: claude-opus-4-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-opus-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 4096
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-opus-4-6
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3334970022830861891'
+  name: claude-opus-4-6
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-opus-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 4096
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-opus-4-7
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6007452714410619343'
+  name: claude-opus-4-7
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-opus-4-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 2048
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-opus-4-8
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13536494930884866505'
+  name: claude-opus-4-8
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-opus-4-8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-opus-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10241461364095333551'
+  name: claude-opus-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-opus-5-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17462939733364544040'
+  name: claude-opus-5-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-opus-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      defaultEffort: medium
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-sonnet-4-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+# Upstream deprecation: 2026-11-30
+# Upstream successor: bedrock/claude_platform/claude-sonnet-5-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12970094344112105057'
+  name: claude-sonnet-4-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-sonnet-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-sonnet-4-6
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14704602585453931616'
+  name: claude-sonnet-4-6
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-sonnet-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-sonnet-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16305970958212382222'
+  name: claude-sonnet-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: bedrock/claude_platform/claude-sonnet-5-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing#claude-platform-on-aws-pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4599772505372918175'
+  name: claude-sonnet-5-5
+  namespace: bedrock-claude-platform
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: bedrock-claude-platform/bedrock-claude-platform@1
+  model: claude-sonnet-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

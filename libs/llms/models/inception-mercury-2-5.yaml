@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1507213751498196963'
+  name: inception-mercury-2-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: inception/inception@1
+  model: inception/mercury-2.5
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.inceptionlabs.ai/get-started/models
+      note: Reference tariff from inception/mercury-2-5@1.
+      estimate: true
+    output_tokens:
+      amount: '0.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.inceptionlabs.ai/get-started/models
+      note: Reference tariff from inception/mercury-2-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.inceptionlabs.ai/get-started/models
+      note: Reference tariff from inception/mercury-2-5@1.
+      estimate: true

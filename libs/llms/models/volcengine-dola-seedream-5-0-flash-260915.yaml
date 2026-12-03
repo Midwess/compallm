@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12948764079866538811'
+  name: volcengine-dola-seedream-5-0-flash-260915
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: dola-seedream-5-0-flash-260915
+  price:
+    output_images:
+      amount: '0.018'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+      note: Reference tariff from volcengine/dola-seedream-5-0-flash-260915@1.
+      estimate: true

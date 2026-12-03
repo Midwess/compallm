@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16040638062387512223'
+  name: tencent-hy-mt2-1-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: tencent/hy-mt2-1.8b
+  price:
+    output_tokens:
+      amount: '0.177'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tencent-hy-mt2-1-8b@1.
+    uncached_input_tokens:
+      amount: '0.044'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tencent-hy-mt2-1-8b@1.

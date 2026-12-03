@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10885734627182361037'
+  name: deepseek-ai-deepseek-v3-1-terminus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: deepseek-ai/deepseek-v3.1-terminus
+  price:
+    cache_read_tokens:
+      amount: '0.216000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/deepseek-ai-deepseek-v3-1-terminus@1.
+      estimate: true
+    output_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/deepseek-ai-deepseek-v3-1-terminus@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.27000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/deepseek-ai-deepseek-v3-1-terminus@1.
+      estimate: true

@@ -1,0 +1,118 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11415373610143850379'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-ai/deepseek-v4.1-flash-1017
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-flash@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-flash@1.
+      estimate: true
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: 00:00
+      end: 01:00
+    off-peak-2:
+      timezone: UTC
+      weekdays:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: 04:00
+      end: 06:00
+    off-peak-3:
+      timezone: UTC
+      weekdays:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: '10:00'
+      end: '24:00'
+    off-peak-4:
+      timezone: UTC
+      weekdays:
+      - 6
+      - 7
+      start: 00:00
+      end: '24:00'
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at) || clock.in_window("off-peak-2", request.started_at) || clock.in_window("off-peak-3", request.started_at) || clock.in_window("off-peak-4", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.003000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api-docs.deepseek.com/quick_start/pricing
+          note: Reference tariff from deepseek/deepseek-flash@1.
+          estimate: true
+        output_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api-docs.deepseek.com/quick_start/pricing
+          note: Reference tariff from deepseek/deepseek-flash@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api-docs.deepseek.com/quick_start/pricing
+          note: Reference tariff from deepseek/deepseek-flash@1.
+          estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7163768665481480437'
+  name: oci-cohere-command-a-vision
+  namespace: base-models
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-vision
+  price:
+    output_tokens:
+      amount: '1.56000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+      note: Reference tariff from oci/cohere-command-a-vision@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.56000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+      note: Reference tariff from oci/cohere-command-a-vision@1.
+      estimate: true

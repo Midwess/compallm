@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8815399361190589947'
+  namespace: base-models
+  name: mistralai-mistral-nemo-instruct-2407
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: mistralai/Mistral-Nemo-Instruct-2407
+  price:
+    uncached_input_tokens:
+      amount: '0.029'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://deepinfra.com/mistralai/Mistral-Nemo-Instruct-2407
+      note: DeepInfra standard inference reference rate for mistralai/Mistral-Nemo-Instruct-2407.
+    output_tokens:
+      amount: '0.030'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://deepinfra.com/mistralai/Mistral-Nemo-Instruct-2407
+      note: DeepInfra standard inference reference rate for mistralai/Mistral-Nemo-Instruct-2407.

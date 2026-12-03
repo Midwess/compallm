@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2003559586401557272'
+  name: azure-ai-cohere-parse-v5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: Cohere-parse-v5
+  price:
+    ocr_pages:
+      amount: '0.0015'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://cohere.com/blog/parse
+      note: Reference tariff from azure-ai/cohere-parse-v5@1.
+      estimate: true

@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5190847725805251158'
+  name: streamlake-qwen3-8-2-4t-a95b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.8-2.4t-a95b
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-8-2-4t-a95b@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-8-2-4t-a95b@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-8-2-4t-a95b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-8-2-4t-a95b@1.
+      estimate: true
+rules:
+  explicit-cache-read-input-token-cost:
+    when: request.cache_read_mode == "explicit"
+    priority: 4000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.17000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+          note: Reference tariff from streamlake/qwen3-8-2-4t-a95b@1.
+          estimate: true

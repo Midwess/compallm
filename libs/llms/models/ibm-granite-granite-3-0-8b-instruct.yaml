@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15013354816275964624'
+  namespace: base-models
+  name: ibm-granite-granite-3-0-8b-instruct
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: ibm-granite/granite-3.0-8b-instruct
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/ibm-granite/granite-3.0-8b-instruct
+      note: Replicate historical token rate reference rate for ibm-granite/granite-3.0-8b-instruct.
+    output_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/ibm-granite/granite-3.0-8b-instruct
+      note: Replicate historical token rate reference rate for ibm-granite/granite-3.0-8b-instruct.

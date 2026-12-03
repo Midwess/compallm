@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3441109807887842368'
+  name: llamagate-deepseek-r1-7b-qwen
+  namespace: base-models
+  revision: '1'
+set:
+  provider: llamagate/llamagate@1
+  model: deepseek-r1-7b-qwen
+  price:
+    output_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/deepseek-r1-7b-qwen@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/deepseek-r1-7b-qwen@1.
+      estimate: true

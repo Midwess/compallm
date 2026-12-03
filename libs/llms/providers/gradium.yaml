@@ -1,0 +1,110 @@
+# Gradium (`gradium`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: gradium
+# Provider setup fields: api_base, api_key
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '14229551349775199859'
+  name: gradium
+  namespace: gradium
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.gradium.ai
+  models:
+    default: gradium/default@1
+    gradium-tts-202602: gradium/gradium-tts-202602@1
+    gradium-tts-beta: gradium/gradium-tts-beta@1
+---
+# Registry: gradium/default
+# Provider source: https://gradium.ai/pricing
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10463479715082007048'
+  name: default
+  namespace: gradium
+  revision: '1'
+set:
+  provider: gradium/gradium@1
+  model: default
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00007'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+---
+# Registry: gradium/gradium-tts-202602
+# Provider source: https://gradium.ai/pricing
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4402600785014853499'
+  name: gradium-tts-202602
+  namespace: gradium
+  revision: '1'
+use: base-models/gradium-gradium-tts-202602@1
+set:
+  provider: gradium/gradium@1
+  model: gradium-tts-202602
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00007'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/gradium-gradium-tts-202602@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: gradium/gradium-tts-beta
+# Provider source: https://gradium.ai/pricing
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18018040641959364612'
+  name: gradium-tts-beta
+  namespace: gradium
+  revision: '1'
+use: base-models/gradium-gradium-tts-beta@1
+set:
+  provider: gradium/gradium@1
+  model: gradium-tts-beta
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00007'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/gradium-gradium-tts-beta@1
+    fields:
+    - input_characters
+    estimate: true

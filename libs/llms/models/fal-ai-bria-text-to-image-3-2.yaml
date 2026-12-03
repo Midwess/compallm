@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11349613713387019703'
+  name: fal-ai-bria-text-to-image-3-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/text-to-image/3.2
+  price:
+    output_images:
+      amount: '0.0398'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from fal-ai/bria-text-to-image-3-2@1.
+      estimate: true

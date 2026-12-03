@@ -1,0 +1,43 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11858238886297399425'
+  name: anthropic-claude-3-5-sonnet
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: anthropic/claude-3.5-sonnet
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/anthropic-claude-3-5-sonnet-1f386de959@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '3.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/anthropic-claude-3-5-sonnet-1f386de959@1.
+      estimate: true
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/anthropic-claude-3-5-sonnet-1f386de959@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/anthropic-claude-3-5-sonnet-1f386de959@1.
+      estimate: true

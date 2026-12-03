@@ -1,0 +1,237 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5695329904671781549'
+  name: bedrock-meta-llama3-8b-instruct-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: meta.llama3-8b-instruct-v1:0
+  price:
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-8b-instruct.md
+      note: Reference tariff from bedrock/meta-llama3-8b-instruct-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-8b-instruct.md
+      note: Reference tariff from bedrock/meta-llama3-8b-instruct-v1-0@1.
+      estimate: true
+rules:
+  bedrock-ap-south-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "ap-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.72000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-south-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-ca-central-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "ca-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.69000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.35000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ca-central-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-eu-west-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-eu-west-2-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "eu-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.78000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-2/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.39000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-2/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-sa-east-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "sa-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.01000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/sa-east-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-us-east-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "us-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-us-gov-east-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-us-gov-west-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+  bedrock-us-west-1-meta-llama3-8b-instruct-v1-0:
+    when: response.region == "us-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/meta.llama3-8b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-1/meta.llama3-8b-instruct-v1:0
+          estimate: true

@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5190385550745153872'
+  name: fal-ai-fal-ai-imagen4-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/imagen4/preview
+  price:
+    output_images:
+      amount: '0.0398'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from fal-ai/fal-ai-imagen4-preview@1.
+      estimate: true

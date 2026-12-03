@@ -1,0 +1,25 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16559840283057897243'
+  name: openai-gpt-transcribe
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-transcribe
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000075'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-transcribe@1.
+      estimate: true

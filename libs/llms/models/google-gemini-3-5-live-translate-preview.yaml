@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6118166683741375575'
+  name: google-gemini-3-5-live-translate-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-3.5-live-translate-preview
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    audio_generation: {}
+  price:
+    input_audio_tokens:
+      amount: '3.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-5-live-translate-preview@1.
+      estimate: true
+    input_duration_ms:
+      amount: '0.0000875'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-5-live-translate-preview@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '21.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-5-live-translate-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '21.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-5-live-translate-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-5-live-translate-preview@1.
+      estimate: true

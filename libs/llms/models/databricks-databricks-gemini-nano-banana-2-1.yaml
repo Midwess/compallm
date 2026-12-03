@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15261594545823669723'
+  name: databricks-databricks-gemini-nano-banana-2-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-nano-banana-2-1
+  price:
+    output_tokens:
+      amount: '133.929000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-nano-banana-2-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '26.786000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-nano-banana-2-1@1.
+      estimate: true

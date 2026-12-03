@@ -1,0 +1,803 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16231046697424766928'
+  name: mistralai-magistral-small-2509
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: mistralai/magistral-small-2509
+  limits:
+    context: 128000
+    input: 128000
+    output: 40000
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  price:
+    output_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+      estimate: true
+rules:
+  bedrock-mantle-ap-northeast-1-mistral-magistral-small-2509:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.82000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.61000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-northeast-1-mistral-magistral-small-2509-0493af5ae2:
+    when: response.region == "ap-northeast-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.91000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-northeast-1-mistral-magistral-small-2509-69332c55ba:
+    when: response.region == "ap-northeast-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.18000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.07000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-south-1-mistral-magistral-small-2509:
+    when: response.region == "ap-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.76000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.59000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-south-1-mistral-magistral-small-2509-3382ff0bc5:
+    when: response.region == "ap-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.08000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-south-1-mistral-magistral-small-2509-83f81fe35c:
+    when: response.region == "ap-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-southeast-2-mistral-magistral-small-2509:
+    when: response.region == "ap-southeast-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.545000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.515000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-southeast-2-mistral-magistral-small-2509-91b0036a95:
+    when: response.region == "ap-southeast-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.7725000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.2575000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-southeast-2-mistral-magistral-small-2509-bcbd72d43b:
+    when: response.region == "ap-southeast-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '2.70375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.90125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-southeast-3-mistral-magistral-small-2509:
+    when: response.region == "ap-southeast-3"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-southeast-3-mistral-magistral-small-2509-5d9501c227:
+    when: response.region == "ap-southeast-3" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-ap-southeast-3-mistral-magistral-small-2509-7f6fa1b936:
+    when: response.region == "ap-southeast-3" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-central-1-mistral-magistral-small-2509:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-central-1-mistral-magistral-small-2509-62ddc57854:
+    when: response.region == "eu-central-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-central-1-mistral-magistral-small-2509-f3ffb0d402:
+    when: response.region == "eu-central-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-north-1-mistral-magistral-small-2509:
+    when: response.region == "eu-north-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-north-1-mistral-magistral-small-2509-2b49481a5f:
+    when: response.region == "eu-north-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-north-1-mistral-magistral-small-2509-d85ac60ac1:
+    when: response.region == "eu-north-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-south-1-mistral-magistral-small-2509:
+    when: response.region == "eu-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.76000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.59000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-south-1-mistral-magistral-small-2509-15e7e7f1b8:
+    when: response.region == "eu-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-south-1-mistral-magistral-small-2509-b12c0b9815:
+    when: response.region == "eu-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.08000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-west-1-mistral-magistral-small-2509:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.76000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.59000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-west-1-mistral-magistral-small-2509-0b22c707fe:
+    when: response.region == "eu-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.08000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.03000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-west-1-mistral-magistral-small-2509-768e48af8e:
+    when: response.region == "eu-west-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-west-2-mistral-magistral-small-2509:
+    when: response.region == "eu-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.78000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-west-2-mistral-magistral-small-2509-505c96c395:
+    when: response.region == "eu-west-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.17000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.39000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-eu-west-2-mistral-magistral-small-2509-ecaf84dc53:
+    when: response.region == "eu-west-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '4.08000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-sa-east-1-mistral-magistral-small-2509:
+    when: response.region == "sa-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '1.82000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.61000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-sa-east-1-mistral-magistral-small-2509-03e3abef2a:
+    when: response.region == "sa-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '0.91000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/mistral.magistral-small-2509
+          estimate: true
+  bedrock-mantle-sa-east-1-mistral-magistral-small-2509-3f2cc48f64:
+    when: response.region == "sa-east-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '3.18000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/mistral.magistral-small-2509
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.07000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/mistral.magistral-small-2509
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '0.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '0.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+          estimate: true
+  input-cost-per-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '2.63000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/mistral-magistral-small-2509@1.
+          estimate: true

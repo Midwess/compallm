@@ -1,33 +1,19 @@
 #![allow(elided_lifetimes_in_paths)]
-mod m20261121_000051_capability_columns;
-mod m20261121_000052_capability_pricing;
-mod m20261122_000053_personal_model_templates;
-mod m20261122_000054_catalog_search;
 
 use sea_orm_migration::prelude::*;
-mod m20261120_000048_catalog_types;
-mod m20261120_000049_catalog_research;
-mod m20261121_000050_shared_provider_values;
+mod m20261203_000001_provider_model_catalog;
 
 mod m20261104_000001_create_users;
 mod m20261104_000002_create_organizations;
 mod m20261104_000003_create_organization_members;
 mod m20261104_000004_create_api_keys;
 mod m20261104_000005_create_user_sessions;
-mod m20261104_000006_create_providers;
-mod m20261104_000007_create_models;
-mod m20261104_000008_create_provider_models;
-mod m20261104_000009_create_model_router;
 mod m20261104_000010_create_model_usage;
 mod m20261104_000011_create_model_usage_limit;
 mod m20261104_000012_create_provider_token_usage;
 mod m20261104_000013_create_provider_image_usage;
 mod m20261104_000014_create_provider_audio_usage;
 mod m20261104_000015_create_provider_video_usage;
-
-mod m20261106_000016_create_provider_templates;
-mod m20261106_000017_create_provider_model_templates;
-mod m20261106_000018_seed_provider_templates;
 
 mod m20261107_000019_create_organization_roles;
 
@@ -79,9 +65,6 @@ mod m20261117_000044_session_metadata;
 mod m20261117_000045_drop_session_location;
 
 mod m20261117_000046_session_lifetime;
-mod m20261117_000047_provider_catalog;
-
-mod m20261124_000055_catalog_relational;
 
 pub struct Migrator;
 
@@ -94,19 +77,13 @@ impl MigratorTrait for Migrator {
             Box::new(m20261104_000003_create_organization_members::Migration),
             Box::new(m20261104_000004_create_api_keys::Migration),
             Box::new(m20261104_000005_create_user_sessions::Migration),
-            Box::new(m20261104_000006_create_providers::Migration),
-            Box::new(m20261104_000007_create_models::Migration),
-            Box::new(m20261104_000008_create_provider_models::Migration),
-            Box::new(m20261104_000009_create_model_router::Migration),
+            Box::new(m20261203_000001_provider_model_catalog::Migration),
             Box::new(m20261104_000010_create_model_usage::Migration),
             Box::new(m20261104_000011_create_model_usage_limit::Migration),
             Box::new(m20261104_000012_create_provider_token_usage::Migration),
             Box::new(m20261104_000013_create_provider_image_usage::Migration),
             Box::new(m20261104_000014_create_provider_audio_usage::Migration),
             Box::new(m20261104_000015_create_provider_video_usage::Migration),
-            Box::new(m20261106_000016_create_provider_templates::Migration),
-            Box::new(m20261106_000017_create_provider_model_templates::Migration),
-            Box::new(m20261106_000018_seed_provider_templates::Migration),
             Box::new(m20261107_000019_create_organization_roles::Migration),
             Box::new(m20261107_000020_create_organization_groups::Migration),
             Box::new(m20261107_000021_create_organization_member_roles::Migration),
@@ -136,15 +113,6 @@ impl MigratorTrait for Migrator {
             Box::new(m20261117_000044_session_metadata::Migration),
             Box::new(m20261117_000045_drop_session_location::Migration),
             Box::new(m20261117_000046_session_lifetime::Migration),
-            Box::new(m20261117_000047_provider_catalog::Migration),
-            Box::new(m20261120_000048_catalog_types::Migration),
-            Box::new(m20261120_000049_catalog_research::Migration),
-            Box::new(m20261121_000050_shared_provider_values::Migration),
-            Box::new(m20261121_000051_capability_columns::Migration),
-            Box::new(m20261121_000052_capability_pricing::Migration),
-            Box::new(m20261122_000053_personal_model_templates::Migration),
-            Box::new(m20261122_000054_catalog_search::Migration),
-            Box::new(m20261124_000055_catalog_relational::Migration),
             // inject-above (do not remove this comment)
         ]
     }

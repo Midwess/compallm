@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10186645369063772110'
+  name: fal-ai-fal-ai-hunyuan-video-v1-5-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/hunyuan-video-v1.5/image-to-video
+  price:
+    output_duration_ms:
+      amount: '0.075'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/hunyuan-video-v1.5/image-to-video
+      note: Reference tariff from fal-ai/fal-ai-hunyuan-video-v1-5-image-to-video@1.
+      estimate: true

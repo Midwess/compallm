@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2266346347570093813'
+  name: fal-ai-speridlabs-iris-z-small
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: speridlabs/iris-z/small
+  price:
+    output_images:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://fal.ai/models/speridlabs/iris-z/small
+      note: Reference tariff from fal-ai/speridlabs-iris-z-small@1.

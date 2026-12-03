@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '108502962996200571'
+  name: qwen-qwen3-235b-a22b-thinking-2507
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: qwen/qwen3-235b-a22b-thinking-2507
+  price:
+    cache_read_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+    output_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+    uncached_input_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.

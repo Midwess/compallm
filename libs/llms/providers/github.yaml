@@ -1,0 +1,4232 @@
+# GitHub Copilot (`github_copilot`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: github_copilot
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7705751371613293547'
+  name: github
+  namespace: github
+  revision: '1'
+set:
+  config_url: unknown
+  authentication:
+    type: adapter
+    name: github_copilot
+  models:
+    claude-fable-5: github/claude-fable-5@1
+    claude-fable-5-1: github/claude-fable-5-1@1
+    claude-fable-5-2: github/claude-fable-5-2@1
+    claude-haiku-4-5: github/claude-haiku-4-5@1
+    claude-haiku-5-5: github/claude-haiku-5-5@1
+    claude-opus-5-5: github/claude-opus-5-5@1
+    claude-sonnet-5: github/claude-sonnet-5@1
+    claude-sonnet-5-5: github/claude-sonnet-5-5@1
+    gemini-3-8-flash: github/gemini-3-8-flash@1
+    gemini-4-argon: github/gemini-4-argon@1
+    gemini-4-carbon: github/gemini-4-carbon@1
+    gemini-4-hydrogen: github/gemini-4-hydrogen@1
+    gemini-4-neon: github/gemini-4-neon@1
+    gpt-3-5-turbo: github/gpt-3-5-turbo@1
+    gpt-3-5-turbo-0613: github/gpt-3-5-turbo-0613@1
+    gpt-4: github/gpt-4@1
+    gpt-4-0613: github/gpt-4-0613@1
+    gpt-4-o-preview: github/gpt-4-o-preview@1
+    gpt-4o: github/gpt-4o@1
+    gpt-4o-2024-05-13: github/gpt-4o-2024-05-13@1
+    gpt-4o-2024-08-06: github/gpt-4o-2024-08-06@1
+    gpt-4o-2024-11-20: github/gpt-4o-2024-11-20@1
+    gpt-4o-mini: github/gpt-4o-mini@1
+    gpt-4o-mini-2024-07-18: github/gpt-4o-mini-2024-07-18@1
+    gpt-5-3-codex: github/gpt-5-3-codex@1
+    gpt-5-4-nano: github/gpt-5-4-nano@1
+    gpt-5-6-luna: github/gpt-5-6-luna@1
+    gpt-5-6-sol: github/gpt-5-6-sol@1
+    gpt-6-1-sol: github/gpt-6-1-sol@1
+    gpt-6-1-terra: github/gpt-6-1-terra@1
+    gpt-6-2-astra: github/gpt-6-2-astra@1
+    gpt-6-2-sol: github/gpt-6-2-sol@1
+    gpt-6-astra: github/gpt-6-astra@1
+    gpt-6-luna: github/gpt-6-luna@1
+    gpt-6-sol: github/gpt-6-sol@1
+    grok-4-6: github/grok-4-6@1
+    grok-4-7: github/grok-4-7@1
+    kimi-k3: github/kimi-k3@1
+    mai-code-1-1-flash: github/mai-code-1-1-flash@1
+    mai-code-2: github/mai-code-2@1
+    mai-code-2-flash: github/mai-code-2-flash@1
+    text-embedding-3-small: github/text-embedding-3-small@1
+    text-embedding-3-small-inference: github/text-embedding-3-small-inference@1
+    text-embedding-ada-002: github/text-embedding-ada-002@1
+---
+# Registry: github_copilot/claude-fable-5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Upstream deprecation: 2026-12-14
+# Upstream successor: github_copilot/claude-fable-5.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2651673336044144384'
+  name: claude-fable-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: github/github@1
+  model: claude-fable-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 936000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-fable-5.1
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7936582846373413438'
+  name: claude-fable-5-1
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-1@1
+set:
+  provider: github/github@1
+  model: claude-fable-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 936000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-fable-5.2
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1978126286467265327'
+  name: claude-fable-5-2
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-2@1
+set:
+  provider: github/github@1
+  model: claude-fable-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-haiku-4.5
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-12-14
+# Upstream successor: github_copilot/claude-haiku-5.5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11159175704487194278'
+  name: claude-haiku-4-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: github/github@1
+  model: claude-haiku-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output: {}
+  limits:
+    input: 128000
+    output: 16000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-haiku-5.5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15705548615193110351'
+  name: claude-haiku-5-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: github/github@1
+  model: claude-haiku-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: false
+      defaultEffort: medium
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 936000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-100k-tokens:
+    when: usage.input_tokens > 100000
+    priority: 200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-opus-4.8
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Upstream deprecation: 2026-11-16
+# Upstream successor: github_copilot/claude-opus-5.5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13763398993540853495'
+  name: claude-opus-4-8
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: github/github@1
+  model: claude-opus-4.8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-opus-4.8-fast
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Upstream deprecation: 2026-11-30
+# Upstream successor: github_copilot/claude-opus-5.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15405373399027277841'
+  name: claude-opus-4-8-fast
+  namespace: github
+  revision: '1'
+use: base-models/github-claude-opus-4-8-fast@1
+set:
+  provider: github/github@1
+  model: claude-opus-4.8-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/github-claude-opus-4-8-fast@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-opus-5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Upstream deprecation: 2026-11-16
+# Upstream successor: github_copilot/claude-opus-5.5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9597949525995126557'
+  name: claude-opus-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: github/github@1
+  model: claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 936000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-opus-5.5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4963194438365483154'
+  name: claude-opus-5-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: github/github@1
+  model: claude-opus-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      defaultEffort: medium
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-sonnet-4.6
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Upstream deprecation: 2026-09-01
+# Upstream successor: github_copilot/claude-sonnet-5.5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2229668980328792429'
+  name: claude-sonnet-4-6
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: github/github@1
+  model: claude-sonnet-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsLegacyThinking: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-sonnet-5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10087298709143310310'
+  name: claude-sonnet-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: github/github@1
+  model: claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 936000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/claude-sonnet-5.5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/messages
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17934740097607729733'
+  name: claude-sonnet-5-5
+  namespace: github
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: github/github@1
+  model: claude-sonnet-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsBetweenToolsThinking: true
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    pdf: {}
+    search: {}
+  limits:
+    context: 1000000
+    input: 936000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gemini-3.7-flash
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-10-19
+# Upstream successor: github_copilot/gemini-3.8-flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8460709655642840466'
+  name: gemini-3-7-flash
+  namespace: github
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: github/github@1
+  model: gemini-3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gemini-3.8-flash
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-12-14
+# Upstream successor: github_copilot/gemini-4-hydrogen
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17190643045190095308'
+  name: gemini-3-8-flash
+  namespace: github
+  revision: '1'
+use: base-models/google-gemini-3-8-flash@1
+set:
+  provider: github/github@1
+  model: gemini-3.8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output: {}
+  limits:
+    input: 983040
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gemini-4-argon
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-12-14
+# Upstream successor: github_copilot/gemini-4-carbon
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9968841539410588732'
+  name: gemini-4-argon
+  namespace: github
+  revision: '1'
+use: base-models/google-gemini-4-argon@1
+set:
+  provider: github/github@1
+  model: gemini-4-argon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output: {}
+  limits:
+    input: 983040
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-argon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gemini-4-carbon
+# Provider source: https://github.blog/changelog/2026-11-09-gemini-4-carbon-in-github-copilot
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12202009290995135929'
+  name: gemini-4-carbon
+  namespace: github
+  revision: '1'
+use: base-models/google-gemini-4-carbon@1
+set:
+  provider: github/github@1
+  model: gemini-4-carbon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 200000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-carbon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gemini-4-hydrogen
+# Provider source: https://github.blog/changelog/2026-11-13-gemini-4-hydrogen-in-github-copilot
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5711368816903331408'
+  name: gemini-4-hydrogen
+  namespace: github
+  revision: '1'
+use: base-models/google-gemini-4-hydrogen@1
+set:
+  provider: github/github@1
+  model: gemini-4-hydrogen
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 200000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-hydrogen@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gemini-4-neon
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15070127876258233066'
+  name: gemini-4-neon
+  namespace: github
+  revision: '1'
+use: base-models/google-gemini-4-neon@1
+set:
+  provider: github/github@1
+  model: gemini-4-neon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 200000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-neon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-3.5-turbo
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5068127486404191906'
+  name: gpt-3-5-turbo
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-3-5-turbo@1
+set:
+  provider: github/github@1
+  model: gpt-3.5-turbo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 16384
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-3.5-turbo.
+    output_tokens:
+      amount: '1.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-3.5-turbo.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-3-5-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-3.5-turbo-0613
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4703277822181877870'
+  name: gpt-3-5-turbo-0613
+  namespace: github
+  revision: '1'
+use: base-models/github-gpt-3-5-turbo-0613@1
+set:
+  provider: github/github@1
+  model: gpt-3.5-turbo-0613
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 16384
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-3.5-turbo-0613.
+    output_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-3.5-turbo-0613.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/github-gpt-3-5-turbo-0613@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13776382099199643358'
+  name: gpt-4
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4@1
+set:
+  provider: github/github@1
+  model: gpt-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '30'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-4.
+    output_tokens:
+      amount: '60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-4.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4-0613
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8301991534758198915'
+  name: gpt-4-0613
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4-0613@1
+set:
+  provider: github/github@1
+  model: gpt-4-0613
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '30'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4-0613.
+    output_tokens:
+      amount: '60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4-0613.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4-0613@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4.1
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/model-deprecation-history.yml
+# Upstream deprecation: 2026-06-01
+# Upstream successor: github_copilot/gpt-6.2-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2416959800362281432'
+  name: gpt-4-1
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4-1@1
+set:
+  provider: github/github@1
+  model: gpt-4.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4.1.
+    output_tokens:
+      amount: '8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4.1.
+    cache_read_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4.1.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4.1-2025-04-14
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/model-deprecation-history.yml
+# Upstream deprecation: 2026-06-01
+# Upstream successor: github_copilot/gpt-6.2-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10868581677038632314'
+  name: gpt-4-1-2025-04-14
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4-1-2025-04-14@1
+set:
+  provider: github/github@1
+  model: gpt-4.1-2025-04-14
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  request:
+    parameters:
+      chat:
+        frequency_penalty:
+          type: number
+          min: 0.0
+          max: 2.0
+          step: 0.01
+        logit_bias:
+          type: json
+        logprobs:
+          type: boolean
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 16384.0
+        metadata:
+          type: json
+        'n':
+          type: number
+          min: 1.0
+          max: 10.0
+          step: 1.0
+        presence_penalty:
+          type: number
+          min: 0.0
+          max: 2.0
+          step: 0.01
+        seed:
+          type: number
+          min: 0.0
+          max: 100.0
+        stop:
+          type: array
+          items:
+            type: text
+            min: 1
+            max: 4
+        stream:
+          type: boolean
+        temperature:
+          type: number
+          min: 0.0
+          max: 2.0
+          step: 0.01
+        top_logprobs:
+          type: number
+          min: 0.0
+          max: 5.0
+          step: 1.0
+        top_p:
+          type: number
+          min: 0.0
+          max: 1.0
+          step: 0.01
+  price:
+    cache_read_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4.1-2025-04-14.
+    output_tokens:
+      amount: '8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4.1-2025-04-14.
+    uncached_input_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4.1-2025-04-14.
+  limits:
+    input: 128000
+    output: 16384
+fallback:
+  price:
+  - use: base-models/openai-gpt-4-1-2025-04-14@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4-o-preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6813543626254660632'
+  name: gpt-4-o-preview
+  namespace: github
+  revision: '1'
+use: base-models/github-gpt-4-o-preview@1
+set:
+  provider: github/github@1
+  model: gpt-4-o-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    cache_read_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/github-gpt-4-o-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4o
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4262256688619443097'
+  name: gpt-4o
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4o@1
+set:
+  provider: github/github@1
+  model: gpt-4o
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    cache_read_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4o-2024-05-13
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1916829019521431544'
+  name: gpt-4o-2024-05-13
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4o-2024-05-13@1
+set:
+  provider: github/github@1
+  model: gpt-4o-2024-05-13
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-05-13.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-05-13.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o-2024-05-13@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4o-2024-08-06
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6171856581556981043'
+  name: gpt-4o-2024-08-06
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4o-2024-08-06@1
+set:
+  provider: github/github@1
+  model: gpt-4o-2024-08-06
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-08-06.
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-08-06.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-08-06.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o-2024-08-06@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4o-2024-11-20
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '572900598907183025'
+  name: gpt-4o-2024-11-20
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4o-2024-11-20@1
+set:
+  provider: github/github@1
+  model: gpt-4o-2024-11-20
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-11-20.
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-11-20.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-2024-11-20.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o-2024-11-20@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4o-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14084695230550877409'
+  name: gpt-4o-mini
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4o-mini@1
+set:
+  provider: github/github@1
+  model: gpt-4o-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+    output_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+    cache_read_tokens:
+      amount: '0.075'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-4o-mini-2024-07-18
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14521532159214223735'
+  name: gpt-4o-mini-2024-07-18
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-4o-mini-2024-07-18@1
+set:
+  provider: github/github@1
+  model: gpt-4o-mini-2024-07-18
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 64000
+    output: 4096
+  price:
+    cache_read_tokens:
+      amount: '0.075'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-mini-2024-07-18.
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-mini-2024-07-18.
+    output_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for gpt-4o-mini-2024-07-18.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-4o-mini-2024-07-18@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.3-codex
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1650885413262319908'
+  name: gpt-5-3-codex
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex@1
+set:
+  provider: github/github@1
+  model: gpt-5.3-codex
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.175000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.4
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses
+# Upstream deprecation: 2026-10-19
+# Upstream successor: github_copilot/gpt-6.2-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11206687801163523825'
+  name: gpt-5-4
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-4@1
+set:
+  provider: github/github@1
+  model: gpt-5.4
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '22.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.4-mini
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+# Upstream deprecation: 2026-10-19
+# Upstream successor: github_copilot/gpt-6-luna
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5041484685203026709'
+  name: gpt-5-4-mini
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-4-mini@1
+set:
+  provider: github/github@1
+  model: gpt-5.4-mini
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.4-nano
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18398444968958414748'
+  name: gpt-5-4-nano
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: github/github@1
+  model: gpt-5.4-nano
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+# Upstream deprecation: 2026-10-19
+# Upstream successor: github_copilot/gpt-6.2-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4746775019254687428'
+  name: gpt-5-5
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: github/github@1
+  model: gpt-5.5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '45.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.6-luna
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3960238276070145575'
+  name: gpt-5-6-luna
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: github/github@1
+  model: gpt-5.6-luna
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.6-sol
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5467703197745962705'
+  name: gpt-5-6-sol
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: github/github@1
+  model: gpt-5.6-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5.6-terra
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+# Upstream deprecation: 2026-11-16
+# Upstream successor: github_copilot/gpt-6.1-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '344050071778354727'
+  name: gpt-5-6-terra
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: github/github@1
+  model: gpt-5.6-terra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '18.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-5-mini
+# Provider source: https://github.blog/changelog/2026-10-19-github-copilot-models-deprecated-on-october-19-2026
+# Upstream deprecation: 2026-10-19
+# Upstream successor: github_copilot/gpt-6-luna
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11884956173147325100'
+  name: gpt-5-mini
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-5-mini@1
+set:
+  provider: github/github@1
+  model: gpt-5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    reasoning: {}
+  limits:
+    input: 128000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6.1-sol
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10275246529058968392'
+  name: gpt-6-1-sol
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: github/github@1
+  model: gpt-6.1-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6.1-terra
+# Provider source: https://github.blog/changelog/2026-10-26-gpt-6-1-terra-in-github-copilot
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7347458420680195344'
+  name: gpt-6-1-terra
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-1-terra@1
+set:
+  provider: github/github@1
+  model: gpt-6.1-terra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6.2-astra
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16425563490336225881'
+  name: gpt-6-2-astra
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-2-astra@1
+set:
+  provider: github/github@1
+  model: gpt-6.2-astra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6.2-sol
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2128632728267626524'
+  name: gpt-6-2-sol
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-2-sol@1
+set:
+  provider: github/github@1
+  model: gpt-6.2-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6-astra
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2294268128529684990'
+  name: gpt-6-astra
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: github/github@1
+  model: gpt-6-astra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '75.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6-luna
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17162175966290886733'
+  name: gpt-6-luna
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: github/github@1
+  model: gpt-6-luna
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 872000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.02000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.75000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/gpt-6-sol
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1997416240647717432'
+  name: gpt-6-sol
+  namespace: github
+  revision: '1'
+use: base-models/openai-gpt-6-sol@1
+set:
+  provider: github/github@1
+  model: gpt-6-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 872000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/grok-4.5
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-10-19
+# Upstream successor: github_copilot/grok-4.7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14415004453104713409'
+  name: grok-4-5
+  namespace: github
+  revision: '1'
+use: base-models/xai-grok-4-5@1
+set:
+  provider: github/github@1
+  model: grok-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-5@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/grok-4.6
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-12-14
+# Upstream successor: github_copilot/grok-4.7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11706374522779599428'
+  name: grok-4-6
+  namespace: github
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: github/github@1
+  model: grok-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/grok-4.7
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '498834215723885086'
+  name: grok-4-7
+  namespace: github
+  revision: '1'
+use: base-models/xai-grok-4-7@1
+set:
+  provider: github/github@1
+  model: grok-4.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-7@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/kimi-k3
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-12-14
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '769516103013357269'
+  name: kimi-k3
+  namespace: github
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: github/github@1
+  model: kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    video: {}
+    reasoning: {}
+  limits:
+    context: 1048576
+    input: 917504
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/mai-code-1.1-flash
+# Provider source: https://raw.githubusercontent.com/github/docs/main/data/tables/copilot/models-and-pricing.yml
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7106006448763073031'
+  name: mai-code-1-1-flash
+  namespace: github
+  revision: '1'
+use: base-models/microsoft-mai-code-1-1-flash@1
+set:
+  provider: github/github@1
+  model: mai-code-1.1-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/microsoft-mai-code-1-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/mai-code-2
+# Provider source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3950930551036843856'
+  name: mai-code-2
+  namespace: github
+  revision: '1'
+use: base-models/microsoft-mai-code-2@1
+set:
+  provider: github/github@1
+  model: mai-code-2
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/microsoft-mai-code-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/mai-code-2-flash
+# Provider source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17853332988352454681'
+  name: mai-code-2-flash
+  namespace: github
+  revision: '1'
+use: base-models/microsoft-mai-code-2-flash@1
+set:
+  provider: github/github@1
+  model: mai-code-2-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.005000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/microsoft-mai-code-2-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: github_copilot/text-embedding-3-small
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10181590343601728987'
+  name: text-embedding-3-small
+  namespace: github
+  revision: '1'
+use: base-models/text-embedding-3-small@1
+set:
+  provider: github/github@1
+  model: text-embedding-3-small
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8191
+  price:
+    input_tokens:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for text-embedding-3-small.
+fallback:
+  price:
+  - use: base-models/text-embedding-3-small@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: github_copilot/text-embedding-3-small-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '395989381320047070'
+  name: text-embedding-3-small-inference
+  namespace: github
+  revision: '1'
+use: base-models/text-embedding-3-small@1
+set:
+  price:
+    input_tokens:
+      amount: '0.02'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: OpenAI API Standard reference rate for text-embedding-3-small.
+  provider: github/github@1
+  model: text-embedding-3-small-inference
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8191
+fallback:
+  price:
+  - use: base-models/text-embedding-3-small@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: github_copilot/text-embedding-ada-002
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13995523474691094666'
+  name: text-embedding-ada-002
+  namespace: github
+  revision: '1'
+use: base-models/openai-text-embedding-ada-002@1
+set:
+  provider: github/github@1
+  model: text-embedding-ada-002
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8191
+  price:
+    input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using openai published rate in the catalog for text-embedding-ada-002.
+fallback:
+  price:
+  - use: base-models/openai-text-embedding-ada-002@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

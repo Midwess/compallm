@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11452368983381272946'
+  name: fal-ai-blackforestlabs-flux-3-klein-edit-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: blackforestlabs/flux-3/klein/edit-image
+  price:
+    output_images:
+      amount: '0.009'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image
+      note: Reference tariff from fal-ai/blackforestlabs-flux-3-klein-edit-image@1.
+      estimate: true
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.009'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-klein-edit-image@1.
+          estimate: true
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-klein-edit-image@1.
+          estimate: true
+  output-cost-per-image-4k:
+    when: request.image.resolution == "4K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.036'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-klein-edit-image@1.
+          estimate: true

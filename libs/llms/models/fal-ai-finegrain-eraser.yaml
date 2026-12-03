@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13047439669096143996'
+  name: fal-ai-finegrain-eraser
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/finegrain-eraser
+  price:
+    output_images:
+      amount: '0.27'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/finegrain-eraser
+      note: Reference tariff from fal-ai/fal-ai-finegrain-eraser@1.
+      estimate: true

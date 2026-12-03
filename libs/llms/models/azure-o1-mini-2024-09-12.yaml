@@ -1,0 +1,172 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16730828751222202414'
+  name: azure-o1-mini-2024-09-12
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: o1-mini-2024-09-12
+  price:
+    cache_read_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/o1-mini-2024-09-12@1.
+      estimate: true
+    output_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/o1-mini-2024-09-12@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/o1-mini-2024-09-12@1.
+      estimate: true
+rules:
+  azure-eu-o1-mini-2024-09-12:
+    when: response.inference_geography == "eu"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.605000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/o1-mini-2024-09-12
+          estimate: true
+        output_tokens:
+          amount: '4.84000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/o1-mini-2024-09-12
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.21000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/o1-mini-2024-09-12
+          estimate: true
+  azure-eu-o1-mini-2024-09-12-83cc00e3cd:
+    when: response.inference_geography == "eu" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '2.42000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/o1-mini-2024-09-12
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.605000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/o1-mini-2024-09-12
+          estimate: true
+  azure-us-o1-mini-2024-09-12:
+    when: response.inference_geography == "us"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.605000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/o1-mini-2024-09-12
+          estimate: true
+        output_tokens:
+          amount: '4.84000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/o1-mini-2024-09-12
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.21000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/o1-mini-2024-09-12
+          estimate: true
+  azure-us-o1-mini-2024-09-12-7fbf43aea9:
+    when: response.inference_geography == "us" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '2.42000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/o1-mini-2024-09-12
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.605000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/o1-mini-2024-09-12
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '2.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/o1-mini-2024-09-12@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.55000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/o1-mini-2024-09-12@1.
+          estimate: true

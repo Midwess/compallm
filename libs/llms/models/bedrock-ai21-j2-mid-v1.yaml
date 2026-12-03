@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13610846994656250328'
+  name: bedrock-ai21-j2-mid-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: ai21.j2-mid-v1
+  price:
+    output_tokens:
+      amount: '12.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/ai21-j2-mid-v1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '12.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/ai21-j2-mid-v1@1.
+      estimate: true

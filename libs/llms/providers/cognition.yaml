@@ -1,0 +1,186 @@
+# Cognition (`cognition`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: cognition
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13408801188358556513'
+  name: cognition
+  namespace: cognition
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.cognition.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    swe-1-6: cognition/swe-1-6@1
+    swe-1-7: cognition/swe-1-7@1
+    swe-1-7-lightning: cognition/swe-1-7-lightning@1
+---
+# Registry: cognition/swe-1.6
+# Provider source: https://docs.devin.ai/windsurf/plugins/cascade/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1792819094980121833'
+  name: swe-1-6
+  namespace: cognition
+  revision: '1'
+use: base-models/cognition-swe-1-6@1
+set:
+  provider: cognition/cognition@1
+  model: swe-1.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/cognition-swe-1-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cognition/swe-1.7
+# Provider source: https://docs.devin.ai/desktop/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11894127651936239006'
+  name: swe-1-7
+  namespace: cognition
+  revision: '1'
+use: base-models/cognition-swe-1-7@1
+set:
+  provider: cognition/cognition@1
+  model: swe-1.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/cognition-swe-1-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cognition/swe-1.7-lightning
+# Provider source: https://docs.devin.ai/desktop/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11775838664033818523'
+  name: swe-1-7-lightning
+  namespace: cognition
+  revision: '1'
+use: base-models/cognition-swe-1-7-lightning@1
+set:
+  provider: cognition/cognition@1
+  model: swe-1.7-lightning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/cognition-swe-1-7-lightning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

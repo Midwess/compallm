@@ -1,0 +1,76 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11126447931015050650'
+  name: google-gemini-live-2-5-flash-preview-native-audio-09-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-live-2.5-flash-preview-native-audio-09-2025
+  limits:
+    input: 1048576
+    output: 65535
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    pdf: {}
+    audio: {}
+    video: {}
+    audio_generation: {}
+    search:
+      webFetch: true
+    tool_call:
+      parallelCalls: true
+    forced_tool_choice: {}
+    structured_output:
+      jsonSchema: true
+  price:
+    input_audio_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-live-2-5-flash-preview-native-audio-09-2025@1.
+      estimate: true
+    input_image_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-live-2-5-flash-preview-native-audio-09-2025@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-live-2-5-flash-preview-native-audio-09-2025@1.
+      estimate: true
+    output_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-live-2-5-flash-preview-native-audio-09-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-live-2-5-flash-preview-native-audio-09-2025@1.
+      estimate: true

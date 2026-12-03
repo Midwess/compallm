@@ -1,0 +1,158 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '154743818634280453'
+  name: openai-gpt-5-4-pro-2026-03-05
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-5.4-pro-2026-03-05
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    pdf: {}
+    search: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    forced_tool_choice: {}
+    prompt_caching: {}
+  price:
+    output_tokens:
+      amount: '180.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '30.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        output_tokens:
+          amount: '270.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '60.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+  input-cost-per-token-above-272k-tokens-batches:
+    when: usage.input_tokens > 272000 && request.batch == true
+    priority: 10372
+    set:
+      price:
+        output_tokens:
+          amount: '135.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '30.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+  input-cost-per-token-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        output_tokens:
+          amount: '135.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '30.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '90.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '90.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-5-4-pro-2026-03-05@1.
+          estimate: true

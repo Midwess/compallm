@@ -1,0 +1,441 @@
+# Featherless AI (`featherless_ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: featherless_ai
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13255714507732493281'
+  name: featherless
+  namespace: featherless
+  revision: '1'
+set:
+  config_url: https://api.featherless.ai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.featherless.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    all-hands-openhands-lm-32b-v0-1: featherless/all-hands-openhands-lm-32b-v0-1@1
+    deepseek-ai-deepseek-v3-0324: featherless/deepseek-ai-deepseek-v3-0324@1
+    featherless-ai-qwerky-72b: featherless/featherless-ai-qwerky-72b@1
+    mistralai-mistral-nemo-instruct-2407: featherless/mistralai-mistral-nemo-instruct-2407@1
+    mistralai-mistral-small-24b-instruct-2501: featherless/mistralai-mistral-small-24b-instruct-2501@1
+    prodeusunity-stellar-odyssey-12b-v0-0: featherless/prodeusunity-stellar-odyssey-12b-v0-0@1
+    qwen-qwen2-5-72b-instruct: featherless/qwen-qwen2-5-72b-instruct@1
+    qwen-qwen2-5-coder-32b-instruct: featherless/qwen-qwen2-5-coder-32b-instruct@1
+---
+# Static model listing: all-hands/openhands-lm-32b-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6123707831997144108'
+  name: all-hands-openhands-lm-32b-v0-1
+  namespace: featherless
+  revision: '1'
+use: base-models/openhands-openhands-lm-32b-v0-1@1
+set:
+  price:
+    output_tokens:
+      amount: '4.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/OpenHands/openhands-lm-32b-v0.1
+      note: Featherless metered API reference rate for OpenHands/openhands-lm-32b-v0.1.
+    uncached_input_tokens:
+      amount: '2.72'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/OpenHands/openhands-lm-32b-v0.1
+      note: Featherless metered API reference rate for OpenHands/openhands-lm-32b-v0.1.
+  provider: featherless/featherless@1
+  model: all-hands/openhands-lm-32b-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/openhands-openhands-lm-32b-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-V3-0324
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8878998697033639470'
+  name: deepseek-ai-deepseek-v3-0324
+  namespace: featherless
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-0324@1
+set:
+  provider: featherless/featherless@1
+  model: deepseek-ai/DeepSeek-V3-0324
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev edenai published offer for deepseek-v3-0324.
+    output_tokens:
+      amount: '0.9'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev edenai published offer for deepseek-v3-0324.
+    cache_read_tokens:
+      amount: '0.135'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev edenai published offer for deepseek-v3-0324.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-0324@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: featherless_ai/featherless-ai/Qwerky-72B
+# Static model listing: featherless-ai/Qwerky-72B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17507671849200741680'
+  name: featherless-ai-qwerky-72b
+  namespace: featherless
+  revision: '1'
+use: base-models/featherless-ai-qwerky-72b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nano-gpt.com/models/text/featherless-ai/Qwerky-72B
+      note: NanoGPT published routed API reference rate for featherless-ai/Qwerky-72B. Historical offer. The reference endpoint is unavailable.
+    output_tokens:
+      amount: '0.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nano-gpt.com/models/text/featherless-ai/Qwerky-72B
+      note: NanoGPT published routed API reference rate for featherless-ai/Qwerky-72B. Historical offer. The reference endpoint is unavailable.
+    uncached_input_tokens:
+      amount: '0.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nano-gpt.com/models/text/featherless-ai/Qwerky-72B
+      note: NanoGPT published routed API reference rate for featherless-ai/Qwerky-72B. Historical offer. The reference endpoint is unavailable.
+  provider: featherless/featherless@1
+  model: featherless-ai/Qwerky-72B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 4096
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/featherless-ai-qwerky-72b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: mistralai/Mistral-Nemo-Instruct-2407
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4993047490018928686'
+  name: mistralai-mistral-nemo-instruct-2407
+  namespace: featherless
+  revision: '1'
+use: base-models/mistralai-mistral-nemo-instruct-2407-8acf28004e@1
+set:
+  provider: featherless/featherless@1
+  model: mistralai/Mistral-Nemo-Instruct-2407
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.029'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for mistralai/Mistral-Nemo-Instruct-2407.
+    output_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for mistralai/Mistral-Nemo-Instruct-2407.
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-nemo-instruct-2407-8acf28004e@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: mistralai/Mistral-Small-24B-Instruct-2501
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2012084095948069120'
+  name: mistralai-mistral-small-24b-instruct-2501
+  namespace: featherless
+  revision: '1'
+use: base-models/mistralai-mistral-small-24b-instruct-2501@1
+set:
+  provider: featherless/featherless@1
+  model: mistralai/Mistral-Small-24B-Instruct-2501
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-small-24b-instruct-2501.
+    output_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for mistralai/mistral-small-24b-instruct-2501.
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-24b-instruct-2501@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: ProdeusUnity/Stellar-Odyssey-12b-v0.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11414131904116784984'
+  name: prodeusunity-stellar-odyssey-12b-v0-0
+  namespace: featherless
+  revision: '1'
+use: base-models/prodeusunity-stellar-odyssey-12b-v0-0@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+    output_tokens:
+      amount: '0.99'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+    uncached_input_tokens:
+      amount: '0.87'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+  provider: featherless/featherless@1
+  model: ProdeusUnity/Stellar-Odyssey-12b-v0.0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/prodeusunity-stellar-odyssey-12b-v0-0@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen2.5-72B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14988230208224352503'
+  name: qwen-qwen2-5-72b-instruct
+  namespace: featherless
+  revision: '1'
+use: base-models/qwen-qwen2-5-72b-instruct@1
+set:
+  provider: featherless/featherless@1
+  model: Qwen/Qwen2.5-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.36'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen-2.5-72b-instruct.
+    output_tokens:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen-2.5-72b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-72b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen2.5-Coder-32B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12361398988716750853'
+  name: qwen-qwen2-5-coder-32b-instruct
+  namespace: featherless
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+set:
+  provider: featherless/featherless@1
+  model: Qwen/Qwen2.5-Coder-32B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.66'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen-2.5-coder-32b-instruct.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen-2.5-coder-32b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

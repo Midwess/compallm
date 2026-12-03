@@ -1,0 +1,48 @@
+# Strands Decider (`strands_decider`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: strands_decider
+# Provider setup fields: api_base
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '206672041965991287'
+  name: strands-decider
+  namespace: strands-decider
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    strands-decider-2b-hobson-v19: strands-decider/strands-decider-2b-hobson-v19@1
+---
+# Registry: strands_decider/strands-decider-2B-hobson-v19
+# Provider source: https://huggingface.co/StrandsAgents/strands-decider-2B-hobson-v19
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1310626890846071309'
+  name: strands-decider-2b-hobson-v19
+  namespace: strands-decider
+  revision: '1'
+set:
+  provider: strands-decider/strands-decider@1
+  model: strands-decider-2B-hobson-v19
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token

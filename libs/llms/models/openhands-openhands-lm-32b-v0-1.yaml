@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16350502468898976077'
+  namespace: base-models
+  name: openhands-openhands-lm-32b-v0-1
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: OpenHands/openhands-lm-32b-v0.1
+  price:
+    uncached_input_tokens:
+      amount: '2.72'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/OpenHands/openhands-lm-32b-v0.1
+      note: Featherless metered API reference rate for OpenHands/openhands-lm-32b-v0.1.
+    output_tokens:
+      amount: '4.8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/OpenHands/openhands-lm-32b-v0.1
+      note: Featherless metered API reference rate for OpenHands/openhands-lm-32b-v0.1.

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7337540884123738007'
+  name: openrouter-inception-mercury-decide-free
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: inception/mercury-decide:free
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/inception/mercury-decide:free
+      note: Reference tariff from openrouter/inception-mercury-decide-free@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/inception/mercury-decide:free
+      note: Reference tariff from openrouter/inception-mercury-decide-free@1.
+      estimate: true

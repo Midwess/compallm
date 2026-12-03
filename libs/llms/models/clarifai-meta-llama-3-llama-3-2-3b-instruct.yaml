@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12885161634632854206'
+  name: clarifai-meta-llama-3-llama-3-2-3b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: meta.Llama-3.Llama-3_2-3B-Instruct
+  price:
+    output_tokens:
+      amount: '0.33'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.2-3b-instruct.
+    uncached_input_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.2-3b-instruct.

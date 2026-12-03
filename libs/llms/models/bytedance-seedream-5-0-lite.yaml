@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13461575655247675052'
+  name: bytedance-seedream-5-0-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: bytedance/seedream-5.0-lite
+  price:
+    output_images:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/bytedance-seedream-5-0-lite@1.
+      estimate: true

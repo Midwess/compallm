@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7983222800803100934'
+  name: stepfun-ai-step-5-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: stepfun-ai/step-5-preview
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/step-5-preview
+      note: Reference tariff from empiriolabs/step-5-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '2.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/step-5-preview
+      note: Reference tariff from empiriolabs/step-5-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/step-5-preview
+      note: Reference tariff from empiriolabs/step-5-preview@1.
+      estimate: true

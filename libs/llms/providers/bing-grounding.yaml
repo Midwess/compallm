@@ -1,0 +1,47 @@
+# Bing Grounding (`bing_grounding`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: bing_grounding
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5058757579297474376'
+  name: bing-grounding
+  namespace: bing-grounding
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: bing-grounding/search@1
+---
+# Registry: bing_grounding/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1535181008971464018'
+  name: search
+  namespace: bing-grounding
+  revision: '1'
+use: base-models/bing-grounding-search@1
+set:
+  provider: bing-grounding/bing-grounding@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.014'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/bing-grounding-search@1
+    fields:
+    - search_queries
+    estimate: true

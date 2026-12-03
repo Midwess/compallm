@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13360113306736197606'
+  name: mistralai-mixtral-8x7b-instruct-v0-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anyscale/anyscale@1
+  model: mistralai/mixtral-8x7b-instruct-v0.1
+  price:
+    output_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mixtral-8x7B-Instruct-v0.1
+      note: Reference tariff from anyscale/mistralai-mixtral-8x7b-instruct-v0-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/mistralai-Mixtral-8x7B-Instruct-v0.1
+      note: Reference tariff from anyscale/mistralai-mixtral-8x7b-instruct-v0-1@1.
+      estimate: true

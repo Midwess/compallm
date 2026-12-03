@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6624704226431025688'
+  name: fal-ai-recraft-vectorize-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: recraft/vectorize/pro
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/recraft/vectorize/pro
+      note: Reference tariff from fal-ai/recraft-vectorize-pro@1.
+      estimate: true

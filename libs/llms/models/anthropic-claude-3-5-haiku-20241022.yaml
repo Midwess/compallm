@@ -1,0 +1,43 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1580605575000055482'
+  name: anthropic-claude-3-5-haiku-20241022
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic/claude-3-5-haiku-20241022
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-5-haiku-20241022-v1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-5-haiku-20241022-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '4.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-5-haiku-20241022-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-5-haiku-20241022-v1-0@1.
+      estimate: true

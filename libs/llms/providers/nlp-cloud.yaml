@@ -1,0 +1,132 @@
+# NLP Cloud (`nlp_cloud`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nlp_cloud
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13857909011651305800'
+  name: nlp-cloud
+  namespace: nlp-cloud
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    chatdolphin: nlp-cloud/chatdolphin@1
+    dolphin: nlp-cloud/dolphin@1
+---
+# Registry: chatdolphin
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '479596684841238318'
+  name: chatdolphin
+  namespace: nlp-cloud
+  revision: '1'
+use: base-models/nlp-cloud-chatdolphin@1
+set:
+  provider: nlp-cloud/nlp-cloud@1
+  model: chatdolphin
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/nlp-cloud-chatdolphin@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: dolphin
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11107027017410039467'
+  name: dolphin
+  namespace: nlp-cloud
+  revision: '1'
+use: base-models/nlp-cloud-dolphin@1
+set:
+  provider: nlp-cloud/nlp-cloud@1
+  model: dolphin
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/nlp-cloud-dolphin@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

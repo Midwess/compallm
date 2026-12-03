@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2750198571742210557'
+  name: replicate-kwaivgi-kling-lip-sync
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: kwaivgi/kling-lip-sync
+  price:
+    output_duration_ms:
+      amount: '0.014'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/kwaivgi/kling-lip-sync
+      note: Reference tariff from replicate/kwaivgi-kling-lip-sync@1.
+      estimate: true

@@ -1,0 +1,43 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '207216134555332467'
+  name: minimax-minimax-m2-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/minimax-m2.5
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m2-5@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m2-5@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m2-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from minimax/minimax-m2-5@1.
+      estimate: true

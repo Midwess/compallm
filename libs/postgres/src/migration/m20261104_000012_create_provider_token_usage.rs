@@ -181,58 +181,16 @@ fn provider_token_usage_table() -> TableCreateStatement {
         .foreign_key(
             ForeignKey::create()
                 .name("provider_token_usage_route_scope_fkey")
-                .from(
-                    ProviderTokenUsage::Table,
-                    (
-                        ProviderTokenUsage::OrganizationId,
-                        ProviderTokenUsage::ProviderModelId,
-                        ProviderTokenUsage::ModelRouterId,
-                    ),
-                )
-                .to(
-                    ModelRouter::Table,
-                    (
-                        ModelRouter::OrganizationId,
-                        ModelRouter::ProviderModelId,
-                        ModelRouter::Id,
-                    ),
-                )
-                .on_delete(ForeignKeyAction::Restrict)
-                .on_update(ForeignKeyAction::NoAction),
-        )
-        .foreign_key(
-            ForeignKey::create()
-                .name("provider_token_usage_provider_model_scope_fkey")
-                .from(
-                    ProviderTokenUsage::Table,
-                    (
-                        ProviderTokenUsage::OrganizationId,
-                        ProviderTokenUsage::ProviderId,
-                        ProviderTokenUsage::ProviderModelId,
-                    ),
-                )
-                .to(
-                    ProviderModels::Table,
-                    (
-                        ProviderModels::OrganizationId,
-                        ProviderModels::ProviderId,
-                        ProviderModels::Id,
-                    ),
-                )
-                .on_delete(ForeignKeyAction::Restrict)
-                .on_update(ForeignKeyAction::NoAction),
-        )
-        .foreign_key(
-            ForeignKey::create()
-                .name("provider_token_usage_provider_scope_fkey")
-                .from(
-                    ProviderTokenUsage::Table,
-                    (
-                        ProviderTokenUsage::OrganizationId,
-                        ProviderTokenUsage::ProviderId,
-                    ),
-                )
-                .to(Providers::Table, (Providers::OrganizationId, Providers::Id))
+                .from_tbl(ProviderTokenUsage::Table)
+                .from_col(ProviderTokenUsage::OrganizationId)
+                .from_col(ProviderTokenUsage::ProviderId)
+                .from_col(ProviderTokenUsage::ProviderModelId)
+                .from_col(ProviderTokenUsage::ModelRouterId)
+                .to_tbl(ModelRouter::Table)
+                .to_col(ModelRouter::OrganizationId)
+                .to_col(ModelRouter::IntegratedProviderId)
+                .to_col(ModelRouter::TargetId)
+                .to_col(ModelRouter::Id)
                 .on_delete(ForeignKeyAction::Restrict)
                 .on_update(ForeignKeyAction::NoAction),
         )
@@ -329,19 +287,7 @@ enum ModelUsage {
 enum ModelRouter {
     Table,
     OrganizationId,
-    ProviderModelId,
-    Id,
-}
-#[derive(DeriveIden)]
-enum ProviderModels {
-    Table,
-    OrganizationId,
-    ProviderId,
-    Id,
-}
-#[derive(DeriveIden)]
-enum Providers {
-    Table,
-    OrganizationId,
+    IntegratedProviderId,
+    TargetId,
     Id,
 }

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16996914078087022274'
+  name: gmi-gmicloud-ripple-65b-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gmi/gmi@1
+  model: gmicloud/Ripple-65B-Preview
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/gmicloud-ripple-65b-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/gmicloud-ripple-65b-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/gmicloud-ripple-65b-preview@1.
+      estimate: true

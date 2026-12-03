@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13504098573677187407'
+  name: canopylabs-orpheus-v1-english
+  namespace: base-models
+  revision: '1'
+set:
+  provider: groq/groq@1
+  model: canopylabs/orpheus-v1-english
+  price:
+    input_characters:
+      amount: '0.000022'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://console.groq.com/docs/model/canopylabs/orpheus-v1-english
+      note: Reference tariff from groq/canopylabs-orpheus-v1-english@1.
+      estimate: true

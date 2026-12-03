@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14411940401986488674'
+  name: moonshotai-kimi-k2-5-fp4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: moonshotai/kimi-k2.5-fp4
+  price:
+    output_tokens:
+      amount: '2.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/moonshotai-kimi-k2-5-fp4@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/moonshotai-kimi-k2-5-fp4@1.
+      estimate: true

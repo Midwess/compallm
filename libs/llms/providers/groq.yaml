@@ -1,0 +1,636 @@
+# Groq AI (`groq`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: groq
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '15084929887154718800'
+  name: groq
+  namespace: groq
+  revision: '1'
+set:
+  config_url: https://api.groq.com/openai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.groq.com/openai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    canopylabs-orpheus-arabic-saudi: groq/canopylabs-orpheus-arabic-saudi@1
+    canopylabs-orpheus-v1-english: groq/canopylabs-orpheus-v1-english@1
+    meta-llama-llama-prompt-guard-2-22m: groq/meta-llama-llama-prompt-guard-2-22m@1
+    meta-llama-llama-prompt-guard-2-86m: groq/meta-llama-llama-prompt-guard-2-86m@1
+    meta-models-muse-spark-open: groq/meta-models-muse-spark-open@1
+    minimaxai-minimax-m2-7: groq/minimaxai-minimax-m2-7@1
+    openai-gpt-oss-120b: groq/openai-gpt-oss-120b@1
+    openai-gpt-oss-20b: groq/openai-gpt-oss-20b@1
+    openai-gpt-oss-safeguard-20b: groq/openai-gpt-oss-safeguard-20b@1
+    qwen-qwen3-8-27b: groq/qwen-qwen3-8-27b@1
+    whisper-large-v3: groq/whisper-large-v3@1
+    whisper-large-v3-turbo: groq/whisper-large-v3-turbo@1
+---
+# Registry: groq/canopylabs/orpheus-arabic-saudi
+# Provider source: https://console.groq.com/docs/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6860518883949137908'
+  name: canopylabs-orpheus-arabic-saudi
+  namespace: groq
+  revision: '1'
+use: base-models/canopylabs-orpheus-arabic-saudi@1
+set:
+  provider: groq/groq@1
+  model: canopylabs/orpheus-arabic-saudi
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  limits:
+    input: 4000
+    output: 50000
+  price:
+    input_characters:
+      amount: '0.00004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/canopylabs-orpheus-arabic-saudi@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: groq/canopylabs/orpheus-v1-english
+# Provider source: https://console.groq.com/docs/model/canopylabs/orpheus-v1-english
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7167395500708635596'
+  name: canopylabs-orpheus-v1-english
+  namespace: groq
+  revision: '1'
+use: base-models/canopylabs-orpheus-v1-english@1
+set:
+  provider: groq/groq@1
+  model: canopylabs/orpheus-v1-english
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  limits:
+    input: 4000
+    output: 50000
+  price:
+    input_characters:
+      amount: '0.000022'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/canopylabs-orpheus-v1-english@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: groq/meta-llama/llama-prompt-guard-2-22m
+# Provider source: https://console.groq.com/docs/models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14995179281862225361'
+  name: meta-llama-llama-prompt-guard-2-22m
+  namespace: groq
+  revision: '1'
+use: base-models/meta-llama-llama-prompt-guard-2-22m@1
+set:
+  provider: groq/groq@1
+  model: meta-llama/llama-prompt-guard-2-22m
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    context: 512
+    input: 512
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 512}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-prompt-guard-2-22m@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/meta-llama/llama-prompt-guard-2-86m
+# Provider source: https://console.groq.com/docs/model/meta-llama/llama-prompt-guard-2-86m
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2541045113243173015'
+  name: meta-llama-llama-prompt-guard-2-86m
+  namespace: groq
+  revision: '1'
+use: base-models/meta-llama-llama-prompt-guard-2-86m@1
+set:
+  provider: groq/groq@1
+  model: meta-llama/llama-prompt-guard-2-86m
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    context: 512
+    input: 512
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 512}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-prompt-guard-2-86m@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/meta-models/muse-spark-open
+# Provider source: https://console.groq.com/docs/model/meta-models/muse-spark-open
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6781627213855778283'
+  name: meta-models-muse-spark-open
+  namespace: groq
+  revision: '1'
+use: base-models/meta-llama-muse-spark-open@1
+set:
+  provider: groq/groq@1
+  model: meta-models/muse-spark-open
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta/muse-spark-open.
+    output_tokens:
+      amount: '4.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta/muse-spark-open.
+    cache_read_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta/muse-spark-open.
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-open@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/minimaxai/minimax-m2.7
+# Provider source: https://console.groq.com/docs/model/minimaxai/minimax-m2.7
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6043858110648603907'
+  name: minimaxai-minimax-m2-7
+  namespace: groq
+  revision: '1'
+use: base-models/minimax-minimax-m2-7@1
+set:
+  provider: groq/groq@1
+  model: minimaxai/minimax-m2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 196608
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for minimax/minimax-m2.7.
+    output_tokens:
+      amount: '1.8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for minimax/minimax-m2.7.
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-7@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/openai/gpt-oss-120b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9159278187049229984'
+  name: openai-gpt-oss-120b
+  namespace: groq
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: groq/groq@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.165000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.33000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.71000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/openai/gpt-oss-20b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13589359532849377489'
+  name: openai-gpt-oss-20b
+  namespace: groq
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: groq/groq@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/openai/gpt-oss-safeguard-20b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13071709106736275934'
+  name: openai-gpt-oss-safeguard-20b
+  namespace: groq
+  revision: '1'
+use: base-models/openai-gpt-oss-safeguard-20b@1
+set:
+  provider: groq/groq@1
+  model: openai/gpt-oss-safeguard-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-safeguard-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/qwen/qwen3.8-27b
+# Provider source: https://console.groq.com/docs/model/qwen/qwen3.8-27b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14742773822424353149'
+  name: qwen-qwen3-8-27b
+  namespace: groq
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: groq/groq@1
+  model: qwen/qwen3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: groq/whisper-large-v3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13355988011090427992'
+  name: whisper-large-v3
+  namespace: groq
+  revision: '1'
+use: base-models/openai-whisper-large-v3@1
+set:
+  provider: groq/groq@1
+  model: whisper-large-v3
+  operations:
+  - audio_transcription
+  price:
+    input_duration_ms:
+      amount: '0.00003083'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/openai-whisper-large-v3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: groq/whisper-large-v3-turbo
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8432668106476729856'
+  name: whisper-large-v3-turbo
+  namespace: groq
+  revision: '1'
+use: base-models/openai-whisper-large-v3-turbo@1
+set:
+  provider: groq/groq@1
+  model: whisper-large-v3-turbo
+  operations:
+  - audio_transcription
+  price:
+    input_duration_ms:
+      amount: '0.00001111'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/openai-whisper-large-v3-turbo@1
+    fields:
+    - input_duration_ms
+    estimate: true

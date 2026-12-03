@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '482769835768364718'
+  name: oci-meta-llama-3-2-11b-vision-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.2-11b-vision-instruct
+  price:
+    output_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/meta-llama-3-2-11b-vision-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/meta-llama-3-2-11b-vision-instruct@1.
+      estimate: true

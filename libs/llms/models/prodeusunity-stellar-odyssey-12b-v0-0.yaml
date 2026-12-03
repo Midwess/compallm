@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18320142648680984581'
+  namespace: base-models
+  name: prodeusunity-stellar-odyssey-12b-v0-0
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: ProdeusUnity/Stellar-Odyssey-12b-v0.0
+  price:
+    uncached_input_tokens:
+      amount: '0.87'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+    output_tokens:
+      amount: '0.99'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+    cache_read_tokens:
+      amount: '0.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.

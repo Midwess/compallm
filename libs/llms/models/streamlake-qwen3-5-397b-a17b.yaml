@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11436236873569122872'
+  name: streamlake-qwen3-5-397b-a17b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.5-397b-a17b
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-5-397b-a17b@1.
+      estimate: true
+    output_tokens:
+      amount: '3.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-5-397b-a17b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/qwen3-5-397b-a17b@1.
+      estimate: true

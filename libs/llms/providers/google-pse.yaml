@@ -1,0 +1,48 @@
+# Google PSE (`google_pse`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: google_pse
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16100186322645078090'
+  name: google-pse
+  namespace: google-pse
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: google-pse/search@1
+---
+# Registry: google_pse/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9028570524591365647'
+  name: search
+  namespace: google-pse
+  revision: '1'
+use: base-models/google-pse-search@1
+set:
+  provider: google-pse/google-pse@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 10
+  price:
+    search_queries:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/google-pse-search@1
+    fields:
+    - search_queries
+    estimate: true

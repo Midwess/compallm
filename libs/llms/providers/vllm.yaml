@@ -1,0 +1,18 @@
+# VLLM (`vllm`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: vllm
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16683965350259759740'
+  name: vllm
+  namespace: vllm
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models: {}

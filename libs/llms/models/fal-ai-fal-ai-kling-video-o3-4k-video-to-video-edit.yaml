@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9170974853905532367'
+  name: fal-ai-fal-ai-kling-video-o3-4k-video-to-video-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/kling-video/o3/4k/video-to-video/edit
+  price:
+    output_duration_ms:
+      amount: '0.42'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/kling-video/o3/4k/video-to-video/edit
+      note: Reference tariff from fal-ai/fal-ai-kling-video-o3-4k-video-to-video-edit@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '92841662392918028'
+  name: zai-glm-4-32b-0414-128k
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zai/zai@1
+  model: zai/glm-4-32b-0414-128k
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-4-32b-0414-128k@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-4-32b-0414-128k@1.
+      estimate: true

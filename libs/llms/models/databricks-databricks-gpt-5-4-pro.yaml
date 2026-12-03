@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7436974204649684582'
+  name: databricks-databricks-gpt-5-4-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-4-pro
+  price:
+    output_tokens:
+      amount: '2571.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gpt-5-4-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '428.57000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gpt-5-4-pro@1.
+      estimate: true

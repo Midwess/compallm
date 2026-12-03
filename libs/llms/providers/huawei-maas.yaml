@@ -1,0 +1,361 @@
+# Huawei Cloud MaaS (`huawei_maas`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: huawei_maas
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4500121420772359595'
+  name: huawei-maas
+  namespace: huawei-maas
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api-ap-southeast-1.modelarts-maas.com/openai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash-1017: huawei-maas/deepseek-v4-1-flash-1017@1
+    glm-5-3: huawei-maas/glm-5-3@1
+---
+# Registry: huawei_maas/deepseek-v4.1-flash
+# Provider source: https://support.huaweicloud.com/intl/en-us/price-maas/price-maas-0002.html
+# Upstream deprecation: 2026-11-30
+# Upstream successor: huawei_maas/deepseek-v4.1-flash-1017
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9566227070693603041'
+  name: deepseek-v4-1-flash
+  namespace: huawei-maas
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: huawei-maas/huawei-maas@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 384000
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      start: '13:00'
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.015000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: huawei_maas/deepseek-v4.1-flash-1017
+# Provider source: https://support.huaweicloud.com/intl/en-us/price-maas/price-maas-0002.html
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10739065555015829418'
+  name: deepseek-v4-1-flash-1017
+  namespace: huawei-maas
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: huawei-maas/huawei-maas@1
+  model: deepseek-v4.1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 384000
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      start: '13:00'
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.003000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: huawei_maas/glm-5.2
+# Provider source: https://support.huaweicloud.com/intl/en-us/price-maas/price-maas-0002.html
+# Upstream deprecation: 2026-11-30
+# Upstream successor: huawei_maas/glm-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6625724433863390333'
+  name: glm-5-2
+  namespace: huawei-maas
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: huawei-maas/huawei-maas@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1000000
+    output: 128000
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      start: '13:00'
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.182000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.98000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.08000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: huawei_maas/glm-5.3
+# Provider source: https://support.huaweicloud.com/intl/en-us/price-maas/price-maas-0002.html
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7462672142569551176'
+  name: glm-5-3
+  namespace: huawei-maas
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: huawei-maas/huawei-maas@1
+  model: glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

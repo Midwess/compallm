@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11591035234938090380'
+  name: canopylabs-orpheus-arabic-saudi
+  namespace: base-models
+  revision: '1'
+set:
+  provider: groq/groq@1
+  model: canopylabs/orpheus-arabic-saudi
+  price:
+    input_characters:
+      amount: '0.00004'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://console.groq.com/docs/models
+      note: Reference tariff from groq/canopylabs-orpheus-arabic-saudi@1.
+      estimate: true

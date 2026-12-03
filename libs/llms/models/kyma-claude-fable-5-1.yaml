@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '756666103880698348'
+  name: kyma-claude-fable-5-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: claude-fable-5.1
+  price:
+    output_tokens:
+      amount: '67.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/claude-fable-5-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '13.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/claude-fable-5-1@1.
+      estimate: true

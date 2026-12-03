@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8907681659487062705'
+  name: elevenlabs-flash-v2-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: elevenlabs/flash-v2.5
+  price:
+    input_characters:
+      amount: '0.00005'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/elevenlabs/flash-v2.5
+      note: Reference tariff from replicate/elevenlabs-flash-v2-5@1.
+      estimate: true

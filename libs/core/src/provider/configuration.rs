@@ -11,6 +11,8 @@ pub type BodyDefaults = BTreeMap<String, serde_json::Value>;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct ModelCatalogReference {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revision_id: Option<u64>,
     pub provider_id: String,
     pub model_id: String,
 }

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '372844851351475396'
+  name: meta-llama-meta-llama-3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: meta-llama/meta-llama-3-8b
+  price:
+    output_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/meta-llama-3-8b
+      note: Reference tariff from replicate/meta-meta-llama-3-8b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/meta-llama-3-8b
+      note: Reference tariff from replicate/meta-meta-llama-3-8b@1.
+      estimate: true

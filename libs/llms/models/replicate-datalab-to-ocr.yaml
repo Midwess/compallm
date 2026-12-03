@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16626929513022125289'
+  name: replicate-datalab-to-ocr
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: datalab-to/ocr
+  price:
+    ocr_pages:
+      amount: '0.002'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://replicate.com/datalab-to/ocr
+      note: Reference tariff from replicate/datalab-to-ocr@1.
+      estimate: true

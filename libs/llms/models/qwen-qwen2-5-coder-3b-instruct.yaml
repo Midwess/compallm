@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10199732230641052038'
+  name: qwen-qwen2-5-coder-3b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nscale/nscale@1
+  model: qwen/qwen2.5-coder-3b-instruct
+  price:
+    output_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference tariff from nscale/qwen-qwen2-5-coder-3b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference tariff from nscale/qwen-qwen2-5-coder-3b-instruct@1.
+      estimate: true

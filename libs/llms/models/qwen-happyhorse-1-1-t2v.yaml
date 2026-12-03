@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17134240630761246538'
+  name: qwen-happyhorse-1-1-t2v
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/happyhorse-1.1-t2v
+  capabilities:
+    video: {}
+  price:
+    output_duration_ms:
+      amount: '0.165026'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-t2v
+      note: Reference tariff from dashscope/happyhorse-1-1-t2v@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.165026'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-t2v
+          note: Reference tariff from dashscope/happyhorse-1-1-t2v@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0618845'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-t2v
+          note: Reference tariff from dashscope/happyhorse-1-1-t2v@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-t2v
+          note: Reference tariff from dashscope/happyhorse-1-1-t2v@1.
+          estimate: true

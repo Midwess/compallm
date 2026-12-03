@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2277348009366902532'
+  name: databricks-databricks-gte-large-en
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gte-large-en
+  price:
+    input_tokens:
+      amount: '1.857000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-gte-large-en@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      creditUnit: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-gte-large-en@1.
+      estimate: true

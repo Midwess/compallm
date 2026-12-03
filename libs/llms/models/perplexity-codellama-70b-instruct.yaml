@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13380926116925805753'
+  name: perplexity-codellama-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: codellama-70b-instruct
+  price:
+    output_tokens:
+      amount: '2.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/codellama-70b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/codellama-70b-instruct@1.
+      estimate: true

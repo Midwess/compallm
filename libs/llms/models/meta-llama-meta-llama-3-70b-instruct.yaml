@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13001861987626791396'
+  name: meta-llama-meta-llama-3-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anyscale/anyscale@1
+  model: meta-llama/meta-llama-3-70b-instruct
+  price:
+    output_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/meta-llama-Meta-Llama-3-70B-Instruct
+      note: Reference tariff from anyscale/meta-llama-meta-llama-3-70b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/meta-llama-Meta-Llama-3-70B-Instruct
+      note: Reference tariff from anyscale/meta-llama-meta-llama-3-70b-instruct@1.
+      estimate: true

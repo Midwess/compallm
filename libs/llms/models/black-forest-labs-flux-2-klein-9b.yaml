@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3277118477849799701'
+  name: black-forest-labs-flux-2-klein-9b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: black-forest-labs/flux-2-klein-9b
+  price:
+    input_megapixels:
+      amount: '2'
+      per:
+        quantity: '1000'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-klein-9b
+      note: Reference tariff from replicate/black-forest-labs-flux-2-klein-9b@1.
+      estimate: true
+    output_megapixels:
+      amount: '0.015'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-klein-9b
+      note: Reference tariff from replicate/black-forest-labs-flux-2-klein-9b@1.
+      estimate: true

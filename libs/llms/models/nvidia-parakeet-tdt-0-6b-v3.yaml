@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7295943757980956252'
+  name: nvidia-parakeet-tdt-0-6b-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: nvidia/parakeet-tdt-0.6b-v3
+  price:
+    input_duration_ms:
+      amount: '0.000025'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/nvidia-parakeet-tdt-0-6b-v3@1.
+      estimate: true

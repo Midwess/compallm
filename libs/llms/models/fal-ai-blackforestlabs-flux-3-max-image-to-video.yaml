@@ -1,0 +1,77 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7114740347601289683'
+  name: fal-ai-blackforestlabs-flux-3-max-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: blackforestlabs/flux-3-max/image-to-video
+  price:
+    output_duration_ms:
+      amount: '0.1105'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video
+      note: Reference tariff from fal-ai/blackforestlabs-flux-3-max-image-to-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1885'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-max-image-to-video@1.
+          estimate: true
+  output-cost-per-second-2k:
+    when: request.video.resolution == "2k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.26'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-max-image-to-video@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.52'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-max-image-to-video@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1105'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3-max/image-to-video
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-max-image-to-video@1.
+          estimate: true

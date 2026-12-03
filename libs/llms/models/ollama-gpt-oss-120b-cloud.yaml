@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8542848784827880600'
+  name: ollama-gpt-oss-120b-cloud
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ollama/ollama@1
+  model: gpt-oss:120b-cloud
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/gpt-oss-120b-cloud@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/gpt-oss-120b-cloud@1.
+      estimate: true

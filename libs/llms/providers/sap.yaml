@@ -1,0 +1,17 @@
+# SAP Generative AI Hub (`sap`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: sap
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '14992872336641351038'
+  name: sap
+  namespace: sap
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

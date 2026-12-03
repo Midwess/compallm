@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7272960519053889820'
+  name: replicate-perceptron-ai-inc-isaac-0-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: perceptron-ai-inc/isaac-0.1
+  price:
+    output_tokens:
+      amount: '2.17000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/perceptron-ai-inc/isaac-0.1
+      note: Reference tariff from replicate/perceptron-ai-inc-isaac-0-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.26000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/perceptron-ai-inc/isaac-0.1
+      note: Reference tariff from replicate/perceptron-ai-inc-isaac-0-1@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7689958278384709895'
+  name: qwen-qwen3-235b-a22b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3-235b-a22b
+  price:
+    cache_read_tokens:
+      amount: '0.0574'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+    output_tokens:
+      amount: '1.147'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+    uncached_input_tokens:
+      amount: '0.287'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.

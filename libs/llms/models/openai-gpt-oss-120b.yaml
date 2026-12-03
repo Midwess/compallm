@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1025695181274342801'
+  name: openai-gpt-oss-120b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiand/aiand@1
+  model: openai/gpt-oss-120b
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/openai-gpt-oss-120b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/openai-gpt-oss-120b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/openai-gpt-oss-120b@1.
+      estimate: true

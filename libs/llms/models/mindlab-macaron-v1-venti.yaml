@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11352391035034997598'
+  name: mindlab-macaron-v1-venti
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: mindlab/macaron-v1-venti
+  price:
+    cache_read_tokens:
+      amount: '0.165000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://novita.ai/pricing
+      note: Reference tariff from novita/mindai-macaron-v1-venti@1.
+      estimate: true
+    output_tokens:
+      amount: '2.475000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://novita.ai/pricing
+      note: Reference tariff from novita/mindai-macaron-v1-venti@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.825000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://novita.ai/pricing
+      note: Reference tariff from novita/mindai-macaron-v1-venti@1.
+      estimate: true

@@ -4,11 +4,8 @@ pub mod catalog;
 pub mod entity;
 
 pub use catalog::ModelCatalog;
-pub use entity::Model;
+pub use entity::{Model, ModelConfiguration, ModelRevision, ModelTarget, RetryPolicy};
 
-#[path = "catalog-customization.rs"]
-mod catalog_customization;
-pub use catalog_customization::CatalogCustomization;
 pub(crate) fn invalid_catalog(message: &'static str) -> validify::ValidationErrors {
     let mut errors = validify::ValidationErrors::new();
     errors.add(

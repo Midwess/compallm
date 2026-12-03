@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13863015570724404860'
+  name: openrouter-respan-span-01-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: respan/span-01-lite
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/respan/span-01-lite
+      note: Reference tariff from openrouter/respan-span-01-lite@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/respan/span-01-lite
+      note: Reference tariff from openrouter/respan-span-01-lite@1.
+      estimate: true

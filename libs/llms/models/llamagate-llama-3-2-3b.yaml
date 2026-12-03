@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6137345708537619712'
+  name: llamagate-llama-3-2-3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: llamagate/llamagate@1
+  model: llama-3.2-3b
+  price:
+    output_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/llama-3-2-3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/llama-3-2-3b@1.
+      estimate: true

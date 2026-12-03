@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '198781895758809397'
+  name: bespoke-nimble
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bespoke/bespoke@1
+  model: nimble
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ollama.com/library/nimble
+      note: Reference tariff from bespoke/nimble@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ollama.com/library/nimble
+      note: Reference tariff from bespoke/nimble@1.
+      estimate: true

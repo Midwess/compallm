@@ -1,0 +1,48 @@
+# Microsoft Web IQ (`webiq`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: webiq
+# Provider documentation: https://learn.microsoft.com/en-us/web-iq/reference/web-search
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '12278402264442091421'
+  name: webiq
+  namespace: webiq
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: webiq/search@1
+---
+# Registry: webiq/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3460958173795299789'
+  name: search
+  namespace: webiq
+  revision: '1'
+use: base-models/webiq-search@1
+set:
+  provider: webiq/webiq@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.007'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/webiq-search@1
+    fields:
+    - search_queries
+    estimate: true

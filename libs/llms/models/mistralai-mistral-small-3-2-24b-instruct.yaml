@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14926362663000067358'
+  name: mistralai-mistral-small-3-2-24b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: mistralai/mistral-small-3.2-24b-instruct
+  price:
+    output_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-small-3-2-24b-instruct@1.
+    uncached_input_tokens:
+      amount: '0.075'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/mistralai-mistral-small-3-2-24b-instruct@1.

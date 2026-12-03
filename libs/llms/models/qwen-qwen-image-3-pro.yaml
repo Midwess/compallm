@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1598095351843656116'
+  name: qwen-qwen-image-3-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen/qwen-image-3-pro
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/alibaba/qwen-image-3-pro
+      note: Reference tariff from replicate/alibaba-qwen-image-3-pro@1.
+      estimate: true

@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10924950240823031771'
+  name: anthropic-claude-opus-4-1-20250805
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic/claude-opus-4-1-20250805
+  price:
+    cache_read_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-anthropic-claude-opus-4-1-20250805-v1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '18.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-anthropic-claude-opus-4-1-20250805-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '75.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-anthropic-claude-opus-4-1-20250805-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-anthropic-claude-opus-4-1-20250805-v1-0@1.
+      estimate: true

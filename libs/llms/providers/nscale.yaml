@@ -1,0 +1,826 @@
+# Nscale (`nscale`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nscale
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7490796107792241053'
+  name: nscale
+  namespace: nscale
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models:
+    black-forest-labs-flux-1-schnell: nscale/black-forest-labs-flux-1-schnell@1
+    deepseek-ai-deepseek-r1-distill-llama-70b: nscale/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    deepseek-ai-deepseek-r1-distill-llama-8b: nscale/deepseek-ai-deepseek-r1-distill-llama-8b@1
+    deepseek-ai-deepseek-r1-distill-qwen-1-5b: nscale/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1
+    deepseek-ai-deepseek-r1-distill-qwen-14b: nscale/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+    deepseek-ai-deepseek-r1-distill-qwen-32b: nscale/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    deepseek-ai-deepseek-r1-distill-qwen-7b: nscale/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+    meta-llama-llama-3-1-8b-instruct: nscale/meta-llama-llama-3-1-8b-instruct@1
+    meta-llama-llama-3-3-70b-instruct: nscale/meta-llama-llama-3-3-70b-instruct@1
+    meta-llama-llama-4-scout-17b-16e-instruct: nscale/meta-llama-llama-4-scout-17b-16e-instruct@1
+    mistralai-mixtral-8x22b-instruct-v0-1: nscale/mistralai-mixtral-8x22b-instruct-v0-1@1
+    qwen-qwen2-5-coder-32b-instruct: nscale/qwen-qwen2-5-coder-32b-instruct@1
+    qwen-qwen2-5-coder-3b-instruct: nscale/qwen-qwen2-5-coder-3b-instruct@1
+    qwen-qwen2-5-coder-7b-instruct: nscale/qwen-qwen2-5-coder-7b-instruct@1
+    qwen-qwq-32b: nscale/qwen-qwq-32b@1
+    stabilityai-stable-diffusion-xl-base-1-0: nscale/stabilityai-stable-diffusion-xl-base-1-0@1
+---
+# Registry: nscale/black-forest-labs/FLUX.1-schnell
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#image-models
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2224258227085993338'
+  name: black-forest-labs-flux-1-schnell
+  namespace: nscale
+  revision: '1'
+use: base-models/black-forest-labs-flux-1-schnell@1
+set:
+  provider: nscale/nscale@1
+  model: black-forest-labs/FLUX.1-schnell
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    input_pixels:
+      amount: '0.0013'
+      per:
+        quantity: '1000000'
+        unit: pixel
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#image-models
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-1-schnell@1
+    fields:
+    - input_pixels
+    estimate: true
+---
+# Registry: nscale/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9787083933910314513'
+  name: deepseek-ai-deepseek-r1-distill-llama-70b
+  namespace: nscale
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+set:
+  provider: nscale/nscale@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15889721760967475829'
+  name: deepseek-ai-deepseek-r1-distill-llama-8b
+  namespace: nscale
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-8b@1
+set:
+  provider: nscale/nscale@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14096381900099136325'
+  name: deepseek-ai-deepseek-r1-distill-qwen-1-5b
+  namespace: nscale
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1
+set:
+  provider: nscale/nscale@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10510543996169209091'
+  name: deepseek-ai-deepseek-r1-distill-qwen-14b
+  namespace: nscale
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+set:
+  provider: nscale/nscale@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-14b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12602911573546381546'
+  name: deepseek-ai-deepseek-r1-distill-qwen-32b
+  namespace: nscale
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+set:
+  provider: nscale/nscale@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1818376551893370527'
+  name: deepseek-ai-deepseek-r1-distill-qwen-7b
+  namespace: nscale
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+set:
+  provider: nscale/nscale@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/meta-llama/Llama-3.1-8B-Instruct
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5529309557629949755'
+  name: meta-llama-llama-3-1-8b-instruct
+  namespace: nscale
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-8b-instruct@1
+set:
+  provider: nscale/nscale@1
+  model: meta-llama/Llama-3.1-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-8b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/meta-llama/Llama-3.3-70B-Instruct
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17563434195397171458'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: nscale
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: nscale/nscale@1
+  model: meta-llama/Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/meta-llama/Llama-4-Scout-17B-16E-Instruct
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9500614329738993651'
+  name: meta-llama-llama-4-scout-17b-16e-instruct
+  namespace: nscale
+  revision: '1'
+use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+set:
+  provider: nscale/nscale@1
+  model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/mistralai/mixtral-8x22b-instruct-v0.1
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1875794681681808600'
+  name: mistralai-mixtral-8x22b-instruct-v0-1
+  namespace: nscale
+  revision: '1'
+use: base-models/mistralai-mixtral-8x22b-instruct-v0-1@1
+set:
+  provider: nscale/nscale@1
+  model: mistralai/mixtral-8x22b-instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mixtral-8x22b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/Qwen/Qwen2.5-Coder-32B-Instruct
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2335924216850595292'
+  name: qwen-qwen2-5-coder-32b-instruct
+  namespace: nscale
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+set:
+  provider: nscale/nscale@1
+  model: Qwen/Qwen2.5-Coder-32B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/Qwen/Qwen2.5-Coder-3B-Instruct
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15342197323435672444'
+  name: qwen-qwen2-5-coder-3b-instruct
+  namespace: nscale
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-3b-instruct@1
+set:
+  provider: nscale/nscale@1
+  model: Qwen/Qwen2.5-Coder-3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/Qwen/Qwen2.5-Coder-7B-Instruct
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9957387595567248175'
+  name: qwen-qwen2-5-coder-7b-instruct
+  namespace: nscale
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-7b-instruct@1
+set:
+  provider: nscale/nscale@1
+  model: Qwen/Qwen2.5-Coder-7B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-7b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/Qwen/QwQ-32B
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7034733198769286667'
+  name: qwen-qwq-32b
+  namespace: nscale
+  revision: '1'
+use: base-models/qwen-qwq-32b@1
+set:
+  provider: nscale/nscale@1
+  model: Qwen/QwQ-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwq-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nscale/stabilityai/stable-diffusion-xl-base-1.0
+# Provider source: https://docs.nscale.com/docs/inference/serverless-models/current#image-models
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6870787636488106656'
+  name: stabilityai-stable-diffusion-xl-base-1-0
+  namespace: nscale
+  revision: '1'
+use: base-models/stabilityai-stable-diffusion-xl-base-1-0@1
+set:
+  provider: nscale/nscale@1
+  model: stabilityai/stable-diffusion-xl-base-1.0
+  operations:
+  - image_generation
+  price:
+    input_pixels:
+      amount: '0.003'
+      per:
+        quantity: '1000000'
+        unit: pixel
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#image-models
+fallback:
+  price:
+  - use: base-models/stabilityai-stable-diffusion-xl-base-1-0@1
+    fields:
+    - input_pixels
+    estimate: true

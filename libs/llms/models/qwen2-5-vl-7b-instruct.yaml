@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4125535168709040792'
+  name: qwen2-5-vl-7b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen2.5-vl-7b-instruct
+  price:
+    uncached_input_tokens:
+      amount: '0.42'
+      currency: CNY
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.tutujin.com/en/models/qwen2.5-vl-7b-instruct
+      note: Tutujin China Models reference rate for qwen2.5-vl-7b-instruct.
+    output_tokens:
+      amount: '1.68'
+      currency: CNY
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.tutujin.com/en/models/qwen2.5-vl-7b-instruct
+      note: Tutujin China Models reference rate for qwen2.5-vl-7b-instruct.

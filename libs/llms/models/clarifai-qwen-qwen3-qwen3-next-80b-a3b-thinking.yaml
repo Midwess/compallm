@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4285294961194262082'
+  name: clarifai-qwen-qwen3-qwen3-next-80b-a3b-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwen3.qwen3-next-80B-A3B-Thinking
+  price:
+    output_tokens:
+      amount: '1.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-thinking.
+    uncached_input_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-thinking.

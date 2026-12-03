@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18342446892602864802'
+  name: oci-xai-grok-4-20-multi-agent
+  namespace: base-models
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20-multi-agent
+  price:
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/xai-grok-4-20-multi-agent@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+      note: Reference tariff from oci/xai-grok-4-20-multi-agent@1.
+      estimate: true

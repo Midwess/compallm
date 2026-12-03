@@ -1,0 +1,76 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2766600261517614849'
+  name: empiriolabs-qwen3-5-flash-variant1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen3-5-flash:variant1
+  price:
+    output_tokens:
+      amount: '0.287000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-flash
+      note: Reference tariff from empiriolabs/qwen3-5-flash-variant1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.029000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-flash
+      note: Reference tariff from empiriolabs/qwen3-5-flash-variant1@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        output_tokens:
+          amount: '1.147000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-5-flash
+          note: Reference tariff from empiriolabs/qwen3-5-flash-variant1@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.115000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-5-flash
+          note: Reference tariff from empiriolabs/qwen3-5-flash-variant1@1.
+          estimate: true
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        output_tokens:
+          amount: '1.72000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-5-flash
+          note: Reference tariff from empiriolabs/qwen3-5-flash-variant1@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.172000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-5-flash
+          note: Reference tariff from empiriolabs/qwen3-5-flash-variant1@1.
+          estimate: true

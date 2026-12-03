@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7137962215091078565'
+  name: inferenceapis-qwen3-vl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: qwen3-vl
+  price:
+    output_tokens:
+      amount: '1.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inferenceapis.com/pricing
+      note: Reference tariff from inferenceapis/qwen3-vl@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.26000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inferenceapis.com/pricing
+      note: Reference tariff from inferenceapis/qwen3-vl@1.
+      estimate: true

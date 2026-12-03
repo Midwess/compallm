@@ -1,0 +1,354 @@
+# GigaChat (`gigachat`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: gigachat
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8946856737222310758'
+  name: gigachat
+  namespace: gigachat
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://gigachat.devices.sberbank.ru/api/v1
+  models:
+    embeddings: gigachat/embeddings@1
+    embeddings-2: gigachat/embeddings-2@1
+    embeddingsgigar: gigachat/embeddingsgigar@1
+    gigachat-2: gigachat/gigachat-2@1
+    gigachat-2-max: gigachat/gigachat-2-max@1
+    gigachat-2-pro: gigachat/gigachat-2-pro@1
+    gigaembeddings-3b-2025-09: gigachat/gigaembeddings-3b-2025-09@1
+---
+# Registry: gigachat/Embeddings
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2501421350565604214'
+  name: embeddings
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-embeddings@1
+set:
+  provider: gigachat/gigachat@1
+  model: Embeddings
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/gigachat-embeddings@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: gigachat/Embeddings-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9156290167255530866'
+  name: embeddings-2
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-embeddings-2@1
+set:
+  provider: gigachat/gigachat@1
+  model: Embeddings-2
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/gigachat-embeddings-2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: gigachat/EmbeddingsGigaR
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12047981540949628087'
+  name: embeddingsgigar
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-embeddingsgigar@1
+set:
+  provider: gigachat/gigachat@1
+  model: EmbeddingsGigaR
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2560
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/gigachat-embeddingsgigar@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: gigachat/GigaChat-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13826563538857215344'
+  name: gigachat-2
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-gigachat-2@1
+set:
+  provider: gigachat/gigachat@1
+  model: GigaChat-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/gigachat-gigachat-2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gigachat/GigaChat-2-Max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1964848619319719128'
+  name: gigachat-2-max
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-gigachat-2-max@1
+set:
+  provider: gigachat/gigachat@1
+  model: GigaChat-2-Max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gigachat-gigachat-2-max@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gigachat/GigaChat-2-Pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1062414045294979746'
+  name: gigachat-2-pro
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-gigachat-2-pro@1
+set:
+  provider: gigachat/gigachat@1
+  model: GigaChat-2-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/gigachat-gigachat-2-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: gigachat/GigaEmbeddings-3B-2025-09
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11649673087883413064'
+  name: gigaembeddings-3b-2025-09
+  namespace: gigachat
+  revision: '1'
+use: base-models/gigachat-gigaembeddings-3b-2025-09@1
+set:
+  provider: gigachat/gigachat@1
+  model: GigaEmbeddings-3B-2025-09
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2048
+  limits:
+    input: 4096
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/gigachat-gigaembeddings-3b-2025-09@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

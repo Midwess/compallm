@@ -1,0 +1,248 @@
+# Meta - Llama API (`meta_llama`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: meta_llama
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '18118928565753533847'
+  name: meta-llama
+  namespace: meta-llama
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.llama.com/compat/v1
+  models:
+    llama-3-3-70b-instruct: meta-llama/llama-3-3-70b-instruct@1
+    llama-4-maverick-17b-128e-instruct-fp8: meta-llama/llama-4-maverick-17b-128e-instruct-fp8@1
+    llama-4-scout-17b-16e-instruct-fp8: meta-llama/llama-4-scout-17b-16e-instruct-fp8@1
+---
+# Registry: meta_llama/Llama-3.3-70B-Instruct
+# Provider source: https://ai.developer.meta.com/docs/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15837225002954699810'
+  name: llama-3-3-70b-instruct
+  namespace: meta-llama
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: meta-llama/meta-llama@1
+  model: Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 4028
+  price:
+    uncached_input_tokens:
+      amount: '0.59'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.3-70b-instruct.
+    output_tokens:
+      amount: '0.79'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.3-70b-instruct.
+    cache_read_tokens:
+      amount: '0.295'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.3-70b-instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4028}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: meta_llama/Llama-4-Maverick-17B-128E-Instruct-FP8
+# Provider source: https://ai.developer.meta.com/docs/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5104286173882338126'
+  name: llama-4-maverick-17b-128e-instruct-fp8
+  namespace: meta-llama
+  revision: '1'
+use: base-models/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+set:
+  provider: meta-llama/meta-llama@1
+  model: Llama-4-Maverick-17B-128E-Instruct-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 4028
+  price:
+    uncached_input_tokens:
+      amount: '0.26875'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev io-net published offer for meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.
+    output_tokens:
+      amount: '0.82625'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev io-net published offer for meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.
+    cache_read_tokens:
+      amount: '0.134375'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev io-net published offer for meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4028}
+        min_p: {type: number, min: 0, max: 1}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        repetition_penalty: {type: number, min: 1, max: 2}
+        seed: {type: number, min: 0, max: 10000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: meta_llama/Llama-4-Scout-17B-16E-Instruct-FP8
+# Provider source: https://ai.developer.meta.com/docs/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6217497857382717640'
+  name: llama-4-scout-17b-16e-instruct-fp8
+  namespace: meta-llama
+  revision: '1'
+use: base-models/llama-4-scout-17b-16e-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '0.66'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://vercel.com/ai-gateway/models/meta/llama-4-scout
+      note: Vercel AI Gateway public API reference rate for meta/llama-4-scout. Reference for the underlying Scout checkpoint. NVIDIA publishes the FP8 quantization.
+    uncached_input_tokens:
+      amount: '0.17'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://vercel.com/ai-gateway/models/meta/llama-4-scout
+      note: Vercel AI Gateway public API reference rate for meta/llama-4-scout. Reference for the underlying Scout checkpoint. NVIDIA publishes the FP8 quantization.
+  provider: meta-llama/meta-llama@1
+  model: Llama-4-Scout-17B-16E-Instruct-FP8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 10000000
+    output: 4028
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4028}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llama-4-scout-17b-16e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

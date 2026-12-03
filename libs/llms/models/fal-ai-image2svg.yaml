@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9234833789029750817'
+  name: fal-ai-image2svg
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/image2svg
+  price:
+    output_images:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/image2svg
+      note: Reference tariff from fal-ai/fal-ai-image2svg@1.
+      estimate: true

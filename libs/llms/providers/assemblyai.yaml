@@ -1,0 +1,278 @@
+# AssemblyAI (`assemblyai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: assemblyai
+# Provider setup fields: api_base, api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5260466013575952385'
+  name: assemblyai
+  namespace: assemblyai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://llm-gateway.assemblyai.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    assemblyai-stt-3-7: assemblyai/assemblyai-stt-3-7@1
+    assemblyai-stt-3-7-realtime: assemblyai/assemblyai-stt-3-7-realtime@1
+    assemblyai-stt-3-7-realtime-agent: assemblyai/assemblyai-stt-3-7-realtime-agent@1
+    best: assemblyai/best@1
+    nano: assemblyai/nano@1
+    universal-2: assemblyai/universal-2@1
+    universal-3-5-pro: assemblyai/universal-3-5-pro@1
+    universal-3-6-pro: assemblyai/universal-3-6-pro@1
+---
+# Registry: assemblyai/assemblyai-stt-3-7
+# Provider source: https://www.assemblyai.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3616998616424746476'
+  name: assemblyai-stt-3-7
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-assemblyai-stt-3-7@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: assemblyai-stt-3-7
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00005833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-assemblyai-stt-3-7@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/assemblyai-stt-3-7-realtime
+# Provider source: https://www.assemblyai.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3739688113364628417'
+  name: assemblyai-stt-3-7-realtime
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-assemblyai-stt-3-7-realtime@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: assemblyai-stt-3-7-realtime
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00008333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-assemblyai-stt-3-7-realtime@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/assemblyai-stt-3-7-realtime-agent
+# Provider source: https://www.assemblyai.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13843337385127219196'
+  name: assemblyai-stt-3-7-realtime-agent
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-assemblyai-stt-3-7-realtime-agent@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: assemblyai-stt-3-7-realtime-agent
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000125'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-assemblyai-stt-3-7-realtime-agent@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/best
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14591357075942023402'
+  name: best
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-best@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: best
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-best@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/nano
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13454354260610574713'
+  name: nano
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-nano@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: nano
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00010278'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-nano@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/universal-2
+# Provider source: https://www.assemblyai.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16024994808244559224'
+  name: universal-2
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-universal-2@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: universal-2
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00004167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-universal-2@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/universal-3-5-pro
+# Provider source: https://www.assemblyai.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10578607862733221474'
+  name: universal-3-5-pro
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-universal-3-5-pro@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: universal-3-5-pro
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00005833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-universal-3-5-pro@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: assemblyai/universal-3-6-pro
+# Provider source: https://www.assemblyai.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10911283270302966236'
+  name: universal-3-6-pro
+  namespace: assemblyai
+  revision: '1'
+use: base-models/assemblyai-universal-3-6-pro@1
+set:
+  provider: assemblyai/assemblyai@1
+  model: universal-3-6-pro
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000125'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/assemblyai-universal-3-6-pro@1
+    fields:
+    - input_duration_ms
+    estimate: true

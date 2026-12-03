@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13128729691599426463'
+  name: replicate-flux-kontext-apps-impossible-scenarios
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: flux-kontext-apps/impossible-scenarios
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/flux-kontext-apps/impossible-scenarios
+      note: Reference tariff from replicate/flux-kontext-apps-impossible-scenarios@1.
+      estimate: true

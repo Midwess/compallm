@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11797182167019336674'
+  name: heygen-lipsync-speed
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: heygen/lipsync-speed
+  price:
+    output_duration_ms:
+      amount: '0.0333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/heygen/lipsync-speed
+      note: Reference tariff from replicate/heygen-lipsync-speed@1.
+      estimate: true

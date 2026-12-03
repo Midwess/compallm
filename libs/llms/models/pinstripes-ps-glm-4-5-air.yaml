@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5239000830119948066'
+  name: pinstripes-ps-glm-4-5-air
+  namespace: base-models
+  revision: '1'
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/glm-4.5-air
+  price:
+    output_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pinstripes.io/
+      note: Reference tariff from pinstripes/ps-glm-4-5-air@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pinstripes.io/
+      note: Reference tariff from pinstripes/ps-glm-4-5-air@1.
+      estimate: true

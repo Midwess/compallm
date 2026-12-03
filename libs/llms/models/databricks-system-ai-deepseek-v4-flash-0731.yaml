@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1729124033480217617'
+  name: databricks-system-ai-deepseek-v4-flash-0731
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: system.ai.deepseek-v4-flash-0731
+  price:
+    cache_read_tokens:
+      amount: '0.035'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v4-flash-0731.
+    output_tokens:
+      amount: '0.27'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v4-flash-0731.
+    uncached_input_tokens:
+      amount: '0.0456'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v4-flash-0731.

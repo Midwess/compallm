@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17125189069729399218'
+  name: databricks-ai-decide
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: ai_decide
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.databricks.com/api/ai-functions/v1/ai-decide
+      note: Reference tariff from databricks/ai-decide@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.databricks.com/api/ai-functions/v1/ai-decide
+      note: Reference tariff from databricks/ai-decide@1.
+      estimate: true
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.databricks.com/api/ai-functions/v1/ai-decide
+      note: Reference tariff from databricks/ai-decide@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.databricks.com/api/ai-functions/v1/ai-decide
+      note: Reference tariff from databricks/ai-decide@1.
+      estimate: true

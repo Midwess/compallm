@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12413958946314062261'
+  name: google-gemini-exp-1114
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-exp-1114
+  price:
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/pricing
+      note: Reference tariff from gemini/gemini-exp-1114@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/pricing
+      note: Reference tariff from gemini/gemini-exp-1114@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-128k-tokens:
+    when: usage.input_tokens > 128000
+    priority: 228
+    set:
+      price:
+        output_tokens:
+          amount: '0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/pricing
+          note: Reference tariff from gemini/gemini-exp-1114@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/pricing
+          note: Reference tariff from gemini/gemini-exp-1114@1.
+          estimate: true

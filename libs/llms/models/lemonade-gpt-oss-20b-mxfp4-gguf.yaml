@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2344011227082242962'
+  name: lemonade-gpt-oss-20b-mxfp4-gguf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: lemonade/lemonade@1
+  model: gpt-oss-20b-mxfp4-GGUF
+  price:
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lemonade/gpt-oss-20b-mxfp4-gguf@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lemonade/gpt-oss-20b-mxfp4-gguf@1.
+      estimate: true

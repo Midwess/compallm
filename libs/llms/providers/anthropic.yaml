@@ -1,0 +1,3452 @@
+# Anthropic (`anthropic`) / Anthropic Text (`anthropic_text`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: anthropic, anthropic_text
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '18204766028571014026'
+  name: anthropic
+  namespace: anthropic
+  revision: '1'
+set:
+  config_url: https://api.anthropic.com/v1/models
+  connection:
+    protocol: anthropic
+    baseUrl: https://api.anthropic.com
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: x-api-key
+  headers:
+    anthropic-version: '2023-06-01'
+  models:
+    claude-fable-5: anthropic/claude-fable-5@1
+    claude-fable-5-1: anthropic/claude-fable-5-1@1
+    claude-fable-5-2: anthropic/claude-fable-5-2@1
+    claude-haiku-4-5: anthropic/claude-haiku-4-5@1
+    claude-haiku-4-5-20251001: anthropic/claude-haiku-4-5-20251001@1
+    claude-haiku-5-5: anthropic/claude-haiku-5-5@1
+    claude-mythos-5: anthropic/claude-mythos-5@1
+    claude-mythos-5-1: anthropic/claude-mythos-5-1@1
+    claude-mythos-5-2: anthropic/claude-mythos-5-2@1
+    claude-mythos-preview: anthropic/claude-mythos-preview@1
+    claude-opus-4-5: anthropic/claude-opus-4-5@1
+    claude-opus-4-5-20251101: anthropic/claude-opus-4-5-20251101@1
+    claude-opus-4-6: anthropic/claude-opus-4-6@1
+    claude-opus-4-6-20260205: anthropic/claude-opus-4-6-20260205@1
+    claude-opus-4-7: anthropic/claude-opus-4-7@1
+    claude-opus-4-7-20260416: anthropic/claude-opus-4-7-20260416@1
+    claude-opus-4-8: anthropic/claude-opus-4-8@1
+    claude-opus-5: anthropic/claude-opus-5@1
+    claude-opus-5-5: anthropic/claude-opus-5-5@1
+    claude-sonnet-4-6: anthropic/claude-sonnet-4-6@1
+    claude-sonnet-5: anthropic/claude-sonnet-5@1
+    claude-sonnet-5-5: anthropic/claude-sonnet-5-5@1
+---
+# Registry: claude-fable-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7566369600946252001'
+  name: claude-fable-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-fable-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsDynamicBudget: false
+      supportsDisable: false
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-fable-5-1
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4063688757662334910'
+  name: claude-fable-5-1
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-1@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-fable-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsDynamicBudget: false
+      supportsDisable: false
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-fable-5-2
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '398686513104697654'
+  name: claude-fable-5-2
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-2@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-fable-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsDynamicBudget: false
+      supportsDisable: false
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+      defaultEffort: high
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-haiku-4-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15852616415292278569'
+  name: claude-haiku-4-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-haiku-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: false
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsNativeEffort: false
+      supportsToolCalls: true
+      minBudgetTokens: 1024
+      supportsLegacyThinking: true
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 4096
+      maxBreakpoints: 4
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-haiku-4-5-20251001
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8660786886754309464'
+  name: claude-haiku-4-5-20251001
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5-20251001@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-haiku-4-5-20251001
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: false
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsNativeEffort: false
+      supportsToolCalls: true
+      minBudgetTokens: 1024
+      supportsLegacyThinking: true
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 4096
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5-20251001@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-haiku-5-5
+# Provider source: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14789620954323835315'
+  name: claude-haiku-5-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-haiku-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsSystemMessages: true
+      supportsMidConversationSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: false
+      defaultEffort: medium
+      enabledByDefault: true
+      supportsNativeEffort: true
+      supportsOutputConfig: true
+      supportsLowEffort: true
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: disabled}, {value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-100k-tokens:
+    when: usage.input_tokens > 100000
+    priority: 200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-100k-tokens-batches:
+    when: usage.input_tokens > 100000 && request.batch == true
+    priority: 10200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.3125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.025000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-1hr-above-100k-tokens:
+    when: usage.input_tokens > 100000 && request.cache_ttl_seconds == 3600
+    priority: 4200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.0625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.005000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-mythos-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3805384425460739347'
+  name: claude-mythos-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-mythos-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-mythos-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsOutputConfig: true
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-mythos-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-mythos-5-1
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '160683982760825484'
+  name: claude-mythos-5-1
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-mythos-5-1@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-mythos-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsOutputConfig: true
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-mythos-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-mythos-5-2
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13511436474023865208'
+  name: claude-mythos-5-2
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-mythos-5-2@1
+set:
+  capabilities:
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsDynamicBudget: false
+      supportsDisable: false
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+      defaultEffort: high
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    search:
+      webSearch: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+  provider: anthropic/anthropic@1
+  model: claude-mythos-5-2
+  operations:
+  - chat
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-mythos-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-mythos-preview
+# Provider source: https://platform.claude.com/docs/en/about-claude/models/overview
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3188097571287840776'
+  name: claude-mythos-preview
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-mythos-preview@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-mythos-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsOutputConfig: true
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+      minBudgetTokens: 1024
+      supportsLegacyThinking: true
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-mythos-preview@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Upstream deprecation: 2027-01-22
+# Upstream successor: claude-opus-5-5
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10860130965877674840'
+  name: claude-opus-4-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: false
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      minBudgetTokens: 1024
+      supportsLegacyThinking: true
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 4096
+      maxBreakpoints: 4
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        output_config: {type: select, choices: [{value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-5-20251101
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Upstream deprecation: 2027-01-22
+# Upstream successor: claude-opus-5-5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2816861839496250100'
+  name: claude-opus-4-5-20251101
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5-20251101@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-5-20251101
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: false
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      minBudgetTokens: 1024
+      supportsLegacyThinking: true
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 4096
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        output_config: {type: select, choices: [{value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5-20251101@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-6
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17575864342191272346'
+  name: claude-opus-4-6
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsLegacyThinking: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - max
+      minBudgetTokens: 1024
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 4096
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}, {value: adaptive}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-6-20260205
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18357488678162476791'
+  name: claude-opus-4-6-20260205
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6-20260205@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-6-20260205
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsLegacyThinking: true
+      supportsThinkingCachePreservation: true
+      supportsOutputConfig: true
+      supportsMaxEffort: true
+      minBudgetTokens: 1024
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 4096
+      maxBreakpoints: 4
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6-20260205@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-7
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9195544999019163117'
+  name: claude-opus-4-7
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 2048
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: disabled}, {value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-7-20260416
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7701258549036368744'
+  name: claude-opus-4-7-20260416
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7-20260416@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-7-20260416
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsThinkingCachePreservation: true
+      supportsOutputConfig: true
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 2048
+      maxBreakpoints: 4
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7-20260416@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-4-8
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7879926106849128296'
+  name: claude-opus-4-8
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-4-8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 1024
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: disabled}, {value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2041942794545896082'
+  name: claude-opus-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      enabledByDefault: true
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsPerTurnEffort: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: adaptive}], valueKey: type}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '3.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-opus-5-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11022528322031845374'
+  name: claude-opus-5-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-opus-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsSystemMessages: true
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      defaultEffort: medium
+      supportsDisable: false
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: disabled}, {value: adaptive}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-sonnet-4-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Upstream deprecation: 2026-11-30
+# Upstream successor: claude-sonnet-5-5
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9740882910559423369'
+  name: claude-sonnet-4-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-sonnet-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: false
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsNativeEffort: false
+      supportsToolCalls: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-sonnet-4-5-20250929
+# Provider source: https://docs.anthropic.com/en/docs/about-claude/pricing
+# Upstream deprecation: 2026-11-30
+# Upstream successor: claude-sonnet-5-5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14811223323779931083'
+  name: claude-sonnet-4-5-20250929
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5-20250929@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-sonnet-4-5-20250929
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: false
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsNativeEffort: false
+      supportsToolCalls: true
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    forced_tool_choice: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5-20250929@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-sonnet-4-6
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6626596584882636789'
+  name: claude-sonnet-4-6
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-sonnet-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: true
+      supportsMidConversationSystemMessages: false
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsLegacyThinking: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - max
+      minBudgetTokens: 1024
+      budgetDependsOnMaxTokens: true
+    tool_call:
+      parallelCalls: true
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 1024
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        output_config: {type: select, choices: [{value: max}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: enabled}, {value: adaptive}], valueKey: type}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-sonnet-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5400887936212869877'
+  name: claude-sonnet-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      enabledByDefault: true
+      supportsDynamicBudget: false
+      supportsDisable: true
+      supportsEffort: true
+      supportsNativeEffort: true
+      supportsThinkingCachePreservation: true
+      supportsToolCalls: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+      supportsResponseSchemaWithTools: true
+    prompt_caching:
+      minPrefixTokens: 1024
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        thinking: {type: select, choices: [{value: disabled}, {value: adaptive}], valueKey: type}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: claude-sonnet-5-5
+# Provider source: https://platform.claude.com/docs/en/about-claude/pricing
+# Context source: https://platform.claude.com/docs/en/about-claude/models/overview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13349491782294063479'
+  name: claude-sonnet-5-5
+  namespace: anthropic
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: anthropic/anthropic@1
+  model: claude-sonnet-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    pdf: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsDisable: false
+      supportsBetweenToolsThinking: true
+      supportsThinkingCachePreservation: true
+      supportsOutputConfig: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsComputerUse: true
+      supportsToolChoice: true
+      maxNameLength: 128
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching:
+      minPrefixTokens: 512
+      maxBreakpoints: 4
+    forced_tool_choice: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+        output_config: {type: select, choices: [{value: max}, {value: xhigh}, {value: high}, {value: medium}, {value: low}], valueKey: effort}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}, {value: xhigh}, {value: max}]}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: text}], valueKey: type}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        thinking: {type: select, choices: [{value: adaptive}, {value: between_tools}], valueKey: type}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

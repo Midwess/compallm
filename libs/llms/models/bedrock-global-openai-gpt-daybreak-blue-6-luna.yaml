@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11511279504670074614'
+  name: bedrock-global-openai-gpt-daybreak-blue-6-luna
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: global.openai.gpt-daybreak-blue-6-luna
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+      note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+      note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+      note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+      note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+          note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+          note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+          estimate: true
+        output_tokens:
+          amount: '0.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+          note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html
+          note: Reference tariff from bedrock/global-openai-gpt-daybreak-blue-6-luna@1.
+          estimate: true

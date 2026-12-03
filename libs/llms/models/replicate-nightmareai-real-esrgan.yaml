@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6855190752969921859'
+  name: replicate-nightmareai-real-esrgan
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: nightmareai/real-esrgan
+  price:
+    output_images:
+      amount: '0.002'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/nightmareai/real-esrgan
+      note: Reference tariff from replicate/nightmareai-real-esrgan@1.
+      estimate: true

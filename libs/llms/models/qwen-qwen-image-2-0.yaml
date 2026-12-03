@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5464919473771663214'
+  name: qwen-qwen-image-2-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen-image-2.0
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen-image-2-0@1.
+      estimate: true

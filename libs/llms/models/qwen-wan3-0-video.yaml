@@ -1,0 +1,67 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14901933904317975809'
+  name: qwen-wan3-0-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/wan3.0-video
+  capabilities:
+    vision: {}
+    audio: {}
+    video: {}
+  price:
+    output_duration_ms:
+      amount: '0.165025'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video
+      note: Reference tariff from dashscope/wan3-0-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.165025'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video
+          note: Reference tariff from dashscope/wan3-0-video@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.041256'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video
+          note: Reference tariff from dashscope/wan3-0-video@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.082513'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video
+          note: Reference tariff from dashscope/wan3-0-video@1.
+          estimate: true

@@ -3484,16 +3484,12 @@ export declare type CacheTypeDef = {
 						type: string;
 						args: never;
 					};
-					defaultTokens: {
-						type: number | null;
-						args: never;
-					};
 					maxTokens: {
 						type: number;
 						args: never;
 					};
 					minTokens: {
-						type: number;
+						type: number | null;
 						args: never;
 					};
 				};

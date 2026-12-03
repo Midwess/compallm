@@ -1,0 +1,158 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17201889894294542978'
+  name: vertex-ai-gemini-3-pro-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: gemini-3-pro-preview
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        output_tokens:
+          amount: '18.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+  cache-read-input-token-cost-above-200k-tokens-priority:
+    when: usage.input_tokens > 200000 && response.service_tier == "priority"
+    priority: 8300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.72000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        output_tokens:
+          amount: '32.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '7.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        output_tokens:
+          amount: '21.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-pro-preview@1.
+          estimate: true

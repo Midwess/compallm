@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18301622347701261957'
+  name: moonshotai-kimi-k2-0905
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: moonshotai/kimi-k2-0905
+  price:
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/moonshotai-kimi-k2-0905@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/moonshotai-kimi-k2-0905@1.
+      estimate: true

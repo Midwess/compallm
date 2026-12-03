@@ -1,0 +1,280 @@
+# Amazon Nova (`amazon_nova`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: amazon_nova
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3912827736158322863'
+  name: amazon-nova
+  namespace: amazon-nova
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.nova.amazon.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    amazon-nova-nova-lite-v1: amazon-nova/amazon-nova-nova-lite-v1@1
+    amazon-nova-nova-micro-v1: amazon-nova/amazon-nova-nova-micro-v1@1
+    amazon-nova-nova-premier-v1: amazon-nova/amazon-nova-nova-premier-v1@1
+    amazon-nova-nova-pro-v1: amazon-nova/amazon-nova-nova-pro-v1@1
+---
+# Registry: amazon-nova/nova-lite-v1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9780999906840021344'
+  name: amazon-nova-nova-lite-v1
+  namespace: amazon-nova
+  revision: '1'
+use: base-models/amazon-nova-amazon-nova-nova-lite-v1@1
+set:
+  provider: amazon-nova/amazon-nova@1
+  model: amazon-nova/nova-lite-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 300000
+    output: 10000
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 10000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/amazon-nova-amazon-nova-nova-lite-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: amazon-nova/nova-micro-v1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12898589897470505860'
+  name: amazon-nova-nova-micro-v1
+  namespace: amazon-nova
+  revision: '1'
+use: base-models/amazon-nova-amazon-nova-nova-micro-v1@1
+set:
+  provider: amazon-nova/amazon-nova@1
+  model: amazon-nova/nova-micro-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 128000
+    output: 10000
+  price:
+    uncached_input_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 10000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/amazon-nova-amazon-nova-nova-micro-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: amazon-nova/nova-premier-v1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '896458284410806692'
+  name: amazon-nova-nova-premier-v1
+  namespace: amazon-nova
+  revision: '1'
+use: base-models/amazon-nova-amazon-nova-nova-premier-v1@1
+set:
+  provider: amazon-nova/amazon-nova@1
+  model: amazon-nova/nova-premier-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 10000
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 10000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/amazon-nova-amazon-nova-nova-premier-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: amazon-nova/nova-pro-v1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8509592369910577929'
+  name: amazon-nova-nova-pro-v1
+  namespace: amazon-nova
+  revision: '1'
+use: base-models/amazon-nova-amazon-nova-nova-pro-v1@1
+set:
+  provider: amazon-nova/amazon-nova@1
+  model: amazon-nova/nova-pro-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 300000
+    output: 10000
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 10000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/amazon-nova-amazon-nova-nova-pro-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

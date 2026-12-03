@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7064506516278889638'
+  name: novita-baidu-ernie-4-5-21b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: baidu/ernie-4.5-21B-a3b
+  price:
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baidu-ernie-4-5-21b-a3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baidu-ernie-4-5-21b-a3b@1.
+      estimate: true

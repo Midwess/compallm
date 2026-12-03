@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9591643942167333184'
+  name: tngtech-deepseek-r1t2-chimera
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: tngtech/deepseek-r1t2-chimera
+  price:
+    cache_read_tokens:
+      amount: '0.02'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tngtech-deepseek-r1t2-chimera@1.
+    output_tokens:
+      amount: '2.625'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tngtech-deepseek-r1t2-chimera@1.
+    uncached_input_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tngtech-deepseek-r1t2-chimera@1.

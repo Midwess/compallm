@@ -1,0 +1,340 @@
+# Refuseless (`refuseless`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: refuseless
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16724660267454614074'
+  name: refuseless
+  namespace: refuseless
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.refuseless.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash-abliterated: refuseless/deepseek-v4-1-flash-abliterated@1
+    deepseek-v4-1-flash-fast: refuseless/deepseek-v4-1-flash-fast@1
+    glm-5-3-abliterated: refuseless/glm-5-3-abliterated@1
+    glm-5-3-flash-abliterated: refuseless/glm-5-3-flash-abliterated@1
+    minimax-m3-1-flash: refuseless/minimax-m3-1-flash@1
+---
+# Registry: refuseless/deepseek-v4.1-flash-abliterated
+# Provider source: https://refuseless.com/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1628403974351637448'
+  name: deepseek-v4-1-flash-abliterated
+  namespace: refuseless
+  revision: '1'
+use: base-models/refuseless-deepseek-v4-1-flash-abliterated@1
+set:
+  provider: refuseless/refuseless@1
+  model: deepseek-v4.1-flash-abliterated
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 130000
+  price:
+    cache_read_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/refuseless-deepseek-v4-1-flash-abliterated@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: refuseless/deepseek-v4.1-flash-fast
+# Provider source: https://refuseless.com/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '95172180327973530'
+  name: deepseek-v4-1-flash-fast
+  namespace: refuseless
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: refuseless/refuseless@1
+  model: deepseek-v4.1-flash-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.003000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: refuseless/glm-5.3-abliterated
+# Provider source: https://refuseless.com/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '182439831098590197'
+  name: glm-5-3-abliterated
+  namespace: refuseless
+  revision: '1'
+use: base-models/refuseless-glm-5-3-abliterated@1
+set:
+  provider: refuseless/refuseless@1
+  model: glm-5.3-abliterated
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/refuseless-glm-5-3-abliterated@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: refuseless/glm-5.3-flash-abliterated
+# Provider source: https://refuseless.com/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16887626670538378085'
+  name: glm-5-3-flash-abliterated
+  namespace: refuseless
+  revision: '1'
+use: base-models/refuseless-glm-5-3-flash-abliterated@1
+set:
+  provider: refuseless/refuseless@1
+  model: glm-5.3-flash-abliterated
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/refuseless-glm-5-3-flash-abliterated@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: refuseless/minimax-m3.1-flash
+# Provider source: https://refuseless.com/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3281984179471936850'
+  name: minimax-m3-1-flash
+  namespace: refuseless
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: refuseless/refuseless@1
+  model: minimax-m3.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 512000
+  price:
+    cache_read_tokens:
+      amount: '0.002000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

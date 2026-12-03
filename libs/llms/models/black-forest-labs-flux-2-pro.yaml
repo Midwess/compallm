@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9610102236710862764'
+  name: black-forest-labs-flux-2-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: black-forest-labs/flux.2-pro
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/black-forest-labs-flux-2-pro@1.
+      estimate: true

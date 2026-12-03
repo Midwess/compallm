@@ -1,0 +1,130 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8080503900471992459'
+  name: qwen-qwen3-7-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: qwen/qwen3.7-flash
+  price:
+    cache_read_tokens:
+      amount: '0.006'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+    cache_write_tokens:
+      amount: '0.038'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+    output_tokens:
+      amount: '0.13'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+    uncached_input_tokens:
+      amount: '0.03'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+rules:
+  provider-override-1:
+    when: usage.input_tokens >= 32000
+    priority: 32200
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.02'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+        cache_write_tokens:
+          amount: '0.125'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+        output_tokens:
+          amount: '0.4'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+        uncached_input_tokens:
+          amount: '0.1'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+  provider-override-2:
+    when: usage.input_tokens >= 256000
+    priority: 256200
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.04'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+        cache_write_tokens:
+          amount: '0.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+        output_tokens:
+          amount: '0.8'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.
+        uncached_input_tokens:
+          amount: '0.2'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-7-flash@1.

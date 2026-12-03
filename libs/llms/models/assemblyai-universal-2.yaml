@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11746477256904316254'
+  name: assemblyai-universal-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: assemblyai/assemblyai@1
+  model: universal-2
+  price:
+    input_duration_ms:
+      amount: '0.00004167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.assemblyai.com/pricing
+      note: Reference tariff from assemblyai/universal-2@1.
+      estimate: true

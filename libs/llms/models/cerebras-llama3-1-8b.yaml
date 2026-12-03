@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15964189672207939668'
+  name: cerebras-llama3-1-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cerebras/cerebras@1
+  model: llama3.1-8b
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cerebras/llama3-1-8b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cerebras/llama3-1-8b@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5281043796219044120'
+  name: aiml-flux-kontext-max-text-to-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: flux/kontext-max/text-to-image
+  price:
+    output_images:
+      amount: '0.104'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aimlapi.com/
+      note: Reference tariff from aiml/flux-kontext-max-text-to-image@1.
+      estimate: true

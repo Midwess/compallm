@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2037268670387463379'
+  name: qwen-happyhorse-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen/happyhorse-1.0
+  price:
+    output_duration_ms:
+      amount: '0.28'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/alibaba/happyhorse-1.0
+      note: Reference tariff from replicate/alibaba-happyhorse-1-0@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.28'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/alibaba/happyhorse-1.0
+          note: Reference tariff from replicate/alibaba-happyhorse-1-0@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/alibaba/happyhorse-1.0
+          note: Reference tariff from replicate/alibaba-happyhorse-1-0@1.
+          estimate: true

@@ -1,0 +1,81 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14622623648778876818'
+  name: vertex-ai-deep-research-preview-04-2026
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: deep-research-preview-04-2026
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/model-garden/pricing
+      note: Reference tariff from vertex-ai/deep-research-preview-04-2026@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/model-garden/pricing
+      note: Reference tariff from vertex-ai/deep-research-preview-04-2026@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/model-garden/pricing
+      note: Reference tariff from vertex-ai/deep-research-preview-04-2026@1.
+      estimate: true
+rules:
+  search-high:
+    when: request.search_context_size == "high"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://cloud.google.com/model-garden/pricing
+          note: Reference tariff from vertex-ai/deep-research-preview-04-2026@1.
+          estimate: true
+  search-low:
+    when: request.search_context_size == "low"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://cloud.google.com/model-garden/pricing
+          note: Reference tariff from vertex-ai/deep-research-preview-04-2026@1.
+          estimate: true
+  search-medium:
+    when: request.search_context_size == "medium"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://cloud.google.com/model-garden/pricing
+          note: Reference tariff from vertex-ai/deep-research-preview-04-2026@1.
+          estimate: true

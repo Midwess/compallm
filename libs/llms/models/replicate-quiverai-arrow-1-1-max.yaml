@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6936869464579265210'
+  name: replicate-quiverai-arrow-1-1-max
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: quiverai/arrow-1.1-max
+  price:
+    output_images:
+      amount: '0.25'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/quiverai/arrow-1.1-max
+      note: Reference tariff from replicate/quiverai-arrow-1-1-max@1.
+      estimate: true

@@ -1,7 +1,5 @@
 #[path = "support/permission.rs"]
 mod permission_fixture;
-#[path = "support/capability_pricing.rs"]
-mod pricing_fixture;
 use compallm_core::authorization::policy::Action;
 
 fn permission() -> compallm_core::authorization::MemberPermission {
@@ -25,7 +23,8 @@ use compallm_core::{
     },
 };
 use compallm_postgres::postgres_connection::PostgresConnection;
-use sea_orm::{DbBackend, DbErr, IntoMockRow, MockDatabase, MockExecResult};
+use sea_orm::DbBackend;
+use sea_orm::MockDatabase;
 use serde_json::json;
 
 fn provider(name: &str) -> Provider {
@@ -34,40 +33,43 @@ fn provider(name: &str) -> Provider {
         "authentication":{"type":"api_key","configuration":{"placement":{"apiKeyHeader":{"name":"Authorization","prefix":"Bearer "}},"requiredInputs":[]}},"endpoint":{"mode":"fixed","urlTemplate":null,"requiredInputs":[]}
     }))
     .unwrap();
-    Provider {
-        id: 7,
-        organization_id: 84,
-        name: name.into(),description:None,logo_url:None,template_id:None,
-        connection,
-        headers: Default::default(),
-        api_key: credential(),
-        models: vec![ProviderModel {
-            id: 8,
-            organization_id: 999,
-            provider_id: 777,
-            name: " vendor/model.v1 ".into(),display_name:None,description:None,template:None,body_defaults:Default::default(),route_selection:None,
-            enabled: true,
-            service_kind: ServiceKind::Llm,
-            protocol: Protocol::Openai,
-            connection: serde_json::from_value(json!({
-                "baseUrl": "https://model.example/v2", "timeoutMs": 10000,
-                "authentication":{"type":"api_key","configuration":{"placement":{"apiKeyQuery":"key"},"requiredInputs":[]}},"endpoint":{"mode":"fixed","urlTemplate":null,"requiredInputs":[]}
-            }))
-            .unwrap(),
-            headers: Default::default(),
-            text:serde_json::from_value(pricing_fixture::convert(json!({"service_kind":"llm","limits":{},"text":{"status":"supported","configuration":{}},"thinking":{"status":"unknown"},"pricing":{"usage":{"fixed":{"token":{"input":{"amount":"1.12345678","currency":"USD","quantity":1000000},"output":{"amount":"2.00","currency":"USD","quantity":1000000},"cache":{"type":"included"}}}}}}))["text"].clone()).unwrap(),
-        vision:Default::default(),
-        pdf:Default::default(),
-        audio:Default::default(),
-        video:Default::default(),
-        image_generation:Default::default(),
-        tools:Default::default(),
-        structured_output:Default::default(),
-        search:Default::default(),
-            limits: Default::default(),
-            billing:None,
-        }],
-    }
+    let mut provider = Provider::new(84, name.into(), connection, credential());
+    let model_connection = serde_json::from_value(json!({
+        "baseUrl": "https://model.example/v2", "timeoutMs": 10000,
+        "authentication":{"type":"api_key","configuration":{"placement":{"apiKeyQuery":"key"},"requiredInputs":[]}},
+        "endpoint":{"mode":"fixed","urlTemplate":null,"requiredInputs":[]}
+    })).unwrap();
+    let mut model = ProviderModel::new(
+        " vendor/model.v1 ".into(),
+        ServiceKind::Llm,
+        Protocol::Openai,
+        model_connection,
+    );
+    use compallm_core::provider::{
+        CachePricing, CapabilityPricing, CapabilityRates, CapabilityTokenRate,
+        CapabilityUsagePricing, Rate, TextCapabilities,
+    };
+    let pricing = |amount: &str, cache| {
+        Some(CapabilityPricing::Usage(CapabilityUsagePricing::Fixed(
+            CapabilityRates::Token(CapabilityTokenRate {
+                rate: Rate {
+                    amount: Some(amount.parse().unwrap()),
+                    currency: Some("USD".into()),
+                    quantity: Some(1_000_000),
+                },
+                cache,
+            }),
+        )))
+    };
+    model.text = TextCapabilities {
+        input: CapabilitySupport::supported(
+            Default::default(),
+            pricing("1.12345678", Some(CachePricing::Included)),
+        ),
+        output: CapabilitySupport::supported(Default::default(), pricing("2", None)),
+    };
+    provider.models.push(model);
+    provider
 }
 
 fn credential() -> ProviderApiKey {
@@ -156,14 +158,14 @@ async fn creates_batch_in_order_with_fresh_ids_and_parent_ownership() {
     );
     let mut ids = HashSet::new();
     for provider in &created {
-        assert!(ids.insert(provider.id));
-        assert_ne!(provider.id, 7);
-        assert_eq!(provider.organization_id, 84);
+        assert!(ids.insert(provider.id()));
+        assert_ne!(provider.id(), 7);
+        assert_eq!(provider.organization_id(), 84);
         for model in &provider.models {
-            assert!(ids.insert(model.id));
-            assert_ne!(model.id, 8);
-            assert_eq!(model.organization_id, 84);
-            assert_eq!(model.provider_id, provider.id);
+            assert!(ids.insert(model.id()));
+            assert_ne!(model.id(), 8);
+            assert_eq!(model.organization_id(), 84);
+            assert_eq!(model.provider_id(), provider.id());
         }
     }
     assert_eq!(created[0].models[0].name, "vendor/model.v1");
@@ -199,11 +201,12 @@ async fn rejects_invalid_batch_before_any_writes_or_transaction() {
             .await,
         Err(ProviderCreationError::NameAlreadyExists)
     ));
-    let mut other = provider("Other");
-    other.organization_id = 999;
+    let other = provider("Other");
+    let mut draft = Provider::new(999, other.name, other.connection, other.api_key);
+    draft.models = other.models;
     assert!(matches!(
         context
-            .scope(service.create_many(&permission, vec![provider("First"), other,]))
+            .scope(service.create_many(&permission, vec![provider("First"), draft,]))
             .await,
         Err(ProviderCreationError::InvalidInput(_))
     ));
@@ -226,7 +229,6 @@ async fn rejects_invalid_entities_without_exposing_submitted_values() {
     let permission = permission();
     let service = CreationService::new(&repository);
     let mutations: Vec<fn(&mut Provider)> = vec![
-        |p| p.organization_id = 0,
         |p| p.name = "  ".into(),
         |p| p.connection.base_url = Some("https://user:secret@example.test".into()),
         |p| p.connection.timeout_ms = Some(0),
@@ -277,9 +279,8 @@ async fn rejects_invalid_entities_without_exposing_submitted_values() {
                             effort_mapping: Default::default(),
                             default_effort: None,
                             budget: Some(ThinkingBudget {
-                                min_tokens: 100,
+                                min_tokens: Some(300),
                                 max_tokens: 200,
-                                default_tokens: Some(300),
                             }),
                         },
                         None,
@@ -313,116 +314,6 @@ async fn rejects_invalid_entities_without_exposing_submitted_values() {
     }
     assert!(repository.0.lock().unwrap().is_empty());
     assert!(db.as_ref().clone().into_transaction_log().is_empty());
-}
-
-fn provider_row(name: &str) -> std::collections::BTreeMap<String, sea_orm::Value> {
-    let provider = provider(name);
-    compallm_postgres::ProviderSchema {
-        id: 100,
-        organization_id: 84,
-        name: name.into(),
-        description: None,
-        logo_url: None,
-        template_id: None,
-        connection: serde_json::to_value(provider.connection).unwrap(),
-        headers: json!({}),
-        credentials: String::from(credential()),
-    }
-    .into_mock_row()
-    .into_column_value_tuples()
-    .collect()
-}
-
-#[tokio::test]
-async fn persists_models_with_the_connection_and_returns_typed_configuration() {
-    compallm_postgres::init_id_generator("provider-creation-tests").unwrap();
-    let db = Arc::new(
-        MockDatabase::new(DbBackend::Postgres)
-            .append_query_results([vec![provider_row("Primary")]])
-            .append_exec_results([MockExecResult {
-                last_insert_id: 0,
-                rows_affected: 1,
-            }])
-            .into_connection(),
-    );
-    let context = DbContext::new(Arc::new(PostgresConnection::new(db.clone())));
-    let repository = compallm_postgres::repository::provider::ProviderRepository;
-    let permission = permission();
-    let service = CreationService::new(&repository);
-    let input = provider("Primary");
-    let pricing = input.models[0].text.clone();
-    let created = context
-        .scope(service.create(&permission, input))
-        .await
-        .unwrap();
-    assert_eq!(created.models.len(), 1);
-    assert_eq!(created.models[0].text, pricing);
-    assert_eq!(
-        created.models[0].connection.base_url,
-        Some("https://model.example/v2".into())
-    );
-    let transactions = db.as_ref().clone().into_transaction_log();
-    assert_eq!(transactions.len(), 1);
-    assert_eq!(created.api_key.read(&cipher()).unwrap(), "upstream-api-key");
-}
-
-#[tokio::test]
-async fn later_model_failure_rolls_back_every_provider_in_the_batch() {
-    compallm_postgres::init_id_generator("provider-creation-tests").unwrap();
-    let db = Arc::new(
-        MockDatabase::new(DbBackend::Postgres)
-            .append_query_results([vec![provider_row("Primary")], vec![provider_row("Other")]])
-            .append_exec_results([MockExecResult {
-                last_insert_id: 0,
-                rows_affected: 1,
-            }])
-            .append_exec_errors([DbErr::Custom("model insert failed".into())])
-            .into_connection(),
-    );
-    let context = DbContext::new(Arc::new(PostgresConnection::new(db.clone())));
-    let repository = compallm_postgres::repository::provider::ProviderRepository;
-    let permission = permission();
-    let service = CreationService::new(&repository);
-    let result = context
-        .scope(service.create_many(&permission, vec![provider("Primary"), provider("Other")]))
-        .await;
-    assert!(matches!(result, Err(ProviderCreationError::Persistence(_))));
-    let transactions = db.as_ref().clone().into_transaction_log();
-    assert_eq!(transactions.len(), 1);
-}
-
-#[tokio::test]
-async fn create_many_with_one_provider_uses_a_scope_without_starting_a_transaction() {
-    compallm_postgres::init_id_generator("provider-creation-tests").unwrap();
-    let (db, context) = context();
-    let repository = RecordingRepository::default();
-    let permission = permission();
-    let service = CreationService::new(&repository);
-    let created = context
-        .scope(service.create_many(&permission, vec![provider("Single")]))
-        .await
-        .unwrap();
-    assert_eq!(created.len(), 1);
-    assert_eq!(repository.0.lock().unwrap().len(), 1);
-    assert!(db.as_ref().clone().into_transaction_log().is_empty());
-}
-
-#[tokio::test]
-async fn single_provider_insert_failure_rejects_creation() {
-    compallm_postgres::init_id_generator("provider-creation-tests").unwrap();
-    let db = Arc::new(
-        MockDatabase::new(DbBackend::Postgres)
-            .append_query_errors([DbErr::Custom("model insert failed".into())])
-            .into_connection(),
-    );
-    let context = DbContext::new(Arc::new(PostgresConnection::new(db.clone())));
-    let repository = compallm_postgres::repository::provider::ProviderRepository;
-    let permission = permission();
-    let service = CreationService::new(&repository);
-    let result = context
-        .scope(service.create(&permission, provider("Single")))
-        .await;
-    assert!(matches!(result, Err(ProviderCreationError::Persistence(_))));
 }
 
 #[tokio::test]

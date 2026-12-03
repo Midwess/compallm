@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8365512094159369797'
+  name: tencent-hy4-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: tencent/hy4-preview
+  price:
+    cache_read_tokens:
+      amount: '0.021000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/hy4-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2505000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/hy4-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.417000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/hy4-preview@1.
+      estimate: true

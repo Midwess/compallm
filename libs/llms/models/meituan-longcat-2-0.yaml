@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6811392414487832742'
+  name: meituan-longcat-2-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: meituan/longcat-2.0
+  price:
+    cache_read_tokens:
+      amount: '0.015492000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/longcat-2-0@1.
+      estimate: true
+    output_tokens:
+      amount: '3.0984000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/longcat-2-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.7746000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/longcat-2-0@1.
+      estimate: true

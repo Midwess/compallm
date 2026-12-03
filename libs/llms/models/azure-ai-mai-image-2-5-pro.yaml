@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5499091734404652597'
+  name: azure-ai-mai-image-2-5-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: MAI-Image-2.5-Pro
+  price:
+    input_image_tokens:
+      amount: '8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-mai-image-2-5-pro-and-mai-voice-2-flash-in-microsoft-foundry/4539446
+      note: Reference tariff from azure-ai/mai-image-2-5-pro@1.
+      estimate: true
+    output_image_tokens:
+      amount: '106'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-mai-image-2-5-pro-and-mai-voice-2-flash-in-microsoft-foundry/4539446
+      note: Reference tariff from azure-ai/mai-image-2-5-pro@1.
+      estimate: true
+    output_images:
+      amount: '0.1085'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-mai-image-2-5-pro-and-mai-voice-2-flash-in-microsoft-foundry/4539446
+      note: Reference tariff from azure-ai/mai-image-2-5-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-mai-image-2-5-pro-and-mai-voice-2-flash-in-microsoft-foundry/4539446
+      note: Reference tariff from azure-ai/mai-image-2-5-pro@1.
+      estimate: true

@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10186703347341165967'
+  name: apiserpent-deep-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: apiserpent/apiserpent@1
+  model: deep_search
+  price:
+    search_queries:
+      amount: '0.0006'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from apiserpent/deep-search@1.
+      estimate: true

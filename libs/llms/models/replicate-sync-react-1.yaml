@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7062451673109831216'
+  name: replicate-sync-react-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: sync/react-1
+  price:
+    output_duration_ms:
+      amount: '0.167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/sync/react-1
+      note: Reference tariff from replicate/sync-react-1@1.
+      estimate: true

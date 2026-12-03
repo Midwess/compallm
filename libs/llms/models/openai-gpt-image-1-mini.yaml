@@ -1,0 +1,191 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10719937031088001368'
+  name: openai-gpt-image-1-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-image-1-mini
+  price:
+    cache_read_image_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-image-1-mini@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-image-1-mini@1.
+      estimate: true
+    input_image_tokens:
+      amount: '2.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-image-1-mini@1.
+      estimate: true
+    output_image_tokens:
+      amount: '8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-image-1-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-image-1-mini@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_image_tokens:
+          amount: '0.13'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-image-1-mini@1.
+          estimate: true
+        cache_read_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-image-1-mini@1.
+          estimate: true
+        input_image_tokens:
+          amount: '1.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-image-1-mini@1.
+          estimate: true
+        output_image_tokens:
+          amount: '4'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-image-1-mini@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-image-1-mini@1.
+          estimate: true
+  low-1024-x-1024-gpt-image-1-mini:
+    when: request.image.size == "1024x1024" && request.image.quality == "low" && (has(usage.output_image_tokens) == false || usage.output_image_tokens == 0)
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.005'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
+          note: Estimated output charge for the selected image size and quality.
+  low-1024-x-1536-gpt-image-1-mini:
+    when: request.image.size == "1024x1536" && request.image.quality == "low" && (has(usage.output_image_tokens) == false || usage.output_image_tokens == 0)
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.006'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
+          note: Estimated output charge for the selected image size and quality.
+  low-1536-x-1024-gpt-image-1-mini:
+    when: request.image.size == "1536x1024" && request.image.quality == "low" && (has(usage.output_image_tokens) == false || usage.output_image_tokens == 0)
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.006'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
+          note: Estimated output charge for the selected image size and quality.
+  medium-1024-x-1024-gpt-image-1-mini:
+    when: request.image.size == "1024x1024" && request.image.quality == "medium" && (has(usage.output_image_tokens) == false || usage.output_image_tokens == 0)
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.011'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
+          note: Estimated output charge for the selected image size and quality.
+  medium-1024-x-1536-gpt-image-1-mini:
+    when: request.image.size == "1024x1536" && request.image.quality == "medium" && (has(usage.output_image_tokens) == false || usage.output_image_tokens == 0)
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.015'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
+          note: Estimated output charge for the selected image size and quality.
+  medium-1536-x-1024-gpt-image-1-mini:
+    when: request.image.size == "1536x1024" && request.image.quality == "medium" && (has(usage.output_image_tokens) == false || usage.output_image_tokens == 0)
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.015'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://developers.openai.com/api/docs/guides/image-generation#calculating-costs
+          note: Estimated output charge for the selected image size and quality.

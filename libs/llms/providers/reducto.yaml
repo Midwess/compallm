@@ -1,0 +1,82 @@
+# Reducto (`reducto`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: reducto
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8893822914322844745'
+  name: reducto
+  namespace: reducto
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    parse-legacy: reducto/parse-legacy@1
+    parse-v3: reducto/parse-v3@1
+---
+# Registry: reducto/parse-legacy
+# Provider source: https://reducto.ai/pricing
+# Upstream operation paths in registry: /v1/ocr
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13114099599042976814'
+  name: parse-legacy
+  namespace: reducto
+  revision: '1'
+use: base-models/reducto-parse-legacy@1
+set:
+  provider: reducto/reducto@1
+  model: parse-legacy
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+  price:
+    ocr_credits:
+      amount: '0.015'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: credit
+fallback:
+  price:
+  - use: base-models/reducto-parse-legacy@1
+    fields:
+    - ocr_credits
+    estimate: true
+---
+# Registry: reducto/parse-v3
+# Provider source: https://reducto.ai/pricing
+# Upstream operation paths in registry: /v1/ocr
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10550371176840221278'
+  name: parse-v3
+  namespace: reducto
+  revision: '1'
+use: base-models/reducto-parse-v3@1
+set:
+  provider: reducto/reducto@1
+  model: parse-v3
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+  price:
+    ocr_credits:
+      amount: '0.015'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: credit
+fallback:
+  price:
+  - use: base-models/reducto-parse-v3@1
+    fields:
+    - ocr_credits
+    estimate: true

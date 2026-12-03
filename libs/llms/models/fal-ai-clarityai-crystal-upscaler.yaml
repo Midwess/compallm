@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12056152144174578008'
+  name: fal-ai-clarityai-crystal-upscaler
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: clarityai/crystal-upscaler
+  price:
+    processed_megapixels:
+      amount: '0.016'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/clarityai/crystal-upscaler
+      note: Reference tariff from fal-ai/clarityai-crystal-upscaler@1.
+      estimate: true

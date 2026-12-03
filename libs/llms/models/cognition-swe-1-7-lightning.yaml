@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8250269552269232373'
+  name: cognition-swe-1-7-lightning
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cognition/cognition@1
+  model: swe-1.7-lightning
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.devin.ai/desktop/models
+      note: Reference tariff from cognition/swe-1-7-lightning@1.
+      estimate: true
+    output_tokens:
+      amount: '12.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.devin.ai/desktop/models
+      note: Reference tariff from cognition/swe-1-7-lightning@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.devin.ai/desktop/models
+      note: Reference tariff from cognition/swe-1-7-lightning@1.
+      estimate: true

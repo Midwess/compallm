@@ -1,0 +1,37 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11892972443082957496'
+  name: replicate-philz1337x-clarity-pro-upscaler
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: philz1337x/clarity-pro-upscaler
+  price:
+    output_pixels:
+      amount: '0.03'
+      per:
+        quantity: '1000000'
+        unit: pixel
+      currency: USD
+      source: https://replicate.com/philz1337x/clarity-pro-upscaler
+      note: Reference tariff from replicate/philz1337x-clarity-pro-upscaler@1.
+      estimate: true
+rules:
+  minimum-output-image-price:
+    when: usage.output_images == 1 && usage.output_pixels < 1000000
+    priority: 100
+    set:
+      price:
+        output_images:
+          amount: '0.03'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://replicate.com/philz1337x/clarity-pro-upscaler/readme
+          note: Reference tariff from replicate/philz1337x-clarity-pro-upscaler@1.
+          estimate: true
+        output_pixels:
+          coveredBy: output_images

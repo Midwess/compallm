@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12053940390155631864'
+  name: ai21-jamba-large-1-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ai21/ai21@1
+  model: ai21/jamba-large-1.6
+  price:
+    output_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ai21/jamba-large-1-6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ai21/jamba-large-1-6@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14369393189663608858'
+  name: jinaai-jina-reranker-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: jina-ai/jina-ai@1
+  model: jinaai/jina-reranker-v3
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://jina.ai/reranker/
+      note: Reference tariff from jina-ai/jina-reranker-v3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://jina.ai/reranker/
+      note: Reference tariff from jina-ai/jina-reranker-v3@1.
+      estimate: true

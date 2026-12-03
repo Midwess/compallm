@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11722922394664396823'
+  name: fal-ai-sonilo-v1-1-video-to-video-sound-effects
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: sonilo/v1.1/video-to-video-sound-effects
+  price:
+    output_duration_ms:
+      amount: '0.009'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/sonilo/v1.1/video-to-video-sound-effects
+      note: Reference tariff from fal-ai/sonilo-v1-1-video-to-video-sound-effects@1.
+      estimate: true

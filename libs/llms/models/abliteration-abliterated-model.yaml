@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13858748795069864452'
+  name: abliteration-abliterated-model
+  namespace: base-models
+  revision: '1'
+set:
+  provider: abliteration/abliteration@1
+  model: abliterated-model
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://abliteration.ai/pricing
+      note: Reference tariff from abliteration/abliterated-model@1.
+      estimate: true
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://abliteration.ai/pricing
+      note: Reference tariff from abliteration/abliterated-model@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://abliteration.ai/pricing
+      note: Reference tariff from abliteration/abliterated-model@1.
+      estimate: true

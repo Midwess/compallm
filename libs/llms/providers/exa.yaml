@@ -1,0 +1,70 @@
+# Exa AI (`exa_ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: exa_ai
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4355612509876491611'
+  name: exa
+  namespace: exa
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.exa.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: x-api-key
+  models:
+    search: exa/search@1
+---
+# Registry: exa_ai/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1208477870060910881'
+  name: search
+  namespace: exa
+  revision: '1'
+use: base-models/exa-search@1
+set:
+  provider: exa/exa@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries: unknown
+rules:
+  price-range-1:
+    when: request.max_results >= 0 && request.max_results <= 25
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.005'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+  price-range-2:
+    when: request.max_results >= 26 && request.max_results <= 100
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.025'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: query
+fallback:
+  price:
+  - use: base-models/exa-search@1
+    fields:
+    - search_queries
+    estimate: true

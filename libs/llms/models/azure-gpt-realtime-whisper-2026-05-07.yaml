@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6910030876473187955'
+  name: azure-gpt-realtime-whisper-2026-05-07
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-realtime-whisper-2026-05-07
+  price:
+    input_duration_ms:
+      amount: '0.0002833333333333333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/gpt-realtime-whisper
+      note: Reference tariff from azure/gpt-realtime-whisper-2026-05-07@1.
+      estimate: true

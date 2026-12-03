@@ -1,0 +1,34 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8413108358428344166'
+  name: cohere-command-r-plus-08-2024
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/command-r-plus-08-2024
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  price:
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cohere/command-r-plus-08-2024@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cohere/command-r-plus-08-2024@1.
+      estimate: true

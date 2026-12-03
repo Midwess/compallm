@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5426515870829059780'
+  name: google-flash-image-3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: google/flash-image-3.1
+  price:
+    output_images:
+      amount: '0.04657'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/google-flash-image-3-1@1.
+      estimate: true

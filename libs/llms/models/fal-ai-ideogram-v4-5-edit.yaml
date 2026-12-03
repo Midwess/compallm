@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16858484734453388712'
+  name: fal-ai-ideogram-v4-5-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: ideogram/v4.5/edit
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/ideogram/v4.5/edit
+      note: Reference tariff from fal-ai/ideogram-v4-5-edit@1.
+      estimate: true

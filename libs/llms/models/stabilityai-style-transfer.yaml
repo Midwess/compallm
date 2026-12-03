@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16297926144354433292'
+  name: stabilityai-style-transfer
+  namespace: base-models
+  revision: '1'
+set:
+  provider: stability-ai/stability-ai@1
+  model: stabilityai/style-transfer
+  price:
+    edited_images:
+      amount: '0.008'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from stability-ai/style-transfer@1.
+      estimate: true

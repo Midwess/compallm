@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13853505430440898774'
+  name: aiml-flux-dev
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: flux/dev
+  price:
+    output_images:
+      amount: '0.033'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aimlapi.com/
+      note: Reference tariff from aiml/flux-dev@1.
+      estimate: true

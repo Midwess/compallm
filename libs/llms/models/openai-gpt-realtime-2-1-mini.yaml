@@ -1,0 +1,105 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6150702674978157429'
+  name: openai-gpt-realtime-2-1-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-realtime-2.1-mini
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    audio_generation: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    forced_tool_choice: {}
+    prompt_caching: {}
+  price:
+    cache_read_audio_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    cache_read_image_tokens:
+      amount: '0.08'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    cache_write_audio_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    input_image_tokens:
+      amount: '0.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    output_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-2-1-mini@1.
+      estimate: true

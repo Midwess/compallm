@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6459497163548230659'
+  namespace: base-models
+  name: featherless-ai-qwerky-72b
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: featherless-ai/Qwerky-72B
+  price:
+    uncached_input_tokens:
+      amount: '0.50'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nano-gpt.com/models/text/featherless-ai/Qwerky-72B
+      note: NanoGPT published routed API reference rate for featherless-ai/Qwerky-72B. Historical offer. The reference endpoint is unavailable.
+    output_tokens:
+      amount: '0.50'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nano-gpt.com/models/text/featherless-ai/Qwerky-72B
+      note: NanoGPT published routed API reference rate for featherless-ai/Qwerky-72B. Historical offer. The reference endpoint is unavailable.
+    cache_read_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nano-gpt.com/models/text/featherless-ai/Qwerky-72B
+      note: NanoGPT published routed API reference rate for featherless-ai/Qwerky-72B. Historical offer. The reference endpoint is unavailable.

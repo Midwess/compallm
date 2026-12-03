@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8536059145288023437'
+  name: nace-drex-max-v1-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nace/nace@1
+  model: drex-max-v1.1
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://console.nace.ai/docs/drex/guides/drex-max
+      note: Reference tariff from nace/drex-max-v1-1@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://console.nace.ai/docs/drex/guides/drex-max
+      note: Reference tariff from nace/drex-max-v1-1@1.
+      estimate: true

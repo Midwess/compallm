@@ -1,0 +1,18 @@
+# Galadriel (`galadriel`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: galadriel
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4277316938258052561'
+  name: galadriel
+  namespace: galadriel
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.galadriel.com/v1
+  models: {}

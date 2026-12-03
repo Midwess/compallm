@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11257683073253994003'
+  name: empiriolabs-nova-micro-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-micro-1-0
+  price:
+    cache_read_tokens:
+      amount: '0.0224000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-micro-1-0
+      note: Reference tariff from empiriolabs/nova-micro-1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.16000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-micro-1-0
+      note: Reference tariff from empiriolabs/nova-micro-1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-micro-1-0
+      note: Reference tariff from empiriolabs/nova-micro-1-0@1.
+      estimate: true

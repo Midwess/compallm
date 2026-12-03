@@ -1,0 +1,23 @@
+# NanoGPT (`nanogpt`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nano-gpt, nanogpt
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16717339316689469158'
+  name: nanogpt
+  namespace: nanogpt
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models: {}

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4096323680686697507'
+  name: reka-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: reka/reka@1
+  model: reka-flash
+  price:
+    uncached_input_tokens:
+      amount: '0.80'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.usagepricing.com/blueprint/activity/reka-ai-2026-10-15-gateway-open-models-catalog
+      note: Historical text-token rate from Reka’s archived API pricing table.
+    output_tokens:
+      amount: '2.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.usagepricing.com/blueprint/activity/reka-ai-2026-10-15-gateway-open-models-catalog
+      note: Historical text-token rate from Reka’s archived API pricing table.

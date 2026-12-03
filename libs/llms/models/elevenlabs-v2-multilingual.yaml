@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16985044137446057565'
+  name: elevenlabs-v2-multilingual
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: elevenlabs/v2-multilingual
+  price:
+    input_characters:
+      amount: '0.0001'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/elevenlabs/v2-multilingual
+      note: Reference tariff from replicate/elevenlabs-v2-multilingual@1.
+      estimate: true

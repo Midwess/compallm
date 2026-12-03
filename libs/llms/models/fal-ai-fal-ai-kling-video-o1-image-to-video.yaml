@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13936362459111163234'
+  name: fal-ai-fal-ai-kling-video-o1-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/kling-video/o1/image-to-video
+  price:
+    output_duration_ms:
+      amount: '0.112'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/kling-video/o1/image-to-video
+      note: Reference tariff from fal-ai/fal-ai-kling-video-o1-image-to-video@1.
+      estimate: true

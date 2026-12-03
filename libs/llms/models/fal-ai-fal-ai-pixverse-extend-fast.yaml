@@ -1,0 +1,68 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4699009662220364832'
+  name: fal-ai-fal-ai-pixverse-extend-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/pixverse/extend/fast
+  price: unknown
+rules:
+  clip-5s-1080p:
+    when: request.video.duration_ms == 5000 && request.video.resolution == "1080p"
+    priority: 30
+    set:
+      price:
+        output_videos:
+          amount: '0.8'
+          per:
+            quantity: '1'
+            unit: video
+          currency: USD
+          source: https://fal.ai/models/fal-ai/pixverse/extend/fast
+          note: Reference tariff from fal-ai/fal-ai-pixverse-extend-fast@1.
+          estimate: true
+  clip-5s-360p:
+    when: request.video.duration_ms == 5000 && request.video.resolution == "360p"
+    priority: 30
+    set:
+      price:
+        output_videos:
+          amount: '0.3'
+          per:
+            quantity: '1'
+            unit: video
+          currency: USD
+          source: https://fal.ai/models/fal-ai/pixverse/extend/fast
+          note: Reference tariff from fal-ai/fal-ai-pixverse-extend-fast@1.
+          estimate: true
+  clip-5s-540p:
+    when: request.video.duration_ms == 5000 && request.video.resolution == "540p"
+    priority: 30
+    set:
+      price:
+        output_videos:
+          amount: '0.3'
+          per:
+            quantity: '1'
+            unit: video
+          currency: USD
+          source: https://fal.ai/models/fal-ai/pixverse/extend/fast
+          note: Reference tariff from fal-ai/fal-ai-pixverse-extend-fast@1.
+          estimate: true
+  clip-5s-720p:
+    when: request.video.duration_ms == 5000 && request.video.resolution == "720p"
+    priority: 30
+    set:
+      price:
+        output_videos:
+          amount: '0.4'
+          per:
+            quantity: '1'
+            unit: video
+          currency: USD
+          source: https://fal.ai/models/fal-ai/pixverse/extend/fast
+          note: Reference tariff from fal-ai/fal-ai-pixverse-extend-fast@1.
+          estimate: true

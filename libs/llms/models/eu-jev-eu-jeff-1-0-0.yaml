@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17575024351256483721'
+  name: eu-jev-eu-jeff-1-0-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: eu-jev/eu-jev@1
+  model: eu-jeff-1.0.0
+  price:
+    input_tokens:
+      amount: '0.0415000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://eu-jev.com/docs
+      note: Reference tariff from eu-jev/eu-jeff-1-0-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://eu-jev.com/docs
+      note: Reference tariff from eu-jev/eu-jeff-1-0-0@1.
+      estimate: true

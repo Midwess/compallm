@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10767208457197276284'
+  name: runwayml-veo3-1-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: veo3.1_fast
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/veo3-1-fast@1.
+      estimate: true

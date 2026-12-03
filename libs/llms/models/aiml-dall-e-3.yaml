@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17084265829810380339'
+  name: aiml-dall-e-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiml/aiml@1
+  model: dall-e-3
+  price:
+    output_images:
+      amount: '0.052'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aimlapi.com/
+      note: Reference tariff from aiml/dall-e-3@1.
+      estimate: true

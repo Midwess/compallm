@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10224491007293431238'
+  name: google-gemini-4-live-translate
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-4-live-translate
+  price:
+    input_audio_tokens:
+      amount: '3.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live-translate
+      note: Reference tariff from gemini/gemini-4-live-translate@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '21.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live-translate
+      note: Reference tariff from gemini/gemini-4-live-translate@1.
+      estimate: true
+    output_tokens:
+      amount: '21.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live-translate
+      note: Reference tariff from gemini/gemini-4-live-translate@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-live-translate
+      note: Reference tariff from gemini/gemini-4-live-translate@1.
+      estimate: true

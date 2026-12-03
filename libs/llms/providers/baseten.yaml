@@ -1,0 +1,2181 @@
+# Baseten (`baseten`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: baseten
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5928667519032809516'
+  name: baseten
+  namespace: baseten
+  revision: '1'
+set:
+  config_url: https://inference.baseten.co/v1/models
+  connection:
+    protocol: openai
+  models:
+    decision-models-baseten-bison-latest: baseten/decision-models-baseten-bison-latest@1
+    decision-models-baseten-elephant-9b-latest: baseten/decision-models-baseten-elephant-9b-latest@1
+    decision-models-baseten-groundhog-latest: baseten/decision-models-baseten-groundhog-latest@1
+    decision-models-baseten-joey-2b-latest: baseten/decision-models-baseten-joey-2b-latest@1
+    decision-models-baseten-mammoth-27b-latest: baseten/decision-models-baseten-mammoth-27b-latest@1
+    deepseek-ai-deepseek-v4-1-flash: baseten/deepseek-ai-deepseek-v4-1-flash@1
+    deepseek-ai-deepseek-v4-1-flash-1017: baseten/deepseek-ai-deepseek-v4-1-flash-1017@1
+    deepseek-ai-deepseek-v4-1-flash-1017-fast: baseten/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+    deepseek-ai-deepseek-v4-1-flash-fast: baseten/deepseek-ai-deepseek-v4-1-flash-fast@1
+    deepseek-ai-deepseek-v4-flash-0731: baseten/deepseek-ai-deepseek-v4-flash-0731@1
+    deepseek-ai-deepseek-v4-pro-0813: baseten/deepseek-ai-deepseek-v4-pro-0813@1
+    meta-models-muse-spark-open: baseten/meta-models-muse-spark-open@1
+    moonshotai-kimi-k3: baseten/moonshotai-kimi-k3@1
+    moonshotai-kimi-k3-1-pro: baseten/moonshotai-kimi-k3-1-pro@1
+    nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b: baseten/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1
+    nvidia-nvidia-nemotron-3-ultra-550b-a55b: baseten/nvidia-nvidia-nemotron-3-ultra-550b-a55b@1
+    openai-gpt-oss-120b: baseten/openai-gpt-oss-120b@1
+    reflection-beam-1-0: baseten/reflection-beam-1-0@1
+    zai-org-glm-5-2: baseten/zai-org-glm-5-2@1
+    zai-org-glm-5-2-fast: baseten/zai-org-glm-5-2-fast@1
+    zai-org-glm-5-3: baseten/zai-org-glm-5-3@1
+    zai-org-glm-5-3-fast: baseten/zai-org-glm-5-3-fast@1
+    zai-org-glm-5-3-flash: baseten/zai-org-glm-5-3-flash@1
+    zai-org-glm-5-4: baseten/zai-org-glm-5-4@1
+---
+# Registry: baseten/decision-models/baseten-bison-latest
+# Provider source: https://inference.baseten.co/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17214517921684230938'
+  name: decision-models-baseten-bison-latest
+  namespace: baseten
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: decision-models/baseten-bison-latest
+  operations:
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    decisions: {}
+    vision: {}
+  limits:
+    input: 135168
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: baseten/decision-models/baseten-elephant-9b-latest
+# Provider source: https://inference.baseten.co/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5139671059076837023'
+  name: decision-models-baseten-elephant-9b-latest
+  namespace: baseten
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: decision-models/baseten-elephant-9b-latest
+  operations:
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    decisions: {}
+    vision: {}
+  limits:
+    input: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: baseten/decision-models/baseten-groundhog-latest
+# Provider source: https://inference.baseten.co/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15407529419133572745'
+  name: decision-models-baseten-groundhog-latest
+  namespace: baseten
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: decision-models/baseten-groundhog-latest
+  operations:
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    decisions: {}
+    vision: {}
+  limits:
+    input: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: baseten/decision-models/baseten-joey-2b-latest
+# Provider source: https://inference.baseten.co/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13368783606960002275'
+  name: decision-models-baseten-joey-2b-latest
+  namespace: baseten
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: decision-models/baseten-joey-2b-latest
+  operations:
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    decisions: {}
+    vision: {}
+  limits:
+    input: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: baseten/decision-models/baseten-mammoth-27b-latest
+# Provider source: https://inference.baseten.co/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2634946720931731557'
+  name: decision-models-baseten-mammoth-27b-latest
+  namespace: baseten
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: decision-models/baseten-mammoth-27b-latest
+  operations:
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    decisions: {}
+    vision: {}
+  limits:
+    input: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V3-0324
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/deepseek-ai/DeepSeek-V4-Pro-0813
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8192568193469711300'
+  name: deepseek-ai-deepseek-v3-0324
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-0324@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V3-0324
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.77000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.77000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-0324@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V3.1
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/deepseek-ai/DeepSeek-V4-Pro-0813
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12871558346520451230'
+  name: deepseek-ai-deepseek-v3-1
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-1@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4.1-Flash
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15701102601463422323'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.007000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4.1-Flash-1017
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8358906583828917350'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.007000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1482631621960069092'
+  name: deepseek-ai-deepseek-v4-1-flash-1017-fast
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.014000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4.1-Flash-Fast
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12202309077454638631'
+  name: deepseek-ai-deepseek-v4-1-flash-fast
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-fast@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-Fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.014000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4-Flash-0731
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11675394759512485453'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4-Flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 384000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4-Pro
+# Provider source: https://inference.baseten.co/v1/models
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/deepseek-ai/DeepSeek-V4-Pro-0813
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15905146768062481430'
+  name: deepseek-ai-deepseek-v4-pro
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.145000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.74000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.48000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/deepseek-ai/DeepSeek-V4-Pro-0813
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11664102270564104854'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: baseten
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: baseten/baseten@1
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.132000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/meta-models/muse-spark-open
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7005900437513748966'
+  name: meta-models-muse-spark-open
+  namespace: baseten
+  revision: '1'
+use: base-models/meta-llama-muse-spark-open@1
+set:
+  provider: baseten/baseten@1
+  model: meta-models/muse-spark-open
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-open@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/MiniMaxAI/MiniMax-M2.5
+# Upstream deprecation: 2026-10-16
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6131157866233360079'
+  name: minimaxai-minimax-m2-5
+  namespace: baseten
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: baseten/baseten@1
+  model: MiniMaxAI/MiniMax-M2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K2.5
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/moonshotai/Kimi-K3.1-Pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16231224332802474196'
+  name: moonshotai-kimi-k2-5
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-5@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K2.6
+# Provider source: https://inference.baseten.co/v1/models
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/moonshotai/Kimi-K3.1-Pro
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3675462588413300439'
+  name: moonshotai-kimi-k2-6
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262000
+    output: 262000
+  price:
+    cache_read_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262000}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K2.7-Code
+# Provider source: https://inference.baseten.co/v1/models
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/moonshotai/Kimi-K3.1-Pro
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12074459902765739065'
+  name: moonshotai-kimi-k2-7-code
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K2.7-Code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262000
+    output: 262000
+  price:
+    cache_read_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262000}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K2-Instruct-0905
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/moonshotai/Kimi-K3.1-Pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10730816249755931694'
+  name: moonshotai-kimi-k2-instruct-0905
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-instruct-0905@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K2-Instruct-0905
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-instruct-0905@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K2-Thinking
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/moonshotai/Kimi-K3.1-Pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7513842510959554893'
+  name: moonshotai-kimi-k2-thinking
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-thinking@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K2-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-thinking@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K3
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12746137027722966061'
+  name: moonshotai-kimi-k3
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/moonshotai/Kimi-K3.1-Pro
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15649191046504067366'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: baseten
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/Kimi-K3.1-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/nvidia/Nemotron-120B-A12B
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15869766974827956464'
+  name: nvidia-nemotron-120b-a12b
+  namespace: baseten
+  revision: '1'
+use: base-models/nvidia-nemotron-120b-a12b@1
+set:
+  provider: baseten/baseten@1
+  model: nvidia/Nemotron-120B-A12B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-120b-a12b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6838183288258233227'
+  name: nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b
+  namespace: baseten
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  provider: baseten/baseten@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B
+  operations:
+  - chat
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14326852221277010910'
+  name: nvidia-nvidia-nemotron-3-ultra-550b-a55b
+  namespace: baseten
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: baseten/baseten@1
+  model: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 202800
+    output: 202800
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 202800}
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/openai/gpt-oss-120b
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13847096914943727632'
+  name: openai-gpt-oss-120b
+  namespace: baseten
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: baseten/baseten@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 128072
+    output: 128072
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128072}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/reflection/Beam-1.0
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12628380154453071493'
+  name: reflection-beam-1-0
+  namespace: baseten
+  revision: '1'
+use: base-models/reflection-beam-1-0-501b-a23b@1
+set:
+  provider: baseten/baseten@1
+  model: reflection/Beam-1.0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/reflection-beam-1-0-501b-a23b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/thinkingmachines/inkling
+# Provider source: https://inference.baseten.co/v1/models
+# Upstream deprecation: 2026-10-16
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '895367563115266661'
+  name: thinkingmachines-inkling
+  namespace: baseten
+  revision: '1'
+use: base-models/thinkingmachines-inkling@1
+set:
+  provider: baseten/baseten@1
+  model: thinkingmachines/inkling
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/thinkingmachines/inkling-small
+# Provider source: https://inference.baseten.co/v1/models
+# Upstream deprecation: 2026-10-16
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '533650191369762513'
+  name: thinkingmachines-inkling-small
+  namespace: baseten
+  revision: '1'
+use: base-models/thinkingmachines-inkling-small@1
+set:
+  provider: baseten/baseten@1
+  model: thinkingmachines/inkling-small
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling-small@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-4.6
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/zai-org/GLM-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17613527185365710747'
+  name: zai-org-glm-4-6
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-4-6@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-4.7
+# Provider source: https://inference.baseten.co/v1/models
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/zai-org/GLM-5.3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10251325544844595244'
+  name: zai-org-glm-4-7
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-4-7@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-4.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 200000
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 200000}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5
+# Upstream deprecation: 2026-10-16
+# Upstream successor: baseten/zai-org/GLM-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9116405161502214892'
+  name: zai-org-glm-5
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/zai-glm-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5.2
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5461850686519621188'
+  name: zai-org-glm-5-2
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5.2-Fast
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2799338650806671586'
+  name: zai-org-glm-5-2-fast
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5-2-fast@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5.2-Fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5.3
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9091200139844914639'
+  name: zai-org-glm-5-3
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5.3-Fast
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2335009124516488628'
+  name: zai-org-glm-5-3-fast
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5-3-fast@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5.3-Fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5.3-Flash
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8204144338445393322'
+  name: zai-org-glm-5-3-flash
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: baseten/zai-org/GLM-5.4
+# Provider source: https://inference.baseten.co/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13285201260818118034'
+  name: zai-org-glm-5-4
+  namespace: baseten
+  revision: '1'
+use: base-models/zai-glm-5-4@1
+set:
+  provider: baseten/baseten@1
+  model: zai-org/GLM-5.4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

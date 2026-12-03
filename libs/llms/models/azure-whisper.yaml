@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14269803791064870303'
+  name: azure-whisper
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: whisper
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://management.azure.com/subscriptions/a88257a5-3323-4ef9-95bf-5681a46c9624/providers/Microsoft.CognitiveServices/locations/eastus/models?api-version=2024-10-01
+      note: Reference tariff from azure/whisper@1.
+      estimate: true

@@ -1,0 +1,40 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4829027650333436450'
+  name: openai-gpt-4o-transcribe-diarize
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-4o-transcribe-diarize
+  capabilities:
+    audio: {}
+  price:
+    input_audio_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-4o-transcribe-diarize@1.
+      estimate: true
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-4o-transcribe-diarize@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-4o-transcribe-diarize@1.
+      estimate: true

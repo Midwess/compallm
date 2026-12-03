@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16287955748836002919'
+  name: fireworks-accounts-fireworks-models-glm-4p5-air
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/glm-4p5-air
+  price:
+    output_tokens:
+      amount: '0.88000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://artificialanalysis.ai/models/glm-4-5-air
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-4p5-air@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://artificialanalysis.ai/models/glm-4-5-air
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-4p5-air@1.
+      estimate: true

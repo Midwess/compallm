@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '424987919751367159'
+  name: qwen-qwen2-5-72b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: qwen/qwen2.5-72b-instruct
+  price:
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen2-5-72b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.36000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen2-5-72b-instruct@1.
+      estimate: true

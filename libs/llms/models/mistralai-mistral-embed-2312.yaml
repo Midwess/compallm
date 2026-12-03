@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11760040776396295937'
+  name: mistralai-mistral-embed-2312
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/mistral-embed-2312
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/mistral-embed-23-12
+      note: Reference tariff from mistral/mistral-embed-2312@1.
+      estimate: true
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/mistral-embed-23-12
+      note: Reference tariff from mistral/mistral-embed-2312@1.
+      estimate: true

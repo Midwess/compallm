@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6899655487771260835'
+  name: pinstripes-ps-qwen3-6-35b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/qwen3.6-35b-a3b
+  price:
+    output_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pinstripes.io/
+      note: Reference tariff from pinstripes/ps-qwen3-6-35b-a3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pinstripes.io/
+      note: Reference tariff from pinstripes/ps-qwen3-6-35b-a3b@1.
+      estimate: true

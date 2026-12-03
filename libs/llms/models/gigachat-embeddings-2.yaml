@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5231551590467345376'
+  name: gigachat-embeddings-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gigachat/gigachat@1
+  model: Embeddings-2
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from gigachat/embeddings-2@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from gigachat/embeddings-2@1.
+      estimate: true

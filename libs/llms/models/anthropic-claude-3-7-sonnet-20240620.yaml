@@ -1,0 +1,43 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11967531567260320256'
+  name: anthropic-claude-3-7-sonnet-20240620
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic/claude-3-7-sonnet-20240620
+  price:
+    cache_read_tokens:
+      amount: '0.36000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20240620-v1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '4.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20240620-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '18.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20240620-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20240620-v1-0@1.
+      estimate: true

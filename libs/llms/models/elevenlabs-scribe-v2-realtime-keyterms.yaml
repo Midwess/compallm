@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2953198000865485005'
+  name: elevenlabs-scribe-v2-realtime-keyterms
+  namespace: base-models
+  revision: '1'
+set:
+  provider: elevenlabs/elevenlabs@1
+  model: scribe_v2_realtime/keyterms
+  price:
+    input_duration_ms:
+      amount: '0.000013889'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://elevenlabs.io/pricing/api
+      note: Reference tariff from elevenlabs/scribe-v2-realtime-keyterms@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10946669977194925250'
+  name: prunaai-p-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: prunaai/p-image
+  price:
+    output_images:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/prunaai/p-image
+      note: Reference tariff from replicate/prunaai-p-image@1.
+      estimate: true

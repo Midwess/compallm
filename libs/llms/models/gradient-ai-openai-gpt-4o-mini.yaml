@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6852198496325617912'
+  name: gradient-ai-openai-gpt-4o-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: openai-gpt-4o-mini
+  price:
+    cache_read_tokens:
+      amount: '0.075'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+    output_tokens:
+      amount: '0.6'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.
+    uncached_input_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o-mini.

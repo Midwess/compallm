@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5134867860899641975'
+  name: fal-ai-fal-ai-ltxv-13b-098-distilled-extend
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/ltxv-13b-098-distilled/extend
+  price:
+    output_duration_ms:
+      amount: '0.02'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/ltxv-13b-098-distilled/extend
+      note: Reference tariff from fal-ai/fal-ai-ltxv-13b-098-distilled-extend@1.
+      estimate: true

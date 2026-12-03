@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13982709474657055147'
+  name: vertex-ai-gemini-omni-1-1-flash-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: gemini-omni-1.1-flash-preview
+  price:
+    non_reasoning_output_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash
+      note: Reference tariff from vertex-ai/gemini-omni-1-1-flash-preview@1.
+      estimate: true
+    output_video_tokens:
+      amount: '17.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash
+      note: Reference tariff from vertex-ai/gemini-omni-1-1-flash-preview@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash
+      note: Reference tariff from vertex-ai/gemini-omni-1-1-flash-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-1-flash
+      note: Reference tariff from vertex-ai/gemini-omni-1-1-flash-preview@1.
+      estimate: true

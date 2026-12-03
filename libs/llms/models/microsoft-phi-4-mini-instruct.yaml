@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3047160380761214094'
+  name: microsoft-phi-4-mini-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: wandb/wandb@1
+  model: microsoft/phi-4-mini-instruct
+  price:
+    cache_read_tokens:
+      amount: '0.085'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for phi-4-mini-instruct.
+    output_tokens:
+      amount: '0.68'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for phi-4-mini-instruct.
+    uncached_input_tokens:
+      amount: '0.17'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for phi-4-mini-instruct.

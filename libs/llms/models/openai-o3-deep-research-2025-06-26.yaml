@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10401199917187464287'
+  name: openai-o3-deep-research-2025-06-26
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/o3-deep-research-2025-06-26
+  price:
+    cache_read_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/models/o3-deep-research
+      note: Reference tariff from openai/o3-deep-research-2025-06-26@1.
+      estimate: true
+    output_tokens:
+      amount: '40.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/models/o3-deep-research
+      note: Reference tariff from openai/o3-deep-research-2025-06-26@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/models/o3-deep-research
+      note: Reference tariff from openai/o3-deep-research-2025-06-26@1.
+      estimate: true

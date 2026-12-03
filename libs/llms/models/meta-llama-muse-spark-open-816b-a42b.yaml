@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5009758164446138591'
+  name: meta-llama-muse-spark-open-816b-a42b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: meta-llama/muse-spark-open-816b-a42b
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.together.ai/docs/serverless-models
+      note: Reference tariff from together/meta-models-muse-spark-open-816b-a42b@1.
+      estimate: true
+    output_tokens:
+      amount: '4.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.together.ai/docs/serverless-models
+      note: Reference tariff from together/meta-models-muse-spark-open-816b-a42b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.together.ai/docs/serverless-models
+      note: Reference tariff from together/meta-models-muse-spark-open-816b-a42b@1.
+      estimate: true

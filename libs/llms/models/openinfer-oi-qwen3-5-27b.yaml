@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14505217249603521039'
+  name: openinfer-oi-qwen3-5-27b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openinfer/openinfer@1
+  model: '@oi/Qwen3.5-27B'
+  price:
+    output_tokens:
+      amount: '1.56000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.openinfer.ai/v1/models
+      note: Reference tariff from openinfer/oi-qwen3-5-27b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.195000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.openinfer.ai/v1/models
+      note: Reference tariff from openinfer/oi-qwen3-5-27b@1.
+      estimate: true

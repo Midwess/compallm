@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9633394122740750456'
+  name: bedrock-anthropic-claude-opus-4-6-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic.claude-opus-4-6-v1:0
+  price:
+    cache_read_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.6.
+    cache_write_tokens:
+      amount: '6.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.6.
+    output_tokens:
+      amount: '25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.6.
+    uncached_input_tokens:
+      amount: '5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.6.
+rules:
+  reference-cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600
+    priority: 100
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference estimate using Claude API standard list for Claude Opus 4.6.

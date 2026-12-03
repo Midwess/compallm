@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11368438531969802163'
+  name: vertex-ai-chirp-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: chirp_3
+  price:
+    input_duration_ms:
+      amount: '0.00026667'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://cloud.google.com/speech-to-text/pricing
+      note: Reference tariff from vertex-ai/chirp-3@1.
+      estimate: true

@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8364679871059130125'
+  name: minimax-h3-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: minimax/h3-lite
+  price:
+    output_duration_ms:
+      amount: '0.02'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/minimax/h3-lite
+      note: Reference tariff from replicate/minimax-h3-lite@1.
+      estimate: true
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0125'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/minimax/h3-lite
+          note: Reference tariff from replicate/minimax-h3-lite@1.
+          estimate: true
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.02'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/minimax/h3-lite
+          note: Reference tariff from replicate/minimax-h3-lite@1.
+          estimate: true

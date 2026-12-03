@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6616233248650315028'
+  name: nvidia-nvidia-nemotron-3-nano-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: nvidia/nvidia-nemotron-3-nano-30b-a3b
+  price:
+    cache_read_tokens:
+      amount: '0.012000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/nvidia-nvidia-nemotron-3-nano-30b-a3b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/nvidia-nvidia-nemotron-3-nano-30b-a3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/nvidia-nvidia-nemotron-3-nano-30b-a3b@1.
+      estimate: true

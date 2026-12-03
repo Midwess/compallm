@@ -1,0 +1,44 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2986820858214142259'
+  name: fireworks-accounts-fireworks-models-minimax-m2p7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/minimax-m2p7
+  price: unknown
+rules:
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.fireworks.ai/v1/serverless/models
+          note: Reference tariff from fireworks/accounts-fireworks-models-minimax-m2p7@1.
+          estimate: true
+        output_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.fireworks.ai/v1/serverless/models
+          note: Reference tariff from fireworks/accounts-fireworks-models-minimax-m2p7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.fireworks.ai/v1/serverless/models
+          note: Reference tariff from fireworks/accounts-fireworks-models-minimax-m2p7@1.
+          estimate: true

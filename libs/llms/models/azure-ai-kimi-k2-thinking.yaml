@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14838938769180976594'
+  name: azure-ai-kimi-k2-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: kimi-k2-thinking
+  price:
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/kimi/
+      note: Reference tariff from azure-ai/kimi-k2-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/kimi/
+      note: Reference tariff from azure-ai/kimi-k2-thinking@1.
+      estimate: true

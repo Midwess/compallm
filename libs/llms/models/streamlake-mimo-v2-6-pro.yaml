@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10548523360057260511'
+  name: streamlake-mimo-v2-6-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: streamlake/streamlake@1
+  model: mimo-v2.6-pro
+  price:
+    cache_read_tokens:
+      amount: '0.0036000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/mimo-v2-6-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '0.87000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/mimo-v2-6-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.435000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+      note: Reference tariff from streamlake/mimo-v2-6-pro@1.
+      estimate: true

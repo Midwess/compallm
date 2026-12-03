@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14174584720947278612'
+  name: fal-ai-luma-agent-uni-1-v1-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: luma/agent/uni-1/v1/edit
+  price:
+    output_images:
+      amount: '0.045'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/luma/agent/uni-1/v1/edit
+      note: Reference tariff from fal-ai/luma-agent-uni-1-v1-edit@1.
+      estimate: true

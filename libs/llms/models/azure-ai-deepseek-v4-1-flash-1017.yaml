@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12247746985499204611'
+  name: azure-ai-deepseek-v4-1-flash-1017
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: deepseek-v4.1-flash-1017
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017
+      note: Reference tariff from azure-ai/deepseek-v4-1-flash-1017@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017
+      note: Reference tariff from azure-ai/deepseek-v4-1-flash-1017@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.azure.com/catalog/models/DeepSeek-V4.1-Flash-1017
+      note: Reference tariff from azure-ai/deepseek-v4-1-flash-1017@1.
+      estimate: true

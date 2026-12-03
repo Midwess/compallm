@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11043264049889155404'
+  name: empiriolabs-deepseek-v4-pro-variant3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: deepseek-v4-pro:variant3
+  price:
+    output_tokens:
+      amount: '4.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/deepseek-v4-pro
+      note: Reference tariff from empiriolabs/deepseek-v4-pro-variant3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/deepseek-v4-pro
+      note: Reference tariff from empiriolabs/deepseek-v4-pro-variant3@1.
+      estimate: true

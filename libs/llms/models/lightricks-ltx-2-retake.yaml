@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8890276485293762336'
+  name: lightricks-ltx-2-retake
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: lightricks/ltx-2-retake
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/lightricks/ltx-2-retake
+      note: Reference tariff from replicate/lightricks-ltx-2-retake@1.
+      estimate: true

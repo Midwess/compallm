@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12655785871584214065'
+  name: ollama-deepseek-coder-v2-base
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ollama/ollama@1
+  model: deepseek-coder-v2-base
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/deepseek-coder-v2-base@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/deepseek-coder-v2-base@1.
+      estimate: true

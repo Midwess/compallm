@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9589328968461532483'
+  name: replicate-llama-2-70b-chat-2796ee9483c3fd7aa2e171d38f4ca12251a30609463dcfd4cd76703f22e96cdf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: llama-2-70b-chat:2796ee9483c3fd7aa2e171d38f4ca12251a30609463dcfd4cd76703f22e96cdf
+  price:
+    output_tokens:
+      amount: '2.56'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+    uncached_input_tokens:
+      amount: '1.95'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.

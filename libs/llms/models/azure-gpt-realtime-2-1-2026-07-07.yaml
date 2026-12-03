@@ -1,0 +1,92 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '333317666650010811'
+  name: azure-gpt-realtime-2-1-2026-07-07
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-realtime-2.1-2026-07-07
+  price:
+    cache_read_audio_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    cache_read_image_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    cache_write_audio_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '32.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    input_image_tokens:
+      amount: '5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '64.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    output_tokens:
+      amount: '24.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+      note: Reference tariff from azure/gpt-realtime-2-1-2026-07-07@1.
+      estimate: true

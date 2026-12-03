@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15813514337795949110'
+  name: mistralai-mistral-medium-3-5-128b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: mistralai/mistral-medium-3.5-128b
+  price:
+    output_tokens:
+      amount: '7.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from scaleway/mistralai-mistral-medium-3-5-128b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from scaleway/mistralai-mistral-medium-3-5-128b@1.
+      estimate: true

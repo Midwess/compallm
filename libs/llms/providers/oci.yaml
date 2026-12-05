@@ -13,6 +13,7 @@ metadata:
   namespace: oci
   revision: '1'
 set:
+  logoUrl: /assets/providers/oracle.svg
   config_url: unknown
   models:
     cohere-command-a-03-2025: oci/cohere-command-a-03-2025@1

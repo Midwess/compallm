@@ -10,6 +10,7 @@ metadata:
   namespace: poe
   revision: '1'
 set:
+  logoUrl: /assets/providers/poe.svg
   config_url: unknown
   connection:
     protocol: openai

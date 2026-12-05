@@ -10,6 +10,7 @@ metadata:
   namespace: gmi
   revision: '1'
 set:
+  logoUrl: /assets/providers/gmicloud.svg
   config_url: unknown
   connection:
     protocol: openai

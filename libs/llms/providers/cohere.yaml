@@ -11,6 +11,7 @@ metadata:
   namespace: cohere
   revision: '1'
 set:
+  logoUrl: /assets/providers/cohere.svg
   config_url: https://api.cohere.ai/v1/models
   connection:
     baseUrl: https://api.cohere.ai

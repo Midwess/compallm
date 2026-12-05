@@ -12,6 +12,7 @@ metadata:
   namespace: bing-grounding
   revision: '1'
 set:
+  logoUrl: /assets/providers/bing.png
   config_url: unknown
   models:
     search: bing-grounding/search@1

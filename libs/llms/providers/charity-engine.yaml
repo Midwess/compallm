@@ -10,6 +10,7 @@ metadata:
   namespace: charity-engine
   revision: '1'
 set:
+  logoUrl: /assets/providers/charity-engine.png
   config_url: unknown
   connection:
     protocol: openai

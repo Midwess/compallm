@@ -12,6 +12,7 @@ metadata:
   namespace: fal-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/fal.svg
   config_url: unknown
   authentication:
     type: api_key

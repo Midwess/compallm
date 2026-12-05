@@ -12,6 +12,7 @@ metadata:
   namespace: zai
   revision: '1'
 set:
+  logoUrl: /assets/providers/zai.svg
   config_url: unknown
   connection:
     protocol: openai

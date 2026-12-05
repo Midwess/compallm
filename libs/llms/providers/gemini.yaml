@@ -11,6 +11,7 @@ metadata:
   namespace: gemini
   revision: '1'
 set:
+  logoUrl: /assets/providers/gemini.svg
   config_url: https://generativelanguage.googleapis.com/v1beta/models
   connection:
     protocol: gemini

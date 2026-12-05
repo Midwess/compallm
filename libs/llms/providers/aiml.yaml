@@ -11,6 +11,7 @@ metadata:
   namespace: aiml
   revision: '1'
 set:
+  logoUrl: /assets/providers/aiml-api.svg
   config_url: unknown
   connection:
     protocol: openai

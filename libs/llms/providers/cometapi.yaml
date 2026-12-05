@@ -12,6 +12,7 @@ metadata:
   namespace: cometapi
   revision: '1'
 set:
+  logoUrl: /assets/providers/cometapi.svg
   config_url: unknown
   connection:
     protocol: openai

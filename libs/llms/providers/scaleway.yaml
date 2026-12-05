@@ -10,6 +10,7 @@ metadata:
   namespace: scaleway
   revision: '1'
 set:
+  logoUrl: /assets/providers/scaleway.svg
   config_url: unknown
   connection:
     protocol: openai

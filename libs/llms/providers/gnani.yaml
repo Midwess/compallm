@@ -13,6 +13,7 @@ metadata:
   namespace: gnani
   revision: '1'
 set:
+  logoUrl: /assets/providers/gnani.png
   config_url: unknown
   models:
     prisma-v2-5: gnani/prisma-v2-5@1

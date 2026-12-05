@@ -14,6 +14,7 @@ metadata:
   namespace: typesafe
   revision: '1'
 set:
+  logoUrl: /assets/providers/typesafe.png
   config_url: https://api.typesafe.ai/v1/models
   models:
     jev-1-13-0: typesafe/jev-1-13-0@1

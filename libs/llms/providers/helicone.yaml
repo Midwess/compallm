@@ -10,6 +10,7 @@ metadata:
   namespace: helicone
   revision: '1'
 set:
+  logoUrl: /assets/providers/helicone.svg
   config_url: unknown
   connection:
     protocol: openai

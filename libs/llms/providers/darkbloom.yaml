@@ -10,6 +10,7 @@ metadata:
   namespace: darkbloom
   revision: '1'
 set:
+  logoUrl: /assets/providers/darkbloom.svg
   config_url: unknown
   connection:
     protocol: openai

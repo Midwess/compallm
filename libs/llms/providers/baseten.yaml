@@ -12,6 +12,7 @@ metadata:
   namespace: baseten
   revision: '1'
 set:
+  logoUrl: /assets/providers/baseten.svg
   config_url: https://inference.baseten.co/v1/models
   connection:
     protocol: openai

@@ -12,6 +12,7 @@ metadata:
   namespace: reducto
   revision: '1'
 set:
+  logoUrl: /assets/providers/reducto.png
   config_url: unknown
   models:
     parse-legacy: reducto/parse-legacy@1

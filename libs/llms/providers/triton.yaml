@@ -12,5 +12,6 @@ metadata:
   namespace: triton
   revision: '1'
 set:
+  logoUrl: /assets/providers/nvidia-triton.png
   config_url: unknown
   models: {}

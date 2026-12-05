@@ -12,6 +12,7 @@ metadata:
   namespace: duckduckgo
   revision: '1'
 set:
+  logoUrl: /assets/providers/duckduckgo.png
   config_url: unknown
   models:
     search: duckduckgo/search@1

@@ -10,6 +10,7 @@ metadata:
   namespace: parasail
   revision: '1'
 set:
+  logoUrl: /assets/providers/parasail.svg
   config_url: https://api.parasail.io/v1/models
   connection:
     protocol: openai

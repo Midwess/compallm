@@ -11,6 +11,7 @@ metadata:
   namespace: venice
   revision: '1'
 set:
+  logoUrl: /assets/providers/venice.svg
   config_url: https://api.venice.ai/api/v1/models
   connection:
     protocol: openai

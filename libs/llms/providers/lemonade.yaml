@@ -12,6 +12,7 @@ metadata:
   namespace: lemonade
   revision: '1'
 set:
+  logoUrl: /assets/providers/lemonade.png
   config_url: unknown
   models:
     gemma-3-4b-it-gguf: lemonade/gemma-3-4b-it-gguf@1

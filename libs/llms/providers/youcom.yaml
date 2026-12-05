@@ -12,6 +12,7 @@ metadata:
   namespace: youcom
   revision: '1'
 set:
+  logoUrl: /assets/providers/youcom.png
   config_url: unknown
   models:
     search: youcom/search@1

@@ -10,6 +10,7 @@ metadata:
   namespace: stability-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/stability.svg
   config_url: unknown
   connection:
     baseUrl: https://api.stability.ai

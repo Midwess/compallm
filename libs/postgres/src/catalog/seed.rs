@@ -1,255 +1,96 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result};
 use compallm_core::{
-    catalog::{
-        AuthenticationKind, AuthenticationPatch, Catalog, ConnectionPatch, DefaultFields,
-        DefaultSource, Document, Limit, LimitKind, Operation, PlacementKind, Price, Protocol,
-        ProviderPatch, Rate, Reference, Rule, Section, SourceReference, parse_documents,
-        parse_yaml_documents, set_fields,
-    },
-    provider::{
+    catalog::configuration::{
         ApiKeyAuthentication, ApiKeyConfiguration, ApiKeyHeader, Authentication, Connection,
         CustomAuthentication, EndpointMode, EndpointRequirements, OAuthAuthentication,
         Protocol as ConnectionProtocol,
     },
+    catalog::{
+        ActiveRule, AuthenticationKind, AuthenticationPatch, Catalog, ConnectionPatch,
+        DefaultFields, DefaultSource, Limit, LimitKind, Operation, PlacementKind, Price, Protocol,
+        ProviderPatch, Rate, Reference, Rule, Section, SourceReference, set_fields,
+    },
 };
 use sea_orm::{
-    ConnectionTrait, DbErr, ExprTrait,
-    prelude::BigDecimal,
-    sea_query::{Expr, Query},
+    ActiveEnum, ActiveModelTrait, ConnectionTrait, DbErr, EntityTrait, Set, prelude::BigDecimal,
 };
 use serde_json::{Value, json};
 
-pub(crate) async fn insert(
-    db: &impl ConnectionTrait,
-    source_code: &str,
-    bundles: &[(&str, &str)],
-) -> Result<(), DbErr> {
-    let rows = load(bundles, source_code).map_err(|error| DbErr::Custom(format!("{error:#}")))?;
-    rows.sources.insert(db, "catalog_sources").await?;
-    rows.books.insert(db, "price_books").await?;
-    rows.providers.insert(db, "catalog_providers").await?;
-    rows.models.insert(db, "catalog_models").await?;
-    rows.capabilities.insert(db, "model_capabilities").await?;
-    rows.rates.insert(db, "price_rates").await?;
-    rows.rules.insert(db, "rules").await?;
-    rows.defaults.insert(db, "default_sources").await?;
-    Ok(())
-}
+use super::entities::{
+    Capability, CatalogId, FallbackSourceKind, capability, default_source, model, price_book,
+    provider, rate, rule, source,
+};
 
-fn load(bundles: &[(&str, &str)], source_code: &str) -> Result<Rows> {
-    let mut documents = Vec::new();
-    let mut providers = BTreeMap::new();
-    let mut models = BTreeMap::new();
-    for (filename, yaml) in bundles {
-        let bundle = parse_documents(yaml).with_context(|| format!("reading {filename}"))?;
-        if bundle.iter().any(|document| match document {
-            Document::Provider(resource) => resource.base.is_some(),
-            Document::Model(resource) => resource.base.is_some(),
-            Document::Proxy(_) => false,
-        }) {
-            for (document, mut definition) in
-                bundle.iter().zip(parse_yaml_documents::<Value>(yaml)?)
-            {
-                let (metadata, base, definitions) = match document {
-                    Document::Provider(resource) => {
-                        (&resource.metadata, &resource.base, &mut providers)
-                    }
-                    Document::Model(resource) => (&resource.metadata, &resource.base, &mut models),
-                    Document::Proxy(_) => continue,
-                };
-                if let Some(base) = base {
-                    definition
-                        .as_object_mut()
-                        .context("expected a catalog document")?
-                        .retain(|key, _| matches!(key.as_str(), "set" | "rules" | "fallback"));
-                    definitions.insert(metadata.reference(), (base.clone(), definition));
-                }
-            }
-        }
-        documents.extend(bundle);
-    }
-    let catalog = Catalog::try_from(documents)?;
-    ensure!(
-        catalog.proxies().is_empty(),
-        "the public catalog cannot install a proxy"
-    );
-    Rows::from_catalog(catalog, source_code, providers, models)
-}
-
-struct Table {
-    columns: &'static [&'static str],
-    rows: Vec<Expr>,
-}
-
-impl Table {
-    const fn new(columns: &'static [&'static str]) -> Self {
-        Self {
-            columns,
-            rows: Vec::new(),
-        }
-    }
-
-    fn push<const N: usize>(&mut self, row: [Expr; N]) {
-        debug_assert_eq!(N, self.columns.len());
-        self.rows.extend(row);
-    }
-
-    async fn insert(self, db: &impl ConnectionTrait, table: &'static str) -> Result<(), DbErr> {
-        const ROWS_PER_INSERT: usize = 512;
-        let mut rows = self.rows.into_iter();
-        while rows.len() != 0 {
-            let mut query = Query::insert();
-            query
-                .into_table(table)
-                .columns(self.columns.iter().copied());
-            let batch = usize::min(ROWS_PER_INSERT, rows.len() / self.columns.len());
-            for _ in 0..batch {
-                query
-                    .values((&mut rows).take(self.columns.len()))
-                    .map_err(|error| DbErr::Custom(error.to_string()))?;
-            }
-            db.execute(&query).await?;
-        }
-        Ok(())
-    }
-}
-
-struct Rows {
-    sources: Table,
-    providers: Table,
-    models: Table,
-    capabilities: Table,
-    books: Table,
-    rates: Table,
-    rules: Table,
-    defaults: Table,
+pub(crate) struct CatalogSeed {
+    sources: Vec<source::ActiveModel>,
+    providers: Vec<provider::ActiveModel>,
+    models: Vec<model::ActiveModel>,
+    capabilities: Vec<capability::ActiveModel>,
+    books: Vec<price_book::ActiveModel>,
+    rates: Vec<rate::ActiveModel>,
+    rules: Vec<rule::ActiveModel>,
+    defaults: Vec<default_source::ActiveModel>,
     next: u64,
     source_urls: BTreeMap<String, u64>,
 }
 
-impl Default for Rows {
-    fn default() -> Self {
-        Self {
-            sources: Table::new(&["id", "name", "details"]),
-            providers: Table::new(&[
-                "id",
-                "resource_id",
-                "namespace",
-                "resource_key",
-                "revision",
-                "set_fields",
-                "use_id",
-                "definition",
-                "name",
-                "connection",
-                "config_url",
-                "headers",
-                "authentication_options",
-                "source_id",
-            ]),
-            models: Table::new(&[
-                "id",
-                "provider_id",
-                "resource_id",
-                "namespace",
-                "resource_key",
-                "revision",
-                "set_fields",
-                "use_id",
-                "definition",
-                "upstream_model_id",
-                "service_kind",
-                "listed",
-                "operations",
-                "schedules",
-                "reported_cost_adapter",
-                "conversion_credit_unit",
-                "conversion_amount",
-                "conversion_currency",
-                "conversion_source_id",
-                "connections",
-                "headers",
-                "body_defaults",
-                "request_parameters",
-                "context_window",
-                "max_input_tokens",
-                "max_output_tokens",
-                "min_output_tokens",
-                "price_book_id",
-                "source_id",
-            ]),
-            capabilities: Table::new(&["model_id", "capability", "configuration"]),
-            books: Table::new(&[
-                "id",
-                "name",
-                "billing_kind",
-                "explicit_unknown",
-                "source_id",
-            ]),
-            rates: Table::new(&[
-                "id",
-                "price_book_id",
-                "meter",
-                "kind",
-                "amount",
-                "per_quantity",
-                "unit",
-                "currency",
-                "credit_unit",
-                "covered_by_meter",
-                "estimate",
-                "source_id",
-                "note",
-            ]),
-            rules: Table::new(&[
-                "id",
-                "catalog_provider_id",
-                "catalog_model_id",
-                "name",
-                "priority",
-                "when_cel",
-                "then_changes",
-                "then_price_book_id",
-            ]),
-            defaults: Table::new(&[
-                "id",
-                "catalog_provider_id",
-                "catalog_model_id",
-                "section",
-                "position",
-                "kind",
-                "source_catalog_provider_id",
-                "source_catalog_model_id",
-                "fields",
-                "source_fields",
-                "adapter",
-                "max_age_seconds",
-                "estimate",
-            ]),
-            // Migration IDs occupy a fixed range apart from IDs assigned by the application sequence.
-            next: 1_000_000_000,
-            source_urls: BTreeMap::new(),
-        }
+impl CatalogSeed {
+    pub(crate) async fn insert(self, db: &impl ConnectionTrait) -> Result<(), DbErr> {
+        insert_batches(db, self.sources).await?;
+        insert_batches(db, self.books).await?;
+        insert_batches(db, self.providers).await?;
+        insert_batches(db, self.models).await?;
+        insert_batches(db, self.capabilities).await?;
+        insert_batches(db, self.rates).await?;
+        insert_batches(db, self.rules).await?;
+        insert_batches(db, self.defaults).await?;
+        Ok(())
     }
 }
 
-impl Rows {
-    fn from_catalog(
-        catalog: Catalog,
-        source_code: &str,
-        mut provider_definitions: BTreeMap<Reference, (Reference, Value)>,
-        mut model_definitions: BTreeMap<Reference, (Reference, Value)>,
-    ) -> Result<Self> {
-        let mut rows = Self::default();
-        let source = rows.next_id();
-        rows.source_urls.insert(source_code.to_owned(), source);
-        rows.sources.push([
-            id(source),
-            Expr::val(source_code),
-            Expr::val(json!({"references": [{"code": source_code, "id": ""}]})),
-        ]);
+async fn insert_batches<A: ActiveModelTrait>(
+    db: &impl ConnectionTrait,
+    rows: Vec<A>,
+) -> Result<(), DbErr> {
+    const ROWS_PER_INSERT: usize = 512;
+    let mut rows = rows.into_iter();
+    while rows.len() != 0 {
+        A::Entity::insert_many(rows.by_ref().take(ROWS_PER_INSERT))
+            .exec_without_returning(db)
+            .await?;
+    }
+    Ok(())
+}
+
+impl TryFrom<(Catalog, &str)> for CatalogSeed {
+    type Error = DbErr;
+
+    fn try_from((catalog, source_code): (Catalog, &str)) -> Result<Self, Self::Error> {
+        Self::from_catalog(catalog, source_code)
+            .map_err(|error| DbErr::Custom(format!("{error:#}")))
+    }
+}
+
+impl CatalogSeed {
+    fn from_catalog(catalog: Catalog, source_code: &str) -> Result<Self> {
+        let mut rows = Self {
+            sources: Vec::new(),
+            providers: Vec::with_capacity(catalog.providers().len()),
+            models: Vec::with_capacity(catalog.models().len()),
+            capabilities: Vec::new(),
+            books: Vec::new(),
+            rates: Vec::new(),
+            rules: Vec::new(),
+            defaults: Vec::new(),
+            next: 1_000_000_000,
+            source_urls: BTreeMap::new(),
+        };
+        let source = rows.add_source(
+            source_code,
+            json!({"references": [{"code": source_code, "id": ""}]}),
+        );
         let provider_ids = catalog
             .providers()
             .keys()
@@ -269,13 +110,19 @@ impl Rows {
 
         for (reference, provider) in catalog.providers() {
             let provider_id = provider_ids[reference];
-            let (use_id, definition) = provider_definitions
-                .remove(reference)
-                .map_or((None, None), |(base, definition)| {
-                    (Some(provider_ids[&base]), Some(definition))
-                });
+            let authored = provider.authored();
+            let use_id = authored.base.as_ref().map(|base| provider_ids[base]);
+            let definition = authored
+                .base
+                .as_ref()
+                .map(|_| authored.authored_changes())
+                .transpose()?;
             let name = provider.metadata.name();
-            let auth = authentication(provider.set.authentication.as_ref())?;
+            let auth = provider
+                .set
+                .authentication
+                .as_ref()
+                .and_then(authentication);
             let base = connection(provider.set.connection.as_ref(), auth.clone());
             let mut stored_connection = serde_json::to_value(base)?;
             if let Some(config) = &provider.set.connection {
@@ -286,41 +133,39 @@ impl Rows {
                     stored_connection["parameters"] = json!(parameters);
                 }
             }
-            rows.providers.push([
-                id(provider_id),
-                id(provider.metadata.id()),
-                Expr::val(provider.metadata.namespace()),
-                Expr::val(provider.metadata.name()),
-                id(provider.metadata.revision()),
-                Expr::val(set_fields(&provider.set)?),
-                optional_id(use_id),
-                Expr::val(definition),
-                Expr::val(name),
-                Expr::val(stored_connection),
-                Expr::val(
-                    provider
-                        .set
-                        .config_url
-                        .as_ref()
-                        .and_then(compallm_core::catalog::ConfigUrl::url),
-                ),
-                Expr::val(json!(
+            rows.providers.push(provider::ActiveModel {
+                id: Set(id(provider_id)),
+                resource_id: Set(BigDecimal::from(provider.metadata.id())),
+                namespace: Set(provider.metadata.namespace().to_owned()),
+                resource_key: Set(name.to_owned()),
+                revision: Set(BigDecimal::from(provider.metadata.revision())),
+                set_fields: Set(set_fields(&provider.set)?),
+                use_id: Set(use_id.map(BigDecimal::from)),
+                definition: Set(definition),
+                name: Set(name.to_owned()),
+                connection: Set(stored_connection),
+                config_url: Set(provider
+                    .set
+                    .config_url
+                    .as_ref()
+                    .and_then(compallm_core::catalog::ConfigUrl::url)
+                    .map(str::to_owned)),
+                headers: Set(json!(
                     provider.set.headers.as_ref().cloned().unwrap_or_default()
                 )),
-                Expr::val(json!(auth.into_iter().collect::<Vec<_>>())),
-                id(source),
-            ]);
+                authentication_options: Set(json!(auth.into_iter().collect::<Vec<_>>())),
+                source_id: Set(Some(BigDecimal::from(source))),
+                ..Default::default()
+            });
             for (name, rule) in &provider.rules {
                 if let Rule::Active(rule) = rule {
-                    authentication(rule.set.authentication.as_ref())?;
                     rows.rule(
                         Owner::Provider(provider_id),
                         name,
-                        rule.priority,
-                        &rule.when,
+                        rule,
                         serde_json::to_value(&rule.set)?,
                         None,
-                    );
+                    )?;
                 }
             }
             rows.default_sources(
@@ -332,11 +177,13 @@ impl Rows {
 
         for (reference, model) in catalog.models() {
             let model_id = model_ids[reference];
-            let (use_id, definition) = model_definitions
-                .remove(reference)
-                .map_or((None, None), |(base, definition)| {
-                    (Some(model_ids[&base]), Some(definition))
-                });
+            let authored = model.authored();
+            let use_id = authored.base.as_ref().map(|base| model_ids[base]);
+            let definition = authored
+                .base
+                .as_ref()
+                .map(|_| authored.authored_changes())
+                .transpose()?;
             let patch = &model.set;
             let provider_ref = patch
                 .provider
@@ -347,128 +194,81 @@ impl Rows {
             let book = patch
                 .price
                 .as_ref()
-                .map(|price| rows.price_book(&reference.to_string(), price, source));
-            let conversion_source = patch
-                .credit_conversion
-                .as_ref()
-                .map(|conversion| rows.ensure_source(&conversion.source));
-            let limits = patch.limits.clone().unwrap_or_default();
+                .map(|price| rows.price_book(&reference.to_string(), price, source))
+                .transpose()?;
+            let limits = patch.limits.as_ref().cloned().unwrap_or_default();
             let operations = patch.operations.as_deref().unwrap_or_default();
             let mut fields = set_fields(patch)?;
             explicit_limit_states(&limits, &mut fields);
-            rows.models.push([
-                id(model_id),
-                id(provider_id),
-                id(model.metadata.id()),
-                Expr::val(model.metadata.namespace()),
-                Expr::val(model.metadata.name()),
-                id(model.metadata.revision()),
-                Expr::val(fields),
-                optional_id(use_id),
-                Expr::val(definition),
-                Expr::val(patch.model.as_deref()),
-                enum_value(service_kind(operations), "service_kind"),
-                Expr::val(listed.contains(reference)),
-                Expr::val(
+            let request = patch.request.as_ref();
+            rows.models.push(model::ActiveModel {
+                id: Set(id(model_id)),
+                provider_id: Set(BigDecimal::from(provider_id)),
+                resource_id: Set(BigDecimal::from(model.metadata.id())),
+                namespace: Set(model.metadata.namespace().to_owned()),
+                resource_key: Set(model.metadata.name().to_owned()),
+                revision: Set(BigDecimal::from(model.metadata.revision())),
+                set_fields: Set(fields),
+                use_id: Set(use_id.map(BigDecimal::from)),
+                definition: Set(definition),
+                upstream_model_id: Set(patch
+                    .model
+                    .clone()
+                    .context("model without an upstream identifier")?),
+                service_kind: Set(service_kind(operations).map(enum_value).transpose()?),
+                listed: Set(listed.contains(reference)),
+                operations: Set(Some(
                     operations
                         .iter()
-                        .map(|operation| operation.as_str().to_owned())
-                        .collect::<Vec<_>>(),
-                )
-                .as_enum("operation[]"),
-                Expr::val(
-                    patch
-                        .schedule
-                        .as_ref()
-                        .map(serde_json::to_value)
-                        .transpose()?,
-                ),
-                Expr::val(
-                    patch
-                        .reported_cost
-                        .as_ref()
-                        .map(|value| value.adapter.as_str()),
-                ),
-                enum_value(
-                    patch
-                        .credit_conversion
-                        .as_ref()
-                        .map(|value| value.unit.as_str()),
-                    "pricing_credit_unit",
-                ),
-                Expr::val(
-                    patch
-                        .credit_conversion
-                        .as_ref()
-                        .map(|value| value.amount_per_credit.value()),
-                ),
-                enum_value(
-                    patch
-                        .credit_conversion
-                        .as_ref()
-                        .map(|value| value.currency.as_str()),
-                    "currency_code",
-                ),
-                optional_id(conversion_source),
-                Expr::val(serde_json::to_value(connections(provider, operations)?)?),
-                Expr::val(json!(
-                    patch
-                        .request
-                        .as_ref()
+                        .map(|operation| enum_value(operation.as_str()))
+                        .collect::<Result<Vec<_>, _>>()?,
+                )),
+                schedules: Set(patch
+                    .schedule
+                    .as_ref()
+                    .map(serde_json::to_value)
+                    .transpose()?),
+                reported_cost_adapter: Set(patch
+                    .reported_cost
+                    .as_ref()
+                    .map(|value| value.adapter.clone())),
+                connections: Set(serde_json::to_value(connections(provider, operations))?),
+                headers: Set(json!(
+                    request
                         .and_then(|value| value.headers.as_ref())
                         .cloned()
                         .unwrap_or_default()
                 )),
-                Expr::val(json!(
-                    patch
-                        .request
-                        .as_ref()
+                body_defaults: Set(json!(
+                    request
                         .and_then(|value| value.body.as_ref())
                         .cloned()
                         .unwrap_or_default()
                 )),
-                Expr::val(
-                    patch
-                        .request
-                        .as_ref()
-                        .and_then(|request| request.parameters.as_ref())
-                        .map(serde_json::to_value)
-                        .transpose()?
-                        .unwrap_or_else(|| json!({})),
-                ),
-                limit(limits.context),
-                limit(limits.input),
-                limit(limits.output),
-                limit(limits.output_min),
-                optional_id(book),
-                id(source),
-            ]);
-            if let Some(capabilities) = &patch.capabilities {
-                for (capability, configuration) in capabilities {
-                    rows.capabilities.push([
-                        id(model_id),
-                        enum_value(Some(capability.as_str()), "capability"),
-                        Expr::val(json!(configuration)),
-                    ]);
-                }
-            }
+                request_parameters: Set(request
+                    .and_then(|request| request.parameters.as_ref())
+                    .map(serde_json::to_value)
+                    .transpose()?
+                    .unwrap_or_else(|| json!({}))),
+                price_book_id: Set(book.map(BigDecimal::from)),
+                source_id: Set(Some(BigDecimal::from(source))),
+                ..Default::default()
+            });
+            rows.capabilities
+                .extend(capability_rows(model_id, patch, &limits)?);
             for (name, rule) in &model.rules {
                 if let Rule::Active(rule) = rule {
                     let mut action = serde_json::to_value(&rule.set)?;
                     if let Some(action) = action.as_object_mut() {
                         action.remove("price");
                     }
-                    let book = rule.set.price.as_ref().map(|price| {
-                        rows.price_book(&format!("{reference}/{name}"), price, source)
-                    });
-                    rows.rule(
-                        Owner::Model(model_id),
-                        name,
-                        rule.priority,
-                        &rule.when,
-                        action,
-                        book,
-                    );
+                    let book = rule
+                        .set
+                        .price
+                        .as_ref()
+                        .map(|price| rows.price_book(&format!("{reference}/{name}"), price, source))
+                        .transpose()?;
+                    rows.rule(Owner::Model(model_id), name, rule, action, book)?;
                 }
             }
             rows.default_sources(Owner::Model(model_id), &model.fallback, &model_ids)?;
@@ -477,20 +277,55 @@ impl Rows {
     }
 }
 
-fn id(id: u64) -> Expr {
-    Expr::val(BigDecimal::from(id))
+fn id(id: u64) -> CatalogId {
+    CatalogId(BigDecimal::from(id))
 }
 
-fn optional_id(id: Option<u64>) -> Expr {
-    Expr::val(id.map(BigDecimal::from))
+fn enum_value<E: ActiveEnum<Value = String>>(value: &str) -> Result<E, DbErr> {
+    E::try_from_value(&value.to_owned())
 }
 
-fn enum_value(value: Option<&str>, kind: &'static str) -> Expr {
-    Expr::val(value).as_enum(kind)
+fn decimal(value: compallm_core::catalog::ExactDecimal) -> Result<BigDecimal> {
+    Ok(value.to_string().parse()?)
 }
 
-fn limit(value: Option<Limit>) -> Expr {
-    Expr::val(value.and_then(Limit::numeric).map(i64::from))
+fn capability_rows(
+    model_id: u64,
+    patch: &compallm_core::catalog::ModelPatch,
+    limits: &compallm_core::catalog::LimitsPatch,
+) -> Result<Vec<capability::ActiveModel>> {
+    let mut rows = Vec::new();
+    if let Some(capabilities) = &patch.capabilities {
+        for (name, fields) in capabilities {
+            let capability: Capability = enum_value(name.as_str())?;
+            let mut configuration = fields.clone();
+            let min_thinking_tokens = configuration
+                .remove("minBudgetTokens")
+                .and_then(|value| value.as_i64());
+            let max_thinking_tokens = configuration
+                .remove("maxThinkingTokenBudget")
+                .and_then(|value| value.as_i64());
+            rows.push(capability::ActiveModel {
+                model_id: Set(id(model_id)),
+                capability: Set(capability),
+                configuration: Set(json!(configuration)),
+                min_thinking_tokens: Set(min_thinking_tokens),
+                max_thinking_tokens: Set(max_thinking_tokens),
+                ..Default::default()
+            });
+        }
+    }
+    super::write::set_capability_limits(
+        &mut rows,
+        id(model_id),
+        &compallm_core::catalog::configuration::ModelLimits {
+            context_tokens: limits.context.and_then(Limit::numeric),
+            max_input_tokens: limits.input.and_then(Limit::numeric),
+            max_output_tokens: limits.output.and_then(Limit::numeric),
+            min_output_tokens: limits.output_min.and_then(Limit::numeric),
+        },
+    );
+    Ok(rows)
 }
 
 fn explicit_limit_states(limits: &compallm_core::catalog::LimitsPatch, fields: &mut Vec<String>) {
@@ -521,7 +356,7 @@ impl Owner {
     }
 }
 
-impl Rows {
+impl CatalogSeed {
     fn next_id(&mut self) -> u64 {
         let next = self.next;
         self.next += 1;
@@ -532,120 +367,91 @@ impl Rows {
         if let Some(&source) = self.source_urls.get(url) {
             return source;
         }
+        self.add_source(
+            url,
+            json!({"references": [{"kind": "documentation", "url": url, "status": "imported"}]}),
+        )
+    }
+
+    fn add_source(&mut self, name: &str, details: Value) -> u64 {
         let source = self.next_id();
-        self.source_urls.insert(url.to_owned(), source);
-        self.sources.push([
-            id(source),
-            Expr::val(url),
-            Expr::val(json!({"references": [{"kind": "documentation", "url": url, "status": "imported"}]})),
-        ]);
+        self.source_urls.insert(name.to_owned(), source);
+        self.sources.push(source::ActiveModel {
+            id: Set(id(source)),
+            name: Set(name.to_owned()),
+            details: Set(details),
+            ..Default::default()
+        });
         source
     }
 
-    fn price_book(&mut self, name: &str, price: &Price, source: u64) -> u64 {
+    fn price_book(&mut self, name: &str, price: &Price, source: u64) -> Result<u64> {
         let book = self.next_id();
-        let kind = match price {
-            Price::Rates(rates) if rates.values().any(|rate| matches!(rate, Rate::Metered(_))) => {
-                "metered"
-            }
-            _ => "unknown",
-        };
-        self.books.push([
-            id(book),
-            Expr::val(name),
-            enum_value(Some(kind), "billing_kind"),
-            Expr::val(matches!(price, Price::Unknown(_))),
-            id(source),
-        ]);
+        self.books.push(price_book::ActiveModel {
+            id: Set(id(book)),
+            name: Set(name.to_owned()),
+            explicit_unknown: Set(matches!(price, Price::Unknown(_))),
+            source_id: Set(Some(BigDecimal::from(source))),
+            ..Default::default()
+        });
         if let Price::Rates(rates) = price {
             for (&meter, rate) in rates {
-                let row_id = self.next_id();
-                let (
-                    kind,
-                    amount,
-                    quantity,
-                    unit,
-                    currency,
-                    credit,
-                    covered,
-                    estimate,
-                    evidence,
-                    note,
-                ) = match rate {
-                    Rate::Unknown(_) => (
-                        "unknown", None, None, None, None, None, None, false, source, None,
-                    ),
-                    Rate::Covered(rate) => (
-                        "covered_by_meter",
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        Some(rate.covered_by.as_str()),
-                        false,
-                        source,
-                        None,
-                    ),
-                    Rate::Metered(rate) => (
-                        "metered",
-                        Some(rate.amount.value()),
-                        Some(rate.per.quantity.value()),
-                        meter
-                            .fixed_unit()
-                            .is_none()
-                            .then_some(rate.per.unit.as_str()),
-                        rate.currency.as_ref().map(|currency| currency.as_str()),
-                        rate.credit_unit.map(|credit| credit.as_str()),
-                        None,
-                        rate.estimate,
-                        rate.source
-                            .as_deref()
-                            .map_or(source, |url| self.ensure_source(url)),
-                        rate.note.as_deref(),
-                    ),
+                let mut row = rate::Model {
+                    id: id(self.next_id()),
+                    price_book_id: BigDecimal::from(book),
+                    meter: enum_value(meter.as_str())?,
+                    amount: None,
+                    per_quantity: None,
+                    unit: enum_value(meter.unit().as_str())?,
+                    currency: None,
+                    estimate: false,
+                    source_id: Some(BigDecimal::from(source)),
+                    note: None,
                 };
-                self.rates.push([
-                    id(row_id),
-                    id(book),
-                    enum_value(Some(meter.as_str()), "usage_meter"),
-                    enum_value(Some(kind), "price_rate_kind"),
-                    Expr::val(amount),
-                    Expr::val(quantity),
-                    enum_value(unit, "billing_unit"),
-                    enum_value(currency, "currency_code"),
-                    enum_value(credit, "pricing_credit_unit"),
-                    enum_value(covered, "usage_meter"),
-                    Expr::val(estimate),
-                    id(evidence),
-                    Expr::val(note),
-                ]);
+                if let Rate::Metered(rate) = rate {
+                    row.amount = Some(decimal(rate.amount)?);
+                    row.per_quantity = Some(decimal(rate.per.quantity)?);
+                    row.currency = Some(enum_value(rate.currency.as_str())?);
+                    row.estimate = rate.estimate;
+                    if let Some(url) = &rate.source {
+                        row.source_id = Some(BigDecimal::from(self.ensure_source(url)));
+                    }
+                    row.note = rate.note.clone();
+                }
+                self.rates.push(row.into());
             }
         }
-        book
+        Ok(book)
     }
 
-    fn rule(
+    fn rule<T>(
         &mut self,
         owner: Owner,
         name: &str,
-        priority: i32,
-        when: &str,
+        definition: &ActiveRule<T>,
         changes: Value,
         book: Option<u64>,
-    ) {
+    ) -> Result<()> {
         let rule = self.next_id();
         let [provider, model] = owner.ids();
-        self.rules.push([
-            id(rule),
-            optional_id(provider),
-            optional_id(model),
-            Expr::val(name),
-            Expr::val(priority),
-            Expr::val(when),
-            Expr::val(changes),
-            optional_id(book),
-        ]);
+        let remove_price_rates = definition
+            .remove_price_rates
+            .iter()
+            .map(|meter| enum_value(meter.as_str()))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.rules.push(rule::ActiveModel {
+            id: Set(id(rule)),
+            catalog_provider_id: Set(provider.map(BigDecimal::from)),
+            catalog_model_id: Set(model.map(BigDecimal::from)),
+            name: Set(name.to_owned()),
+            priority: Set(definition.priority),
+            when_cel: Set(definition.when.clone()),
+            then_changes: Set(changes),
+            then_price_book_id: Set(book.map(BigDecimal::from)),
+            remove_price_rates: Set(remove_price_rates),
+            ..Default::default()
+        });
+        Ok(())
     }
 
     fn default_sources(
@@ -658,15 +464,21 @@ impl Rows {
         for (&section, sources) in sections {
             for (position, source) in sources.iter().enumerate() {
                 let (kind, provider_source, model_source) = match &source.source {
-                    SourceReference::Provider(_) => ("provider_metadata", None, None),
+                    SourceReference::Provider(_) => {
+                        (FallbackSourceKind::ProviderMetadata, None, None)
+                    }
                     SourceReference::Definition(reference) => {
                         let referenced = references
                             .get(reference)
                             .copied()
                             .context("unknown definition source")?;
                         match owner {
-                            Owner::Provider(_) => ("definition", Some(referenced), None),
-                            Owner::Model(_) => ("definition", None, Some(referenced)),
+                            Owner::Provider(_) => {
+                                (FallbackSourceKind::Definition, Some(referenced), None)
+                            }
+                            Owner::Model(_) => {
+                                (FallbackSourceKind::Definition, None, Some(referenced))
+                            }
                         }
                     }
                 };
@@ -678,35 +490,29 @@ impl Rows {
                     ),
                 };
                 let default_id = self.next_id();
-                self.defaults.push([
-                    id(default_id),
-                    optional_id(provider),
-                    optional_id(model),
-                    enum_value(Some(section.as_str()), "fallback_section"),
-                    Expr::val(i32::try_from(position)?),
-                    enum_value(Some(kind), "fallback_source_kind"),
-                    optional_id(provider_source),
-                    optional_id(model_source),
-                    Expr::val(fields),
-                    Expr::val(source_fields),
-                    Expr::val(source.adapter.as_deref()),
-                    Expr::val(source.max_age_seconds.map(i32::try_from).transpose()?),
-                    Expr::val(source.estimate),
-                ]);
+                self.defaults.push(default_source::ActiveModel {
+                    id: Set(id(default_id)),
+                    catalog_provider_id: Set(provider.map(BigDecimal::from)),
+                    catalog_model_id: Set(model.map(BigDecimal::from)),
+                    section: Set(enum_value(section.as_str())?),
+                    position: Set(i32::try_from(position)?),
+                    kind: Set(kind),
+                    source_catalog_provider_id: Set(provider_source.map(BigDecimal::from)),
+                    source_catalog_model_id: Set(model_source.map(BigDecimal::from)),
+                    fields: Set(Some(fields)),
+                    source_fields: Set(source_fields),
+                    adapter: Set(source.adapter.clone()),
+                    max_age_seconds: Set(source.max_age_seconds.map(i32::try_from).transpose()?),
+                    estimate: Set(source.estimate),
+                    ..Default::default()
+                });
             }
         }
         Ok(())
     }
 }
 
-fn authentication(patch: Option<&AuthenticationPatch>) -> Result<Option<Authentication>> {
-    let Some(patch) = patch else {
-        return Ok(None);
-    };
-    ensure!(
-        patch.credential_ref.is_none(),
-        "public catalog must not bind a credential"
-    );
+fn authentication(patch: &AuthenticationPatch) -> Option<Authentication> {
     let placement = patch.placement.as_ref().map(|value| match value.kind {
         PlacementKind::Header => ApiKeyAuthentication::Header {
             api_key_header: ApiKeyHeader {
@@ -718,7 +524,7 @@ fn authentication(patch: Option<&AuthenticationPatch>) -> Result<Option<Authenti
             api_key_query: value.name.clone(),
         },
     });
-    Ok(match patch.kind {
+    match patch.kind {
         None => None,
         Some(AuthenticationKind::ApiKey) => Some(Authentication::ApiKey(ApiKeyConfiguration {
             placement,
@@ -734,18 +540,12 @@ fn authentication(patch: Option<&AuthenticationPatch>) -> Result<Option<Authenti
             required_inputs: Vec::new(),
         })),
         Some(AuthenticationKind::None) => Some(Authentication::None),
-        Some(AuthenticationKind::Adapter) => {
-            ensure!(
-                patch.name.as_deref().is_some_and(|name| !name.is_empty()),
-                "custom authentication requires a named adapter"
-            );
-            Some(Authentication::Custom(CustomAuthentication {
-                adapter: patch.name.clone(),
-                parameters: BTreeMap::new(),
-                required_inputs: Vec::new(),
-            }))
-        }
-    })
+        Some(AuthenticationKind::Adapter) => Some(Authentication::Custom(CustomAuthentication {
+            adapter: patch.name.clone(),
+            parameters: BTreeMap::new(),
+            required_inputs: Vec::new(),
+        })),
+    }
 }
 
 fn connection(
@@ -774,13 +574,16 @@ fn connection(
 fn connections(
     provider: &ProviderPatch,
     operations: &[Operation],
-) -> Result<BTreeMap<ConnectionProtocol, Connection>> {
+) -> BTreeMap<ConnectionProtocol, Connection> {
     let mut connections = BTreeMap::new();
     let config = provider.connection.as_ref();
     let Some(protocol) = config.and_then(|connection| connection.protocol) else {
-        return Ok(connections);
+        return connections;
     };
-    let base = connection(config, authentication(provider.authentication.as_ref())?);
+    let base = connection(
+        config,
+        provider.authentication.as_ref().and_then(authentication),
+    );
     for operation in operations {
         let (protocol, path) = match (protocol, operation) {
             (Protocol::Openai, Operation::Chat) => {
@@ -799,7 +602,7 @@ fn connections(
         connection.path = Some(path.to_owned());
         connections.insert(protocol, connection);
     }
-    Ok(connections)
+    connections
 }
 
 fn service_kind(operations: &[Operation]) -> Option<&'static str> {

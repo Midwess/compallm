@@ -3,7 +3,7 @@ use crate::{
     graphql::{base_type::Payload, error::Error},
     http::authorization::AuthorizationContext,
 };
-use compallm_core::{model::ModelCatalog as Domain, provider::*};
+use compallm_core::{catalog::ModelCatalog as Domain, catalog::configuration::*};
 use compallm_postgres::catalog::repository::{CatalogRepository, CatalogScope};
 use juniper::ID;
 use validify::Validify;
@@ -182,34 +182,12 @@ pub async fn create(
             .into_iter()
             .find(|v| matches!(v, Authentication::ApiKey(_)));
     }
-    let mut model = Domain {
-        id: format!("custom:{}", uuid::Uuid::new_v4()),
-        revision_id: None,
-        custom_fields: Default::default(),
-        research_id: None,
-        provider_catalog_id: provider.to_string(),
-        name: String::new(),
-        display_name: None,
-        description: None,
-        service_kind: Some(ServiceKind::Llm),
-        connections: [(protocol, connection)].into(),
-        headers: Default::default(),
-        body_defaults: Default::default(),
-        text: TextCapabilities {
-            input: CapabilitySupport::supported(TextInput::default(), None),
-            output: CapabilitySupport::supported(TextGeneration::default(), None),
-        },
-        vision: Default::default(),
-        pdf: Default::default(),
-        audio: Default::default(),
-        video: Default::default(),
-        image_generation: Default::default(),
-        tools: Default::default(),
-        structured_output: Default::default(),
-        search: Default::default(),
-        limits: Default::default(),
-        billing: None,
-        route_selection: None,
+    let mut model = Domain::custom(String::new(), ServiceKind::Llm, protocol, connection);
+    model.id = format!("custom:{}", uuid::Uuid::new_v4());
+    model.provider_catalog_id = provider.to_string();
+    model.text = TextCapabilities {
+        input: CapabilitySupport::supported(TextInput::default(), None),
+        output: CapabilitySupport::supported(TextGeneration::default(), None),
     };
     let changed = input.apply_to(&mut model, None)?;
     if model.name.is_empty()

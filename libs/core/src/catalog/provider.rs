@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
 
+use super::configuration::{Headers, OAuthFlow};
 use super::{Reference, Unknown, yaml::present};
-use crate::provider::{Headers, OAuthFlow};
 
 catalog_enum!(Protocol {
     Openai => "openai",
@@ -18,7 +18,7 @@ catalog_enum!(Protocol {
     ProviderNative => "provider_native"
 });
 
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ProviderPatch {
     #[serde(
@@ -54,7 +54,7 @@ pub struct ProviderPatch {
     pub models: Option<BTreeMap<String, Reference>>,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ConfigUrl {
     Unknown(Unknown),
@@ -70,7 +70,7 @@ impl ConfigUrl {
     }
 }
 
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ConnectionPatch {
     #[serde(
@@ -99,7 +99,7 @@ pub struct ConnectionPatch {
     pub parameters: Option<BTreeMap<String, ConnectionParameter>>,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ConnectionParameter {
     String(String),
@@ -119,7 +119,7 @@ catalog_enum!(PlacementKind {
     Query => "query"
 });
 
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct AuthenticationPatch {
     #[serde(
@@ -179,14 +179,14 @@ pub struct AuthenticationPatch {
     pub name: Option<String>,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct CredentialRef {
     pub secret: String,
     pub key: String,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Placement {
     #[serde(rename = "type")]

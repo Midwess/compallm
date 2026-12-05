@@ -1,5 +1,5 @@
 use super::input::TextModelProtocol;
-use compallm_core::provider as domain;
+use compallm_core::catalog::configuration as domain;
 use juniper::{GraphQLEnum, GraphQLObject};
 
 #[derive(juniper::GraphQLObject)]

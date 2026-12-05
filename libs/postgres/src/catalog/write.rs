@@ -1,16 +1,16 @@
 use super::{
     assembly::{self, CUSTOM_FIELDS},
     entities::{
-        BillingKind, Capability, CurrencyCode, Operation, PriceRateKind, ServiceKind, UsageMeter,
+        BillingUnit, Capability, CatalogId, CurrencyCode, Operation, ServiceKind, UsageMeter,
         capability, default_source, model, price_book, provider, rate, rule,
     },
     repository::{CatalogScope, personal_revision, public_revision},
 };
 use crate::postgres_connection::PostgresConnection;
 use compallm_core::{
-    model::ModelCatalog,
+    catalog::ModelCatalog,
+    catalog::configuration::*,
     persistent::{DbContext, db_context},
-    provider::*,
 };
 use sea_orm::{
     ActiveEnum, ActiveModelTrait, ColumnTrait, ConnectionTrait, DbErr, EntityTrait, ExprTrait,
@@ -174,7 +174,7 @@ pub(crate) async fn remove(
 
 pub(crate) async fn install_model(
     db: &PostgresConnection,
-    value: &ProviderModel,
+    value: &ModelCatalog,
     provider_catalog_id: BigDecimal,
     organization_id: i64,
     base_catalog_model_id: Option<BigDecimal>,
@@ -218,35 +218,10 @@ pub(crate) async fn install_model(
             }
         }
     }
-    let value = ModelCatalog {
-        id: value
-            .template
-            .as_ref()
-            .map_or_else(|| value.name.clone(), |v| v.model_id.clone()),
-        revision_id: None,
-        custom_fields: Default::default(),
-        research_id: None,
-        provider_catalog_id: String::new(),
-        name: value.name.clone(),
-        display_name: value.display_name.clone(),
-        description: value.description.clone(),
-        service_kind: Some(value.service_kind),
-        connections: [(value.protocol, value.connection.clone())].into(),
-        headers: value.headers.clone(),
-        body_defaults: value.body_defaults.clone(),
-        text: value.text.clone(),
-        vision: value.vision.clone(),
-        pdf: value.pdf.clone(),
-        audio: value.audio.clone(),
-        video: value.video.clone(),
-        image_generation: value.image_generation.clone(),
-        tools: value.tools.clone(),
-        structured_output: value.structured_output.clone(),
-        search: value.search.clone(),
-        limits: value.limits.clone(),
-        billing: value.billing.clone(),
-        route_selection: value.route_selection.clone(),
-    };
+    let mut value = value.clone();
+    if value.id.is_empty() {
+        value.id.clone_from(&value.name);
+    }
     let snapshot = Snapshot {
         owner: (Some(organization_id), None),
         provider: provider_catalog_id,
@@ -418,27 +393,18 @@ async fn insert_snapshot(
     row.connections = Set(assembly::encode(&value.connections)?);
     row.headers = Set(assembly::encode(&value.headers)?);
     row.body_defaults = Set(assembly::encode(&value.body_defaults)?);
-    let parameters = base
-        .filter(|row| row.upstream_model_id == value.name)
-        .map(|row| row.request_parameters.clone())
-        .unwrap_or_else(|| serde_json::json!({}));
+    let parameters = if base.is_none_or(|row| row.upstream_model_id == value.name) {
+        assembly::encode(&value.request_parameters)?
+    } else {
+        json!({})
+    };
     let has_parameters = parameters
         .as_object()
         .is_some_and(|values| !values.is_empty());
     row.request_parameters = Set(parameters);
-    row.context_window = Set(value.limits.context_tokens.map(i64::from));
-    row.max_input_tokens = Set(value
-        .text
-        .input
-        .configuration()
-        .and_then(|v| v.max_tokens)
-        .map(i64::from));
-    row.max_output_tokens = Set(value
-        .text
-        .output
-        .configuration()
-        .and_then(|v| v.max_tokens)
-        .map(i64::from));
+    row.schedules = Set((!value.schedules.is_empty())
+        .then(|| assembly::encode(&value.schedules))
+        .transpose()?);
     if base.is_none() || (owner.0.is_some() && owner.1.is_none()) {
         row.operations = Set(Some(
             value
@@ -577,13 +543,6 @@ async fn write_base_price(
         name: Set(model.name.clone()),
         organization_id: Set(owner.0),
         user_id: Set(owner.1),
-        billing_kind: Set(if replacements.is_empty() {
-            parent
-                .as_ref()
-                .map_or(BillingKind::Unknown, |row| row.billing_kind)
-        } else {
-            BillingKind::Metered
-        }),
         explicit_unknown: Set(
             replacements.is_empty() && parent.as_ref().is_some_and(|row| row.explicit_unknown)
         ),
@@ -610,13 +569,10 @@ async fn write_base_price(
                 price_book_id: Set(book.id.0.clone()),
                 meter: Set(meter),
                 amount: Set(Some(amount)),
-                kind: Set(PriceRateKind::Metered),
                 per_quantity: Set(Some(BigDecimal::from(quantity))),
-                unit: Set(None),
+                unit: Set(BillingUnit::Token),
                 currency: Set(Some(currency)),
-                credit_unit: Set(None),
                 estimate: Set(false),
-                covered_by_meter: Set(None),
                 source_id: Set(None),
                 note: Set(None),
                 ..Default::default()
@@ -671,7 +627,7 @@ async fn copy_rules(
         Vec::new()
     };
     let mut copied = Vec::new();
-    for item in rule::Entity::find()
+    for mut item in rule::Entity::find()
         .filter(rule::Column::CatalogModelId.eq(parent.id.clone()))
         .all(db)
         .await?
@@ -680,7 +636,15 @@ async fn copy_rules(
             Some(id) => copy_rule_price(db, id, owner, &overridden_meters).await?,
             None => None,
         };
-        if item.then_price_book_id.is_some() && book.is_none() && item.then_changes == json!({}) {
+        let had_price_changes =
+            item.then_price_book_id.is_some() || !item.remove_price_rates.is_empty();
+        item.remove_price_rates
+            .retain(|meter| !overridden_meters.contains(meter));
+        if had_price_changes
+            && book.is_none()
+            && item.remove_price_rates.is_empty()
+            && item.then_changes == json!({})
+        {
             continue;
         }
         let mut active: rule::ActiveModel = item.into();
@@ -791,46 +755,52 @@ async fn write_capabilities(
     let replaces_capabilities = changed.iter().any(|v| v == "capabilities");
     let supported = value.supported_capabilities();
     for (core, db) in [
-        (compallm_core::provider::Capability::Text, Capability::Text),
         (
-            compallm_core::provider::Capability::Vision,
+            compallm_core::catalog::configuration::Capability::Text,
+            Capability::Text,
+        ),
+        (
+            compallm_core::catalog::configuration::Capability::Vision,
             Capability::Vision,
         ),
-        (compallm_core::provider::Capability::Pdf, Capability::Pdf),
         (
-            compallm_core::provider::Capability::Audio,
+            compallm_core::catalog::configuration::Capability::Pdf,
+            Capability::Pdf,
+        ),
+        (
+            compallm_core::catalog::configuration::Capability::Audio,
             Capability::Audio,
         ),
         (
-            compallm_core::provider::Capability::AudioGeneration,
+            compallm_core::catalog::configuration::Capability::AudioGeneration,
             Capability::AudioGeneration,
         ),
         (
-            compallm_core::provider::Capability::Video,
+            compallm_core::catalog::configuration::Capability::Video,
             Capability::Video,
         ),
         (
-            compallm_core::provider::Capability::ImageGeneration,
+            compallm_core::catalog::configuration::Capability::ImageGeneration,
             Capability::ImageGeneration,
         ),
         (
-            compallm_core::provider::Capability::Search,
+            compallm_core::catalog::configuration::Capability::Search,
             Capability::Search,
         ),
         (
-            compallm_core::provider::Capability::Reasoning,
+            compallm_core::catalog::configuration::Capability::Reasoning,
             Capability::Reasoning,
         ),
         (
-            compallm_core::provider::Capability::ToolCall,
+            compallm_core::catalog::configuration::Capability::ToolCall,
             Capability::ToolCall,
         ),
         (
-            compallm_core::provider::Capability::ForcedToolChoice,
+            compallm_core::catalog::configuration::Capability::ForcedToolChoice,
             Capability::ForcedToolChoice,
         ),
         (
-            compallm_core::provider::Capability::StructuredOutput,
+            compallm_core::catalog::configuration::Capability::StructuredOutput,
             Capability::StructuredOutput,
         ),
     ] {
@@ -842,6 +812,7 @@ async fn write_capabilities(
                         model_id: Set(model_id.clone().into()),
                         capability: Set(db),
                         configuration: Set(json!({})),
+                        ..Default::default()
                     },
                 ));
             }
@@ -872,21 +843,60 @@ async fn write_capabilities(
             assembly::encode(thinking.default_effort)?,
         );
         if let Some(budget) = &thinking.budget {
-            config.insert("maxThinkingTokenBudget".into(), json!(budget.max_tokens));
-            if let Some(min_tokens) = budget.min_tokens {
-                config.insert("minBudgetTokens".into(), json!(min_tokens));
-            } else {
-                config.remove("minBudgetTokens");
-            }
-        } else {
-            config.remove("maxThinkingTokenBudget");
+            reasoning.min_thinking_tokens = Set(budget.min_tokens.map(i64::from));
+            reasoning.max_thinking_tokens = Set(Some(i64::from(budget.max_tokens)));
+        } else if matches!(
+            reasoning.max_thinking_tokens,
+            Set(Some(_)) | sea_orm::Unchanged(Some(_))
+        ) {
+            reasoning.min_thinking_tokens = Set(None);
+            reasoning.max_thinking_tokens = Set(None);
         }
         reasoning.configuration = Set(configuration);
     }
+    let mut values: Vec<_> = values.into_iter().map(|(_, value)| value).collect();
+    set_capability_limits(&mut values, model_id.into(), &value.token_limits());
     if !values.is_empty() {
-        capability::Entity::insert_many(values.into_iter().map(|(_, row)| row))
+        capability::Entity::insert_many(values)
             .exec_without_returning(db)
             .await?;
     }
     Ok(())
+}
+
+pub(crate) fn set_capability_limits(
+    rows: &mut Vec<capability::ActiveModel>,
+    model_id: CatalogId,
+    limits: &ModelLimits,
+) {
+    rows.retain(|row| *row.capability.as_ref() != Capability::TokenLimits);
+    for row in rows.iter_mut() {
+        row.context_window = Set(None);
+        row.max_input_tokens = Set(None);
+        row.max_output_tokens = Set(None);
+        row.min_output_tokens = Set(None);
+    }
+    let owner = std::iter::once(Capability::Text)
+        .chain(
+            (limits.max_output_tokens.is_none() && limits.min_output_tokens.is_none())
+                .then_some(Capability::Embedding),
+        )
+        .find_map(|kind| rows.iter().position(|row| *row.capability.as_ref() == kind));
+    let row = if let Some(index) = owner {
+        &mut rows[index]
+    } else if limits != &ModelLimits::default() {
+        rows.push(capability::ActiveModel {
+            model_id: Set(model_id),
+            capability: Set(Capability::TokenLimits),
+            configuration: Set(json!({})),
+            ..Default::default()
+        });
+        rows.last_mut().expect("token limits row was inserted")
+    } else {
+        return;
+    };
+    row.context_window = Set(limits.context_tokens.map(i64::from));
+    row.max_input_tokens = Set(limits.max_input_tokens.map(i64::from));
+    row.max_output_tokens = Set(limits.max_output_tokens.map(i64::from));
+    row.min_output_tokens = Set(limits.min_output_tokens.map(i64::from));
 }

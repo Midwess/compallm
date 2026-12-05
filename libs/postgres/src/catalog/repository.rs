@@ -3,7 +3,7 @@ use super::{
     entities::{ServiceKind, model, provider},
 };
 use crate::{postgres_connection::PostgresConnection, query::IntoSeaQuery};
-use compallm_core::{model::ModelCatalog, persistent::DbContext, provider::ProviderCatalog};
+use compallm_core::{catalog::ModelCatalog, catalog::ProviderCatalog, persistent::DbContext};
 use compallm_query::{IntoQuery, OrderBy, Pagination, Predicate, Query as Filter};
 use sea_orm::{
     ColumnTrait, Condition, DbErr, EntityTrait, ExprTrait, JoinType, QueryFilter, QueryOrder,
@@ -242,10 +242,9 @@ impl CatalogRepository {
         let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
         let db = PostgresConnection::from_context(&context)
             .map_err(|error| DbErr::Custom(error.to_string()))?;
-        let terms =
-            compallm_core::provider::catalog::CatalogSearch::try_from(search.unwrap_or_default())
-                .map_err(|error| DbErr::Custom(error.into()))?
-                .terms;
+        let terms = compallm_core::catalog::CatalogSearch::try_from(search.unwrap_or_default())
+            .map_err(|error| DbErr::Custom(error.into()))?
+            .terms;
         let select = filter_search(
             public_providers().filter(api_key_provider()),
             &terms,

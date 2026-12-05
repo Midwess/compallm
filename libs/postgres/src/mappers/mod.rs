@@ -1,7 +1,8 @@
-pub mod model;
+pub mod facing_model;
+pub mod integrated_provider;
 pub mod organization;
 pub mod organization_member;
-pub mod provider;
+pub(crate) mod router;
 pub mod session;
 pub mod user;
 

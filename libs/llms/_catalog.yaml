@@ -37206,6 +37206,7 @@ enrichment:
         rules:
           minimum-output-image-price:
             priority: 100
+            removePriceRates: [output_pixels]
             set:
               price:
                 output_images:
@@ -37215,8 +37216,6 @@ enrichment:
                     quantity: '1'
                     unit: image
                   source: https://replicate.com/philz1337x/clarity-pro-upscaler/readme
-                output_pixels:
-                  coveredBy: output_images
             when: usage.output_images == 1 && usage.output_pixels < 1000000
         sourceFields:
         - output_cost_per_pixel
@@ -37268,6 +37267,7 @@ enrichment:
         rules:
           above-default-image-steps:
             priority: 100
+            removePriceRates: [output_megapixels]
             set:
               price:
                 output_megapixel_steps:
@@ -37277,8 +37277,6 @@ enrichment:
                     quantity: '28'
                     unit: megapixel_step
                   source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
-                output_megapixels:
-                  coveredBy: output_megapixel_steps
             when: request.image.steps > 28
         sourceFields:
         - input_cost_per_pixel
@@ -37302,6 +37300,7 @@ enrichment:
         rules:
           above-default-image-steps:
             priority: 100
+            removePriceRates: [output_megapixels]
             set:
               price:
                 output_megapixel_steps:
@@ -37311,8 +37310,6 @@ enrichment:
                     quantity: '28'
                     unit: megapixel_step
                   source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
-                output_megapixels:
-                  coveredBy: output_megapixel_steps
             when: request.image.steps > 28
         sourceFields:
         - input_cost_per_pixel
@@ -37336,6 +37333,7 @@ enrichment:
         rules:
           above-default-image-steps:
             priority: 100
+            removePriceRates: [output_megapixels]
             set:
               price:
                 output_megapixel_steps:
@@ -37345,8 +37343,6 @@ enrichment:
                     quantity: '50'
                     unit: megapixel_step
                   source: https://docs.together.ai/docs/serverless/models#per-megapixel-cost-formula
-                output_megapixels:
-                  coveredBy: output_megapixel_steps
             when: request.image.steps > 50
         sourceFields:
         - input_cost_per_pixel

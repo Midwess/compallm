@@ -1,0 +1,5 @@
+mutation ProviderIntegratedModelRemove($integratedProviderId: ID!, $integratedModelId: ID!) {
+  integratedModelRemove(integratedProviderId: $integratedProviderId, integratedModelId: $integratedModelId) {
+    node
+  }
+}

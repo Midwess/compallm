@@ -1,7 +1,7 @@
 #![allow(elided_lifetimes_in_paths)]
 
 use sea_orm_migration::prelude::*;
-mod m20261203_000001_provider_model_catalog;
+mod m20261205_000001_create_catalog;
 
 mod m20261104_000001_create_users;
 mod m20261104_000002_create_organizations;
@@ -77,7 +77,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261104_000003_create_organization_members::Migration),
             Box::new(m20261104_000004_create_api_keys::Migration),
             Box::new(m20261104_000005_create_user_sessions::Migration),
-            Box::new(m20261203_000001_provider_model_catalog::Migration),
+            Box::new(m20261205_000001_create_catalog::Migration),
             Box::new(m20261104_000010_create_model_usage::Migration),
             Box::new(m20261104_000011_create_model_usage_limit::Migration),
             Box::new(m20261104_000012_create_provider_token_usage::Migration),

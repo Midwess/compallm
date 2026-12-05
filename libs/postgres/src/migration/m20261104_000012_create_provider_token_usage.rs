@@ -45,7 +45,7 @@ fn provider_token_usage_table() -> TableCreateStatement {
                 .not_null(),
         )
         .col(
-            ColumnDef::new(ProviderTokenUsage::ModelUsageId)
+            ColumnDef::new(ProviderTokenUsage::FacingModelUsageId)
                 .big_integer()
                 .not_null(),
         )
@@ -55,17 +55,17 @@ fn provider_token_usage_table() -> TableCreateStatement {
                 .not_null(),
         )
         .col(
-            ColumnDef::new(ProviderTokenUsage::ModelRouterId)
+            ColumnDef::new(ProviderTokenUsage::RouterRouteId)
                 .big_integer()
                 .not_null(),
         )
         .col(
-            ColumnDef::new(ProviderTokenUsage::ProviderModelId)
+            ColumnDef::new(ProviderTokenUsage::IntegratedModelId)
                 .big_integer()
                 .not_null(),
         )
         .col(
-            ColumnDef::new(ProviderTokenUsage::ProviderId)
+            ColumnDef::new(ProviderTokenUsage::IntegratedProviderId)
                 .big_integer()
                 .not_null(),
         )
@@ -163,35 +163,19 @@ fn provider_token_usage_table() -> TableCreateStatement {
         )
         .foreign_key(
             ForeignKey::create()
-                .name("provider_token_usage_model_usage_scope_fkey")
+                .name("provider_token_usage_facing_model_usage_scope_fkey")
                 .from(
                     ProviderTokenUsage::Table,
                     (
                         ProviderTokenUsage::OrganizationId,
-                        ProviderTokenUsage::ModelUsageId,
+                        ProviderTokenUsage::FacingModelUsageId,
                     ),
                 )
                 .to(
-                    ModelUsage::Table,
-                    (ModelUsage::OrganizationId, ModelUsage::Id),
+                    FacingModelUsage::Table,
+                    (FacingModelUsage::OrganizationId, FacingModelUsage::Id),
                 )
                 .on_delete(ForeignKeyAction::Cascade)
-                .on_update(ForeignKeyAction::NoAction),
-        )
-        .foreign_key(
-            ForeignKey::create()
-                .name("provider_token_usage_route_scope_fkey")
-                .from_tbl(ProviderTokenUsage::Table)
-                .from_col(ProviderTokenUsage::OrganizationId)
-                .from_col(ProviderTokenUsage::ProviderId)
-                .from_col(ProviderTokenUsage::ProviderModelId)
-                .from_col(ProviderTokenUsage::ModelRouterId)
-                .to_tbl(ModelRouter::Table)
-                .to_col(ModelRouter::OrganizationId)
-                .to_col(ModelRouter::IntegratedProviderId)
-                .to_col(ModelRouter::TargetId)
-                .to_col(ModelRouter::Id)
-                .on_delete(ForeignKeyAction::Restrict)
                 .on_update(ForeignKeyAction::NoAction),
         )
         .to_owned()
@@ -207,28 +191,28 @@ fn provider_token_usage_indexes() -> [IndexCreateStatement; 5] {
             .unique()
             .to_owned(),
         Index::create()
-            .name("provider_token_usage_model_usage_idx")
+            .name("provider_token_usage_facing_model_usage_idx")
             .table(ProviderTokenUsage::Table)
             .col(ProviderTokenUsage::OrganizationId)
-            .col(ProviderTokenUsage::ModelUsageId)
+            .col(ProviderTokenUsage::FacingModelUsageId)
             .to_owned(),
         Index::create()
-            .name("provider_token_usage_provider_model_idx")
+            .name("provider_token_usage_integrated_model_idx")
             .table(ProviderTokenUsage::Table)
             .col(ProviderTokenUsage::OrganizationId)
-            .col(ProviderTokenUsage::ProviderModelId)
+            .col(ProviderTokenUsage::IntegratedModelId)
             .to_owned(),
         Index::create()
             .name("provider_token_usage_route_idx")
             .table(ProviderTokenUsage::Table)
             .col(ProviderTokenUsage::OrganizationId)
-            .col(ProviderTokenUsage::ModelRouterId)
+            .col(ProviderTokenUsage::RouterRouteId)
             .to_owned(),
         Index::create()
             .name("provider_token_usage_request_idx")
             .table(ProviderTokenUsage::Table)
             .col(ProviderTokenUsage::OrganizationId)
-            .col(ProviderTokenUsage::ProviderId)
+            .col(ProviderTokenUsage::IntegratedProviderId)
             .col(ProviderTokenUsage::ProviderRequestId)
             .to_owned(),
     ]
@@ -262,11 +246,11 @@ enum ProviderTokenUsage {
     Table,
     Id,
     OrganizationId,
-    ModelUsageId,
+    FacingModelUsageId,
     AttemptId,
-    ModelRouterId,
-    ProviderModelId,
-    ProviderId,
+    RouterRouteId,
+    IntegratedModelId,
+    IntegratedProviderId,
     ProviderRequestId,
     Status,
     InputUsdPerMillionTokens,
@@ -278,16 +262,8 @@ enum ProviderTokenUsage {
     ReasoningOutputTokens,
 }
 #[derive(DeriveIden)]
-enum ModelUsage {
+enum FacingModelUsage {
     Table,
     OrganizationId,
-    Id,
-}
-#[derive(DeriveIden)]
-enum ModelRouter {
-    Table,
-    OrganizationId,
-    IntegratedProviderId,
-    TargetId,
     Id,
 }

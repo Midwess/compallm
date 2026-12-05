@@ -9,8 +9,8 @@ pub struct Migration;
 #[async_trait::async_trait]
 impl MigrationTrait for Migration {
     async fn up(&self, manager: &SchemaManager) -> Result<(), DbErr> {
-        manager.create_table(model_usage_table()).await?;
-        for index in model_usage_indexes() {
+        manager.create_table(facing_model_usage_table()).await?;
+        for index in facing_model_usage_indexes() {
             manager.create_index(index).await?;
         }
         Ok(())
@@ -18,51 +18,63 @@ impl MigrationTrait for Migration {
 
     async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
         manager
-            .drop_table(Table::drop().table(ModelUsage::Table).to_owned())
+            .drop_table(Table::drop().table(FacingModelUsage::Table).to_owned())
             .await
     }
 }
 
-fn model_usage_table() -> TableCreateStatement {
+fn facing_model_usage_table() -> TableCreateStatement {
     Table::create()
-        .table(ModelUsage::Table)
+        .table(FacingModelUsage::Table)
         .col(
-            ColumnDef::new(ModelUsage::Id)
+            ColumnDef::new(FacingModelUsage::Id)
                 .big_integer()
                 .not_null()
                 .primary_key(),
         )
         .col(
-            ColumnDef::new(ModelUsage::OrganizationId)
+            ColumnDef::new(FacingModelUsage::OrganizationId)
                 .big_integer()
                 .not_null(),
         )
-        .col(ColumnDef::new(ModelUsage::UserId).big_integer().null())
-        .col(ColumnDef::new(ModelUsage::ApiKeyId).big_integer().null())
-        .col(ColumnDef::new(ModelUsage::ModelId).big_integer().null())
-        .check(Expr::col(ModelUsage::Id).gt(0))
+        .col(
+            ColumnDef::new(FacingModelUsage::UserId)
+                .big_integer()
+                .null(),
+        )
+        .col(
+            ColumnDef::new(FacingModelUsage::ApiKeyId)
+                .big_integer()
+                .null(),
+        )
+        .col(
+            ColumnDef::new(FacingModelUsage::FacingModelRevisionId)
+                .big_integer()
+                .null(),
+        )
+        .check(Expr::col(FacingModelUsage::Id).gt(0))
         .foreign_key(
             ForeignKey::create()
-                .name("model_usage_organization_fkey")
-                .from(ModelUsage::Table, ModelUsage::OrganizationId)
+                .name("facing_model_usage_organization_fkey")
+                .from(FacingModelUsage::Table, FacingModelUsage::OrganizationId)
                 .to(Organizations::Table, Organizations::Id)
                 .on_delete(ForeignKeyAction::Restrict)
                 .on_update(ForeignKeyAction::NoAction),
         )
         .foreign_key(
             ForeignKey::create()
-                .name("model_usage_user_fkey")
-                .from(ModelUsage::Table, ModelUsage::UserId)
+                .name("facing_model_usage_user_fkey")
+                .from(FacingModelUsage::Table, FacingModelUsage::UserId)
                 .to(Users::Table, Users::Id)
                 .on_delete(ForeignKeyAction::Restrict)
                 .on_update(ForeignKeyAction::NoAction),
         )
         .foreign_key(
             ForeignKey::create()
-                .name("model_usage_membership_fkey")
+                .name("facing_model_usage_membership_fkey")
                 .from(
-                    ModelUsage::Table,
-                    (ModelUsage::OrganizationId, ModelUsage::UserId),
+                    FacingModelUsage::Table,
+                    (FacingModelUsage::OrganizationId, FacingModelUsage::UserId),
                 )
                 .to(
                     OrganizationMembers::Table,
@@ -76,10 +88,10 @@ fn model_usage_table() -> TableCreateStatement {
         )
         .foreign_key(
             ForeignKey::create()
-                .name("model_usage_api_key_scope_fkey")
+                .name("facing_model_usage_api_key_scope_fkey")
                 .from(
-                    ModelUsage::Table,
-                    (ModelUsage::OrganizationId, ModelUsage::ApiKeyId),
+                    FacingModelUsage::Table,
+                    (FacingModelUsage::OrganizationId, FacingModelUsage::ApiKeyId),
                 )
                 .to(ApiKeys::Table, (ApiKeys::OrganizationId, ApiKeys::Id))
                 .on_delete(ForeignKeyAction::Restrict)
@@ -87,13 +99,13 @@ fn model_usage_table() -> TableCreateStatement {
         )
         .foreign_key(
             ForeignKey::create()
-                .name("model_usage_api_key_owner_fkey")
+                .name("facing_model_usage_api_key_owner_fkey")
                 .from(
-                    ModelUsage::Table,
+                    FacingModelUsage::Table,
                     (
-                        ModelUsage::OrganizationId,
-                        ModelUsage::UserId,
-                        ModelUsage::ApiKeyId,
+                        FacingModelUsage::OrganizationId,
+                        FacingModelUsage::UserId,
+                        FacingModelUsage::ApiKeyId,
                     ),
                 )
                 .to(
@@ -105,58 +117,64 @@ fn model_usage_table() -> TableCreateStatement {
         )
         .foreign_key(
             ForeignKey::create()
-                .name("model_usage_model_scope_fkey")
+                .name("facing_model_usage_model_scope_fkey")
                 .from(
-                    ModelUsage::Table,
-                    (ModelUsage::OrganizationId, ModelUsage::ModelId),
+                    FacingModelUsage::Table,
+                    (
+                        FacingModelUsage::OrganizationId,
+                        FacingModelUsage::FacingModelRevisionId,
+                    ),
                 )
-                .to(Models::Table, (Models::OrganizationId, Models::Id))
+                .to(
+                    FacingModels::Table,
+                    (FacingModels::OrganizationId, FacingModels::Id),
+                )
                 .on_delete(ForeignKeyAction::Restrict)
                 .on_update(ForeignKeyAction::NoAction),
         )
         .to_owned()
 }
 
-fn model_usage_indexes() -> [IndexCreateStatement; 4] {
+fn facing_model_usage_indexes() -> [IndexCreateStatement; 4] {
     [
         Index::create()
-            .name("model_usage_organization_id_id_unique")
-            .table(ModelUsage::Table)
-            .col(ModelUsage::OrganizationId)
-            .col(ModelUsage::Id)
+            .name("facing_model_usage_organization_id_id_unique")
+            .table(FacingModelUsage::Table)
+            .col(FacingModelUsage::OrganizationId)
+            .col(FacingModelUsage::Id)
             .unique()
             .to_owned(),
         Index::create()
-            .name("model_usage_organization_user_id_unique")
-            .table(ModelUsage::Table)
-            .col(ModelUsage::OrganizationId)
-            .col(ModelUsage::UserId)
-            .col(ModelUsage::Id)
+            .name("facing_model_usage_organization_user_id_unique")
+            .table(FacingModelUsage::Table)
+            .col(FacingModelUsage::OrganizationId)
+            .col(FacingModelUsage::UserId)
+            .col(FacingModelUsage::Id)
             .unique()
             .to_owned(),
         Index::create()
-            .name("model_usage_organization_api_key_idx")
-            .table(ModelUsage::Table)
-            .col(ModelUsage::OrganizationId)
-            .col(ModelUsage::ApiKeyId)
+            .name("facing_model_usage_organization_api_key_idx")
+            .table(FacingModelUsage::Table)
+            .col(FacingModelUsage::OrganizationId)
+            .col(FacingModelUsage::ApiKeyId)
             .to_owned(),
         Index::create()
-            .name("model_usage_organization_model_idx")
-            .table(ModelUsage::Table)
-            .col(ModelUsage::OrganizationId)
-            .col(ModelUsage::ModelId)
+            .name("facing_model_usage_organization_model_idx")
+            .table(FacingModelUsage::Table)
+            .col(FacingModelUsage::OrganizationId)
+            .col(FacingModelUsage::FacingModelRevisionId)
             .to_owned(),
     ]
 }
 
 #[derive(DeriveIden)]
-enum ModelUsage {
+enum FacingModelUsage {
     Table,
     Id,
     OrganizationId,
     UserId,
     ApiKeyId,
-    ModelId,
+    FacingModelRevisionId,
 }
 #[derive(DeriveIden)]
 enum Organizations {
@@ -182,7 +200,7 @@ enum ApiKeys {
     Id,
 }
 #[derive(DeriveIden)]
-enum Models {
+enum FacingModels {
     Table,
     OrganizationId,
     Id,

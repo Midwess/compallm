@@ -1,8 +1,8 @@
 use compallm_core::{
     authentication::{Session, UserAccessToken},
     authorization::{MemberPermission, PolicySnapshot},
+    catalog::configuration::Protocol,
     persistent::{DbContext, organization::OrganizationRepository as _},
-    provider::Protocol,
 };
 use compallm_postgres::{
     catalog::repository::{CatalogRepository, CatalogScope},
@@ -185,7 +185,8 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
             .unwrap(),
         "0.25"
     );
-    let configured = compallm_core::provider::ProviderModel::try_from((&priced, Protocol::Openai))?;
+    let configured =
+        compallm_core::integrated::IntegratedModel::try_from((&priced, Protocol::Openai))?;
     personal
         .scope(async {
             Ok::<_, anyhow::Error>(
@@ -204,7 +205,7 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
             .unwrap(),
         original
     );
-    assert_eq!(configured.name, "private-name");
+    assert_eq!(configured.catalog().name, "private-name");
     Ok(())
 }
 
@@ -376,11 +377,11 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
         deleted["data"]["modelCatalogDelete"]["node"], true,
         "{deleted}"
     );
-    let create=execute(r#"mutation{providerCreate(input:{name:"Provider GraphQL integration",providerCatalogId:"openai",baseUrl:"https://api.openai.com/v1",apiKey:"test-only-provider-key",headers:[],models:[{id:"gpt-4o",protocol:OPENAI_CHAT_COMPLETIONS}]}){node{id name models{id name enabled}}}}"#.replace("Provider GraphQL integration",&test_name).as_str()).await?;
+    let create=execute(r#"mutation{integratedProviderCreate(input:{name:"Provider GraphQL integration",providerCatalogId:"openai",baseUrl:"https://api.openai.com/v1",apiKey:"test-only-provider-key",headers:[],models:[{id:"gpt-4o",protocol:OPENAI_CHAT_COMPLETIONS}]}){node{id name models{id catalog{name}}}}}"#.replace("Provider GraphQL integration",&test_name).as_str()).await?;
     assert!(create["errors"].is_null(), "{create}");
-    let provider = &create["data"]["providerCreate"]["node"];
+    let provider = &create["data"]["integratedProviderCreate"]["node"];
     assert_eq!(provider["models"].as_array().unwrap().len(), 1);
-    assert_eq!(provider["models"][0]["name"], "private-upstream");
+    assert_eq!(provider["models"][0]["catalog"]["name"], "private-upstream");
     assert!(
         execute(
             r#"mutation{modelCatalogReset(providerCatalogId:"openai",id:"gpt-4o"){node{origin}}}"#
@@ -389,12 +390,12 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
             .is_null()
     );
     let detail = execute(&format!(
-        "{{provider(id:\"{}\"){{node{{models{{name}}}}}}}}",
+        "{{integratedProvider(id:\"{}\"){{node{{models{{catalog{{name}}}}}}}}}}",
         provider["id"].as_str().unwrap()
     ))
     .await?;
     assert_eq!(
-        detail["data"]["provider"]["node"]["models"][0]["name"],
+        detail["data"]["integratedProvider"]["node"]["models"][0]["catalog"]["name"],
         "private-upstream"
     );
     if let Ok(path) = std::env::var("PROVIDER_BROWSER_FIXTURE") {
@@ -449,7 +450,8 @@ async fn provider_chooser_only_lists_providers_with_configurable_models() -> any
                 .models("bedrock", Box::new(compallm_query::Query::default()), None)
                 .await?
                 .iter()
-                .all(|m| m.service_kind == Some(compallm_core::provider::ServiceKind::Llm))
+                .all(|m| m.service_kind
+                    == Some(compallm_core::catalog::configuration::ServiceKind::Llm))
         );
         assert!(
             catalog

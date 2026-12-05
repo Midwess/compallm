@@ -1,8 +1,8 @@
-use super::entities::{self, Capability, UsageMeter, capability, model, provider, rate};
+use super::entities::{Capability, UsageMeter, capability, model, provider, rate, rule};
 use crate::postgres_connection::PostgresConnection;
-use compallm_core::{model::ModelCatalog, provider::*};
+use compallm_core::catalog::{CatalogRule, ModelCatalog, ProviderCatalog, configuration::*};
 use sea_orm::{
-    ActiveEnum, ColumnTrait, DbErr, EntityTrait, QueryFilter,
+    ActiveEnum, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder,
     prelude::{BigDecimal, Decimal},
 };
 use serde::{Serialize, de::DeserializeOwned};
@@ -59,6 +59,16 @@ impl TryFrom<provider::Model> for ProviderCatalog {
     type Error = DbErr;
 
     fn try_from(value: provider::Model) -> Result<Self, Self::Error> {
+        let mut connection = value.connection;
+        let fields = connection
+            .as_object_mut()
+            .ok_or_else(|| DbErr::Custom("invalid catalog provider connection".into()))?;
+        let connection_protocol = fields.remove("protocol").map(decode).transpose()?;
+        let connection_parameters = fields
+            .remove("parameters")
+            .map(decode)
+            .transpose()?
+            .unwrap_or_default();
         Ok(Self {
             revision_id: value
                 .id
@@ -73,11 +83,36 @@ impl TryFrom<provider::Model> for ProviderCatalog {
             name: value.name,
             description: value.description,
             logo_url: value.logo_url,
-            connection: decode_connection(value.connection)?,
+            connection: decode_connection(connection)?,
+            connection_protocol,
+            connection_parameters,
             config_url: value.config_url,
             authentication_options: decode(value.authentication_options)?,
             headers: decode(value.headers)?,
-            models: Vec::new(),
+            rules: Vec::new(),
+        })
+    }
+}
+
+impl<T: DeserializeOwned> TryFrom<rule::Model> for CatalogRule<T> {
+    type Error = DbErr;
+
+    fn try_from(row: rule::Model) -> Result<Self, DbErr> {
+        Ok(Self {
+            name: row.name,
+            condition: row.when_cel,
+            priority: row.priority,
+            changes: decode(row.then_changes)?,
+            price_book_id: row
+                .then_price_book_id
+                .map(|id| id.to_plain_string().parse())
+                .transpose()
+                .map_err(|_| DbErr::Custom("invalid catalog rule price book ID".into()))?,
+            remove_price_rates: row
+                .remove_price_rates
+                .into_iter()
+                .map(|meter| decode(Value::String(meter.to_value())))
+                .collect::<Result<_, _>>()?,
         })
     }
 }
@@ -87,15 +122,12 @@ struct PriceRows(Vec<rate::Model>);
 impl PriceRows {
     fn rate(&self, meter: UsageMeter) -> Option<Rate> {
         let row = self.0.iter().find(|row| row.meter == meter)?;
-        if row.kind != entities::PriceRateKind::Metered {
-            return None;
-        }
         Some(Rate {
             amount: Some(
                 Decimal::from_str_exact(&row.amount.as_ref()?.normalized().to_plain_string())
                     .ok()?,
             ),
-            currency: Some(row.currency?.to_value()),
+            currency: Some(row.currency.filter(|code| code.is_fiat())?.to_value()),
             quantity: Some(
                 row.per_quantity
                     .as_ref()?
@@ -156,7 +188,8 @@ fn configured_limit(configuration: &Value, field: &str) -> Option<u32> {
     limit(configuration[field].as_u64())
 }
 
-fn thinking(config: &Value) -> Thinking {
+fn thinking(capability: &capability::Model) -> Thinking {
+    let config = &capability.configuration;
     let mut effort_mapping: EffortMapping =
         serde_json::from_value(config["effortMapping"].clone()).unwrap_or_default();
     if let Some(efforts) = config["efforts"].as_array() {
@@ -174,11 +207,10 @@ fn thinking(config: &Value) -> Thinking {
     let default_effort = serde_json::from_value(config["defaultEffort"].clone())
         .ok()
         .filter(|level| effort_mapping.contains_key(level));
-    let budget =
-        configured_limit(config, "maxThinkingTokenBudget").map(|max_tokens| ThinkingBudget {
-            min_tokens: configured_limit(config, "minBudgetTokens"),
-            max_tokens,
-        });
+    let budget = limit(capability.max_thinking_tokens).map(|max_tokens| ThinkingBudget {
+        min_tokens: limit(capability.min_thinking_tokens),
+        max_tokens,
+    });
     Thinking {
         effort_mapping,
         default_effort,
@@ -211,6 +243,27 @@ impl TryFrom<Projection> for ModelRecord {
             .to_plain_string()
             .parse()
             .map_err(|_| DbErr::Custom("invalid catalog revision ID".into()))?;
+        let limits = capabilities
+            .iter()
+            .find(|capability| {
+                capability.context_window.is_some()
+                    || capability.max_input_tokens.is_some()
+                    || capability.max_output_tokens.is_some()
+                    || capability.min_output_tokens.is_some()
+            })
+            .map(|capability| ModelLimits {
+                context_tokens: limit(capability.context_window),
+                max_input_tokens: (capability.capability != Capability::Text
+                    || capability.configuration["input"].as_bool() == Some(false))
+                .then(|| limit(capability.max_input_tokens))
+                .flatten(),
+                max_output_tokens: (capability.capability != Capability::Text
+                    || capability.configuration["output"].as_bool() == Some(false))
+                .then(|| limit(capability.max_output_tokens))
+                .flatten(),
+                min_output_tokens: limit(capability.min_output_tokens),
+            })
+            .unwrap_or_default();
         let mut catalog = ModelCatalog {
             id: row.resource_key,
             revision_id: Some(row_id),
@@ -262,16 +315,28 @@ impl TryFrom<Projection> for ModelRecord {
             tools: Default::default(),
             structured_output: Default::default(),
             search: Default::default(),
-            limits: ModelLimits {
-                context_tokens: limit(row.context_window),
-            },
+            limits,
             billing: None,
             route_selection: None,
+            price_book_id: row
+                .price_book_id
+                .map(|id| id.to_plain_string().parse())
+                .transpose()
+                .map_err(|_| DbErr::Custom("invalid catalog price book ID".into()))?,
+            operation_kinds: row
+                .operations
+                .unwrap_or_default()
+                .into_iter()
+                .map(|value| decode(Value::String(value.to_value())))
+                .collect::<Result<_, _>>()?,
+            request_parameters: decode(row.request_parameters)?,
+            schedules: row.schedules.map(decode).transpose()?.unwrap_or_default(),
+            rules: Vec::new(),
         };
         let reasoning = capabilities
             .iter()
             .find(|row| row.capability == Capability::Reasoning)
-            .map(|row| supported(thinking(&row.configuration)))
+            .map(|row| supported(thinking(row)))
             .unwrap_or_default();
         for cap in capabilities {
             let config = &cap.configuration;
@@ -280,7 +345,7 @@ impl TryFrom<Projection> for ModelRecord {
                     if config["input"].as_bool() != Some(false) {
                         catalog.text.input = CapabilitySupport::supported(
                             TextInput {
-                                max_tokens: limit(row.max_input_tokens),
+                                max_tokens: limit(cap.max_input_tokens),
                             },
                             prices.input(),
                         );
@@ -288,7 +353,7 @@ impl TryFrom<Projection> for ModelRecord {
                     if config["output"].as_bool() != Some(false) {
                         catalog.text.output = CapabilitySupport::supported(
                             TextGeneration {
-                                max_tokens: limit(row.max_output_tokens),
+                                max_tokens: limit(cap.max_output_tokens),
                                 thinking: reasoning.clone(),
                             },
                             prices.output(),
@@ -357,6 +422,25 @@ impl TryFrom<Projection> for ModelRecord {
     }
 }
 
+pub(crate) async fn provider_rules(
+    db: &PostgresConnection,
+    ids: impl Iterator<Item = BigDecimal>,
+) -> Result<HashMap<BigDecimal, Vec<rule::Model>>, DbErr> {
+    let mut grouped = HashMap::<_, Vec<_>>::new();
+    for row in rule::Entity::find()
+        .filter(rule::Column::CatalogProviderId.is_in(ids))
+        .order_by_desc(rule::Column::Priority)
+        .order_by_asc(rule::Column::Name)
+        .all(db)
+        .await?
+    {
+        if let Some(id) = row.catalog_provider_id.as_ref() {
+            grouped.entry(id.clone()).or_default().push(row);
+        }
+    }
+    Ok(grouped)
+}
+
 pub(crate) async fn resolve(
     db: &PostgresConnection,
     rows: Vec<model::Model>,
@@ -399,6 +483,18 @@ pub(crate) async fn resolve(
                 .push(item);
         }
     }
+    let mut rules = HashMap::<_, Vec<_>>::new();
+    for row in rule::Entity::find()
+        .filter(rule::Column::CatalogModelId.is_in(rows.iter().map(|row| row.id.0.clone())))
+        .order_by_desc(rule::Column::Priority)
+        .order_by_asc(rule::Column::Name)
+        .all(db)
+        .await?
+    {
+        if let Some(id) = row.catalog_model_id.as_ref() {
+            rules.entry(id.clone()).or_default().push(row);
+        }
+    }
     rows.into_iter()
         .map(|row| {
             let provider_key = provider_keys
@@ -413,12 +509,18 @@ pub(crate) async fn resolve(
                     .unwrap_or_default(),
             );
             let capabilities = capabilities.remove(&row.id.0).unwrap_or_default();
-            ModelRecord::try_from(Projection {
+            let rules = rules.remove(&row.id.0).unwrap_or_default();
+            let mut record = ModelRecord::try_from(Projection {
                 row,
                 provider_key,
                 capabilities,
                 prices,
-            })
+            })?;
+            record.catalog.rules = rules
+                .into_iter()
+                .map(TryInto::try_into)
+                .collect::<Result<_, _>>()?;
+            Ok(record)
         })
         .collect()
 }

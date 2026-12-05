@@ -69,9 +69,11 @@ struct Settings {
 
 /// Own all application dependencies in one permanent container.
 pub struct Di {
-    providers: compallm_postgres::repository::provider::ProviderRepository,
-    provider_cipher: Option<compallm_core::provider::ProviderCredentialCipher>,
-    provider_creation: OnceLock<Box<compallm_core::provider::CreationService<'static>>>,
+    providers: compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+    routers: compallm_postgres::repository::router::RouterRepository,
+    facing_models: compallm_postgres::repository::facing_model::FacingModelRepository,
+    provider_cipher: Option<compallm_core::integrated::ProviderCredentialCipher>,
+    provider_creation: OnceLock<Box<compallm_core::integrated::CreationService<'static>>>,
     catalog: compallm_postgres::catalog::repository::CatalogRepository,
     db: Box<DbContext>,
     storage: Option<Box<dyn compallm_core::persistent::storage::user_space::UserStorageSpace>>,
@@ -165,9 +167,11 @@ impl Di {
                 .expect("application dictionary connection must be committed");
         Self {
             providers: Default::default(),
+            routers: Default::default(),
+            facing_models: Default::default(),
             provider_cipher: std::env::var("PROVIDER_CREDENTIAL_SECRET")
                 .ok()
-                .and_then(|v| compallm_core::provider::ProviderCredentialCipher::new(&v).ok()),
+                .and_then(|v| compallm_core::integrated::ProviderCredentialCipher::new(&v).ok()),
             provider_creation: OnceLock::new(),
             catalog: Default::default(),
             db: Box::new(db),
@@ -226,7 +230,7 @@ impl Di {
 
     pub fn initialize_services(&'static self) -> Result<(), AuthError> {
         self.provider_creation.get_or_init(|| {
-            Box::new(compallm_core::provider::CreationService::new(
+            Box::new(compallm_core::integrated::CreationService::new(
                 &self.providers,
             ))
         });
@@ -681,7 +685,7 @@ impl juniper::FromContext<Di> for compallm_postgres::catalog::repository::Catalo
     }
 }
 
-impl juniper::FromContext<Di> for compallm_core::provider::CreationService<'static> {
+impl juniper::FromContext<Di> for compallm_core::integrated::CreationService<'static> {
     fn from(context: &Di) -> &Self {
         context
             .provider_creation
@@ -689,13 +693,29 @@ impl juniper::FromContext<Di> for compallm_core::provider::CreationService<'stat
             .expect("provider creation initialized")
     }
 }
-impl juniper::FromContext<Di> for Option<compallm_core::provider::ProviderCredentialCipher> {
+impl juniper::FromContext<Di> for Option<compallm_core::integrated::ProviderCredentialCipher> {
     fn from(context: &Di) -> &Self {
         &context.provider_cipher
     }
 }
-impl juniper::FromContext<Di> for compallm_postgres::repository::provider::ProviderRepository {
+impl juniper::FromContext<Di>
+    for compallm_postgres::repository::integrated_provider::IntegratedProviderRepository
+{
     fn from(context: &Di) -> &Self {
         &context.providers
+    }
+}
+
+impl juniper::FromContext<Di> for compallm_postgres::repository::router::RouterRepository {
+    fn from(context: &Di) -> &Self {
+        &context.routers
+    }
+}
+
+impl juniper::FromContext<Di>
+    for compallm_postgres::repository::facing_model::FacingModelRepository
+{
+    fn from(context: &Di) -> &Self {
+        &context.facing_models
     }
 }

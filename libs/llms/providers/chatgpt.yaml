@@ -252,21 +252,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '4.375'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '350'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -458,21 +458,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '4.375'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '350'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -778,7 +778,7 @@ rules:
           per:
             quantity: '1'
             unit: request
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
           estimate: true
 fallback:
@@ -948,21 +948,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '0.5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '30'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1024,21 +1024,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '12.5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '750'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
   chat-credit:
     when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat"
@@ -1050,7 +1050,7 @@ rules:
           per:
             quantity: '1'
             unit: request
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
           estimate: true
 fallback:
@@ -1113,21 +1113,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '300'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1185,21 +1185,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '2.5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '250'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1257,21 +1257,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '1.25'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '125'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1329,21 +1329,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '10'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '1000'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1398,21 +1398,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '10'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '1000'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1470,21 +1470,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '2.5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '250'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
   chat-credit:
     when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat"
@@ -1496,7 +1496,7 @@ rules:
           per:
             quantity: '1'
             unit: request
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
           estimate: true
 fallback:
@@ -1555,21 +1555,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '25'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '1250'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1624,21 +1624,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '25'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '1250'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1695,21 +1695,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '0.25'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '12.5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
 fallback:
   price:
@@ -1914,21 +1914,21 @@ rules:
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         cache_read_tokens:
           amount: '5'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
         output_tokens:
           amount: '250'
           per:
             quantity: '1000000'
             unit: token
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
   chat-credit:
     when: request.billing_plan == "chatgpt_flexible" && request.product == "chatgpt_chat"
@@ -1940,7 +1940,7 @@ rules:
           per:
             quantity: '1'
             unit: request
-          creditUnit: chatgpt_credit
+          currency: chatgpt_credit
           source: https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing
           estimate: true
 fallback:

@@ -22,6 +22,7 @@ rules:
   minimum-output-image-price:
     when: usage.output_images == 1 && usage.output_pixels < 1000000
     priority: 100
+    removePriceRates: [output_pixels]
     set:
       price:
         output_images:
@@ -33,5 +34,3 @@ rules:
           source: https://replicate.com/philz1337x/clarity-pro-upscaler/readme
           note: Reference tariff from replicate/philz1337x-clarity-pro-upscaler@1.
           estimate: true
-        output_pixels:
-          coveredBy: output_images

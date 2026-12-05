@@ -1,4 +1,4 @@
-use compallm_core::{model::ModelCatalog, provider::*};
+use compallm_core::{catalog::ModelCatalog, catalog::configuration::*};
 use serde_json::json;
 
 #[test]

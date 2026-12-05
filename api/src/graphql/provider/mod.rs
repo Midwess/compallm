@@ -3,7 +3,7 @@ pub mod input;
 pub mod scalar;
 
 mod r#type;
-pub use r#type::{Provider, ProviderModel};
+pub use r#type::IntegratedProvider;
 pub mod capability;
 pub mod configuration;
 pub mod pricing;

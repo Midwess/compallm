@@ -41,6 +41,8 @@ cargo run -p compallm-postgres --features cli -- down -n 2
 
 Implement both `up` and `down` in generated migrations. Generation writes directly to this crate's migration module regardless of the current working directory. Keep applied migrations unchanged; add another migration for subsequent schema changes. Loco uses the same `Migrator` and currently applies pending migrations on application startup.
 
+The `create_catalog` baseline creates the catalog, integration, facing-model, and router tables directly. It validates the bundled YAML in Core and inserts the resulting SeaORM models. This baseline requires a fresh database; it does not upgrade databases that used the older catalog migrations.
+
 These commands remove data or roll back schema changes; use them only when intended:
 
 | Command | Behavior |
@@ -87,3 +89,11 @@ cargo test -p compallm-postgres --lib
 ```
 
 The library tests generate migration SQL without connecting to PostgreSQL. Application request tests may apply migrations automatically.
+
+To verify the catalog migration, point `CATALOG_BASELINE_EMPTY_URL` at an empty, disposable PostgreSQL database and run:
+
+```sh
+cargo test --locked -p compallm-test --test catalog_baseline catalog_migration_creates_rolls_back_and_reseeds -- --ignored
+```
+
+The test applies the catalog and its prerequisites, rolls back the catalog, and reapplies it to verify that the YAML produces the same seed counts.

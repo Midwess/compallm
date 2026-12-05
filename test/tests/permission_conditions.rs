@@ -9,17 +9,17 @@ use compallm_core::{
         condition::{CheckPermission, ForAction},
         policy::Action,
     },
-    model::{Model, ModelConfiguration, ModelRevision},
+    facing_models::{FacingModel, FacingModelConfiguration, FacingModelRevision},
     organization::OrganizationMember,
 };
 
-fn model(organization_id: u64, id: u64, enabled: bool) -> Model {
+fn model(organization_id: u64, id: u64, enabled: bool) -> FacingModel {
     let id = std::num::NonZeroU64::new(id).unwrap();
-    let mut configuration = ModelConfiguration::new("chat");
+    let mut configuration = FacingModelConfiguration::new("chat");
     configuration.enabled = enabled;
-    Model::from_revision(
+    FacingModel::from_revision(
         organization_id,
-        ModelRevision {
+        FacingModelRevision {
             resource_id: id,
             row_id: id,
             revision: std::num::NonZeroU64::MIN,
@@ -40,37 +40,37 @@ fn resource_checks_preserve_identity_scope_availability_and_forbid_precedence() 
     );
     let enabled = model(42, 17, true);
     enabled
-        .for_action(Action::ModelConfigurationUpdate)
-        .and(enabled.for_action(Action::ModelUse))
+        .for_action(Action::FacingModelConfigurationUpdate)
+        .and(enabled.for_action(Action::FacingModelUse))
         .check_permission(&permission)
         .unwrap();
     assert!(matches!(
         model(42, 18, true)
-            .for_action(Action::ModelConfigurationUpdate)
+            .for_action(Action::FacingModelConfigurationUpdate)
             .check_permission(&permission),
         Err(MemberPermissionError::Denied)
     ));
     assert!(matches!(
         model(42, 19, false)
-            .for_action(Action::ModelUse)
+            .for_action(Action::FacingModelUse)
             .check_permission(&permission),
         Err(MemberPermissionError::Denied)
     ));
     let broad = permission_fixture::from_source(42, "permit(principal, action, resource);");
     assert!(matches!(
         model(43, 17, true)
-            .for_action(Action::ModelConfigurationUpdate)
+            .for_action(Action::FacingModelConfigurationUpdate)
             .check_permission(&broad),
         Err(MemberPermissionError::Denied)
     ));
     assert!(matches!(
         enabled
-            .for_action(Action::ProviderDelete)
+            .for_action(Action::IntegratedProviderDelete)
             .check_permission(&broad),
         Err(MemberPermissionError::Evaluation)
     ));
     assert!(matches!(
-        Action::ModelUse.check_permission(&broad),
+        Action::FacingModelUse.check_permission(&broad),
         Err(MemberPermissionError::Evaluation)
     ));
 }

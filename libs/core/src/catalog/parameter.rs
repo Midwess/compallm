@@ -1,6 +1,5 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 
-use anyhow::{Result, ensure};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -71,43 +70,4 @@ pub struct ParameterCondition {
     pub equals: Value,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_value: Option<Value>,
-}
-
-pub(super) fn validate_parameters(parameters: &BTreeMap<String, RequestParameter>) -> Result<()> {
-    for (name, parameter) in parameters {
-        ensure!(!name.trim().is_empty(), "empty request parameter name");
-        let min = parameter.min;
-        let max = parameter.max;
-        let step = parameter.step;
-        ensure!(
-            parameter.kind == ParameterType::Number
-                || (min.is_none() && max.is_none() && step.is_none()),
-            "numeric bounds on nonnumeric parameter {name}"
-        );
-        ensure!(
-            [min, max, step].into_iter().flatten().all(f64::is_finite)
-                && min.zip(max).is_none_or(|(min, max)| min <= max)
-                && step.is_none_or(|step| step > 0.0),
-            "invalid numeric bounds on parameter {name}"
-        );
-        if let Some(items) = &parameter.items {
-            ensure!(
-                parameter.kind == ParameterType::Array
-                    && items.min.zip(items.max).is_none_or(|(min, max)| min <= max),
-                "invalid item bounds on parameter {name}"
-            );
-        }
-        if !parameter.choices.is_empty() {
-            ensure!(
-                parameter.kind == ParameterType::Select,
-                "choices on nonselect parameter {name}"
-            );
-            let mut values = BTreeSet::new();
-            for choice in &parameter.choices {
-                ensure!(values.insert(&choice.value), "duplicate choice on {name}");
-                validate_parameters(&choice.fields)?;
-            }
-        }
-    }
-    Ok(())
 }

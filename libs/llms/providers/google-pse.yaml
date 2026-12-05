@@ -12,6 +12,7 @@ metadata:
   namespace: google-pse
   revision: '1'
 set:
+  logoUrl: /assets/providers/google.svg
   config_url: unknown
   models:
     search: google-pse/search@1

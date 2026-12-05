@@ -13,6 +13,7 @@ metadata:
   namespace: bigmodel
   revision: '1'
 set:
+  logoUrl: /assets/providers/bigmodel.png
   config_url: unknown
   connection:
     baseUrl: https://open.bigmodel.cn

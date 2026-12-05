@@ -12,5 +12,6 @@ metadata:
   namespace: sagemaker-nova
   revision: '1'
 set:
+  logoUrl: /assets/providers/aws.svg
   config_url: unknown
   models: {}

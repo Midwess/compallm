@@ -12,5 +12,6 @@ metadata:
   namespace: searchapi
   revision: '1'
 set:
+  logoUrl: /assets/providers/searchapi.svg
   config_url: unknown
   models: {}

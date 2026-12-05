@@ -11,6 +11,7 @@ metadata:
   namespace: novita
   revision: '1'
 set:
+  logoUrl: /assets/providers/novita.svg
   config_url: unknown
   connection:
     protocol: openai

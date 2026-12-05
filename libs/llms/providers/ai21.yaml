@@ -10,6 +10,7 @@ metadata:
   namespace: ai21
   revision: '1'
 set:
+  logoUrl: /assets/providers/ai21.svg
   config_url: unknown
   connection:
     protocol: openai

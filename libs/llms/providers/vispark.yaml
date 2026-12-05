@@ -12,6 +12,7 @@ metadata:
   namespace: vispark
   revision: '1'
 set:
+  logoUrl: /assets/providers/vispark.svg
   config_url: unknown
   connection:
     protocol: openai

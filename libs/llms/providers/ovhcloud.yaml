@@ -12,6 +12,7 @@ metadata:
   namespace: ovhcloud
   revision: '1'
 set:
+  logoUrl: /assets/providers/ovhcloud.svg
   config_url: unknown
   models:
     deepseek-r1-distill-llama-70b: ovhcloud/deepseek-r1-distill-llama-70b@1

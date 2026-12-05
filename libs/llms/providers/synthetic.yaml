@@ -10,6 +10,7 @@ metadata:
   namespace: synthetic
   revision: '1'
 set:
+  logoUrl: /assets/providers/synthetic.png
   config_url: https://api.synthetic.new/openai/v1/models
   connection:
     protocol: openai

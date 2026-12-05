@@ -12,6 +12,7 @@ metadata:
   namespace: azure-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/azure.svg
   config_url: unknown
   authentication:
     type: adapter

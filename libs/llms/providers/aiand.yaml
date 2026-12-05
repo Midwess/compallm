@@ -12,6 +12,7 @@ metadata:
   namespace: aiand
   revision: '1'
 set:
+  logoUrl: /assets/providers/aiand.svg
   config_url: unknown
   connection:
     protocol: openai

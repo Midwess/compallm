@@ -12,6 +12,7 @@ metadata:
   namespace: soniox
   revision: '1'
 set:
+  logoUrl: /assets/providers/soniox.svg
   config_url: https://api.soniox.com/v1/models
   connection:
     baseUrl: https://api.soniox.com

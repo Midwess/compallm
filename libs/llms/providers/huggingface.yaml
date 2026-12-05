@@ -12,6 +12,7 @@ metadata:
   namespace: huggingface
   revision: '1'
 set:
+  logoUrl: /assets/providers/huggingface.svg
   config_url: https://huggingface.co/api/models
   models:
     meta-llama-llama-2-13b: huggingface/meta-llama-llama-2-13b@1

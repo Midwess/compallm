@@ -13,6 +13,7 @@ metadata:
   namespace: eu-jev
   revision: '1'
 set:
+  logoUrl: /assets/providers/eu-jev.svg
   config_url: unknown
   models:
     eu-jeff-1-0-0: eu-jev/eu-jeff-1-0-0@1

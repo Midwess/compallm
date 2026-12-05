@@ -12,6 +12,7 @@ metadata:
   namespace: vertex-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/vertexai.svg
   config_url: unknown
   authentication:
     type: adapter

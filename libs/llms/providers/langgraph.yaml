@@ -11,6 +11,7 @@ metadata:
   namespace: langgraph
   revision: '1'
 set:
+  logoUrl: /assets/providers/langgraph.png
   config_url: unknown
   connection:
     baseUrl: http://localhost:2024

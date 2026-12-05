@@ -10,6 +10,7 @@ metadata:
   namespace: exa
   revision: '1'
 set:
+  logoUrl: /assets/providers/exa.svg
   config_url: unknown
   connection:
     baseUrl: https://api.exa.ai

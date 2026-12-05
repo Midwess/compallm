@@ -13,5 +13,6 @@ metadata:
   namespace: nvidia-riva
   revision: '1'
 set:
+  logoUrl: /assets/providers/nvidia.svg
   config_url: unknown
   models: {}

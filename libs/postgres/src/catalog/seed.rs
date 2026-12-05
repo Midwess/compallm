@@ -143,6 +143,7 @@ impl CatalogSeed {
                 use_id: Set(use_id.map(BigDecimal::from)),
                 definition: Set(definition),
                 name: Set(name.to_owned()),
+                logo_url: Set(provider.set.logo_url.clone()),
                 connection: Set(stored_connection),
                 config_url: Set(provider
                     .set

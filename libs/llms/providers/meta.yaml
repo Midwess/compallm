@@ -10,6 +10,7 @@ metadata:
   namespace: meta
   revision: '1'
 set:
+  logoUrl: /assets/providers/meta.svg
   config_url: unknown
   connection:
     protocol: openai

@@ -13,6 +13,7 @@ metadata:
   namespace: databricks
   revision: '1'
 set:
+  logoUrl: /assets/providers/databricks.svg
   config_url: unknown
   models:
     ai-decide: databricks/ai-decide@1

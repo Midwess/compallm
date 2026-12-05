@@ -13,6 +13,7 @@ metadata:
   namespace: bespoke
   revision: '1'
 set:
+  logoUrl: /assets/providers/bespoke.png
   config_url: unknown
   models:
     bespokelabs-bespoke-nimble-9b: bespoke/bespokelabs-bespoke-nimble-9b@1

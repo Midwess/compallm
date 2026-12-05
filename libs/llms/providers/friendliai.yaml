@@ -11,6 +11,7 @@ metadata:
   namespace: friendliai
   revision: '1'
 set:
+  logoUrl: /assets/providers/friendli.svg
   config_url: unknown
   connection:
     protocol: openai

@@ -12,6 +12,7 @@ metadata:
   namespace: opencode-go
   revision: '1'
 set:
+  logoUrl: /assets/providers/opencode-go.png
   config_url: https://opencode.ai/zen/go/v1/models
   authentication:
     type: adapter

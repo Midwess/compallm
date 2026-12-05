@@ -191,6 +191,23 @@ fn exports_authored_rules_and_pinned_revisions() -> anyhow::Result<()> {
 }
 
 #[test]
+fn provider_logo_urls_preserve_browser_resolution() -> anyhow::Result<()> {
+    for path in [
+        "/assets/providers/example.svg",
+        "https://storage.example.test/provider-logos/example.png",
+    ] {
+        let catalog = Catalog::from_yaml(&format!("{PROVIDER}  logoUrl: '{path}'\n"))?;
+        let reparsed = Catalog::from_yaml(&catalog.to_yaml()?)?;
+        let provider = &reparsed.providers()[&"test/up@1".parse().unwrap()];
+        assert_eq!(provider.set.logo_url.as_deref(), Some(path));
+    }
+    for path in ["//external.test/logo.svg", "https:external.test/logo.svg"] {
+        assert!(Catalog::from_yaml(&format!("{PROVIDER}  logoUrl: '{path}'\n")).is_err());
+    }
+    Ok(())
+}
+
+#[test]
 fn bundled_catalog_can_be_exported_and_resolved_again() -> anyhow::Result<()> {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../libs/llms");
     let mut files = Vec::new();

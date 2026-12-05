@@ -10,6 +10,7 @@ metadata:
   namespace: runwayml
   revision: '1'
 set:
+  logoUrl: /assets/providers/runway.svg
   config_url: unknown
   connection:
     baseUrl: https://api.dev.runwayml.com

@@ -13,6 +13,7 @@ metadata:
   namespace: strands-decider
   revision: '1'
 set:
+  logoUrl: /assets/providers/strands.svg
   config_url: unknown
   models:
     strands-decider-2b-hobson-v19: strands-decider/strands-decider-2b-hobson-v19@1

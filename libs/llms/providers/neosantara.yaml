@@ -10,6 +10,7 @@ metadata:
   namespace: neosantara
   revision: '1'
 set:
+  logoUrl: /assets/providers/neosantara.png
   config_url: unknown
   connection:
     protocol: openai

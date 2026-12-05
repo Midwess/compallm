@@ -68,6 +68,12 @@ async fn catalog_migration_creates_rolls_back_and_reseeds() -> anyhow::Result<()
     assert!(!schema.has_table("model_router").await?);
     let original = seed_counts(&database).await?;
     assert_eq!(original, [196, 10119, 5775, 9180]);
+    let original_logos = seeded_provider_logos(&database).await?;
+    assert_eq!(original_logos.len(), usize::try_from(original[0])?);
+    assert!(original_logos.contains(&(
+        "openrouter".to_owned(),
+        "/assets/providers/openrouter.svg".to_owned(),
+    )));
 
     Migrator::down(&database, Some(1)).await?;
     assert!(!schema.has_table("catalog_models").await?);
@@ -76,6 +82,7 @@ async fn catalog_migration_creates_rolls_back_and_reseeds() -> anyhow::Result<()
 
     Migrator::up(&database, Some(1)).await?;
     assert_eq!(seed_counts(&database).await?, original);
+    assert_eq!(seeded_provider_logos(&database).await?, original_logos);
     Ok(())
 }
 
@@ -380,6 +387,36 @@ async fn seed_counts(db: &sea_orm::DatabaseConnection) -> anyhow::Result<[i64; 4
             .try_get("", "count")?;
     }
     Ok(counts)
+}
+
+async fn seeded_provider_logos(
+    db: &sea_orm::DatabaseConnection,
+) -> anyhow::Result<BTreeSet<(String, String)>> {
+    let rows = db
+        .query_all(
+            &Query::select()
+                .columns([Alias::new("resource_key"), Alias::new("logo_url")])
+                .from(Alias::new("catalog_providers"))
+                .and_where(Expr::col(Alias::new("organization_id")).is_null())
+                .to_owned(),
+        )
+        .await?;
+    let portal = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../portal/static");
+    rows.into_iter()
+        .map(|row| {
+            let provider: String = row.try_get("", "resource_key")?;
+            let logo: String = row.try_get("", "logo_url")?;
+            let filename = logo
+                .strip_prefix("/assets/providers/")
+                .filter(|filename| !filename.contains('/'))
+                .ok_or_else(|| anyhow::anyhow!("expected bundled artwork for {provider}"))?;
+            anyhow::ensure!(
+                portal.join("assets/providers").join(filename).is_file(),
+                "missing artwork for {provider}: {logo}"
+            );
+            Ok((provider, logo))
+        })
+        .collect()
 }
 
 #[tokio::test]

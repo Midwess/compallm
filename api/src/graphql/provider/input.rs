@@ -662,6 +662,8 @@ pub struct ProviderCreateFromCatalogInput {
 #[derive(Serialize, Deserialize, GraphQLInputObject, Validify, ExportValidation)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ProviderCatalogModelInput {
-    pub id: String,
+    pub id: Option<String>,
     pub protocol: TextModelProtocol,
+    #[validify]
+    pub configuration: Option<super::catalog::input::ModelCatalogCustomizeInput>,
 }

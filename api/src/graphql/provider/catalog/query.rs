@@ -1,4 +1,4 @@
-use super::{ModelCatalog, ProviderCatalog, input::*};
+use super::{ModelCatalog, ProviderCatalog, ProviderCatalogSummary, input::*};
 use crate::graphql::{
     base_type::{Collection, Payload},
     error::Error,
@@ -7,40 +7,53 @@ use compallm_core::persistent::db_context;
 use compallm_postgres::catalog::repository::CatalogRepository;
 use juniper::ID;
 
-#[db_context::root]
 pub async fn list(
     search: Option<String>,
     filter: Option<ProviderCatalogFilterInput>,
     pagination: compallm_query::Pagination,
     order_by: Option<Vec<ProviderCatalogOrderInput>>,
     repository: &CatalogRepository,
-) -> Result<Collection<ProviderCatalog>, Error> {
-    if compallm_core::catalog::CatalogSearch::try_from(search.as_deref().unwrap_or_default())
-        .is_err()
-    {
-        return Err(Error::invalid_input());
-    }
+) -> Result<Collection<ProviderCatalogSummary>, Error> {
     let ordering = match order_by {
         Some(order) => order
             .into_iter()
             .map(TryInto::try_into)
             .collect::<Result<Vec<_>, _>>()
             .map_err(|_| Error::invalid_input())?,
-        None => vec![compallm_query::OrderBy {
-            field: "name".into(),
-            direction: compallm_query::OrderByDirection::AscNullsLast,
-        }],
+        None => default_ordering(),
     };
-    let scope = "provider-templates";
+    list_public_providers(
+        search.as_deref(),
+        filter.unwrap_or_default(),
+        pagination,
+        ordering,
+        "provider-templates",
+        repository,
+    )
+    .await
+}
+
+fn default_ordering() -> Vec<compallm_query::OrderBy> {
+    vec![compallm_query::OrderBy {
+        field: "name".into(),
+        direction: compallm_query::OrderByDirection::AscNullsLast,
+    }]
+}
+
+#[db_context::root]
+async fn list_public_providers(
+    search: Option<&str>,
+    filter: ProviderCatalogFilterInput,
+    pagination: compallm_query::Pagination,
+    ordering: Vec<compallm_query::OrderBy>,
+    scope: &str,
+    repository: &CatalogRepository,
+) -> Result<Collection<ProviderCatalogSummary>, Error> {
+    if compallm_core::catalog::CatalogSearch::try_from(search.unwrap_or_default()).is_err() {
+        return Err(Error::invalid_input());
+    }
     let result = repository
-        .list(
-            Box::new(filter.unwrap_or_default()),
-            pagination,
-            ordering,
-            scope,
-            search.as_deref(),
-            None,
-        )
+        .list(Box::new(filter), pagination, ordering, scope, search)
         .await
         .map_err(|error| match error {
             compallm_postgres::query::QueryCompileError::Database(_) => Error::internal(),
@@ -112,40 +125,22 @@ pub async fn effective_list(
     after: Option<String>,
     authority: &AuthorizationContext,
     repository: &CatalogRepository,
-) -> Result<Collection<ProviderCatalog>, Error> {
+) -> Result<Collection<ProviderCatalogSummary>, Error> {
     let scope = owner(authority).await?;
-    if compallm_core::catalog::CatalogSearch::try_from(search.as_deref().unwrap_or_default())
-        .is_err()
-    {
-        return Err(Error::invalid_input());
-    }
-    let result = repository
-        .list(
-            Box::new(ProviderCatalogFilterInput::default()),
-            compallm_query::Pagination {
-                first: Some(first.unwrap_or(20)),
-                after: after.map(compallm_query::Cursor),
-                ..Default::default()
-            },
-            vec![compallm_query::OrderBy {
-                field: "name".into(),
-                direction: compallm_query::OrderByDirection::AscNullsLast,
-            }],
-            &format!(
-                "effective-templates:{}:{}",
-                scope.organization_id, scope.user_id
-            ),
-            search.as_deref(),
-            Some(scope),
-        )
-        .await
-        .map_err(|error| match error {
-            compallm_postgres::query::QueryCompileError::Database(_) => Error::internal(),
-            _ => Error::invalid_input(),
-        })?;
-    let mut output: Collection<ProviderCatalog> = result.into();
-    for edge in &mut output.edges {
-        edge.node.1 = Some(scope);
-    }
-    Ok(output)
+    list_public_providers(
+        search.as_deref(),
+        ProviderCatalogFilterInput::default(),
+        compallm_query::Pagination {
+            first: Some(first.unwrap_or(20)),
+            after: after.map(compallm_query::Cursor),
+            ..Default::default()
+        },
+        default_ordering(),
+        &format!(
+            "effective-templates:{}:{}",
+            scope.organization_id, scope.user_id
+        ),
+        repository,
+    )
+    .await
 }

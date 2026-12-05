@@ -89,7 +89,7 @@
                 hasMore: !!hasMore,
                 loading: !!loading,
                 error: !!error,
-                onLoadMore: () => controller.onLoadMoreProviders?.(),
+                onLoadMore: () => (error ? controller.onRetryCatalog?.() : controller.onLoadMoreProviders?.()),
               }
             : undefined}
         >
@@ -117,7 +117,7 @@ focus-within:[&>td]:before:opacity-100
               <Table.Cell class="px-4">
                 <Preload
                   href={controller.providerHref?.(provider.id) ?? '#'}
-                  enabled={!!controller.providerHref}
+                  enabled={false}
                   class="block w-full cursor-pointer text-left focus-visible:outline-ring"
                   onclick={(event) => {
                     event.stopPropagation()
@@ -149,7 +149,7 @@ focus-within:[&>td]:before:opacity-100
               </Table.Cell><Table.Cell column="choose" class="pr-0 text-right">
                 <Preload
                   href={controller.providerHref?.(provider.id) ?? '#'}
-                  enabled={!!controller.providerHref}
+                  enabled={false}
                   aria-label={`Choose ${provider.name}`}
                   class="ml-auto flex size-6 items-center justify-center rounded-full text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:outline-ring"
                   onclick={(event) => {

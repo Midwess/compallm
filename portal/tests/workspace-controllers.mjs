@@ -487,7 +487,7 @@ test('provider creation publishes its confirmed resource and ignores completion 
     if (operation.operationName === 'ProviderProviderCreate') {
       writes.push(operation)
       const response = reply({
-        integratedProviderCreate: { node: { id: '21', name: 'Research provider', catalog: { logoUrl: null } } },
+        integratedProviderCreate: { node: { id: '21', name: provider.name, catalog: { logoUrl: provider.logoUrl } } },
       })
       return deferred
         ? new Promise((resolve) => {
@@ -500,6 +500,7 @@ test('provider creation publishes its confirmed resource and ignores completion 
   const url = new UrlController()
   url.synchronize(globalThis.window.location)
   const created = []
+  t.after(url.connect(async () => {}))
   const controller = new CreateProviderController(
     url,
     { getCurrentOrganization: () => ({ id: '10', name: 'Research' }), onProviderCreated: (value) => created.push(value) },
@@ -507,11 +508,26 @@ test('provider creation publishes its confirmed resource and ignores completion 
   )
   t.after(controller.start())
   await until(() => controller.store.getState().providerLoaded)
-  controller.store.setState({ models: [{ id: 'model-1', enabled: true, protocol: 'openai_chat_completions' }] })
-  const values = { name: 'Research provider', apiKey: 'synthetic', baseUrl: provider.baseUrl }
+  controller.onAddModel('openai_chat_completions')
+  const draft = controller.store.getState().modelDraft
+  assert.ok(draft)
+  await controller.onSaveModel({
+    ...draft,
+    name: 'custom-test-model',
+    maxContextTokens: '1000',
+    inputPrice: '1',
+    outputPrice: '2',
+  })
+  assert.equal(writes.length, 0)
+  const values = { apiKey: 'synthetic', baseUrl: provider.baseUrl }
   assert.deepEqual(await controller.onCreateProvider(values), { apiKey: '' })
   assert.equal(created[0]?.id, '21')
-  assert.equal(writes[0].variables.providerCreateInput.providerCatalogId, 'openai')
+  const input = writes[0].variables.providerCreateInput
+  assert.equal(input.providerCatalogId, 'openai')
+  assert.equal(input.name, provider.name)
+  assert.equal(input.models[0].id, undefined)
+  assert.equal(input.models[0].configuration.name, 'custom-test-model')
+  assert.equal('logoUploadId' in input || 'logoUrl' in input, false)
   deferred = true
   const pending = controller.onCreateProvider(values)
   await until(() => !!release)

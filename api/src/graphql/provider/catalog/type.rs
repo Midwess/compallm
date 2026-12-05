@@ -24,6 +24,35 @@ impl From<DomainProviderCatalog> for ProviderCatalog {
         Self(value, None)
     }
 }
+
+#[derive(Clone, Debug)]
+pub struct ProviderCatalogSummary(DomainProviderCatalog);
+
+impl From<DomainProviderCatalog> for ProviderCatalogSummary {
+    fn from(value: DomainProviderCatalog) -> Self {
+        Self(value)
+    }
+}
+
+#[graphql_object(context=crate::graphql::context::GraphqlContext, scalar=juniper::DefaultScalarValue)]
+impl ProviderCatalogSummary {
+    fn id(&self) -> ID {
+        ID::new(&self.0.id)
+    }
+    fn name(&self) -> &str {
+        &self.0.name
+    }
+    fn description(&self) -> Option<&str> {
+        self.0.description.as_deref()
+    }
+    fn logo_url(&self) -> Option<&str> {
+        self.0.logo_url.as_deref()
+    }
+    fn base_url(&self) -> Option<&str> {
+        self.0.connection.base_url.as_deref()
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct ModelCatalog(pub DomainModelCatalog);
 impl From<DomainModelCatalog> for ModelCatalog {

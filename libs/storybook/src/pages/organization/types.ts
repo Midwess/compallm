@@ -35,6 +35,8 @@ export interface OrganizationController {
   onSearch(): void
   onOpenDestination(id: string): void
   onProviderCreated?(provider: { id: string; name: string }): void
+  onProviderUpdated?(provider: { id: string; name: string }): void
+  onProviderDeleted?(id: string): void
   onLoadMoreProviders?(): void
   onRetryProviders?(): void
   onCreateProvider(): void

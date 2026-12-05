@@ -122,11 +122,16 @@ impl TryFrom<InstalledModel<'_>> for IntegratedModel {
     type Error = IntegratedProviderRepositoryError;
 
     fn try_from(
-        InstalledModel(installed, provider, catalog): InstalledModel<'_>,
+        InstalledModel(installed, provider, mut catalog): InstalledModel<'_>,
     ) -> Result<Self, Self::Error> {
         catalog
             .selected_connection()
             .context("installed model requires exactly one configured protocol")?;
+        for connection in catalog.connections.values_mut() {
+            connection
+                .base_url
+                .clone_from(&provider.catalog().connection.base_url);
+        }
         let id = std::num::NonZeroU64::new(
             crate::from_bigint(installed.id).context("installed model identity")?,
         )

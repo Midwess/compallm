@@ -37,6 +37,8 @@
   let access = $derived(readAccess())
   let ready = $derived(readStore(__provider.store, (s) => !s.templatePreview || !!s.modelLoaded))
   let loading = $derived(readStore(__provider.store, (s) => s.modelLoading || s.providerLoading))
+  let localDraft = $derived(readStore(__provider.store, (s) => !!s.creationEnabled && s.intent !== 'edit'))
+  let installed = $derived(readStore(__provider.store, (s) => s.intent === 'edit' && !!controller.onReplaceKey))
   let receivedDefaults = $derived(readStore(__provider.store, (s) => s.modelDraft?.defaults, ['modelDraft.defaults']))
   const initialDefaults = untrack(() => {
     const draft = controller.store.getState().modelDraft!
@@ -76,7 +78,7 @@
         modelDraft: { mode: 'blur' as const, group: 'modelDraft' },
       }
       form.configure({
-        mode: 'blur',
+        mode: localDraft ? 'button' : 'blur',
         command: true,
         fields,
         validationNames: () => ['modelDraft'],
@@ -181,6 +183,11 @@
     void form.commit(['modelDraft'], true)
   }
   const close = () => {
+    if (installed && form.pending) return
+    if ((localDraft || installed) && form.dirty) {
+      confirm = true
+      return
+    }
     if (controller.store.getState().templatePreview) {
       form.stop()
       controller.onCancelModel()
@@ -224,24 +231,41 @@
 >
   <PageHeader class="rounded-t-xl">
     <ModelBreadcrumb onBack={close}></ModelBreadcrumb><Functions>
-      {#if controller.validateModel}<ModelSaveStatus {form}></ModelSaveStatus>{:else}{/if}<Popup.Root>
-        <Popup.Trigger aria-label="Model actions">
-          <DotsThreeIcon aria-hidden="true" class="size-4"></DotsThreeIcon>
-        </Popup.Trigger><Popup.Content aria-label="Model actions">
-          <Popup.Item
-            disabled={!access}
-            onSelect={() => {
-              if (controller.store.getState().modelDraft?.origin === 'CUSTOM') confirm = true
-              else confirmReset = true
-            }}
-            class="gap-2"
-          >
-            <ArrowCounterClockwiseIcon aria-hidden="true" class="size-3.5"
-            ></ArrowCounterClockwiseIcon>{#if controller.store.getState().modelDraft?.origin === 'CUSTOM'}Delete custom model{:else}Reset
-              to defaults{/if}
-          </Popup.Item>
-        </Popup.Content>
-      </Popup.Root>
+      {#if localDraft}<Button
+          type="button"
+          disabled={!access}
+          onclick={async () => {
+            await form.submit()
+            const draft = controller.store.getState().modelDraft
+            if (
+              draft &&
+              controller.store
+                .getState()
+                .models.some((model) => model.id === identity && modelDraftFingerprint(model) === modelDraftFingerprint(draft))
+            )
+              controller.onCancelModel()
+          }}
+        >
+          Done
+        </Button>{:else if controller.validateModel}<ModelSaveStatus {form}></ModelSaveStatus>{/if}
+      {#if !installed}<Popup.Root>
+          <Popup.Trigger aria-label="Model actions">
+            <DotsThreeIcon aria-hidden="true" class="size-4"></DotsThreeIcon>
+          </Popup.Trigger><Popup.Content aria-label="Model actions">
+            <Popup.Item
+              disabled={!access}
+              onSelect={() => {
+                if (controller.store.getState().modelDraft?.origin === 'CUSTOM') confirm = true
+                else confirmReset = true
+              }}
+              class="gap-2"
+            >
+              <ArrowCounterClockwiseIcon aria-hidden="true" class="size-3.5"
+              ></ArrowCounterClockwiseIcon>{#if controller.store.getState().modelDraft?.origin === 'CUSTOM'}Delete custom model{:else}Reset
+                to defaults{/if}
+            </Popup.Item>
+          </Popup.Content>
+        </Popup.Root>{/if}
     </Functions>
   </PageHeader><CatalogStatus></CatalogStatus><LoadingRegion
     class="contents"
@@ -255,7 +279,7 @@
         title="Configuration"
         help={`
 Use the model identifier and endpoint accepted by this provider. The provider connection supplies the base URL
-and credential. Valid edits are saved automatically into the provider draft. The provider’s final save is separate.
+and credential. ${localDraft ? 'Apply edits with Done; the integration is created only when you add the provider.' : 'Valid edits are saved automatically.'}
 `}
       >
         <div class="grid gap-3 rounded-control bg-inset p-3">
@@ -285,9 +309,7 @@ and credential. Valid edits are saved automatically into the provider draft. The
 </Form.Root><AlertDialog.Root open={confirmReset} onOpenChange={(value) => (confirmReset = value)}>
   <AlertDialog.Content>
     <AlertDialog.Header><AlertDialog.Title>Reset model to defaults?</AlertDialog.Title></AlertDialog.Header><AlertDialog.Body>
-      <AlertDialog.Description>
-        This removes your personal overrides and restores the global model defaults. Saved providers are unchanged.
-      </AlertDialog.Description>
+      <AlertDialog.Description>This discards changes made to this model in the integration draft.</AlertDialog.Description>
     </AlertDialog.Body><AlertDialog.Footer>
       <Button autofocus onclick={() => (confirmReset = false)}>Cancel</Button><Button
         variant="destructive"

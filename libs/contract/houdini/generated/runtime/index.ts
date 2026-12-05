@@ -42,6 +42,7 @@ import type { ProviderCatalogEffectiveModelCatalogStore } from '$houdini/plugins
 import type { ProviderCatalogEffectiveProviderCatalogStore } from '$houdini/plugins/houdini-svelte/stores/ProviderCatalogEffectiveProviderCatalog'
 import type { ProviderCatalogEffectiveProviderCatalogsStore } from '$houdini/plugins/houdini-svelte/stores/ProviderCatalogEffectiveProviderCatalogs'
 import type { ProviderCatalogModelCatalogStore } from '$houdini/plugins/houdini-svelte/stores/ProviderCatalogModelCatalog'
+import type { ProviderIntegratedModelRemoveStore } from '$houdini/plugins/houdini-svelte/stores/ProviderIntegratedModelRemove'
 import type { ProviderModelCatalogCreateStore } from '$houdini/plugins/houdini-svelte/stores/ProviderModelCatalogCreate'
 import type { ProviderModelCatalogCustomizeStore } from '$houdini/plugins/houdini-svelte/stores/ProviderModelCatalogCustomize'
 import type { ProviderModelCatalogDeleteStore } from '$houdini/plugins/houdini-svelte/stores/ProviderModelCatalogDelete'
@@ -455,7 +456,7 @@ export function graphql(str: `mutation OnboardingUserProfileUpdate($userProfileU
 }
 `): OnboardingUserProfileUpdateStore;
 export function graphql(str: `query OrganizationProviders($providersAfter: String) {
-  providers(first: 100, after: $providersAfter) {
+  integratedProviders(first: 100, after: $providersAfter) {
     edges {
       node {
         id
@@ -1057,6 +1058,12 @@ export function graphql(str: `query ProviderCatalogModelCatalog($modelCatalogPro
   }
 }
 `): ProviderCatalogModelCatalogStore;
+export function graphql(str: `mutation ProviderIntegratedModelRemove($integratedProviderId: ID!, $integratedModelId: ID!) {
+  integratedModelRemove(integratedProviderId: $integratedProviderId, integratedModelId: $integratedModelId) {
+    node
+  }
+}
+`): ProviderIntegratedModelRemoveStore;
 export function graphql(str: `mutation ProviderModelCatalogCreate(
   $modelCatalogCreateProviderCatalogId: ID!
   $modelCatalogCreateInput: ModelCatalogCreateInput!
@@ -1366,37 +1373,35 @@ export function graphql(str: `mutation ProviderModelCatalogReset($modelCatalogRe
 }
 `): ProviderModelCatalogResetStore;
 export function graphql(str: `query ProviderProvider($providerId: ID!) {
-  provider(id: $providerId) {
+  integratedProvider(id: $providerId) {
     node {
       id
       name
-      description
-      logoUrl
-      connection {
+      catalog {
+        logoUrl
         baseUrl
       }
       models {
         id
-        name
-        enabled
-        capabilities
-        inputPrice
-        outputPrice
-        cachedPrice
-        protocol
-        connection {
+        catalog {
+          name
+          capabilities
+          inputPrice
+          outputPrice
+          cachedPrice
+          protocol
           path
-        }
-        contextTokens
-        text {
-          input {
-            configuration {
-              maxTokens
+          contextTokens
+          text {
+            input {
+              configuration {
+                maxTokens
+              }
             }
-          }
-          output {
-            configuration {
-              maxTokens
+            output {
+              configuration {
+                maxTokens
+              }
             }
           }
         }
@@ -1406,11 +1411,13 @@ export function graphql(str: `query ProviderProvider($providerId: ID!) {
 }
 `): ProviderProviderStore;
 export function graphql(str: `mutation ProviderProviderCreate($providerCreateInput: ProviderCreateFromCatalogInput!) {
-  providerCreate(input: $providerCreateInput) {
+  integratedProviderCreate(input: $providerCreateInput) {
     node {
       id
       name
-      logoUrl
+      catalog {
+        logoUrl
+      }
     }
   }
 }

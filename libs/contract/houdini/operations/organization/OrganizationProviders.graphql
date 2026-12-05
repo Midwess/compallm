@@ -1,5 +1,5 @@
 query OrganizationProviders($providersAfter: String) {
-  providers(first: 100, after: $providersAfter) {
+  integratedProviders(first: 100, after: $providersAfter) {
     edges {
       node {
         id

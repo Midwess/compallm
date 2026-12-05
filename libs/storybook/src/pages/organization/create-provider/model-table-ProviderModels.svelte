@@ -8,6 +8,8 @@
   import { SectionSurface } from '../../../components/surfaces'
   import { Searchbox } from '../../../components/fields'
   import { Switch } from '../../../components/selection'
+  import { Button } from '../../../components/buttons'
+  import { AlertDialog } from '../../../components/dialog'
   import { Popup } from '../../../components/popup'
   import { ProviderIcon } from '../../../components/provider-icons'
   import { CapabilityIndicator } from '../../../components/capability-icon'
@@ -47,7 +49,7 @@
             }))
           : [{ action: 'provider.create', resourceType: 'Organization' }],
     () =>
-      !templatePreview && savedProvider?.id
+      savedProvider?.id
         ? savedProvider.models.map((model) => ({
             resourceType: 'ProviderModel',
             id: model.id,
@@ -56,6 +58,23 @@
           }))
         : [],
   )
+  const disablePermissions = usePermissionChecks(() =>
+    controller.onDisableIntegratedModel && providerId
+      ? models.map((model) => ({ action: 'provider.model.delete', resourceType: 'ProviderModel', resourceId: model.id }))
+      : [],
+  )
+  let modelToDisable = $state<(typeof models)[number] | undefined>()
+  let disabling = $state(false)
+  async function disableModel() {
+    if (!modelToDisable || disabling) return
+    disabling = true
+    try {
+      await controller.onDisableIntegratedModel?.(modelToDisable.id)
+    } finally {
+      disabling = false
+      modelToDisable = undefined
+    }
+  }
   let permissionStates = $derived(permissionStatesState.current)
   const editable = (id: string) =>
     templatePreview || permissionStates[intent === 'edit' ? models.findIndex((model) => model.id === id) : 0] === 'allowed'
@@ -187,12 +206,16 @@ aria-disabled:opacity-50"
                   Edit
                 </Preload>{:else}{/if}
             </Table.Cell><Table.Cell column="enabled" class="p-0 text-right">
-              <Switch
-                aria-label={`Enable ${model.name}`}
-                name={`models[${models.indexOf(model)}].enabled`}
-                disabled={busy ||
-                  (!templatePreview && (!editable(model.id) || !supported(model) || !hasValidModelPrices(model)))}
-              ></Switch>
+              {#if controller.onDisableIntegratedModel && providerId && disablePermissions.current[models.indexOf(model)] === 'allowed'}
+                <Button type="button" variant="ghost" disabled={disabling} onclick={() => (modelToDisable = model)}>
+                  Disable
+                </Button>
+              {:else}<Switch
+                  aria-label={`Enable ${model.name}`}
+                  name={`models[${models.indexOf(model)}].enabled`}
+                  disabled={busy ||
+                    (!templatePreview && (!editable(model.id) || !supported(model) || !hasValidModelPrices(model)))}
+                ></Switch>{/if}
             </Table.Cell>
           </Table.Row>{/snippet}
       </Table.Body>
@@ -231,3 +254,21 @@ aria-disabled:opacity-50"
       </PermissionRequest>{:else}{/if}
   </div>
 </SectionSurface>
+
+<AlertDialog.Root
+  open={!!modelToDisable}
+  onOpenChange={(open) => {
+    if (!open && !disabling) modelToDisable = undefined
+  }}
+>
+  <AlertDialog.Content>
+    <AlertDialog.Header><AlertDialog.Title>Disable {modelToDisable?.name}?</AlertDialog.Title></AlertDialog.Header>
+    <AlertDialog.Body>
+      <AlertDialog.Description>Remove or replace any routes using this model before disabling it.</AlertDialog.Description>
+    </AlertDialog.Body>
+    <AlertDialog.Footer>
+      <Button autofocus type="button" disabled={disabling} onclick={() => (modelToDisable = undefined)}>Cancel</Button>
+      <Button type="button" variant="destructive" disabled={disabling} onclick={disableModel}>Disable model</Button>
+    </AlertDialog.Footer>
+  </AlertDialog.Content>
+</AlertDialog.Root>

@@ -14,7 +14,7 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
       note: Reference tariff from databricks/databricks-gemini-3-1-flash-lite-image@1.
       estimate: true
@@ -23,7 +23,7 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
       note: Reference tariff from databricks/databricks-gemini-3-1-flash-lite-image@1.
       estimate: true

@@ -2,43 +2,41 @@ import type { ProviderModelCapability$options, UpstreamProtocol$options } from "
 const artifact = {
     "name": "ProviderProvider",
     "kind": "HoudiniQuery",
-    "hash": "363dd539854087483c6112a03371b267bad3500069ffd450850a5a41d8af35fe",
+    "hash": "ee1674b1c9516f03ce5a8c893077cfa8896e3fe5f723fe5b52db861022aaad91",
     "raw": `query ProviderProvider($providerId: ID!) {
-    provider(id: $providerId) {
+    integratedProvider(id: $providerId) {
         node {
             id
             name
-            description
-            logoUrl
-            connection {
+            catalog {
+                logoUrl
                 baseUrl
                 __typename
             }
             models {
                 id
-                name
-                enabled
-                capabilities
-                inputPrice
-                outputPrice
-                cachedPrice
-                protocol
-                connection {
+                catalog {
+                    name
+                    capabilities
+                    inputPrice
+                    outputPrice
+                    cachedPrice
+                    protocol
                     path
-                    __typename
-                }
-                contextTokens
-                text {
-                    input {
-                        configuration {
-                            maxTokens
+                    contextTokens
+                    text {
+                        input {
+                            configuration {
+                                maxTokens
+                                __typename
+                            }
                             __typename
                         }
-                        __typename
-                    }
-                    output {
-                        configuration {
-                            maxTokens
+                        output {
+                            configuration {
+                                maxTokens
+                                __typename
+                            }
                             __typename
                         }
                         __typename
@@ -59,15 +57,15 @@ const artifact = {
 
     "selection": {
         "fields": {
-            "provider": {
-                "type": "ProviderPayload",
-                "keyRaw": "provider(id: $providerId)",
+            "integratedProvider": {
+                "type": "IntegratedProviderPayload",
+                "keyRaw": "integratedProvider(id: $providerId)",
                 "nullable": true,
 
                 "selection": {
                     "fields": {
                         "node": {
-                            "type": "Provider",
+                            "type": "IntegratedProvider",
                             "keyRaw": "node",
 
                             "selection": {
@@ -84,26 +82,19 @@ const artifact = {
                                         "visible": true,
                                     },
 
-                                    "description": {
-                                        "type": "String",
-                                        "keyRaw": "description",
-                                        "nullable": true,
-                                        "visible": true,
-                                    },
-
-                                    "logoUrl": {
-                                        "type": "String",
-                                        "keyRaw": "logoUrl",
-                                        "nullable": true,
-                                        "visible": true,
-                                    },
-
-                                    "connection": {
-                                        "type": "ConnectionConfiguration",
-                                        "keyRaw": "connection",
+                                    "catalog": {
+                                        "type": "IntegratedProviderCatalog",
+                                        "keyRaw": "catalog",
 
                                         "selection": {
                                             "fields": {
+                                                "logoUrl": {
+                                                    "type": "String",
+                                                    "keyRaw": "logoUrl",
+                                                    "nullable": true,
+                                                    "visible": true,
+                                                },
+
                                                 "baseUrl": {
                                                     "type": "String",
                                                     "keyRaw": "baseUrl",
@@ -122,7 +113,7 @@ const artifact = {
                                     },
 
                                     "models": {
-                                        "type": "ProviderModel",
+                                        "type": "IntegratedModel",
                                         "keyRaw": "models",
 
                                         "selection": {
@@ -133,57 +124,52 @@ const artifact = {
                                                     "visible": true,
                                                 },
 
-                                                "name": {
-                                                    "type": "String",
-                                                    "keyRaw": "name",
-                                                    "visible": true,
-                                                },
-
-                                                "enabled": {
-                                                    "type": "Boolean",
-                                                    "keyRaw": "enabled",
-                                                    "visible": true,
-                                                },
-
-                                                "capabilities": {
-                                                    "type": "ProviderModelCapability",
-                                                    "keyRaw": "capabilities",
-                                                    "visible": true,
-                                                },
-
-                                                "inputPrice": {
-                                                    "type": "String",
-                                                    "keyRaw": "inputPrice",
-                                                    "nullable": true,
-                                                    "visible": true,
-                                                },
-
-                                                "outputPrice": {
-                                                    "type": "String",
-                                                    "keyRaw": "outputPrice",
-                                                    "nullable": true,
-                                                    "visible": true,
-                                                },
-
-                                                "cachedPrice": {
-                                                    "type": "String",
-                                                    "keyRaw": "cachedPrice",
-                                                    "nullable": true,
-                                                    "visible": true,
-                                                },
-
-                                                "protocol": {
-                                                    "type": "UpstreamProtocol",
-                                                    "keyRaw": "protocol",
-                                                    "visible": true,
-                                                },
-
-                                                "connection": {
-                                                    "type": "ConnectionConfiguration",
-                                                    "keyRaw": "connection",
+                                                "catalog": {
+                                                    "type": "IntegratedModelCatalog",
+                                                    "keyRaw": "catalog",
 
                                                     "selection": {
                                                         "fields": {
+                                                            "name": {
+                                                                "type": "String",
+                                                                "keyRaw": "name",
+                                                                "visible": true,
+                                                            },
+
+                                                            "capabilities": {
+                                                                "type": "ProviderModelCapability",
+                                                                "keyRaw": "capabilities",
+                                                                "visible": true,
+                                                            },
+
+                                                            "inputPrice": {
+                                                                "type": "String",
+                                                                "keyRaw": "inputPrice",
+                                                                "nullable": true,
+                                                                "visible": true,
+                                                            },
+
+                                                            "outputPrice": {
+                                                                "type": "String",
+                                                                "keyRaw": "outputPrice",
+                                                                "nullable": true,
+                                                                "visible": true,
+                                                            },
+
+                                                            "cachedPrice": {
+                                                                "type": "String",
+                                                                "keyRaw": "cachedPrice",
+                                                                "nullable": true,
+                                                                "visible": true,
+                                                            },
+
+                                                            "protocol": {
+                                                                "type": "UpstreamProtocol",
+                                                                "keyRaw": "protocol",
+                                                                "nullable": true,
+                                                                "visible": true,
+                                                            },
+
                                                             "path": {
                                                                 "type": "String",
                                                                 "keyRaw": "path",
@@ -191,46 +177,46 @@ const artifact = {
                                                                 "visible": true,
                                                             },
 
-                                                            "__typename": {
-                                                                "type": "String",
-                                                                "keyRaw": "__typename",
+                                                            "contextTokens": {
+                                                                "type": "ContextTokens",
+                                                                "keyRaw": "contextTokens",
+                                                                "nullable": true,
+                                                                "visible": true,
                                                             },
-                                                        },
-                                                    },
 
-                                                    "visible": true,
-                                                },
-
-                                                "contextTokens": {
-                                                    "type": "ContextTokens",
-                                                    "keyRaw": "contextTokens",
-                                                    "nullable": true,
-                                                    "visible": true,
-                                                },
-
-                                                "text": {
-                                                    "type": "TextCapabilities",
-                                                    "keyRaw": "text",
-
-                                                    "selection": {
-                                                        "fields": {
-                                                            "input": {
-                                                                "type": "TextInputSupport",
-                                                                "keyRaw": "input",
+                                                            "text": {
+                                                                "type": "TextCapabilities",
+                                                                "keyRaw": "text",
 
                                                                 "selection": {
                                                                     "fields": {
-                                                                        "configuration": {
-                                                                            "type": "TextInputConfiguration",
-                                                                            "keyRaw": "configuration",
-                                                                            "nullable": true,
+                                                                        "input": {
+                                                                            "type": "TextInputSupport",
+                                                                            "keyRaw": "input",
 
                                                                             "selection": {
                                                                                 "fields": {
-                                                                                    "maxTokens": {
-                                                                                        "type": "Float",
-                                                                                        "keyRaw": "maxTokens",
+                                                                                    "configuration": {
+                                                                                        "type": "TextInputConfiguration",
+                                                                                        "keyRaw": "configuration",
                                                                                         "nullable": true,
+
+                                                                                        "selection": {
+                                                                                            "fields": {
+                                                                                                "maxTokens": {
+                                                                                                    "type": "Float",
+                                                                                                    "keyRaw": "maxTokens",
+                                                                                                    "nullable": true,
+                                                                                                    "visible": true,
+                                                                                                },
+
+                                                                                                "__typename": {
+                                                                                                    "type": "String",
+                                                                                                    "keyRaw": "__typename",
+                                                                                                },
+                                                                                            },
+                                                                                        },
+
                                                                                         "visible": true,
                                                                                     },
 
@@ -244,33 +230,33 @@ const artifact = {
                                                                             "visible": true,
                                                                         },
 
-                                                                        "__typename": {
-                                                                            "type": "String",
-                                                                            "keyRaw": "__typename",
-                                                                        },
-                                                                    },
-                                                                },
-
-                                                                "visible": true,
-                                                            },
-
-                                                            "output": {
-                                                                "type": "TextGenerationSupport",
-                                                                "keyRaw": "output",
-
-                                                                "selection": {
-                                                                    "fields": {
-                                                                        "configuration": {
-                                                                            "type": "TextGenerationConfiguration",
-                                                                            "keyRaw": "configuration",
-                                                                            "nullable": true,
+                                                                        "output": {
+                                                                            "type": "TextGenerationSupport",
+                                                                            "keyRaw": "output",
 
                                                                             "selection": {
                                                                                 "fields": {
-                                                                                    "maxTokens": {
-                                                                                        "type": "Float",
-                                                                                        "keyRaw": "maxTokens",
+                                                                                    "configuration": {
+                                                                                        "type": "TextGenerationConfiguration",
+                                                                                        "keyRaw": "configuration",
                                                                                         "nullable": true,
+
+                                                                                        "selection": {
+                                                                                            "fields": {
+                                                                                                "maxTokens": {
+                                                                                                    "type": "Float",
+                                                                                                    "keyRaw": "maxTokens",
+                                                                                                    "nullable": true,
+                                                                                                    "visible": true,
+                                                                                                },
+
+                                                                                                "__typename": {
+                                                                                                    "type": "String",
+                                                                                                    "keyRaw": "__typename",
+                                                                                                },
+                                                                                            },
+                                                                                        },
+
                                                                                         "visible": true,
                                                                                     },
 
@@ -362,53 +348,36 @@ export type ProviderProvider = {
 };
 
 export type ProviderProvider$result = {
-	readonly provider: {
+	readonly integratedProvider: {
 		readonly node: {
-			/**
-			 * Stable provider identity, serialized as a string.
-			 */
 			readonly id: string;
-			/**
-			 * Provider display name within its organization.
-			 */
 			readonly name: string;
-			readonly description: string | null;
-			readonly logoUrl: string | null;
-			readonly connection: {
+			readonly catalog: {
+				readonly logoUrl: string | null;
 				readonly baseUrl: string | null;
 			};
 			readonly models: ({
-				/**
-				 * Stable configured-model identity, serialized as a string.
-				 */
 				readonly id: string;
-				/**
-				 * Configured upstream model name.
-				 */
-				readonly name: string;
-				/**
-				 * Configured availability; this flag alone does not authorize invocation.
-				 */
-				readonly enabled: boolean;
-				readonly capabilities: (ProviderModelCapability$options)[];
-				readonly inputPrice: string | null;
-				readonly outputPrice: string | null;
-				readonly cachedPrice: string | null;
-				readonly protocol: UpstreamProtocol$options;
-				readonly connection: {
+				readonly catalog: {
+					readonly name: string;
+					readonly capabilities: (ProviderModelCapability$options)[];
+					readonly inputPrice: string | null;
+					readonly outputPrice: string | null;
+					readonly cachedPrice: string | null;
+					readonly protocol: UpstreamProtocol$options | null;
 					readonly path: string | null;
-				};
-				readonly contextTokens: number | null;
-				readonly text: {
-					readonly input: {
-						readonly configuration: {
-							readonly maxTokens: number | null;
-						} | null;
-					};
-					readonly output: {
-						readonly configuration: {
-							readonly maxTokens: number | null;
-						} | null;
+					readonly contextTokens: number | null;
+					readonly text: {
+						readonly input: {
+							readonly configuration: {
+								readonly maxTokens: number | null;
+							} | null;
+						};
+						readonly output: {
+							readonly configuration: {
+								readonly maxTokens: number | null;
+							} | null;
+						};
 					};
 				};
 			})[];
@@ -421,70 +390,53 @@ export type ProviderProvider$input = {
 };
 
 export type ProviderProvider$unmasked = {
-	readonly provider: {
+	readonly integratedProvider: {
 		readonly node: {
-			/**
-			 * Stable provider identity, serialized as a string.
-			 */
 			readonly id: string;
-			/**
-			 * Provider display name within its organization.
-			 */
 			readonly name: string;
-			readonly description: string | null;
-			readonly logoUrl: string | null;
-			readonly connection: {
+			readonly catalog: {
+				readonly logoUrl: string | null;
 				readonly baseUrl: string | null;
-				readonly __typename: "ConnectionConfiguration";
+				readonly __typename: "IntegratedProviderCatalog";
 			};
 			readonly models: ({
-				/**
-				 * Stable configured-model identity, serialized as a string.
-				 */
 				readonly id: string;
-				/**
-				 * Configured upstream model name.
-				 */
-				readonly name: string;
-				/**
-				 * Configured availability; this flag alone does not authorize invocation.
-				 */
-				readonly enabled: boolean;
-				readonly capabilities: (ProviderModelCapability$options)[];
-				readonly inputPrice: string | null;
-				readonly outputPrice: string | null;
-				readonly cachedPrice: string | null;
-				readonly protocol: UpstreamProtocol$options;
-				readonly connection: {
+				readonly catalog: {
+					readonly name: string;
+					readonly capabilities: (ProviderModelCapability$options)[];
+					readonly inputPrice: string | null;
+					readonly outputPrice: string | null;
+					readonly cachedPrice: string | null;
+					readonly protocol: UpstreamProtocol$options | null;
 					readonly path: string | null;
-					readonly __typename: "ConnectionConfiguration";
-				};
-				readonly contextTokens: number | null;
-				readonly text: {
-					readonly input: {
-						readonly configuration: {
-							readonly maxTokens: number | null;
-							readonly __typename: "TextInputConfiguration";
-						} | null;
-						readonly __typename: "TextInputSupport";
+					readonly contextTokens: number | null;
+					readonly text: {
+						readonly input: {
+							readonly configuration: {
+								readonly maxTokens: number | null;
+								readonly __typename: "TextInputConfiguration";
+							} | null;
+							readonly __typename: "TextInputSupport";
+						};
+						readonly output: {
+							readonly configuration: {
+								readonly maxTokens: number | null;
+								readonly __typename: "TextGenerationConfiguration";
+							} | null;
+							readonly __typename: "TextGenerationSupport";
+						};
+						readonly __typename: "TextCapabilities";
 					};
-					readonly output: {
-						readonly configuration: {
-							readonly maxTokens: number | null;
-							readonly __typename: "TextGenerationConfiguration";
-						} | null;
-						readonly __typename: "TextGenerationSupport";
-					};
-					readonly __typename: "TextCapabilities";
+					readonly __typename: "IntegratedModelCatalog";
 				};
-				readonly __typename: "ProviderModel";
+				readonly __typename: "IntegratedModel";
 			})[];
-			readonly __typename: "Provider";
+			readonly __typename: "IntegratedProvider";
 		};
-		readonly __typename: "ProviderPayload";
+		readonly __typename: "IntegratedProviderPayload";
 	} | null;
 };
 
 export type ProviderProvider$artifact = typeof artifact
 
-"HoudiniHash=363dd539854087483c6112a03371b267bad3500069ffd450850a5a41d8af35fe"
+"HoudiniHash=ee1674b1c9516f03ce5a8c893077cfa8896e3fe5f723fe5b52db861022aaad91"

@@ -7,6 +7,7 @@ import {
   ProviderModelCatalogDeleteStore,
   ProviderProviderCreateStore,
   ProviderProviderLogoUploadStore,
+  ProviderIntegratedModelRemoveStore,
 } from '@compallm/contract/houdini'
 import type { AppController, AppLoadingTask } from '@compallm/storybook'
 import {
@@ -159,20 +160,20 @@ export class CreateProviderController implements Controller {
     return this.stop
   }
   private adoptSaved(result: NonNullable<ProviderRouteData['saved']>) {
-    const value = result.provider?.node
+    const value = result.integratedProvider?.node
     if (!value) return
-    const models: ProviderModel[] = value.models.map((v) => ({
-      id: v.id,
+    const models: ProviderModel[] = value.models.map(({ id, catalog: v }) => ({
+      id,
       name: v.name,
-      enabled: v.enabled,
+      enabled: true,
       protocol: (
         {
           OPENAI: 'openai_chat_completions',
           OPENAI_RESPONSES: 'openai_responses',
           ANTHROPIC: 'anthropic_messages',
         } as Partial<Record<string, ModelDraft['protocol']>>
-      )[v.protocol],
-      path: v.connection.path ?? undefined,
+      )[v.protocol ?? ''],
+      path: v.path ?? undefined,
       modes: [],
       maxContextTokens: v.contextTokens?.toString() ?? '',
       maxInputTokens: v.text.input.configuration?.maxTokens?.toString(),
@@ -186,13 +187,32 @@ export class CreateProviderController implements Controller {
     const saved = {
       id: value.id,
       name: value.name,
-      baseUrl: value.connection.baseUrl ?? '',
+      baseUrl: value.catalog.baseUrl ?? '',
       models,
       protocol: 'provider_specific' as const,
       mode: 'chat_completions' as const,
-      avatarUrl: value.logoUrl,
+      avatarUrl: value.catalog.logoUrl,
     }
     this.store.setState({ ...saved, savedProvider: saved, providerLoaded: true })
+  }
+  onDisableIntegratedModel = async (id: string) => {
+    const owner = this.owner
+    const provider = this.store.getState().savedProvider
+    if (!owner || !provider?.id) return
+    try {
+      const response = await new ProviderIntegratedModelRemoveStore()
+        .mutate({ integratedProviderId: provider.id, integratedModelId: id }, { fetch: graphqlClient.fetch(owner.signal) })
+        .then(requireData)
+      if (owner.signal.aborted || !response.integratedModelRemove.node) return
+      this.store.setState((state) => {
+        const saved = state.savedProvider
+        if (!saved || saved.id !== provider.id) return {}
+        const models = saved.models.filter((model) => model.id !== id)
+        return { models, savedProvider: { ...saved, models } }
+      })
+    } catch (error) {
+      if (!owner.signal.aborted) notify.error(error)
+    }
   }
   seed(data: ProviderRouteData) {
     if (data.saved) {
@@ -863,7 +883,7 @@ export class CreateProviderController implements Controller {
         .then(requireData)
       if (owner.signal.aborted || this.owner !== owner) return false
       this.store.setState({ apiKey: '', avatarFile: null })
-      this.organization.onProviderCreated?.(result.providerCreate.node)
+      this.organization.onProviderCreated?.(result.integratedProviderCreate.node)
       return { apiKey: '' }
     } catch (error) {
       if (!owner.signal.aborted) notify.error(error)

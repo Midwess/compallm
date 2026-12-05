@@ -177,6 +177,12 @@ export declare type CacheTypeDef = {
 							search?: string | null | undefined;
 						};
 					};
+					facingModel: {
+						type: Record<CacheTypeDef, "FacingModelPayload"> | null;
+						args: {
+							id: string | number;
+						};
+					};
 					group: {
 						type: Record<CacheTypeDef, "GroupPayload"> | null;
 						args: {
@@ -186,6 +192,19 @@ export declare type CacheTypeDef = {
 					groups: {
 						type: Record<CacheTypeDef, "GroupConnection">;
 						args: never;
+					};
+					integratedProvider: {
+						type: Record<CacheTypeDef, "IntegratedProviderPayload"> | null;
+						args: {
+							id: string | number;
+						};
+					};
+					integratedProviders: {
+						type: Record<CacheTypeDef, "IntegratedProviderConnection">;
+						args: {
+							after?: string | null | undefined;
+							first?: number | null | undefined;
+						};
 					};
 					invitationContext: {
 						type: Record<CacheTypeDef, "InvitationContextPayload">;
@@ -248,12 +267,6 @@ export declare type CacheTypeDef = {
 						type: Record<CacheTypeDef, "PasskeySummaryConnection">;
 						args: never;
 					};
-					provider: {
-						type: Record<CacheTypeDef, "ProviderPayload"> | null;
-						args: {
-							id: string | number;
-						};
-					};
 					providerCatalog: {
 						type: Record<CacheTypeDef, "ProviderCatalogPayload"> | null;
 						args: {
@@ -271,13 +284,6 @@ export declare type CacheTypeDef = {
 							offset?: number | null | undefined;
 							orderBy?: (ProviderCatalogOrderInput)[] | null | undefined;
 							search?: string | null | undefined;
-						};
-					};
-					providers: {
-						type: Record<CacheTypeDef, "ProviderConnection">;
-						args: {
-							after?: string | null | undefined;
-							first?: number | null | undefined;
 						};
 					};
 					role: {
@@ -991,6 +997,82 @@ export declare type CacheTypeDef = {
 				};
 				fragments: [];
 			};
+			FacingModel: {
+				idFields: {
+					id: any | null;
+				};
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					enabled: {
+						type: boolean;
+						args: never;
+					};
+					id: {
+						type: string | null;
+						args: never;
+					};
+					name: {
+						type: string;
+						args: never;
+					};
+					replacementRouterIds: {
+						type: (string)[];
+						args: never;
+					};
+					routerId: {
+						type: string | null;
+						args: never;
+					};
+					routes: {
+						type: (Record<CacheTypeDef, "FacingModelRoute">)[] | null;
+						args: {
+							routerId: string | number;
+						};
+					};
+				};
+				fragments: [];
+			};
+			FacingModelPayload: {
+				idFields: never;
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					node: {
+						type: Record<CacheTypeDef, "FacingModel">;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			FacingModelRoute: {
+				idFields: {
+					id: any;
+				};
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					id: {
+						type: string;
+						args: never;
+					};
+					integratedModelId: {
+						type: string;
+						args: never;
+					};
+					name: {
+						type: string;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
 			FeatureSupport: {
 				idFields: never;
 				fields: {
@@ -1140,6 +1222,180 @@ export declare type CacheTypeDef = {
 					};
 					status: {
 						type: CapabilityStatus$options;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedModel: {
+				idFields: {
+					id: any;
+				};
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					catalog: {
+						type: Record<CacheTypeDef, "IntegratedModelCatalog">;
+						args: never;
+					};
+					id: {
+						type: string;
+						args: never;
+					};
+					integratedProviderId: {
+						type: string;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedModelCatalog: {
+				idFields: never;
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					cachedPrice: {
+						type: string | null;
+						args: never;
+					};
+					capabilities: {
+						type: (ProviderModelCapability$options)[];
+						args: never;
+					};
+					contextTokens: {
+						type: number | null;
+						args: never;
+					};
+					inputPrice: {
+						type: string | null;
+						args: never;
+					};
+					name: {
+						type: string;
+						args: never;
+					};
+					outputPrice: {
+						type: string | null;
+						args: never;
+					};
+					path: {
+						type: string | null;
+						args: never;
+					};
+					protocol: {
+						type: UpstreamProtocol$options | null;
+						args: never;
+					};
+					text: {
+						type: Record<CacheTypeDef, "TextCapabilities">;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedProvider: {
+				idFields: {
+					id: any;
+				};
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					catalog: {
+						type: Record<CacheTypeDef, "IntegratedProviderCatalog">;
+						args: never;
+					};
+					id: {
+						type: string;
+						args: never;
+					};
+					models: {
+						type: (Record<CacheTypeDef, "IntegratedModel">)[];
+						args: never;
+					};
+					name: {
+						type: string;
+						args: never;
+					};
+					organizationId: {
+						type: string;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedProviderCatalog: {
+				idFields: never;
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					baseUrl: {
+						type: string | null;
+						args: never;
+					};
+					description: {
+						type: string | null;
+						args: never;
+					};
+					logoUrl: {
+						type: string | null;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedProviderConnection: {
+				idFields: never;
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					edges: {
+						type: (Record<CacheTypeDef, "IntegratedProviderEdge">)[];
+						args: never;
+					};
+					pageInfo: {
+						type: Record<CacheTypeDef, "PageInfo">;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedProviderEdge: {
+				idFields: never;
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					cursor: {
+						type: string;
+						args: never;
+					};
+					node: {
+						type: Record<CacheTypeDef, "IntegratedProvider">;
+						args: never;
+					};
+				};
+				fragments: [];
+			};
+			IntegratedProviderPayload: {
+				idFields: never;
+				fields: {
+					__typename: {
+						type: string;
+						args: never;
+					};
+					node: {
+						type: Record<CacheTypeDef, "IntegratedProvider">;
 						args: never;
 					};
 				};
@@ -1846,6 +2102,14 @@ export declare type CacheTypeDef = {
 							input: EmailInput;
 						};
 					};
+					facingModelRouteRemove: {
+						type: Record<CacheTypeDef, "FacingModelPayload">;
+						args: {
+							facingModelId: string | number;
+							routeId: string | number;
+							routerId: string | number;
+						};
+					};
 					generateOrgAvatarUrl: {
 						type: Record<CacheTypeDef, "AvatarUploadPayload">;
 						args: {
@@ -1875,6 +2139,19 @@ export declare type CacheTypeDef = {
 						args: {
 							id: string | number;
 							input: GroupUpdateInput;
+						};
+					};
+					integratedModelRemove: {
+						type: Record<CacheTypeDef, "BooleanPayload">;
+						args: {
+							integratedModelId: string | number;
+							integratedProviderId: string | number;
+						};
+					};
+					integratedProviderCreate: {
+						type: Record<CacheTypeDef, "IntegratedProviderPayload">;
+						args: {
+							input: ProviderCreateFromCatalogInput;
 						};
 					};
 					invitationCreate: {
@@ -1986,12 +2263,6 @@ export declare type CacheTypeDef = {
 						args: {
 							id: string | number;
 							input: PasskeyRegistrationInput;
-						};
-					};
-					providerCreate: {
-						type: Record<CacheTypeDef, "ProviderPayload">;
-						args: {
-							input: ProviderCreateFromCatalogInput;
 						};
 					};
 					providerLogoUpload: {
@@ -2625,46 +2896,6 @@ export declare type CacheTypeDef = {
 				};
 				fragments: [];
 			};
-			Provider: {
-				idFields: {
-					id: any;
-				};
-				fields: {
-					__typename: {
-						type: string;
-						args: never;
-					};
-					connection: {
-						type: Record<CacheTypeDef, "ConnectionConfiguration">;
-						args: never;
-					};
-					description: {
-						type: string | null;
-						args: never;
-					};
-					id: {
-						type: string;
-						args: never;
-					};
-					logoUrl: {
-						type: string | null;
-						args: never;
-					};
-					models: {
-						type: (Record<CacheTypeDef, "ProviderModel">)[];
-						args: never;
-					};
-					name: {
-						type: string;
-						args: never;
-					};
-					organizationId: {
-						type: string;
-						args: never;
-					};
-				};
-				fragments: [];
-			};
 			ProviderCatalog: {
 				idFields: {
 					id: any;
@@ -2769,42 +3000,6 @@ export declare type CacheTypeDef = {
 				};
 				fragments: [];
 			};
-			ProviderConnection: {
-				idFields: never;
-				fields: {
-					__typename: {
-						type: string;
-						args: never;
-					};
-					edges: {
-						type: (Record<CacheTypeDef, "ProviderEdge">)[];
-						args: never;
-					};
-					pageInfo: {
-						type: Record<CacheTypeDef, "PageInfo">;
-						args: never;
-					};
-				};
-				fragments: [];
-			};
-			ProviderEdge: {
-				idFields: never;
-				fields: {
-					__typename: {
-						type: string;
-						args: never;
-					};
-					cursor: {
-						type: string;
-						args: never;
-					};
-					node: {
-						type: Record<CacheTypeDef, "Provider">;
-						args: never;
-					};
-				};
-				fragments: [];
-			};
 			ProviderLogoUpload: {
 				idFields: {
 					id: any;
@@ -2834,84 +3029,6 @@ export declare type CacheTypeDef = {
 					};
 					node: {
 						type: Record<CacheTypeDef, "ProviderLogoUpload">;
-						args: never;
-					};
-				};
-				fragments: [];
-			};
-			ProviderModel: {
-				idFields: {
-					id: any;
-				};
-				fields: {
-					__typename: {
-						type: string;
-						args: never;
-					};
-					cachedPrice: {
-						type: string | null;
-						args: never;
-					};
-					capabilities: {
-						type: (ProviderModelCapability$options)[];
-						args: never;
-					};
-					connection: {
-						type: Record<CacheTypeDef, "ConnectionConfiguration">;
-						args: never;
-					};
-					contextTokens: {
-						type: number | null;
-						args: never;
-					};
-					enabled: {
-						type: boolean;
-						args: never;
-					};
-					id: {
-						type: string;
-						args: never;
-					};
-					inputPrice: {
-						type: string | null;
-						args: never;
-					};
-					name: {
-						type: string;
-						args: never;
-					};
-					organizationId: {
-						type: string;
-						args: never;
-					};
-					outputPrice: {
-						type: string | null;
-						args: never;
-					};
-					protocol: {
-						type: UpstreamProtocol$options;
-						args: never;
-					};
-					providerId: {
-						type: string;
-						args: never;
-					};
-					text: {
-						type: Record<CacheTypeDef, "TextCapabilities">;
-						args: never;
-					};
-				};
-				fragments: [];
-			};
-			ProviderPayload: {
-				idFields: never;
-				fields: {
-					__typename: {
-						type: string;
-						args: never;
-					};
-					node: {
-						type: Record<CacheTypeDef, "Provider">;
 						args: never;
 					};
 				};

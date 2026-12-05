@@ -56,8 +56,10 @@ async fn entity_creation_owns_ids_and_default_policy_relationships() {
             .cedar_source
             .contains(&format!("{}:{}", organization.id, roles[0].id))
     );
-    let configuration = compallm_core::model::ModelConfiguration::new("Logical model");
-    let mut model = compallm_core::model::Model::new(organization.id, configuration.clone());
+    let configuration =
+        compallm_core::facing_models::FacingModelConfiguration::new("Logical model");
+    let mut model =
+        compallm_core::facing_models::FacingModel::new(organization.id, configuration.clone());
     assert!(model.revision().is_none());
     model.initialize_id().await.unwrap();
     let revision = model.revision().unwrap();

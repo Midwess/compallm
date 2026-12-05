@@ -16,7 +16,7 @@ CREATE FUNCTION compallm_rls.catalog_child_visible(provider numeric, model numer
 RETURNS boolean LANGUAGE sql STABLE SET search_path = pg_catalog AS $$
     SELECT EXISTS (SELECT 1 FROM public.catalog_providers WHERE id = provider)
         OR EXISTS (SELECT 1 FROM public.catalog_models WHERE id = model)
-        OR EXISTS (SELECT 1 FROM public.models WHERE id = proxy)
+        OR EXISTS (SELECT 1 FROM public.facing_models WHERE id = proxy)
         OR EXISTS (SELECT 1 FROM public.price_books WHERE id = book);
 $$;
 
@@ -39,31 +39,31 @@ $$;
 
 CREATE FUNCTION compallm_rls.copy_model_rule(candidate public.rules) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
-    SELECT compallm_rls.copy_model_configuration(candidate.model_id) AND EXISTS (
-        SELECT 1 FROM public.models current_model
-        JOIN public.models previous_model ON previous_model.resource_id = current_model.resource_id
+    SELECT compallm_rls.copy_model_configuration(candidate.facing_model_revision_id) AND EXISTS (
+        SELECT 1 FROM public.facing_models current_model
+        JOIN public.facing_models previous_model ON previous_model.resource_id = current_model.resource_id
             AND previous_model.revision + 1 = current_model.revision
             AND previous_model.organization_id = current_model.organization_id
-        JOIN public.rules previous_rule ON previous_rule.model_id = previous_model.id
-        WHERE current_model.id = candidate.model_id
+        JOIN public.rules previous_rule ON previous_rule.facing_model_revision_id = previous_model.id
+        WHERE current_model.id = candidate.facing_model_revision_id
             AND current_model.organization_id = compallm_rls.organization_id()
-            AND (to_jsonb(previous_rule) - ARRAY['id', 'model_id'])
-                = (to_jsonb(candidate) - ARRAY['id', 'model_id'])
+            AND (to_jsonb(previous_rule) - ARRAY['id', 'facing_model_revision_id', 'router_id'])
+                = (to_jsonb(candidate) - ARRAY['id', 'facing_model_revision_id', 'router_id'])
     );
 $$;
 
 CREATE FUNCTION compallm_rls.copy_model_source(candidate public.default_sources) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
-    SELECT compallm_rls.copy_model_configuration(candidate.model_id) AND EXISTS (
-        SELECT 1 FROM public.models current_model
-        JOIN public.models previous_model ON previous_model.resource_id = current_model.resource_id
+    SELECT compallm_rls.copy_model_configuration(candidate.facing_model_revision_id) AND EXISTS (
+        SELECT 1 FROM public.facing_models current_model
+        JOIN public.facing_models previous_model ON previous_model.resource_id = current_model.resource_id
             AND previous_model.revision + 1 = current_model.revision
             AND previous_model.organization_id = current_model.organization_id
-        JOIN public.default_sources previous_source ON previous_source.model_id = previous_model.id
-        WHERE current_model.id = candidate.model_id
+        JOIN public.default_sources previous_source ON previous_source.facing_model_revision_id = previous_model.id
+        WHERE current_model.id = candidate.facing_model_revision_id
             AND current_model.organization_id = compallm_rls.organization_id()
-            AND (to_jsonb(previous_source) - ARRAY['id', 'model_id'])
-                = (to_jsonb(candidate) - ARRAY['id', 'model_id'])
+            AND (to_jsonb(previous_source) - ARRAY['id', 'facing_model_revision_id'])
+                = (to_jsonb(candidate) - ARRAY['id', 'facing_model_revision_id'])
     );
 $$;
 
@@ -123,7 +123,7 @@ CREATE POLICY catalog_insert ON public.price_rates FOR INSERT TO compallm_restri
 
 ALTER TABLE public.rules ENABLE ROW LEVEL SECURITY;
 CREATE POLICY catalog_read ON public.rules FOR SELECT TO compallm_restricted
-    USING (compallm_rls.catalog_child_visible(catalog_provider_id, catalog_model_id, model_id, NULL));
+    USING (compallm_rls.catalog_child_visible(catalog_provider_id, catalog_model_id, facing_model_revision_id, NULL));
 CREATE POLICY catalog_insert ON public.rules FOR INSERT TO compallm_restricted
         WITH CHECK (
         compallm_rls.copy_model_rule(rules)
@@ -132,7 +132,7 @@ CREATE POLICY catalog_insert ON public.rules FOR INSERT TO compallm_restricted
 
 ALTER TABLE public.default_sources ENABLE ROW LEVEL SECURITY;
 CREATE POLICY catalog_read ON public.default_sources FOR SELECT TO compallm_restricted
-    USING (compallm_rls.catalog_child_visible(catalog_provider_id, catalog_model_id, model_id, price_book_id));
+    USING (compallm_rls.catalog_child_visible(catalog_provider_id, catalog_model_id, facing_model_revision_id, price_book_id));
 CREATE POLICY catalog_insert ON public.default_sources FOR INSERT TO compallm_restricted
         WITH CHECK (
         compallm_rls.copy_model_source(default_sources)

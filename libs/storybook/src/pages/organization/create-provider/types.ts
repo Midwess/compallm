@@ -152,6 +152,7 @@ export interface CreateProviderController {
   validateModel?(draft: ModelDraft, fields?: string[]): { path: PropertyKey[]; message: string }[] | undefined
   onResetModel?(): Promise<void>
   onDeleteModel?(): Promise<void>
+  onDisableIntegratedModel?(id: string): Promise<void>
   onSaveModel(draft: ModelDraft, fields?: string[]): ModelDraft | false | Promise<ModelDraft | false>
   onCancelModel(): void
   onTestConnection(): void | Promise<void>

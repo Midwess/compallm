@@ -17,10 +17,10 @@ pub struct Model {
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {
-    #[sea_orm(has_many = "super::model_usage::Entity")]
-    ModelUsage,
-    #[sea_orm(has_many = "super::models::Entity")]
-    Models,
+    #[sea_orm(has_many = "super::facing_model_usage::Entity")]
+    FacingModelUsage,
+    #[sea_orm(has_many = "super::facing_models::Entity")]
+    FacingModels,
     #[sea_orm(has_many = "super::organization_groups::Entity")]
     OrganizationGroups,
     #[sea_orm(has_many = "super::organization_member_invitations::Entity")]
@@ -37,15 +37,15 @@ pub enum Relation {
     UserSessions,
 }
 
-impl Related<super::model_usage::Entity> for Entity {
+impl Related<super::facing_model_usage::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::ModelUsage.def()
+        Relation::FacingModelUsage.def()
     }
 }
 
-impl Related<super::models::Entity> for Entity {
+impl Related<super::facing_models::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::Models.def()
+        Relation::FacingModels.def()
     }
 }
 

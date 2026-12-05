@@ -3,10 +3,11 @@
 pub mod connection;
 pub mod db_context;
 pub mod dictionary;
+pub mod facing_model;
+pub mod integrated_provider;
 pub mod invitation;
-pub mod model;
 pub mod organization;
-pub mod provider;
+pub mod router;
 pub mod session;
 pub mod user;
 

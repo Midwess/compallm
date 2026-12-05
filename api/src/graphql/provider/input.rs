@@ -584,26 +584,34 @@ fn validate_header_contract() -> serde_json::Value {
     serde_json::json!({"x-compallm-object-rule": "header", "x-compallm-messages": {"x-compallm-object-rule": "Enter a valid Authorization header value."}})
 }
 
-impl From<compallm_core::provider::Capability> for ProviderModelCapability {
-    fn from(v: compallm_core::provider::Capability) -> Self {
+impl From<compallm_core::catalog::configuration::Capability> for ProviderModelCapability {
+    fn from(v: compallm_core::catalog::configuration::Capability) -> Self {
         match v {
-            compallm_core::provider::Capability::Text => Self::Text,
-            compallm_core::provider::Capability::Vision => Self::Vision,
-            compallm_core::provider::Capability::Pdf => Self::Pdf,
-            compallm_core::provider::Capability::Audio => Self::Audio,
-            compallm_core::provider::Capability::Video => Self::Video,
-            compallm_core::provider::Capability::ImageGeneration => Self::ImageGeneration,
-            compallm_core::provider::Capability::AudioGeneration => Self::AudioGeneration,
-            compallm_core::provider::Capability::Search => Self::Search,
-            compallm_core::provider::Capability::Reasoning => Self::Reasoning,
-            compallm_core::provider::Capability::ToolCall => Self::ToolCall,
-            compallm_core::provider::Capability::ForcedToolChoice => Self::ForcedToolChoice,
-            compallm_core::provider::Capability::StructuredOutput => Self::StructuredOutput,
+            compallm_core::catalog::configuration::Capability::Text => Self::Text,
+            compallm_core::catalog::configuration::Capability::Vision => Self::Vision,
+            compallm_core::catalog::configuration::Capability::Pdf => Self::Pdf,
+            compallm_core::catalog::configuration::Capability::Audio => Self::Audio,
+            compallm_core::catalog::configuration::Capability::Video => Self::Video,
+            compallm_core::catalog::configuration::Capability::ImageGeneration => {
+                Self::ImageGeneration
+            }
+            compallm_core::catalog::configuration::Capability::AudioGeneration => {
+                Self::AudioGeneration
+            }
+            compallm_core::catalog::configuration::Capability::Search => Self::Search,
+            compallm_core::catalog::configuration::Capability::Reasoning => Self::Reasoning,
+            compallm_core::catalog::configuration::Capability::ToolCall => Self::ToolCall,
+            compallm_core::catalog::configuration::Capability::ForcedToolChoice => {
+                Self::ForcedToolChoice
+            }
+            compallm_core::catalog::configuration::Capability::StructuredOutput => {
+                Self::StructuredOutput
+            }
         }
     }
 }
 
-impl From<TextModelProtocol> for compallm_core::provider::Protocol {
+impl From<TextModelProtocol> for compallm_core::catalog::configuration::Protocol {
     fn from(value: TextModelProtocol) -> Self {
         match value {
             TextModelProtocol::OpenaiChatCompletions => Self::Openai,
@@ -612,7 +620,7 @@ impl From<TextModelProtocol> for compallm_core::provider::Protocol {
         }
     }
 }
-impl From<ProviderModelCapability> for compallm_core::provider::Capability {
+impl From<ProviderModelCapability> for compallm_core::catalog::configuration::Capability {
     fn from(value: ProviderModelCapability) -> Self {
         match value {
             ProviderModelCapability::Text => Self::Text,

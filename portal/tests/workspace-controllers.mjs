@@ -486,7 +486,9 @@ test('provider creation publishes its confirmed resource and ignores completion 
       return reply({ effectiveProviderCatalog: { node: provider } })
     if (operation.operationName === 'ProviderProviderCreate') {
       writes.push(operation)
-      const response = reply({ providerCreate: { node: { id: '21', name: 'Research provider', logoUrl: null } } })
+      const response = reply({
+        integratedProviderCreate: { node: { id: '21', name: 'Research provider', catalog: { logoUrl: null } } },
+      })
       return deferred
         ? new Promise((resolve) => {
             release = () => resolve(response)
@@ -508,7 +510,7 @@ test('provider creation publishes its confirmed resource and ignores completion 
   controller.store.setState({ models: [{ id: 'model-1', enabled: true, protocol: 'openai_chat_completions' }] })
   const values = { name: 'Research provider', apiKey: 'synthetic', baseUrl: provider.baseUrl }
   assert.deepEqual(await controller.onCreateProvider(values), { apiKey: '' })
-  assert.equal(created.length, 1)
+  assert.equal(created[0]?.id, '21')
   assert.equal(writes[0].variables.providerCreateInput.providerCatalogId, 'openai')
   deferred = true
   const pending = controller.onCreateProvider(values)

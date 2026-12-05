@@ -1,23 +1,83 @@
 use std::collections::BTreeSet;
 
 use compallm_core::{
-    model::{Model, ModelConfiguration, ModelRevision, ModelTarget},
-    persistent::{DbContext, model::ModelRepository as _, provider::ProviderRepository as _},
-    provider::{Protocol, Provider, ProviderApiKey, ProviderCredentialCipher, ProviderModel},
+    catalog::configuration::Protocol,
+    catalog::{RetryAfterResponseStarted, RetryError, SelectionStrategy},
+    facing_models::{
+        FacingModel, FacingModelConfiguration, FacingModelRevision,
+        router::{Route, Router},
+    },
+    integrated::{IntegratedModel, IntegratedProvider, ProviderApiKey, ProviderCredentialCipher},
+    persistent::{
+        DbContext, facing_model::FacingModelRepository as _,
+        integrated_provider::IntegratedProviderRepository as _, router::RouterRepository as _,
+    },
 };
 use compallm_postgres::{
     Migrator,
     catalog::repository::CatalogRepository,
     postgres_connection::PostgresConnection,
-    repository::{model::ModelRepository, provider::ProviderRepository},
+    repository::{
+        facing_model::FacingModelRepository, integrated_provider::IntegratedProviderRepository,
+        router::RouterRepository,
+    },
 };
 use compallm_query::{Pagination, Query as CatalogQuery};
+use sea_orm::JoinType;
 use sea_orm::{
     ConnectionTrait, Database, ExprTrait,
     sea_query::{Alias, Asterisk, Expr, Query},
 };
-use sea_orm_migration::MigratorTrait;
+use sea_orm_migration::{MigratorTrait, SchemaManager};
 use std::sync::Arc;
+
+#[tokio::test]
+#[ignore = "requires CATALOG_BASELINE_EMPTY_URL for an empty, disposable PostgreSQL database"]
+async fn catalog_migration_creates_rolls_back_and_reseeds() -> anyhow::Result<()> {
+    let database = Database::connect(std::env::var("CATALOG_BASELINE_EMPTY_URL")?).await?;
+    let schema = SchemaManager::new(&database);
+    anyhow::ensure!(
+        !schema.has_table("seaql_migrations").await? && !schema.has_table("organizations").await?,
+        "the migration test requires an empty database"
+    );
+    let migrations = Migrator::migrations();
+    let catalog_step = migrations
+        .iter()
+        .position(|migration| migration.name() == "m20261205_000001_create_catalog")
+        .expect("catalog migration is registered");
+
+    Migrator::up(&database, Some(u32::try_from(catalog_step + 1)?)).await?;
+    assert!(schema.has_table("router_routes").await?);
+    assert!(!schema.has_table("router_route_history").await?);
+    assert!(
+        !schema
+            .has_column("catalog_models", "conversion_amount")
+            .await?
+    );
+    assert!(!schema.has_column("price_rates", "credit_unit").await?);
+    assert!(!schema.has_column("price_books", "billing_kind").await?);
+    assert!(!schema.has_column("price_rates", "kind").await?);
+    assert!(!schema.has_column("price_rates", "covered_by_meter").await?);
+    assert!(!schema.has_column("facing_models", "timeout_ms").await?);
+    assert!(schema.has_column("routers", "timeout_ms").await?);
+    assert!(
+        !schema
+            .has_column("catalog_models", "context_window")
+            .await?
+    );
+    assert!(!schema.has_table("model_router").await?);
+    let original = seed_counts(&database).await?;
+    assert_eq!(original, [196, 10119, 5775, 9180]);
+
+    Migrator::down(&database, Some(1)).await?;
+    assert!(!schema.has_table("catalog_models").await?);
+    assert!(!schema.has_table("routers").await?);
+    assert!(schema.has_table("organizations").await?);
+
+    Migrator::up(&database, Some(1)).await?;
+    assert_eq!(seed_counts(&database).await?, original);
+    Ok(())
+}
 
 #[tokio::test]
 #[ignore = "requires CATALOG_BASELINE_TEST_URL for a disposable database with migrations applied"]
@@ -31,6 +91,66 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
     );
     let before = seed_counts(database.as_ref()).await?;
     assert_eq!(before, [196, 10119, 5775, 9180]);
+
+    let currency = Alias::new("currency");
+    let currencies = database
+        .query_all(
+            &Query::select()
+                .distinct()
+                .expr_as(
+                    Expr::col(currency.clone()).cast_as(Alias::new("text")),
+                    currency.clone(),
+                )
+                .from(Alias::new("price_rates"))
+                .and_where(Expr::col(currency).is_not_null())
+                .to_owned(),
+        )
+        .await?;
+    let currencies = currencies
+        .iter()
+        .map(|row| row.try_get::<String>("", "currency"))
+        .collect::<Result<BTreeSet<_>, _>>()?;
+    assert_eq!(
+        currencies,
+        BTreeSet::from(
+            ["USD", "CNY", "INR", "chatgpt_credit", "databricks_dbu"].map(str::to_owned)
+        )
+    );
+
+    let rules = Alias::new("rules");
+    let prices = Alias::new("price_rates");
+    let removals = Alias::new("remove_price_rates");
+    let removal_list = Expr::col(removals.clone()).cast_as(Alias::new("text"));
+    let rate_switches = database
+        .query_all(
+            &Query::select()
+                .expr_as(removal_list.clone(), removals)
+                .expr_as(
+                    Expr::col(Alias::new("meter")).cast_as(Alias::new("text")),
+                    Alias::new("meter"),
+                )
+                .from(rules.clone())
+                .join(
+                    JoinType::InnerJoin,
+                    prices.clone(),
+                    Expr::col((rules, Alias::new("then_price_book_id")))
+                        .equals((prices, Alias::new("price_book_id"))),
+                )
+                .and_where(removal_list.ne("{}"))
+                .and_where(Expr::col(Alias::new("amount")).is_not_null())
+                .to_owned(),
+        )
+        .await?;
+    assert_eq!(rate_switches.len(), 8);
+    for row in rate_switches {
+        let removed: String = row.try_get("", "remove_price_rates")?;
+        let added: String = row.try_get("", "meter")?;
+        assert!(matches!(
+            (removed.as_str(), added.as_str()),
+            ("{output_megapixels}", "output_megapixel_steps")
+                | ("{output_pixels}", "output_images")
+        ));
+    }
 
     Migrator::up(database.as_ref(), None).await?;
     assert_eq!(seed_counts(database.as_ref()).await?, before);
@@ -49,6 +169,47 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
     assert_eq!(parameters["chat"]["temperature"]["max"].as_f64(), Some(2.0));
     assert_eq!(parameters["chat"]["n"]["max"].as_f64(), Some(10.0));
 
+    let embedding = database
+        .query_one(
+            &Query::select()
+                .column(Alias::new("max_input_tokens"))
+                .from(Alias::new("model_capabilities"))
+                .join(
+                    JoinType::InnerJoin,
+                    Alias::new("catalog_models"),
+                    Expr::col((Alias::new("model_capabilities"), Alias::new("model_id")))
+                        .equals((Alias::new("catalog_models"), Alias::new("id"))),
+                )
+                .and_where(Expr::col(Alias::new("namespace")).eq("openai"))
+                .and_where(Expr::col(Alias::new("resource_key")).eq("text-embedding-3-large"))
+                .and_where(
+                    Expr::col(Alias::new("capability"))
+                        .cast_as(Alias::new("text"))
+                        .eq("embedding"),
+                )
+                .to_owned(),
+        )
+        .await?
+        .unwrap();
+    assert_eq!(embedding.try_get::<i64>("", "max_input_tokens")?, 8191);
+    let reasoning = database
+        .query_one(
+            &Query::select()
+                .columns([
+                    Alias::new("max_thinking_tokens"),
+                    Alias::new("configuration"),
+                ])
+                .from(Alias::new("model_capabilities"))
+                .and_where(Expr::col(Alias::new("max_thinking_tokens")).eq(24576))
+                .limit(1)
+                .to_owned(),
+        )
+        .await?
+        .unwrap();
+    let configuration: serde_json::Value = reasoning.try_get("", "configuration")?;
+    assert!(configuration.get("maxThinkingTokenBudget").is_none());
+    assert!(configuration.get("minBudgetTokens").is_none());
+
     let snapshots = database
         .query_all(
             &Query::select()
@@ -56,6 +217,17 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                 .column(Alias::new("definition"))
                 .column(Alias::new("context_window"))
                 .from(Alias::new("catalog_models"))
+                .join(
+                    JoinType::InnerJoin,
+                    Alias::new("model_capabilities"),
+                    Expr::col((Alias::new("model_capabilities"), Alias::new("model_id")))
+                        .equals((Alias::new("catalog_models"), Alias::new("id"))),
+                )
+                .and_where(
+                    Expr::col(Alias::new("capability"))
+                        .cast_as(Alias::new("text"))
+                        .eq("text"),
+                )
                 .and_where(Expr::col(Alias::new("namespace")).is_in(["openai", "azure"]))
                 .and_where(Expr::col(Alias::new("resource_key")).eq("gpt-4o-2024-11-20"))
                 .and_where(
@@ -236,32 +408,32 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
             ProviderCredentialCipher::new("disposable-catalog-baseline-credential-secret")?;
         let credential = ProviderApiKey::new("test-provider-key", &cipher)?;
         let mut provider =
-            Provider::new(organization, names.clone(), template.connection, credential);
+            IntegratedProvider::new(organization, names.clone(), template.connection, credential);
         provider.set_catalog_origin(Some(template.revision_id));
-        provider
-            .models
-            .push(ProviderModel::try_from((&definition, Protocol::Openai))?);
-        provider.initialize_ids().await?;
-        let installations = ProviderRepository;
-        let saved = installations.insert(provider).await?;
-        let installed = installations.find_by_id(saved.id()).await?.unwrap();
-        let target = &installed.models[0];
-        let mut config = ModelConfiguration::new(names);
-        config.targets.push(ModelTarget {
-            name: "primary".into(),
-            provider_id: saved.id(),
-            installed_model_id: target.id(),
-            installed: true,
-            model_catalog_id: target.template.as_ref().unwrap().revision_id.unwrap(),
-            priority: Some(0),
-            weight: None,
-            enabled: true,
-        });
-        let mut model = Model::new(organization, config.clone());
+        provider.initialize_id().await?;
+        let mut model = IntegratedModel::try_from((&definition, Protocol::Openai))?;
+        model.initialize_id(&provider).await?;
+        let installations = IntegratedProviderRepository;
+        let saved = installations.insert(provider, &[model]).await?;
+        let installed = Arc::new(installations.find_by_id(saved.id()).await?.unwrap());
+        let models = installations.models(&installed).await?;
+        let target = Arc::new(models.into_iter().next().unwrap());
+        let target_id = target.id();
+        let config = FacingModelConfiguration::new(names);
+        let route = Route::new(std::num::NonZeroU64::MIN, "primary".into(), Some(0), None,
+            Arc::clone(&installed), target).unwrap();
+        let mut model = FacingModel::new(organization, config.clone());
         model.initialize_id().await?;
-        let repository = ModelRepository;
-        let first = repository.insert(model).await?;
-        let ModelRevision {
+        let mut routing = Router::new(model.router_id().unwrap(), organization, vec![route]).unwrap();
+        routing.selection_strategy = Some(SelectionStrategy::Ordered);
+        routing.retry.errors = vec![RetryError::RateLimited];
+        routing.retry.max_attempts = Some(3);
+        routing.retry.retries_per_target = Some(1);
+        routing.retry.timeout_ms = Some(5000);
+        routing.retry.after_response_started = Some(RetryAfterResponseStarted::Never);
+        let repository = FacingModelRepository;
+        let first = repository.insert(model, &routing).await?;
+        let FacingModelRevision {
             resource_id,
             row_id,
             ..
@@ -269,7 +441,7 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         let mut revised = config;
         revised.name.push_str("-revised");
         let next = repository
-            .update(Model::from_revision(
+            .update(FacingModel::from_revision(
                 organization,
                 first.revision().unwrap(),
                 revised,
@@ -281,17 +453,25 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         assert_eq!(identity.revision.get(), 2);
         assert!(matches!(
             repository.update(first).await,
-            Err(compallm_core::persistent::model::ModelRepositoryError::RevisionConflict)
+            Err(compallm_core::persistent::facing_model::FacingModelRepositoryError::RevisionConflict)
         ));
+        let router = RouterRepository.find_by_id(organization, next.router_id().unwrap()).await?.unwrap();
+        assert_eq!(router.selection_strategy, routing.selection_strategy);
+        assert_eq!(router.retry, routing.retry);
+        assert_eq!(router.integrated_models().next().unwrap().id(), target_id);
+        assert!(matches!(installations.remove_model(saved.id(), target_id).await,
+            Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
+        assert!(matches!(installations.delete(organization, saved.id()).await,
+            Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
+        let router_id = next.router_id().unwrap();
+        let unrouted = repository.replace_routes(next, router_id, &[]).await?;
+        assert!(RouterRepository.find_by_id(organization, router_id).await?.is_none());
+        assert_eq!(RouterRepository.find_by_id(organization, unrouted.router_id().unwrap()).await?.unwrap().routes().len(), 0);
+        assert!(installations.remove_model(saved.id(), target_id).await?);
         installations.delete(organization, saved.id()).await?;
         let disabled = repository.delete(organization, resource_id.get()).await?;
         assert!(!disabled.configuration().enabled);
-        assert!(!disabled.configuration().targets[0].installed);
-        assert_eq!(
-            disabled.configuration().targets[0].installed_model_id,
-            target.id()
-        );
-        assert_eq!(disabled.revision().unwrap().revision.get(), 3);
+        assert_eq!(disabled.revision().unwrap().revision.get(), 4);
         Ok::<_, anyhow::Error>(())
     })
     .await

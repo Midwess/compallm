@@ -2,13 +2,16 @@ import type { ProviderCreateFromCatalogInput } from "$houdini/graphql/inputs";
 const artifact = {
     "name": "ProviderProviderCreate",
     "kind": "HoudiniMutation",
-    "hash": "a2c7c34e761bd023648cf700b5538c22e373bd90030b973add43d480b99578cc",
+    "hash": "4c9de540e7e903f60b1ba7cc3391c71fbd51f2186666c83377b9fc2d69e21d50",
     "raw": `mutation ProviderProviderCreate($providerCreateInput: ProviderCreateFromCatalogInput!) {
-    providerCreate(input: $providerCreateInput) {
+    integratedProviderCreate(input: $providerCreateInput) {
         node {
             id
             name
-            logoUrl
+            catalog {
+                logoUrl
+                __typename
+            }
             __typename
         }
         __typename
@@ -21,14 +24,14 @@ const artifact = {
 
     "selection": {
         "fields": {
-            "providerCreate": {
-                "type": "ProviderPayload",
-                "keyRaw": "providerCreate(input: $providerCreateInput)",
+            "integratedProviderCreate": {
+                "type": "IntegratedProviderPayload",
+                "keyRaw": "integratedProviderCreate(input: $providerCreateInput)",
 
                 "selection": {
                     "fields": {
                         "node": {
-                            "type": "Provider",
+                            "type": "IntegratedProvider",
                             "keyRaw": "node",
 
                             "selection": {
@@ -45,10 +48,26 @@ const artifact = {
                                         "visible": true,
                                     },
 
-                                    "logoUrl": {
-                                        "type": "String",
-                                        "keyRaw": "logoUrl",
-                                        "nullable": true,
+                                    "catalog": {
+                                        "type": "IntegratedProviderCatalog",
+                                        "keyRaw": "catalog",
+
+                                        "selection": {
+                                            "fields": {
+                                                "logoUrl": {
+                                                    "type": "String",
+                                                    "keyRaw": "logoUrl",
+                                                    "nullable": true,
+                                                    "visible": true,
+                                                },
+
+                                                "__typename": {
+                                                    "type": "String",
+                                                    "keyRaw": "__typename",
+                                                },
+                                            },
+                                        },
+
                                         "visible": true,
                                     },
 
@@ -117,17 +136,13 @@ export type ProviderProviderCreate = {
 };
 
 export type ProviderProviderCreate$result = {
-	readonly providerCreate: {
+	readonly integratedProviderCreate: {
 		readonly node: {
-			/**
-			 * Stable provider identity, serialized as a string.
-			 */
 			readonly id: string;
-			/**
-			 * Provider display name within its organization.
-			 */
 			readonly name: string;
-			readonly logoUrl: string | null;
+			readonly catalog: {
+				readonly logoUrl: string | null;
+			};
 		};
 	};
 };
@@ -137,39 +152,32 @@ export type ProviderProviderCreate$input = {
 };
 
 export type ProviderProviderCreate$optimistic = {
-	readonly providerCreate?: {
+	readonly integratedProviderCreate?: {
 		readonly node?: {
-			/**
-			 * Stable provider identity, serialized as a string.
-			 */
 			readonly id?: string;
-			/**
-			 * Provider display name within its organization.
-			 */
 			readonly name?: string;
-			readonly logoUrl?: string | null;
+			readonly catalog?: {
+				readonly logoUrl?: string | null;
+			};
 		};
 	};
 };
 
 export type ProviderProviderCreate$unmasked = {
-	readonly providerCreate: {
+	readonly integratedProviderCreate: {
 		readonly node: {
-			/**
-			 * Stable provider identity, serialized as a string.
-			 */
 			readonly id: string;
-			/**
-			 * Provider display name within its organization.
-			 */
 			readonly name: string;
-			readonly logoUrl: string | null;
-			readonly __typename: "Provider";
+			readonly catalog: {
+				readonly logoUrl: string | null;
+				readonly __typename: "IntegratedProviderCatalog";
+			};
+			readonly __typename: "IntegratedProvider";
 		};
-		readonly __typename: "ProviderPayload";
+		readonly __typename: "IntegratedProviderPayload";
 	};
 };
 
 export type ProviderProviderCreate$artifact = typeof artifact
 
-"HoudiniHash=a2c7c34e761bd023648cf700b5538c22e373bd90030b973add43d480b99578cc"
+"HoudiniHash=4c9de540e7e903f60b1ba7cc3391c71fbd51f2186666c83377b9fc2d69e21d50"

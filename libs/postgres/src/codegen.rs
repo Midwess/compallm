@@ -7,10 +7,11 @@ use std::{
 };
 
 const MANUAL_MODULES: &[&str] = &[
-    "integrated_provider_models",
+    "integrated_models",
     "integrated_providers",
-    "model_router",
-    "models",
+    "router_routes",
+    "routers",
+    "facing_models",
 ];
 
 const CATALOG_TABLES: &[&str] = &[

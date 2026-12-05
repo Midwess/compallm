@@ -1,9 +1,9 @@
 use super::Resource;
 use crate::{
     authorization::{MemberPermissionError, policy::AttributeName},
-    model::Model,
+    facing_models::FacingModel,
+    integrated::IntegratedModel,
     organization::{Group, OrganizationMember, Role},
-    provider::ProviderModel,
 };
 
 impl TryFrom<(&OrganizationMember, &Role)> for Resource {
@@ -27,11 +27,13 @@ impl TryFrom<(&Group, &OrganizationMember)> for Resource {
     }
 }
 
-impl TryFrom<(&Model, &ProviderModel)> for Resource {
+impl TryFrom<(&FacingModel, &IntegratedModel)> for Resource {
     type Error = MemberPermissionError;
-    fn try_from((model, provider_model): (&Model, &ProviderModel)) -> Result<Self, Self::Error> {
+    fn try_from(
+        (model, provider_model): (&FacingModel, &IntegratedModel),
+    ) -> Result<Self, Self::Error> {
         Self::try_from(model)?.with_context(
-            AttributeName::ProviderModel,
+            AttributeName::IntegratedModel,
             Self::try_from(provider_model)?,
         )
     }

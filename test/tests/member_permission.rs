@@ -50,20 +50,28 @@ fn direct_and_group_permissions_apply_to_the_members_organization() {
     let permission = MemberPermission::try_from(access(7, &member)).unwrap();
     assert_eq!(permission.user_id(), 11);
     assert_eq!(permission.organization_id(), 7);
-    assert!(Action::ProviderCreate.check_permission(&permission).is_ok());
-    assert!(Action::ProviderRead.check_permission(&permission).is_ok());
+    assert!(
+        Action::IntegratedProviderCreate
+            .check_permission(&permission)
+            .is_ok()
+    );
+    assert!(
+        Action::IntegratedProviderRead
+            .check_permission(&permission)
+            .is_ok()
+    );
     assert!(matches!(
-        Action::ModelRead.check_permission(&permission),
+        Action::FacingModelRead.check_permission(&permission),
         Err(MemberPermissionError::Denied)
     ));
     // The same policy source cannot grant access in another organization.
     let foreign = MemberPermission::try_from(access(8, &member)).unwrap();
     assert!(matches!(
-        Action::ProviderCreate.check_permission(&foreign),
+        Action::IntegratedProviderCreate.check_permission(&foreign),
         Err(MemberPermissionError::Denied)
     ));
     assert!(matches!(
-        Action::ProviderRead.check_permission(&foreign),
+        Action::IntegratedProviderRead.check_permission(&foreign),
         Err(MemberPermissionError::Denied)
     ));
 }
@@ -82,7 +90,7 @@ fn forbid_and_evaluation_errors_cannot_be_overridden_by_a_permit() {
     };
     let permission = MemberPermission::try_from(access(7, &member)).unwrap();
     assert!(matches!(
-        Action::ProviderRead.check_permission(&permission),
+        Action::IntegratedProviderRead.check_permission(&permission),
         Err(MemberPermissionError::Denied)
     ));
     // A valid policy can still fail at evaluation, such as arithmetic overflow.
@@ -91,7 +99,7 @@ fn forbid_and_evaluation_errors_cannot_be_overridden_by_a_permit() {
     member.groups[0].replace_roles(changed).unwrap();
     let permission = MemberPermission::try_from(access(7, &member)).unwrap();
     assert!(matches!(
-        Action::ProviderRead.check_permission(&permission),
+        Action::IntegratedProviderRead.check_permission(&permission),
         Err(MemberPermissionError::Evaluation)
     ));
 }

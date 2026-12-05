@@ -178,13 +178,13 @@ set:
   price:
     input_tokens:
       amount: '1.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '0.0'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -234,13 +234,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '714.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -249,14 +249,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '178.572'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -311,13 +311,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '714.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -374,13 +374,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '114.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '571.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -427,13 +427,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '14.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -442,14 +442,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '17.857'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -526,13 +526,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '1.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -580,13 +580,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '214.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '1071.4000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -649,13 +649,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '214.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '1071.4000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -664,14 +664,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '267.857'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -735,13 +735,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.14000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -750,14 +750,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '89.286'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -822,13 +822,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.14000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -837,14 +837,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '89.286'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -898,13 +898,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.14000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -913,14 +913,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '89.286'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -975,13 +975,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.14000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -990,14 +990,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '89.286'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1052,13 +1052,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.14000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1067,14 +1067,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '89.286'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1135,13 +1135,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '57.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '285.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1192,13 +1192,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '42.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1207,14 +1207,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '53.571'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1275,13 +1275,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '42.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1344,13 +1344,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '42.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1359,14 +1359,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '53.571'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1430,13 +1430,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '42.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1445,14 +1445,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '53.571'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1507,13 +1507,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1522,14 +1522,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '35.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1585,13 +1585,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1639,13 +1639,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '4.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '17.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1689,13 +1689,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '4.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '17.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1742,13 +1742,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '4.000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1797,13 +1797,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '18.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '56.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1857,13 +1857,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '4.285999999999999000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '35.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -1872,14 +1872,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '5.357'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -1947,13 +1947,13 @@ set:
         unit: token
     uncached_input_tokens:
       amount: '1.786000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2004,13 +2004,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '17.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2019,14 +2019,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '22.321'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -2174,13 +2174,13 @@ set:
         unit: token
     uncached_input_tokens:
       amount: '4.464000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '26.786000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2189,14 +2189,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '4.464'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -2254,13 +2254,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '4.464000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '26.786000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2307,13 +2307,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '35.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2322,14 +2322,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '35.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -2381,13 +2381,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '26.786000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '160.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2396,14 +2396,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
     cache_write_tokens:
       amount: '26.786'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
   request:
     parameters:
@@ -2459,13 +2459,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '5.357000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '44.643000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2474,14 +2474,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
     cache_write_tokens:
       amount: '5.357'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
   request:
     parameters:
@@ -2536,13 +2536,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '10.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '53.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2551,14 +2551,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
     cache_write_tokens:
       amount: '10.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
   request:
     parameters:
@@ -2817,13 +2817,13 @@ set:
         unit: token
     uncached_input_tokens:
       amount: '8.929000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '53.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -2832,14 +2832,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '8.929'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -2900,13 +2900,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '35.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3035,13 +3035,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3091,13 +3091,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3137,13 +3137,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '26.786000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '133.929000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3185,13 +3185,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.1429999999999996000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3243,13 +3243,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '20.00000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '62.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3258,7 +3258,7 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/foundation-model-serving
   request:
     parameters:
@@ -3309,13 +3309,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '20.00000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '62.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3366,13 +3366,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3425,13 +3425,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '17.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3440,14 +3440,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '17.857'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -3507,13 +3507,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '17.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3522,14 +3522,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '17.857'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -3589,13 +3589,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '25.000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '200.0000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3604,14 +3604,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '25'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -3656,13 +3656,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '25.000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '200.0000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3708,13 +3708,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '35.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3723,14 +3723,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '35.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -3778,13 +3778,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '10.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '64.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3793,14 +3793,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '10.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -3848,13 +3848,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '17.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3863,14 +3863,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '2.857'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -3919,13 +3919,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '428.57000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '2571.4000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -3969,13 +3969,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '428.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4022,13 +4022,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '428.57000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '2571.4000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4073,13 +4073,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '17.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4088,14 +4088,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '3.571'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -4144,13 +4144,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '428.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4159,14 +4159,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '89.286'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -4215,13 +4215,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '171.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4230,14 +4230,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '35.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -4288,13 +4288,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '3.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4303,14 +4303,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '3.571'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -4372,13 +4372,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '0.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '5.714000000000001000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4387,14 +4387,14 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
     cache_write_tokens:
       amount: '0.714'
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
   request:
     parameters:
@@ -4453,13 +4453,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4505,13 +4505,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '14.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4557,13 +4557,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '714.29000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4609,13 +4609,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '1.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4661,13 +4661,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4701,7 +4701,7 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4734,13 +4734,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.86000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4772,7 +4772,7 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4805,7 +4805,7 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4846,13 +4846,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.1429999999999996000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '8.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4902,13 +4902,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '1.000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '4.285999999999999000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -4958,13 +4958,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '35.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '107.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5014,13 +5014,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '35.714000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '107.14000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5057,13 +5057,13 @@ set:
   price:
     input_tokens:
       amount: '1.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '0.0'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5110,13 +5110,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '14.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '57.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5125,7 +5125,7 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
   request:
     parameters:
@@ -5174,13 +5174,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '13.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '57.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5225,13 +5225,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '42.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '214.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5240,7 +5240,7 @@ set:
       per:
         quantity: '1000000'
         unit: token
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       source: https://www.databricks.com/product/pricing/foundation-model-serving
   request:
     parameters:
@@ -5288,13 +5288,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5340,13 +5340,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5385,13 +5385,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '21.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5444,13 +5444,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.1429999999999996000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '6.429000000000001000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5509,13 +5509,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '7.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '21.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5564,13 +5564,13 @@ set:
   price:
     input_tokens:
       amount: '0.6000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '0.0'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5605,13 +5605,13 @@ set:
   price:
     input_tokens:
       amount: '0.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '0.0'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5650,13 +5650,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '2.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '17.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5706,13 +5706,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '3.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '31.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5749,13 +5749,13 @@ set:
   price:
     input_tokens:
       amount: '0.6000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '0.0'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5806,13 +5806,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '114.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '571.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5918,13 +5918,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '71.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '357.143000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -5967,13 +5967,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '26.786000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '133.929000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -6023,13 +6023,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '53.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '267.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -6077,13 +6077,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '114.286000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '571.429000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
@@ -6129,13 +6129,13 @@ set:
   price:
     uncached_input_tokens:
       amount: '28.571000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token
     output_tokens:
       amount: '142.857000000'
-      creditUnit: databricks_dbu
+      currency: databricks_dbu
       per:
         quantity: '1000000'
         unit: token

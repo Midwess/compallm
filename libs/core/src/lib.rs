@@ -7,12 +7,12 @@ pub mod authentication;
 pub mod authorization;
 pub mod catalog;
 pub mod compression;
+pub mod facing_models;
+pub mod integrated;
 pub mod mail;
-pub mod model;
 pub mod organization;
 pub mod persistent;
 pub mod preference;
-pub mod provider;
 pub mod user;
 
 pub mod analytics;

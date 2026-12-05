@@ -197,20 +197,36 @@ impl FromContext<GraphqlContext> for compallm_postgres::catalog::repository::Cat
     }
 }
 
-impl FromContext<GraphqlContext> for compallm_core::provider::CreationService<'static> {
+impl FromContext<GraphqlContext> for compallm_core::integrated::CreationService<'static> {
     fn from(context: &GraphqlContext) -> &Self {
         juniper::FromContext::from(context.di)
     }
 }
 
-impl FromContext<GraphqlContext> for Option<compallm_core::provider::ProviderCredentialCipher> {
+impl FromContext<GraphqlContext> for Option<compallm_core::integrated::ProviderCredentialCipher> {
     fn from(context: &GraphqlContext) -> &Self {
         juniper::FromContext::from(context.di)
     }
 }
 
-impl FromContext<GraphqlContext> for compallm_postgres::repository::provider::ProviderRepository {
+impl FromContext<GraphqlContext>
+    for compallm_postgres::repository::integrated_provider::IntegratedProviderRepository
+{
     fn from(context: &GraphqlContext) -> &Self {
         juniper::FromContext::from(context.di)
+    }
+}
+
+impl FromContext<GraphqlContext> for compallm_postgres::repository::router::RouterRepository {
+    fn from(context: &GraphqlContext) -> &Self {
+        <Self as FromContext<Di>>::from(context.di)
+    }
+}
+
+impl FromContext<GraphqlContext>
+    for compallm_postgres::repository::facing_model::FacingModelRepository
+{
+    fn from(context: &GraphqlContext) -> &Self {
+        <Self as FromContext<Di>>::from(context.di)
     }
 }

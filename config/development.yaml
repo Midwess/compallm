@@ -1,4 +1,6 @@
 settings:
+  provider_credential_secret: |-
+    <%= get_env(name="PROVIDER_CREDENTIAL_SECRET", default="shh") | indent(width=4) %>
   frontend:
     port: <%= get_env(name="FRONTEND_PORT", default="4186") %>
     host: "<%= get_env(name="FRONTEND_HOST", default="127.0.0.1") %>"

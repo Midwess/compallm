@@ -14,6 +14,19 @@ pub(super) enum ResponseItemOutput<'a, S: AsRef<str>> {
     Reasoning(ReasoningOutput<'a, S>),
 }
 
+impl<S: AsRef<str>> ResponseItemOutput<'_, S> {
+    pub(super) fn with_incomplete(mut self, incomplete: bool) -> Self {
+        if incomplete {
+            match &mut self {
+                Self::Message(item) => item.status = "incomplete",
+                Self::Function(item) => item.status = "incomplete",
+                Self::Reasoning(_) => {}
+            }
+        }
+        self
+    }
+}
+
 impl<'a, S: AsRef<str>> TryFrom<&'a ResponseMessage<S>> for ResponseItemOutput<'a, S> {
     type Error = crate::encoder::EncoderError;
 
@@ -278,6 +291,11 @@ impl<S: AsRef<str>> Serialize for Parts<'_, S> {
         let content = self.0.message.content.as_ref();
         let len = match content {
             None | Some(Content::Null) => 0,
+            Some(Content::TextBlocksView(_)) => {
+                return Err(serde::ser::Error::custom(
+                    "tool-result blocks are not response content",
+                ));
+            }
             Some(Content::Text(_) | Content::Object(_)) => 1,
             Some(Content::Array(values)) => values.len(),
         };
@@ -317,6 +335,11 @@ impl<S: AsRef<str>> Serialize for Parts<'_, S> {
         };
         match content {
             None | Some(Content::Null) => {}
+            Some(Content::TextBlocksView(_)) => {
+                return Err(serde::ser::Error::custom(
+                    "tool-result blocks are not response content",
+                ));
+            }
             Some(Content::Text(value)) => seq.serialize_element(&Part::text(value.as_ref()))?,
             Some(Content::Object(part)) => write(part)?,
             Some(Content::Array(parts)) => {

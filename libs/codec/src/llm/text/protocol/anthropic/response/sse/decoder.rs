@@ -34,6 +34,8 @@ pub enum AnthropicSseResponseDecodeError {
 enum BlockKind {
     Text,
     Tool,
+    HostedCall,
+    HostedResult,
     Thinking { signed: bool },
     Redacted,
 }
@@ -45,6 +47,9 @@ struct State {
     block: Option<u32>,
     block_kind: BlockKind,
     next_index: u32,
+    hosted_start: String,
+    hosted_args: String,
+    hosted_complete: Vec<u8>,
     started: bool,
     stopping: bool,
     done: bool,
@@ -59,6 +64,9 @@ impl Default for State {
             block: None,
             block_kind: BlockKind::Text,
             next_index: 0,
+            hosted_start: String::new(),
+            hosted_args: String::new(),
+            hosted_complete: Vec::new(),
             started: false,
             stopping: false,
             done: false,
@@ -216,6 +224,23 @@ impl State {
                         }
                         Ok(true)
                     }
+                    "server_tool_use" => {
+                        let source = event
+                            .block_source
+                            .ok_or(E::InvalidEvent("missing hosted call"))?;
+                        if block.id.is_none() || block.name.is_none() || block.input.is_none() {
+                            return Err(E::InvalidEvent("incomplete hosted call"));
+                        }
+                        self.hosted_start.clear();
+                        self.hosted_start.push_str(source.as_str());
+                        self.hosted_args.clear();
+                        self.block_kind = BlockKind::HostedCall;
+                        Ok(false)
+                    }
+                    kind if super::super::wire::StopReason::is_hosted_tool_kind(kind) => {
+                        self.block_kind = BlockKind::HostedResult;
+                        Ok(true)
+                    }
                     "thinking" => {
                         let Text(text) = block
                             .thinking
@@ -251,6 +276,16 @@ impl State {
                     {
                         Ok(true)
                     }
+                    (BlockKind::HostedCall, Some(Text("input_json_delta"))) => {
+                        let Text(json) = delta
+                            .partial_json
+                            .ok_or(E::InvalidEvent("missing hosted tool arguments"))?;
+                        if self.hosted_args.len().saturating_add(json.len()) > 8 * 1024 * 1024 {
+                            return Err(E::EventTooLarge);
+                        }
+                        self.hosted_args.push_str(json);
+                        Ok(false)
+                    }
                     (BlockKind::Thinking { signed: false }, Some(Text("thinking_delta")))
                         if delta.thinking.is_some() =>
                     {
@@ -278,6 +313,10 @@ impl State {
                     .next_index
                     .checked_add(1)
                     .ok_or(E::InvalidEvent("block index overflow"))?;
+                if matches!(self.block_kind, BlockKind::HostedCall) {
+                    self.complete_hosted_call()?;
+                    return Ok(true);
+                }
                 Ok(false)
             }
             "message_delta" if self.started && self.block.is_none() => {
@@ -304,6 +343,38 @@ impl State {
         }
     }
 
+    fn complete_hosted_call(&mut self) -> Result<(), AnthropicSseResponseDecodeError> {
+        use AnthropicSseResponseDecodeError as E;
+        self.hosted_complete.clear();
+        if self.hosted_args.is_empty() {
+            return Ok(());
+        }
+        let input = crate::json::JsonView::parse_object(&self.hosted_args)
+            .ok_or(E::InvalidEvent("invalid hosted tool arguments"))?;
+        let block = crate::json::JsonView::from_validated(self.hosted_start.as_str());
+        let fields = block
+            .members()
+            .ok_or(E::InvalidEvent("invalid hosted tool block"))?;
+        self.hosted_complete.push(b'{');
+        for (index, (key, value)) in fields.enumerate() {
+            if index != 0 {
+                self.hosted_complete.push(b',');
+            }
+            self.hosted_complete
+                .extend_from_slice(key.as_str().as_bytes());
+            self.hosted_complete.push(b':');
+            let value = if key.decode_string(&mut [0; 5]).ok() == Some("input") {
+                input
+            } else {
+                value
+            };
+            self.hosted_complete
+                .extend_from_slice(value.as_str().as_bytes());
+        }
+        self.hosted_complete.push(b'}');
+        Ok(())
+    }
+
     fn component<'a>(
         &'a self,
         event: Event<'a>,
@@ -320,7 +391,9 @@ impl State {
             "message_start" => output.role = Some(Role::Assistant),
             "content_block_start" => {
                 if let Some(block) = event.content_block {
-                    if matches!(self.block_kind, BlockKind::Tool) {
+                    if matches!(self.block_kind, BlockKind::HostedResult) {
+                        output.hosted_tool_block = event.block_source;
+                    } else if matches!(self.block_kind, BlockKind::Tool) {
                         output.tool_calls = Some(Collection::Single(ToolCallDelta {
                             index: event.index.ok_or(E::InvalidState)?,
                             id: block.id.map(|Text(id)| id),
@@ -394,6 +467,14 @@ impl State {
                         }
                     }
                 }
+            }
+            "content_block_stop" if matches!(self.block_kind, BlockKind::HostedCall) => {
+                let source = if self.hosted_complete.is_empty() {
+                    &self.hosted_start
+                } else {
+                    std::str::from_utf8(&self.hosted_complete).map_err(|_| E::InvalidState)?
+                };
+                output.hosted_tool_block = crate::json::JsonView::parse_object(source);
             }
             "message_delta" => {
                 native_finish_reason = event

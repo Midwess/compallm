@@ -111,6 +111,10 @@ struct DeltaWire<'a> {
     )]
     content: Option<Option<&'a str>>,
     #[serde(borrow)]
+    audio: Option<crate::json::JsonObjectView<'a>>,
+    #[serde(borrow)]
+    annotations: Option<crate::json::JsonArrayView<'a>>,
+    #[serde(borrow)]
     refusal: Option<Text<'a>>,
     #[serde(borrow, default)]
     #[serde_as(as = "Option<ArrayWire<ToolCallWire<'a>>>")]
@@ -129,10 +133,14 @@ impl<'a> From<DeltaWire<'a>> for TextDelta<&'a str> {
         Self {
             content_index: None,
             citation: None,
+            hosted_tool_block: None,
+            gemini_grounding: Default::default(),
             role: wire.role.map(Into::into),
             content: wire
                 .content
                 .map(|value| value.map_or(Content::Null, Content::Text)),
+            audio: wire.audio.map(|value| value.0),
+            annotations: wire.annotations.map(|value| value.0),
             refusal: wire.refusal.map(|Text(value)| value),
             tool_calls: wire.tool_calls,
             reasoning: wire.reasoning.map(|Text(value)| value),

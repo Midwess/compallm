@@ -35,14 +35,16 @@ impl DecodeState {
     }
 }
 
-pub(super) fn skip_nested(depth: &mut usize, token: &JsonToken<'_>) -> bool {
-    if *depth == 0 {
-        return false;
+impl JsonToken<'_> {
+    pub(super) fn skip_nested(depth: &mut usize, token: &JsonToken<'_>) -> bool {
+        if *depth == 0 {
+            return false;
+        }
+        match token {
+            JsonToken::ObjectStart(_) | JsonToken::ArrayStart(_) => *depth += 1,
+            JsonToken::ObjectEnd | JsonToken::ArrayEnd => *depth -= 1,
+            _ => {}
+        }
+        true
     }
-    match token {
-        JsonToken::ObjectStart(_) | JsonToken::ArrayStart(_) => *depth += 1,
-        JsonToken::ObjectEnd | JsonToken::ArrayEnd => *depth -= 1,
-        _ => {}
-    }
-    true
 }

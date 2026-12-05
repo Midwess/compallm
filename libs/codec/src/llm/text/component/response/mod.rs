@@ -181,3 +181,11 @@ impl<S> ResponseError<S> {
         }
     }
 }
+
+impl ResponseMetadata<()> {
+    pub(in crate::llm::text) fn response_timestamp() -> u64 {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |duration| duration.as_secs())
+    }
+}

@@ -6,6 +6,23 @@ use crate::llm::text::component::{
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
 
+impl Block<'_> {
+    pub(super) fn is_hosted_tool_block(view: JsonView<&str>) -> bool {
+        let Some(kind) = view
+            .members()
+            .into_iter()
+            .flatten()
+            .find_map(|(key, value)| {
+                (key.decode_string(&mut [0; 4]).ok() == Some("type")).then_some(value)
+            })
+        else {
+            return false;
+        };
+        kind.decode_string(&mut [0; 64])
+            .is_ok_and(super::super::wire::StopReason::is_hosted_tool_kind)
+    }
+}
+
 #[derive(Deserialize)]
 pub(super) struct Block<'a> {
     #[serde(rename = "type")]

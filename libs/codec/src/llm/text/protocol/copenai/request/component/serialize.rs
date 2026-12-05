@@ -21,6 +21,14 @@ enum RequestWire<S: AsRef<str>> {
     PreviousResponseId(S),
     #[serde(skip)]
     PreviousCompletionId(S),
+    #[serde(skip)]
+    Store(bool),
+    #[serde(skip)]
+    Include(crate::json::JsonView<S>),
+    #[serde(skip)]
+    ConversationId(S),
+    #[serde(skip)]
+    CacheControl(crate::json::JsonView<S>),
     Message(#[serde(serialize_with = "MessageWire::serialize_request")] Message<S>),
     Tools(#[serde_as(as = "CollectionWire<ToolWire<S>>")] Collection<ToolDefinition<S>, S>),
     ToolChoice(#[serde_as(as = "ToolChoiceWire")] ToolChoice<S>),

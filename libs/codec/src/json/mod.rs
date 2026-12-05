@@ -1,13 +1,11 @@
 mod capture;
 pub mod component;
 mod container;
-#[cfg(feature = "copy-profile")]
-#[doc(hidden)]
-pub mod copy_profile;
 mod decoder;
 mod encoder;
 mod error;
 mod grammar;
+mod projection;
 mod state;
 mod token;
 mod value;
@@ -19,6 +17,7 @@ pub use container::JsonContainer;
 pub use decoder::JsonDecoder;
 pub use encoder::{JsonEncodeError, JsonEncoder};
 pub use error::JsonDecodeError;
+pub(crate) use projection::ArrayProjection;
 pub use value::{JsonArgument, JsonValue};
 pub(crate) use view::TextOrArray;
 pub use view::{ArrayItems, JsonView, ObjectMembers};

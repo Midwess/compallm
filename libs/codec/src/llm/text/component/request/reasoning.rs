@@ -8,6 +8,10 @@ pub struct Reasoning {
     pub max_tokens: Option<u32>,
     /// Hides returned reasoning without disabling its generation.
     pub exclude: Option<bool>,
+    /// Restricts reasoning to turns that follow tool results.
+    pub between_tools: bool,
+    /// Selects how native reasoning is presented.
+    pub display: Option<ReasoningDisplay>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -19,4 +23,11 @@ pub enum ReasoningEffort {
     High,
     XHigh,
     Max,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ReasoningDisplay {
+    Summarized,
+    Omitted,
+    Updates,
 }

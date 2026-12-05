@@ -32,11 +32,48 @@ pub(in crate::llm::text::protocol::copenai) struct MessageWire<T: Serialize + As
 }
 
 impl<S: Serialize + AsRef<str>> MessageWire<S> {
+    pub(in crate::llm::text::protocol::copenai) fn serialize_response<T: Serializer>(
+        message: &Message<S>,
+        serializer: T,
+    ) -> Result<T::Ok, T::Error> {
+        use crate::llm::text::protocol::copenai::response::content::ChatText;
+        use serde::ser::SerializeMap;
+        use serde_with::ser::SerializeAsWrap;
+
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry(
+            "role",
+            &SerializeAsWrap::<_, RoleOutput>::new(&message.role),
+        )?;
+        if let Some(content) = &message.content {
+            map.serialize_entry("content", &ChatText(content))?;
+        }
+        if let Some(calls) = &message.tool_calls {
+            map.serialize_entry(
+                "tool_calls",
+                &SerializeAsWrap::<_, CollectionWire<ToolCallWire<S>>>::new(calls),
+            )?;
+        }
+        if let Some(reasoning) = &message.reasoning {
+            map.serialize_entry("reasoning", reasoning)?;
+        }
+        if let Some(reasoning) = &message.reasoning_content {
+            map.serialize_entry("reasoning_content", reasoning)?;
+        }
+        if let Some(details) = &message.reasoning_details {
+            map.serialize_entry(
+                "reasoning_details",
+                &SerializeAsWrap::<_, CollectionWire<ReasoningWire<S>>>::new(details),
+            )?;
+        }
+        map.end()
+    }
+
     pub(super) fn serialize_request<T: Serializer>(
         message: &Message<S>,
         serializer: T,
     ) -> Result<T::Ok, T::Error> {
-        serialize_chat_request_message(message, serializer, Self::serialize)
+        Message::serialize_chat_request_message(message, serializer, Self::serialize)
     }
 }
 
@@ -48,6 +85,14 @@ pub(in crate::llm::text::protocol::copenai::request) enum RoleWire {
     User,
     Assistant,
     Tool,
+}
+
+struct RoleOutput;
+
+impl SerializeAs<Role> for RoleOutput {
+    fn serialize_as<T: Serializer>(role: &Role, serializer: T) -> Result<T::Ok, T::Error> {
+        RoleWire::serialize(role, serializer)
+    }
 }
 
 #[serde_as]
@@ -63,6 +108,9 @@ pub(super) enum ContentWire<T: Serialize + AsRef<str>> {
 
 impl<T: Serialize + AsRef<str>> SerializeAs<Content<T>> for ContentWire<T> {
     fn serialize_as<S: Serializer>(value: &Content<T>, serializer: S) -> Result<S::Ok, S::Error> {
+        if let Content::TextBlocksView(view) = value {
+            return crate::llm::text::request::TextBlocks(view.borrowed()).serialize(serializer);
+        }
         Self::serialize(value, serializer)
     }
 }
@@ -445,39 +493,41 @@ impl<'a> TryFrom<ReasoningInput<'a>> for ReasoningDetail<&'a str> {
     }
 }
 
-pub(in crate::llm::text::protocol) fn serialize_chat_request_message<S, T>(
-    message: &Message<S>,
-    serializer: T,
-    serialize_message: impl FnOnce(&Message<S>, T) -> Result<T::Ok, T::Error>,
-) -> Result<T::Ok, T::Error>
-where
-    S: AsRef<str>,
-    T: Serializer,
-{
-    let parts = match &message.content {
-        Some(Content::Array(parts)) => parts.as_slice(),
-        Some(Content::Object(part)) => std::slice::from_ref(part),
-        _ => &[],
-    };
-    if message.role == Role::Tool
-        && parts
-            .iter()
-            .any(|part| !matches!(part, ObjectMessage::Text { .. }))
+impl Message<()> {
+    pub(in crate::llm::text::protocol) fn serialize_chat_request_message<S, T>(
+        message: &Message<S>,
+        serializer: T,
+        serialize_message: impl FnOnce(&Message<S>, T) -> Result<T::Ok, T::Error>,
+    ) -> Result<T::Ok, T::Error>
+    where
+        S: AsRef<str>,
+        T: Serializer,
     {
-        let id = message
-            .tool_call_id
-            .as_ref()
-            .map(AsRef::as_ref)
-            .filter(|id| !id.is_empty())
-            .ok_or_else(|| serde::ser::Error::custom("missing tool result ID"))?;
-        use serde::ser::SerializeStruct;
-        let mut wire = serializer.serialize_struct("ToolMessage", 3)?;
-        wire.serialize_field("role", "tool")?;
-        wire.serialize_field("tool_call_id", id)?;
-        wire.serialize_field("content", &ToolContent(parts))?;
-        wire.end()
-    } else {
-        serialize_message(message, serializer)
+        let parts = match &message.content {
+            Some(Content::Array(parts)) => parts.as_slice(),
+            Some(Content::Object(part)) => std::slice::from_ref(part),
+            _ => &[],
+        };
+        if message.role == Role::Tool
+            && parts
+                .iter()
+                .any(|part| !matches!(part, ObjectMessage::Text { .. }))
+        {
+            let id = message
+                .tool_call_id
+                .as_ref()
+                .map(AsRef::as_ref)
+                .filter(|id| !id.is_empty())
+                .ok_or_else(|| serde::ser::Error::custom("missing tool result ID"))?;
+            use serde::ser::SerializeStruct;
+            let mut wire = serializer.serialize_struct("ToolMessage", 3)?;
+            wire.serialize_field("role", "tool")?;
+            wire.serialize_field("tool_call_id", id)?;
+            wire.serialize_field("content", &ToolContent(parts))?;
+            wire.end()
+        } else {
+            serialize_message(message, serializer)
+        }
     }
 }
 
@@ -489,8 +539,9 @@ impl<S: AsRef<str>> Serialize for ToolContent<'_, S> {
             .iter()
             .all(|part| !matches!(part, ObjectMessage::Text { .. }))
         {
-            return serializer
-                .serialize_str(crate::llm::text::request::image::empty_tool_text(self.0));
+            return serializer.serialize_str(
+                crate::llm::text::request::image::PendingToolImages::empty_tool_text(self.0),
+            );
         }
         use serde::ser::SerializeSeq;
         let mut seq = serializer.serialize_seq(None)?;

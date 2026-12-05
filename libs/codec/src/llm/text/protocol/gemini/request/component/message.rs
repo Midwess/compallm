@@ -1,5 +1,5 @@
 use super::super::super::parts::{OutputParts, Parts, ResultPart};
-use super::{Calls, native_id};
+use super::Calls;
 use crate::llm::text::component::{Content, ImageSource, Message, ObjectMessage, Role};
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
@@ -37,15 +37,17 @@ pub(in crate::llm::text::protocol::gemini::request) struct InstructionInput<'a> 
     parts: [PartInput<'a>; 1],
 }
 
-fn message(role: Role, text: &str) -> Message<&str> {
-    Message {
-        role,
-        content: Some(Content::Text(text)),
-        tool_calls: None,
-        tool_call_id: None,
-        reasoning: None,
-        reasoning_content: None,
-        reasoning_details: None,
+impl ContentInput<'_> {
+    fn message(role: Role, text: &str) -> Message<&str> {
+        Message {
+            role,
+            content: Some(Content::Text(text)),
+            tool_calls: None,
+            tool_call_id: None,
+            reasoning: None,
+            reasoning_content: None,
+            reasoning_details: None,
+        }
     }
 }
 
@@ -79,13 +81,13 @@ impl<'a> ContentInput<'a> {
                 .results
                 .get(result_index)
                 .ok_or("missing Gemini function result")?;
-            let mut value = message(Role::Tool, result.response.as_str());
+            let mut value = ContentInput::message(Role::Tool, result.response.as_str());
             value.tool_call_id = Some(calls.result(result.id, result.name)?);
             return Ok(value);
         }
         let mut start = None;
         for (call, _) in self.parts.calls.iter() {
-            if call.id.is_some_and(|id| native_id(id).is_none()) {
+            if call.id.is_some_and(|id| Calls::native_id(id).is_none()) {
                 return Err("invalid Gemini wire call ID");
             }
             let index = calls.register(call.id, call.name)?;
@@ -107,7 +109,7 @@ impl<'a> ContentInput<'a> {
 
 impl<'a> From<InstructionInput<'a>> for Message<&'a str> {
     fn from(value: InstructionInput<'a>) -> Self {
-        message(Role::System, value.parts[0].text.0)
+        ContentInput::message(Role::System, value.parts[0].text.0)
     }
 }
 
@@ -224,21 +226,23 @@ pub(in crate::llm::text::protocol::gemini::request) struct InstructionOutput<'a>
     parts: [PartOutput<'a>; 1],
 }
 
-fn parts<S: AsRef<str>>(value: &Message<S>) -> Result<[PartOutput<'_>; 1], ()> {
-    if value.tool_calls.is_some()
-        || value.tool_call_id.is_some()
-        || value.reasoning.is_some()
-        || value.reasoning_content.is_some()
-        || value.reasoning_details.is_some()
-    {
-        return Err(());
+impl InstructionOutput<'_> {
+    fn parts<S: AsRef<str>>(value: &Message<S>) -> Result<[PartOutput<'_>; 1], ()> {
+        if value.tool_calls.is_some()
+            || value.tool_call_id.is_some()
+            || value.reasoning.is_some()
+            || value.reasoning_content.is_some()
+            || value.reasoning_details.is_some()
+        {
+            return Err(());
+        }
+        let Some(Content::Text(text)) = &value.content else {
+            return Err(());
+        };
+        Ok([PartOutput {
+            text: text.as_ref(),
+        }])
     }
-    let Some(Content::Text(text)) = &value.content else {
-        return Err(());
-    };
-    Ok([PartOutput {
-        text: text.as_ref(),
-    }])
 }
 
 impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a, S> {
@@ -272,7 +276,7 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a, S> {
                     }
                 }
                 let mut parts = OutputParts::try_from(value)?;
-                parts.map_call_ids(|id| id.and_then(native_id));
+                parts.map_call_ids(|id| id.and_then(Calls::native_id));
                 if !parts.has_parts() {
                     return Err(());
                 }
@@ -290,7 +294,7 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for InstructionOutput<'a> {
             return Err(());
         }
         Ok(Self {
-            parts: parts(value)?,
+            parts: InstructionOutput::parts(value)?,
         })
     }
 }

@@ -4,7 +4,7 @@ use crate::json::{JsonEncoder, JsonToken};
 use crate::llm::text::component::TextRequestComponent;
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
-use crate::llm::text::request::image::{PendingToolImages, tool_images};
+use crate::llm::text::request::image::PendingToolImages;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CompatibleOpenAIRequestEncoderConfiguration<'model> {
@@ -51,7 +51,7 @@ impl<'model> CompatibleOpenAIRequestEncoder<'model> {
             .encode_message_item(&Request(component), output)?;
         if matches!(status, EncoderStatus::ComponentFinished { .. }) {
             self.has_messages = true;
-            if let Some(parts) = tool_images(component) {
+            if let Some(parts) = PendingToolImages::tool_images(component) {
                 self.pending_tool_images.retain(parts);
             }
         }
@@ -241,6 +241,10 @@ impl CompatibleOpenAIRequestEncoder<'_> {
             Some(C::MaxTokens(value)) => {
                 JsonToken::ValueNumber(Some("max_tokens"), (*value).into())
             }
+            Some(C::Reasoning(value)) if value.between_tools => {
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
             Some(C::Reasoning(value)) => {
                 let mut value = *value;
                 value.effort = None;
@@ -278,7 +282,14 @@ impl CompatibleOpenAIRequestEncoder<'_> {
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(C::StreamOptions(None)) => JsonToken::ValueNull(Some("stream_options")),
-            Some(C::PreviousResponseId(_) | C::PreviousCompletionId(_)) => {
+            Some(
+                C::PreviousResponseId(_)
+                | C::PreviousCompletionId(_)
+                | C::Store(_)
+                | C::Include(_)
+                | C::ConversationId(_)
+                | C::CacheControl(_),
+            ) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
@@ -319,7 +330,12 @@ impl<S> From<&TextRequestComponent<S>> for Field {
         use TextRequestComponent as C;
         match component {
             C::Model(_) => Self::Model,
-            C::PreviousResponseId(_) | C::PreviousCompletionId(_) => Self::PreviousResponseId,
+            C::PreviousResponseId(_)
+            | C::PreviousCompletionId(_)
+            | C::Store(_)
+            | C::Include(_)
+            | C::ConversationId(_)
+            | C::CacheControl(_) => Self::PreviousResponseId,
             C::Message(_) => Self::Messages,
             C::Tools(_) => Self::Tools,
             C::ToolChoice(_) => Self::ToolChoice,

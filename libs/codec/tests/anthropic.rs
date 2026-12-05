@@ -43,7 +43,7 @@ const REQUEST: &[u8] = br#"{
     "input_schema":{"type":"object"}
   }],
   "tool_choice":{"type":"auto","disable_parallel_tool_use":false},
-  "thinking":{"type":"adaptive"},
+  "thinking":{"type":"adaptive","display":"omitted"},
   "max_tokens": 1500,
   "top_p": 1.0,
   "top_k": 50,
@@ -67,6 +67,46 @@ fn request_round_trip() {
     );
 }
 
+#[test]
+fn between_tools_and_cache_directives_round_trip() {
+    let body = br#"{
+      "model":"claude-sonnet-4-6",
+      "max_tokens":1024,
+      "thinking":{"type":"between_tools","display":"updates"},
+      "cache_control":{"type":"ephemeral"},
+      "system":[{"type":"text","text":"Answer briefly.","cache_control":{"type":"ephemeral","ttl":"1h"}}],
+      "messages":[{"role":"user","content":[{"type":"text","text":"Hello","cache_control":{"type":"ephemeral"}}]}]
+    }"#;
+    request_profile::round_trip(
+        "Anthropic cache and thinking settings",
+        body,
+        AnthropicRequestDecoder::new(JsonDecoder::new()),
+        AnthropicRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        6,
+    );
+    request_profile::assert_fragmented_matches(body, || {
+        AnthropicRequestDecoder::new(JsonDecoder::new())
+    });
+    request_profile::round_trip_with_expected(
+        "Anthropic cache and thinking settings to Chat",
+        body,
+        AnthropicRequestDecoder::new(JsonDecoder::new()),
+        codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestEncoder::new(
+            JsonEncoder::new(),
+            Default::default(),
+        ),
+        6,
+        &serde_json::json!({
+            "model":"claude-sonnet-4-6",
+            "max_tokens":1024,
+            "messages":[
+                {"role":"system","content":[{"type":"text","text":"Answer briefly."}]},
+                {"role":"user","content":[{"type":"text","text":"Hello"}]}
+            ]
+        }),
+    );
+}
+
 fn expected_request() -> serde_json::Value {
     let mut request: serde_json::Value = serde_json::from_slice(REQUEST).unwrap();
     let messages = request["messages"].as_array_mut().unwrap();
@@ -77,24 +117,6 @@ fn expected_request() -> serde_json::Value {
         .unwrap();
     messages.push(serde_json::json!({"role":"user","content":[follow_up]}));
     request
-}
-
-#[cfg(feature = "copy-profile")]
-#[test]
-fn contiguous_request_only_copies_values_for_normalization() {
-    use codec::json::copy_profile::{take_copied_input_bytes, take_normalized_input_bytes};
-
-    take_copied_input_bytes();
-    take_normalized_input_bytes();
-    response::decode(
-        AnthropicRequestDecoder::new(JsonDecoder::new()),
-        REQUEST,
-        16 * 1024,
-        |_| {},
-    )
-    .unwrap();
-    assert_eq!(take_copied_input_bytes(), 0);
-    assert!(take_normalized_input_bytes() > 0);
 }
 
 #[test]
@@ -308,7 +330,9 @@ const ANTHROPIC_JSON: &[u8] = br#"{
     {"type":"text","text":"I'll check both days."},
     {"type":"text","text":"Let me check the weather for you.","citations":[{"type":"char_location","cited_text":"weather","document_index":0,"start_char_index":0,"end_char_index":7}]},
     {"type":"tool_use","id":"toolu_abc123","name":"get_weather","input":{"location":"Boston, MA"}},
-    {"type":"tool_use","id":"toolu_def456","name":"get_forecast","input":{"location":"Boston, MA"}}
+    {"type":"tool_use","id":"toolu_def456","name":"get_forecast","input":{"location":"Boston, MA"}},
+    {"type":"server_tool_use","id":"srvtoolu_1","name":"web_search","input":{"query":"Boston forecast"}},
+    {"type":"web_search_tool_result","tool_use_id":"srvtoolu_1","content":[{"type":"web_search_result","url":"https://example.com","title":"Forecast","encrypted_content":"opaque"}]}
   ],
   "stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":3,"output_tokens":2}
 }"#;
@@ -350,6 +374,13 @@ fn json_response_round_trip() {
     );
     assert!(blocks.iter().any(|value| matches!(value, C::ReasoningBlock(detail) if matches!(&detail.content, ReasoningDetailContent::Text { signature: Some(value), .. } if value == "sig_xyz789"))));
     assert!(blocks.iter().any(|value| matches!(value, C::ReasoningBlock(detail) if matches!(&detail.content, ReasoningDetailContent::Encrypted { data } if data == "opaque"))));
+    assert_eq!(
+        blocks
+            .iter()
+            .filter(|value| matches!(value, C::HostedToolBlock(_)))
+            .count(),
+        2
+    );
     assert_eq!(
         blocks
             .iter()
@@ -405,6 +436,20 @@ const ANTHROPIC_SSE: &str = concat!(
     r#"data: {"type":"content_block_start","index":3,"content_block":{"type":"redacted_thinking","data":"opaque"}}"#,
     "\n\n",
     "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":3}\n\n",
+    "event: content_block_start\n",
+    r#"data: {"type":"content_block_start","index":4,"content_block":{"type":"server_tool_use","id":"srvtoolu_1","name":"web_search","input":{}}}"#,
+    "\n\n",
+    "event: content_block_delta\n",
+    r#"data: {"type":"content_block_delta","index":4,"delta":{"type":"input_json_delta","partial_json":"{\"query\":"}}"#,
+    "\n\n",
+    "event: content_block_delta\n",
+    r#"data: {"type":"content_block_delta","index":4,"delta":{"type":"input_json_delta","partial_json":"\"weather\"}"}}"#,
+    "\n\n",
+    "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":4}\n\n",
+    "event: content_block_start\n",
+    r#"data: {"type":"content_block_start","index":5,"content_block":{"type":"web_search_tool_result","tool_use_id":"srvtoolu_1","content":[{"type":"web_search_result","url":"https://example.com"}]}}"#,
+    "\n\n",
+    "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":5}\n\n",
     "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\"},\"usage\":{\"output_tokens\":2}}\n\n",
 );
 

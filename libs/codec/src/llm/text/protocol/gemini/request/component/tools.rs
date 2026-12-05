@@ -105,13 +105,17 @@ impl<S: AsRef<str>> Serialize for Declarations<'_, S> {
                     .items()
                     .ok_or_else(|| R::Error::custom("expected tool array"))?
                 {
-                    let function = field(tool, "function").unwrap_or(tool);
-                    let name = field(function, "name")
+                    let function = tool.member("function").unwrap_or(tool);
+                    let name = function
+                        .member("name")
                         .ok_or_else(|| R::Error::custom("missing tool name"))?;
-                    let description =
-                        field(function, "description").filter(|value| value.as_str() != "null");
-                    let parameters_json_schema =
-                        field(function, "parameters").filter(|value| value.as_str() != "null");
+                    let description = function
+                        .member("description")
+                        .filter(|value| value.as_str() != "null");
+                    let parameters_json_schema = function
+                        .member("parameters")
+                        .or_else(|| function.member("input_schema"))
+                        .filter(|value| value.as_str() != "null");
                     if parameters_json_schema.is_some_and(|view| view.members().is_none()) {
                         return Err(R::Error::custom("expected tool parameter object"));
                     }
@@ -141,12 +145,6 @@ impl<S: AsRef<str>> Serialize for Declarations<'_, S> {
         }
         seq.end()
     }
-}
-
-fn field<'a>(value: JsonView<&'a str>, name: &str) -> Option<JsonView<&'a str>> {
-    value
-        .members()?
-        .find_map(|(key, value)| (key.decode_string(&mut [0; 16]).ok()? == name).then_some(value))
 }
 
 #[derive(Deserialize, Serialize)]

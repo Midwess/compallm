@@ -41,7 +41,7 @@ pub(super) struct Assistant<'a> {
     pub(super) content: Text<'a>,
     #[serde(borrow)]
     pub(super) thinking: Option<Text<'a>>,
-    #[serde(borrow, default, deserialize_with = "read_calls")]
+    #[serde(borrow, default, deserialize_with = "Calls::read_calls")]
     pub(super) tool_calls: Calls<'a>,
 }
 
@@ -70,31 +70,33 @@ pub(super) struct Function<'a> {
     pub arguments: JsonView<&'a str>,
 }
 
-fn read_calls<'de, D: serde::Deserializer<'de>>(de: D) -> Result<Calls<'de>, D::Error> {
-    struct Read;
-    impl<'de> serde::de::Visitor<'de> for Read {
-        type Value = Calls<'de>;
-        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            f.write_str("an array of Ollama tool calls")
-        }
-        fn visit_seq<A: serde::de::SeqAccess<'de>>(
-            self,
-            mut seq: A,
-        ) -> Result<Self::Value, A::Error> {
-            let Some(first) = seq.next_element()? else {
-                return Ok(Calls::Empty);
-            };
-            let Some(second) = seq.next_element()? else {
-                return Ok(Calls::Single(first));
-            };
-            let mut calls = vec![first, second];
-            while let Some(call) = seq.next_element()? {
-                calls.push(call);
+impl Calls<'_> {
+    fn read_calls<'de, D: serde::Deserializer<'de>>(de: D) -> Result<Calls<'de>, D::Error> {
+        struct Read;
+        impl<'de> serde::de::Visitor<'de> for Read {
+            type Value = Calls<'de>;
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("an array of Ollama tool calls")
             }
-            Ok(Calls::Multiple(calls))
+            fn visit_seq<A: serde::de::SeqAccess<'de>>(
+                self,
+                mut seq: A,
+            ) -> Result<Self::Value, A::Error> {
+                let Some(first) = seq.next_element()? else {
+                    return Ok(Calls::Empty);
+                };
+                let Some(second) = seq.next_element()? else {
+                    return Ok(Calls::Single(first));
+                };
+                let mut calls = vec![first, second];
+                while let Some(call) = seq.next_element()? {
+                    calls.push(call);
+                }
+                Ok(Calls::Multiple(calls))
+            }
         }
+        de.deserialize_seq(Read)
     }
-    de.deserialize_seq(Read)
 }
 
 #[derive(Deserialize)]
@@ -103,9 +105,11 @@ pub(super) enum AssistantRole {
     Assistant,
 }
 
-pub(super) fn normalize_reason(reason: &str) -> &str {
-    match reason {
-        "load" | "unload" => "stop",
-        other => other,
+impl Document<'_> {
+    pub(super) fn normalize_reason(reason: &str) -> &str {
+        match reason {
+            "load" | "unload" => "stop",
+            other => other,
+        }
     }
 }

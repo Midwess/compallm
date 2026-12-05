@@ -145,8 +145,6 @@ impl Decoder for TokenDecoder {
             }
         }
         if !complete {
-            #[cfg(feature = "copy-profile")]
-            super::copy_profile::record(part.len());
             self.bytes.extend_from_slice(part);
             return Ok(DecoderStatus::NeedInput);
         }
@@ -155,8 +153,6 @@ impl Decoder for TokenDecoder {
         let bytes = if self.bytes.is_empty() {
             part
         } else {
-            #[cfg(feature = "copy-profile")]
-            super::copy_profile::record(part.len());
             self.bytes.extend_from_slice(part);
             &self.bytes
         };

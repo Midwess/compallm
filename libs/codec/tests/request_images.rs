@@ -2,11 +2,6 @@
 #[allow(dead_code)]
 mod response;
 
-#[cfg(feature = "copy-profile")]
-#[path = "support/request_profile.rs"]
-#[allow(dead_code)]
-mod request_profile;
-
 use codec::decoder::Decoder;
 use codec::encoder::{Encoder, EncoderStatus};
 use codec::json::{JsonDecoder, JsonEncoder};
@@ -25,14 +20,6 @@ where
     for<'a> <E as Encoder<Request<&'a str>>>::Error: Debug,
 {
     let mut wire = Vec::with_capacity(16 * 1024);
-    #[cfg(feature = "copy-profile")]
-    let measurement = {
-        use codec::json::copy_profile::*;
-        take_copied_input_bytes();
-        take_normalized_input_bytes();
-        take_staged_output_bytes();
-        request_profile::AllocationMeasurement::start()
-    };
     let mut write = |mut component: Option<&mut Request<&str>>| {
         let mut buffer = [0; 16 * 1024];
         loop {
@@ -52,25 +39,6 @@ where
     .unwrap();
     write(None);
     encoder.finish().unwrap();
-    #[cfg(feature = "copy-profile")]
-    {
-        use codec::json::copy_profile::*;
-        let count = measurement.snapshot();
-        drop(measurement);
-        let capture = take_copied_input_bytes();
-        let normalized = take_normalized_input_bytes();
-        let staged = take_staged_output_bytes();
-        let from = std::any::type_name::<D>().rsplit("::").next().unwrap();
-        let to = std::any::type_name::<E>().rsplit("::").next().unwrap();
-        println!(
-            "{from} -> {to} request: {capture} capture + {normalized} normalized bytes / {} ({:.2}%); {staged}/{} staged output bytes; {} allocations, {} reallocations",
-            body.len(),
-            100.0 * (capture + normalized) as f64 / body.len() as f64,
-            wire.len(),
-            count.allocations,
-            count.reallocations
-        );
-    }
     serde_json::from_slice(&wire).unwrap()
 }
 

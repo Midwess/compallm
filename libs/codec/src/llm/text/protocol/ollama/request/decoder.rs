@@ -1,4 +1,4 @@
-use super::component::{Calls, MessageInput, Options, schema_format};
+use super::component::{Calls, MessageInput, Options};
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::json::{JsonDecoder, JsonToken};
 use crate::llm::text::component::{
@@ -191,9 +191,9 @@ impl Decoder for OllamaRequestDecoder {
                     return Err(DecoderError::InvalidState);
                 }
             }
-            RequestStep::Value(Field::Format) => {
-                C::ResponseFormat(schema_format(self.request.deserialize_current(source)?))
-            }
+            RequestStep::Value(Field::Format) => C::ResponseFormat(Options::schema_format(
+                self.request.deserialize_current(source)?,
+            )),
             RequestStep::Value(Field::Tools) => {
                 self.tools = true;
                 C::Tools(self.request.deserialize_current::<crate::llm::text::protocol::copenai::request::ChatTools<'_>>(source)?.0)

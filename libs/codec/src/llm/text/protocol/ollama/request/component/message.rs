@@ -162,7 +162,7 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
                     let mut is_text = false;
                     for (key, value) in part.members().ok_or("expected a text block")? {
                         match key
-                            .decode_string(&mut [0; 4])
+                            .decode_string(&mut [0; 13])
                             .map_err(|_| "invalid text block key")?
                         {
                             "type" => {
@@ -170,6 +170,7 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
                                     value.decode_string(&mut [0; 4]).is_ok_and(|v| v == "text")
                             }
                             "text" => text = Some(value),
+                            "cache_control" => {}
                             _ => return Err("unsupported Ollama message content"),
                         }
                     }

@@ -5,7 +5,7 @@ mod settings;
 
 pub(super) use identity::Calls;
 pub(super) use message::{MessageInput, MessageOutput};
-pub(super) use settings::{Options, Thinking, schema_format};
+pub(super) use settings::{Options, Thinking};
 
 use crate::llm::text::component::{Collection, ToolDefinition};
 use crate::llm::text::protocol::copenai::request::ToolWire;

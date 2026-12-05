@@ -8,7 +8,6 @@ use crate::llm::text::component::{ReasoningEffort, ResponseFormat, Role, TextReq
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
 use crate::llm::text::request::result_group::ResultGroup;
-use crate::llm::text::request::stop::retain_stops;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct GeminiRequestEncoderConfiguration<'model> {
@@ -143,7 +142,11 @@ impl<'model> GeminiRequestEncoder<'model> {
                 | C::Stream(_)
                 | C::StreamOptions(_)
                 | C::PreviousResponseId(_)
-                | C::PreviousCompletionId(_),
+                | C::PreviousCompletionId(_)
+                | C::Store(_)
+                | C::Include(_)
+                | C::ConversationId(_)
+                | C::CacheControl(_),
             ) if self.request.field().is_none() => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
@@ -153,6 +156,9 @@ impl<'model> GeminiRequestEncoder<'model> {
                     && !self.model(model.as_ref()).is_empty() =>
             {
                 self.have_model = true;
+                Ok(EncoderStatus::ComponentFinished { written: 0 })
+            }
+            Some(C::Reasoning(value)) if value.between_tools => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Reasoning(value))
@@ -184,7 +190,7 @@ impl<'model> GeminiRequestEncoder<'model> {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Stop(stop)) if self.can_set_generation() && !self.have_stop => {
-                retain_stops(stop, &mut self.stop_buffer, 5)?;
+                crate::llm::text::component::Stop::retain_stops(stop, &mut self.stop_buffer, 5)?;
                 self.have_stop = true;
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
@@ -261,24 +267,34 @@ impl<'model> GeminiRequestEncoder<'model> {
                     }),
                     EncoderStatus::ComponentFinished { written: count } => {
                         if let Some(calls) = &message.tool_calls {
+                            use super::super::parts::Call;
                             use crate::llm::text::component::Collection;
-                            let calls = match calls {
-                                Collection::Single(call) => std::slice::from_ref(call),
-                                Collection::Owned(calls) => calls,
-                                Collection::View(_) => {
-                                    return Err(RequestEncodeError::InvalidState);
-                                }
-                            };
-                            for call in calls {
-                                let id = call.id.as_ref();
+                            let mut register = |(name, id, _)| {
                                 self.calls
                                     .as_mut()
                                     .ok_or(RequestEncodeError::InvalidState)?
-                                    .register(
-                                        (!id.is_empty()).then_some(id),
-                                        call.function.name.as_ref(),
-                                    )
+                                    .register(id, name)
                                     .map_err(|_| RequestEncodeError::InvalidState)?;
+                                Ok::<_, RequestEncodeError>(())
+                            };
+                            match calls {
+                                Collection::Single(call) => register(Call::call_descriptor(call))?,
+                                Collection::Owned(calls) => {
+                                    for call in calls {
+                                        register(Call::call_descriptor(call))?;
+                                    }
+                                }
+                                Collection::View(view) => {
+                                    let view = view.borrowed();
+                                    for call in
+                                        view.items().ok_or(RequestEncodeError::InvalidState)?
+                                    {
+                                        register(
+                                            Call::borrowed_call(view.projection(), call)
+                                                .map_err(|_| RequestEncodeError::InvalidState)?,
+                                        )?;
+                                    }
+                                }
                             }
                         }
                         self.have_contents = true;

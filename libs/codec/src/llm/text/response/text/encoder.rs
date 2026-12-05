@@ -69,6 +69,7 @@ pub(in crate::llm::text) enum Field {
     TextBlock,
     AnnotatedTextBlock,
     ToolCall,
+    HostedToolBlock,
     ReasoningBlock,
     StopReason,
     CompletionStatus,
@@ -84,6 +85,7 @@ impl Field {
             TextResponseComponent::Choice(_) => Self::Choice,
             TextResponseComponent::TextBlock(_) => Self::TextBlock,
             TextResponseComponent::AnnotatedTextBlock { .. } => Self::AnnotatedTextBlock,
+            TextResponseComponent::HostedToolBlock(_) => Self::HostedToolBlock,
             TextResponseComponent::ToolCall(_) => Self::ToolCall,
             TextResponseComponent::ReasoningBlock(_) => Self::ReasoningBlock,
             TextResponseComponent::StopReason { .. }

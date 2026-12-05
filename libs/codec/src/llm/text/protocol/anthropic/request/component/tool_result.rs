@@ -20,6 +20,8 @@ struct TextBlockInput<'a> {
     _kind: Kind,
     #[serde(rename = "text", borrow)]
     _text: Text<'a>,
+    #[serde(rename = "cache_control", borrow)]
+    _cache_control: Option<crate::json::JsonObjectView<'a>>,
 }
 
 struct Validate;

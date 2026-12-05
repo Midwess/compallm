@@ -1,7 +1,7 @@
-use super::history::{HistoryScratch, write_calls, write_reasoning};
+use super::history::Native;
 use super::image::{AnthropicImage, AnthropicSource};
 use super::tool_result::{ResultInput, ResultOutput};
-use crate::json::{JsonArgument, JsonView, TextOrArray};
+use crate::json::{ArrayProjection, JsonArgument, JsonView, TextOrArray};
 use crate::llm::text::component::ObjectMessage;
 use crate::llm::text::component::{
     Collection, Content, FunctionCall, Message, ReasoningDetail, ReasoningDetailContent, Role,
@@ -30,6 +30,7 @@ pub(in crate::llm::text::protocol::anthropic::request) struct MessageInput<'a> {
 struct Blocks<'a> {
     text: Option<&'a str>,
     multiple_text: bool,
+    cached_text: bool,
     parts: Vec<ObjectMessage<&'a str>>,
     has_images: bool,
     call: Option<ToolCall<&'a str>>,
@@ -60,6 +61,8 @@ struct Block<'a> {
     #[serde(rename = "type")]
     kind: Kind,
     #[serde(borrow)]
+    cache_control: Option<crate::json::JsonObjectView<'a>>,
+    #[serde(borrow)]
     text: Option<&'a str>,
     #[serde(borrow)]
     id: Option<&'a str>,
@@ -82,189 +85,210 @@ struct Block<'a> {
 
 impl<'de: 'a, 'a> Deserialize<'de> for Blocks<'a> {
     fn deserialize<D: Deserializer<'de>>(de: D) -> Result<Self, D::Error> {
-        read_content(de, 0, false)
+        Blocks::read_content(de, 0, false)
     }
 }
 
-fn read_content<'de, D: Deserializer<'de>>(
-    de: D,
-    result_index: usize,
-    collect_parts: bool,
-) -> Result<Blocks<'de>, D::Error> {
-    struct ReadBlocks(usize, bool);
-    impl<'de> DeserializeSeed<'de> for ReadBlocks {
-        type Value = Blocks<'de>;
-        fn deserialize<D: Deserializer<'de>>(
-            self,
-            deserializer: D,
-        ) -> Result<Self::Value, D::Error> {
-            deserializer.deserialize_seq(ContentVisitor(self.0, self.1))
+impl Blocks<'_> {
+    fn read_content<'de, D: Deserializer<'de>>(
+        de: D,
+        result_index: usize,
+        collect_parts: bool,
+    ) -> Result<Blocks<'de>, D::Error> {
+        struct ReadBlocks(usize, bool);
+        impl<'de> DeserializeSeed<'de> for ReadBlocks {
+            type Value = Blocks<'de>;
+            fn deserialize<D: Deserializer<'de>>(
+                self,
+                deserializer: D,
+            ) -> Result<Self::Value, D::Error> {
+                deserializer.deserialize_seq(ContentVisitor(self.0, self.1))
+            }
         }
-    }
-    struct ContentVisitor(usize, bool);
-    impl<'de> Visitor<'de> for ContentVisitor {
-        type Value = Blocks<'de>;
+        struct ContentVisitor(usize, bool);
+        impl<'de> Visitor<'de> for ContentVisitor {
+            type Value = Blocks<'de>;
 
-        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            f.write_str("a string or supported Anthropic content blocks")
-        }
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("a string or supported Anthropic content blocks")
+            }
 
-        fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
-            let mut blocks = Blocks::default();
-            while let Some(block) = seq.next_element::<Block<'de>>()? {
-                let Block {
-                    kind,
-                    source,
-                    text,
-                    id,
-                    name,
-                    input,
-                    tool_use_id,
-                    is_error,
-                    content,
-                    thinking,
-                    signature,
-                    data,
-                } = block;
-                if is_error.is_some() && !matches!(kind, Kind::ToolResult) {
-                    return Err(A::Error::custom("is_error requires a tool result"));
-                }
-                if matches!(kind, Kind::Image) {
-                    if text.is_some()
-                        || id.is_some()
-                        || name.is_some()
-                        || input.is_some()
-                        || tool_use_id.is_some()
-                        || content.is_some()
-                        || thinking.is_some()
-                        || signature.is_some()
-                        || data.is_some()
-                    {
-                        return Err(A::Error::custom("invalid Anthropic image block"));
-                    }
-                    let source = source
-                        .ok_or_else(|| A::Error::custom("missing image source"))?
-                        .try_into()
-                        .map_err(A::Error::custom)?;
-                    blocks.has_images = true;
-                    if self.1 {
-                        blocks.parts.push(ObjectMessage::Image { source });
-                    }
-                    continue;
-                }
-                if source.is_some() {
-                    return Err(A::Error::custom("unexpected image source"));
-                }
-                match (
-                    kind,
-                    text,
-                    id,
-                    name,
-                    input,
-                    tool_use_id,
-                    content,
-                    thinking,
-                    signature,
-                    data,
-                ) {
-                    (Kind::Text, Some(text), None, None, None, None, None, None, None, None) => {
-                        if self.1 {
-                            blocks.parts.push(ObjectMessage::Text { text });
-                        }
-                        blocks.multiple_text |= blocks.text.is_some();
-                        blocks.text = Some(text);
-                    }
-                    (
-                        Kind::ToolUse,
-                        None,
-                        Some(id),
-                        Some(name),
-                        Some(input),
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                    ) if !id.is_empty() && !name.is_empty() => {
-                        blocks.multiple_calls |= blocks.call.is_some();
-                        blocks.call = Some(ToolCall {
-                            id,
-                            kind: ToolType::Function,
-                            function: FunctionCall {
-                                name,
-                                arguments: JsonArgument::Value(input),
-                            },
-                        });
-                    }
-                    (
-                        Kind::ToolResult,
-                        None,
-                        None,
-                        None,
-                        None,
-                        Some(id),
+            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
+                let mut blocks = Blocks::default();
+                while let Some(block) = seq.next_element::<Block<'de>>()? {
+                    let Block {
+                        kind,
+                        cache_control,
+                        source,
+                        text,
+                        id,
+                        name,
+                        input,
+                        tool_use_id,
+                        is_error,
                         content,
-                        None,
-                        None,
-                        None,
-                    ) if !id.is_empty() && blocks.text.is_none() && !blocks.has_images => {
-                        if blocks.result_count == self.0 {
-                            blocks.result =
-                                Some((id, content.map_or(Content::Text(""), |value| value.0)));
+                        thinking,
+                        signature,
+                        data,
+                    } = block;
+                    if cache_control.is_some() {
+                        if !matches!(kind, Kind::Text) {
+                            return Err(A::Error::custom("unsupported cache breakpoint block"));
                         }
-                        blocks.result_count += 1;
+                        blocks.cached_text = true;
                     }
-                    (
-                        Kind::Thinking,
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        Some(text),
-                        Some(signature),
-                        None,
-                    ) => {
-                        blocks.multiple_reasoning |= blocks.reasoning.is_some();
-                        blocks.reasoning = Some(ReasoningDetailContent::Text {
-                            text,
-                            signature: Some(signature),
-                        })
+                    if is_error.is_some() && !matches!(kind, Kind::ToolResult) {
+                        return Err(A::Error::custom("is_error requires a tool result"));
                     }
-                    (
-                        Kind::RedactedThinking,
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        None,
-                        Some(data),
-                    ) => {
-                        blocks.multiple_reasoning |= blocks.reasoning.is_some();
-                        blocks.reasoning = Some(ReasoningDetailContent::Encrypted { data })
+                    if matches!(kind, Kind::Image) {
+                        if text.is_some()
+                            || id.is_some()
+                            || name.is_some()
+                            || input.is_some()
+                            || tool_use_id.is_some()
+                            || content.is_some()
+                            || thinking.is_some()
+                            || signature.is_some()
+                            || data.is_some()
+                        {
+                            return Err(A::Error::custom("invalid Anthropic image block"));
+                        }
+                        let source = source
+                            .ok_or_else(|| A::Error::custom("missing image source"))?
+                            .try_into()
+                            .map_err(A::Error::custom)?;
+                        blocks.has_images = true;
+                        if self.1 {
+                            blocks.parts.push(ObjectMessage::Image { source });
+                        }
+                        continue;
                     }
-                    _ => return Err(A::Error::custom("unsupported Anthropic content block")),
+                    if source.is_some() {
+                        return Err(A::Error::custom("unexpected image source"));
+                    }
+                    match (
+                        kind,
+                        text,
+                        id,
+                        name,
+                        input,
+                        tool_use_id,
+                        content,
+                        thinking,
+                        signature,
+                        data,
+                    ) {
+                        (
+                            Kind::Text,
+                            Some(text),
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                        ) => {
+                            if self.1 {
+                                blocks.parts.push(ObjectMessage::Text { text });
+                            }
+                            blocks.multiple_text |= blocks.text.is_some();
+                            blocks.text = Some(text);
+                        }
+                        (
+                            Kind::ToolUse,
+                            None,
+                            Some(id),
+                            Some(name),
+                            Some(input),
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                        ) if !id.is_empty() && !name.is_empty() => {
+                            blocks.multiple_calls |= blocks.call.is_some();
+                            blocks.call = Some(ToolCall {
+                                id,
+                                kind: ToolType::Function,
+                                function: FunctionCall {
+                                    name,
+                                    arguments: JsonArgument::Value(input),
+                                },
+                            });
+                        }
+                        (
+                            Kind::ToolResult,
+                            None,
+                            None,
+                            None,
+                            None,
+                            Some(id),
+                            content,
+                            None,
+                            None,
+                            None,
+                        ) if !id.is_empty() && blocks.text.is_none() && !blocks.has_images => {
+                            if blocks.result_count == self.0 {
+                                blocks.result =
+                                    Some((id, content.map_or(Content::Text(""), |value| value.0)));
+                            }
+                            blocks.result_count += 1;
+                        }
+                        (
+                            Kind::Thinking,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            Some(text),
+                            Some(signature),
+                            None,
+                        ) => {
+                            blocks.multiple_reasoning |= blocks.reasoning.is_some();
+                            blocks.reasoning = Some(ReasoningDetailContent::Text {
+                                text,
+                                signature: Some(signature),
+                            })
+                        }
+                        (
+                            Kind::RedactedThinking,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            None,
+                            Some(data),
+                        ) => {
+                            blocks.multiple_reasoning |= blocks.reasoning.is_some();
+                            blocks.reasoning = Some(ReasoningDetailContent::Encrypted { data })
+                        }
+                        _ => return Err(A::Error::custom("unsupported Anthropic content block")),
+                    }
                 }
+                Ok(blocks)
             }
-            Ok(blocks)
         }
-    }
-    Ok(
-        match JsonView::deserialize_text_or_array(de, ReadBlocks(result_index, collect_parts))? {
-            TextOrArray::Text(text) => Blocks {
-                text: Some(text),
-                ..Default::default()
+        Ok(
+            match JsonView::deserialize_text_or_array(de, ReadBlocks(result_index, collect_parts))?
+            {
+                TextOrArray::Text(text) => Blocks {
+                    text: Some(text),
+                    ..Default::default()
+                },
+                TextOrArray::Array(source, mut blocks) => {
+                    blocks.source = Some(source);
+                    blocks
+                }
             },
-            TextOrArray::Array(source, mut blocks) => {
-                blocks.source = Some(source);
-                blocks
-            }
-        },
-    )
+        )
+    }
 }
 
 impl MessageInput<'_> {
@@ -313,7 +337,7 @@ impl<'de> DeserializeSeed<'de> for TurnComponent {
                         self,
                         de: D,
                     ) -> Result<Self::Value, D::Error> {
-                        read_content(de, self.0, self.1)
+                        Blocks::read_content(de, self.0, self.1)
                     }
                 }
                 let mut role = None;
@@ -344,12 +368,12 @@ impl<'de> DeserializeSeed<'de> for TurnComponent {
 impl<'a> MessageInput<'a> {
     pub(in crate::llm::text::protocol::anthropic::request) fn into_message(
         self,
-        scratch: &'a mut HistoryScratch,
     ) -> Result<Message<&'a str>, &'static str> {
         let value = self;
         let Blocks {
             text,
             multiple_text,
+            cached_text,
             parts,
             has_images,
             result_count,
@@ -361,6 +385,26 @@ impl<'a> MessageInput<'a> {
             source,
             ..
         } = value.content;
+        if cached_text
+            && (has_images
+                || (matches!(value.role, MessageRole::Assistant)
+                    && (call.is_some() || reasoning.is_some())))
+        {
+            return Err("unsupported cache breakpoint in mixed turn");
+        }
+        if cached_text && matches!(value.role, MessageRole::Assistant) {
+            return Ok(Message {
+                role: Role::Assistant,
+                content: Some(Content::TextBlocksView(
+                    source.ok_or("missing Anthropic content array")?,
+                )),
+                tool_calls: None,
+                tool_call_id: None,
+                reasoning: None,
+                reasoning_content: None,
+                reasoning_details: None,
+            });
+        }
         if has_images
             && (!matches!(value.role, MessageRole::User) || call.is_some() || reasoning.is_some())
         {
@@ -382,7 +426,7 @@ impl<'a> MessageInput<'a> {
         }
         if matches!(value.role, MessageRole::User)
             && text.is_some()
-            && (multiple_text || result_count != 0)
+            && (multiple_text || cached_text || result_count != 0)
             && result.is_none()
             && call.is_none()
             && reasoning.is_none()
@@ -391,7 +435,7 @@ impl<'a> MessageInput<'a> {
             let blocks = if result_count == 0 {
                 source
             } else {
-                scratch.user_text(source)?
+                source.projected(ArrayProjection::Text)
             };
             return Ok(Message {
                 role: Role::User,
@@ -417,19 +461,14 @@ impl<'a> MessageInput<'a> {
             }
             _ => return Err("unsupported Anthropic message content"),
         };
-        if multiple_calls || multiple_reasoning {
-            scratch.normalize(
-                source.ok_or("missing Anthropic content array")?,
-                multiple_calls,
-                multiple_reasoning,
-            )?;
-        }
         Ok(Message {
             role,
             content: text,
             tool_calls: if multiple_calls {
                 Some(Collection::View(
-                    scratch.calls().ok_or("missing normalized tool calls")?,
+                    source
+                        .ok_or("missing Anthropic content array")?
+                        .projected(ArrayProjection::ToolUse),
                 ))
             } else {
                 call.map(Collection::Single)
@@ -439,9 +478,9 @@ impl<'a> MessageInput<'a> {
             reasoning_content: None,
             reasoning_details: if multiple_reasoning {
                 Some(Collection::View(
-                    scratch
-                        .reasoning()
-                        .ok_or("missing normalized thinking blocks")?,
+                    source
+                        .ok_or("missing Anthropic content array")?
+                        .projected(ArrayProjection::Thinking),
                 ))
             } else {
                 reasoning.map(|content| {
@@ -539,21 +578,23 @@ impl<T: AsRef<str>> Serialize for ContentOutput<'_, T> {
             } => {
                 let mut seq = serializer.serialize_seq(None)?;
                 if let Some(view) = reasoning_view {
-                    write_reasoning(&mut seq, *view)?;
+                    Native::write_reasoning(&mut seq, *view)?;
                 }
                 for detail in *reasoning {
                     seq.serialize_element(
-                        &reasoning_block(detail).map_err(serde::ser::Error::custom)?,
+                        &BlockOutput::reasoning_block(detail).map_err(serde::ser::Error::custom)?,
                     )?;
                 }
                 if let Some(text) = text {
                     seq.serialize_element(&BlockOutput::<T>::Text { text })?;
                 }
                 if let Some(view) = call_view {
-                    write_calls(&mut seq, *view)?;
+                    Native::write_calls(&mut seq, *view)?;
                 }
                 for call in *calls {
-                    seq.serialize_element(&tool_block(call).map_err(serde::ser::Error::custom)?)?;
+                    seq.serialize_element(
+                        &BlockOutput::tool_block(call).map_err(serde::ser::Error::custom)?,
+                    )?;
                 }
                 seq.end()
             }
@@ -568,62 +609,64 @@ pub(in crate::llm::text::protocol::anthropic::request) struct MessageOutput<'a, 
     content: ContentOutput<'a, S>,
 }
 
-fn blocks<T, S: AsRef<str>>(
-    value: Option<&Collection<T, S>>,
-) -> Result<(&[T], Option<JsonView<&str>>), &'static str> {
-    match value {
-        None => Ok((&[], None)),
-        Some(Collection::Single(value)) => Ok((std::slice::from_ref(value), None)),
-        Some(Collection::Owned(values)) => Ok((values, None)),
-        Some(Collection::View(view)) => Ok((&[], Some(view.borrowed()))),
-    }
-}
-
-fn reasoning_block<S: AsRef<str>>(
-    detail: &ReasoningDetail<S>,
-) -> Result<BlockOutput<'_, S>, &'static str> {
-    if detail.id.is_some()
-        || detail.index.is_some()
-        || detail
-            .format
-            .as_ref()
-            .is_some_and(|format| format.as_ref() != "anthropic-claude-v1")
-    {
-        return Err("unsupported thinking metadata");
-    }
-    match &detail.content {
-        ReasoningDetailContent::Text {
-            text,
-            signature: Some(signature),
-        } => Ok(BlockOutput::Thinking {
-            thinking: text.as_ref(),
-            signature: signature.as_ref(),
-        }),
-        ReasoningDetailContent::Encrypted { data } => Ok(BlockOutput::RedactedThinking {
-            data: data.as_ref(),
-        }),
-        _ => Err("unsupported thinking block"),
-    }
-}
-
-fn tool_block<S: AsRef<str>>(call: &ToolCall<S>) -> Result<BlockOutput<'_, S>, &'static str> {
-    let input = match &call.function.arguments {
-        JsonArgument::Value(input) => input.borrowed(),
-        JsonArgument::Text(input) => {
-            JsonView::try_from(input.as_ref()).map_err(|_| "invalid tool input")?
+impl BlockOutput<'_, ()> {
+    fn blocks<T, S: AsRef<str>>(
+        value: Option<&Collection<T, S>>,
+    ) -> Result<(&[T], Option<JsonView<&str>>), &'static str> {
+        match value {
+            None => Ok((&[], None)),
+            Some(Collection::Single(value)) => Ok((std::slice::from_ref(value), None)),
+            Some(Collection::Owned(values)) => Ok((values, None)),
+            Some(Collection::View(view)) => Ok((&[], Some(view.borrowed()))),
         }
-    };
-    if input.members().is_none()
-        || call.id.as_ref().is_empty()
-        || call.function.name.as_ref().is_empty()
-    {
-        return Err("invalid tool use");
     }
-    Ok(BlockOutput::ToolUse {
-        id: call.id.as_ref(),
-        name: call.function.name.as_ref(),
-        input,
-    })
+
+    fn reasoning_block<S: AsRef<str>>(
+        detail: &ReasoningDetail<S>,
+    ) -> Result<BlockOutput<'_, S>, &'static str> {
+        if detail.id.is_some()
+            || detail.index.is_some()
+            || detail
+                .format
+                .as_ref()
+                .is_some_and(|format| format.as_ref() != "anthropic-claude-v1")
+        {
+            return Err("unsupported thinking metadata");
+        }
+        match &detail.content {
+            ReasoningDetailContent::Text {
+                text,
+                signature: Some(signature),
+            } => Ok(BlockOutput::Thinking {
+                thinking: text.as_ref(),
+                signature: signature.as_ref(),
+            }),
+            ReasoningDetailContent::Encrypted { data } => Ok(BlockOutput::RedactedThinking {
+                data: data.as_ref(),
+            }),
+            _ => Err("unsupported thinking block"),
+        }
+    }
+
+    fn tool_block<S: AsRef<str>>(call: &ToolCall<S>) -> Result<BlockOutput<'_, S>, &'static str> {
+        let input = match &call.function.arguments {
+            JsonArgument::Value(input) => input.borrowed(),
+            JsonArgument::Text(input) => {
+                JsonView::try_from(input.as_ref()).map_err(|_| "invalid tool input")?
+            }
+        };
+        if input.members().is_none()
+            || call.id.as_ref().is_empty()
+            || call.function.name.as_ref().is_empty()
+        {
+            return Err("invalid tool use");
+        }
+        Ok(BlockOutput::ToolUse {
+            id: call.id.as_ref(),
+            name: call.function.name.as_ref(),
+            input,
+        })
+    }
 }
 
 impl<'a, S: AsRef<str>> BlockOutput<'a, S> {
@@ -688,6 +731,17 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for MessageOutput<'a, S> {
                 content,
             });
         }
+        if value.role == Role::Assistant
+            && value.tool_calls.is_none()
+            && value.tool_call_id.is_none()
+            && value.reasoning_details.is_none()
+            && let Some(content @ Content::TextBlocksView(_)) = &value.content
+        {
+            return Ok(Self {
+                role: "assistant",
+                content: ContentOutput::TextBlocks(ResultOutput::try_from(content)?),
+            });
+        }
         let text = match &value.content {
             Some(Content::Text(text)) => Some(text.as_ref()),
             None => None,
@@ -698,8 +752,9 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for MessageOutput<'a, S> {
         }
         let (role, content) = match value.role {
             Role::Assistant if value.tool_calls.is_some() || value.reasoning_details.is_some() => {
-                let (calls, call_view) = blocks(value.tool_calls.as_ref())?;
-                let (reasoning, reasoning_view) = blocks(value.reasoning_details.as_ref())?;
+                let (calls, call_view) = BlockOutput::blocks(value.tool_calls.as_ref())?;
+                let (reasoning, reasoning_view) =
+                    BlockOutput::blocks(value.reasoning_details.as_ref())?;
                 (
                     "assistant",
                     ContentOutput::Assistant {

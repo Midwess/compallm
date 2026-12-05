@@ -4,12 +4,14 @@ use crate::llm::text::component::{
 };
 use serde::{Deserialize, Serialize};
 
-pub(super) fn gemini_finish(reason: &str) -> &'static str {
-    match reason {
-        "stop" => "STOP",
-        "length" => "MAX_TOKENS",
-        "content_filter" => "SAFETY",
-        _ => "OTHER",
+impl Candidate<'_, OutputParts<'_>> {
+    pub(super) fn gemini_finish(reason: &str) -> &'static str {
+        match reason {
+            "stop" => "STOP",
+            "length" => "MAX_TOKENS",
+            "content_filter" => "SAFETY",
+            _ => "OTHER",
+        }
     }
 }
 
@@ -18,7 +20,7 @@ pub(super) fn gemini_finish(reason: &str) -> &'static str {
     rename_all = "camelCase",
     bound(deserialize = "P: Deserialize<'de>, 'de: 'a")
 )]
-pub(super) struct Candidate<'a, P = Parts<'a>> {
+pub(super) struct Candidate<'a, P = Parts<'a, true>> {
     #[serde(default)]
     pub(super) index: u32,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -51,11 +53,12 @@ pub(super) struct ModelContent<P> {
 impl<'a> TryFrom<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a str> {
     type Error = &'static str;
 
-    fn try_from(value: Candidate<'a>) -> Result<Self, Self::Error> {
-        let single_text_part = value
+    fn try_from(mut value: Candidate<'a>) -> Result<Self, Self::Error> {
+        let text_part_indices = value
             .content
-            .as_ref()
-            .is_some_and(|content| content.parts.is_single_text_part());
+            .as_mut()
+            .map(|content| content.parts.take_content_indices())
+            .unwrap_or_default();
         let message = (
             Role::Assistant,
             value
@@ -80,11 +83,12 @@ impl<'a> TryFrom<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a
                 id: None,
                 incomplete: false,
                 refusal: None,
+                audio: None,
                 annotations: None,
                 gemini_grounding: GeminiGrounding {
                     grounding_metadata: value.grounding_metadata,
                     citation_metadata: value.citation_metadata,
-                    single_text_part,
+                    text_part_indices,
                 },
                 message,
             },
@@ -115,18 +119,7 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<ResponseMessage<S>, S>>
             OutputParts::try_from(message)
                 .map_err(|()| Self::Error::Unsupported("Gemini candidate parts"))?,
         )?;
-        candidate.grounding_metadata = value
-            .output
-            .gemini_grounding
-            .grounding_metadata
-            .as_ref()
-            .map(crate::json::JsonView::borrowed);
-        candidate.citation_metadata = value
-            .output
-            .gemini_grounding
-            .citation_metadata
-            .as_ref()
-            .map(crate::json::JsonView::borrowed);
+        candidate.set_grounding(&value.output.gemini_grounding);
         Ok(candidate)
     }
 }
@@ -174,11 +167,27 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<TextDelta<S>, S>>
             descriptors,
         )
         .map_err(|()| unsupported())?;
-        Self::from_parts(value, parts)
+        let mut candidate = Self::from_parts(value, parts)?;
+        candidate.set_grounding(&delta.gemini_grounding);
+        Ok(candidate)
     }
 }
 
 impl<'a> Candidate<'a, OutputParts<'a>> {
+    fn set_grounding<S: AsRef<str>>(&mut self, grounding: &'a GeminiGrounding<S>) {
+        if let Some(content) = &mut self.content {
+            content.parts.set_text_indices(&grounding.text_part_indices);
+        }
+        self.grounding_metadata = grounding
+            .grounding_metadata
+            .as_ref()
+            .map(crate::json::JsonView::borrowed);
+        self.citation_metadata = grounding
+            .citation_metadata
+            .as_ref()
+            .map(crate::json::JsonView::borrowed);
+    }
+
     fn from_parts<S: AsRef<str>, T>(
         value: &'a ResponseChoice<T, S>,
         parts: OutputParts<'a>,
@@ -195,7 +204,7 @@ impl<'a> Candidate<'a, OutputParts<'a>> {
                 value
                     .finish_reason
                     .as_ref()
-                    .map(|reason| gemini_finish(reason.as_ref()))
+                    .map(|reason| Candidate::gemini_finish(reason.as_ref()))
             });
         Ok(Self {
             index: value.index,

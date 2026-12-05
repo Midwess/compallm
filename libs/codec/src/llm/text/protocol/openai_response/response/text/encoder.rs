@@ -72,6 +72,7 @@ impl OpenAIResponseTextEncoder {
                 }
                 TextResponseComponent::TextBlock(_)
                 | TextResponseComponent::AnnotatedTextBlock { .. }
+                | TextResponseComponent::HostedToolBlock(_)
                 | TextResponseComponent::ToolCall(_)
                 | TextResponseComponent::ReasoningBlock(_)
                 | TextResponseComponent::CompletionStatus { .. }
@@ -148,6 +149,7 @@ impl OpenAIResponseTextEncoder {
         let complete = match component {
             TextResponseComponent::TextBlock(_)
             | TextResponseComponent::AnnotatedTextBlock { .. }
+            | TextResponseComponent::HostedToolBlock(_)
             | TextResponseComponent::ToolCall(_)
             | TextResponseComponent::ReasoningBlock(_)
             | TextResponseComponent::CompletionStatus { .. }

@@ -17,6 +17,8 @@ pub enum TextResponseComponent<S = String> {
         format: CitationFormat,
     },
     ToolCall(ToolCall<S>),
+    /// A provider-executed tool call or result, never a client function call.
+    HostedToolBlock(JsonView<S>),
     ReasoningBlock(ReasoningDetail<S>),
     StopReason {
         normalized: Option<S>,
@@ -45,6 +47,7 @@ pub struct ResponseMessage<S = String> {
     pub incomplete: bool,
     pub message: Message<S>,
     pub refusal: Option<S>,
+    pub audio: Option<JsonView<S>>,
     pub annotations: Option<JsonView<S>>,
     pub gemini_grounding: GeminiGrounding<S>,
 }
@@ -53,7 +56,7 @@ pub struct ResponseMessage<S = String> {
 pub struct GeminiGrounding<S = String> {
     pub grounding_metadata: Option<JsonView<S>>,
     pub citation_metadata: Option<JsonView<S>>,
-    pub single_text_part: bool,
+    pub text_part_indices: Vec<usize>,
 }
 
 impl<S> Default for GeminiGrounding<S> {
@@ -61,7 +64,22 @@ impl<S> Default for GeminiGrounding<S> {
         Self {
             grounding_metadata: None,
             citation_metadata: None,
-            single_text_part: false,
+            text_part_indices: Vec::new(),
+        }
+    }
+}
+
+impl<S> GeminiGrounding<S> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> GeminiGrounding<T> {
+        GeminiGrounding {
+            grounding_metadata: self
+                .grounding_metadata
+                .map(|view| view.map_text(&mut convert)),
+            citation_metadata: self.citation_metadata.map(|view| view.map_text(convert)),
+            text_part_indices: self.text_part_indices,
         }
     }
 }
@@ -71,25 +89,14 @@ impl<S> TextResponseComponent<S> {
         match self {
             Self::Metadata(value) => TextResponseComponent::Metadata(value.map_text(convert)),
             Self::Choice(value) => TextResponseComponent::Choice(value.map_output(
-                |value, convert| {
-                    ResponseMessage {
-                        id: value.id.map(&mut *convert),
-                        incomplete: value.incomplete,
-                        message: value.message.map_text(&mut *convert),
-                        refusal: value.refusal.map(&mut *convert),
-                        annotations: value.annotations.map(|view| view.map_text(&mut *convert)),
-                        gemini_grounding: GeminiGrounding {
-                            grounding_metadata: value
-                                .gemini_grounding
-                                .grounding_metadata
-                                .map(|view| view.map_text(&mut *convert)),
-                            citation_metadata: value
-                                .gemini_grounding
-                                .citation_metadata
-                                .map(|view| view.map_text(convert)),
-                            single_text_part: value.gemini_grounding.single_text_part,
-                        },
-                    }
+                |value, convert| ResponseMessage {
+                    id: value.id.map(&mut *convert),
+                    incomplete: value.incomplete,
+                    message: value.message.map_text(&mut *convert),
+                    refusal: value.refusal.map(&mut *convert),
+                    audio: value.audio.map(|view| view.map_text(&mut *convert)),
+                    annotations: value.annotations.map(|view| view.map_text(&mut *convert)),
+                    gemini_grounding: value.gemini_grounding.map_text(convert),
                 },
                 &mut convert,
             )),
@@ -104,6 +111,9 @@ impl<S> TextResponseComponent<S> {
                 citations: citations.map_text(convert),
                 format,
             },
+            Self::HostedToolBlock(value) => {
+                TextResponseComponent::HostedToolBlock(value.map_text(convert))
+            }
             Self::ToolCall(value) => TextResponseComponent::ToolCall(value.map_text(convert)),
             Self::ReasoningBlock(value) => {
                 TextResponseComponent::ReasoningBlock(value.map_text(convert))

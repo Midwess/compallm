@@ -4,16 +4,15 @@ use crate::decoder::DecoderStatus;
 use crate::json::{
     JsonArrayView, JsonContainer, JsonDecodeError, JsonDecoder, JsonObjectView, JsonToken, JsonView,
 };
-use crate::llm::text::response::{skip_nested, text::decoder::RetainedText};
+use crate::llm::text::response::text::decoder::RetainedText;
 use compallm_serde_rules::borrowed::Text;
 use std::ops::Range;
 
 #[derive(Clone, Copy)]
 enum Field {
     Usage,
-    Citations,
     Citation,
-    Input,
+    Block,
     Content,
 }
 
@@ -39,7 +38,6 @@ struct Fields {
 #[derive(Clone, Copy)]
 enum Section {
     Message,
-    Block,
     Delta,
     Error,
 }
@@ -49,6 +47,7 @@ struct StoredEvent {
     root: Fields,
     message: Option<Fields>,
     block: Option<Fields>,
+    block_source: Option<JsonView<Range<usize>>>,
     delta: Option<Fields>,
     error: Option<Fields>,
     index: Option<u32>,
@@ -63,7 +62,6 @@ impl StoredEvent {
     fn fields(&mut self) -> &mut Fields {
         match self.section {
             Some(Section::Message) => self.message.as_mut().unwrap(),
-            Some(Section::Block) => self.block.as_mut().unwrap(),
             Some(Section::Delta) => self.delta.as_mut().unwrap(),
             Some(Section::Error) => self.error.as_mut().unwrap(),
             None => &mut self.root,
@@ -73,7 +71,6 @@ impl StoredEvent {
     fn start(&mut self, section: Section) -> Result<(), JsonDecodeError> {
         let fields = match section {
             Section::Message => &mut self.message,
-            Section::Block => &mut self.block,
             Section::Delta => &mut self.delta,
             Section::Error => &mut self.error,
         };
@@ -136,6 +133,34 @@ impl StreamedEvent {
                     DecoderStatus::Finished => return Err(JsonDecodeError::IncompleteToken),
                     DecoderStatus::Component(()) => {}
                 }
+                if matches!(pending, Field::Block) {
+                    let JsonObjectView(raw) = self.json.deserialize_current(source)?;
+                    let block: Block<'_> = self.json.deserialize_current(source)?;
+                    let mut retain =
+                        |text: Option<Text<'_>>| text.map(|Text(value)| self.text.push(value));
+                    let mut fields = Fields {
+                        id: retain(block.id),
+                        name: retain(block.name),
+                        text: retain(block.text),
+                        thinking: retain(block.thinking),
+                        signature: retain(block.signature),
+                        data: retain(block.data),
+                        ..Fields::default()
+                    };
+                    fields.kind = Some(self.text.push(block.kind));
+                    fields.citations = block
+                        .citations
+                        .map(|v| v.0.retain_validated(|s| self.text.push(s)));
+                    fields.object = block
+                        .input
+                        .map(|v| v.0.retain_validated(|s| self.text.push(s)));
+                    event.block = Some(fields);
+                    if super::super::wire::StopReason::is_hosted_tool_kind(block.kind) {
+                        event.block_source = Some(raw.retain_validated(|s| self.text.push(s)));
+                    }
+                    event.pending = None;
+                    continue;
+                }
                 let fields = event.fields();
                 match pending {
                     Field::Usage => fields.usage = Some(self.json.deserialize_current(source)?),
@@ -143,11 +168,8 @@ impl StreamedEvent {
                         self.json.deserialize_current::<[(); 0]>(source)?;
                         fields.content = true;
                     }
-                    Field::Citations => {
-                        let JsonArrayView(view) = self.json.deserialize_current(source)?;
-                        fields.citations = Some(view.retain_validated(|v| self.text.push(v)));
-                    }
-                    Field::Citation | Field::Input => {
+                    Field::Block => unreachable!(),
+                    Field::Citation => {
                         let JsonObjectView(view) = self.json.deserialize_current(source)?;
                         fields.object = Some(view.retain_validated(|v| self.text.push(v)));
                     }
@@ -162,7 +184,7 @@ impl StreamedEvent {
                 DecoderStatus::Component(()) => {}
             }
             let token = self.json.current(source)?;
-            if skip_nested(&mut event.skip, &token) {
+            if crate::json::JsonToken::skip_nested(&mut event.skip, &token) {
                 continue;
             }
             match token {
@@ -182,7 +204,6 @@ impl StreamedEvent {
             use Section as S;
             match (event.section, &token) {
                 (None, T::ObjectStart(Some("message"))) => event.start(S::Message)?,
-                (None, T::ObjectStart(Some("content_block"))) => event.start(S::Block)?,
                 (None, T::ObjectStart(Some("delta"))) => event.start(S::Delta)?,
                 (None, T::ObjectStart(Some("error"))) => event.start(S::Error)?,
                 (None, T::ValueNumber(Some("index"), value)) if event.index.is_none() => {
@@ -199,20 +220,18 @@ impl StreamedEvent {
                             Some(Field::Usage)
                         }
                         (Some(S::Message), T::ArrayStart(Some("content"))) => Some(Field::Content),
-                        (Some(S::Block), T::ArrayStart(Some("citations"))) => {
-                            Some(Field::Citations)
-                        }
-                        (Some(S::Block), T::ObjectStart(Some("input"))) => Some(Field::Input),
+                        (None, T::ObjectStart(Some("content_block"))) => Some(Field::Block),
                         (Some(S::Delta), T::ObjectStart(Some("citation"))) => Some(Field::Citation),
                         _ => None,
                     };
                     if let Some(field) = field {
+                        let has_block = event.block.is_some();
                         let fields = event.fields();
                         let duplicate = match field {
                             Field::Usage => fields.usage.is_some(),
                             Field::Content => fields.content,
-                            Field::Citations => fields.citations.is_some(),
-                            Field::Citation | Field::Input => fields.object.is_some(),
+                            Field::Block => has_block,
+                            Field::Citation => fields.object.is_some(),
                         };
                         if duplicate {
                             return Err(JsonDecodeError::InvalidToken);
@@ -224,17 +243,14 @@ impl StreamedEvent {
                     let fields = event.fields();
                     let slot = match (section, token.key()) {
                         (_, Some("type")) => Some(&mut fields.kind),
-                        (Some(S::Message | S::Block), Some("id")) => Some(&mut fields.id),
+                        (Some(S::Message), Some("id")) => Some(&mut fields.id),
                         (Some(S::Message), Some("model")) => Some(&mut fields.model),
                         (Some(S::Message), Some("role")) => Some(&mut fields.role),
-                        (Some(S::Block | S::Delta), Some("text"))
-                        | (Some(S::Error), Some("message")) => Some(&mut fields.text),
-                        (Some(S::Block), Some("name")) => Some(&mut fields.name),
-                        (Some(S::Block | S::Delta), Some("thinking")) => Some(&mut fields.thinking),
-                        (Some(S::Block | S::Delta), Some("signature")) => {
-                            Some(&mut fields.signature)
+                        (Some(S::Delta), Some("text")) | (Some(S::Error), Some("message")) => {
+                            Some(&mut fields.text)
                         }
-                        (Some(S::Block), Some("data")) => Some(&mut fields.data),
+                        (Some(S::Delta), Some("thinking")) => Some(&mut fields.thinking),
+                        (Some(S::Delta), Some("signature")) => Some(&mut fields.signature),
                         (Some(S::Delta), Some("partial_json")) => Some(&mut fields.partial_json),
                         (Some(S::Delta), Some("stop_reason")) => Some(&mut fields.stop_reason),
                         _ => None,
@@ -261,7 +277,6 @@ impl StreamedEvent {
                                         | "error"
                                 )
                             ) | (Some(S::Message), Some("usage" | "content"))
-                                | (Some(S::Block), Some("citations" | "input"))
                                 | (Some(S::Delta), Some("citation"))
                         );
                         if known && !matches!(token, T::ValueNull(_)) {
@@ -281,7 +296,14 @@ impl StreamedEvent {
         source: Option<&'a [u8]>,
     ) -> Result<Event<'a>, JsonDecodeError> {
         if let Some(source) = source {
-            return self.json.deserialize_current(source);
+            let mut event: Event<'_> = self.json.deserialize_current(source)?;
+            if event.content_block.as_ref().is_some_and(|block| {
+                super::super::wire::StopReason::is_hosted_tool_kind(block.kind)
+            }) {
+                let JsonObjectView(raw) = self.json.deserialize_current(source)?;
+                event.block_source = raw.member("content_block");
+            }
+            return Ok(event);
         }
         let e = &self.event;
         let string = |range: &Option<Range<usize>>| range.clone().map(|r| &self.text[r]);
@@ -294,6 +316,7 @@ impl StreamedEvent {
         Ok(Event {
             kind: required(&e.root.kind)?,
             index: e.index,
+            block_source: view(&e.block_source),
             usage: e.root.usage,
             message: e
                 .message

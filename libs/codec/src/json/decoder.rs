@@ -382,9 +382,7 @@ impl JsonReader {
         self.failed = false;
         self.key_input = None;
     }
-}
 
-impl JsonReader {
     fn prepare(
         &mut self,
         input: &mut &[u8],

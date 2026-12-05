@@ -115,6 +115,7 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
                 reasoning_details,
             },
             refusal: parts.refusal,
+            audio: None,
             annotations: None,
             gemini_grounding: Default::default(),
         })

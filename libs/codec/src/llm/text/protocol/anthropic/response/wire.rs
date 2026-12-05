@@ -156,4 +156,8 @@ impl StopReason {
             _ => None,
         }
     }
+
+    pub(super) fn is_hosted_tool_kind(kind: &str) -> bool {
+        kind == "server_tool_use" || (kind != "tool_result" && kind.ends_with("_tool_result"))
+    }
 }

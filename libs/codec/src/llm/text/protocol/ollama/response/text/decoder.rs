@@ -1,4 +1,4 @@
-use super::super::wire::{Assistant, AssistantRole, Calls, Document, normalize_reason};
+use super::super::wire::{Assistant, AssistantRole, Calls, Document};
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonDecoder};
 use crate::llm::text::component::{
@@ -123,7 +123,7 @@ impl Decoder for OllamaTextResponseDecoder {
                 self.phase = Phase::Choice(consumed);
                 C::FinishReason {
                     scope: ResponseScope::Choice(0),
-                    normalized: Some(normalize_reason(reason)),
+                    normalized: Some(Document::normalize_reason(reason)),
                     native: Some(reason),
                 }
             }
@@ -151,6 +151,7 @@ impl Decoder for OllamaTextResponseDecoder {
                         id: None,
                         incomplete: false,
                         refusal: None,
+                        audio: None,
                         annotations: None,
                         gemini_grounding: Default::default(),
                         message: Message {
@@ -158,13 +159,13 @@ impl Decoder for OllamaTextResponseDecoder {
                             content: Some(Content::Text(content.0)),
                             tool_calls: match tool_calls {
                                 Calls::Empty => None,
-                                Calls::Single(call) => {
-                                    Some(Collection::Single(project_call(call)?))
-                                }
+                                Calls::Single(call) => Some(Collection::Single(
+                                    OllamaTextResponseDecoder::project_call(call)?,
+                                )),
                                 Calls::Multiple(calls) => Some(Collection::Owned(
                                     calls
                                         .into_iter()
-                                        .map(project_call)
+                                        .map(Self::project_call)
                                         .collect::<Result<_, _>>()?,
                                 )),
                             },
@@ -229,20 +230,22 @@ impl Decoder for OllamaTextResponseDecoder {
     }
 }
 
-fn project_call(
-    call: super::super::wire::Call<'_>,
-) -> Result<ToolCall<&str>, OllamaTextResponseDecodeError> {
-    if call.function.arguments.members().is_none() {
-        return Err(OllamaTextResponseDecodeError::Invalid(
-            "expected tool argument object",
-        ));
+impl OllamaTextResponseDecoder {
+    fn project_call(
+        call: super::super::wire::Call<'_>,
+    ) -> Result<ToolCall<&str>, OllamaTextResponseDecodeError> {
+        if call.function.arguments.members().is_none() {
+            return Err(OllamaTextResponseDecodeError::Invalid(
+                "expected tool argument object",
+            ));
+        }
+        Ok(ToolCall {
+            id: call.id.map_or("", |id| id.0),
+            kind: ToolType::Function,
+            function: FunctionCall {
+                name: call.function.name,
+                arguments: crate::json::JsonArgument::Value(call.function.arguments),
+            },
+        })
     }
-    Ok(ToolCall {
-        id: call.id.map_or("", |id| id.0),
-        kind: ToolType::Function,
-        function: FunctionCall {
-            name: call.function.name,
-            arguments: crate::json::JsonArgument::Value(call.function.arguments),
-        },
-    })
 }

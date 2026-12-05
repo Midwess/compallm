@@ -1,6 +1,5 @@
 use crate::decoder::DecoderStatus;
 use crate::json::{JsonContainer, JsonDecodeError, JsonDecoder, JsonToken, JsonView};
-use crate::llm::text::response::skip_nested;
 use serde::Deserialize;
 use std::ops::{Index, Range};
 
@@ -68,7 +67,7 @@ impl<F: Copy> TextResponseReader<F> {
                 DecoderStatus::Component(()) => {}
             }
             let token = self.json.current(source)?;
-            if skip_nested(&mut self.skip_depth, &token) {
+            if crate::json::JsonToken::skip_nested(&mut self.skip_depth, &token) {
                 continue;
             }
             match token {

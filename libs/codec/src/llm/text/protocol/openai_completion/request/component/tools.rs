@@ -106,6 +106,11 @@ pub(in crate::llm::text::protocol::openai_completion::request) struct ToolsOutpu
 impl<T: Serialize + AsRef<str>> Serialize for ToolsOutput<'_, T> {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeSeq;
+        if let Collection::View(view) = self.0
+            && view.projection() == crate::json::ArrayProjection::AnthropicTools
+        {
+            return view.serialize(serializer);
+        }
         let mut seq = serializer.serialize_seq(None)?;
         match self.0 {
             Collection::Single(value) => seq.serialize_element(

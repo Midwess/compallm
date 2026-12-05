@@ -30,5 +30,3 @@ pub(in crate::llm::text::protocol::copenai) use message::{
     ReasoningInput, ReasoningWire as ReasoningDetailWire, ToolCallInput,
 };
 pub(in crate::llm::text::protocol) use tools::ChatTools;
-
-pub(in crate::llm::text::protocol) use message::serialize_chat_request_message;

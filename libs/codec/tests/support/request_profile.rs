@@ -93,12 +93,6 @@ pub fn profile_round_trip<D, E>(
     let mut cursor = 0;
     let mut seen = 0;
     let mut decoder = decoder;
-    #[cfg(feature = "copy-profile")]
-    {
-        codec::json::copy_profile::take_copied_input_bytes();
-        codec::json::copy_profile::take_normalized_input_bytes();
-        codec::json::copy_profile::take_staged_output_bytes();
-    }
     let measurement = AllocationMeasurement::start();
     'reads: loop {
         let size = source.len().min(input_buffer.len());
@@ -137,32 +131,8 @@ pub fn profile_round_trip<D, E>(
     encoder.finish().unwrap();
     let count = measurement.snapshot();
     drop(measurement);
-    #[cfg(feature = "copy-profile")]
-    {
-        let copied = codec::json::copy_profile::take_copied_input_bytes();
-        let normalized = codec::json::copy_profile::take_normalized_input_bytes();
-        let staged = codec::json::copy_profile::take_staged_output_bytes();
-        assert_eq!(
-            copied, 0,
-            "contiguous {protocol} request copied into capture scratch"
-        );
-        println!(
-            "{protocol} encoder overflow: {staged}/{} bytes staged",
-            cursor + written
-        );
-        assert_eq!(staged, 0);
-        println!(
-            "{protocol} request (16 KiB): {copied} capture bytes + {normalized} normalized input bytes / {} ({:.2}%); {} allocations, {} reallocations, {} bytes requested",
-            body.len(),
-            100.0 * (copied + normalized) as f64 / body.len() as f64,
-            count.allocations,
-            count.reallocations,
-            count.requested_bytes,
-        );
-    }
-    #[cfg(not(feature = "copy-profile"))]
     println!(
-        "{protocol} request (16 KiB): {} allocations, {} reallocations, {} bytes requested; enable copy-profile for copy ratio",
+        "{protocol} request (16 KiB): {} allocations, {} reallocations, {} bytes requested",
         count.allocations, count.reallocations, count.requested_bytes,
     );
     assert_eq!(seen, components);

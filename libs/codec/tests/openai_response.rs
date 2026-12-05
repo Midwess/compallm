@@ -11,6 +11,8 @@ fn request_round_trip() {
     let body = br#"{
   "model": "gpt-4o",
   "previous_response_id": "resp_123",
+  "store": false,
+  "include": ["reasoning.encrypted_content"],
   "instructions": "You are a helpful assistant.",
   "input": [
     {
@@ -83,7 +85,7 @@ fn request_round_trip() {
         body,
         OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
         OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
-        15,
+        17,
     );
     request_profile::assert_fragmented_matches(body, || {
         OpenAIResponseRequestDecoder::new(JsonDecoder::new())
@@ -92,6 +94,55 @@ fn request_round_trip() {
 
 #[path = "support/response.rs"]
 mod response;
+
+#[test]
+fn conversation_accepts_an_object_and_encodes_its_id() {
+    let body = br#"{"model":"demo","conversation":{"id":"conv_123"},"include":[]}"#;
+    request_profile::round_trip_with_expected(
+        "Responses conversation",
+        body,
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
+        OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        3,
+        &serde_json::json!({"model":"demo","conversation":"conv_123","include":[]}),
+    );
+    request_profile::assert_fragmented_matches(body, || {
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new())
+    });
+}
+
+#[test]
+fn conversation_conflicts_with_previous_response_id() {
+    use codec::decoder::{Decoder, DecoderStatus};
+    use codec::encoder::{Encoder, EncoderStatus};
+    use codec::llm::text::component::TextRequestComponent as C;
+
+    for mut input in [
+        br#"{"model":"demo","input":"Hello","conversation":"conv_1","previous_response_id":"resp_1"}"#.as_slice(),
+        br#"{"model":"demo","input":"Hello","previous_response_id":"resp_1","conversation":{"id":"conv_1"}}"#.as_slice(),
+    ] {
+        let mut decoder = OpenAIResponseRequestDecoder::new(JsonDecoder::new());
+        loop {
+            match decoder.next(&mut input, true) {
+                Ok(DecoderStatus::Component(_)) => continue,
+                Err(codec::decoder::DecoderError::InvalidInput(_)) => break,
+                other => panic!("expected conflicting continuation IDs, got {other:?}"),
+            }
+        }
+    }
+
+    let mut encoder = OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default());
+    let mut output = [0; 128];
+    assert!(matches!(
+        encoder.next(Some(&mut C::ConversationId("conv_1")), &mut output),
+        Ok(EncoderStatus::ComponentFinished { .. })
+    ));
+    assert!(
+        encoder
+            .next(Some(&mut C::PreviousResponseId("resp_1")), &mut output)
+            .is_err()
+    );
+}
 
 #[test]
 fn summary_only_reasoning_request_round_trip() {
@@ -163,6 +214,23 @@ fn encrypted_response_reasoning_replays_with_default_configuration() {
         OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
         OpenAIResponseRequestEncoder::new(JsonEncoder::new(), Default::default()),
         3,
+    );
+    request_profile::round_trip_with_expected(
+        "Responses reasoning to compatible Chat",
+        &wire,
+        OpenAIResponseRequestDecoder::new(JsonDecoder::new()),
+        codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestEncoder::new(
+            JsonEncoder::new(),
+            Default::default(),
+        ),
+        3,
+        &serde_json::json!({"model":"demo","messages":[
+            {"role":"assistant","reasoning_details":[
+                {"type":"reasoning.summary","format":"openai-responses-v1","summary":"brief"},
+                {"type":"reasoning.encrypted","format":"openai-responses-v1","id":"rs_1","data":"opaque+/="}
+            ]},
+            {"role":"user","content":"Continue."}
+        ]}),
     );
 }
 
@@ -436,11 +504,6 @@ fn responses_sse_round_trips_annotations_refusal_reasoning_and_tool_calls() {
     for (read_size, write_size) in WINDOWS {
         let mut encoder = OpenAIResponseSseEncoder::new();
         let mut source = Vec::with_capacity(16 * 1024);
-        #[cfg(feature = "copy-profile")]
-        let measure = (write_size == 16 * 1024).then(|| {
-            codec::json::copy_profile::take_staged_output_bytes();
-            request_profile::AllocationMeasurement::start()
-        });
         for mut event in [
             E::Created(&metadata),
             E::ItemAdded {
@@ -557,32 +620,6 @@ fn responses_sse_round_trips_annotations_refusal_reasoning_and_tool_calls() {
         }
         write_component::<E<'_, String>>(&mut encoder, None, write_size, &mut source);
         <_ as Encoder<E<'_, String>>>::finish(encoder).unwrap();
-        #[cfg(feature = "copy-profile")]
-        if let Some(measure) = measure {
-            let count = measure.snapshot();
-            drop(measure);
-            let staged = codec::json::copy_profile::take_staged_output_bytes();
-            println!(
-                "OpenAI Responses SSE full encoder: {staged}/{} staged output bytes; {} allocations, {} reallocations",
-                source.len(),
-                count.allocations,
-                count.reallocations
-            );
-            let decoder = OpenAIResponseSseDecoder::new();
-            codec::json::copy_profile::take_copied_input_bytes();
-            let measure = request_profile::AllocationMeasurement::start();
-            decode(decoder, &source, read_size, |_| {}).unwrap();
-            let count = measure.snapshot();
-            drop(measure);
-            let copied = codec::json::copy_profile::take_copied_input_bytes();
-            println!(
-                "OpenAI Responses SSE full decoder: {copied}/{} capture bytes ({:.2}%); {} allocations, {} reallocations",
-                source.len(),
-                100.0 * copied as f64 / source.len() as f64,
-                count.allocations,
-                count.reallocations
-            );
-        }
         let events = events::<OpenAIResponseSseDecoder>(&source, read_size).unwrap();
         assert_eq!(events.last().unwrap().usage().unwrap().total_tokens, 5);
         assert!(matches!(events.last().unwrap(), Stream::Completed { .. }));

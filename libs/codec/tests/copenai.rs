@@ -145,7 +145,7 @@ mod response;
 
 use codec::llm::text::protocol::copenai::response::{sse::*, text::*};
 
-const COMPAT_JSON: &[u8] = br#"{"object":"chat.completion","id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"message":{"role":"assistant","content":"caf\u00e9\n","reasoning_details":[{"type":"reasoning.summary","summary":"brief"},{"type":"reasoning.text","text":"analysis","signature":"sig"},{"type":"reasoning.encrypted","data":"opaque"}],"reasoning":"brief","reasoning_content":"analysis"},"finish_reason":"stop","logprobs":{"content":[{"token":"hello","logprob":-0.5}]},"native_finish_reason":"end_turn"},{"index":1,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":1}"}}]},"finish_reason":"tool_calls"},{"index":2,"message":{"role":"assistant","content":null,"refusal":"Cannot answer."},"finish_reason":"content_filter"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens_details":{"reasoning_tokens":1},"is_byok":false,"cost":0.001,"cost_details":{"upstream_inference_cost":0.001}},"system_fingerprint":"fp_1","service_tier":"default"}"#;
+const COMPAT_JSON: &[u8] = br#"{"object":"chat.completion","id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"message":{"role":"assistant","content":"caf\u00e9\n","reasoning_details":[{"type":"reasoning.summary","summary":"brief"},{"type":"reasoning.text","text":"analysis","signature":"sig"},{"type":"reasoning.encrypted","data":"opaque"}],"reasoning":"brief","reasoning_content":"analysis"},"finish_reason":"stop","logprobs":{"content":[{"token":"hello","logprob":-0.5}]},"native_finish_reason":"end_turn"},{"index":1,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":1}"}}]},"finish_reason":"tool_calls"},{"index":2,"message":{"role":"assistant","content":null,"refusal":"Cannot answer."},"finish_reason":"content_filter"},{"index":3,"message":{"role":"assistant","content":null,"audio":{"id":"audio_1","data":"SGVsbG8=","transcript":"Hello","expires_at":123}},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":2,"total_tokens":5,"prompt_tokens_details":{"cached_tokens":1},"completion_tokens_details":{"reasoning_tokens":1},"is_byok":false,"cost":0.001,"cost_details":{"upstream_inference_cost":0.001}},"system_fingerprint":"fp_1","service_tier":"default"}"#;
 
 const CHAT_ERROR: &[u8] = br#"{"error":{"code":429,"message":"busy"}}"#;
 
@@ -157,6 +157,12 @@ fn json_response_round_trip() {
     >(COMPAT_JSON, CHAT_ERROR);
 }
 const COMPAT_SSE: &str = concat!(
+    r#"data: {"id":"gen_1","created":1,"model":"demo","choices":[{"index":0,"delta":{"audio":{"id":"audio_1","data":"SGVs","expires_at":123,"transcript":"Hel"}}}]}"#,
+    "\n\n",
+    r#"data: {"id":"gen_1","created":1,"model":"demo","choices":[{"index":0,"delta":{"audio":{"data":"bG8=","transcript":"lo"}}}]}"#,
+    "\n\n",
+    r#"data: {"id":"gen_1","created":1,"model":"demo","choices":[{"index":1,"delta":{"annotations":[{"type":"url_citation","url_citation":{"start_index":0,"end_index":5,"url":"https://example.com","title":"Source"}}]}}]}"#,
+    "\n\n",
     r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"lookup","arguments":"{\"q\":"}}],"reasoning_details":[{"type":"reasoning.summary","summary":"brief"},{"type":"reasoning.text","text":"analysis","signature":"sig"},{"type":"reasoning.encrypted","data":"opaque"}],"role":"assistant","content":"Checking. ","reasoning":"brief","reasoning_content":"analysis"}}]}"#,
     "\n\n",
     r#"data: {"id":"gen_1","created":1,"model":"demo","provider":"example","system_fingerprint":"fp_1","service_tier":"default","choices":[{"index":1,"delta":{"role":"assistant","refusal":"Cannot answer."},"finish_reason":"content_filter","native_finish_reason":"refusal","logprobs":{"refusal":[]}}]}"#,
@@ -177,4 +183,29 @@ fn sse_response_round_trip() {
         CHAT_SSE_ERROR,
         429,
     );
+    use codec::llm::text::component::Collection;
+
+    let events = response::events::<CompatibleOpenAISseResponseDecoder>(
+        format!("{COMPAT_SSE}{CHAT_STOP}").as_bytes(),
+        1,
+    )
+    .unwrap();
+    let Some(Collection::Single(first)) = events[0].choices() else {
+        panic!("expected an audio-only choice");
+    };
+    assert!(first.output.content.is_none());
+    let audio: serde_json::Value =
+        serde_json::from_str(first.output.audio.as_ref().unwrap().as_ref()).unwrap();
+    assert_eq!(audio["id"], "audio_1");
+    assert_eq!(audio["data"], "SGVs");
+
+    let Some(Collection::Single(second)) = events[1].choices() else {
+        panic!("expected the next audio choice");
+    };
+    assert!(second.output.audio.is_some());
+    let Some(Collection::Single(citation)) = events[2].choices() else {
+        panic!("expected an annotation-only choice");
+    };
+    assert!(citation.output.content.is_none());
+    assert!(citation.output.annotations.is_some());
 }

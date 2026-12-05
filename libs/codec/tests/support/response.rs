@@ -73,36 +73,12 @@ where
     let mut wire = Vec::with_capacity(write_size);
     let mut encoder = E::default();
     let decoder = D::default();
-    #[cfg(feature = "copy-profile")]
-    let measurement = (read_size == WINDOWS[2].0).then(|| {
-        use codec::json::copy_profile::*;
-        take_copied_input_bytes();
-        take_staged_output_bytes();
-        crate::request_profile::AllocationMeasurement::start()
-    });
     decode(decoder, source, read_size, |mut component| {
         write_component(&mut encoder, Some(&mut component), write_size, &mut wire);
     })
     .unwrap();
     write_component(&mut encoder, None, write_size, &mut wire);
     encoder.finish().unwrap();
-    #[cfg(feature = "copy-profile")]
-    if let Some(measurement) = measurement {
-        use codec::json::copy_profile::*;
-        let count = measurement.snapshot();
-        drop(measurement);
-        let copied = take_copied_input_bytes();
-        let staged = take_staged_output_bytes();
-        let profile = std::any::type_name::<D>().rsplit("::").next().unwrap();
-        println!(
-            "{profile} response: {copied}/{} capture bytes ({:.2}%); {staged}/{} staged output bytes; {} allocations, {} reallocations",
-            source.len(),
-            100.0 * copied as f64 / source.len() as f64,
-            wire.len(),
-            count.allocations,
-            count.reallocations
-        );
-    }
     wire
 }
 

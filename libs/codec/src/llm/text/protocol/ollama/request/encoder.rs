@@ -4,7 +4,6 @@ use crate::json::{JsonEncoder, JsonToken};
 use crate::llm::text::component::{ResponseFormat, TextRequestComponent};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
-use crate::llm::text::request::stop::retain_stops;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct OllamaRequestEncoderConfiguration<'model> {
@@ -152,8 +151,15 @@ impl<'model> OllamaRequestEncoder<'model> {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Stop(value)) if !self.stop && self.request.field().is_none() => {
-                retain_stops(value, &mut self.stop_buffer, usize::MAX)?;
+                crate::llm::text::component::Stop::retain_stops(
+                    value,
+                    &mut self.stop_buffer,
+                    usize::MAX,
+                )?;
                 self.stop = true;
+                Ok(EncoderStatus::ComponentFinished { written: 0 })
+            }
+            Some(C::Reasoning(value)) if value.between_tools => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }
             Some(C::Reasoning(value)) if !self.think => {
@@ -198,7 +204,11 @@ impl<'model> OllamaRequestEncoder<'model> {
                 | C::Provider(_)
                 | C::StreamOptions(_)
                 | C::PreviousResponseId(_)
-                | C::PreviousCompletionId(_),
+                | C::PreviousCompletionId(_)
+                | C::Store(_)
+                | C::Include(_)
+                | C::ConversationId(_)
+                | C::CacheControl(_),
             ) if self.request.field().is_none() => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }

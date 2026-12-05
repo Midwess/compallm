@@ -60,6 +60,7 @@ impl Parser {
                         |output, retain| {
                             let message = output.message;
                             TextDelta {
+                                gemini_grounding: output.gemini_grounding.map_text(&mut *retain),
                                 role: (message.content.is_some()
                                     || message.tool_calls.is_some()
                                     || message.reasoning_details.is_some())

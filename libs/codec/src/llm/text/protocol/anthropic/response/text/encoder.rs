@@ -68,6 +68,12 @@ impl AnthropicTextResponseEncoder {
                 }
                 self.choice || self.blocks || self.stop
             }
+            TextResponseComponent::HostedToolBlock(block) => {
+                if !super::component::Block::is_hosted_tool_block(block.borrowed()) {
+                    return Err(EncoderError::InvalidInput("invalid hosted tool block"));
+                }
+                self.choice || !self.writer.can_append()
+            }
             TextResponseComponent::TextBlock(_)
             | TextResponseComponent::AnnotatedTextBlock { .. }
             | TextResponseComponent::ToolCall(_)
@@ -158,6 +164,7 @@ impl AnthropicTextResponseEncoder {
                 self.writer
                     .value(None, &ToolOutput::try_from(call)?, output, written)
             }
+            (C::HostedToolBlock(block), 0) => self.writer.value(None, block, output, written),
             (C::ReasoningBlock(detail), 0) => {
                 self.writer
                     .value(None, &ThinkingOutput::try_from(detail)?, output, written)
@@ -218,6 +225,7 @@ impl AnthropicTextResponseEncoder {
                     Field::TextBlock
                         | Field::AnnotatedTextBlock
                         | Field::ToolCall
+                        | Field::HostedToolBlock
                         | Field::ReasoningBlock
                 ),
             )),
@@ -237,6 +245,7 @@ impl AnthropicTextResponseEncoder {
             | Field::TextBlock
             | Field::AnnotatedTextBlock
             | Field::ToolCall
+            | Field::HostedToolBlock
             | Field::ReasoningBlock => 1,
         };
         while self.position < count {
@@ -254,6 +263,7 @@ impl AnthropicTextResponseEncoder {
             Field::TextBlock
             | Field::AnnotatedTextBlock
             | Field::ToolCall
+            | Field::HostedToolBlock
             | Field::ReasoningBlock => self.blocks = true,
             Field::StopReason => self.stop = true,
             Field::Usage => self.usage = true,

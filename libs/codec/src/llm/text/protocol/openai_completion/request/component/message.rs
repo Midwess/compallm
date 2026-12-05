@@ -32,11 +32,7 @@ impl<S: Serialize + AsRef<str>> MessageWire<S> {
         message: &Message<S>,
         serializer: T,
     ) -> Result<T::Ok, T::Error> {
-        crate::llm::text::protocol::copenai::request::serialize_chat_request_message(
-            message,
-            serializer,
-            Self::serialize,
-        )
+        Message::serialize_chat_request_message(message, serializer, Self::serialize)
     }
 }
 
@@ -56,20 +52,27 @@ pub(in crate::llm::text::protocol::openai_completion::request) enum RoleWire {
 pub(super) enum ContentWire<T: Serialize + AsRef<str>> {
     Null,
     Text(T),
-    Object(#[serde(serialize_with = "serialize_text_part_array")] ObjectMessage<T>),
+    Object(
+        #[serde(serialize_with = "ContentWire::<T>::serialize_text_part_array")] ObjectMessage<T>,
+    ),
     Array(#[serde_as(as = "Vec<ObjectMessageWire<T>>")] Vec<ObjectMessage<T>>),
     TextBlocksView(crate::json::JsonView<T>),
 }
 
-fn serialize_text_part_array<T: AsRef<str>, S: Serializer>(
-    part: &ObjectMessage<T>,
-    serializer: S,
-) -> Result<S::Ok, S::Error> {
-    <[ObjectMessageWire<T>]>::serialize_as(std::slice::from_ref(part), serializer)
+impl<T: Serialize + AsRef<str>> ContentWire<T> {
+    fn serialize_text_part_array<S: Serializer>(
+        part: &ObjectMessage<T>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        <[ObjectMessageWire<T>]>::serialize_as(std::slice::from_ref(part), serializer)
+    }
 }
 
 impl<T: Serialize + AsRef<str>> SerializeAs<Content<T>> for ContentWire<T> {
     fn serialize_as<S: Serializer>(value: &Content<T>, serializer: S) -> Result<S::Ok, S::Error> {
+        if let Content::TextBlocksView(view) = value {
+            return crate::llm::text::request::TextBlocks(view.borrowed()).serialize(serializer);
+        }
         Self::serialize(value, serializer)
     }
 }

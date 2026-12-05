@@ -54,6 +54,7 @@ impl TryFrom<ThinkingSettings> for Reasoning {
             effort,
             max_tokens,
             exclude: config.include_thoughts.map(|include| !include),
+            ..Self::default()
         };
         if result == Self::default() {
             return Err("empty Gemini thinking settings");

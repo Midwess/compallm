@@ -15,7 +15,7 @@ pub(in crate::llm::text::protocol::ollama::request) struct Options<'a> {
     #[serde(
         borrow,
         default,
-        deserialize_with = "read_stop",
+        deserialize_with = "Options::read_stop",
         skip_serializing_if = "Option::is_none"
     )]
     pub stop: Option<JsonView<&'a str>>,
@@ -28,10 +28,10 @@ impl Options<'_> {
             && self.top_k.is_none()
             && self.stop.is_none()
     }
-}
 
-fn read_stop<'de, D: Deserializer<'de>>(de: D) -> Result<Option<JsonView<&'de str>>, D::Error> {
-    crate::llm::text::request::stop::read_stops(de, usize::MAX)
+    fn read_stop<'de, D: Deserializer<'de>>(de: D) -> Result<Option<JsonView<&'de str>>, D::Error> {
+        crate::llm::text::component::Stop::read_stops(de, usize::MAX)
+    }
 }
 
 #[derive(Clone, Copy, Debug, Serialize)]
@@ -56,13 +56,15 @@ impl TryFrom<&Reasoning> for Thinking {
     }
 }
 
-pub(in crate::llm::text::protocol::ollama::request) fn schema_format(
-    view: JsonView<&str>,
-) -> ResponseFormat<&str> {
-    ResponseFormat::JsonSchema(JsonSchema {
-        name: "response",
-        description: None,
-        strict: None,
-        schema: view,
-    })
+impl Options<'_> {
+    pub(in crate::llm::text::protocol::ollama::request) fn schema_format(
+        view: JsonView<&str>,
+    ) -> ResponseFormat<&str> {
+        ResponseFormat::JsonSchema(JsonSchema {
+            name: "response",
+            description: None,
+            strict: None,
+            schema: view,
+        })
+    }
 }

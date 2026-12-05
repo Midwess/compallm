@@ -102,7 +102,7 @@ impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for GeminiTextResponseEnco
                 let mut candidate = Candidate::try_from(&*value)?;
                 if self.finish.index.is_some() {
                     candidate.finish_reason =
-                        native.or_else(|| finish.map(super::super::wire::gemini_finish));
+                        native.or_else(|| finish.map(super::super::wire::Candidate::gemini_finish));
                 }
                 self.writer.value(None, &candidate, output, &mut written)?
             }

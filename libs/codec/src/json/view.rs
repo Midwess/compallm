@@ -1,4 +1,4 @@
-use super::JsonDecodeError;
+use super::{ArrayProjection, JsonDecodeError};
 
 pub(crate) enum TextOrArray<'a, T> {
     Text(&'a str),
@@ -9,11 +9,12 @@ pub(crate) enum TextOrArray<'a, T> {
 pub struct JsonView<S = String> {
     source: S,
     validated: bool,
+    projection: ArrayProjection,
 }
 
 impl<S: PartialEq> PartialEq for JsonView<S> {
     fn eq(&self, other: &Self) -> bool {
-        self.source == other.source
+        self.source == other.source && self.projection == other.projection
     }
 }
 
@@ -112,9 +113,11 @@ impl<'a> JsonView<&'a str> {
         Self {
             source: source.trim_ascii(),
             validated: true,
+            projection: ArrayProjection::Raw,
         }
     }
 
+    /// Returns the source JSON, before any array projection.
     pub fn as_str(self) -> &'a str {
         self.source
     }
@@ -129,11 +132,21 @@ impl<'a> JsonView<&'a str> {
     }
 
     pub fn items(self) -> Option<ArrayItems<'a>> {
+        if self.projection == ArrayProjection::ResponsesReasoning {
+            return self.member("summary")?.items();
+        }
         if !self.validated {
             super::JsonDecoder::validate_value(self.source).ok()?;
         }
         Some(ArrayItems {
             remaining: self.source.strip_prefix('[')?.strip_suffix(']')?,
+            projection: self.projection,
+        })
+    }
+
+    pub(crate) fn member(self, name: &str) -> Option<Self> {
+        self.members()?.find_map(|(key, value)| {
+            (key.decode_string(&mut [0; 32]).ok()? == name).then_some(value)
         })
     }
 
@@ -154,6 +167,7 @@ impl<S: AsRef<str>> JsonView<S> {
         JsonView {
             source: self.source.as_ref(),
             validated: self.validated,
+            projection: self.projection,
         }
     }
 }
@@ -167,9 +181,9 @@ impl<'a> Iterator for ObjectMembers<'a> {
     type Item = (JsonView<&'a str>, JsonView<&'a str>);
 
     fn next(&mut self) -> Option<Self::Item> {
-        let key = take_value(&mut self.remaining)?;
+        let key = JsonView::take_value(&mut self.remaining)?;
         self.remaining = self.remaining.trim_ascii_start().strip_prefix(':')?;
-        let value = take_value(&mut self.remaining)?;
+        let value = JsonView::take_value(&mut self.remaining)?;
         self.remaining = self.remaining.trim_ascii_start();
         if let Some(rest) = self.remaining.strip_prefix(',') {
             self.remaining = rest;
@@ -181,89 +195,111 @@ impl<'a> Iterator for ObjectMembers<'a> {
 #[derive(Debug)]
 pub struct ArrayItems<'a> {
     remaining: &'a str,
+    projection: ArrayProjection,
 }
 
 impl<'a> Iterator for ArrayItems<'a> {
     type Item = JsonView<&'a str>;
 
     fn next(&mut self) -> Option<Self::Item> {
-        let value = take_value(&mut self.remaining)?;
-        self.remaining = self.remaining.trim_ascii_start();
-        if let Some(rest) = self.remaining.strip_prefix(',') {
-            self.remaining = rest;
+        loop {
+            let value = JsonView::new(JsonView::take_value(&mut self.remaining)?);
+            self.remaining = self.remaining.trim_ascii_start();
+            if let Some(rest) = self.remaining.strip_prefix(',') {
+                self.remaining = rest;
+            }
+            if self.projection.includes(value) {
+                return Some(value);
+            }
         }
-        Some(JsonView::new(value))
     }
 }
 
-fn take_value<'a>(remaining: &mut &'a str) -> Option<&'a str> {
-    let source = remaining.trim_ascii_start();
-    let first = *source.as_bytes().first()?;
-    let container = matches!(first, b'{' | b'[');
-    let mut depth = 0usize;
-    let mut string = false;
-    let mut escaped = false;
-    for (position, byte) in source.bytes().enumerate() {
-        if string {
-            if escaped {
-                escaped = false;
-            } else if byte == b'\\' {
-                escaped = true;
-            } else if byte == b'"' {
-                string = false;
-                if !container {
-                    let end = position + 1;
-                    *remaining = &source[end..];
-                    return Some(&source[..end]);
+impl JsonView<&str> {
+    fn take_value<'a>(remaining: &mut &'a str) -> Option<&'a str> {
+        let source = remaining.trim_ascii_start();
+        let first = *source.as_bytes().first()?;
+        let container = matches!(first, b'{' | b'[');
+        let mut depth = 0usize;
+        let mut string = false;
+        let mut escaped = false;
+        for (position, byte) in source.bytes().enumerate() {
+            if string {
+                if escaped {
+                    escaped = false;
+                } else if byte == b'\\' {
+                    escaped = true;
+                } else if byte == b'"' {
+                    string = false;
+                    if !container {
+                        let end = position + 1;
+                        *remaining = &source[end..];
+                        return Some(&source[..end]);
+                    }
                 }
+                continue;
             }
-            continue;
-        }
-        match byte {
-            b'"' => string = true,
-            b'{' | b'[' => depth += 1,
-            b'}' | b']' if container => {
-                depth -= 1;
-                if depth == 0 {
-                    let end = position + 1;
-                    *remaining = &source[end..];
-                    return Some(&source[..end]);
+            match byte {
+                b'"' => string = true,
+                b'{' | b'[' => depth += 1,
+                b'}' | b']' if container => {
+                    depth -= 1;
+                    if depth == 0 {
+                        let end = position + 1;
+                        *remaining = &source[end..];
+                        return Some(&source[..end]);
+                    }
                 }
+                b',' | b':' | b' ' | b'\t' | b'\r' | b'\n' if !container => {
+                    *remaining = &source[position..];
+                    return Some(&source[..position]);
+                }
+                _ => {}
             }
-            b',' | b':' | b' ' | b'\t' | b'\r' | b'\n' if !container => {
-                *remaining = &source[position..];
-                return Some(&source[..position]);
-            }
-            _ => {}
         }
+        *remaining = "";
+        Some(source)
     }
-    *remaining = "";
-    Some(source)
 }
 
 impl<S> JsonView<S> {
+    pub(crate) fn projected(mut self, projection: ArrayProjection) -> Self {
+        self.projection = projection;
+        self
+    }
+
+    pub(crate) fn projection(&self) -> ArrayProjection {
+        self.projection
+    }
+
     pub(super) fn retain_source<T>(self, retain: impl FnOnce(S) -> T) -> JsonView<T> {
         JsonView {
             source: retain(self.source),
             validated: self.validated,
+            projection: self.projection,
         }
     }
     pub(crate) fn from_validated(source: S) -> Self {
         Self {
             source,
             validated: true,
+            projection: ArrayProjection::Raw,
         }
     }
     pub fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> JsonView<T> {
         JsonView {
             source: convert(self.source),
             validated: false,
+            projection: self.projection,
         }
     }
 }
 
 impl<S: AsRef<str>> serde::Serialize for JsonView<S> {
     fn serialize<T: serde::Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
+        if self.projection != ArrayProjection::Raw {
+            return ArrayProjection::serialize_collection_view(self.borrowed(), serializer);
+        }
         if self.validated {
             compallm_serde_rules::serialize::serialize_validated_raw(self.as_ref(), serializer)
         } else {
@@ -287,6 +323,7 @@ impl TryFrom<String> for JsonView {
         Ok(Self {
             source,
             validated: true,
+            projection: ArrayProjection::Raw,
         })
     }
 }

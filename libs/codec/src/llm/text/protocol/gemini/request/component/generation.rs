@@ -35,16 +35,18 @@ pub(in crate::llm::text::protocol::gemini::request) struct GenerationConfig<'a> 
     #[serde(
         borrow,
         default,
-        deserialize_with = "read_stops",
+        deserialize_with = "GenerationConfig::read_stops",
         skip_serializing_if = "Option::is_none"
     )]
     pub stop_sequences: Option<JsonView<&'a str>>,
 }
 
-fn read_stops<'de, D: serde::Deserializer<'de>>(
-    de: D,
-) -> Result<Option<JsonView<&'de str>>, D::Error> {
-    crate::llm::text::request::stop::read_stops(de, 5)
+impl GenerationConfig<'_> {
+    fn read_stops<'de, D: serde::Deserializer<'de>>(
+        de: D,
+    ) -> Result<Option<JsonView<&'de str>>, D::Error> {
+        crate::llm::text::component::Stop::read_stops(de, 5)
+    }
 }
 
 impl<'a> GenerationConfig<'a> {

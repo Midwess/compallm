@@ -61,8 +61,6 @@ impl ParseState {
     }
 
     pub(super) fn buffer(&mut self, bytes: &[u8]) {
-        #[cfg(feature = "copy-profile")]
-        super::copy_profile::record(bytes.len());
         self.bytes.extend_from_slice(bytes);
     }
 

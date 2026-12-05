@@ -70,8 +70,6 @@ fn request_encoder_writes_leading_instruction_and_configured_effort() {
     );
     let mut output = [0; 16 * 1024];
     let mut cursor = 0;
-    #[cfg(feature = "copy-profile")]
-    codec::json::copy_profile::take_staged_output_bytes();
     let measurement = request_profile::AllocationMeasurement::start();
     for mut component in [
         TextRequestComponent::Model("gemini-3-flash-preview"),
@@ -102,15 +100,6 @@ fn request_encoder_writes_leading_instruction_and_configured_effort() {
         "gemini request encoder (16 KiB output): {} allocations, {} reallocations, {} bytes requested",
         count.allocations, count.reallocations, count.requested_bytes,
     );
-    #[cfg(feature = "copy-profile")]
-    {
-        let staged = codec::json::copy_profile::take_staged_output_bytes();
-        println!(
-            "gemini request encoder: {staged}/{encoded_len} output bytes staged ({:.2}%)",
-            100.0 * staged as f64 / encoded_len as f64,
-        );
-        assert_eq!(staged, 0);
-    }
     assert_eq!((count.allocations, count.reallocations), (0, 0));
     assert_eq!(
         serde_json::from_slice::<serde_json::Value>(&output[..encoded_len]).unwrap(),
@@ -229,62 +218,91 @@ fn grounding_round_trips_and_projects_valid_chat_citations() {
     >(&wire, br#"{"error":{"code":429,"message":"busy"}}"#);
 }
 
-#[cfg(feature = "copy-profile")]
 #[test]
-fn json_response_profile() {
-    use codec::encoder::{Encoder, EncoderStatus};
-    use codec::json::copy_profile::{take_copied_input_bytes, take_staged_output_bytes};
+fn chat_borrowed_tool_calls_translate_to_gemini() {
+    use codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestDecoder;
+
+    let body = br#"{"model":"gemini","messages":[{"role":"assistant","tool_calls":[
+        {"id":"call_a","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Boston\"}"}},
+        {"id":"call_b","type":"function","function":{"name":"weather","arguments":"{\"city\":\"Paris\"}"}}
+    ]}]}"#;
+    request_profile::profile_round_trip(
+        "Chat borrowed tool calls to Gemini",
+        body,
+        CompatibleOpenAIRequestDecoder::new(JsonDecoder::new()),
+        GeminiRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        2,
+        &serde_json::json!({"contents":[{"role":"model","parts":[
+            {"functionCall":{"id":"call_a","name":"weather","args":{"city":"Boston"}}},
+            {"functionCall":{"id":"call_b","name":"weather","args":{"city":"Paris"}}}
+        ]}]}),
+        false,
+    );
+}
+
+#[test]
+fn multipart_grounding_projects_to_chat_json_and_sse() {
     use codec::llm::text::component::TextResponseComponent;
-    use codec::llm::text::protocol::gemini::response::text::{
-        GeminiTextResponseDecoder, GeminiTextResponseEncoder,
+    use codec::llm::text::protocol::copenai::response::{
+        sse::CompatibleOpenAISseResponseEncoder, text::CompatibleOpenAITextResponseEncoder,
+    };
+    use codec::llm::text::protocol::gemini::response::{
+        sse::{GeminiSseResponseDecoder, GeminiSseResponseEncoder},
+        text::GeminiTextResponseDecoder,
     };
 
-    let body = br#"{"responseId":"resp_1","modelVersion":"gemini-3-flash-preview","candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"caf\u00e9\n"}]},"finishReason":"STOP"},{"index":1,"finishReason":"SAFETY"}],"usageMetadata":{"promptTokenCount":3,"candidatesTokenCount":2,"totalTokenCount":5}}"#;
-    let decoder = GeminiTextResponseDecoder::new();
-    let mut encoder = GeminiTextResponseEncoder::new();
-    let mut output = [0; 16 * 1024];
-    let mut cursor = 0;
-    take_copied_input_bytes();
-    take_staged_output_bytes();
-    let measurement = request_profile::AllocationMeasurement::start();
-    response::decode(decoder, body, 16 * 1024, |mut component| {
-        let EncoderStatus::ComponentFinished { written } = encoder
-            .next(Some(&mut component), &mut output[cursor..])
-            .unwrap()
-        else {
-            panic!("response exceeded the output buffer");
-        };
-        cursor += written;
-    })
-    .unwrap();
-    let EncoderStatus::Finished { written } = <_ as Encoder<TextResponseComponent<&str>>>::next(
-        &mut encoder,
-        None,
-        &mut output[cursor..],
+    let body = r#"{"responseId":"r1","modelVersion":"gemini","candidates":[{
+        "content":{"role":"model","parts":[{"text":"Caf\u00e9 "},{"text":"Think","thought":true},{"text":"rain"}]},
+        "groundingMetadata":{"groundingChunks":[{"web":{"uri":"https://example.com","title":"Forecast"}}],
+          "groundingSupports":[{"segment":{"partIndex":2,"endIndex":4,"text":"rain"},"groundingChunkIndices":[0]}]}
+    }]}"#;
+    let expected = serde_json::json!([{"type":"url_citation","url_citation":{
+        "start_index":5,"end_index":9,"url":"https://example.com","title":"Forecast"
+    }}]);
+    let mut chat = CompatibleOpenAITextResponseEncoder::new();
+    let mut wire = Vec::new();
+    response::decode(
+        GeminiTextResponseDecoder::new(),
+        body.as_bytes(),
+        1,
+        |mut component| {
+            response::write_component(&mut chat, Some(&mut component), 7, &mut wire);
+        },
     )
-    .unwrap() else {
-        panic!("response exceeded the output buffer at finalization");
-    };
-    <_ as Encoder<TextResponseComponent<&str>>>::finish(encoder).unwrap();
-    let count = measurement.snapshot();
-    drop(measurement);
-    let encoded = cursor + written;
-    let copied = take_copied_input_bytes();
-    let staged = take_staged_output_bytes();
-    println!(
-        "gemini JSON response (16 KiB): decoder JSON scratch {copied}/{} ({:.2}%); encoder overflow {staged}/{encoded} ({:.2}%); {} allocations, {} reallocations",
-        body.len(),
-        100.0 * copied as f64 / body.len() as f64,
-        100.0 * staged as f64 / encoded as f64,
-        count.allocations,
-        count.reallocations,
-    );
-    assert_eq!((count.allocations, count.reallocations), (0, 0));
-    assert_eq!(staged, 0);
+    .unwrap();
+    response::write_component::<TextResponseComponent<&str>>(&mut chat, None, 7, &mut wire);
+    let output: serde_json::Value = serde_json::from_slice(&wire).unwrap();
+    assert!(output["created"].as_u64().unwrap() > 0);
+    assert_eq!(output["choices"][0]["message"]["content"], "Caf\u{e9} rain");
+    assert_eq!(output["choices"][0]["message"]["annotations"], expected);
+
+    let mut chat = CompatibleOpenAISseResponseEncoder::new();
+    let mut wire = Vec::new();
+    let event = format!("data: {}\n\n", body.replace('\n', ""));
+    let mut native = GeminiSseResponseEncoder::new();
+    let mut native_wire = Vec::new();
+    response::decode(
+        GeminiSseResponseDecoder::new(),
+        event.as_bytes(),
+        1,
+        |mut component| {
+            response::write_component(&mut native, Some(&mut component), 7, &mut native_wire);
+            response::write_component(&mut chat, Some(&mut component), 7, &mut wire);
+        },
+    )
+    .unwrap();
+    let native_json: serde_json::Value =
+        serde_json::from_slice(native_wire.strip_prefix(b"data: ").unwrap()).unwrap();
+    let input_json: serde_json::Value = serde_json::from_str(body).unwrap();
     assert_eq!(
-        serde_json::from_slice::<serde_json::Value>(&output[..encoded]).unwrap(),
-        serde_json::from_slice::<serde_json::Value>(body).unwrap(),
+        native_json["candidates"][0]["content"],
+        input_json["candidates"][0]["content"]
     );
+    let output: serde_json::Value =
+        serde_json::from_slice(wire.strip_prefix(b"data: ").unwrap()).unwrap();
+    assert_eq!(output["choices"][0]["delta"]["content"], "Caf\u{e9} rain");
+    assert_eq!(output["choices"][0]["delta"]["annotations"], expected);
+    assert!(output["created"].as_u64().unwrap() > 0);
 }
 
 #[test]
@@ -303,67 +321,6 @@ fn sse_response_round_trip() {
     let error = "data: {\"error\":{\"code\":429,\"message\":\"Too many requests\"}}\n\n";
     response::sse_roundtrip::<GeminiSseResponseDecoder, GeminiSseResponseEncoder>(
         prefix, "\n", error, 429,
-    );
-}
-
-#[cfg(feature = "copy-profile")]
-#[test]
-fn sse_response_profile() {
-    use codec::encoder::{Encoder, EncoderStatus};
-    use codec::json::copy_profile::{take_copied_input_bytes, take_staged_output_bytes};
-    use codec::llm::text::component::SSETextResponseComponent;
-    use codec::llm::text::protocol::gemini::response::sse::{
-        GeminiSseResponseDecoder, GeminiSseResponseEncoder,
-    };
-
-    let body = concat!(
-        "data: {\"responseId\":\"resp_1\",\"modelVersion\":\"gemini-3-flash-preview\",\"candidates\":[{\"index\":0,\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"Hello!\"}]},\"finishReason\":\"STOP\"}]}\n\n",
-        "data: {\"usageMetadata\":{\"promptTokenCount\":3,\"candidatesTokenCount\":2,\"totalTokenCount\":5}}\n\n",
-    ).as_bytes();
-    let decoder = GeminiSseResponseDecoder::new();
-    let mut encoder = GeminiSseResponseEncoder::new();
-    let mut output = [0; 16 * 1024];
-    let mut cursor = 0;
-    take_copied_input_bytes();
-    take_staged_output_bytes();
-    let measurement = request_profile::AllocationMeasurement::start();
-    response::decode(decoder, body, 16 * 1024, |mut component| {
-        let EncoderStatus::ComponentFinished { written } = encoder
-            .next(Some(&mut component), &mut output[cursor..])
-            .unwrap()
-        else {
-            panic!("response exceeded the output buffer");
-        };
-        cursor += written;
-    })
-    .unwrap();
-    let EncoderStatus::Finished { written } = <_ as Encoder<SSETextResponseComponent<&str>>>::next(
-        &mut encoder,
-        None,
-        &mut output[cursor..],
-    )
-    .unwrap() else {
-        panic!("response exceeded the output buffer at finalization");
-    };
-    <_ as Encoder<SSETextResponseComponent<&str>>>::finish(encoder).unwrap();
-    let count = measurement.snapshot();
-    drop(measurement);
-    let encoded = cursor + written;
-    let copied = take_copied_input_bytes();
-    let staged = take_staged_output_bytes();
-    println!(
-        "gemini SSE response (16 KiB): decoder JSON scratch {copied}/{} ({:.2}%); encoder overflow {staged}/{encoded} ({:.2}%); {} allocations, {} reallocations",
-        body.len(),
-        100.0 * copied as f64 / body.len() as f64,
-        100.0 * staged as f64 / encoded as f64,
-        count.allocations,
-        count.reallocations,
-    );
-    assert_eq!((count.allocations, count.reallocations), (0, 0));
-    assert_eq!(staged, 0);
-    assert_eq!(
-        response::events::<GeminiSseResponseDecoder>(&output[..encoded], 16 * 1024).unwrap(),
-        response::events::<GeminiSseResponseDecoder>(body, 16 * 1024).unwrap(),
     );
 }
 
@@ -501,6 +458,77 @@ fn sse_response_preserves_multiple_candidates() {
             .map(|choice| (choice.index, choice.finish_reason.as_deref()))
             .collect::<Vec<_>>(),
         [(2, Some("stop")), (5, Some("length"))]
+    );
+}
+
+#[test]
+fn sse_preserves_grounding_on_metadata_only_candidates() {
+    use codec::llm::text::component::Collection;
+    use codec::llm::text::protocol::gemini::response::sse::{
+        GeminiSseResponseDecoder, GeminiSseResponseEncoder,
+    };
+
+    let prefix = concat!(
+        r#"data: {"candidates":[{"index":2,"content":{"role":"model","parts":[{"text":"Rain."}]},"groundingMetadata":{"webSearchQueries":["forecast"]}}]}"#,
+        "\n\n",
+        r#"data: {"candidates":[{"index":2,"groundingMetadata":{"groundingChunks":[{"web":{"uri":"https://example.com"}}]}},{"index":5,"citationMetadata":{"citationSources":[]}}]}"#,
+        "\n\n",
+        r#"data: {"usageMetadata":{"promptTokenCount":3,"candidatesTokenCount":2,"totalTokenCount":5}}"#,
+    );
+    response::sse_roundtrip::<GeminiSseResponseDecoder, GeminiSseResponseEncoder>(
+        prefix,
+        "\n\n",
+        "data: {\"error\":{\"code\":429,\"message\":\"busy\"}}\n\n",
+        429,
+    );
+    let mut events =
+        response::events::<GeminiSseResponseDecoder>(format!("{prefix}\n\n").as_bytes(), 1)
+            .unwrap();
+    let Some(Collection::Owned(choices)) = events[1].choices() else {
+        panic!("expected metadata-only choices");
+    };
+    assert_eq!(choices.len(), 2);
+    assert!(
+        choices
+            .iter()
+            .all(|choice| choice.output.content.is_none() && choice.finish_reason.is_none())
+    );
+    assert_eq!(choices[0].index, 2);
+    assert!(
+        choices[0]
+            .output
+            .gemini_grounding
+            .grounding_metadata
+            .is_some()
+    );
+    assert_eq!(choices[1].index, 5);
+    assert!(
+        choices[1]
+            .output
+            .gemini_grounding
+            .citation_metadata
+            .is_some()
+    );
+
+    use codec::llm::text::component::SSETextResponseComponent;
+    use codec::llm::text::protocol::copenai::response::sse::CompatibleOpenAISseResponseEncoder;
+
+    let event = &mut events[1];
+    let SSETextResponseComponent::Delta { metadata, .. } = event else {
+        panic!("expected a metadata-only delta");
+    };
+    metadata.created = Some(1);
+    let mut chat = CompatibleOpenAISseResponseEncoder::new();
+    let mut wire = Vec::new();
+    response::write_component(&mut chat, Some(event), 7, &mut wire);
+    let json: serde_json::Value =
+        serde_json::from_slice(wire.strip_prefix(b"data: ").unwrap()).unwrap();
+    assert_eq!(
+        json["choices"],
+        serde_json::json!([
+            {"index": 2, "delta": {}, "finish_reason": null},
+            {"index": 5, "delta": {}, "finish_reason": null}
+        ])
     );
 }
 

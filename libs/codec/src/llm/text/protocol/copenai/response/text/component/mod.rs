@@ -45,9 +45,11 @@ struct MessageWire<'a> {
     #[serde(default, borrow, deserialize_with = "borrowed::present_optional_text")]
     content: Option<Option<&'a str>>,
     #[serde(borrow)]
+    audio: Option<crate::json::JsonObjectView<'a>>,
+    #[serde(borrow)]
+    annotations: Option<crate::json::JsonArrayView<'a>>,
+    #[serde(borrow)]
     refusal: Option<Text<'a>>,
-    #[serde(borrow, default, deserialize_with = "annotations")]
-    annotations: Option<JsonView<&'a str>>,
     #[serde(default, borrow)]
     #[serde_as(as = "Option<ArrayWire<ToolCallInput<'a>>>")]
     tool_calls: Option<Collection<ToolCall<&'a str>, &'a str>>,
@@ -76,15 +78,10 @@ impl<'a> From<MessageWire<'a>> for ResponseMessage<&'a str> {
                 reasoning_content: wire.reasoning_content.map(|Text(value)| value),
                 reasoning_details: wire.reasoning_details,
             },
+            audio: wire.audio.map(|value| value.0),
+            annotations: wire.annotations.map(|value| value.0),
             refusal: wire.refusal.map(|Text(value)| value),
-            annotations: wire.annotations,
             gemini_grounding: Default::default(),
         }
     }
-}
-
-fn annotations<'de, D: serde::Deserializer<'de>>(
-    de: D,
-) -> Result<Option<JsonView<&'de str>>, D::Error> {
-    JsonView::deserialize_array(de).map(Some)
 }

@@ -1,6 +1,5 @@
 use super::component::{
-    Choice, HistoryScratch, MessageInput, OutputConfig, Stops, ThinkingInput, ToolsInput,
-    TurnComponent,
+    Choice, MessageInput, OutputConfig, Stops, Thinking, ToolsInput, TurnComponent,
 };
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::json::{JsonDecoder, JsonToken};
@@ -15,13 +14,13 @@ enum Field {
     Tools,
     ToolChoice,
     Thinking,
+    CacheControl,
     OutputConfig,
 }
 
 #[derive(Debug)]
 pub struct AnthropicRequestDecoder {
     request: TextRequestDecoder<Field>,
-    history: HistoryScratch,
     have_token_limit: bool,
     have_model: bool,
     have_messages: bool,
@@ -35,7 +34,6 @@ impl AnthropicRequestDecoder {
     pub fn new(json: JsonDecoder) -> Self {
         Self {
             request: TextRequestDecoder::new(json),
-            history: HistoryScratch::default(),
             have_token_limit: false,
             have_model: false,
             have_messages: false,
@@ -75,9 +73,7 @@ impl Decoder for AnthropicRequestDecoder {
             } else {
                 value
             };
-            let message = value
-                .into_message(&mut self.history)
-                .map_err(DecoderError::InvalidInput)?;
+            let message = value.into_message().map_err(DecoderError::InvalidInput)?;
             self.request.complete();
             return Ok(DecoderStatus::Component(C::Message(message)));
         }
@@ -136,6 +132,7 @@ impl Decoder for AnthropicRequestDecoder {
                         },
                         JsonToken::ObjectStart(Some("tool_choice")) => Field::ToolChoice,
                         JsonToken::ObjectStart(Some("thinking")) => Field::Thinking,
+                        JsonToken::ObjectStart(Some("cache_control")) => Field::CacheControl,
                         JsonToken::ObjectStart(Some("output_config")) => Field::OutputConfig,
                         _ => {
                             break (Ready::Scalar, source);
@@ -172,7 +169,7 @@ impl Decoder for AnthropicRequestDecoder {
                         if !self.messages_started && !self.have_system =>
                     {
                         self.have_system = true;
-                        system_message(Content::Text(text))
+                        AnthropicRequestDecoder::system_message(Content::Text(text))
                     }
                     JsonToken::ValueBoolean(Some("stream"), value) => C::Stream(value),
                     JsonToken::ValueNumber(Some("top_p"), value) => C::TopP(
@@ -212,7 +209,7 @@ impl Decoder for AnthropicRequestDecoder {
                     let view = json
                         .deserialize_current::<super::component::SystemText<'_>>(source)?
                         .0;
-                    system_message(Content::TextBlocksView(view))
+                    AnthropicRequestDecoder::system_message(Content::TextBlocksView(view))
                 }
                 Field::OutputConfig => {
                     let config = json.deserialize_current::<OutputConfig<'_>>(source)?;
@@ -232,8 +229,12 @@ impl Decoder for AnthropicRequestDecoder {
                         return Err(DecoderError::InvalidInput("empty Anthropic output config"));
                     }
                 }
+                Field::CacheControl => C::CacheControl(
+                    json.deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
+                        .0,
+                ),
                 Field::Thinking => C::Reasoning(
-                    json.deserialize_current::<ThinkingInput>(source)?
+                    json.deserialize_current::<Thinking>(source)?
                         .try_into()
                         .map_err(DecoderError::InvalidInput)?,
                 ),
@@ -245,9 +246,7 @@ impl Decoder for AnthropicRequestDecoder {
                     } else {
                         value
                     };
-                    let message = value
-                        .into_message(&mut self.history)
-                        .map_err(DecoderError::InvalidInput)?;
+                    let message = value.into_message().map_err(DecoderError::InvalidInput)?;
                     if count > 1 {
                         self.pending_messages = Some((1, count, source.len() - input.len()));
                         *input = source;
@@ -257,9 +256,9 @@ impl Decoder for AnthropicRequestDecoder {
                 }
                 Field::Stop => C::Stop(json.deserialize_current::<Stops<'_>>(source)?.0),
                 Field::Tools => C::Tools(Collection::View(
-                    self.history
-                        .tools(json.deserialize_current::<ToolsInput<'_>>(source)?.0)
-                        .map_err(DecoderError::InvalidInput)?,
+                    json.deserialize_current::<ToolsInput<'_>>(source)?
+                        .0
+                        .projected(crate::json::ArrayProjection::AnthropicTools),
                 )),
                 Field::ToolChoice => {
                     let choice = json.deserialize_current::<Choice<'_>>(source)?;
@@ -287,14 +286,16 @@ impl Decoder for AnthropicRequestDecoder {
     }
 }
 
-fn system_message(content: Content<&str>) -> TextRequestComponent<&str> {
-    TextRequestComponent::Message(Message {
-        role: Role::System,
-        content: Some(content),
-        tool_calls: None,
-        tool_call_id: None,
-        reasoning: None,
-        reasoning_content: None,
-        reasoning_details: None,
-    })
+impl AnthropicRequestDecoder {
+    fn system_message(content: Content<&str>) -> TextRequestComponent<&str> {
+        TextRequestComponent::Message(Message {
+            role: Role::System,
+            content: Some(content),
+            tool_calls: None,
+            tool_call_id: None,
+            reasoning: None,
+            reasoning_content: None,
+            reasoning_details: None,
+        })
+    }
 }

@@ -1,4 +1,4 @@
-use crate::json::JsonView;
+use crate::json::{ArrayProjection, JsonView};
 use crate::llm::text::component::*;
 use compallm_serde_rules::borrowed;
 use serde::{Deserialize, Serialize};
@@ -25,7 +25,7 @@ pub(in crate::llm::text::protocol::openai_response::request) struct MessageInput
     #[serde(rename = "type")]
     kind: Option<Kind>,
     role: Option<MessageRole>,
-    #[serde(default, borrow, deserialize_with = "read_content")]
+    #[serde(default, borrow, deserialize_with = "MessageInput::read_content")]
     content: Option<Content<&'a str>>,
     #[serde(default, borrow, deserialize_with = "borrowed::present_text")]
     call_id: Option<&'a str>,
@@ -43,58 +43,60 @@ pub(in crate::llm::text::protocol::openai_response::request) struct MessageInput
     summary: Option<SummaryArray<'a>>,
 }
 
-fn read_content<'de, D: serde::Deserializer<'de>>(
-    de: D,
-) -> Result<Option<Content<&'de str>>, D::Error> {
-    use crate::llm::text::component::image::ChatImage;
-    use borrowed::Text;
-    use serde::de::{Error, SeqAccess, Visitor};
-    #[derive(Deserialize)]
-    #[serde(deny_unknown_fields)]
-    struct Part<'a> {
-        #[serde(rename = "type")]
-        kind: Kind,
-        #[serde(borrow)]
-        text: Option<Text<'a>>,
-        #[serde(borrow)]
-        image_url: Option<Text<'a>>,
-        #[serde(rename = "detail")]
-        #[serde(borrow)]
-        _detail: Option<Text<'a>>,
-    }
-    #[derive(Deserialize)]
-    #[serde(rename_all = "snake_case")]
-    enum Kind {
-        InputText,
-        InputImage,
-        OutputText,
-    }
-    struct Read;
-    impl<'de> Visitor<'de> for Read {
-        type Value = Option<Content<&'de str>>;
-        fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-            f.write_str("text or Responses input parts")
+impl MessageInput<'_> {
+    fn read_content<'de, D: serde::Deserializer<'de>>(
+        de: D,
+    ) -> Result<Option<Content<&'de str>>, D::Error> {
+        use crate::llm::text::component::image::ChatImage;
+        use borrowed::Text;
+        use serde::de::{Error, SeqAccess, Visitor};
+        #[derive(Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Part<'a> {
+            #[serde(rename = "type")]
+            kind: Kind,
+            #[serde(borrow)]
+            text: Option<Text<'a>>,
+            #[serde(borrow)]
+            image_url: Option<Text<'a>>,
+            #[serde(rename = "detail")]
+            #[serde(borrow)]
+            _detail: Option<Text<'a>>,
         }
-        fn visit_borrowed_str<E: Error>(self, value: &'de str) -> Result<Self::Value, E> {
-            Ok(Some(Content::Text(value)))
+        #[derive(Deserialize)]
+        #[serde(rename_all = "snake_case")]
+        enum Kind {
+            InputText,
+            InputImage,
+            OutputText,
         }
-        fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
-            let mut parts = Vec::new();
-            while let Some(part) = seq.next_element::<Part<'de>>()? {
-                parts.push(match (part.kind, part.text, part.image_url) {
-                    (Kind::InputText | Kind::OutputText, Some(Text(text)), None) => {
-                        ObjectMessage::Text { text }
-                    }
-                    (Kind::InputImage, None, Some(url)) => ObjectMessage::Image {
-                        source: ChatImage { url }.try_into().map_err(A::Error::custom)?,
-                    },
-                    _ => return Err(A::Error::custom("invalid Responses input part")),
-                });
+        struct Read;
+        impl<'de> Visitor<'de> for Read {
+            type Value = Option<Content<&'de str>>;
+            fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str("text or Responses input parts")
             }
-            Ok(Some(Content::Array(parts)))
+            fn visit_borrowed_str<E: Error>(self, value: &'de str) -> Result<Self::Value, E> {
+                Ok(Some(Content::Text(value)))
+            }
+            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
+                let mut parts = Vec::new();
+                while let Some(part) = seq.next_element::<Part<'de>>()? {
+                    parts.push(match (part.kind, part.text, part.image_url) {
+                        (Kind::InputText | Kind::OutputText, Some(Text(text)), None) => {
+                            ObjectMessage::Text { text }
+                        }
+                        (Kind::InputImage, None, Some(url)) => ObjectMessage::Image {
+                            source: ChatImage { url }.try_into().map_err(A::Error::custom)?,
+                        },
+                        _ => return Err(A::Error::custom("invalid Responses input part")),
+                    });
+                }
+                Ok(Some(Content::Array(parts)))
+            }
         }
+        de.deserialize_any(Read)
     }
-    de.deserialize_any(Read)
 }
 
 #[derive(Deserialize)]
@@ -129,9 +131,20 @@ impl<'de: 'a, 'a> Deserialize<'de> for SummaryArray<'a> {
 }
 
 impl<'a> MessageInput<'a> {
+    pub(in crate::llm::text::protocol::openai_response::request) fn needs_reasoning_source(
+        &self,
+    ) -> bool {
+        self.summary.as_ref().is_some_and(|summary| {
+            summary
+                .0
+                .items()
+                .is_some_and(|mut items| items.next().is_some())
+        })
+    }
+
     pub(in crate::llm::text::protocol::openai_response::request) fn into_message(
         self,
-        scratch: &'a mut Vec<u8>,
+        source: Option<JsonView<&'a str>>,
     ) -> Result<Message<&'a str>, &'static str> {
         let v = self;
         if !matches!(v.kind, Some(Kind::Reasoning))
@@ -180,9 +193,11 @@ impl<'a> MessageInput<'a> {
                         index: None,
                     }),
                     (true, None) => return Err("empty reasoning item"),
-                    (false, data) => {
-                        Collection::View(normalize_reasoning(summary, id, data, scratch)?)
-                    }
+                    (false, _) => Collection::View(
+                        source
+                            .ok_or("missing reasoning source")?
+                            .projected(ArrayProjection::ResponsesReasoning),
+                    ),
                 });
             }
             Kind::Message
@@ -228,82 +243,6 @@ impl<'a> MessageInput<'a> {
     }
 }
 
-fn normalize_reasoning<'a>(
-    summary: JsonView<&str>,
-    id: &str,
-    data: Option<&str>,
-    scratch: &'a mut Vec<u8>,
-) -> Result<JsonView<&'a str>, &'static str> {
-    #[derive(Serialize)]
-    struct Canonical<'a> {
-        #[serde(rename = "type")]
-        kind: &'static str,
-        format: &'static str,
-        #[serde(skip_serializing_if = "Option::is_none")]
-        summary: Option<JsonView<&'a str>>,
-        #[serde(skip_serializing_if = "Option::is_none")]
-        id: Option<&'a str>,
-        #[serde(skip_serializing_if = "Option::is_none")]
-        data: Option<&'a str>,
-    }
-    scratch.clear();
-    scratch.push(b'[');
-    for (index, item) in summary
-        .items()
-        .ok_or("invalid reasoning summary")?
-        .enumerate()
-    {
-        if index != 0 {
-            scratch.push(b',');
-        }
-        let (_, summary) = item
-            .members()
-            .and_then(|mut fields| {
-                fields.find(|(key, _)| {
-                    key.decode_string(&mut [0; 4])
-                        .is_ok_and(|key| key == "text")
-                })
-            })
-            .ok_or("missing reasoning summary text")?;
-        #[cfg(feature = "copy-profile")]
-        crate::json::copy_profile::record_normalized_input(summary.as_str().len());
-        serde_json::to_writer(
-            &mut *scratch,
-            &Canonical {
-                kind: "reasoning.summary",
-                format: "openai-responses-v1",
-                summary: Some(summary),
-                id: (index == 0 && data.is_none()).then_some(id),
-                data: None,
-            },
-        )
-        .map_err(|_| "cannot normalize reasoning summary")?;
-    }
-    if let Some(data) = data {
-        scratch.push(b',');
-        #[cfg(feature = "copy-profile")]
-        crate::json::copy_profile::record_normalized_input(id.len() + data.len());
-        serde_json::to_writer(
-            &mut *scratch,
-            &Canonical {
-                kind: "reasoning.encrypted",
-                format: "openai-responses-v1",
-                summary: None,
-                id: Some(id),
-                data: Some(data),
-            },
-        )
-        .map_err(|_| "cannot normalize encrypted reasoning")?;
-    } else {
-        #[cfg(feature = "copy-profile")]
-        crate::json::copy_profile::record_normalized_input(id.len());
-    }
-    scratch.push(b']');
-    Ok(JsonView::from_validated(
-        std::str::from_utf8(scratch).map_err(|_| "invalid reasoning JSON")?,
-    ))
-}
-
 #[derive(Serialize)]
 #[serde(untagged, bound(serialize = "S: AsRef<str>"))]
 pub(in crate::llm::text::protocol::openai_response::request) enum MessageOutput<'a, S: AsRef<str>> {
@@ -334,6 +273,7 @@ pub(in crate::llm::text::protocol::openai_response::request) enum MessageOutput<
 #[derive(Serialize)]
 #[serde(untagged, bound(serialize = "S: AsRef<str>"))]
 pub(in crate::llm::text::protocol::openai_response::request) enum ReasoningItemOutput<'a, S> {
+    Native(JsonView<&'a str>),
     Typed(ReasoningOutput<Summaries<'a, S>, &'a str>),
     View(ReasoningOutput<ViewSummaries<'a>, JsonView<&'a str>>),
 }
@@ -357,56 +297,63 @@ pub(in crate::llm::text::protocol::openai_response::request) struct ViewSummarie
 
 type RawDetail<'a> = (&'static str, Option<JsonView<&'a str>>, JsonView<&'a str>);
 
-fn raw_detail(part: JsonView<&str>) -> Result<RawDetail<'_>, &'static str> {
-    let (mut kind, mut format, mut id, mut summary, mut data) = (None, false, None, None, None);
-    for (key, value) in part.members().ok_or("expected reasoning detail object")? {
-        match key
-            .decode_string(&mut [0; 8])
-            .map_err(|_| "invalid reasoning key")?
-        {
-            "type" => {
-                kind = Some(
-                    match value
+impl MessageOutput<'_, String> {
+    fn raw_detail(part: JsonView<&str>) -> Result<RawDetail<'_>, &'static str> {
+        let (mut kind, mut format, mut id, mut summary, mut data) = (None, false, None, None, None);
+        for (key, value) in part.members().ok_or("expected reasoning detail object")? {
+            match key
+                .decode_string(&mut [0; 8])
+                .map_err(|_| "invalid reasoning key")?
+            {
+                "type" => {
+                    kind = Some(
+                        match value
+                            .decode_string(&mut [0; 32])
+                            .map_err(|_| "invalid reasoning type")?
+                        {
+                            "reasoning.summary" | "summary" => "summary",
+                            "reasoning.encrypted" | "encrypted" => "encrypted",
+                            _ => return Err("unsupported reasoning type"),
+                        },
+                    )
+                }
+                "format" => {
+                    format = value
                         .decode_string(&mut [0; 32])
-                        .map_err(|_| "invalid reasoning type")?
-                    {
-                        "reasoning.summary" | "summary" => "summary",
-                        "reasoning.encrypted" | "encrypted" => "encrypted",
-                        _ => return Err("unsupported reasoning type"),
-                    },
-                )
+                        .is_ok_and(|value| value == "openai-responses-v1")
+                }
+                "id" => id = Some(value),
+                "summary" => summary = Some(value),
+                "data" => data = Some(value),
+                _ => {}
             }
-            "format" => {
-                format = value
-                    .decode_string(&mut [0; 32])
-                    .is_ok_and(|value| value == "openai-responses-v1")
+        }
+        if !format {
+            return Err("invalid OpenAI reasoning format");
+        }
+        match (kind, id, summary, data) {
+            (Some("summary"), id, Some(text), None)
+                if MessageOutput::is_nonempty_json_text(text) || text.as_str() == "\"\"" =>
+            {
+                Ok((
+                    "summary",
+                    id.filter(|id| MessageOutput::is_nonempty_json_text(*id)),
+                    text,
+                ))
             }
-            "id" => id = Some(value),
-            "summary" => summary = Some(value),
-            "data" => data = Some(value),
-            _ => {}
+            (Some("encrypted"), Some(id), None, Some(data))
+                if MessageOutput::is_nonempty_json_text(id)
+                    && MessageOutput::is_nonempty_json_text(data) =>
+            {
+                Ok(("encrypted", Some(id), data))
+            }
+            _ => Err("invalid OpenAI reasoning detail"),
         }
     }
-    if !format {
-        return Err("invalid OpenAI reasoning format");
-    }
-    match (kind, id, summary, data) {
-        (Some("summary"), id, Some(text), None)
-            if is_nonempty_json_text(text) || text.as_str() == "\"\"" =>
-        {
-            Ok(("summary", id.filter(|id| is_nonempty_json_text(*id)), text))
-        }
-        (Some("encrypted"), Some(id), None, Some(data))
-            if is_nonempty_json_text(id) && is_nonempty_json_text(data) =>
-        {
-            Ok(("encrypted", Some(id), data))
-        }
-        _ => Err("invalid OpenAI reasoning detail"),
-    }
-}
 
-fn is_nonempty_json_text(view: JsonView<&str>) -> bool {
-    view.as_str().starts_with('"') && view.as_str().len() > 2
+    fn is_nonempty_json_text(view: JsonView<&str>) -> bool {
+        view.as_str().starts_with('"') && view.as_str().len() > 2
+    }
 }
 
 impl Serialize for ViewSummaries<'_> {
@@ -420,7 +367,8 @@ impl Serialize for ViewSummaries<'_> {
         }
         let mut seq = serializer.serialize_seq(None)?;
         for part in self.0.items().into_iter().flatten() {
-            let (kind, _, text) = raw_detail(part).map_err(serde::ser::Error::custom)?;
+            let (kind, _, text) =
+                MessageOutput::raw_detail(part).map_err(serde::ser::Error::custom)?;
             if kind == "summary" {
                 seq.serialize_element(&Summary {
                     kind: "summary_text",
@@ -454,72 +402,81 @@ impl<S: AsRef<str>> Serialize for Summaries<'_, S> {
     }
 }
 
-pub(in crate::llm::text::protocol::openai_response::request) fn reasoning_output<S: AsRef<str>>(
-    value: &Message<S>,
-) -> Result<Option<ReasoningItemOutput<'_, S>>, &'static str> {
-    if value.reasoning_details.is_some() && value.role != Role::Assistant {
-        return Err("OpenAI reasoning requires an assistant message");
-    }
-    let details = match &value.reasoning_details {
-        None => return Ok(None),
-        Some(Collection::Single(detail)) => std::slice::from_ref(detail),
-        Some(Collection::Owned(details)) => details,
-        Some(Collection::View(view)) => {
-            let view = view.borrowed();
-            let mut encrypted_content = None;
-            let mut item_id = None;
-            for part in view.items().ok_or("expected reasoning array")? {
-                let (kind, id, data) = raw_detail(part)?;
-                if let Some(id) = id {
-                    if item_id
-                        .is_some_and(|previous: JsonView<&str>| previous.as_str() != id.as_str())
-                    {
-                        return Err("conflicting reasoning item IDs");
+impl MessageOutput<'_, String> {
+    pub(in crate::llm::text::protocol::openai_response::request) fn reasoning_output<
+        S: AsRef<str>,
+    >(
+        value: &Message<S>,
+    ) -> Result<Option<ReasoningItemOutput<'_, S>>, &'static str> {
+        if value.reasoning_details.is_some() && value.role != Role::Assistant {
+            return Err("OpenAI reasoning requires an assistant message");
+        }
+        let details = match &value.reasoning_details {
+            None => return Ok(None),
+            Some(Collection::Single(detail)) => std::slice::from_ref(detail),
+            Some(Collection::Owned(details)) => details,
+            Some(Collection::View(view)) => {
+                let view = view.borrowed();
+                if view.projection() == ArrayProjection::ResponsesReasoning {
+                    return Ok(Some(ReasoningItemOutput::Native(
+                        view.projected(ArrayProjection::Raw),
+                    )));
+                }
+                let mut encrypted_content = None;
+                let mut item_id = None;
+                for part in view.items().ok_or("expected reasoning array")? {
+                    let (kind, id, data) = MessageOutput::raw_detail(part)?;
+                    if let Some(id) = id {
+                        if item_id.is_some_and(|previous: JsonView<&str>| {
+                            previous.as_str() != id.as_str()
+                        }) {
+                            return Err("conflicting reasoning item IDs");
+                        }
+                        item_id = Some(id);
                     }
-                    item_id = Some(id);
+                    if kind == "encrypted" && encrypted_content.replace(data).is_some() {
+                        return Err("multiple encrypted reasoning details");
+                    }
                 }
-                if kind == "encrypted" && encrypted_content.replace(data).is_some() {
-                    return Err("multiple encrypted reasoning details");
+                let id = item_id.ok_or("missing reasoning item id")?;
+                return Ok(Some(ReasoningItemOutput::View(ReasoningOutput {
+                    kind: "reasoning",
+                    id,
+                    summary: ViewSummaries(view),
+                    encrypted_content,
+                })));
+            }
+        };
+        let mut encrypted_content = None;
+        let mut item_id = None;
+        for detail in details {
+            if detail.format.as_ref().map(AsRef::as_ref) != Some("openai-responses-v1") {
+                return Err("invalid OpenAI reasoning format");
+            }
+            if let Some(id) = detail.id.as_ref().map(AsRef::as_ref) {
+                if id.is_empty() || item_id.is_some_and(|previous| previous != id) {
+                    return Err("invalid or conflicting reasoning item ID");
                 }
+                item_id = Some(id);
             }
-            let id = item_id.ok_or("missing reasoning item id")?;
-            return Ok(Some(ReasoningItemOutput::View(ReasoningOutput {
-                kind: "reasoning",
-                id,
-                summary: ViewSummaries(view),
-                encrypted_content,
-            })));
-        }
-    };
-    let mut encrypted_content = None;
-    let mut item_id = None;
-    for detail in details {
-        if detail.format.as_ref().map(AsRef::as_ref) != Some("openai-responses-v1") {
-            return Err("invalid OpenAI reasoning format");
-        }
-        if let Some(id) = detail.id.as_ref().map(AsRef::as_ref) {
-            if id.is_empty() || item_id.is_some_and(|previous| previous != id) {
-                return Err("invalid or conflicting reasoning item ID");
+            match &detail.content {
+                ReasoningDetailContent::Encrypted { data }
+                    if !data.as_ref().is_empty() && encrypted_content.is_none() =>
+                {
+                    encrypted_content = Some(data.as_ref());
+                }
+                ReasoningDetailContent::Summary { .. } => {}
+                _ => return Err("unsupported reasoning history"),
             }
-            item_id = Some(id);
         }
-        match &detail.content {
-            ReasoningDetailContent::Encrypted { data }
-                if !data.as_ref().is_empty() && encrypted_content.is_none() =>
-            {
-                encrypted_content = Some(data.as_ref());
-            }
-            ReasoningDetailContent::Summary { .. } => {}
-            _ => return Err("unsupported reasoning history"),
-        }
+        let id = item_id.ok_or("missing reasoning item id")?;
+        Ok(Some(ReasoningItemOutput::Typed(ReasoningOutput {
+            kind: "reasoning",
+            id,
+            summary: Summaries(details),
+            encrypted_content,
+        })))
     }
-    let id = item_id.ok_or("missing reasoning item id")?;
-    Ok(Some(ReasoningItemOutput::Typed(ReasoningOutput {
-        kind: "reasoning",
-        id,
-        summary: Summaries(details),
-        encrypted_content,
-    })))
 }
 
 impl<'a, S: AsRef<str>> TryFrom<(&'a Message<S>, usize)> for MessageOutput<'a, S> {
@@ -620,25 +577,27 @@ impl<'a, S: AsRef<str>> TryFrom<(&'a Message<S>, usize)> for MessageOutput<'a, S
         })
     }
 }
-pub(in crate::llm::text::protocol::openai_response::request) fn item_count<S: AsRef<str>>(
-    value: &Message<S>,
-) -> usize {
-    match &value.tool_calls {
-        None if value.role == Role::Assistant
-            && value.reasoning_details.is_some()
-            && matches!(value.content, None | Some(Content::Null))
-            && value.tool_call_id.is_none() =>
-        {
-            0
-        }
-        None => 1,
-        Some(calls) => {
-            usize::from(matches!(value.content, Some(Content::Text(_))))
-                + match calls {
-                    Collection::Single(_) => 1,
-                    Collection::Owned(v) => v.len(),
-                    Collection::View(v) => v.borrowed().items().map_or(0, Iterator::count),
-                }
+impl MessageOutput<'_, String> {
+    pub(in crate::llm::text::protocol::openai_response::request) fn item_count<S: AsRef<str>>(
+        value: &Message<S>,
+    ) -> usize {
+        match &value.tool_calls {
+            None if value.role == Role::Assistant
+                && value.reasoning_details.is_some()
+                && matches!(value.content, None | Some(Content::Null))
+                && value.tool_call_id.is_none() =>
+            {
+                0
+            }
+            None => 1,
+            Some(calls) => {
+                usize::from(matches!(value.content, Some(Content::Text(_))))
+                    + match calls {
+                        Collection::Single(_) => 1,
+                        Collection::Owned(v) => v.len(),
+                        Collection::View(v) => v.borrowed().items().map_or(0, Iterator::count),
+                    }
+            }
         }
     }
 }

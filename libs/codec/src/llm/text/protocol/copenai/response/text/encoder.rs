@@ -9,6 +9,7 @@ use serde::Serialize;
 pub struct CompatibleOpenAITextResponseEncoder {
     writer: TextResponseWriter,
     pending: Option<Field>,
+    created: Option<u64>,
     metadata_index: usize,
     metadata: bool,
     usage: bool,
@@ -37,9 +38,6 @@ impl CompatibleOpenAITextResponseEncoder {
                             "response-level incomplete status",
                         ));
                     }
-                    if metadata.created.is_none() {
-                        return Err(EncoderError::InvalidInput("missing created"));
-                    }
                     !self.metadata
                 }
                 TextResponseComponent::Choice(choice) => {
@@ -48,7 +46,12 @@ impl CompatibleOpenAITextResponseEncoder {
                     }
                     if !matches!(
                         choice.output.message.content,
-                        None | Some(Content::Null | Content::Text(_))
+                        None | Some(
+                            Content::Null
+                                | Content::Text(_)
+                                | Content::Object(_)
+                                | Content::Array(_)
+                        )
                     ) || choice.output.message.tool_call_id.is_some()
                     {
                         return Err(EncoderError::Unsupported("non-text chat response message"));
@@ -57,6 +60,7 @@ impl CompatibleOpenAITextResponseEncoder {
                 }
                 TextResponseComponent::TextBlock(_)
                 | TextResponseComponent::AnnotatedTextBlock { .. }
+                | TextResponseComponent::HostedToolBlock(_)
                 | TextResponseComponent::ToolCall(_)
                 | TextResponseComponent::ReasoningBlock(_)
                 | TextResponseComponent::CompletionStatus { .. }
@@ -85,6 +89,11 @@ impl CompatibleOpenAITextResponseEncoder {
         output: &mut [u8],
         written: &mut usize,
     ) -> Result<bool, EncoderError> {
+        let created = *self.created.get_or_insert_with(|| {
+            metadata
+                .created
+                .unwrap_or_else(crate::llm::text::component::ResponseMetadata::response_timestamp)
+        });
         loop {
             let done = match self.metadata_index {
                 0 => self
@@ -95,7 +104,7 @@ impl CompatibleOpenAITextResponseEncoder {
                     .value(Some("id"), &metadata.id, output, written)?,
                 2 => self
                     .writer
-                    .value(Some("created"), &metadata.created, output, written)?,
+                    .value(Some("created"), &created, output, written)?,
                 3 => self
                     .writer
                     .value(Some("model"), &metadata.model, output, written)?,
@@ -137,6 +146,7 @@ impl CompatibleOpenAITextResponseEncoder {
         let complete = match component {
             TextResponseComponent::TextBlock(_)
             | TextResponseComponent::AnnotatedTextBlock { .. }
+            | TextResponseComponent::HostedToolBlock(_)
             | TextResponseComponent::ToolCall(_)
             | TextResponseComponent::ReasoningBlock(_)
             | TextResponseComponent::CompletionStatus { .. }

@@ -102,10 +102,6 @@ impl<'a> NativeCalls<'a> {
             )
             .map_err(|_| "invalid Ollama tool name")?;
             let index = calls.insert(None, name)?;
-            #[cfg(feature = "copy-profile")]
-            crate::json::copy_profile::record_normalized_input(
-                name.len() + call.function.name.get().len() + call.function.arguments.get().len(),
-            );
             let value = Call {
                 id: calls.id(index),
                 kind: Kind::Function,
@@ -149,20 +145,30 @@ impl<S: AsRef<str>> OutputCalls<'_, S> {
                     .ok_or("invalid tool array")?
                     .enumerate()
                 {
-                    let call: Call<'_> =
-                        serde_json::from_str(item.as_str()).map_err(|_| "invalid tool call")?;
-                    let mut id = [0; 4096];
-                    let mut name = [0; 4096];
+                    let (id, name, raw) =
+                        if view.projection() == crate::json::ArrayProjection::ToolUse {
+                            (
+                                item.member("id").ok_or("missing tool ID")?.as_str(),
+                                item.member("name").ok_or("missing tool name")?.as_str(),
+                                item.member("input").ok_or("missing tool input")?.as_str(),
+                            )
+                        } else {
+                            let call: Call<'_> = serde_json::from_str(item.as_str())
+                                .map_err(|_| "invalid tool call")?;
+                            (
+                                call.id.get(),
+                                call.function.name.get(),
+                                call.function.arguments.get(),
+                            )
+                        };
+                    let mut id_buffer = [0; 4096];
+                    let mut name_buffer = [0; 4096];
                     let mut args = [0; 4096];
-                    let id =
-                        compallm_serde_rules::string::decode(call.id.get().as_bytes(), &mut id)
-                            .map_err(|_| "invalid tool ID")?;
-                    let name = compallm_serde_rules::string::decode(
-                        call.function.name.get().as_bytes(),
-                        &mut name,
-                    )
-                    .map_err(|_| "invalid tool name")?;
-                    let raw = call.function.arguments.get();
+                    let id = compallm_serde_rules::string::decode(id.as_bytes(), &mut id_buffer)
+                        .map_err(|_| "invalid tool ID")?;
+                    let name =
+                        compallm_serde_rules::string::decode(name.as_bytes(), &mut name_buffer)
+                            .map_err(|_| "invalid tool name")?;
                     let arguments = if raw.starts_with('"') {
                         compallm_serde_rules::string::decode(raw.as_bytes(), &mut args)
                             .map_err(|_| "invalid tool arguments")?

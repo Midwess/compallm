@@ -316,10 +316,22 @@ impl AnthropicRequestEncoder<'_> {
                 C::Provider(_)
                 | C::StreamOptions(_)
                 | C::PreviousResponseId(_)
-                | C::PreviousCompletionId(_),
+                | C::PreviousCompletionId(_)
+                | C::Store(_)
+                | C::Include(_)
+                | C::ConversationId(_),
             ) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
+            Some(C::CacheControl(value)) => {
+                let result = if value.borrowed().members().is_some() {
+                    self.request
+                        .encode_value(Some("cache_control"), value, output)
+                } else {
+                    Err(RequestEncodeError::InvalidState)
+                };
+                return self.complete_component(result);
             }
             Some(C::Reasoning(value)) => {
                 if self.output_config_written && value.effort.is_some() {
@@ -327,7 +339,11 @@ impl AnthropicRequestEncoder<'_> {
                     return Err(RequestEncodeError::InvalidState);
                 }
                 self.reasoning_effort = self.reasoning_effort.or(value.effort);
-                if value.enabled.is_some() || value.max_tokens.is_some() {
+                if value.enabled.is_some()
+                    || value.max_tokens.is_some()
+                    || value.between_tools
+                    || value.display.is_some()
+                {
                     let mut settings = *value;
                     if self.reasoning_effort.is_some() {
                         settings.max_tokens = None;
@@ -399,6 +415,7 @@ enum Field {
     Stream,
     Reasoning,
     ResponseFormat,
+    CacheControl,
     Omitted,
 }
 
@@ -418,13 +435,17 @@ impl<S> TryFrom<&TextRequestComponent<S>> for Field {
             C::ParallelToolCalls(_) => Self::ParallelToolCalls,
             C::Stream(_) => Self::Stream,
             C::Reasoning(_) => Self::Reasoning,
+            C::CacheControl(_) => Self::CacheControl,
             C::ResponseFormat(_) => Self::ResponseFormat,
             C::TopP(_) => Self::TopP,
             C::TopK(_) => Self::TopK,
             C::Provider(_)
             | C::StreamOptions(_)
             | C::PreviousResponseId(_)
-            | C::PreviousCompletionId(_) => Self::Omitted,
+            | C::PreviousCompletionId(_)
+            | C::Store(_)
+            | C::Include(_)
+            | C::ConversationId(_) => Self::Omitted,
         })
     }
 }

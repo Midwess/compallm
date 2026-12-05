@@ -11,5 +11,3 @@ pub use decoder::CompatibleOpenAIRequestDecoder;
 pub use encoder::{
     CompatibleOpenAIRequestEncoder, CompatibleOpenAIRequestEncoderConfiguration, RequestEncodeError,
 };
-
-pub(in crate::llm::text::protocol) use component::serialize_chat_request_message;

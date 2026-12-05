@@ -83,7 +83,7 @@ impl Calls {
             .find(|(_, entry)| !entry.consumed && &self.text[entry.id.clone()] == id)
             .ok_or("unmatched Gemini tool result")?;
         let name = &self.text[entry.name.clone()];
-        let native = native_id(&self.text[entry.id.clone()]);
+        let native = Calls::native_id(&self.text[entry.id.clone()]);
         if native.is_none()
             && self.entries[..index]
                 .iter()
@@ -97,8 +97,8 @@ impl Calls {
     pub fn consume(&mut self, index: usize) {
         self.entries[index].consumed = true;
     }
-}
 
-pub(in crate::llm::text::protocol::gemini::request) fn native_id(id: &str) -> Option<&str> {
-    (!id.starts_with(LOCAL_PREFIX) && !id.is_empty()).then_some(id)
+    pub(in crate::llm::text::protocol::gemini::request) fn native_id(id: &str) -> Option<&str> {
+        (!id.starts_with(LOCAL_PREFIX) && !id.is_empty()).then_some(id)
+    }
 }

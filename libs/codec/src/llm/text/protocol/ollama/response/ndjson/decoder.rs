@@ -1,4 +1,4 @@
-use super::super::wire::{Call, Calls, Document, normalize_reason};
+use super::super::wire::{Call, Calls, Document};
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonDecoder};
 use crate::llm::text::component::{
@@ -126,7 +126,11 @@ impl Decoder for OllamaNdjsonResponseDecoder {
             _ => return Err(E::Incomplete),
         }
         let body: Document<'a> = self.json.deserialize_current(source)?;
-        let (component, terminal) = project(body, &mut self.next_call_index, &mut self.seen_calls)?;
+        let (component, terminal) = OllamaNdjsonResponseDecoder::project(
+            body,
+            &mut self.next_call_index,
+            &mut self.seen_calls,
+        )?;
         self.phase = if terminal {
             P::TerminalDelimiter
         } else {
@@ -146,54 +150,57 @@ impl Decoder for OllamaNdjsonResponseDecoder {
     }
 }
 
-fn project<'a>(
-    body: Document<'a>,
-    next_call_index: &mut u32,
-    seen_calls: &mut bool,
-) -> Result<(SSETextResponseComponent<&'a str>, bool), OllamaNdjsonResponseDecodeError> {
-    use OllamaNdjsonResponseDecodeError as E;
-    use SSETextResponseComponent as C;
-    let metadata = ResponseMetadata {
-        id: "",
-        model: body.model.as_ref().map_or("", |text| text.0),
-        created: None,
-        provider: None,
-        system_fingerprint: None,
-        service_tier: None,
-        incomplete: None,
-    };
-    let timing = body.timing();
-    if let Some(Text(message)) = body.error {
-        if body.done.is_some()
-            || body.message.is_some()
-            || !timing.is_empty()
-            || body.done_reason.is_some()
-            || body.prompt_eval_count.is_some()
-            || body.eval_count.is_some()
-        {
-            return Err(E::Invalid("mixed error and chat record"));
-        }
-        return Ok((
-            C::Error {
-                metadata,
-                choices: Collection::Owned(Vec::new()),
-                usage: None,
-                error: ResponseError {
-                    code: 500,
-                    message,
-                    metadata: None,
+impl OllamaNdjsonResponseDecoder {
+    fn project<'a>(
+        body: Document<'a>,
+        next_call_index: &mut u32,
+        seen_calls: &mut bool,
+    ) -> Result<(SSETextResponseComponent<&'a str>, bool), OllamaNdjsonResponseDecodeError> {
+        use OllamaNdjsonResponseDecodeError as E;
+        use SSETextResponseComponent as C;
+        let metadata = ResponseMetadata {
+            id: "",
+            model: body.model.as_ref().map_or("", |text| text.0),
+            created: None,
+            provider: None,
+            system_fingerprint: None,
+            service_tier: None,
+            incomplete: None,
+        };
+        let timing = body.timing();
+        if let Some(Text(message)) = body.error {
+            if body.done.is_some()
+                || body.message.is_some()
+                || !timing.is_empty()
+                || body.done_reason.is_some()
+                || body.prompt_eval_count.is_some()
+                || body.eval_count.is_some()
+            {
+                return Err(E::Invalid("mixed error and chat record"));
+            }
+            return Ok((
+                C::Error {
+                    metadata,
+                    choices: Collection::Owned(Vec::new()),
+                    usage: None,
+                    error: ResponseError {
+                        code: 500,
+                        message,
+                        metadata: None,
+                    },
                 },
-            },
-            true,
-        ));
-    }
-    if metadata.model.is_empty() {
-        return Err(E::Invalid("missing model"));
-    }
-    let done = body.done.ok_or(E::Invalid("missing done flag"))?;
-    let native = body.done_reason.map(|text| text.0);
-    let usage =
-        if body.prompt_eval_count.is_some() || body.eval_count.is_some() || !timing.is_empty() {
+                true,
+            ));
+        }
+        if metadata.model.is_empty() {
+            return Err(E::Invalid("missing model"));
+        }
+        let done = body.done.ok_or(E::Invalid("missing done flag"))?;
+        let native = body.done_reason.map(|text| text.0);
+        let usage = if body.prompt_eval_count.is_some()
+            || body.eval_count.is_some()
+            || !timing.is_empty()
+        {
             let prompt_tokens = body.prompt_eval_count.unwrap_or(0);
             let completion_tokens = body.eval_count.unwrap_or(0);
             Some(ResponseUsage {
@@ -212,77 +219,82 @@ fn project<'a>(
         } else {
             None
         };
-    if !done && (native.is_some() || usage.is_some()) {
-        return Err(E::Invalid("finish details on nonterminal record"));
-    }
-    let output = if let Some(message) = body.message {
-        let tool_calls = match message.tool_calls {
-            Calls::Empty => None,
-            Calls::Single(call) => Some(Collection::Single(project_call(call, next_call_index)?)),
-            Calls::Multiple(calls) => Some(Collection::Owned(
-                calls
-                    .into_iter()
-                    .map(|call| project_call(call, next_call_index))
-                    .collect::<Result<_, _>>()?,
-            )),
-        };
-        *seen_calls |= tool_calls.is_some();
-        TextDelta {
-            role: Some(Role::Assistant),
-            content: Some(Content::Text(message.content.0)),
-            reasoning_content: message.thinking.map(|text| text.0),
-            tool_calls,
-            ..Default::default()
+        if !done && (native.is_some() || usage.is_some()) {
+            return Err(E::Invalid("finish details on nonterminal record"));
         }
-    } else if done {
-        TextDelta::default()
-    } else {
-        return Err(E::Invalid("missing assistant message"));
-    };
-    let choices = Collection::Single(ResponseChoice {
-        index: 0,
-        output,
-        finish_reason: done.then(|| {
-            if *seen_calls && matches!(native, None | Some("stop")) {
-                "tool_calls"
-            } else {
-                native.map_or("stop", normalize_reason)
+        let output = if let Some(message) = body.message {
+            let tool_calls = match message.tool_calls {
+                Calls::Empty => None,
+                Calls::Single(call) => Some(Collection::Single(
+                    OllamaNdjsonResponseDecoder::project_call(call, next_call_index)?,
+                )),
+                Calls::Multiple(calls) => Some(Collection::Owned(
+                    calls
+                        .into_iter()
+                        .map(|call| {
+                            OllamaNdjsonResponseDecoder::project_call(call, next_call_index)
+                        })
+                        .collect::<Result<_, _>>()?,
+                )),
+            };
+            *seen_calls |= tool_calls.is_some();
+            TextDelta {
+                role: Some(Role::Assistant),
+                content: Some(Content::Text(message.content.0)),
+                reasoning_content: message.thinking.map(|text| text.0),
+                tool_calls,
+                ..Default::default()
             }
-        }),
-        native_finish_reason: native,
-        logprobs: None,
-    });
-    Ok((
-        C::Delta {
-            metadata,
-            choices,
-            usage,
-        },
-        done,
-    ))
-}
-
-fn project_call<'a>(
-    call: Call<'a>,
-    next_index: &mut u32,
-) -> Result<ToolCallDelta<&'a str>, OllamaNdjsonResponseDecodeError> {
-    use OllamaNdjsonResponseDecodeError as E;
-    let index = call.function.index.unwrap_or(*next_index);
-    *next_index = (*next_index).max(
-        index
-            .checked_add(1)
-            .ok_or(E::Invalid("tool call index overflow"))?,
-    );
-    if call.function.arguments.members().is_none()
-        || call.id.as_ref().is_some_and(|id| id.0.is_empty())
-    {
-        return Err(E::Invalid("invalid Ollama tool call"));
+        } else if done {
+            TextDelta::default()
+        } else {
+            return Err(E::Invalid("missing assistant message"));
+        };
+        let choices = Collection::Single(ResponseChoice {
+            index: 0,
+            output,
+            finish_reason: done.then(|| {
+                if *seen_calls && matches!(native, None | Some("stop")) {
+                    "tool_calls"
+                } else {
+                    native.map_or("stop", Document::normalize_reason)
+                }
+            }),
+            native_finish_reason: native,
+            logprobs: None,
+        });
+        Ok((
+            C::Delta {
+                metadata,
+                choices,
+                usage,
+            },
+            done,
+        ))
     }
-    Ok(ToolCallDelta {
-        index,
-        id: call.id.map(|id| id.0),
-        kind: Some(ToolType::Function),
-        name: Some(call.function.name),
-        arguments: Some(call.function.arguments.as_str()),
-    })
+
+    fn project_call<'a>(
+        call: Call<'a>,
+        next_index: &mut u32,
+    ) -> Result<ToolCallDelta<&'a str>, OllamaNdjsonResponseDecodeError> {
+        use OllamaNdjsonResponseDecodeError as E;
+        let index = call.function.index.unwrap_or(*next_index);
+        *next_index = (*next_index).max(
+            index
+                .checked_add(1)
+                .ok_or(E::Invalid("tool call index overflow"))?,
+        );
+        if call.function.arguments.members().is_none()
+            || call.id.as_ref().is_some_and(|id| id.0.is_empty())
+        {
+            return Err(E::Invalid("invalid Ollama tool call"));
+        }
+        Ok(ToolCallDelta {
+            index,
+            id: call.id.map(|id| id.0),
+            kind: Some(ToolType::Function),
+            name: Some(call.function.name),
+            arguments: Some(call.function.arguments.as_str()),
+        })
+    }
 }

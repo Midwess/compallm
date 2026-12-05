@@ -117,13 +117,6 @@ fn fragmented_request_matches_contiguous_request() {
         components
     };
     assert_eq!(decode(1), decode(16 * 1024));
-    #[cfg(feature = "copy-profile")]
-    {
-        use codec::json::copy_profile::take_copied_input_bytes;
-        take_copied_input_bytes();
-        decode(16 * 1024);
-        assert_eq!(take_copied_input_bytes(), 0);
-    }
 }
 
 #[path = "support/response.rs"]

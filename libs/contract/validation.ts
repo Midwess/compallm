@@ -1314,7 +1314,13 @@ export type ProviderCatalogFilterInputFormInput = z.input<typeof ProviderCatalog
 export type ProviderCatalogFilterInputFormOutput = z.output<typeof ProviderCatalogFilterInput>
 export const ProviderCatalogModelInputConstraints = {} as const
 export const ProviderCatalogModelInputInput = {}
-export const ProviderCatalogModelInput = z.object({ id: inputString({}), protocol: TextModelProtocol }).strict()
+export const ProviderCatalogModelInput = z
+  .object({
+    id: inputString({}).nullable().optional(),
+    protocol: TextModelProtocol,
+    configuration: ModelCatalogCustomizeInput.nullable().optional(),
+  })
+  .strict()
 export type ProviderCatalogModelInputFormInput = z.input<typeof ProviderCatalogModelInput>
 export type ProviderCatalogModelInputFormOutput = z.output<typeof ProviderCatalogModelInput>
 export const ProviderCatalogOrderInputConstraints = {} as const

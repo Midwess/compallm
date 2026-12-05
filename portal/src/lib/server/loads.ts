@@ -7,6 +7,7 @@ export async function providerLoad(event: RequestEvent, savedId?: string) {
   const api = event.locals.portal
   const user = await api.requireUser(event.params.organization)
   const destination = readProviderUrl({ pathname: event.url.pathname, search: event.url.search, hash: '' })
+  const catalogId = !savedId && destination.step === 'configure' ? destination.provider : null
   const [list, provider, model, global, saved] = await Promise.all([
     !savedId && destination.step === 'choose'
       ? api
@@ -15,27 +16,23 @@ export async function providerLoad(event: RequestEvent, savedId?: string) {
           })
           .then((r) => r.effectiveProviderCatalogs)
       : undefined,
-    !savedId && destination.provider
+    catalogId
       ? api
-          .query('ProviderCatalogEffectiveProviderCatalog', { effectiveProviderCatalogId: destination.provider })
+          .query('ProviderCatalogEffectiveProviderCatalog', { effectiveProviderCatalogId: catalogId })
           .then((r) => r.effectiveProviderCatalog?.node ?? null)
       : undefined,
-    !savedId && destination.provider && destination.model && !destination.model.startsWith('draft:')
+    catalogId && destination.model && !destination.model.startsWith('draft:')
       ? api
           .query('ProviderCatalogEffectiveModelCatalog', {
-            effectiveModelCatalogProviderCatalogId: destination.provider,
+            effectiveModelCatalogProviderCatalogId: catalogId,
             effectiveModelCatalogId: destination.model,
           })
           .then((r) => r.effectiveModelCatalog?.node ?? null)
       : undefined,
-    !savedId &&
-    destination.provider &&
-    destination.model &&
-    !destination.model.startsWith('custom:') &&
-    !destination.model.startsWith('draft:')
+    catalogId && destination.model && !destination.model.startsWith('custom:') && !destination.model.startsWith('draft:')
       ? api
           .query('ProviderCatalogModelCatalog', {
-            modelCatalogProviderCatalogId: destination.provider,
+            modelCatalogProviderCatalogId: catalogId,
             modelCatalogId: destination.model,
           })
           .then((r) => r.modelCatalog?.node ?? null)

@@ -18,6 +18,10 @@ import type { AuthSessionStore } from '$houdini/plugins/houdini-svelte/stores/Au
 import type { AuthSession2Store } from '$houdini/plugins/houdini-svelte/stores/AuthSession2'
 import type { AuthSessionRevokeStore } from '$houdini/plugins/houdini-svelte/stores/AuthSessionRevoke'
 import type { AuthUserProfileStore } from '$houdini/plugins/houdini-svelte/stores/AuthUserProfile'
+import type { IntegratedModelUpdateStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedModelUpdate'
+import type { IntegratedProviderDeleteStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedProviderDelete'
+import type { IntegratedProviderReplaceKeyStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedProviderReplaceKey'
+import type { IntegratedProviderUpdateStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedProviderUpdate'
 import type { OnboardingAnalyticUserProfilePutStore } from '$houdini/plugins/houdini-svelte/stores/OnboardingAnalyticUserProfilePut'
 import type { OnboardingGenerateUrlAvatarUrlStore } from '$houdini/plugins/houdini-svelte/stores/OnboardingGenerateUrlAvatarUrl'
 import type { OnboardingOnboardingAdvanceStore } from '$houdini/plugins/houdini-svelte/stores/OnboardingOnboardingAdvance'
@@ -315,6 +319,48 @@ export function graphql(str: `query AuthUserProfile($userProfileId: ID!) {
   }
 }
 `): AuthUserProfileStore;
+export function graphql(str: `mutation IntegratedModelUpdate($providerId: ID!, $id: ID!, $input: ModelCatalogCustomizeInput!) {
+  integratedModelUpdate(providerId: $providerId, id: $id, input: $input) {
+    node {
+      id
+      catalog {
+        name
+        path
+        contextTokens
+        inputPrice
+        outputPrice
+        cachedPrice
+        headerNames
+      }
+    }
+  }
+}
+`): IntegratedModelUpdateStore;
+export function graphql(str: `mutation IntegratedProviderDelete($id: ID!) {
+  integratedProviderDelete(id: $id) {
+    node
+  }
+}
+`): IntegratedProviderDeleteStore;
+export function graphql(str: `mutation IntegratedProviderReplaceKey($id: ID!, $apiKey: String!) {
+  integratedProviderReplaceKey(id: $id, apiKey: $apiKey) {
+    node
+  }
+}
+`): IntegratedProviderReplaceKeyStore;
+export function graphql(str: `mutation IntegratedProviderUpdate($id: ID!, $input: ProviderPatchInput!) {
+  integratedProviderUpdate(id: $id, input: $input) {
+    node {
+      id
+      name
+      catalog {
+        baseUrl
+        headerNames
+      }
+    }
+  }
+}
+`): IntegratedProviderUpdateStore;
 export function graphql(str: `mutation OnboardingAnalyticUserProfilePut($analyticUserProfilePutInput: AnalyticUserProfilePutInput!) {
   analyticUserProfilePut(input: $analyticUserProfilePutInput) {
     node {
@@ -1378,12 +1424,19 @@ export function graphql(str: `query ProviderProvider($providerId: ID!) {
       id
       name
       catalog {
+        name
+        headerNames
         logoUrl
         baseUrl
       }
       models {
         id
         catalog {
+          headerNames
+          bodyDefaults {
+            key
+            value
+          }
           name
           capabilities
           inputPrice
@@ -1401,6 +1454,14 @@ export function graphql(str: `query ProviderProvider($providerId: ID!) {
             output {
               configuration {
                 maxTokens
+                thinking {
+                  configuration {
+                    effortMapping {
+                      level
+                      value
+                    }
+                  }
+                }
               }
             }
           }

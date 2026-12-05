@@ -13,7 +13,7 @@ use compallm_core::{
 };
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder, QuerySelect,
-    RuntimeErr, Set, prelude::BigDecimal,
+    RuntimeErr, Set, prelude::BigDecimal, sea_query::Expr,
 };
 
 use crate::{
@@ -246,10 +246,102 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
 
     async fn update(
         &self,
-        mut provider: IntegratedProvider,
+        provider: IntegratedProvider,
     ) -> Result<IntegratedProvider, IntegratedProviderRepositoryError> {
-        let organization = database_id(provider.organization_id())?;
-        let id = database_id(provider.id())?;
+        self.update_with(provider.organization_id(), provider.id(), |_| Ok(provider))
+            .await
+    }
+
+    async fn delete(
+        &self,
+        organization_id: u64,
+        provider_id: u64,
+    ) -> Result<IntegratedProvider, IntegratedProviderRepositoryError> {
+        let organization = database_id(organization_id)?;
+        let id = database_id(provider_id)?;
+        let db = DbContext::current()?;
+        compallm_core::transaction!(db, {
+            let context = DbContext::current()?;
+            let connection = PostgresConnection::from_context(&context)?;
+            let rows = installations::Entity::delete_many()
+                .filter(installations::Column::Id.eq(id))
+                .filter(installations::Column::OrganizationId.eq(organization))
+                .exec_with_returning(connection)
+                .await
+                .map_err(write_error)?;
+            hydrate(connection, rows)
+                .await?
+                .pop()
+                .ok_or(IntegratedProviderRepositoryError::NotFound)
+        })
+    }
+}
+
+impl IntegratedProviderRepository {
+    pub async fn update_model(
+        &self,
+        model: IntegratedModel,
+        changed: &[String],
+    ) -> Result<IntegratedModel, IntegratedProviderRepositoryError> {
+        let id = database_id(model.id())?;
+        let provider_id = database_id(model.provider_id())?;
+        let revision = BigDecimal::from(
+            model
+                .catalog()
+                .revision_id
+                .context("missing installed model revision")?,
+        );
+        let db = DbContext::current()?;
+        compallm_core::transaction!(db, {
+            let context = DbContext::current()?;
+            let conn = PostgresConnection::from_context(&context)?;
+            let current = memberships::Entity::find_by_id(id)
+                .filter(memberships::Column::IntegratedProviderId.eq(provider_id))
+                .lock_exclusive()
+                .one(conn)
+                .await
+                .map_err(write_error)?
+                .ok_or(IntegratedProviderRepositoryError::NotFound)?;
+            if current.model_catalog_id != revision {
+                return Err(IntegratedProviderRepositoryError::Stale);
+            }
+            let next = crate::catalog::write::revise_installed_model(
+                conn,
+                revision,
+                model.catalog(),
+                changed,
+            )
+            .await
+            .map_err(write_error)?;
+            let result = memberships::Entity::update_many()
+                .col_expr(memberships::Column::ModelCatalogId, Expr::val(next.clone()))
+                .filter(memberships::Column::Id.eq(id))
+                .exec(conn)
+                .await
+                .map_err(write_error)?;
+            if result.rows_affected != 1 {
+                return Err(IntegratedProviderRepositoryError::NotFound);
+            }
+            let mut model = model;
+            model.catalog_mut().revision_id = Some(
+                next.to_plain_string()
+                    .parse()
+                    .context("model revision identity")?,
+            );
+            Ok(model)
+        })
+    }
+
+    pub async fn update_with(
+        &self,
+        organization_id: u64,
+        provider_id: u64,
+        change: impl FnOnce(
+            IntegratedProvider,
+        ) -> Result<IntegratedProvider, IntegratedProviderRepositoryError>,
+    ) -> Result<IntegratedProvider, IntegratedProviderRepositoryError> {
+        let organization = database_id(organization_id)?;
+        let id = database_id(provider_id)?;
         let db = DbContext::current()?;
         compallm_core::transaction!(db, {
             let context = DbContext::current()?;
@@ -270,6 +362,7 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
             .context("missing installed provider configuration")?;
             let current =
                 IntegratedProvider::try_from(InstalledProvider(row.clone(), config.clone()))?;
+            let mut provider = change(current.clone())?;
             if current.catalog().connection.base_url != provider.catalog().connection.base_url
                 && current.catalog().config_url == provider.catalog().config_url
             {
@@ -324,32 +417,6 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
         })
     }
 
-    async fn delete(
-        &self,
-        organization_id: u64,
-        provider_id: u64,
-    ) -> Result<IntegratedProvider, IntegratedProviderRepositoryError> {
-        let organization = database_id(organization_id)?;
-        let id = database_id(provider_id)?;
-        let db = DbContext::current()?;
-        compallm_core::transaction!(db, {
-            let context = DbContext::current()?;
-            let connection = PostgresConnection::from_context(&context)?;
-            let rows = installations::Entity::delete_many()
-                .filter(installations::Column::Id.eq(id))
-                .filter(installations::Column::OrganizationId.eq(organization))
-                .exec_with_returning(connection)
-                .await
-                .map_err(write_error)?;
-            hydrate(connection, rows)
-                .await?
-                .pop()
-                .ok_or(IntegratedProviderRepositoryError::NotFound)
-        })
-    }
-}
-
-impl IntegratedProviderRepository {
     pub async fn find_by_id(
         &self,
         id: u64,

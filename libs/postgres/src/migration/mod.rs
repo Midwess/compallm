@@ -2,6 +2,7 @@
 
 use sea_orm_migration::prelude::*;
 mod m20261205_000001_create_catalog;
+mod m20261205_000002_edit_integrated_models;
 
 mod m20261104_000001_create_users;
 mod m20261104_000002_create_organizations;
@@ -113,6 +114,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261117_000044_session_metadata::Migration),
             Box::new(m20261117_000045_drop_session_location::Migration),
             Box::new(m20261117_000046_session_lifetime::Migration),
+            Box::new(m20261205_000002_edit_integrated_models::Migration),
             // inject-above (do not remove this comment)
         ]
     }

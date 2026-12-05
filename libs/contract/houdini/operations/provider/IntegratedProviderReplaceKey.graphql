@@ -1,0 +1,5 @@
+mutation IntegratedProviderReplaceKey($id: ID!, $apiKey: String!) {
+  integratedProviderReplaceKey(id: $id, apiKey: $apiKey) {
+    node
+  }
+}

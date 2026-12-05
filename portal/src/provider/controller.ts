@@ -1,12 +1,11 @@
 import { cloneFormValue } from '@compallm/storybook'
 import {
   ProviderProviderStore,
-  ProviderModelCatalogCustomizeStore,
-  ProviderModelCatalogCreateStore,
-  ProviderModelCatalogResetStore,
-  ProviderModelCatalogDeleteStore,
+  IntegratedProviderUpdateStore,
+  IntegratedProviderReplaceKeyStore,
+  IntegratedProviderDeleteStore,
+  IntegratedModelUpdateStore,
   ProviderProviderCreateStore,
-  ProviderProviderLogoUploadStore,
   ProviderIntegratedModelRemoveStore,
 } from '@compallm/contract/houdini'
 import type { AppController, AppLoadingTask } from '@compallm/storybook'
@@ -31,6 +30,7 @@ import {
   ModelCatalogCreateInput,
   ModelCatalogEffectiveLimitsInput,
   ProviderCreateFromCatalogInput,
+  ProviderPatchInput,
   TextModelProtocol,
 } from '@compallm/contract/validation'
 
@@ -46,20 +46,24 @@ export class CreateProviderController implements Controller {
   private query?: string
   private provider?: string | null
   private model?: string | null
-  private departingModel?: string | null
   private confirmedModels = new Map<string, ModelDraft>()
-  private localModelIds = new Map<string, string>()
+  private initialModels = new Map<string, ModelDraft>()
+  private draftOverrides = new Map<string, ReturnType<typeof ModelCatalogCustomizeInput.parse>>()
   private writes = new Map<string, Promise<unknown>>()
-  private uploadedLogo?: { file: File; id: string }
-  private uploadRevision = 0
   private cursor?: string
   private appendFailed = false
   private loadedProvider?: string
   private readonly url: Pick<UrlController, 'store' | 'update' | 'back'>
-  private readonly organization: Pick<OrganizationController, 'getCurrentOrganization' | 'onProviderCreated'>
+  private readonly organization: Pick<
+    OrganizationController,
+    'getCurrentOrganization' | 'onProviderCreated' | 'onProviderUpdated' | 'onProviderDeleted'
+  >
   constructor(
     url: Pick<UrlController, 'store' | 'update' | 'back'>,
-    organization: Pick<OrganizationController, 'getCurrentOrganization' | 'onProviderCreated'>,
+    organization: Pick<
+      OrganizationController,
+      'getCurrentOrganization' | 'onProviderCreated' | 'onProviderUpdated' | 'onProviderDeleted'
+    >,
     app: Pick<AppController, 'createLoadingScope'>,
     private readonly routeData?: () => ProviderRouteData | undefined,
   ) {
@@ -104,7 +108,6 @@ export class CreateProviderController implements Controller {
     return this.stop
   }
   stop = () => {
-    this.uploadRevision++
     for (const task of this.loadingTasks.values()) task.cancel()
     this.loadingTasks.clear()
     this.owner?.abort()
@@ -127,7 +130,7 @@ export class CreateProviderController implements Controller {
       intent: 'edit',
       templatePreview: true,
       creationEnabled: false,
-      readOnly: true,
+      readOnly: false,
       step: 'configure',
       providerLoaded: false,
       providerLoading: true,
@@ -178,14 +181,33 @@ export class CreateProviderController implements Controller {
       maxContextTokens: v.contextTokens?.toString() ?? '',
       maxInputTokens: v.text.input.configuration?.maxTokens?.toString(),
       maxOutputTokens: v.text.output.configuration?.maxTokens?.toString(),
-      thinkingLevels: [],
+      thinkingLevels: (v.text.output.configuration?.thinking.configuration?.effortMapping ?? []).map(
+        ({ level }) => level.toLowerCase() as ModelDraft['thinkingLevels'][number],
+      ),
+      effortMapping: Object.fromEntries(
+        (v.text.output.configuration?.thinking.configuration?.effortMapping ?? []).map(({ level, value }) => [
+          level.toLowerCase(),
+          value,
+        ]),
+      ),
+      headers: v.headerNames.map((key) => ({ id: key, key, value: '' })),
+      bodyDefaults: v.bodyDefaults.map(({ key, value }) => ({ id: key, key, value })),
+      contextLimitEnabled: v.contextTokens != null,
+      inputLimitEnabled: v.text.input.configuration?.maxTokens != null,
+      outputLimitEnabled: v.text.output.configuration?.maxTokens != null,
+      inputPriceEnabled: v.inputPrice != null,
+      outputPriceEnabled: v.outputPrice != null,
+      cachedPriceEnabled: v.cachedPrice != null,
       capabilities: v.capabilities.map((c) => c.toLowerCase()) as ModelDraft['capabilities'],
       inputPrice: v.inputPrice ?? '',
       outputPrice: v.outputPrice ?? '',
       cachedPrice: v.cachedPrice ?? '',
     }))
+    for (const model of models) this.confirmedModels.set(model.id, cloneFormValue(model))
     const saved = {
       id: value.id,
+      providerName: value.catalog.name,
+      headers: value.catalog.headerNames.map((key) => ({ id: key, key, value: '' })),
       name: value.name,
       baseUrl: value.catalog.baseUrl ?? '',
       models,
@@ -221,7 +243,7 @@ export class CreateProviderController implements Controller {
         intent: 'edit',
         templatePreview: true,
         creationEnabled: false,
-        readOnly: true,
+        readOnly: false,
         step: 'configure',
         providerLoading: false,
       })
@@ -249,6 +271,7 @@ export class CreateProviderController implements Controller {
         this.loadedProvider = provider.id
         this.store.setState({
           name: provider.name,
+          providerName: provider.name,
           baseUrl: provider.connection.baseUrl ?? '',
           avatarUrl: provider.logoUrl,
           headers: provider.headers.map((v, index) => ({ id: String(index), ...v })),
@@ -259,6 +282,7 @@ export class CreateProviderController implements Controller {
       }
       if (model) {
         const draft = modelDraft(model, global)
+        this.initialModels.set(draft.id, cloneFormValue(draft))
         this.confirmedModels.set(draft.id, cloneFormValue(draft))
         this.store.setState({ modelDraft: draft, editingModelId: draft.id, modelLoaded: true, modelLoading: false })
       }
@@ -286,8 +310,8 @@ export class CreateProviderController implements Controller {
     }
     if (this.provider !== provider) {
       this.confirmedModels.clear()
-      this.localModelIds.clear()
-      this.uploadedLogo = undefined
+      this.draftOverrides.clear()
+      this.initialModels.clear()
       this.provider = provider
       this.loadedProvider = undefined
       this.providerRequest?.abort()
@@ -302,10 +326,10 @@ export class CreateProviderController implements Controller {
         modelDraft: null,
         editingModelId: null,
         name: '',
+        providerName: '',
         baseUrl: '',
         apiKey: '',
         avatarUrl: null,
-        avatarFile: null,
         headers: [],
         catalogError: null,
         providerLoading: false,
@@ -313,7 +337,7 @@ export class CreateProviderController implements Controller {
       })
       if (provider) void this.loadProvider(provider)
     }
-    const model = provider && next.model ? (this.localModelIds.get(next.model) ?? next.model) : null
+    const model = provider && next.model ? next.model : null
     if (this.model !== model) {
       this.model = model
       this.modelRequest?.abort()
@@ -351,6 +375,9 @@ export class CreateProviderController implements Controller {
               modelLoading: false,
             })
           else if (this.store.getState().modelDraft?.id !== model) this.navigate('configure', provider, null, true)
+        } else if (this.draftOverrides.has(model)) {
+          const draft = this.confirmedModels.get(model)
+          if (draft) this.store.setState({ modelDraft: cloneFormValue(draft), editingModelId: model, modelLoaded: true })
         } else void this.loadModel(model)
       }
     }
@@ -384,7 +411,7 @@ export class CreateProviderController implements Controller {
   }
   onLoadMoreProviders = () => {
     const s = this.store.getState()
-    if (s.providersHasMore && !s.providersLoading) void this.loadProviders(true)
+    if (s.providersHasMore && !s.providersLoading && this.cursor) void this.loadProviders(true)
   }
   private async loadProviders(append: boolean) {
     const owner = this.owner
@@ -396,6 +423,7 @@ export class CreateProviderController implements Controller {
     const loading = this.loading.providers.beginLoading('providers')
     this.loadingTasks.set('providers', loading)
     const query = this.query ?? ''
+    const after = append ? this.cursor : undefined
     if (!append) this.cursor = undefined
     this.appendFailed = append
     this.store.setState({ providersLoading: true, providersLoadError: null, ...(!append ? { providersHasMore: false } : {}) })
@@ -404,9 +432,13 @@ export class CreateProviderController implements Controller {
       const data =
         prepared?.destination.query === query && prepared.list
           ? prepared.list
-          : await listProviders(query, append ? this.cursor : undefined, AbortSignal.any([owner.signal, request.signal]))
+          : await listProviders(query, after, AbortSignal.any([owner.signal, request.signal, AbortSignal.timeout(10000)]))
       if (owner.signal.aborted || request.signal.aborted || this.listRequest !== request) return
-      this.cursor = data.pageInfo.endCursor ?? undefined
+      const nextCursor = data.pageInfo.endCursor ?? undefined
+      if (data.pageInfo.hasNextPage && (!nextCursor || nextCursor === after)) {
+        throw new Error('Provider page did not advance')
+      }
+      this.cursor = nextCursor
       this.store.setState((state) => {
         const rows = new Map((append ? state.providers : []).map((row) => [row.id, row]))
         for (const { node } of data.edges) {
@@ -451,7 +483,6 @@ export class CreateProviderController implements Controller {
     })
   }
   onChooseProvider = () => {
-    this.departingModel = this.model
     this.back('choose', null)
   }
   private async loadProvider(id: string) {
@@ -479,6 +510,7 @@ export class CreateProviderController implements Controller {
       this.loadedProvider = id
       this.store.setState({
         name: value.name,
+        providerName: value.name,
         baseUrl: value.connection.baseUrl ?? '',
         providerLoaded: true,
         avatarUrl: value.logoUrl ?? null,
@@ -507,6 +539,7 @@ export class CreateProviderController implements Controller {
     this.url.update({ model_q: modelQuery || null }, { replace: true })
   }
   modelHref = (id: string) => {
+    if (this.store.getState().intent === 'edit') return '#'
     const org = this.organization.getCurrentOrganization()
     const search = new URLSearchParams(this.url.store.getState().search)
     if (this.provider) search.set('provider', this.provider)
@@ -514,10 +547,17 @@ export class CreateProviderController implements Controller {
     return `/${encodeURIComponent(org?.name ?? '')}/providers/new/configure-provider?${search}`
   }
   onEditModel = (id: string) => {
-    this.departingModel = undefined
+    const state = this.store.getState()
+    if (state.intent === 'edit') {
+      const draft = this.confirmedModels.get(id)
+      if (!draft) return
+      this.model = id
+      this.store.setState({ modelDraft: cloneFormValue(draft), editingModelId: id, modelLoaded: true, modelLoading: false })
+      return
+    }
     if (!this.provider) return
     this.navigate('configure', this.provider, id)
-    if (id.startsWith('draft:')) {
+    if (id.startsWith('draft:') || this.draftOverrides.has(id)) {
       const draft = this.confirmedModels.get(id)
       if (draft)
         this.store.setState({ modelDraft: cloneFormValue(draft), editingModelId: id, modelLoaded: true, modelLoading: false })
@@ -570,6 +610,7 @@ export class CreateProviderController implements Controller {
       if (signal.aborted || this.modelRequest !== request || this.provider !== provider || this.model !== id) return
       if (!value) throw new Error('missing model')
       const draft = { ...modelDraft(value, global), id }
+      this.initialModels.set(id, cloneFormValue(draft))
       this.confirmedModels.set(id, cloneFormValue(draft))
       this.store.setState(retained ? { catalogError: null } : { modelDraft: draft, modelLoaded: true, catalogError: null })
     } catch {
@@ -584,7 +625,11 @@ export class CreateProviderController implements Controller {
     }
   }
   onCancelModel = () => {
-    this.departingModel = this.model
+    if (this.store.getState().intent === 'edit') {
+      this.model = null
+      this.store.setState({ modelDraft: null, editingModelId: null, modelLoaded: false, catalogError: null })
+      return
+    }
     if (this.provider) this.back('configure', this.provider)
   }
   onRetryCatalog = () => {
@@ -728,55 +773,43 @@ export class CreateProviderController implements Controller {
   }
   onSaveModel: Controller['onSaveModel'] = async (draft, fields) => {
     draft = this.commitSnapshot(draft, fields)
-    const provider = this.provider,
-      owner = this.owner
-    if (!provider || !owner || this.model !== draft.id) return false
+    const owner = this.owner
+    const integration = this.store.getState().savedProvider
+    if (!owner || owner.signal.aborted || this.model !== draft.id) return false
     const baseline = this.confirmedModels.get(draft.id)
     const input = ModelCatalogCustomizeInput.parse(templateCustomization(draft, baseline))
     if (!Object.keys(input).length) return draft
-    const reference = baseline?.catalogRef?.model
     const write = (async () => {
-      const response = reference
-        ? await new ProviderModelCatalogCustomizeStore()
-            .mutate(
-              {
-                modelCatalogCustomizeProviderCatalogId: provider,
-                modelCatalogCustomizeId: reference,
-                modelCatalogCustomizeInput: input,
-              },
-              { fetch: graphqlClient.fetch(owner.signal) },
-            )
-            .then(requireData)
-            .then((v) => v.modelCatalogCustomize.node)
-        : await new ProviderModelCatalogCreateStore()
-            .mutate(
-              { modelCatalogCreateProviderCatalogId: provider, modelCatalogCreateInput: { configuration: input } },
-              { fetch: graphqlClient.fetch(owner.signal) },
-            )
-            .then(requireData)
-            .then((v) => v.modelCatalogCreate.node)
-      const saved = { ...draft, ...modelDraft(response), id: draft.id, defaults: draft.defaults ?? baseline?.defaults }
-      for (const key of [
-        'contextLimitEnabled',
-        'inputLimitEnabled',
-        'outputLimitEnabled',
-        'inputPriceEnabled',
-        'outputPriceEnabled',
-        'cachedPriceEnabled',
-      ] as const)
-        saved[key] = draft[key]
-      if (owner.signal.aborted || this.provider !== provider) return saved
+      let saved = draft
+      if (integration?.id) {
+        const {
+          integratedModelUpdate: { node },
+        } = await new IntegratedModelUpdateStore()
+          .mutate(
+            { providerId: integration.id, id: draft.id, input },
+            {
+              fetch: graphqlClient.fetch(owner.signal),
+            },
+          )
+          .then(requireData)
+        saved = {
+          ...draft,
+          name: node.catalog.name,
+          path: node.catalog.path ?? '',
+          ...(input.headers !== undefined
+            ? { headers: node.catalog.headerNames.map((key) => ({ id: key, key, value: '' })) }
+            : {}),
+        }
+      } else {
+        this.draftOverrides.set(draft.id, { ...this.draftOverrides.get(draft.id), ...input })
+      }
+      if (owner.signal.aborted || this.owner !== owner) return false as const
       this.confirmedModels.set(draft.id, cloneFormValue(saved))
       this.store.setState((state) => ({
         models: state.models.some((v) => v.id === draft.id)
           ? state.models.map((v) => (v.id === draft.id ? { ...v, ...saved } : v))
           : [...state.models, { ...saved, enabled: true, modes: [] }],
       }))
-      if (!reference) {
-        this.localModelIds.set(response.id, draft.id)
-        if (this.model === draft.id && this.departingModel !== draft.id)
-          this.url.update({ model: response.id }, { replace: true })
-      }
       return saved
     })()
     this.writes.set(draft.id, write)
@@ -801,66 +834,33 @@ export class CreateProviderController implements Controller {
     }
   }
   onResetModel = async () => {
-    try {
-      const draft = this.store.getState().modelDraft,
-        provider = this.provider,
-        owner = this.owner
-      if (!draft || !provider || !owner || owner.signal.aborted) return
-      await this.writes.get(draft.id)?.catch(() => undefined)
-      if (owner.signal.aborted || this.owner !== owner) return
-      const reference = this.confirmedModels.get(draft.id)?.catalogRef?.model ?? draft.id
-      const value = (
-        await new ProviderModelCatalogResetStore()
-          .mutate(
-            { modelCatalogResetProviderCatalogId: provider, modelCatalogResetId: reference },
-            { fetch: graphqlClient.fetch(owner.signal) },
-          )
-          .then(requireData)
-      ).modelCatalogReset.node
-      if (owner.signal.aborted || this.owner !== owner || this.model !== draft.id) return
-      const next = { ...modelDraft(value), id: draft.id }
-      this.confirmedModels.set(draft.id, cloneFormValue(next))
-      this.store.form.set('modelDraft', next)
-      this.store.setState((state) => ({ models: state.models.map((v) => (v.id === draft.id ? { ...v, ...next } : v)) }))
-    } catch (error) {
-      notify.error(error)
-      throw error
-    }
+    const draft = this.store.getState().modelDraft
+    if (!draft?.defaults || this.store.getState().intent === 'edit') return
+    const original = this.initialModels.get(draft.id)
+    if (!original) return
+    const next = cloneFormValue(original)
+    this.draftOverrides.delete(draft.id)
+    this.confirmedModels.set(draft.id, cloneFormValue(next))
+    this.store.setState((state) => ({
+      modelDraft: next,
+      models: state.models.map((v) => (v.id === draft.id ? { ...v, ...next } : v)),
+    }))
   }
   onDeleteModel = async () => {
-    try {
-      const draft = this.store.getState().modelDraft,
-        provider = this.provider,
-        owner = this.owner
-      if (!draft || !provider || !owner || owner.signal.aborted) return
-      await this.writes.get(draft.id)?.catch(() => undefined)
-      if (owner.signal.aborted || this.owner !== owner) return
-      const reference = this.confirmedModels.get(draft.id)?.catalogRef?.model
-      if (reference)
-        await new ProviderModelCatalogDeleteStore()
-          .mutate(
-            { modelCatalogDeleteProviderCatalogId: provider, modelCatalogDeleteId: reference },
-            { fetch: graphqlClient.fetch(owner.signal) },
-          )
-          .then(requireData)
-      if (owner.signal.aborted || this.owner !== owner || this.model !== draft.id) return
-      this.confirmedModels.delete(draft.id)
-      this.store.setState((state) => ({ models: state.models.filter((v) => v.id !== draft.id) }))
-      this.onCancelModel()
-    } catch (error) {
-      notify.error(error)
-      throw error
-    }
+    const draft = this.store.getState().modelDraft
+    if (!draft || this.store.getState().intent === 'edit') return
+    this.draftOverrides.delete(draft.id)
+    this.confirmedModels.delete(draft.id)
+    this.store.setState((state) => ({ models: state.models.filter((v) => v.id !== draft.id) }))
+    this.onCancelModel()
   }
   onTestConnection = () => {}
   onCreateProvider: Controller['onCreateProvider'] = async (values) => {
-    const state = { ...this.store.getState(), ...values }
+    const current = this.store.getState()
+    const state = { ...current, ...values }
     const owner = this.owner
-    if (state.submitting || !this.provider || !owner || owner.signal.aborted) return false
-    if (state.avatarFile && this.uploadedLogo?.file !== state.avatarFile) {
-      notify.error(new ApiError('Wait for the logo upload to finish or choose the provider logo.', 400, 'BAD_USER_INPUT'))
+    if (current.submitting || !this.provider || this.loadedProvider !== this.provider || !owner || owner.signal.aborted)
       return false
-    }
     const input = ProviderCreateFromCatalogInput.parse({
       name: state.name,
       providerCatalogId: this.provider,
@@ -870,11 +870,10 @@ export class CreateProviderController implements Controller {
       models: state.models
         .filter((v) => v.enabled)
         .map((v) => ({
-          id: this.confirmedModels.get(v.id)?.catalogRef?.model ?? v.catalogRef?.model ?? v.id,
+          id: v.catalogRef?.model ?? (v.id.startsWith('draft:') ? undefined : v.id),
+          configuration: this.draftOverrides.get(v.id),
           protocol: TextModelProtocol.parse((v.protocol ?? 'openai_chat_completions').toUpperCase()),
         })),
-      logoUrl: state.avatarUrl,
-      logoUploadId: this.uploadedLogo?.file === state.avatarFile ? this.uploadedLogo?.id : undefined,
     })
     this.store.setState({ submitting: true })
     try {
@@ -882,7 +881,7 @@ export class CreateProviderController implements Controller {
         .mutate({ providerCreateInput: input }, { fetch: graphqlClient.fetch(owner.signal) })
         .then(requireData)
       if (owner.signal.aborted || this.owner !== owner) return false
-      this.store.setState({ apiKey: '', avatarFile: null })
+      this.store.setState({ apiKey: '' })
       this.organization.onProviderCreated?.(result.integratedProviderCreate.node)
       return { apiKey: '' }
     } catch (error) {
@@ -892,38 +891,73 @@ export class CreateProviderController implements Controller {
       if (this.owner === owner) this.store.setState({ submitting: false })
     }
   }
-  onAvatarChanged: NonNullable<Controller['onAvatarChanged']> = (file) => {
-    const revision = ++this.uploadRevision,
-      owner = this.owner
-    if (!file || !owner || owner.signal.aborted) return
-    void (async () => {
-      const response = await new ProviderProviderLogoUploadStore()
-        .mutate(
-          {
-            providerLogoUploadInput: {
-              size: file.size,
-              mediaType: ({ 'image/png': 'PNG', 'image/jpeg': 'JPEG', 'image/webp': 'WEBP' } as const)[
-                file.type as 'image/png'
-              ],
-            },
-          },
-          { fetch: graphqlClient.fetch(owner.signal) },
-        )
+  onSaveProvider: Controller['onSaveProvider'] = async (_values, patch) => {
+    const id = this.store.getState().savedProvider?.id
+    const owner = this.owner
+    if (!id || !owner) return false
+    try {
+      const input = ProviderPatchInput.parse({
+        name: patch?.name,
+        baseUrl: patch?.baseUrl,
+        headers: patch?.headers?.map(({ key, value }) => ({ key, value: value || undefined })),
+      })
+      const {
+        integratedProviderUpdate: { node },
+      } = await new IntegratedProviderUpdateStore()
+        .mutate({ id, input }, { fetch: graphqlClient.fetch(owner.signal) })
         .then(requireData)
-      if (owner.signal.aborted || this.owner !== owner || revision !== this.uploadRevision) return
-      const grant = response.providerLogoUpload.node,
-        form = new FormData()
-      for (const { name, value } of grant.upload.fields) form.append(name, value)
-      form.append('file', file)
-      const uploaded = await fetch(grant.upload.url, { method: 'POST', body: form, credentials: 'omit', signal: owner.signal })
-      if (!uploaded.ok) throw new Error('The logo upload failed.')
-      if (owner.signal.aborted || this.owner !== owner || revision !== this.uploadRevision) return
-      this.uploadedLogo = { file, id: grant.id }
-    })().catch((error) => notify.error(error))
+      if (owner.signal.aborted || this.owner !== owner) return false
+      this.organization.onProviderUpdated?.(node)
+      this.store.setState((state) =>
+        state.savedProvider?.id === node.id
+          ? { savedProvider: { ...state.savedProvider, name: node.name, baseUrl: node.catalog.baseUrl ?? '' } }
+          : {},
+      )
+      return {
+        ...(input.name !== undefined ? { name: node.name } : {}),
+        ...(input.baseUrl !== undefined ? { baseUrl: node.catalog.baseUrl ?? '' } : {}),
+        ...(input.headers !== undefined
+          ? { headers: node.catalog.headerNames.map((key) => ({ id: key, key, value: '' })) }
+          : {}),
+      }
+    } catch (error) {
+      if (!owner.signal.aborted) notify.error(error)
+      return false
+    }
   }
-  onSaveProvider = () => false as const
+  onReplaceKey = async (apiKey: string) => {
+    const id = this.store.getState().savedProvider?.id
+    const owner = this.owner
+    if (!id || !owner) return false
+    try {
+      const input = ProviderPatchInput.parse({ apiKey })
+      const result = await new IntegratedProviderReplaceKeyStore()
+        .mutate({ id, apiKey: input.apiKey! }, { fetch: graphqlClient.fetch(owner.signal) })
+        .then(requireData)
+      return !owner.signal.aborted && result.integratedProviderReplaceKey.node
+    } catch (error) {
+      if (!owner.signal.aborted) notify.error(error)
+      return false
+    }
+  }
+  onDeleteProvider = async () => {
+    const id = this.store.getState().savedProvider?.id
+    const owner = this.owner
+    if (!id || !owner) return false
+    try {
+      const result = await new IntegratedProviderDeleteStore()
+        .mutate({ id }, { fetch: graphqlClient.fetch(owner.signal) })
+        .then(requireData)
+      if (owner.signal.aborted || !result.integratedProviderDelete.node) return false
+      this.organization.onProviderDeleted?.(id)
+      return true
+    } catch (error) {
+      if (!owner.signal.aborted) notify.error(error)
+      return false
+    }
+  }
   onCancelProvider = () => {
-    this.store.setState({ apiKey: '', headers: [], avatarFile: null })
+    this.store.setState({ apiKey: '', headers: [] })
     this.onChooseProvider()
   }
   onCloneProvider = () => {}

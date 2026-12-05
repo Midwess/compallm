@@ -1,14 +1,16 @@
-import type { ProviderModelCapability$options, UpstreamProtocol$options } from "$houdini/graphql/enums";
+import type { ProviderModelCapability$options, ThinkingEffortLevel$options, UpstreamProtocol$options } from "$houdini/graphql/enums";
 const artifact = {
     "name": "ProviderProvider",
     "kind": "HoudiniQuery",
-    "hash": "ee1674b1c9516f03ce5a8c893077cfa8896e3fe5f723fe5b52db861022aaad91",
+    "hash": "d477e04c88b08a4e84bc836d819fa877bee33da099471bee3bdd74bb177a99da",
     "raw": `query ProviderProvider($providerId: ID!) {
     integratedProvider(id: $providerId) {
         node {
             id
             name
             catalog {
+                name
+                headerNames
                 logoUrl
                 baseUrl
                 __typename
@@ -16,6 +18,12 @@ const artifact = {
             models {
                 id
                 catalog {
+                    headerNames
+                    bodyDefaults {
+                        key
+                        value
+                        __typename
+                    }
                     name
                     capabilities
                     inputPrice
@@ -35,6 +43,17 @@ const artifact = {
                         output {
                             configuration {
                                 maxTokens
+                                thinking {
+                                    configuration {
+                                        effortMapping {
+                                            level
+                                            value
+                                            __typename
+                                        }
+                                        __typename
+                                    }
+                                    __typename
+                                }
                                 __typename
                             }
                             __typename
@@ -88,6 +107,18 @@ const artifact = {
 
                                         "selection": {
                                             "fields": {
+                                                "name": {
+                                                    "type": "String",
+                                                    "keyRaw": "name",
+                                                    "visible": true,
+                                                },
+
+                                                "headerNames": {
+                                                    "type": "String",
+                                                    "keyRaw": "headerNames",
+                                                    "visible": true,
+                                                },
+
                                                 "logoUrl": {
                                                     "type": "String",
                                                     "keyRaw": "logoUrl",
@@ -130,6 +161,40 @@ const artifact = {
 
                                                     "selection": {
                                                         "fields": {
+                                                            "headerNames": {
+                                                                "type": "String",
+                                                                "keyRaw": "headerNames",
+                                                                "visible": true,
+                                                            },
+
+                                                            "bodyDefaults": {
+                                                                "type": "ConfigurationEntry",
+                                                                "keyRaw": "bodyDefaults",
+
+                                                                "selection": {
+                                                                    "fields": {
+                                                                        "key": {
+                                                                            "type": "String",
+                                                                            "keyRaw": "key",
+                                                                            "visible": true,
+                                                                        },
+
+                                                                        "value": {
+                                                                            "type": "String",
+                                                                            "keyRaw": "value",
+                                                                            "visible": true,
+                                                                        },
+
+                                                                        "__typename": {
+                                                                            "type": "String",
+                                                                            "keyRaw": "__typename",
+                                                                        },
+                                                                    },
+                                                                },
+
+                                                                "visible": true,
+                                                            },
+
                                                             "name": {
                                                                 "type": "String",
                                                                 "keyRaw": "name",
@@ -250,6 +315,67 @@ const artifact = {
                                                                                                     "visible": true,
                                                                                                 },
 
+                                                                                                "thinking": {
+                                                                                                    "type": "ThinkingSupport",
+                                                                                                    "keyRaw": "thinking",
+
+                                                                                                    "selection": {
+                                                                                                        "fields": {
+                                                                                                            "configuration": {
+                                                                                                                "type": "ThinkingConfiguration",
+                                                                                                                "keyRaw": "configuration",
+                                                                                                                "nullable": true,
+
+                                                                                                                "selection": {
+                                                                                                                    "fields": {
+                                                                                                                        "effortMapping": {
+                                                                                                                            "type": "ThinkingEffort",
+                                                                                                                            "keyRaw": "effortMapping",
+
+                                                                                                                            "selection": {
+                                                                                                                                "fields": {
+                                                                                                                                    "level": {
+                                                                                                                                        "type": "ThinkingEffortLevel",
+                                                                                                                                        "keyRaw": "level",
+                                                                                                                                        "visible": true,
+                                                                                                                                    },
+
+                                                                                                                                    "value": {
+                                                                                                                                        "type": "String",
+                                                                                                                                        "keyRaw": "value",
+                                                                                                                                        "visible": true,
+                                                                                                                                    },
+
+                                                                                                                                    "__typename": {
+                                                                                                                                        "type": "String",
+                                                                                                                                        "keyRaw": "__typename",
+                                                                                                                                    },
+                                                                                                                                },
+                                                                                                                            },
+
+                                                                                                                            "visible": true,
+                                                                                                                        },
+
+                                                                                                                        "__typename": {
+                                                                                                                            "type": "String",
+                                                                                                                            "keyRaw": "__typename",
+                                                                                                                        },
+                                                                                                                    },
+                                                                                                                },
+
+                                                                                                                "visible": true,
+                                                                                                            },
+
+                                                                                                            "__typename": {
+                                                                                                                "type": "String",
+                                                                                                                "keyRaw": "__typename",
+                                                                                                            },
+                                                                                                        },
+                                                                                                    },
+
+                                                                                                    "visible": true,
+                                                                                                },
+
                                                                                                 "__typename": {
                                                                                                     "type": "String",
                                                                                                     "keyRaw": "__typename",
@@ -353,12 +479,19 @@ export type ProviderProvider$result = {
 			readonly id: string;
 			readonly name: string;
 			readonly catalog: {
+				readonly name: string;
+				readonly headerNames: (string)[];
 				readonly logoUrl: string | null;
 				readonly baseUrl: string | null;
 			};
 			readonly models: ({
 				readonly id: string;
 				readonly catalog: {
+					readonly headerNames: (string)[];
+					readonly bodyDefaults: ({
+						readonly key: string;
+						readonly value: string;
+					})[];
 					readonly name: string;
 					readonly capabilities: (ProviderModelCapability$options)[];
 					readonly inputPrice: string | null;
@@ -376,6 +509,14 @@ export type ProviderProvider$result = {
 						readonly output: {
 							readonly configuration: {
 								readonly maxTokens: number | null;
+								readonly thinking: {
+									readonly configuration: {
+										readonly effortMapping: ({
+											readonly level: ThinkingEffortLevel$options;
+											readonly value: string;
+										})[];
+									} | null;
+								};
 							} | null;
 						};
 					};
@@ -395,6 +536,8 @@ export type ProviderProvider$unmasked = {
 			readonly id: string;
 			readonly name: string;
 			readonly catalog: {
+				readonly name: string;
+				readonly headerNames: (string)[];
 				readonly logoUrl: string | null;
 				readonly baseUrl: string | null;
 				readonly __typename: "IntegratedProviderCatalog";
@@ -402,6 +545,12 @@ export type ProviderProvider$unmasked = {
 			readonly models: ({
 				readonly id: string;
 				readonly catalog: {
+					readonly headerNames: (string)[];
+					readonly bodyDefaults: ({
+						readonly key: string;
+						readonly value: string;
+						readonly __typename: "ConfigurationEntry";
+					})[];
 					readonly name: string;
 					readonly capabilities: (ProviderModelCapability$options)[];
 					readonly inputPrice: string | null;
@@ -421,6 +570,17 @@ export type ProviderProvider$unmasked = {
 						readonly output: {
 							readonly configuration: {
 								readonly maxTokens: number | null;
+								readonly thinking: {
+									readonly configuration: {
+										readonly effortMapping: ({
+											readonly level: ThinkingEffortLevel$options;
+											readonly value: string;
+											readonly __typename: "ThinkingEffort";
+										})[];
+										readonly __typename: "ThinkingConfiguration";
+									} | null;
+									readonly __typename: "ThinkingSupport";
+								};
 								readonly __typename: "TextGenerationConfiguration";
 							} | null;
 							readonly __typename: "TextGenerationSupport";
@@ -439,4 +599,4 @@ export type ProviderProvider$unmasked = {
 
 export type ProviderProvider$artifact = typeof artifact
 
-"HoudiniHash=ee1674b1c9516f03ce5a8c893077cfa8896e3fe5f723fe5b52db861022aaad91"
+"HoudiniHash=d477e04c88b08a4e84bc836d819fa877bee33da099471bee3bdd74bb177a99da"

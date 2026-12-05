@@ -285,6 +285,12 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
     let root = DbContext::new(Arc::new(PostgresConnection::new(database)));
     root.scope(async {
         let catalog = CatalogRepository;
+        let order_by_name = || {
+            vec![compallm_query::OrderBy {
+                field: "name".into(),
+                direction: compallm_query::OrderByDirection::AscNullsLast,
+            }]
+        };
         let first = catalog
             .list(
                 Box::new(CatalogQuery::default()),
@@ -292,9 +298,8 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                     first: Some(4),
                     ..Default::default()
                 },
-                Vec::new(),
+                order_by_name(),
                 "baseline-test",
-                None,
                 None,
             )
             .await?;
@@ -310,9 +315,8 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                         .map(|edge| compallm_query::Cursor(edge.cursor.clone())),
                     ..Default::default()
                 },
-                Vec::new(),
+                order_by_name(),
                 "baseline-test",
-                None,
                 None,
             )
             .await?;
@@ -326,6 +330,8 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                 .len(),
             8
         );
+        assert!(second.page_info.has_previous_page);
+        assert!(first.edges.last().unwrap().node.name <= second.edges.first().unwrap().node.name);
         let openai = catalog.model("openai", "gpt-4o", None).await?.unwrap();
         assert_eq!(openai.name, "gpt-4o");
         assert_eq!(openai.limits.context_tokens, Some(128_000));
@@ -496,6 +502,12 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         assert_eq!(router.selection_strategy, routing.selection_strategy);
         assert_eq!(router.retry, routing.retry);
         assert_eq!(router.integrated_models().next().unwrap().id(), target_id);
+        let mut edited = installations.model(&installed, target_id).await?.unwrap();
+        edited.catalog_mut().name = "revised-upstream".into();
+        let edited = installations.update_model(edited, &["name".into()]).await?;
+        assert_eq!(edited.id(), target_id);
+        let routed = RouterRepository.find_by_id(organization, next.router_id().unwrap()).await?.unwrap();
+        assert_eq!(routed.integrated_models().next().unwrap().catalog().name, "revised-upstream");
         assert!(matches!(installations.remove_model(saved.id(), target_id).await,
             Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
         assert!(matches!(installations.delete(organization, saved.id()).await,

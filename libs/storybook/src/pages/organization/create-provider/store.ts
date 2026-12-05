@@ -12,6 +12,7 @@ export function createCreateProviderStore(initial: Partial<CreateProviderState> 
       providerQuery: '',
       selectedProviderId: null,
       name: '',
+      providerName: '',
       baseUrl: '',
       apiKey: '',
       protocol: 'openai_compatible',
@@ -21,7 +22,6 @@ export function createCreateProviderStore(initial: Partial<CreateProviderState> 
       modelQuery: '',
       headers: [],
       avatarUrl: null,
-      avatarFile: null,
       modelCapabilityFilter: [],
       modelStatusFilter: 'all',
       modelProtocolFilter: 'all',
@@ -33,6 +33,6 @@ export function createCreateProviderStore(initial: Partial<CreateProviderState> 
       error: null,
       ...initial,
     },
-    ['name', 'baseUrl', 'apiKey', 'protocol', 'mode', 'models', 'headers', 'avatarUrl', 'avatarFile', 'modelDraft'],
+    ['name', 'baseUrl', 'apiKey', 'protocol', 'mode', 'models', 'headers', 'modelDraft'],
   )
 }

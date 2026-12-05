@@ -267,15 +267,27 @@
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "protocol": {
           "$ref": "#/$defs/TextModelProtocol"
+        },
+        "configuration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelCatalogCustomizeInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false,
       "required": [
-        "id",
         "protocol"
       ],
       "x-compallm-input": true
@@ -288,76 +300,6 @@
         "OPENAI_RESPONSES",
         "ANTHROPIC_MESSAGES"
       ]
-    },
-    "ModelCatalogEffectiveLimitsInput": {
-      "type": "object",
-      "properties": {
-        "context": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ContextTokens"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "input": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ContextTokens"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "output": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/ContextTokens"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "additionalProperties": false,
-      "x-compallm-input": true,
-      "x-compallm-object-rule": "templateLimits",
-      "x-compallm-messages": {
-        "input": "Input limit cannot exceed the context window.",
-        "output": "Output limit cannot exceed the context window."
-      }
-    },
-    "ContextTokens": {
-      "description": "Positive u32 context size, encoded as an exact JSON number (1–4294967295).",
-      "type": "integer",
-      "format": "uint32",
-      "minimum": 1,
-      "maximum": 4294967295
-    },
-    "ModelCatalogCreateInput": {
-      "type": "object",
-      "properties": {
-        "configuration": {
-          "$ref": "#/$defs/ModelCatalogCustomizeInput"
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "configuration"
-      ],
-      "x-compallm-input": true,
-      "x-compallm-object-rule": "templateCreate",
-      "x-compallm-messages": {
-        "name": "Enter the upstream model identifier.",
-        "protocol": "Choose a text operation.",
-        "path": "Enter an endpoint path.",
-        "inputPrice": "Set an input price for the new model.",
-        "outputPrice": "Set an output price for the new model."
-      }
     },
     "ModelCatalogCustomizeInput": {
       "type": "object",
@@ -552,6 +494,13 @@
         "output": "Output limit cannot exceed the context window."
       }
     },
+    "ContextTokens": {
+      "description": "Positive u32 context size, encoded as an exact JSON number (1–4294967295).",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
     "ModelCatalogPriceInput": {
       "type": "object",
       "properties": {
@@ -725,6 +674,69 @@
       "x-compallm-object-rule": "bodyDefault",
       "x-compallm-messages": {
         "x-compallm-object-rule": "Use the JSON value type required by the selected body field."
+      }
+    },
+    "ModelCatalogEffectiveLimitsInput": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContextTokens"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContextTokens"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContextTokens"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "x-compallm-input": true,
+      "x-compallm-object-rule": "templateLimits",
+      "x-compallm-messages": {
+        "input": "Input limit cannot exceed the context window.",
+        "output": "Output limit cannot exceed the context window."
+      }
+    },
+    "ModelCatalogCreateInput": {
+      "type": "object",
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/ModelCatalogCustomizeInput"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "configuration"
+      ],
+      "x-compallm-input": true,
+      "x-compallm-object-rule": "templateCreate",
+      "x-compallm-messages": {
+        "name": "Enter the upstream model identifier.",
+        "protocol": "Choose a text operation.",
+        "path": "Enter an endpoint path.",
+        "inputPrice": "Set an input price for the new model.",
+        "outputPrice": "Set an output price for the new model."
       }
     },
     "ModelCatalogFilterInput": {

@@ -233,7 +233,8 @@ export type ProviderCatalogMatchInput = {
 };
 
 export type ProviderCatalogModelInput = {
-    id: string;
+    configuration?: ModelCatalogCustomizeInput | null | undefined;
+    id?: string | null | undefined;
     protocol: TextModelProtocol$options;
 };
 

@@ -222,6 +222,15 @@ pub(crate) async fn install_model(
     if value.id.is_empty() {
         value.id.clone_from(&value.name);
     }
+    let changed = [
+        ("inputPriceEnabled", "input_price"),
+        ("outputPriceEnabled", "output_price"),
+        ("cachedPriceEnabled", "cached_price"),
+    ]
+    .into_iter()
+    .filter(|(flag, _)| value.custom_fields.contains(*flag))
+    .map(|(_, field)| field.to_owned())
+    .collect::<Vec<_>>();
     let snapshot = Snapshot {
         owner: (Some(organization_id), None),
         provider: provider_catalog_id,
@@ -236,7 +245,30 @@ pub(crate) async fn install_model(
             }
         }),
         rule_source: base.as_ref(),
-        changed: &[],
+        changed: &changed,
+    };
+    Ok(insert_snapshot(db, snapshot).await?.id.0)
+}
+
+pub(crate) async fn revise_installed_model(
+    db: &PostgresConnection,
+    id: BigDecimal,
+    value: &ModelCatalog,
+    changed: &[String],
+) -> Result<BigDecimal, DbErr> {
+    let previous = model::Entity::find_by_id(id)
+        .one(db)
+        .await?
+        .ok_or_else(|| DbErr::RecordNotFound("installed model definition".into()))?;
+    let snapshot = Snapshot {
+        owner: (previous.organization_id, None),
+        provider: previous.provider_id.clone(),
+        value,
+        previous: Some(&previous),
+        base: Some(&previous),
+        origin: previous.based_on_id.clone(),
+        rule_source: Some(&previous),
+        changed,
     };
     Ok(insert_snapshot(db, snapshot).await?.id.0)
 }

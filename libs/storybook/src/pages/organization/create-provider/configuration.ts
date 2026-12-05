@@ -1,5 +1,3 @@
-import { ImageUploadInput } from '@compallm/contract/validation'
-
 import { ProviderModelFieldsInput } from '@compallm/contract/provider'
 
 export const modelDraftRules = {
@@ -11,12 +9,6 @@ export const modelDraftRules = {
   'modelDraft.inputPrice': { accepts: (value: unknown) => ProviderModelFieldsInput.inputPrice(String(value)) },
   'modelDraft.outputPrice': { accepts: (value: unknown) => ProviderModelFieldsInput.inputPrice(String(value)) },
   'modelDraft.cachedPrice': { accepts: (value: unknown) => ProviderModelFieldsInput.inputPrice(String(value)) },
-}
-export function avatarInput(file: File) {
-  return ImageUploadInput.safeParse({
-    size: file.size,
-    mediaType: ({ 'image/jpeg': 'JPEG', 'image/png': 'PNG', 'image/webp': 'WEBP' } as Record<string, string>)[file.type],
-  })
 }
 export { useProviderForm } from './configure-form.svelte'
 export { default as ConnectionFields } from './configuration-ConnectionFields.svelte'

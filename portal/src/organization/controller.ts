@@ -172,6 +172,16 @@ export class OrganizationController implements Controller {
     }))
     this.url.navigate(href)
   }
+  onProviderUpdated = (provider: { id: string; name: string }) => {
+    this.store.setState((state) => ({
+      providers: state.providers.map((entry) => (entry.id === provider.id ? { ...entry, name: provider.name } : entry)),
+    }))
+  }
+  onProviderDeleted = (id: string) => {
+    const organization = this.getCurrentOrganization()
+    this.store.setState((state) => ({ providers: state.providers.filter((entry) => entry.id !== id) }))
+    if (organization) this.url.navigate(`/${encodeURIComponent(organization.name)}/providers`, { replace: true })
+  }
   onCreateProvider = () => {
     const organization = this.getCurrentOrganization()
     if (organization) this.url.navigate(`/${encodeURIComponent(organization.name)}/providers/new/choose-provider`)

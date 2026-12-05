@@ -10,7 +10,7 @@ impl From<CoreProvider> for IntegratedProvider {
     }
 }
 
-pub struct IntegratedModel(CoreModel);
+pub struct IntegratedModel(pub(super) CoreModel);
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedProvider {
@@ -65,6 +65,13 @@ pub struct IntegratedProviderCatalog<'a>(&'a ProviderCatalog);
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedProviderCatalog<'_> {
+    fn name(&self) -> &str {
+        &self.0.name
+    }
+
+    fn header_names(&self) -> Vec<&str> {
+        self.0.headers.keys().map(String::as_str).collect()
+    }
     fn base_url(&self) -> Option<&str> {
         self.0.connection.base_url.as_deref()
     }
@@ -80,6 +87,20 @@ pub struct IntegratedModelCatalog<'a>(&'a ModelCatalog);
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedModelCatalog<'_> {
+    fn header_names(&self) -> Vec<&str> {
+        self.0.headers.keys().map(String::as_str).collect()
+    }
+
+    fn body_defaults(&self) -> Vec<super::configuration::ConfigurationEntry> {
+        self.0
+            .body_defaults
+            .iter()
+            .map(|(key, value)| super::configuration::ConfigurationEntry {
+                key: key.clone(),
+                value: value.to_string(),
+            })
+            .collect()
+    }
     fn name(&self) -> &str {
         &self.0.name
     }

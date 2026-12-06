@@ -1,13 +1,21 @@
-use super::component::{MessageInput, Stops};
+use super::component::{
+    Choice, MessageInput, OutputConfig, Stops, Thinking, ToolsInput, TurnComponent,
+};
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::json::{JsonDecoder, JsonToken};
-use crate::llm::text::component::{Content, Message, Role, TextRequestComponent};
+use crate::llm::text::component::{Collection, Content, Message, Role, TextRequestComponent};
 use crate::llm::text::request::decoder::{CaptureMode, Ready, RequestStep, TextRequestDecoder};
 
 #[derive(Clone, Copy, Debug)]
 enum Field {
+    System,
     Messages,
     Stop,
+    Tools,
+    ToolChoice,
+    Thinking,
+    CacheControl,
+    OutputConfig,
 }
 
 #[derive(Debug)]
@@ -17,6 +25,9 @@ pub struct AnthropicRequestDecoder {
     have_model: bool,
     have_messages: bool,
     messages_started: bool,
+    have_system: bool,
+    pending_messages: Option<(usize, usize, usize)>,
+    pending_projection: Option<(Field, usize)>,
 }
 
 impl AnthropicRequestDecoder {
@@ -27,6 +38,9 @@ impl AnthropicRequestDecoder {
             have_model: false,
             have_messages: false,
             messages_started: false,
+            have_system: false,
+            pending_messages: None,
+            pending_projection: None,
         }
     }
 }
@@ -43,6 +57,49 @@ impl Decoder for AnthropicRequestDecoder {
         use TextRequestComponent as C;
 
         self.request.begin()?;
+        if let Some((index, count, consumed)) = self.pending_messages.take() {
+            let source = *input;
+            if index + 1 < count {
+                self.pending_messages = Some((index + 1, count, consumed));
+            } else {
+                *input = source.get(consumed..).ok_or(DecoderError::InvalidState)?;
+            }
+            let value = self
+                .request
+                .deserialize_current_seed(source, TurnComponent(index, false))?;
+            let value = if value.has_images() {
+                self.request
+                    .deserialize_current_seed(source, TurnComponent(index, true))?
+            } else {
+                value
+            };
+            let message = value.into_message().map_err(DecoderError::InvalidInput)?;
+            self.request.complete();
+            return Ok(DecoderStatus::Component(C::Message(message)));
+        }
+        // The first component leaves the capture's input suffix in place for the borrowed projection.
+        if let Some((field, consumed)) = self.pending_projection.take() {
+            let source = *input;
+            *input = source.get(consumed..).ok_or(DecoderError::InvalidState)?;
+            let component = match field {
+                Field::OutputConfig => C::ResponseFormat(
+                    self.request
+                        .deserialize_current::<OutputConfig<'_>>(source)?
+                        .format
+                        .ok_or(DecoderError::InvalidState)?
+                        .into(),
+                ),
+                Field::ToolChoice => C::ToolChoice(
+                    self.request
+                        .deserialize_current::<Choice<'_>>(source)?
+                        .try_into()
+                        .map_err(DecoderError::InvalidInput)?,
+                ),
+                _ => return Err(DecoderError::InvalidState),
+            };
+            self.request.complete();
+            return Ok(DecoderStatus::Component(component));
+        }
         let (ready, source) = loop {
             let (step, source) = self.request.advance(input, eof)?;
             match step {
@@ -65,10 +122,18 @@ impl Decoder for AnthropicRequestDecoder {
                 RequestStep::Token => {
                     let field = match self.request.current(source)? {
                         JsonToken::ArrayStart(Some(key)) => match key {
+                            "system" if !self.messages_started && !self.have_system => {
+                                Field::System
+                            }
                             "messages" => Field::Messages,
                             "stop_sequences" => Field::Stop,
+                            "tools" => Field::Tools,
                             _ => return Err(DecoderError::Unsupported("request array")),
                         },
+                        JsonToken::ObjectStart(Some("tool_choice")) => Field::ToolChoice,
+                        JsonToken::ObjectStart(Some("thinking")) => Field::Thinking,
+                        JsonToken::ObjectStart(Some("cache_control")) => Field::CacheControl,
+                        JsonToken::ObjectStart(Some("output_config")) => Field::OutputConfig,
                         _ => {
                             break (Ready::Scalar, source);
                         }
@@ -81,6 +146,15 @@ impl Decoder for AnthropicRequestDecoder {
                     };
                     self.request
                         .enter(field, mode, matches!(field, Field::Messages))?;
+                    if matches!(mode, CaptureMode::Value) {
+                        if let Some(source) =
+                            self.request.advance_opened_value(input, source, eof)?
+                        {
+                            break (Ready::Value(field), source);
+                        }
+                        self.request.complete();
+                        return Ok(DecoderStatus::NeedInput);
+                    }
                 }
             }
         };
@@ -91,18 +165,25 @@ impl Decoder for AnthropicRequestDecoder {
                     JsonToken::ValueString(Some("model"), value) if !value.is_empty() => {
                         C::Model(value)
                     }
-                    JsonToken::ValueString(Some("system"), text) if !self.messages_started => {
-                        C::Message(Message {
-                            role: Role::System,
-                            content: Some(Content::Text(text)),
-                            tool_calls: None,
-                            tool_call_id: None,
-                            reasoning: None,
-                            reasoning_content: None,
-                            reasoning_details: None,
-                        })
+                    JsonToken::ValueString(Some("system"), text)
+                        if !self.messages_started && !self.have_system =>
+                    {
+                        self.have_system = true;
+                        AnthropicRequestDecoder::system_message(Content::Text(text))
                     }
                     JsonToken::ValueBoolean(Some("stream"), value) => C::Stream(value),
+                    JsonToken::ValueNumber(Some("top_p"), value) => C::TopP(
+                        value
+                            .as_f64()
+                            .filter(|v| (0.0..=1.0).contains(v))
+                            .ok_or(DecoderError::InvalidInput("invalid top_p"))?,
+                    ),
+                    JsonToken::ValueNumber(Some("top_k"), value) => C::TopK(
+                        value
+                            .as_u64()
+                            .and_then(|v| u32::try_from(v).ok())
+                            .ok_or(DecoderError::InvalidInput("invalid top_k"))?,
+                    ),
                     JsonToken::ValueNumber(Some("max_tokens"), value) => {
                         if self.have_token_limit {
                             return Err(DecoderError::InvalidInput("conflicting token limits"));
@@ -123,13 +204,74 @@ impl Decoder for AnthropicRequestDecoder {
                 component
             }
             Ready::Value(field) => match field {
+                Field::System => {
+                    self.have_system = true;
+                    let view = json
+                        .deserialize_current::<super::component::SystemText<'_>>(source)?
+                        .0;
+                    AnthropicRequestDecoder::system_message(Content::TextBlocksView(view))
+                }
+                Field::OutputConfig => {
+                    let config = json.deserialize_current::<OutputConfig<'_>>(source)?;
+                    let effort = config.effort.map(Into::into);
+                    if effort.is_some() {
+                        if config.format.is_some() {
+                            self.pending_projection = Some((field, source.len() - input.len()));
+                            *input = source;
+                        }
+                        C::Reasoning(crate::llm::text::component::Reasoning {
+                            effort,
+                            ..Default::default()
+                        })
+                    } else if let Some(format) = config.format {
+                        C::ResponseFormat(format.into())
+                    } else {
+                        return Err(DecoderError::InvalidInput("empty Anthropic output config"));
+                    }
+                }
+                Field::CacheControl => C::CacheControl(
+                    json.deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
+                        .0,
+                ),
+                Field::Thinking => C::Reasoning(
+                    json.deserialize_current::<Thinking>(source)?
+                        .try_into()
+                        .map_err(DecoderError::InvalidInput)?,
+                ),
                 Field::Messages => {
                     let value = json.deserialize_current::<MessageInput<'_>>(source)?;
-                    let message = value.into();
+                    let count = value.component_count();
+                    let value = if value.has_images() {
+                        json.deserialize_current_seed(source, TurnComponent(0, true))?
+                    } else {
+                        value
+                    };
+                    let message = value.into_message().map_err(DecoderError::InvalidInput)?;
+                    if count > 1 {
+                        self.pending_messages = Some((1, count, source.len() - input.len()));
+                        *input = source;
+                    }
                     self.have_messages = true;
                     C::Message(message)
                 }
                 Field::Stop => C::Stop(json.deserialize_current::<Stops<'_>>(source)?.0),
+                Field::Tools => C::Tools(Collection::View(
+                    json.deserialize_current::<ToolsInput<'_>>(source)?
+                        .0
+                        .projected(crate::json::ArrayProjection::AnthropicTools),
+                )),
+                Field::ToolChoice => {
+                    let choice = json.deserialize_current::<Choice<'_>>(source)?;
+                    let parallel = choice.disable_parallel_tool_use.map(|disabled| !disabled);
+                    let choice = choice.try_into().map_err(DecoderError::InvalidInput)?;
+                    if let Some(parallel) = parallel {
+                        self.pending_projection = Some((field, source.len() - input.len()));
+                        *input = source;
+                        C::ParallelToolCalls(parallel)
+                    } else {
+                        C::ToolChoice(choice)
+                    }
+                }
             },
         };
         self.request.complete();
@@ -137,6 +279,23 @@ impl Decoder for AnthropicRequestDecoder {
     }
 
     fn finish(self) -> Result<(), Self::Error> {
+        if self.pending_projection.is_some() || self.pending_messages.is_some() {
+            return Err(DecoderError::IncompleteInput);
+        }
         self.request.finish()
+    }
+}
+
+impl AnthropicRequestDecoder {
+    fn system_message(content: Content<&str>) -> TextRequestComponent<&str> {
+        TextRequestComponent::Message(Message {
+            role: Role::System,
+            content: Some(content),
+            tool_calls: None,
+            tool_call_id: None,
+            reasoning: None,
+            reasoning_content: None,
+            reasoning_details: None,
+        })
     }
 }

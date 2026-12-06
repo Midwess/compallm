@@ -2,7 +2,8 @@ use super::component::{ErrorWire, OutputWire, UsageWire};
 use crate::decoder::{Decoder, DecoderStatus};
 use crate::json::{JsonDecodeError, JsonToken};
 use crate::llm::text::component::{
-    ResponseChoice, ResponseError, ResponseMetadata, TextResponseComponent,
+    CompletionStatus, ResponseChoice, ResponseError, ResponseMetadata, ResponseScope,
+    TextResponseComponent,
 };
 use crate::llm::text::response::DecodeState;
 use crate::llm::text::response::text::decoder::{RetainedText, Step, TextResponseReader};
@@ -33,14 +34,12 @@ enum MetadataField {
     Id,
     Model,
     Tier,
-    IncompleteReason,
 }
 
 struct Metadata {
     text: RetainedText,
-    fields: [Option<Range<usize>>; 4],
+    fields: [Option<Range<usize>>; 3],
     created: Option<u64>,
-    incomplete: bool,
 }
 
 impl Metadata {
@@ -49,7 +48,6 @@ impl Metadata {
             text: RetainedText::default(),
             fields: Default::default(),
             created: None,
-            incomplete: false,
         }
     }
 
@@ -84,9 +82,7 @@ impl<'a> TryFrom<&'a Metadata> for ResponseMetadata<&'a str> {
             provider: None,
             system_fingerprint: None,
             service_tier: value.get(F::Tier),
-            incomplete: value
-                .incomplete
-                .then(|| value.get(F::IncompleteReason).into()),
+            incomplete: None,
         })
     }
 }
@@ -138,13 +134,6 @@ impl Decoder for OpenAIResponseTextDecoder {
         let component = loop {
             let (step, source) = self.json.advance(input, eof)?;
             if let Step::Value(pending) = step {
-                if matches!(pending, Pending::Incomplete) {
-                    let wire: IncompleteWire<'_> = self.json.deserialize_current(source)?;
-                    if let Some(reason) = wire.reason {
-                        self.metadata.push(F::IncompleteReason, reason.0);
-                    }
-                    continue;
-                }
                 break match pending {
                     Pending::Output => {
                         let index = self.next_index;
@@ -177,7 +166,13 @@ impl Decoder for OpenAIResponseTextDecoder {
                             .message,
                         metadata: Some(self.json.view_current(source)?),
                     }),
-                    Pending::Incomplete => unreachable!(),
+                    Pending::Incomplete => {
+                        let wire: IncompleteWire<'_> = self.json.deserialize_current(source)?;
+                        C::IncompleteReason {
+                            scope: ResponseScope::Response,
+                            reason: wire.reason.map(|reason| reason.0).into(),
+                        }
+                    }
                 };
             }
             let token = match step {
@@ -224,9 +219,15 @@ impl Decoder for OpenAIResponseTextDecoder {
                     self.json.capture(Pending::Incomplete, false)?
                 }
                 JsonToken::ValueString(Some("object"), "response") => self.object = true,
-                JsonToken::ValueString(Some("status"), "completed") => {}
-                JsonToken::ValueString(Some("status"), "incomplete") => {
-                    self.metadata.incomplete = true
+                JsonToken::ValueString(Some("status"), status @ ("completed" | "incomplete")) => {
+                    break C::CompletionStatus {
+                        scope: ResponseScope::Response,
+                        status: if status == "completed" {
+                            CompletionStatus::Completed
+                        } else {
+                            CompletionStatus::Incomplete
+                        },
+                    };
                 }
                 JsonToken::ValueString(Some("status"), "failed") => self.failed_status = true,
                 JsonToken::ValueString(Some("status"), _) => {

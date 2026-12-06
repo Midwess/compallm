@@ -87,6 +87,7 @@ impl<'a> TryFrom<&'a Metadata> for ResponseMetadata<&'a str> {
 }
 
 pub struct CompatibleOpenAITextResponseDecoder {
+    pending_choice: Option<usize>,
     json: TextResponseReader<Pending>,
     metadata: Metadata,
     choices: bool,
@@ -104,6 +105,7 @@ impl CompatibleOpenAITextResponseDecoder {
     pub fn new() -> Self {
         Self {
             json: TextResponseReader::new(),
+            pending_choice: None,
             metadata: Metadata::new(),
             choices: false,
             error: false,
@@ -124,15 +126,41 @@ impl Decoder for CompatibleOpenAITextResponseDecoder {
         use MetadataField as F;
         use TextResponseComponent as C;
         self.decode_state.begin(Self::Error::InvalidState)?;
+        if let Some(consumed) = self.pending_choice.take() {
+            let source = *input;
+            *input = source.get(consumed..).ok_or(Self::Error::InvalidState)?;
+            let mut choice: crate::llm::text::component::ResponseChoice<_, _> = self
+                .json
+                .deserialize_current::<ChoiceWire<'_>>(source)?
+                .into();
+            choice.finish_reason = None;
+            choice.native_finish_reason = None;
+            self.decode_state.succeeded();
+            return Ok(DecoderStatus::Component(C::Choice(choice)));
+        }
         let component = loop {
             let (step, source) = self.json.advance(input, eof)?;
             if let Step::Value(pending) = step {
                 break match pending {
-                    Pending::Choices => C::Choice(
-                        self.json
+                    Pending::Choices => {
+                        let choice: crate::llm::text::component::ResponseChoice<_, _> = self
+                            .json
                             .deserialize_current::<ChoiceWire<'_>>(source)?
-                            .into(),
-                    ),
+                            .into();
+                        if choice.finish_reason.is_some() || choice.native_finish_reason.is_some() {
+                            self.pending_choice = Some(source.len() - input.len());
+                            *input = source;
+                            C::FinishReason {
+                                scope: crate::llm::text::component::ResponseScope::Choice(
+                                    choice.index,
+                                ),
+                                normalized: choice.finish_reason,
+                                native: choice.native_finish_reason,
+                            }
+                        } else {
+                            C::Choice(choice)
+                        }
+                    }
                     Pending::Usage => C::Usage(
                         self.json
                             .deserialize_current::<UsageWire<'_>>(source)?
@@ -227,7 +255,7 @@ impl Decoder for CompatibleOpenAITextResponseDecoder {
 
     fn finish(self) -> Result<(), Self::Error> {
         self.decode_state.finish(
-            self.json.closed(),
+            self.json.closed() && self.pending_choice.is_none(),
             Self::Error::InvalidState,
             Self::Error::IncompleteResponse,
         )?;

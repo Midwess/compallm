@@ -72,8 +72,9 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
             "reasoning" => {
                 let details = value.summary.ok_or("missing reasoning summary array")?;
                 let details = if let Some(Text(data)) = value.encrypted_content {
-                    let encrypted =
+                    let mut encrypted =
                         SummaryVisitor::detail(ReasoningDetailContent::Encrypted { data });
+                    encrypted.id = Some(id);
                     match details {
                         Collection::Owned(mut details) if !details.is_empty() => {
                             details.push(encrypted);
@@ -83,7 +84,19 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
                         _ => Collection::Single(encrypted),
                     }
                 } else {
-                    details
+                    match details {
+                        Collection::Single(mut detail) => {
+                            detail.id = Some(id);
+                            Collection::Single(detail)
+                        }
+                        Collection::Owned(mut details) => {
+                            if let Some(detail) = details.first_mut() {
+                                detail.id = Some(id);
+                            }
+                            Collection::Owned(details)
+                        }
+                        other => other,
+                    }
                 };
                 (Parts::default(), None, Some(details))
             }
@@ -102,6 +115,9 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
                 reasoning_details,
             },
             refusal: parts.refusal,
+            audio: None,
+            annotations: None,
+            gemini_grounding: Default::default(),
         })
     }
 }
@@ -293,6 +309,7 @@ impl<'a> From<UsageWire<'a>> for ResponseUsage<&'a str> {
             is_byok: None,
             prompt_tokens_details: usage.input_tokens_details,
             completion_tokens_details: usage.output_tokens_details,
+            timing: Default::default(),
             cost_details: None,
         }
     }

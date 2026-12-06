@@ -55,6 +55,9 @@ impl<F: Copy + PartialEq> TextRequestEncoder<F> {
         }
         Ok(self.finished)
     }
+    pub(super) fn message_field(&self) -> F {
+        self.message_field
+    }
     pub(in crate::llm::text) fn field(&self) -> Option<F> {
         self.field
     }
@@ -169,6 +172,26 @@ impl<F: Copy + PartialEq> TextRequestEncoder<F> {
                     written: written + count,
                 })
             }
+            EncoderStatus::Finished { .. } => Err(RequestEncodeError::InvalidState),
+        }
+    }
+
+    pub(in crate::llm::text) fn encode_message_item(
+        &mut self,
+        value: &impl serde::Serialize,
+        output: &mut [u8],
+    ) -> Result<EncoderStatus, RequestEncodeError> {
+        let prefix = match self.prepare_messages(output)? {
+            EncoderStatus::ComponentFinished { written } => written,
+            status => return Ok(status),
+        };
+        match self.encode_value(None, value, &mut output[prefix..])? {
+            EncoderStatus::NeedOutput { written } => Ok(EncoderStatus::NeedOutput {
+                written: prefix + written,
+            }),
+            EncoderStatus::ComponentFinished { written } => Ok(EncoderStatus::ComponentFinished {
+                written: prefix + written,
+            }),
             EncoderStatus::Finished { .. } => Err(RequestEncodeError::InvalidState),
         }
     }

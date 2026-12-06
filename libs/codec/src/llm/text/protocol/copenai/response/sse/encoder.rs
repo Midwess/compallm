@@ -1,6 +1,6 @@
 use super::component::Chunk;
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::SSETextResponseComponent;
+use crate::llm::text::component::{Collection, SSETextResponseComponent};
 use crate::llm::text::response::sse::encoder::SseEncoder;
 use serde::Serialize;
 
@@ -12,6 +12,8 @@ pub struct CompatibleOpenAISseResponseEncoder {
     finished: bool,
     failed: bool,
     offset: usize,
+    seen_content: bool,
+    created: Option<u64>,
 }
 
 impl CompatibleOpenAISseResponseEncoder {
@@ -40,10 +42,27 @@ impl<S: Serialize + AsRef<str>> Encoder<SSETextResponseComponent<S>>
             if !self.sse.pending() {
                 self.terminal_error = component.error().is_some();
             }
-            return self
+            let created = component.metadata().created.unwrap_or_else(|| {
+                *self.created.get_or_insert_with(
+                    crate::llm::text::component::ResponseMetadata::response_timestamp,
+                )
+            });
+            self.created.get_or_insert(created);
+            let status = self
                 .sse
-                .next(&Chunk(component), output)
-                .inspect_err(|_| self.failed = true);
+                .next(&Chunk(component, !self.seen_content, created), output)
+                .inspect_err(|_| self.failed = true)?;
+            if matches!(status, EncoderStatus::ComponentFinished { .. }) {
+                self.seen_content |= match component.choices() {
+                    Some(Collection::Single(choice)) => choice.output.content.is_some(),
+                    Some(Collection::Owned(choices)) => {
+                        choices.iter().any(|choice| choice.output.content.is_some())
+                    }
+                    Some(Collection::View(_)) => true,
+                    None => false,
+                };
+            }
+            return Ok(status);
         }
         if self.sse.pending() {
             return Err(EncoderError::InvalidState);

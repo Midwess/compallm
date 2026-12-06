@@ -17,10 +17,15 @@ pub enum Content<S = String> {
     Text(S),
     Object(ObjectMessage<S>),
     Array(Vec<ObjectMessage<S>>),
+    /// A validated array of wire text blocks, retained as JSON without collecting the blocks.
+    TextBlocksView(crate::json::JsonView<S>),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ObjectMessage<S = String> {
+    Image {
+        source: ImageSource<S>,
+    },
     Text {
         text: S,
     },
@@ -35,6 +40,12 @@ pub enum ObjectMessage<S = String> {
         logprobs: crate::json::JsonView<S>,
         format: super::super::response::CitationFormat,
     },
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ImageSource<S = String> {
+    Url(S),
+    Inline { mime_type: Option<S>, data: S },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -82,6 +93,7 @@ impl<S> Message<S> {
             tool_calls: self.tool_calls.map(|calls| match calls {
                 Collection::Single(call) => Collection::Single(call.map_text(&mut convert)),
                 Collection::View(view) => Collection::View(view.map_text(&mut convert)),
+
                 Collection::Owned(calls) => Collection::Owned(
                     calls
                         .into_iter()
@@ -95,6 +107,7 @@ impl<S> Message<S> {
             reasoning_details: self.reasoning_details.map(|details| match details {
                 Collection::Single(detail) => Collection::Single(detail.map_text(&mut convert)),
                 Collection::View(view) => Collection::View(view.map_text(&mut convert)),
+
                 Collection::Owned(details) => Collection::Owned(
                     details
                         .into_iter()
@@ -112,6 +125,7 @@ impl<S> Content<S> {
             Self::Null => Content::Null,
             Self::Text(text) => Content::Text(convert(text)),
             Self::Object(value) => Content::Object(value.map_text(&mut convert)),
+            Self::TextBlocksView(view) => Content::TextBlocksView(view.map_text(convert)),
             Self::Array(parts) => Content::Array(
                 parts
                     .into_iter()
@@ -125,6 +139,15 @@ impl<S> Content<S> {
 impl<S> ObjectMessage<S> {
     fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ObjectMessage<T> {
         match self {
+            Self::Image { source } => ObjectMessage::Image {
+                source: match source {
+                    ImageSource::Url(url) => ImageSource::Url(convert(url)),
+                    ImageSource::Inline { mime_type, data } => ImageSource::Inline {
+                        mime_type: mime_type.map(&mut convert),
+                        data: convert(data),
+                    },
+                },
+            },
             Self::Text { text } => ObjectMessage::Text {
                 text: convert(text),
             },

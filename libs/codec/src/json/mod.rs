@@ -5,6 +5,7 @@ mod decoder;
 mod encoder;
 mod error;
 mod grammar;
+mod projection;
 mod state;
 mod token;
 mod value;
@@ -16,7 +17,9 @@ pub use container::JsonContainer;
 pub use decoder::JsonDecoder;
 pub use encoder::{JsonEncodeError, JsonEncoder};
 pub use error::JsonDecodeError;
+pub(crate) use projection::ArrayProjection;
 pub use value::{JsonArgument, JsonValue};
+pub(crate) use view::TextOrArray;
 pub use view::{ArrayItems, JsonView, ObjectMembers};
 
 pub(super) struct JsonObjectView<'a>(pub JsonView<&'a str>);

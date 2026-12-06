@@ -15,6 +15,8 @@ pub(super) struct Event<'a> {
     pub message: Option<Message<'a>>,
     #[serde(borrow)]
     pub content_block: Option<Block<'a>>,
+    #[serde(skip)]
+    pub block_source: Option<crate::json::JsonView<&'a str>>,
     #[serde(borrow)]
     pub delta: Option<Delta<'a>>,
     pub usage: Option<Usage>,

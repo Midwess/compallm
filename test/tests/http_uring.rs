@@ -69,29 +69,40 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         }
         assert_eq!(read_response(&mut axum).await?, (200, payload));
 
-        axum.write_all(b"POST /llm HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
+        axum.write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
             .await?;
         assert_eq!(read_response(&mut axum).await?.0, 421);
         assert_eq!(axum.read(&mut [0]).await?, 0);
 
-        let mut llm = TcpStream::connect(address).await?;
-        llm.write_all(b"POST /l").await?;
-        llm.write_all(b"lm?stream=1 HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\nbody")
+        let mut ollama = TcpStream::connect(address).await?;
+        ollama
+            .write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
             .await?;
+        assert_eq!(read_response(&mut ollama).await?.0, 501);
+
+        let mut llm = TcpStream::connect(address).await?;
+        llm.write_all(b"POST /v1beta/models/gemini:streamGenerate")
+            .await?;
+        llm.write_all(
+            b"Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\nbody",
+        )
+        .await?;
         assert_eq!(read_response(&mut llm).await?.0, 501);
         assert_eq!(llm.read(&mut [0]).await?, 0);
 
         let mut partial = TcpStream::connect(address).await?;
-        partial.write_all(b"GET /llm HTTP/1.1\r\nHost:").await?;
+        partial
+            .write_all(b"GET /v1/messages HTTP/1.1\r\nHost:")
+            .await?;
 
         let mut llm = TcpStream::connect(address).await?;
-        llm.write_all(b"GET /llm/v1/models HTTP/1.1\r\nHost: localhost\r\n\r\n")
+        llm.write_all(b"GET /api/chat/unknown HTTP/1.1\r\nHost: localhost\r\n\r\n")
             .await?;
-        assert_eq!(read_response(&mut llm).await?.0, 405);
+        assert_eq!(read_response(&mut llm).await?.0, 404);
 
         let mut malformed = TcpStream::connect(address).await?;
         malformed
-            .write_all(b"GET /llm HTTP/1.1\r\nBroken header\r\n\r\n")
+            .write_all(b"GET /v1/messages HTTP/1.1\r\nBroken header\r\n\r\n")
             .await?;
         assert_eq!(malformed.read(&mut [0]).await?, 0);
 
@@ -99,7 +110,8 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         assert_eq!(read_response(&mut partial).await?.0, 405);
 
         let mut idle = TcpStream::connect(address).await?;
-        idle.write_all(b"GET /llm HTTP/1.1\r\nHost:").await?;
+        idle.write_all(b"GET /v1/messages HTTP/1.1\r\nHost:")
+            .await?;
         stop.send(()).expect("server awaiting shutdown");
         server.await??;
         match idle.read(&mut [0]).await {

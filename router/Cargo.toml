@@ -6,6 +6,7 @@ license.workspace = true
 publish = false
 
 [dependencies]
+codec = { path = "../libs/codec" }
 futures-util = { workspace = true, features = ["io", "std"] }
 http = "1"
 file-temp = { path = "../libs/file-temp" }

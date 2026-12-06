@@ -26,7 +26,7 @@ fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<()> {
                 stream,
                 peer,
                 Method::POST,
-                "/llm".into(),
+                "/v1/responses".into(),
                 HeaderMap::new(),
                 &[],
             );

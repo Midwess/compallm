@@ -2,11 +2,11 @@ pub mod events;
 pub mod handler;
 
 use crate::connection::Connection;
-use http::Uri;
 use sec::{Components, Orchestrator, World};
 use std::io;
 
 pub use events::ConnectionEvent;
+pub use handler::llm::is_llm_target;
 
 fn orchestrator() -> io::Result<(Orchestrator, World)> {
     use ConnectionEvent::Connected;
@@ -16,22 +16,6 @@ fn orchestrator() -> io::Result<(Orchestrator, World)> {
     })?;
 
     Ok((schedule, World::default()))
-}
-
-/// Returns whether the request target belongs to the LLM Router.
-pub fn is_llm_target(target: &str) -> bool {
-    let uri;
-    let path = if target.starts_with('/') {
-        target
-    } else {
-        let Ok(parsed) = target.parse::<Uri>() else {
-            return false;
-        };
-        uri = parsed;
-        uri.path()
-    };
-    path.strip_prefix("/llm")
-        .is_some_and(|suffix| matches!(suffix.as_bytes().first(), None | Some(b'/' | b'?')))
 }
 
 /// Runs the Router schedule on the worker that owns the TCP connection.

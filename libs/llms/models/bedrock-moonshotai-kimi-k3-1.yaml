@@ -1,0 +1,130 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12006278308789443801'
+  name: bedrock-moonshotai-kimi-k3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: moonshotai.kimi-k3.1
+  price:
+    cache_read_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+      note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '5.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+      note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+      estimate: true
+    output_tokens:
+      amount: '22.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+      note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+      note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '2.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+        output_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.385000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '9.625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+        output_tokens:
+          amount: '38.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '7.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.md
+          note: Reference tariff from bedrock/moonshotai-kimi-k3-1@1.
+          estimate: true

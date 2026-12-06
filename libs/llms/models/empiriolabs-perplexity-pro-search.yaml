@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9380564554157812930'
+  name: empiriolabs-perplexity-pro-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-pro-search
+  price:
+    output_tokens:
+      amount: '39.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/perplexity-pro-search
+      note: Reference tariff from empiriolabs/perplexity-pro-search@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '7.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/perplexity-pro-search
+      note: Reference tariff from empiriolabs/perplexity-pro-search@1.
+      estimate: true

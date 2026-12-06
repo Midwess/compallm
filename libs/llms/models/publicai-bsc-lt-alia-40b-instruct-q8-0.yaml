@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10923393923703241354'
+  name: publicai-bsc-lt-alia-40b-instruct-q8-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: publicai/publicai@1
+  model: BSC-LT/ALIA-40b-instruct_Q8_0
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/bsc-lt-alia-40b-instruct-q8-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/bsc-lt-alia-40b-instruct-q8-0@1.
+      estimate: true

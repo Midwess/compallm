@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1087810114561510953'
+  name: google-gemini-2-5-computer-use-preview-10-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-2.5-computer-use-preview-10-2025
+  price:
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-computer-use-preview-10-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-2-5-computer-use-preview-10-2025@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        output_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-2-5-computer-use-preview-10-2025@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-2-5-computer-use-preview-10-2025@1.
+          estimate: true

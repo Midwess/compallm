@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15940436222977665206'
+  name: fal-ai-fal-ai-heygen-v3-filler-word-removal
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/heygen/v3/filler-word-removal
+  price:
+    output_duration_ms:
+      amount: '0.01'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/heygen/v3/filler-word-removal
+      note: Reference tariff from fal-ai/fal-ai-heygen-v3-filler-word-removal@1.
+      estimate: true

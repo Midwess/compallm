@@ -9,6 +9,7 @@ pub mod authentication;
 pub mod base_type;
 pub mod chat;
 pub mod endpoint;
+mod facing_models;
 pub mod organization;
 pub mod policy;
 pub mod provider;

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8367172388443460013'
+  name: fal-ai-recraft-v4-style-text-to-vector
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: recraft/v4/style/text-to-vector
+  price:
+    output_images:
+      amount: '0.05'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/recraft/v4/style/text-to-vector
+      note: Reference tariff from fal-ai/recraft-v4-style-text-to-vector@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13918366426558395432'
+  name: meta-llama-llama-guard-4-12b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: meta-llama/llama-guard-4-12b
+  price:
+    output_tokens:
+      amount: '0.18'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-guard-4-12b.
+    uncached_input_tokens:
+      amount: '0.18'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-guard-4-12b.

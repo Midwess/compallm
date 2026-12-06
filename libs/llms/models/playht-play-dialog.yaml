@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '327561290991519547'
+  namespace: base-models
+  name: playht-play-dialog
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: playht/play-dialog
+  price:
+    output_audio_duration_ms:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: millisecond
+      estimate: true
+      source: https://replicate.com/playht/play-dialog/readme
+      note: Replicate historical output audio rate reference rate for playht/play-dialog.

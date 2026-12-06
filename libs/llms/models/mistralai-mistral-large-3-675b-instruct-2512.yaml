@@ -1,0 +1,44 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16472815443298596347'
+  name: mistralai-mistral-large-3-675b-instruct-2512
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: mistralai/mistral-large-3-675b-instruct-2512
+  price: unknown
+rules:
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.025'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/mistralai-mistral-large-2512-batch@1.
+        output_tokens:
+          amount: '0.75'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/mistralai-mistral-large-2512-batch@1.
+        uncached_input_tokens:
+          amount: '0.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/mistralai-mistral-large-2512-batch@1.

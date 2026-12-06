@@ -1,0 +1,483 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1589620921038742557'
+  name: openai-gpt-5-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: openai/gpt-5.6
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-5-6@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-5-6@1.
+      estimate: true
+    output_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-5-6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-5-6@1.
+      estimate: true
+rules:
+  azure-eu-gpt-5-6:
+    when: response.inference_geography == "eu"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.44000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '5.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '22.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+  azure-eu-gpt-5-6-20e6629cdd:
+    when: response.inference_geography == "eu" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '44.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+  azure-eu-gpt-5-6-b4b3add752:
+    when: response.inference_geography == "eu" && usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 48372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.76000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '22.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '66.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '17.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+  azure-eu-gpt-5-6-e4cf47426f:
+    when: response.inference_geography == "eu" && usage.input_tokens > 272000
+    priority: 40372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '33.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/eu/gpt-5.6
+          estimate: true
+  azure-us-gpt-5-6:
+    when: response.inference_geography == "us"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.44000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '5.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '22.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+  azure-us-gpt-5-6-33e3928dac:
+    when: response.inference_geography == "us" && usage.input_tokens > 272000
+    priority: 40372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '33.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+  azure-us-gpt-5-6-a109e6653a:
+    when: response.inference_geography == "us" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.88000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '44.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+  azure-us-gpt-5-6-d8bd4e98f1:
+    when: response.inference_geography == "us" && usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 48372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.76000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        cache_write_tokens:
+          amount: '22.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        output_tokens:
+          amount: '66.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+        uncached_input_tokens:
+          amount: '17.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/us/gpt-5.6
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '10.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        output_tokens:
+          amount: '30.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '20.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        output_tokens:
+          amount: '60.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '16.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '10.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        output_tokens:
+          amount: '40.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from azure/gpt-5-6@1.
+          estimate: true

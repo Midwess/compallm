@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10325147498985965209'
+  name: vertex-ai-mistral-ocr-2505
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: mistral-ocr-2505
+  price:
+    ocr_pages:
+      amount: '0.0005'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://cloud.google.com/generative-ai-app-builder/pricing
+      note: Reference tariff from vertex-ai/mistral-ocr-2505@1.
+      estimate: true

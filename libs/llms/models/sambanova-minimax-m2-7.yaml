@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17045748222402118883'
+  name: sambanova-minimax-m2-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sambanova/sambanova@1
+  model: MiniMax-M2.7
+  price:
+    output_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/minimax-m2-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/minimax-m2-7@1.
+      estimate: true

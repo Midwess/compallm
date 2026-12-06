@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3870450395676033102'
+  name: gradient-ai-anthropic-claude-3-7-sonnet
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gradient-ai/gradient-ai@1
+  model: anthropic-claude-3.7-sonnet
+  price:
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from gradient-ai/anthropic-claude-3-7-sonnet@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from gradient-ai/anthropic-claude-3-7-sonnet@1.
+      estimate: true

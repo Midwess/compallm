@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7830708428891773364'
+  name: fal-ai-fal-ai-bagel-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/bagel/edit
+  price:
+    output_images:
+      amount: '0.1'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/bagel/edit
+      note: Reference tariff from fal-ai/fal-ai-bagel-edit@1.
+      estimate: true

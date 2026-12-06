@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11690367142133897252'
+  name: fal-ai-recraft-v4-style-pro-text-to-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: recraft/v4/style/pro/text-to-image
+  price:
+    output_images:
+      amount: '0.1'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/recraft/v4/style/pro/text-to-image
+      note: Reference tariff from fal-ai/recraft-v4-style-pro-text-to-image@1.
+      estimate: true

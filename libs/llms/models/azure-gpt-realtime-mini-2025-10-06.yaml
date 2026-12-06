@@ -1,0 +1,51 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16724650695021660641'
+  name: azure-gpt-realtime-mini-2025-10-06
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-realtime-mini-2025-10-06
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-realtime-mini-2025-10-06@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-realtime-mini-2025-10-06@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-realtime-mini-2025-10-06@1.
+      estimate: true
+    output_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-realtime-mini-2025-10-06@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-realtime-mini-2025-10-06@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2627972664036255223'
+  name: fal-ai-blackforestlabs-flux-3-edit-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: blackforestlabs/flux-3/edit-image
+  price:
+    processed_megapixels:
+      amount: '0.048'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/blackforestlabs/flux-3/edit-image
+      note: Reference tariff from fal-ai/blackforestlabs-flux-3-edit-image@1.
+      estimate: true

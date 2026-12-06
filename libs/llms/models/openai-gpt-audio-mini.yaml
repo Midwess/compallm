@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3516854883480468489'
+  name: openai-gpt-audio-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-audio-mini
+  price:
+    input_audio_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-mini@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-mini@1.
+      estimate: true
+    output_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-mini@1.
+      estimate: true

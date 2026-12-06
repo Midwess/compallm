@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3459768370262553762'
+  name: nousresearch-hermes-4-405b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: nousresearch/hermes-4-405b
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/nousresearch-hermes-4-405b@1.
+      estimate: true
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/nousresearch-hermes-4-405b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/api/public/models_info
+      note: Reference tariff from nebius/nousresearch-hermes-4-405b@1.
+      estimate: true

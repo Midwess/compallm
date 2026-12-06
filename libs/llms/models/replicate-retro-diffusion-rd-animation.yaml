@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3051416665982046467'
+  name: replicate-retro-diffusion-rd-animation
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: retro-diffusion/rd-animation
+  price:
+    output_images:
+      amount: '0.07'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/retro-diffusion/rd-animation
+      note: Reference tariff from replicate/retro-diffusion-rd-animation@1.
+      estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10017642467498711001'
+  name: moonshotai-kimi-k2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vercel-ai-gateway/vercel-ai-gateway@1
+  model: moonshotai/kimi-k2
+  price:
+    output_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/moonshotai-kimi-k2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/moonshotai-kimi-k2@1.
+      estimate: true

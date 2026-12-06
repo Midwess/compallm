@@ -1,0 +1,188 @@
+# Parallel AI (`parallel_ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: parallel_ai
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10992318658623095549'
+  name: parallel-ai
+  namespace: parallel-ai
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    decision: parallel-ai/decision@1
+    search: parallel-ai/search@1
+    search-fast: parallel-ai/search-fast@1
+    search-pro: parallel-ai/search-pro@1
+    search-turbo: parallel-ai/search-turbo@1
+---
+# Registry: parallel_ai/decision
+# Provider source: https://docs.parallel.ai/getting-started/pricing#decisions-api
+# Upstream operation paths in registry: /v1/decisions, /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15774526480911839573'
+  name: decision
+  namespace: parallel-ai
+  revision: '1'
+use: base-models/parallel-ai-decision@1
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: decision
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  limits:
+    input: 32000
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/parallel-ai-decision@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: parallel_ai/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '717141565001442929'
+  name: search
+  namespace: parallel-ai
+  revision: '1'
+use: base-models/parallel-ai-search@1
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/parallel-ai-search@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: parallel_ai/search-fast
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14892709781343425741'
+  name: search-fast
+  namespace: parallel-ai
+  revision: '1'
+use: base-models/parallel-ai-search-fast@1
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: search-fast
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.001'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/parallel-ai-search-fast@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: parallel_ai/search-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5664262983436097789'
+  name: search-pro
+  namespace: parallel-ai
+  revision: '1'
+use: base-models/parallel-ai-search-pro@1
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: search-pro
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/parallel-ai-search-pro@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: parallel_ai/search-turbo
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11781396000566185273'
+  name: search-turbo
+  namespace: parallel-ai
+  revision: '1'
+use: base-models/parallel-ai-search-turbo@1
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: search-turbo
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.001'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/parallel-ai-search-turbo@1
+    fields:
+    - search_queries
+    estimate: true

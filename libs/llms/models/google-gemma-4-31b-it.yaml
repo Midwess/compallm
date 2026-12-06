@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13285006487733787755'
+  name: google-gemma-4-31b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemma-4-31b-it
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/google-gemma-4-31b-it@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/google-gemma-4-31b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/google-gemma-4-31b-it@1.
+      estimate: true

@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14392733366839509980'
+  name: qwen-qwen3-5-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3.5-plus
+  price:
+    output_tokens:
+      amount: '2.21000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-plus
+      note: Reference tariff from empiriolabs/qwen3-5-plus@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.36000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-plus
+      note: Reference tariff from empiriolabs/qwen3-5-plus@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        output_tokens:
+          amount: '2.76000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-5-plus
+          note: Reference tariff from empiriolabs/qwen3-5-plus@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.45000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/qwen3-5-plus
+          note: Reference tariff from empiriolabs/qwen3-5-plus@1.
+          estimate: true

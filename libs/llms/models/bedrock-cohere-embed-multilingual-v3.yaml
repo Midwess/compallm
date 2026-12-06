@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4832531760362580274'
+  name: bedrock-cohere-embed-multilingual-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: cohere.embed-multilingual-v3
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/cohere-embed-multilingual-v3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/cohere-embed-multilingual-v3@1.
+      estimate: true

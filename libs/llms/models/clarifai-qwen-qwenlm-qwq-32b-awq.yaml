@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10787930484070726492'
+  name: clarifai-qwen-qwenlm-qwq-32b-awq
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwenLM.QwQ-32B-AWQ
+  price:
+    output_tokens:
+      amount: '0.45'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+    uncached_input_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10175183382026048918'
+  name: replicate-qwen-edit-apps-qwen-image-edit-plus-lora-skin
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen-edit-apps/qwen-image-edit-plus-lora-skin
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/qwen-edit-apps/qwen-image-edit-plus-lora-skin
+      note: Reference tariff from replicate/qwen-edit-apps-qwen-image-edit-plus-lora-skin@1.
+      estimate: true

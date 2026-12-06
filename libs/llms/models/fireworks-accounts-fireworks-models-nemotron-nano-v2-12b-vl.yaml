@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14355042229495263707'
+  name: fireworks-accounts-fireworks-models-nemotron-nano-v2-12b-vl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/nemotron-nano-v2-12b-vl
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-nemotron-nano-v2-12b-vl@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-nemotron-nano-v2-12b-vl@1.
+      estimate: true

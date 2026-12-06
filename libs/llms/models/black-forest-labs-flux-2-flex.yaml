@@ -1,0 +1,31 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6640988410931578148'
+  name: black-forest-labs-flux-2-flex
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: black-forest-labs/flux.2-flex
+  capabilities:
+    image_generation: {}
+  price:
+    input_megapixels:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-flex
+      note: Reference tariff from replicate/black-forest-labs-flux-2-flex@1.
+      estimate: true
+    output_megapixels:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://replicate.com/black-forest-labs/flux-2-flex
+      note: Reference tariff from replicate/black-forest-labs-flux-2-flex@1.
+      estimate: true

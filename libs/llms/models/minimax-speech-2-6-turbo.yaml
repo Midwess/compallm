@@ -1,0 +1,21 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14068409700254596755'
+  name: minimax-speech-2-6-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/speech-2.6-turbo
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00006'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      note: Reference tariff from minimax/speech-2-6-turbo@1.
+      estimate: true

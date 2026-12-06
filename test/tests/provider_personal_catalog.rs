@@ -1,8 +1,8 @@
 use compallm_core::{
     authentication::{Session, UserAccessToken},
     authorization::{MemberPermission, PolicySnapshot},
+    catalog::configuration::Protocol,
     persistent::{DbContext, organization::OrganizationRepository as _},
-    provider::Protocol,
 };
 use compallm_postgres::{
     catalog::repository::{CatalogRepository, CatalogScope},
@@ -130,11 +130,8 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
     assert_eq!(value.name, "private-name");
     assert_eq!(value.headers["x-test"], "value");
     let mut limits = value.clone();
-    compallm_core::model::CatalogCustomization {
-        limits: Some((Some(256000), Some(200000), Some(64000))),
-        ..Default::default()
-    }
-    .apply(&mut limits, Some(&original))?;
+    limits.set_token_limits(Some(256000), Some(200000), Some(64000), Some(&original));
+    limits.validate_configuration()?;
     personal
         .scope(async {
             Ok::<_, anyhow::Error>(
@@ -156,12 +153,9 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
         Some(200000)
     );
     let mut priced = value.clone();
-    compallm_core::model::CatalogCustomization {
-        input_price: Some(Some("1.25".parse()?)),
-        cached_price: Some(Some("0.25".parse()?)),
-        ..Default::default()
-    }
-    .apply(&mut priced, Some(&original))?;
+    priced.set_input_price(Some("1.25".parse()?), Some(&original));
+    priced.set_cached_price(Some("0.25".parse()?), Some(&original))?;
+    priced.validate_configuration()?;
     let priced = personal
         .scope(async {
             Ok::<_, anyhow::Error>(
@@ -191,7 +185,8 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
             .unwrap(),
         "0.25"
     );
-    let configured = compallm_core::provider::ProviderModel::try_from((&priced, Protocol::Openai))?;
+    let configured =
+        compallm_core::integrated::IntegratedModel::try_from((&priced, Protocol::Openai))?;
     personal
         .scope(async {
             Ok::<_, anyhow::Error>(
@@ -210,7 +205,7 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
             .unwrap(),
         original
     );
-    assert_eq!(configured.name, "private-name");
+    assert_eq!(configured.catalog().name, "private-name");
     Ok(())
 }
 
@@ -299,6 +294,31 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
         changed["data"]["modelCatalogCustomize"]["node"]["origin"], "OVERRIDE",
         "{changed}"
     );
+    let prices = execute(
+        r#"mutation{modelCatalogCustomize(providerCatalogId:"openai",id:"gpt-4o",input:{
+          inputPrice:{enabled:true,value:"1.25"},outputPrice:{enabled:true,value:"3.75"}
+        }){node{name inputPrice outputPrice}}}"#,
+    )
+    .await?;
+    let prices = &prices["data"]["modelCatalogCustomize"]["node"];
+    assert_eq!(prices["name"], "private-upstream");
+    assert_eq!(prices["inputPrice"], "1.25");
+    assert_eq!(prices["outputPrice"], "3.75");
+
+    let reset_price = execute(
+        r#"mutation{modelCatalogCustomize(providerCatalogId:"openai",id:"gpt-4o",input:{
+          inputPrice:{enabled:false}
+        }){node{name inputPrice outputPrice}}}"#,
+    )
+    .await?;
+    let reset_price = &reset_price["data"]["modelCatalogCustomize"]["node"];
+    assert_eq!(
+        reset_price["inputPrice"],
+        global["data"]["modelCatalog"]["node"]["inputPrice"]
+    );
+    assert_eq!(reset_price["outputPrice"], "3.75");
+    assert_eq!(reset_price["name"], "private-upstream");
+
     let public =
         execute(r#"{modelCatalog(providerCatalogId:"openai",id:"gpt-4o"){node{name}}}"#).await?;
     assert_eq!(
@@ -357,11 +377,11 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
         deleted["data"]["modelCatalogDelete"]["node"], true,
         "{deleted}"
     );
-    let create=execute(r#"mutation{providerCreate(input:{name:"Provider GraphQL integration",providerCatalogId:"openai",baseUrl:"https://api.openai.com/v1",apiKey:"test-only-provider-key",headers:[],models:[{id:"gpt-4o",protocol:OPENAI_CHAT_COMPLETIONS}]}){node{id name models{id name enabled}}}}"#.replace("Provider GraphQL integration",&test_name).as_str()).await?;
+    let create=execute(r#"mutation{integratedProviderCreate(input:{name:"Provider GraphQL integration",providerCatalogId:"openai",baseUrl:"https://api.openai.com/v1",apiKey:"test-only-provider-key",headers:[],models:[{id:"gpt-4o",protocol:OPENAI_CHAT_COMPLETIONS}]}){node{id name models{id catalog{name}}}}}"#.replace("Provider GraphQL integration",&test_name).as_str()).await?;
     assert!(create["errors"].is_null(), "{create}");
-    let provider = &create["data"]["providerCreate"]["node"];
+    let provider = &create["data"]["integratedProviderCreate"]["node"];
     assert_eq!(provider["models"].as_array().unwrap().len(), 1);
-    assert_eq!(provider["models"][0]["name"], "private-upstream");
+    assert_eq!(provider["models"][0]["catalog"]["name"], "private-upstream");
     assert!(
         execute(
             r#"mutation{modelCatalogReset(providerCatalogId:"openai",id:"gpt-4o"){node{origin}}}"#
@@ -370,12 +390,12 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
             .is_null()
     );
     let detail = execute(&format!(
-        "{{provider(id:\"{}\"){{node{{models{{name}}}}}}}}",
+        "{{integratedProvider(id:\"{}\"){{node{{models{{catalog{{name}}}}}}}}}}",
         provider["id"].as_str().unwrap()
     ))
     .await?;
     assert_eq!(
-        detail["data"]["provider"]["node"]["models"][0]["name"],
+        detail["data"]["integratedProvider"]["node"]["models"][0]["catalog"]["name"],
         "private-upstream"
     );
     if let Ok(path) = std::env::var("PROVIDER_BROWSER_FIXTURE") {
@@ -391,43 +411,12 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
 
 #[tokio::test]
 #[ignore = "requires PERSONAL_CATALOG_TEST_URL with all migrations applied to an isolated database"]
-async fn relational_catalog_migration_preserves_catalog_and_readiness_through_rollback()
--> anyhow::Result<()> {
-    use sea_orm::{QueryOrder, TransactionTrait};
-    use sea_orm_migration::{MigratorTrait, SchemaManager};
-    let db = Database::connect(std::env::var("PERSONAL_CATALOG_TEST_URL")?).await?;
-    let tx = db.begin().await?;
-    type Models = <compallm_postgres::CatalogModelRecordSchema as ModelTrait>::Entity;
-    type MC = <Models as EntityTrait>::Column;
-    let before = Models::find().order_by_asc(MC::RowId).all(&tx).await?;
-    let migration = compallm_postgres::Migrator::migrations()
-        .into_iter()
-        .find(|m| m.name().ends_with("catalog_relational"))
-        .unwrap();
-    migration.down(&SchemaManager::new(&tx)).await?;
-    migration.up(&SchemaManager::new(&tx)).await?;
-    assert_eq!(
-        Models::find().order_by_asc(MC::RowId).all(&tx).await?,
-        before
-    );
-    tx.rollback().await?;
-    Ok(())
-}
-
-#[tokio::test]
-#[ignore = "requires PERSONAL_CATALOG_TEST_URL with all migrations applied to an isolated database"]
 async fn provider_chooser_only_lists_providers_with_configurable_models() -> anyhow::Result<()> {
     let pool = Arc::new(Database::connect(std::env::var("PERSONAL_CATALOG_TEST_URL")?).await?);
     let root = DbContext::new(Arc::new(PostgresConnection::new(pool)));
     root.scope(async {
         let catalog = CatalogRepository;
-        for search in [
-            None,
-            Some("openai"),
-            Some("together"),
-            Some("opus"),
-            Some("alicode"),
-        ] {
+        for search in [None, Some("openai"), Some("together"), Some("opus")] {
             let providers = catalog
                 .list(
                     Box::new(compallm_query::Query::default()),
@@ -456,27 +445,17 @@ async fn provider_chooser_only_lists_providers_with_configurable_models() -> any
                 assert!(!models.is_empty(), "empty provider {}", edge.node.id);
             }
         }
-        let configured = catalog
-            .models("alicode", Box::new(compallm_query::Query::default()), None)
-            .await?;
-        assert!(!configured.is_empty());
-        for model in configured {
-            assert!(catalog.model("alicode", &model.id, None).await?.is_some());
-        }
         assert!(
             catalog
                 .models("bedrock", Box::new(compallm_query::Query::default()), None)
                 .await?
                 .iter()
-                .all(|m| m.service_kind == Some(compallm_core::provider::ServiceKind::Llm))
+                .all(|m| m.service_kind
+                    == Some(compallm_core::catalog::configuration::ServiceKind::Llm))
         );
         assert!(
             catalog
-                .models(
-                    "ollama-local",
-                    Box::new(compallm_query::Query::default()),
-                    None
-                )
+                .models("ollama", Box::new(compallm_query::Query::default()), None)
                 .await?
                 .is_empty()
         );

@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5978520530879953568'
+  name: bedrock-us-gov-openai-gpt-5-6-luna
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us-gov.openai.gpt-5.6-luna
+  price:
+    cache_read_tokens:
+      amount: '0.027000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+      note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.3375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+      note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+      estimate: true
+    output_tokens:
+      amount: '1.62000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+      note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.27000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+      note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.054000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+          note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '0.675000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+          note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+          estimate: true
+        output_tokens:
+          amount: '2.43000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+          note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.54000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-luna.md
+          note: Reference tariff from bedrock/us-gov-openai-gpt-5-6-luna@1.
+          estimate: true

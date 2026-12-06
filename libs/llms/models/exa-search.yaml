@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13110987755930764869'
+  name: exa-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: exa/exa@1
+  model: search
+  price: unknown
+rules:
+  price-range-1:
+    when: request.max_results >= 0 && request.max_results <= 25
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.005'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from exa/search@1.
+          estimate: true
+  price-range-2:
+    when: request.max_results >= 26 && request.max_results <= 100
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.025'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from exa/search@1.
+          estimate: true

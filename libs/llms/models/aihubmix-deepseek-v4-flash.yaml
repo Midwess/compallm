@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '438357520226455426'
+  name: aihubmix-deepseek-v4-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: deepseek-v4-flash
+  price:
+    cache_read_tokens:
+      amount: '0.0284000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/deepseek-v4-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.284000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/deepseek-v4-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.142000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/deepseek-v4-flash@1.
+      estimate: true

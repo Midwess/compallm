@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5247959484048553306'
+  name: recraft-ai-recraft-20b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: recraft-ai/recraft-20b
+  price:
+    output_images:
+      amount: '0.022'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/recraft-ai/recraft-20b
+      note: Reference tariff from replicate/recraft-ai-recraft-20b@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1333761339457435057'
+  name: fal-ai-fal-ai-qwen-image-edit-2509-lora-gallery-integrate-product
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/qwen-image-edit-2509-lora-gallery/integrate-product
+  price:
+    processed_megapixels:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/qwen-image-edit-2509-lora-gallery/integrate-product
+      note: Reference tariff from fal-ai/fal-ai-qwen-image-edit-2509-lora-gallery-integrate-product@1.
+      estimate: true

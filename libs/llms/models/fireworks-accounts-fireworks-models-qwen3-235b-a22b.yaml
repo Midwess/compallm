@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4104505251323466684'
+  name: fireworks-accounts-fireworks-models-qwen3-235b-a22b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/qwen3-235b-a22b
+  price:
+    output_tokens:
+      amount: '0.88000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-qwen3-235b-a22b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-qwen3-235b-a22b@1.
+      estimate: true

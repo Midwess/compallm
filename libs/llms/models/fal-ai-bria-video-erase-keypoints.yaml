@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5245396928385900585'
+  name: fal-ai-bria-video-erase-keypoints
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/video/erase/keypoints
+  price:
+    output_duration_ms:
+      amount: '0.14'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/bria/video/erase/keypoints
+      note: Reference tariff from fal-ai/bria-video-erase-keypoints@1.
+      estimate: true

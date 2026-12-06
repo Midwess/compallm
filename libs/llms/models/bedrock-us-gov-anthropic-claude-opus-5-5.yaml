@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6828372336884875130'
+  name: bedrock-us-gov-anthropic-claude-opus-5-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us-gov.anthropic.claude-opus-5-5
+  price:
+    cache_read_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-gov-anthropic-claude-opus-5-5@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-gov-anthropic-claude-opus-5-5@1.
+      estimate: true
+    output_tokens:
+      amount: '24.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-gov-anthropic-claude-opus-5-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-gov-anthropic-claude-opus-5-5@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '9.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://aws.amazon.com/bedrock/pricing/
+          note: Reference tariff from bedrock/us-gov-anthropic-claude-opus-5-5@1.
+          estimate: true

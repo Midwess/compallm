@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15267917638065503131'
+  name: amazon-nova-pro-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: amazon/nova-pro-v1
+  price:
+    output_tokens:
+      amount: '3.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/amazon-nova-pro-v1@1.
+    uncached_input_tokens:
+      amount: '0.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/amazon-nova-pro-v1@1.

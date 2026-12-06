@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '761483295923049548'
+  name: tencent-kimi-k2-7-code
+  namespace: base-models
+  revision: '1'
+set:
+  provider: tencent/tencent@1
+  model: kimi-k2.7-code
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/kimi-k2-7-code@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/kimi-k2-7-code@1.
+      estimate: true
+    output_tokens:
+      amount: '4.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/kimi-k2-7-code@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.95000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.tencentcloud.com/document/product/1300/78937
+      note: Reference tariff from tencent/kimi-k2-7-code@1.
+      estimate: true

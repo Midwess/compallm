@@ -1,0 +1,495 @@
+# Sambanova (`sambanova`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: sambanova
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8705785975990026121'
+  name: sambanova
+  namespace: sambanova
+  revision: '1'
+set:
+  config_url: https://api.sambanova.ai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.sambanova.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-r1: sambanova/deepseek-r1@1
+    deepseek-v3-1: sambanova/deepseek-v3-1@1
+    deepseek-v3-2: sambanova/deepseek-v3-2@1
+    gemma-4-31b-it: sambanova/gemma-4-31b-it@1
+    gpt-oss-120b: sambanova/gpt-oss-120b@1
+    llama-4-maverick-17b-128e-instruct: sambanova/llama-4-maverick-17b-128e-instruct@1
+    meta-llama-3-3-70b-instruct: sambanova/meta-llama-3-3-70b-instruct@1
+    minimax-m2-7: sambanova/minimax-m2-7@1
+---
+# Registry: sambanova/DeepSeek-R1
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2970538773328915228'
+  name: deepseek-r1
+  namespace: sambanova
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: sambanova/sambanova@1
+  model: DeepSeek-R1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32768}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/DeepSeek-V3.1
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11508466664994974658'
+  name: deepseek-v3-1
+  namespace: sambanova
+  revision: '1'
+use: base-models/sambanova-deepseek-v3-1@1
+set:
+  provider: sambanova/sambanova@1
+  model: DeepSeek-V3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequencyPenalty: {type: number, min: 0, max: 2, step: 0.01}
+        maxTokens: {type: number}
+        max_tokens: {type: number, min: 1}
+        responseFormat: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        topP: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sambanova-deepseek-v3-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/DeepSeek-V3.2
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7345998714705030646'
+  name: deepseek-v3-2
+  namespace: sambanova
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-2@1
+set:
+  provider: sambanova/sambanova@1
+  model: DeepSeek-V3.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/gemma-4-31B-it
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6210295016005606871'
+  name: gemma-4-31b-it
+  namespace: sambanova
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: sambanova/sambanova@1
+  model: gemma-4-31B-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 262144
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/gpt-oss-120b
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2562399387526134619'
+  name: gpt-oss-120b
+  namespace: sambanova
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: sambanova/sambanova@1
+  model: gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+    structured_output: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.59000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/Llama-4-Maverick-17B-128E-Instruct
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '978399487117675475'
+  name: llama-4-maverick-17b-128e-instruct
+  namespace: sambanova
+  revision: '1'
+use: base-models/sambanova-llama-4-maverick-17b-128e-instruct@1
+set:
+  provider: sambanova/sambanova@1
+  model: Llama-4-Maverick-17B-128E-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 10000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/sambanova-llama-4-maverick-17b-128e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/Meta-Llama-3.3-70B-Instruct
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12107936091577486477'
+  name: meta-llama-3-3-70b-instruct
+  namespace: sambanova
+  revision: '1'
+use: base-models/sambanova-meta-llama-3-3-70b-instruct@1
+set:
+  provider: sambanova/sambanova@1
+  model: Meta-Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 131072
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/sambanova-meta-llama-3-3-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sambanova/MiniMax-M2.7
+# Provider source: https://cloud.sambanova.ai/plans/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13607793321416731657'
+  name: minimax-m2-7
+  namespace: sambanova
+  revision: '1'
+use: base-models/sambanova-minimax-m2-7@1
+set:
+  provider: sambanova/sambanova@1
+  model: MiniMax-M2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    context: 196608
+    input: 196608
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/sambanova-minimax-m2-7@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

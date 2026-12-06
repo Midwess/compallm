@@ -91,8 +91,8 @@ impl<J: Send + 'static> Pool<J> {
             let (started, ready) = mpsc::sync_channel(1);
             let worker = thread::Builder::new()
                 .name(format!("SEC ring ({index})"))
-                .spawn(move || match UringRuntime::new() {
-                    Ok(mut runtime) => runtime.block_on(async move {
+                .spawn(move || match UringRuntime::new(&tokio_uring::builder()) {
+                    Ok(runtime) => runtime.block_on(async move {
                         let worker = Worker::new(max_in_flight)
                             .and_then(|worker| Ok((worker, start_worker()?)));
                         match worker {

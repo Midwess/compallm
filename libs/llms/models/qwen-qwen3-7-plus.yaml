@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17462472822430323393'
+  name: qwen-qwen3-7-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3.7-plus
+  price:
+    cache_read_tokens:
+      amount: '0.0564000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-7-plus@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.3525000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-7-plus@1.
+      estimate: true
+    output_tokens:
+      amount: '1.128000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-7-plus@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.282000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/qwen3-7-plus@1.
+      estimate: true

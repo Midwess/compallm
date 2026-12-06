@@ -1,9 +1,9 @@
 const artifact = {
     "name": "OrganizationProviders",
     "kind": "HoudiniQuery",
-    "hash": "1aa04be4c5e360a18517da1045a0748f9a81866ab170ef58613a97cd44a13a01",
+    "hash": "e917249d0efa1fa026e72506be63dbe3ff4923aa8b27d29cebf8a1bf1240aadd",
     "raw": `query OrganizationProviders($providersAfter: String) {
-    providers(first: 100, after: $providersAfter) {
+    integratedProviders(first: 100, after: $providersAfter) {
         edges {
             node {
                 id
@@ -27,20 +27,20 @@ const artifact = {
 
     "selection": {
         "fields": {
-            "providers": {
-                "type": "ProviderConnection",
-                "keyRaw": "providers(first: 100, after: $providersAfter)",
+            "integratedProviders": {
+                "type": "IntegratedProviderConnection",
+                "keyRaw": "integratedProviders(first: 100, after: $providersAfter)",
 
                 "selection": {
                     "fields": {
                         "edges": {
-                            "type": "ProviderEdge",
+                            "type": "IntegratedProviderEdge",
                             "keyRaw": "edges",
 
                             "selection": {
                                 "fields": {
                                     "node": {
-                                        "type": "Provider",
+                                        "type": "IntegratedProvider",
                                         "keyRaw": "node",
 
                                         "selection": {
@@ -144,16 +144,10 @@ export type OrganizationProviders = {
 };
 
 export type OrganizationProviders$result = {
-	readonly providers: {
+	readonly integratedProviders: {
 		readonly edges: ({
 			readonly node: {
-				/**
-				 * Stable provider identity, serialized as a string.
-				 */
 				readonly id: string;
-				/**
-				 * Provider display name within its organization.
-				 */
 				readonly name: string;
 			};
 		})[];
@@ -169,30 +163,24 @@ export type OrganizationProviders$input = {
 };
 
 export type OrganizationProviders$unmasked = {
-	readonly providers: {
+	readonly integratedProviders: {
 		readonly edges: ({
 			readonly node: {
-				/**
-				 * Stable provider identity, serialized as a string.
-				 */
 				readonly id: string;
-				/**
-				 * Provider display name within its organization.
-				 */
 				readonly name: string;
-				readonly __typename: "Provider";
+				readonly __typename: "IntegratedProvider";
 			};
-			readonly __typename: "ProviderEdge";
+			readonly __typename: "IntegratedProviderEdge";
 		})[];
 		readonly pageInfo: {
 			readonly endCursor: string | null;
 			readonly hasNextPage: boolean;
 			readonly __typename: "PageInfo";
 		};
-		readonly __typename: "ProviderConnection";
+		readonly __typename: "IntegratedProviderConnection";
 	};
 };
 
 export type OrganizationProviders$artifact = typeof artifact
 
-"HoudiniHash=1aa04be4c5e360a18517da1045a0748f9a81866ab170ef58613a97cd44a13a01"
+"HoudiniHash=e917249d0efa1fa026e72506be63dbe3ff4923aa8b27d29cebf8a1bf1240aadd"

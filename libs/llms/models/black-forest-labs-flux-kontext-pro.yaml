@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15618946699787321269'
+  name: black-forest-labs-flux-kontext-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: black-forest-labs/flux-kontext-pro
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://bfl.ai/pricing
+      note: Reference tariff from black-forest-labs/flux-kontext-pro@1.
+      estimate: true

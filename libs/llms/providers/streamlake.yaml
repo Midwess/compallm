@@ -1,0 +1,1493 @@
+# StreamLake (`streamlake`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: streamlake
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4636515711903271756'
+  name: streamlake
+  namespace: streamlake
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://vanchin.streamlake.ai/api/gateway/v1/endpoints
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-r1: streamlake/deepseek-r1@1
+    deepseek-v3: streamlake/deepseek-v3@1
+    deepseek-v3-1: streamlake/deepseek-v3-1@1
+    deepseek-v4-1-flash-1017: streamlake/deepseek-v4-1-flash-1017@1
+    deepseek-v4-1-flash-260910: streamlake/deepseek-v4-1-flash-260910@1
+    deepseek-v4-flash: streamlake/deepseek-v4-flash@1
+    deepseek-v4-flash-0731: streamlake/deepseek-v4-flash-0731@1
+    deepseek-v4-pro: streamlake/deepseek-v4-pro@1
+    deepseek-v4-pro-0813: streamlake/deepseek-v4-pro-0813@1
+    glm-5: streamlake/glm-5@1
+    glm-5-1: streamlake/glm-5-1@1
+    glm-5-2: streamlake/glm-5-2@1
+    glm-5-3: streamlake/glm-5-3@1
+    glm-5-3-flash: streamlake/glm-5-3-flash@1
+    kimi-k2-6: streamlake/kimi-k2-6@1
+    kimi-k2-7-code: streamlake/kimi-k2-7-code@1
+    kimi-k2-instruct-0905: streamlake/kimi-k2-instruct-0905@1
+    mimo-v2-6-flash: streamlake/mimo-v2-6-flash@1
+    mimo-v2-6-pro: streamlake/mimo-v2-6-pro@1
+    minimax-m2-5: streamlake/minimax-m2-5@1
+    minimax-m3: streamlake/minimax-m3@1
+    qwen3-5-397b-a17b: streamlake/qwen3-5-397b-a17b@1
+    qwen3-6-27b: streamlake/qwen3-6-27b@1
+    qwen3-6-35b-a3b: streamlake/qwen3-6-35b-a3b@1
+    qwen3-8-2-4t-a95b: streamlake/qwen3-8-2-4t-a95b@1
+    qwen3-8-27b: streamlake/qwen3-8-27b@1
+---
+# Registry: streamlake/deepseek-r1
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4621689606626341956'
+  name: deepseek-r1
+  namespace: streamlake
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-r1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 98304
+    output: 16000
+  price:
+    cache_read_tokens:
+      amount: '0.229000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.571000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.286000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/DeepSeek-V3
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4331002671454349564'
+  name: deepseek-v3
+  namespace: streamlake
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: streamlake/streamlake@1
+  model: DeepSeek-V3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 56000
+    output: 8000
+  price:
+    cache_read_tokens:
+      amount: '0.114000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.286000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.143000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/deepseek-v3.1
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6676233577983477018'
+  name: deepseek-v3-1
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v3-1@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 98304
+    output: 32000
+  price:
+    cache_read_tokens:
+      amount: '0.229000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.571000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.714000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v3-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/deepseek-v4.1-flash-1017
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10496373202888860554'
+  name: deepseek-v4-1-flash-1017
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v4-1-flash-1017@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v4.1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/deepseek-v4.1-flash-260910
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11649440891115669015'
+  name: deepseek-v4-1-flash-260910
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v4-1-flash-260910@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v4.1-flash-260910
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048568
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v4-1-flash-260910@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/deepseek-v4-flash
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9206222858430550314'
+  name: deepseek-v4-flash
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v4-flash@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/deepseek-v4-flash-0731
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3643284050747372588'
+  name: deepseek-v4-flash-0731
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v4-flash-0731@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v4-flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.014000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.44000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/deepseek-v4-pro
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15057492363342557418'
+  name: deepseek-v4-pro
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v4-pro@1
+set:
+  provider: streamlake/streamlake@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.145000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.74000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.48000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/DeepSeek-V4-Pro-0813
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16686809483544964963'
+  name: deepseek-v4-pro-0813
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-deepseek-v4-pro-0813@1
+set:
+  provider: streamlake/streamlake@1
+  model: DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048566
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/glm-5
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15675004007073321375'
+  name: glm-5
+  namespace: streamlake
+  revision: '1'
+use: base-models/zai-glm-5@1
+set:
+  provider: streamlake/streamlake@1
+  model: glm-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 202752
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/glm-5.1
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3186099827322971016'
+  name: glm-5-1
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-glm-5-1@1
+set:
+  provider: streamlake/streamlake@1
+  model: glm-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 202752
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/glm-5.2
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5322597991347415820'
+  name: glm-5-2
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-glm-5-2@1
+set:
+  provider: streamlake/streamlake@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048566
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/GLM-5.3
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9603314681330318674'
+  name: glm-5-3
+  namespace: streamlake
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: streamlake/streamlake@1
+  model: GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/GLM-5.3-Flash
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11210113645626765821'
+  name: glm-5-3-flash
+  namespace: streamlake
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: streamlake/streamlake@1
+  model: GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/kimi-k2.6
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7797354398222524212'
+  name: kimi-k2-6
+  namespace: streamlake
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: streamlake/streamlake@1
+  model: kimi-k2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/kimi-k2.7-code
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7807385687790997496'
+  name: kimi-k2-7-code
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-kimi-k2-7-code@1
+set:
+  provider: streamlake/streamlake@1
+  model: kimi-k2.7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 262144
+    output: 32000
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/Kimi-K2-Instruct-0905
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2586392555232212060'
+  name: kimi-k2-instruct-0905
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-kimi-k2-instruct-0905@1
+set:
+  provider: streamlake/streamlake@1
+  model: Kimi-K2-Instruct-0905
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 224000
+    output: 32000
+  price:
+    cache_read_tokens:
+      amount: '0.143000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.571000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.286000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-kimi-k2-instruct-0905@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/mimo-v2.6-flash
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7548879066891350791'
+  name: mimo-v2-6-flash
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-mimo-v2-6-flash@1
+set:
+  provider: streamlake/streamlake@1
+  model: mimo-v2.6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.0028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-mimo-v2-6-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/mimo-v2.6-pro
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5643099471811630629'
+  name: mimo-v2-6-pro
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-mimo-v2-6-pro@1
+set:
+  provider: streamlake/streamlake@1
+  model: mimo-v2.6-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.0036000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.435000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.87000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-mimo-v2-6-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/minimax-m2.5
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17633201374098194340'
+  name: minimax-m2-5
+  namespace: streamlake
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: streamlake/streamlake@1
+  model: minimax-m2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 196608
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/minimax-m3
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5656669094614541449'
+  name: minimax-m3
+  namespace: streamlake
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: streamlake/streamlake@1
+  model: minimax-m3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 512000
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-512k-tokens:
+    when: usage.input_tokens > 512000
+    priority: 612
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.24000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/qwen3.5-397b-a17b
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9293699407530078175'
+  name: qwen3-5-397b-a17b
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-qwen3-5-397b-a17b@1
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.5-397b-a17b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 258048
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/qwen3.6-27b
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '299304582709864130'
+  name: qwen3-6-27b
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-qwen3-6-27b@1
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.6-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 229376
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-qwen3-6-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/qwen3.6-35b-a3b
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15494745362613516586'
+  name: qwen3-6-35b-a3b
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-qwen3-6-35b-a3b@1
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 229376
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-qwen3-6-35b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/qwen3.8-2.4t-a95b
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16530049519478235272'
+  name: qwen3-8-2-4t-a95b
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-qwen3-8-2-4t-a95b@1
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.8-2.4t-a95b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 983616
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  explicit-cache-read-input-token-cost:
+    when: request.cache_read_mode == "explicit"
+    priority: 4000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.17000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-qwen3-8-2-4t-a95b@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: streamlake/qwen3.8-27b
+# Provider source: https://www.streamlake.ai/document/DOC/mgrnm4xm362hvp5wyce
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12662701109979356150'
+  name: qwen3-8-27b
+  namespace: streamlake
+  revision: '1'
+use: base-models/streamlake-qwen3-8-27b@1
+set:
+  provider: streamlake/streamlake@1
+  model: qwen3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 983616
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  explicit-cache-read-input-token-cost:
+    when: request.cache_read_mode == "explicit"
+    priority: 4000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/streamlake-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

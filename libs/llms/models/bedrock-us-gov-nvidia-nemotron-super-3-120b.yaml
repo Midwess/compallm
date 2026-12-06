@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12075137204921999984'
+  name: bedrock-us-gov-nvidia-nemotron-super-3-120b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us-gov.nvidia.nemotron-super-3-120b
+  price:
+    output_tokens:
+      amount: '0.78000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-gov-nvidia-nemotron-super-3-120b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.18000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference tariff from bedrock/us-gov-nvidia-nemotron-super-3-120b@1.
+      estimate: true

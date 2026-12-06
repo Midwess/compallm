@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4666847609838110377'
+  name: cohere-north-small-translate-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/north-small-translate-1-0
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cohere.com/docs/north-small-translate-1.0
+      note: Reference tariff from cohere/north-small-translate-1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cohere.com/docs/north-small-translate-1.0
+      note: Reference tariff from cohere/north-small-translate-1-0@1.
+      estimate: true

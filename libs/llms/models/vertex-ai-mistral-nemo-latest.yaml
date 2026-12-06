@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7150350657790098508'
+  name: vertex-ai-mistral-nemo-latest
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: mistral-nemo@latest
+  price:
+    output_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vertex-ai/mistral-nemo-latest@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vertex-ai/mistral-nemo-latest@1.
+      estimate: true

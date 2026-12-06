@@ -1,0 +1,40 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6451791676287412625'
+  name: vertex-ai-search-api
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: search_api
+  price: unknown
+rules:
+  enterprise-pay-as-you-go-queries:
+    when: request.search_edition == "enterprise" && request.search_billing == "pay_as_you_go"
+    priority: 100
+    set:
+      price:
+        vector_queries:
+          amount: '4.00'
+          per:
+            quantity: '1000'
+            unit: query
+          currency: USD
+          source: https://cloud.google.com/generative-ai-app-builder/pricing
+          note: Reference tariff from vertex-ai/search-api@1.
+          estimate: true
+  standard-pay-as-you-go-queries:
+    when: request.search_edition == "standard" && request.search_billing == "pay_as_you_go"
+    priority: 100
+    set:
+      price:
+        vector_queries:
+          amount: '1.50'
+          per:
+            quantity: '1000'
+            unit: query
+          currency: USD
+          source: https://cloud.google.com/generative-ai-app-builder/pricing
+          note: Reference tariff from vertex-ai/search-api@1.
+          estimate: true

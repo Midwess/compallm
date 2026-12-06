@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3051025966014897522'
+  name: tensormesh-lukealonso-glm-5-1-nvfp4-mtp
+  namespace: base-models
+  revision: '1'
+set:
+  provider: tensormesh/tensormesh@1
+  model: lukealonso/GLM-5.1-NVFP4-MTP
+  price:
+    cache_read_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://serverless.tensormesh.ai/v1/models/openrouter
+      note: Reference tariff from tensormesh/lukealonso-glm-5-1-nvfp4-mtp@1.
+      estimate: true
+    output_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://serverless.tensormesh.ai/v1/models/openrouter
+      note: Reference tariff from tensormesh/lukealonso-glm-5-1-nvfp4-mtp@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://serverless.tensormesh.ai/v1/models/openrouter
+      note: Reference tariff from tensormesh/lukealonso-glm-5-1-nvfp4-mtp@1.
+      estimate: true

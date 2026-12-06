@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11911939202309074585'
+  name: bing-grounding-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bing-grounding/bing-grounding@1
+  model: search
+  price:
+    search_queries:
+      amount: '0.014'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from bing-grounding/search@1.
+      estimate: true

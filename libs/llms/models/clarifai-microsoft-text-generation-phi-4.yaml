@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8051544181357181207'
+  name: clarifai-microsoft-text-generation-phi-4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: microsoft.text-generation.phi-4
+  price:
+    output_tokens:
+      amount: '0.14'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for microsoft/phi-4.
+    uncached_input_tokens:
+      amount: '0.07'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for microsoft/phi-4.

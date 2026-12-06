@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8170247458268253305'
+  name: meta-llama-llama-4-scout-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: meta-llama/llama-4-scout-instruct
+  price:
+    output_tokens:
+      amount: '0.65000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/llama-4-scout-instruct
+      note: Reference tariff from replicate/meta-llama-4-scout-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.17000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/meta/llama-4-scout-instruct
+      note: Reference tariff from replicate/meta-llama-4-scout-instruct@1.
+      estimate: true

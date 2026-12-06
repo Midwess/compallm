@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11296904664992347435'
+  name: vispark-vision-small
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vispark/vispark@1
+  model: vision-small
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-small@1.
+      estimate: true
+    output_tokens:
+      amount: '3.16000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-small@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-small@1.
+      estimate: true

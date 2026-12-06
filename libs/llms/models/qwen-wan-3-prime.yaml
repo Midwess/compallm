@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8238125858410476370'
+  name: qwen-wan-3-prime
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen/wan-3-prime
+  price:
+    output_duration_ms:
+      amount: '0.28'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/alibaba/wan-3-prime
+      note: Reference tariff from replicate/alibaba-wan-3-prime@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.28'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/alibaba/wan-3-prime
+          note: Reference tariff from replicate/alibaba-wan-3-prime@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.068'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/alibaba/wan-3-prime
+          note: Reference tariff from replicate/alibaba-wan-3-prime@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/alibaba/wan-3-prime
+          note: Reference tariff from replicate/alibaba-wan-3-prime@1.
+          estimate: true

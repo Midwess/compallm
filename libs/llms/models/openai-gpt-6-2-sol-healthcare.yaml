@@ -1,0 +1,181 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16496488591019015662'
+  name: openai-gpt-6-2-sol-healthcare
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-6.2-sol-healthcare
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+      estimate: true
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-12hr:
+    when: request.cache_ttl_seconds == 43200
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+  cache-creation-input-token-cost-above-12hr-above-272k-tokens:
+    when: usage.input_tokens > 272000 && request.cache_ttl_seconds == 43200
+    priority: 4372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        output_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+  cache-read-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        output_tokens:
+          amount: '30.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        output_tokens:
+          amount: '20.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/gpt-6-2-sol-healthcare@1.
+          estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18251776647724713634'
+  name: fireworks-accounts-fireworks-models-kimi-k2-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/kimi-k2-instruct
+  price:
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/models/fireworks/kimi-k2-instruct
+      note: Reference tariff from fireworks/accounts-fireworks-models-kimi-k2-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/models/fireworks/kimi-k2-instruct
+      note: Reference tariff from fireworks/accounts-fireworks-models-kimi-k2-instruct@1.
+      estimate: true

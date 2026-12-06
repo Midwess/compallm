@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9455794627907605814'
+  name: qwen-qwen3-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3-30b-a3b
+  price:
+    output_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b.
+    uncached_input_tokens:
+      amount: '0.12'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b.

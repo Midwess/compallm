@@ -15,10 +15,8 @@ pub async fn list(
     order_by: Option<Vec<ProviderCatalogOrderInput>>,
     repository: &CatalogRepository,
 ) -> Result<Collection<ProviderCatalog>, Error> {
-    if compallm_core::provider::catalog::CatalogSearch::try_from(
-        search.as_deref().unwrap_or_default(),
-    )
-    .is_err()
+    if compallm_core::catalog::CatalogSearch::try_from(search.as_deref().unwrap_or_default())
+        .is_err()
     {
         return Err(Error::invalid_input());
     }
@@ -116,10 +114,8 @@ pub async fn effective_list(
     repository: &CatalogRepository,
 ) -> Result<Collection<ProviderCatalog>, Error> {
     let scope = owner(authority).await?;
-    if compallm_core::provider::catalog::CatalogSearch::try_from(
-        search.as_deref().unwrap_or_default(),
-    )
-    .is_err()
+    if compallm_core::catalog::CatalogSearch::try_from(search.as_deref().unwrap_or_default())
+        .is_err()
     {
         return Err(Error::invalid_input());
     }

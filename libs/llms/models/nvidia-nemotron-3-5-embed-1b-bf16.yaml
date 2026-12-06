@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8625698954207767077'
+  namespace: base-models
+  name: nvidia-nemotron-3-5-embed-1b-bf16
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: nvidia/Nemotron-3.5-Embed-1B-BF16
+  price:
+    input_tokens:
+      amount: '0.015'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3.5-Embed-1B-BF16.
+    input_image_tokens:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3.5-Embed-1B-BF16.

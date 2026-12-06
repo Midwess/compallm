@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3181077868318627985'
+  name: databricks-databricks-qwen35-122b-a10b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-qwen35-122b-a10b
+  price:
+    output_tokens:
+      amount: '31.429000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-qwen35-122b-a10b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-qwen35-122b-a10b@1.
+      estimate: true

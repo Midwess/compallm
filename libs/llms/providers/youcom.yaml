@@ -1,0 +1,47 @@
+# You.com (`you_com`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: you_com
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '6112057924778906982'
+  name: youcom
+  namespace: youcom
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: youcom/search@1
+---
+# Registry: you_com/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8843884827630972257'
+  name: search
+  namespace: youcom
+  revision: '1'
+use: base-models/youcom-search@1
+set:
+  provider: youcom/youcom@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/youcom-search@1
+    fields:
+    - search_queries
+    estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7721941157823923235'
+  name: bytedance-seed-seed-2-0-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: bytedance-seed/seed-2.0-pro
+  price:
+    cache_read_tokens:
+      amount: '0.09644000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-0-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '2.411000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-0-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.4822000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-0-pro@1.
+      estimate: true

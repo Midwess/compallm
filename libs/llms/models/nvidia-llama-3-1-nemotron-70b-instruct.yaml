@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4567953860823862182'
+  name: nvidia-llama-3-1-nemotron-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/llama-3.1-nemotron-70b-instruct
+  price:
+    uncached_input_tokens:
+      amount: '0.60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.edenai.co/models?q=llama
+      note: Eden AI reference rate for nvidia/llama-3.1-nemotron-70b-instruct.
+    output_tokens:
+      amount: '0.60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.edenai.co/models?q=llama
+      note: Eden AI reference rate for nvidia/llama-3.1-nemotron-70b-instruct.

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9987958005738634822'
+  name: empiriolabs-nova-lite-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: nova-lite-1-0
+  price:
+    cache_read_tokens:
+      amount: '0.0386000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-lite-1-0
+      note: Reference tariff from empiriolabs/nova-lite-1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-lite-1-0
+      note: Reference tariff from empiriolabs/nova-lite-1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.069000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/nova-lite-1-0
+      note: Reference tariff from empiriolabs/nova-lite-1-0@1.
+      estimate: true

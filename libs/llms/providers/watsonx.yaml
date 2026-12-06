@@ -1,0 +1,1844 @@
+# IBM - Watsonx.ai (`watsonx`) / Watsonx Text (`watsonx_text`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: watsonx, watsonx_text
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13480763515368919939'
+  name: watsonx
+  namespace: watsonx
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    bigscience-mt0-xxl: watsonx/bigscience-mt0-xxl@1
+    bigscience-mt0-xxl-13b: watsonx/bigscience-mt0-xxl-13b@1
+    core42-jais-13b-chat: watsonx/core42-jais-13b-chat@1
+    google-flan-t5-xl-3b: watsonx/google-flan-t5-xl-3b@1
+    ibm-granite-13b-chat-v2: watsonx/ibm-granite-13b-chat-v2@1
+    ibm-granite-13b-instruct-v2: watsonx/ibm-granite-13b-instruct-v2@1
+    ibm-granite-3-3-8b-instruct: watsonx/ibm-granite-3-3-8b-instruct@1
+    ibm-granite-3-8b-instruct: watsonx/ibm-granite-3-8b-instruct@1
+    ibm-granite-4-h-small: watsonx/ibm-granite-4-h-small@1
+    ibm-granite-guardian-3-2-2b: watsonx/ibm-granite-guardian-3-2-2b@1
+    ibm-granite-guardian-3-3-8b: watsonx/ibm-granite-guardian-3-3-8b@1
+    ibm-granite-ttm-1024-96-r2: watsonx/ibm-granite-ttm-1024-96-r2@1
+    ibm-granite-ttm-1536-96-r2: watsonx/ibm-granite-ttm-1536-96-r2@1
+    ibm-granite-ttm-512-96-r2: watsonx/ibm-granite-ttm-512-96-r2@1
+    ibm-granite-vision-3-2-2b: watsonx/ibm-granite-vision-3-2-2b@1
+    meta-llama-llama-3-2-11b-vision-instruct: watsonx/meta-llama-llama-3-2-11b-vision-instruct@1
+    meta-llama-llama-3-2-1b-instruct: watsonx/meta-llama-llama-3-2-1b-instruct@1
+    meta-llama-llama-3-2-3b-instruct: watsonx/meta-llama-llama-3-2-3b-instruct@1
+    meta-llama-llama-3-2-90b-vision-instruct: watsonx/meta-llama-llama-3-2-90b-vision-instruct@1
+    meta-llama-llama-3-3-70b-instruct: watsonx/meta-llama-llama-3-3-70b-instruct@1
+    meta-llama-llama-4-maverick-17b: watsonx/meta-llama-llama-4-maverick-17b@1
+    meta-llama-llama-4-maverick-17b-128e-instruct-fp8: watsonx/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+    meta-llama-llama-guard-3-11b-vision: watsonx/meta-llama-llama-guard-3-11b-vision@1
+    mistralai-mistral-large: watsonx/mistralai-mistral-large@1
+    mistralai-mistral-medium-2505: watsonx/mistralai-mistral-medium-2505@1
+    mistralai-mistral-small-2503: watsonx/mistralai-mistral-small-2503@1
+    mistralai-mistral-small-3-1-24b-instruct-2503: watsonx/mistralai-mistral-small-3-1-24b-instruct-2503@1
+    mistralai-pixtral-12b-2409: watsonx/mistralai-pixtral-12b-2409@1
+    openai-gpt-oss-120b: watsonx/openai-gpt-oss-120b@1
+    sdaia-allam-1-13b-instruct: watsonx/sdaia-allam-1-13b-instruct@1
+    whisper-large-v3-turbo: watsonx/whisper-large-v3-turbo@1
+---
+# Registry: watsonx/bigscience/mt0-xxl
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7322293612380531767'
+  name: bigscience-mt0-xxl
+  namespace: watsonx
+  revision: '1'
+use: base-models/watsonx-bigscience-mt0-xxl@1
+set:
+  provider: watsonx/watsonx@1
+  model: bigscience/mt0-xxl
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.908000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.908000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+fallback:
+  price:
+  - use: base-models/watsonx-bigscience-mt0-xxl@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/bigscience/mt0-xxl-13b
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1434534529746004410'
+  name: bigscience-mt0-xxl-13b
+  namespace: watsonx
+  revision: '1'
+use: base-models/watsonx-bigscience-mt0-xxl-13b@1
+set:
+  provider: watsonx/watsonx@1
+  model: bigscience/mt0-xxl-13b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.908000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.908000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/watsonx-bigscience-mt0-xxl-13b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/core42/jais-13b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1420228769637505939'
+  name: core42-jais-13b-chat
+  namespace: watsonx
+  revision: '1'
+use: base-models/watsonx-core42-jais-13b-chat@1
+set:
+  provider: watsonx/watsonx@1
+  model: core42/jais-13b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/watsonx-core42-jais-13b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/google/flan-t5-xl-3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13444037254738242096'
+  name: google-flan-t5-xl-3b
+  namespace: watsonx
+  revision: '1'
+use: base-models/google-flan-t5-xl-3b@1
+set:
+  provider: watsonx/watsonx@1
+  model: google/flan-t5-xl-3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/google-flan-t5-xl-3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-13b-chat-v2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8467953165744647619'
+  name: ibm-granite-13b-chat-v2
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-13b-chat-v2@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-13b-chat-v2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-13b-chat-v2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-13b-instruct-v2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18345236703523911265'
+  name: ibm-granite-13b-instruct-v2
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-13b-instruct-v2@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-13b-instruct-v2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-13b-instruct-v2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-3-3-8b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3352874462867399910'
+  name: ibm-granite-3-3-8b-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-3-3-8b-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-3-3-8b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-3-3-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-3-8b-instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '367919202834847531'
+  name: ibm-granite-3-8b-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-3-8b-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-3-8b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: false
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 8192
+    output: 1024
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 1024}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-3-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-4-h-small
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3995102224452531917'
+  name: ibm-granite-4-h-small
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-4-h-small@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-4-h-small
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0636000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.265000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-4-h-small@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-guardian-3-2-2b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9334614135669727317'
+  name: ibm-granite-guardian-3-2-2b
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-guardian-3-2-2b@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-guardian-3-2-2b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-guardian-3-2-2b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-guardian-3-3-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1734106764766836083'
+  name: ibm-granite-guardian-3-3-8b
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-guardian-3-3-8b@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-guardian-3-3-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-guardian-3-3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-ttm-1024-96-r2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1431089290041187752'
+  name: ibm-granite-ttm-1024-96-r2
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-ttm-1024-96-r2@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-ttm-1024-96-r2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 512
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 512}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-ttm-1024-96-r2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-ttm-1536-96-r2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3329406868391668651'
+  name: ibm-granite-ttm-1536-96-r2
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-ttm-1536-96-r2@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-ttm-1536-96-r2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 512
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 512}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-ttm-1536-96-r2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-ttm-512-96-r2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9062221720763416084'
+  name: ibm-granite-ttm-512-96-r2
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-ttm-512-96-r2@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-ttm-512-96-r2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 512
+    output: 512
+  price:
+    uncached_input_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 512}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-ttm-512-96-r2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/ibm/granite-vision-3-2-2b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '946055904894041215'
+  name: ibm-granite-vision-3-2-2b
+  namespace: watsonx
+  revision: '1'
+use: base-models/ibm-granite-granite-vision-3-2-2b@1
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-vision-3-2-2b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-vision-3-2-2b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-3-2-11b-vision-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16494436962330177248'
+  name: meta-llama-llama-3-2-11b-vision-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-11b-vision-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-3-2-11b-vision-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-11b-vision-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-3-2-1b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9031492074369888929'
+  name: meta-llama-llama-3-2-1b-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-1b-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-3-2-1b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-1b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-3-2-3b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17643496346608072244'
+  name: meta-llama-llama-3-2-3b-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-3b-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-3-2-3b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-3-2-90b-vision-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3549394139728643275'
+  name: meta-llama-llama-3-2-90b-vision-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-90b-vision-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-3-2-90b-vision-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-90b-vision-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-3-3-70b-instruct
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10118965178114840709'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-3-3-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.7526000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.7526000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-4-maverick-17b
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9981538495712928819'
+  name: meta-llama-llama-4-maverick-17b
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-4-maverick-17b@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-4-maverick-17b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.371000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.484000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-maverick-17b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-4-maverick-17b-128e-instruct-fp8
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15581719204859013443'
+  name: meta-llama-llama-4-maverick-17b-128e-instruct-fp8
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-4-maverick-17b-128e-instruct-fp8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.371000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.484000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-maverick-17b-128e-instruct-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/meta-llama/llama-guard-3-11b-vision
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10912345971354458399'
+  name: meta-llama-llama-guard-3-11b-vision
+  namespace: watsonx
+  revision: '1'
+use: base-models/meta-llama-llama-guard-3-11b-vision@1
+set:
+  provider: watsonx/watsonx@1
+  model: meta-llama/llama-guard-3-11b-vision
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-guard-3-11b-vision@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/mistralai/mistral-large
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17423928725691331399'
+  name: mistralai-mistral-large
+  namespace: watsonx
+  revision: '1'
+use: base-models/mistralai-mistral-large@1
+set:
+  provider: watsonx/watsonx@1
+  model: mistralai/mistral-large
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: false
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-large@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/mistralai/mistral-medium-2505
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9989410779459421130'
+  name: mistralai-mistral-medium-2505
+  namespace: watsonx
+  revision: '1'
+use: base-models/mistralai-mistral-medium-2505@1
+set:
+  provider: watsonx/watsonx@1
+  model: mistralai/mistral-medium-2505
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium-2505@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/mistralai/mistral-small-2503
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3040499915318427885'
+  name: mistralai-mistral-small-2503
+  namespace: watsonx
+  revision: '1'
+use: base-models/mistralai-mistral-small-2503@1
+set:
+  provider: watsonx/watsonx@1
+  model: mistralai/mistral-small-2503
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-2503@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/mistralai/mistral-small-3-1-24b-instruct-2503
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4965003424851791432'
+  name: mistralai-mistral-small-3-1-24b-instruct-2503
+  namespace: watsonx
+  revision: '1'
+use: base-models/mistralai-mistral-small-3-1-24b-instruct-2503@1
+set:
+  provider: watsonx/watsonx@1
+  model: mistralai/mistral-small-3-1-24b-instruct-2503
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      parallelCalls: true
+  limits:
+    input: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.106000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.318000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-3-1-24b-instruct-2503@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/mistralai/pixtral-12b-2409
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14740468901950811283'
+  name: mistralai-pixtral-12b-2409
+  namespace: watsonx
+  revision: '1'
+use: base-models/mistralai-pixtral-12b-2409@1
+set:
+  provider: watsonx/watsonx@1
+  model: mistralai/pixtral-12b-2409
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-pixtral-12b-2409@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/openai/gpt-oss-120b
+# Provider source: https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-models.html?context=wx
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10201125437944806068'
+  name: openai-gpt-oss-120b
+  namespace: watsonx
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: watsonx/watsonx@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.159000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.636000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/sdaia/allam-1-13b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9224778560620179614'
+  name: sdaia-allam-1-13b-instruct
+  namespace: watsonx
+  revision: '1'
+use: base-models/watsonx-sdaia-allam-1-13b-instruct@1
+set:
+  provider: watsonx/watsonx@1
+  model: sdaia/allam-1-13b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/watsonx-sdaia-allam-1-13b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: watsonx/whisper-large-v3-turbo
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1343865428300409784'
+  name: whisper-large-v3-turbo
+  namespace: watsonx
+  revision: '1'
+use: base-models/watsonx-whisper-large-v3-turbo@1
+set:
+  provider: watsonx/watsonx@1
+  model: whisper-large-v3-turbo
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/watsonx-whisper-large-v3-turbo@1
+    fields:
+    - input_duration_ms
+    estimate: true

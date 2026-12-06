@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3350651209092536680'
+  name: lambda-ai-deepseek-llama3-3-70b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: lambda-ai/lambda-ai@1
+  model: deepseek-llama3.3-70b
+  price:
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lambda-ai/deepseek-llama3-3-70b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lambda-ai/deepseek-llama3-3-70b@1.
+      estimate: true

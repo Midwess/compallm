@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '803158746939110806'
+  name: bedrock-us-openai-gpt-5-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us.openai.gpt-5.5
+  price:
+    cache_read_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+      note: Reference tariff from bedrock/us-openai-gpt-5-5@1.
+      estimate: true
+    output_tokens:
+      amount: '33.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+      note: Reference tariff from bedrock/us-openai-gpt-5-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '5.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+      note: Reference tariff from bedrock/us-openai-gpt-5-5@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+          note: Reference tariff from bedrock/us-openai-gpt-5-5@1.
+          estimate: true
+        output_tokens:
+          amount: '49.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+          note: Reference tariff from bedrock/us-openai-gpt-5-5@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-55.html
+          note: Reference tariff from bedrock/us-openai-gpt-5-5@1.
+          estimate: true

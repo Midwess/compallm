@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8429432463262316509'
+  name: aihubmix-gemini-3-flash-preview-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemini-3-flash-preview-search
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/gemini-3-flash-preview-search@1.
+      estimate: true
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/gemini-3-flash-preview-search@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/gemini-3-flash-preview-search@1.
+      estimate: true

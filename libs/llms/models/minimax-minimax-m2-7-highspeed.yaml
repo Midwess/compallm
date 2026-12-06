@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15896710907997254846'
+  name: minimax-minimax-m2-7-highspeed
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: minimax/minimax-m2.7-highspeed
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/minimax-minimax-m2-7-highspeed@1.
+      estimate: true
+    output_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/minimax-minimax-m2-7-highspeed@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/minimax-minimax-m2-7-highspeed@1.
+      estimate: true

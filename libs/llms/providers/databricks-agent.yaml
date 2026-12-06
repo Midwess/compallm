@@ -1,0 +1,16 @@
+# databricks-agent
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: databricks_agent
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3004472789908601529'
+  name: databricks-agent
+  namespace: databricks-agent
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8708802863424672001'
+  name: huggingfaceh4-zephyr-7b-beta
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anyscale/anyscale@1
+  model: huggingfaceh4/zephyr-7b-beta
+  price:
+    output_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from anyscale/huggingfaceh4-zephyr-7b-beta@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from anyscale/huggingfaceh4-zephyr-7b-beta@1.
+      estimate: true

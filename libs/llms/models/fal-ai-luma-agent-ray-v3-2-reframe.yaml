@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12495559652222747535'
+  name: fal-ai-luma-agent-ray-v3-2-reframe
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: luma/agent/ray/v3.2/reframe
+  price:
+    output_duration_ms:
+      amount: '0.06'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/luma/agent/ray/v3.2/reframe
+      note: Reference tariff from fal-ai/luma-agent-ray-v3-2-reframe@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.36'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/luma/agent/ray/v3.2/reframe
+          note: Reference tariff from fal-ai/luma-agent-ray-v3-2-reframe@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.12'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/luma/agent/ray/v3.2/reframe
+          note: Reference tariff from fal-ai/luma-agent-ray-v3-2-reframe@1.
+          estimate: true

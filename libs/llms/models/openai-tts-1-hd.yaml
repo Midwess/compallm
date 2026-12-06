@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1191110477692707647'
+  name: openai-tts-1-hd
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/tts-1-hd
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00003'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/tts-1-hd@1.
+      estimate: true

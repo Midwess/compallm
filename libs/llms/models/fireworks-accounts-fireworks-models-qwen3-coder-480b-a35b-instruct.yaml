@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16017521816015453369'
+  name: fireworks-accounts-fireworks-models-qwen3-coder-480b-a35b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/qwen3-coder-480b-a35b-instruct
+  price:
+    output_tokens:
+      amount: '1.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-qwen3-coder-480b-a35b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-qwen3-coder-480b-a35b-instruct@1.
+      estimate: true

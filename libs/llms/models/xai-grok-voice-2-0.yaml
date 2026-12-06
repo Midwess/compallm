@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7867969045588928974'
+  name: xai-grok-voice-2-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: xai/grok-voice-2.0
+  price:
+    input_duration_ms:
+      amount: '0.001333333333333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.x.ai/developers/pricing
+      note: Reference tariff from xai/grok-voice-2-0@1.
+      estimate: true

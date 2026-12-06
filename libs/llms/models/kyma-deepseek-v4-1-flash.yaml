@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1211313505749851734'
+  name: kyma-deepseek-v4-1-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: deepseek-v4.1-flash
+  price:
+    output_tokens:
+      amount: '0.81000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/deepseek-v4-1-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.27000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/deepseek-v4-1-flash@1.
+      estimate: true

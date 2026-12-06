@@ -10,19 +10,17 @@ async-channel.workspace = true
 async-executor = "1"
 bumpalo = { version = "3", features = ["boxed"] }
 compallm-utils = { workspace = true, features = ["rayon"] }
-futures-lite = "2"
 futures-buffered = "0.2.14"
-rayon.workspace = true
-smallvec = { version = "1", features = ["union"] }
-pin-project-lite = "0.2"
-sec-stream-events = { path = "stream-events" }
-scoped-tls = "1"
-
-[target.'cfg(target_os = "linux")'.dependencies]
 futures-channel = "0.3"
+futures-lite = "2"
 futures-util = { workspace = true, features = ["std"] }
-midwess-uring.workspace = true
+tokio-uring.workspace = true
+pin-project-lite = "0.2"
+rayon.workspace = true
 reusable-box-future = "0.2"
+scoped-tls = "1"
+sec-stream-events = { path = "stream-events" }
+smallvec = { version = "1", features = ["union"] }
 
 [lints]
 workspace = true

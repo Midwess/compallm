@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6021687606983137699'
+  name: fireworks-kimi-k2p6-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: kimi-k2p6-fast
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/changelog.md
+      note: Reference tariff from fireworks/kimi-k2p6-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/changelog.md
+      note: Reference tariff from fireworks/kimi-k2p6-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/changelog.md
+      note: Reference tariff from fireworks/kimi-k2p6-fast@1.
+      estimate: true

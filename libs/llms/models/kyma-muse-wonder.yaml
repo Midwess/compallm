@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4269125224310638155'
+  name: kyma-muse-wonder
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: muse-wonder
+  price:
+    output_tokens:
+      amount: '27.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/muse-wonder@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '5.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/muse-wonder@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13305662514506610581'
+  name: voyageai-rerank-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyageai/rerank-3
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.voyageai.com/docs/pricing
+      note: Reference tariff from voyage-ai/rerank-3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.voyageai.com/docs/pricing
+      note: Reference tariff from voyage-ai/rerank-3@1.
+      estimate: true

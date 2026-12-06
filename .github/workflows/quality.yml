@@ -77,15 +77,20 @@ jobs:
       - name: Verify HTTP membership and PostgreSQL RLS lifecycle
         env:
           COMPALLM_TEST_DATABASE_URL: ${{ env.DATABASE_URL }}
-          CATALOG_TYPES_TEST_URL: ${{ env.DATABASE_URL }}
-        run: cargo test -p compallm-test --test auth_service --test user_row_security --test single_role_persistence --test organization_role_deletion --test member_role_filter --test member_role_assignment --test member_invitations_postgres --test onboarding_postgres --test passkey_postgres --test provider_template_catalog --locked -- --ignored
+        run: cargo test -p compallm-test --test auth_service --test user_row_security --test single_role_persistence --test organization_role_deletion --test member_role_filter --test member_role_assignment --test member_invitations_postgres --test onboarding_postgres --test passkey_postgres --locked -- --ignored
       - name: Verify catalog conversion and personal model defaults
         env:
           PERSONAL_CATALOG_TEST_URL: ${{ env.DATABASE_URL }}
-          CATALOG_RELATIONAL_TEST_URL: ${{ env.DATABASE_URL }}
-          CATALOG_IMPORT_TEST_URL: ${{ env.DATABASE_URL }}
+          CATALOG_BASELINE_TEST_URL: ${{ env.DATABASE_URL }}
           PROVIDER_CREDENTIAL_SECRET: ci-provider-credential-secret-for-disposable-test-data-only
-        run: cargo test -p compallm-test --test catalog_relational --test provider_catalog_import --test provider_personal_catalog --locked -- --ignored --test-threads=1
+        run: cargo test -p compallm-test --test catalog_baseline --test provider_personal_catalog --locked -- --ignored --test-threads=1 --skip catalog_migration_creates_rolls_back_and_reseeds
+      - name: Verify catalog migration from an empty database
+        env:
+          CATALOG_BASELINE_EMPTY_URL: postgres://root:shh@127.0.0.1:5432/compallm_catalog_baseline
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$POSTGRES_CONTAINER" createdb -U root compallm_catalog_baseline
+          cargo test -p compallm-test --test catalog_baseline --locked catalog_migration_creates_rolls_back_and_reseeds -- --ignored
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: "24"

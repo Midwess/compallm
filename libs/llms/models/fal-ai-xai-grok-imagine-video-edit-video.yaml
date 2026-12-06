@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5253422419880071332'
+  name: fal-ai-xai-grok-imagine-video-edit-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: xai/grok-imagine-video/edit-video
+  price:
+    output_duration_ms:
+      amount: '0.07'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/xai/grok-imagine-video/edit-video
+      note: Reference tariff from fal-ai/xai-grok-imagine-video-edit-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/xai/grok-imagine-video/edit-video
+          note: Reference tariff from fal-ai/xai-grok-imagine-video-edit-video@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.07'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/xai/grok-imagine-video/edit-video
+          note: Reference tariff from fal-ai/xai-grok-imagine-video-edit-video@1.
+          estimate: true

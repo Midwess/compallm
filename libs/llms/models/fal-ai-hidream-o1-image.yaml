@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6288184622308524930'
+  name: fal-ai-hidream-o1-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/hidream-o1-image
+  price:
+    processed_megapixels:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/hidream-o1-image
+      note: Reference tariff from fal-ai/fal-ai-hidream-o1-image@1.
+      estimate: true

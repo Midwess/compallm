@@ -1,4 +1,4 @@
-use compallm_core::{model::ModelCatalog, provider::*};
+use compallm_core::{catalog::ModelCatalog, catalog::configuration::*};
 use serde_json::json;
 
 #[test]
@@ -57,9 +57,8 @@ fn reasoning_support_does_not_require_configurable_effort_or_budget() {
         .insert(EffortLevel::Low, "minimal".into());
     configured.default_effort = Some(EffortLevel::Low);
     configured.budget = Some(ThinkingBudget {
-        min_tokens: 100,
+        min_tokens: Some(100),
         max_tokens: 8192,
-        default_tokens: Some(1024),
     });
     let support = CapabilitySupport::supported(configured, None);
     let json = serde_json::to_value(&support).unwrap();

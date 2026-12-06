@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2592408273137015514'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: base-models
+  revision: '1'
+set:
+  provider: crusoe/crusoe@1
+  model: deepseek-ai/deepseek-r1-0528
+  price:
+    cache_read_tokens:
+      amount: '0.23000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/deepseek-ai-deepseek-r1-0528@1.
+      estimate: true
+    output_tokens:
+      amount: '2.29000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/deepseek-ai-deepseek-r1-0528@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.57000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/deepseek-ai-deepseek-r1-0528@1.
+      estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12566356243034241311'
+  name: fireworks-accounts-fireworks-models-deepseek-r1-0528-distill-qwen3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/deepseek-r1-0528-distill-qwen3-8b
+  price:
+    output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-deepseek-r1-0528-distill-qwen3-8b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-deepseek-r1-0528-distill-qwen3-8b@1.
+      estimate: true

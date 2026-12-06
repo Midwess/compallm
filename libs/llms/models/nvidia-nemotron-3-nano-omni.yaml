@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16034317611920868682'
+  name: nvidia-nemotron-3-nano-omni
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: nvidia/nemotron-3-nano-omni
+  price:
+    output_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/models/catalog/text2text/nvidia%2FNemotron-3-Nano-Omni
+      note: Reference tariff from nebius/nvidia-nemotron-3-nano-omni@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/models/catalog/text2text/nvidia%2FNemotron-3-Nano-Omni
+      note: Reference tariff from nebius/nvidia-nemotron-3-nano-omni@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2457031485183863028'
+  name: fireworks-accounts-fireworks-models-rune
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/rune
+  price:
+    cache_read_tokens:
+      amount: '0.0084000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing#decision-models
+      note: Reference tariff from fireworks/accounts-fireworks-models-rune@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing#decision-models
+      note: Reference tariff from fireworks/accounts-fireworks-models-rune@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing#decision-models
+      note: Reference tariff from fireworks/accounts-fireworks-models-rune@1.
+      estimate: true

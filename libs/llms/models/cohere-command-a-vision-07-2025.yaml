@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13401700597772693264'
+  name: cohere-command-a-vision-07-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/command-a-vision-07-2025
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cohere.com/docs/command-a-vision
+      note: Reference tariff from cohere/command-a-vision-07-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cohere.com/docs/command-a-vision
+      note: Reference tariff from cohere/command-a-vision-07-2025@1.
+      estimate: true

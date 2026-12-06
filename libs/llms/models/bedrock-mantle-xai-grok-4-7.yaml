@@ -1,0 +1,364 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8909371835994928305'
+  name: bedrock-mantle-xai-grok-4-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: xai.grok-4.7
+  price:
+    cache_read_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+      estimate: true
+    output_tokens:
+      amount: '6.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+      estimate: true
+rules:
+  bedrock-mantle-us-gov-east-1-xai-grok-4-7:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.66000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        output_tokens:
+          amount: '7.92000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.64000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-east-1-xai-grok-4-7-1dd341b036:
+    when: response.region == "us-gov-east-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.155000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        output_tokens:
+          amount: '13.86000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.62000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-east-1-xai-grok-4-7-77f925dbe8:
+    when: response.region == "us-gov-east-1" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-east-1-xai-grok-4-7-dde352b600:
+    when: response.region == "us-gov-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        output_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-east-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-west-1-xai-grok-4-7:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.66000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        output_tokens:
+          amount: '7.92000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.64000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-west-1-xai-grok-4-7-2841a02daf:
+    when: response.region == "us-gov-west-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        output_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-west-1-xai-grok-4-7-a33ac28db8:
+    when: response.region == "us-gov-west-1" && request.batch == true
+    priority: 50000
+    set:
+      price:
+        output_tokens:
+          amount: '3.96000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+  bedrock-mantle-us-gov-west-1-xai-grok-4-7-be10829f34:
+    when: response.region == "us-gov-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.155000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        output_tokens:
+          amount: '13.86000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.62000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/us-gov-west-1/xai.grok-4.7
+          estimate: true
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.275000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '3.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.9625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '11.55000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.85000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '3.3000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/xai-grok-4-7@1.
+          estimate: true

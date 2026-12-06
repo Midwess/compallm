@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2251294336132926067'
+  name: deepgram-base-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/base-video
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/base-video@1.
+      estimate: true

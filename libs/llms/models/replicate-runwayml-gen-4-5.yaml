@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1533097643751020072'
+  name: replicate-runwayml-gen-4-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: runwayml/gen-4.5
+  price:
+    output_duration_ms:
+      amount: '0.12'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/runwayml/gen-4.5
+      note: Reference tariff from replicate/runwayml-gen-4-5@1.
+      estimate: true

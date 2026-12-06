@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2375335306274506891'
+  name: runwayml-kling-4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: kling_4
+  price:
+    output_duration_ms:
+      amount: '0.157'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/kling-4@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.235'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/kling-4@1.
+          estimate: true

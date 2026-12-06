@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4194873798475189359'
+  name: meta-llama-muse-glimmer-30b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: meta-llama/muse-glimmer-30b
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/meta-models-muse-glimmer-30b@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/meta-models-muse-glimmer-30b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/meta-models-muse-glimmer-30b@1.
+      estimate: true

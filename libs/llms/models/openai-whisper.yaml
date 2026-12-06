@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10787933371860211637'
+  name: openai-whisper
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: openai/whisper
+  price:
+    input_duration_ms:
+      amount: '0.0000075'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/models/whisper/
+      note: Reference tariff from cloudflare-ai/cf-openai-whisper@1.
+      estimate: true

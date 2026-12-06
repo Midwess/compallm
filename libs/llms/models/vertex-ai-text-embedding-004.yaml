@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16682917317489494636'
+  name: vertex-ai-text-embedding-004
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: text-embedding-004
+  price:
+    input_characters:
+      amount: '0.000000025'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/text-embedding-004@1.
+      estimate: true
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/text-embedding-004@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/text-embedding-004@1.
+      estimate: true

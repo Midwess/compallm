@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6566584804582730148'
+  name: aihubmix-glm-5-2-fast-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: glm-5.2-fast-preview
+  price:
+    cache_read_tokens:
+      amount: '0.5635000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/glm-5-2-fast-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '7.889000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/glm-5-2-fast-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.254000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/glm-5-2-fast-preview@1.
+      estimate: true

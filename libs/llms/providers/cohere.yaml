@@ -1,0 +1,1654 @@
+# Cohere (`cohere`) / Cohere Chat (`cohere_chat`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: cohere, cohere_chat
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '14403276505676449459'
+  name: cohere
+  namespace: cohere
+  revision: '1'
+set:
+  config_url: https://api.cohere.ai/v1/models
+  connection:
+    baseUrl: https://api.cohere.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    c4ai-aya-expanse-32b: cohere/c4ai-aya-expanse-32b@1
+    command-a-03-2025: cohere/command-a-03-2025@1
+    command-a-plus-05-2026: cohere/command-a-plus-05-2026@1
+    command-a-reasoning-08-2025: cohere/command-a-reasoning-08-2025@1
+    command-a-translate-08-2025: cohere/command-a-translate-08-2025@1
+    command-a-vision-07-2025: cohere/command-a-vision-07-2025@1
+    command-nightly: cohere/command-nightly@1
+    command-r-08-2024: cohere/command-r-08-2024@1
+    command-r-plus-08-2024: cohere/command-r-plus-08-2024@1
+    command-r7b-12-2024: cohere/command-r7b-12-2024@1
+    command-r7b-arabic-02-2025: cohere/command-r7b-arabic-02-2025@1
+    embed-english-light-v3-0: cohere/embed-english-light-v3-0@1
+    embed-english-v3-0: cohere/embed-english-v3-0@1
+    embed-multilingual-light-v3-0: cohere/embed-multilingual-light-v3-0@1
+    embed-multilingual-v3-0: cohere/embed-multilingual-v3-0@1
+    embed-v4-0: cohere/embed-v4-0@1
+    embed-v5-0-fast: cohere/embed-v5-0-fast@1
+    embed-v5-0-pro: cohere/embed-v5-0-pro@1
+    north-mini-code-1-0: cohere/north-mini-code-1-0@1
+    north-small-translate-1-0: cohere/north-small-translate-1-0@1
+    parse-v5-0: cohere/parse-v5-0@1
+    rerank-english-v3-0: cohere/rerank-english-v3-0@1
+    rerank-multilingual-v3-0: cohere/rerank-multilingual-v3-0@1
+    rerank-v3-5: cohere/rerank-v3-5@1
+    rerank-v4-0-fast: cohere/rerank-v4-0-fast@1
+    rerank-v4-0-pro: cohere/rerank-v4-0-pro@1
+    rerank-v5-0-fast: cohere/rerank-v5-0-fast@1
+    rerank-v5-0-pro: cohere/rerank-v5-0-pro@1
+    tiny-aya-earth: cohere/tiny-aya-earth@1
+    tiny-aya-fire: cohere/tiny-aya-fire@1
+    tiny-aya-global: cohere/tiny-aya-global@1
+    tiny-aya-water: cohere/tiny-aya-water@1
+---
+# Registry: c4ai-aya-expanse-32b
+# Provider source: https://docs.cohere.com/docs/models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18042358075338256126'
+  name: c4ai-aya-expanse-32b
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-c4ai-aya-expanse-32b@1
+set:
+  provider: cohere/cohere@1
+  model: c4ai-aya-expanse-32b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    context: 128000
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-c4ai-aya-expanse-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-a-03-2025
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15689583644692523587'
+  name: command-a-03-2025
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-a-03-2025@1
+set:
+  provider: cohere/cohere@1
+  model: command-a-03-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 256000
+    input: 256000
+    output: 8000
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/cohere-command-a-03-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-a-plus-05-2026
+# Provider source: https://docs.cohere.com/docs/command-a-plus
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6519132550690435992'
+  name: command-a-plus-05-2026
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-a-plus-05-2026@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  provider: cohere/cohere@1
+  model: command-a-plus-05-2026
+  operations:
+  - chat
+  limits:
+    context: 128000
+    input: 128000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/cohere-command-a-plus-05-2026@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-a-reasoning-08-2025
+# Provider source: https://docs.cohere.com/docs/command-a-reasoning
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9512736850906348782'
+  name: command-a-reasoning-08-2025
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-a-reasoning-08-2025@1
+set:
+  provider: cohere/cohere@1
+  model: command-a-reasoning-08-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 256000
+    input: 256000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-command-a-reasoning-08-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-a-translate-08-2025
+# Provider source: https://docs.cohere.com/docs/command-a-translate
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '890946022923284677'
+  name: command-a-translate-08-2025
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-a-translate-08-2025@1
+set:
+  provider: cohere/cohere@1
+  model: command-a-translate-08-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 8000
+    input: 8000
+    output: 8000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-command-a-translate-08-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-a-vision-07-2025
+# Provider source: https://docs.cohere.com/docs/command-a-vision
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16431710593845866293'
+  name: command-a-vision-07-2025
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-a-vision-07-2025@1
+set:
+  provider: cohere/cohere@1
+  model: command-a-vision-07-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 128000
+    input: 128000
+    output: 8000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-command-a-vision-07-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-nightly
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10107041854609620196'
+  name: command-nightly
+  namespace: cohere
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: command-nightly
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        citation_quality: {type: select, choices: [{value: accurate}, {value: fast}]}
+        force_single_step: {type: boolean}
+        frequency_penalty: {type: number, min: 0.1, max: 1, step: 0.1}
+        k: {type: number, min: 0, max: 500, step: 1}
+        max_input_tokens: {type: number, min: 1, step: 10}
+        max_tokens: {type: number, min: 1, max: 4096}
+        p: {type: number, min: 0.01, max: 0.99, step: 0.01}
+        preamble: {type: text}
+        presence_penalty: {type: number, min: 0.1, max: 1, step: 0.1}
+        seed: {type: number, min: 0, max: 1000000}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.1}
+---
+# Registry: command-r-08-2024
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4333211096143401542'
+  name: command-r-08-2024
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-r-08-2024@1
+set:
+  capabilities:
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  provider: cohere/cohere@1
+  model: command-r-08-2024
+  operations:
+  - chat
+  limits:
+    context: 128000
+    input: 128000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        citation_quality: {type: select, choices: [{value: accurate}, {value: fast}]}
+        force_single_step: {type: boolean}
+        frequency_penalty: {type: number, min: 0.1, max: 1, step: 0.1}
+        k: {type: number, min: 0, max: 500, step: 1}
+        max_input_tokens: {type: number, min: 1, max: 128000, step: 10}
+        max_tokens: {type: number, min: 1, max: 4096}
+        p: {type: number, min: 0.01, max: 0.99, step: 0.01}
+        preamble: {type: text}
+        presence_penalty: {type: number, min: 0.1, max: 1, step: 0.1}
+        seed: {type: number, min: 0, max: 1000000}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.1}
+fallback:
+  price:
+  - use: base-models/cohere-command-r-08-2024@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-r-plus-08-2024
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17601033737236990790'
+  name: command-r-plus-08-2024
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-r-plus-08-2024@1
+set:
+  capabilities:
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  provider: cohere/cohere@1
+  model: command-r-plus-08-2024
+  operations:
+  - chat
+  limits:
+    context: 128000
+    input: 128000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        citation_quality: {type: select, choices: [{value: accurate}, {value: fast}]}
+        force_single_step: {type: boolean}
+        frequency_penalty: {type: number, min: 0.1, max: 1, step: 0.1}
+        k: {type: number, min: 0, max: 500, step: 1}
+        max_input_tokens: {type: number, min: 1, max: 128000, step: 10}
+        max_tokens: {type: number, min: 1, max: 4096}
+        p: {type: number, min: 0.01, max: 0.99, step: 0.01}
+        preamble: {type: text}
+        presence_penalty: {type: number, min: 0.1, max: 1, step: 0.1}
+        seed: {type: number, min: 0, max: 1000000}
+        stop_sequences: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1, step: 0.1}
+fallback:
+  price:
+  - use: base-models/cohere-command-r-plus-08-2024@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-r7b-12-2024
+# Provider source: https://docs.cohere.com/v2/docs/command-r7b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9668038829662404585'
+  name: command-r7b-12-2024
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-r7b-12-2024@1
+set:
+  provider: cohere/cohere@1
+  model: command-r7b-12-2024
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 128000
+    input: 128000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/cohere-command-r7b-12-2024@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: command-r7b-arabic-02-2025
+# Provider source: https://docs.cohere.com/docs/models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2247460425973080359'
+  name: command-r7b-arabic-02-2025
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-command-r7b-arabic-02-2025@1
+set:
+  provider: cohere/cohere@1
+  model: command-r7b-arabic-02-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 128000
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.0375'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      note: Imported catalog rate. Verify the current upstream tariff.
+    output_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      note: Imported catalog rate. Verify the current upstream tariff.
+fallback:
+  price:
+  - use: base-models/cohere-command-r7b-arabic-02-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: embed-english-light-v3.0
+# Static model listing: embed-english-light-v3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4716070789869029642'
+  name: embed-english-light-v3-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-english-light-v3-0@1
+set:
+  provider: cohere/cohere@1
+  model: embed-english-light-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 384
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-english-light-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: embed-english-v3.0
+# Static model listing: embed-english-v3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10709608879881988123'
+  name: embed-english-v3-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-english-v3-0@1
+set:
+  provider: cohere/cohere@1
+  model: embed-english-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_images:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-english-v3-0@1
+    fields:
+    - input_images
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: embed-multilingual-light-v3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4364696742186501972'
+  name: embed-multilingual-light-v3-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-multilingual-light-v3-0@1
+set:
+  provider: cohere/cohere@1
+  model: embed-multilingual-light-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 384
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '100.0000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-multilingual-light-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: embed-multilingual-v3.0
+# Static model listing: embed-multilingual-v3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6384398410778818117'
+  name: embed-multilingual-v3-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-multilingual-v3-0@1
+set:
+  provider: cohere/cohere@1
+  model: embed-multilingual-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-multilingual-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cohere/embed-v4.0
+# Provider source: https://cohere.com/pricing
+# Static model listing: embed-v4.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17384553065012413467'
+  name: embed-v4-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-v4-0@1
+set:
+  provider: cohere/cohere@1
+  model: embed-v4.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1536
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 128000
+  price:
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '0.47'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/pricing
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-v4-0@1
+    fields:
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cohere/embed-v5.0-fast
+# Provider source: https://cohere.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4033799617616786438'
+  name: embed-v5-0-fast
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-v5-0-fast@1
+set:
+  provider: cohere/cohere@1
+  model: embed-v5.0-fast
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2048
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 128000
+  price:
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/pricing
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-v5-0-fast@1
+    fields:
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cohere/embed-v5.0-pro
+# Provider source: https://cohere.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5829432070637637370'
+  name: embed-v5-0-pro
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-embed-v5-0-pro@1
+set:
+  provider: cohere/cohere@1
+  model: embed-v5.0-pro
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2048
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 128000
+  price:
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/pricing
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-embed-v5-0-pro@1
+    fields:
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: north-mini-code-1.0
+# Provider source: https://docs.cohere.com/docs/north-mini-code-1.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8785165659002986915'
+  name: north-mini-code-1-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-north-mini-code-1-0@1
+set:
+  provider: cohere/cohere@1
+  model: north-mini-code-1.0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+  limits:
+    input: 256000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-north-mini-code-1-0@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: north-small-translate-1.0
+# Provider source: https://docs.cohere.com/docs/north-small-translate-1.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10998644499261740037'
+  name: north-small-translate-1-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-north-small-translate-1-0@1
+set:
+  provider: cohere/cohere@1
+  model: north-small-translate-1.0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16000
+    output: 16000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-north-small-translate-1-0@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cohere/parse-v5.0
+# Provider source: https://cohere.com/blog/parse
+# Upstream operation paths in registry: /v1/ocr
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5442536301654585242'
+  name: parse-v5-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-parse-v5-0@1
+set:
+  provider: cohere/cohere@1
+  model: parse-v5.0
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+  price:
+    ocr_pages:
+      amount: '0.0015'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+fallback:
+  price:
+  - use: base-models/cohere-parse-v5-0@1
+    fields:
+    - ocr_pages
+    estimate: true
+---
+# Registry: rerank-english-v3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7756251320986082044'
+  name: rerank-english-v3-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-english-v3-0@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-english-v3.0
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    rerank_queries:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-english-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: rerank-multilingual-v3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '114163782990944897'
+  name: rerank-multilingual-v3-0
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-multilingual-v3-0@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-multilingual-v3.0
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    rerank_queries:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-multilingual-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: rerank-v3.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6747607391939136979'
+  name: rerank-v3-5
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-v3-5@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-v3.5
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    rerank_queries:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-v3-5@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: rerank-v4.0-fast
+# Provider source: https://cohere.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4521395875982051609'
+  name: rerank-v4-0-fast
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-v4-0-fast@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-v4.0-fast
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    rerank_queries:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-v4-0-fast@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: rerank-v4.0-pro
+# Provider source: https://cohere.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6151675188328140921'
+  name: rerank-v4-0-pro
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-v4-0-pro@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-v4.0-pro
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    rerank_queries:
+      amount: '0.0025'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-v4-0-pro@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: rerank-v5.0-fast
+# Provider source: https://cohere.com/blog/rerank-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6103174623937014811'
+  name: rerank-v5-0-fast
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-v5-0-fast@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-v5.0-fast
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-v5-0-fast@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: rerank-v5.0-pro
+# Provider source: https://cohere.com/blog/rerank-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12833232421587122401'
+  name: rerank-v5-0-pro
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-rerank-v5-0-pro@1
+set:
+  provider: cohere/cohere@1
+  model: rerank-v5.0-pro
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cohere-rerank-v5-0-pro@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: tiny-aya-earth
+# Provider source: https://docs.cohere.com/docs/tiny-aya
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5099388659446909772'
+  name: tiny-aya-earth
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-tiny-aya-earth@1
+set:
+  provider: cohere/cohere@1
+  model: tiny-aya-earth
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 8192
+    output: 8000
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "cohere_evaluation"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+fallback:
+  price:
+  - use: base-models/cohere-tiny-aya-earth@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: tiny-aya-fire
+# Provider source: https://docs.cohere.com/docs/tiny-aya
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12631740023775188814'
+  name: tiny-aya-fire
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-tiny-aya-fire@1
+set:
+  provider: cohere/cohere@1
+  model: tiny-aya-fire
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 8192
+    output: 8000
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "cohere_evaluation"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+fallback:
+  price:
+  - use: base-models/cohere-tiny-aya-fire@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: tiny-aya-global
+# Provider source: https://docs.cohere.com/docs/tiny-aya
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13163625720256228193'
+  name: tiny-aya-global
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-tiny-aya-global@1
+set:
+  provider: cohere/cohere@1
+  model: tiny-aya-global
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 8192
+    output: 8000
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "cohere_evaluation"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+fallback:
+  price:
+  - use: base-models/cohere-tiny-aya-global@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: tiny-aya-water
+# Provider source: https://docs.cohere.com/docs/tiny-aya
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '964059551697329878'
+  name: tiny-aya-water
+  namespace: cohere
+  revision: '1'
+use: base-models/cohere-tiny-aya-water@1
+set:
+  provider: cohere/cohere@1
+  model: tiny-aya-water
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 8192
+    output: 8000
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "cohere_evaluation"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+fallback:
+  price:
+  - use: base-models/cohere-tiny-aya-water@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2821620819335638543'
+  name: publicai-aisingapore-qwen-sea-lion-v4-32b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: publicai/publicai@1
+  model: aisingapore/Qwen-SEA-LION-v4-32B-IT
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/aisingapore-qwen-sea-lion-v4-32b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/aisingapore-qwen-sea-lion-v4-32b-it@1.
+      estimate: true

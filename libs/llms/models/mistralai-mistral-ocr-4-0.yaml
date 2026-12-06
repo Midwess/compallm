@@ -1,0 +1,55 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14024299904466192926'
+  name: mistralai-mistral-ocr-4-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/mistral-ocr-4-0
+  capabilities:
+    ocr: {}
+  price:
+    annotation_pages:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://mistral.ai/pricing#api-pricing
+      note: Reference tariff from mistral/mistral-ocr-4-0@1.
+      estimate: true
+    ocr_pages:
+      amount: '0.004'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://mistral.ai/pricing#api-pricing
+      note: Reference tariff from mistral/mistral-ocr-4-0@1.
+      estimate: true
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0025'
+          per:
+            quantity: '1'
+            unit: page
+          currency: USD
+          source: https://mistral.ai/pricing#api-pricing
+          note: Reference tariff from mistral/mistral-ocr-4-0@1.
+          estimate: true
+        ocr_pages:
+          amount: '0.002'
+          per:
+            quantity: '1'
+            unit: page
+          currency: USD
+          source: https://mistral.ai/pricing#api-pricing
+          note: Reference tariff from mistral/mistral-ocr-4-0@1.
+          estimate: true

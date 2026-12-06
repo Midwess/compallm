@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8003910667822638702'
+  name: nvidia-nv-rerankqa-mistral-4b-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nv-rerankqa-mistral-4b-v3
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from nvidia/nvidia-nv-rerankqa-mistral-4b-v3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from nvidia/nvidia-nv-rerankqa-mistral-4b-v3@1.
+      estimate: true
+    rerank_queries:
+      amount: '0.0'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from nvidia/nvidia-nv-rerankqa-mistral-4b-v3@1.
+      estimate: true

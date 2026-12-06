@@ -1,0 +1,80 @@
+# APISerpent (`apiserpent`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: apiserpent
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16852960615458471105'
+  name: apiserpent
+  namespace: apiserpent
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    deep-search: apiserpent/deep-search@1
+    search: apiserpent/search@1
+---
+# Registry: apiserpent/deep_search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6548387808977105942'
+  name: deep-search
+  namespace: apiserpent
+  revision: '1'
+use: base-models/apiserpent-deep-search@1
+set:
+  provider: apiserpent/apiserpent@1
+  model: deep_search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 100
+  price:
+    search_queries:
+      amount: '0.0006'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/apiserpent-deep-search@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: apiserpent/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13497112055138153704'
+  name: search
+  namespace: apiserpent
+  revision: '1'
+use: base-models/apiserpent-search@1
+set:
+  provider: apiserpent/apiserpent@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 100
+  price:
+    search_queries:
+      amount: '0.0006'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/apiserpent-search@1
+    fields:
+    - search_queries
+    estimate: true

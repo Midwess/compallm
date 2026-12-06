@@ -1,0 +1,76 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8574879521969489471'
+  name: openrouter-x-ai-grok-4-6-batch
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: x-ai/grok-4.6:batch
+  price: unknown
+rules:
+  provider-override-1:
+    when: usage.input_tokens >= 200000 && (request.batch == true)
+    priority: 200200
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/x-ai-grok-4-6-batch@1.
+        output_tokens:
+          amount: '9.6'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/x-ai-grok-4-6-batch@1.
+        uncached_input_tokens:
+          amount: '3.2'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/x-ai-grok-4-6-batch@1.
+  provider-tariff:
+    when: request.batch == true
+    priority: 100
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/x-ai-grok-4-6-batch@1.
+        output_tokens:
+          amount: '4.8'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/x-ai-grok-4-6-batch@1.
+        uncached_input_tokens:
+          amount: '1.6'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/x-ai-grok-4-6-batch@1.

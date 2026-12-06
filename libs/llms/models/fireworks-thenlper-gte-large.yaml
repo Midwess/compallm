@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6847982995599055417'
+  name: fireworks-thenlper-gte-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: thenlper/gte-large
+  price:
+    input_tokens:
+      amount: '0.016000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/pricing
+      note: Reference tariff from fireworks/thenlper-gte-large@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/pricing
+      note: Reference tariff from fireworks/thenlper-gte-large@1.
+      estimate: true

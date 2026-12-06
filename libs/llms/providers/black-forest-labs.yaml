@@ -1,0 +1,279 @@
+# Black Forest Labs (`black_forest_labs`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: black_forest_labs
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5734400456845838288'
+  name: black-forest-labs
+  namespace: black-forest-labs
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.bfl.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: x-key
+  models:
+    flux-dev: black-forest-labs/flux-dev@1
+    flux-kontext-max: black-forest-labs/flux-kontext-max@1
+    flux-kontext-pro: black-forest-labs/flux-kontext-pro@1
+    flux-pro: black-forest-labs/flux-pro@1
+    flux-pro-1-0-expand: black-forest-labs/flux-pro-1-0-expand@1
+    flux-pro-1-0-fill: black-forest-labs/flux-pro-1-0-fill@1
+    flux-pro-1-1: black-forest-labs/flux-pro-1-1@1
+    flux-pro-1-1-ultra: black-forest-labs/flux-pro-1-1-ultra@1
+---
+# Registry: black_forest_labs/flux-dev
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17724993417200936809'
+  name: flux-dev
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-dev@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-dev
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-dev@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-kontext-max
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/edits, /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '398268000432871214'
+  name: flux-kontext-max
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-kontext-max@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-kontext-max
+  operations:
+  - image_edit
+  - image_generation
+  price:
+    edited_images:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-kontext-max@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-kontext-pro
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/edits, /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7547315820277195812'
+  name: flux-kontext-pro
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-kontext-pro@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-kontext-pro
+  operations:
+  - image_edit
+  - image_generation
+  price:
+    edited_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-kontext-pro@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-pro
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16849468390886477746'
+  name: flux-pro
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-pro@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-pro
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-pro-1.0-expand
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13514007508067230063'
+  name: flux-pro-1-0-expand
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-pro-1-0-expand@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-pro-1.0-expand
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-pro-1-0-expand@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-pro-1.0-fill
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '740491172287836101'
+  name: flux-pro-1-0-fill
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-pro-1-0-fill@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-pro-1.0-fill
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-pro-1-0-fill@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-pro-1.1
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11667818282991065745'
+  name: flux-pro-1-1
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-pro-1-1@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-pro-1.1
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-pro-1-1@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: black_forest_labs/flux-pro-1.1-ultra
+# Provider source: https://bfl.ai/pricing
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4898746721060181742'
+  name: flux-pro-1-1-ultra
+  namespace: black-forest-labs
+  revision: '1'
+use: base-models/black-forest-labs-flux-pro-1-1-ultra@1
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: flux-pro-1.1-ultra
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/black-forest-labs-flux-pro-1-1-ultra@1
+    fields:
+    - output_images
+    estimate: true

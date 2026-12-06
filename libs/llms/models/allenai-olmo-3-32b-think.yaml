@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8214025547617938747'
+  name: allenai-olmo-3-32b-think
+  namespace: base-models
+  revision: '1'
+set:
+  provider: publicai/publicai@1
+  model: allenai/olmo-3-32b-think
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/allenai-olmo-3-32b-think@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/allenai-olmo-3-32b-think@1.
+      estimate: true

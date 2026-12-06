@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12230274300445295498'
+  name: deepgram-enhanced-finance
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/enhanced-finance
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/enhanced-finance@1.
+      estimate: true

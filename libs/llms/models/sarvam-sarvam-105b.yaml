@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9547949423460154247'
+  name: sarvam-sarvam-105b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sarvam/sarvam@1
+  model: sarvam/sarvam-105b
+  price:
+    cache_read_tokens:
+      amount: '0.002659574468000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.sarvam.ai/token-factory/pricing
+      note: Reference tariff from sarvam/sarvam-105b-conversations@1.
+      estimate: true
+    output_tokens:
+      amount: '0.2659574468000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.sarvam.ai/token-factory/pricing
+      note: Reference tariff from sarvam/sarvam-105b-conversations@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1063829787000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.sarvam.ai/token-factory/pricing
+      note: Reference tariff from sarvam/sarvam-105b-conversations@1.
+      estimate: true

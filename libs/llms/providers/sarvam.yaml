@@ -1,0 +1,558 @@
+# Sarvam (`sarvam`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: sarvam
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '301895786071816822'
+  name: sarvam
+  namespace: sarvam
+  revision: '1'
+set:
+  config_url: https://api.sarvam.ai/v2/models
+  connection:
+    protocol: openai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseekv4-1-flash-1017: sarvam/deepseekv4-1-flash-1017@1
+    deepseekv4-1-flash-1017-interactive: sarvam/deepseekv4-1-flash-1017-interactive@1
+    gemma4: sarvam/gemma4@1
+    glm5-3: sarvam/glm5-3@1
+    glm5-3-flash: sarvam/glm5-3-flash@1
+    sarvam-105b: sarvam/sarvam-105b@1
+    sarvam-105b-conversations: sarvam/sarvam-105b-conversations@1
+---
+# Registry: sarvam/deepseekv4.1-flash-1017
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6667655079133348209'
+  name: deepseekv4-1-flash-1017
+  namespace: sarvam
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: sarvam/sarvam@1
+  model: deepseekv4.1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.002659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1489361702000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5851063830000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/deepseekv4.1-flash-1017-interactive
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9545391083195593617'
+  name: deepseekv4-1-flash-1017-interactive
+  namespace: sarvam
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: sarvam/sarvam@1
+  model: deepseekv4.1-flash-1017-interactive
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.005319148936000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.117021277000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/gemma4
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4433810299203124960'
+  name: gemma4
+  namespace: sarvam
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: sarvam/sarvam@1
+  model: gemma4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1063829787000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3723404255000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9574468085000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/glm5.3
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3119991989437642762'
+  name: glm5-3
+  namespace: sarvam
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: sarvam/sarvam@1
+  model: glm5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.2127659574000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.340425532000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.148936170000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/glm5.3-flash
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15793144190796120980'
+  name: glm5-3-flash
+  namespace: sarvam
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: sarvam/sarvam@1
+  model: glm5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.02659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1436170213000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4787234043000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/sarvam-105b
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2312197483101073114'
+  name: sarvam-105b
+  namespace: sarvam
+  revision: '1'
+use: base-models/sarvam-sarvam-105b@1
+set:
+  provider: sarvam/sarvam@1
+  model: sarvam-105b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.002659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1063829787000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/sarvam-sarvam-105b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/sarvam-105b-conversations
+# Provider source: https://www.sarvam.ai/token-factory/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8741404803255441218'
+  name: sarvam-105b-conversations
+  namespace: sarvam
+  revision: '1'
+use: base-models/sarvam-sarvam-105b@1
+set:
+  provider: sarvam/sarvam@1
+  model: sarvam-105b-conversations
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 32000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.002659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1063829787000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2659574468000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/sarvam-sarvam-105b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: sarvam/sarvam-m
+# Provider source: https://docs.sarvam.ai/changelog/2026/6/5.md
+# Upstream deprecation: 2026-06-05
+# Upstream successor: sarvam/sarvam-105b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13164506359063509884'
+  name: sarvam-m
+  namespace: sarvam
+  revision: '1'
+use: base-models/sarvamai-sarvam-m@1
+set:
+  provider: sarvam/sarvam@1
+  model: sarvam-m
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+  limits:
+    input: 8192
+    output: 32000
+  price:
+    cache_read_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/sarvamai-sarvam-m@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

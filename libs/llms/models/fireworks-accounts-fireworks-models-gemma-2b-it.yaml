@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10231275905870065768'
+  name: fireworks-accounts-fireworks-models-gemma-2b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/gemma-2b-it
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-gemma-2b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-gemma-2b-it@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2064016185171266505'
+  name: fireworks-accounts-fireworks-models-glm-4p6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/glm-4p6
+  price:
+    output_tokens:
+      amount: '2.19000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-4p6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-4p6@1.
+      estimate: true

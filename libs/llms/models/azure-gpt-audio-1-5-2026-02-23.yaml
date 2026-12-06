@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11927234778363508538'
+  name: azure-gpt-audio-1-5-2026-02-23
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-audio-1.5-2026-02-23
+  price:
+    input_audio_tokens:
+      amount: '32.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-audio-1-5-2026-02-23@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '64.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-audio-1-5-2026-02-23@1.
+      estimate: true
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-audio-1-5-2026-02-23@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-audio-1-5-2026-02-23@1.
+      estimate: true

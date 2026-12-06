@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11892179853953328337'
+  name: prunaai-flux-kontext-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: prunaai/flux-kontext-fast
+  price:
+    output_images:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/prunaai/flux-kontext-fast
+      note: Reference tariff from replicate/prunaai-flux-kontext-fast@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7702234946211411960'
+  name: vertex-ai-mistralai-codestral-2-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: mistralai/codestral-2@001
+  price:
+    output_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/mistralai-codestral-2-001@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/mistralai-codestral-2-001@1.
+      estimate: true

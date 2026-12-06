@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15833138738463948993'
+  name: cloudflare-ai-cf-cloudflare-clef-omni
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clef-omni'
+  price:
+    input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/models/clef-omni/
+      note: Reference tariff from cloudflare-ai/cf-cloudflare-clef-omni@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/models/clef-omni/
+      note: Reference tariff from cloudflare-ai/cf-cloudflare-clef-omni@1.
+      estimate: true

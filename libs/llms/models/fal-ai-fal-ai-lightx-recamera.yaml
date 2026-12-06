@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5243508155655534592'
+  name: fal-ai-fal-ai-lightx-recamera
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/lightx/recamera
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/lightx/recamera
+      note: Reference tariff from fal-ai/fal-ai-lightx-recamera@1.
+      estimate: true

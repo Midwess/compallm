@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17678232557332531986'
+  name: deepgram-enhanced-general
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/enhanced-general
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/enhanced-general@1.
+      estimate: true

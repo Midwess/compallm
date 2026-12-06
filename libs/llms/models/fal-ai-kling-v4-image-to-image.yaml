@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8205649597757449129'
+  name: fal-ai-kling-v4-image-to-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: kling/v4/image-to-image
+  price:
+    output_images:
+      amount: '0.066'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://fal.ai/models/kling/v4/image-to-image
+      note: Reference tariff from fal-ai/kling-v4-image-to-image@1.
+rules:
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.066'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/kling/v4/image-to-image
+          note: Reference tariff from fal-ai/kling-v4-image-to-image@1.
+  output-cost-per-image-4k:
+    when: request.image.resolution == "4K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.097'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/kling/v4/image-to-image
+          note: Reference tariff from fal-ai/kling-v4-image-to-image@1.

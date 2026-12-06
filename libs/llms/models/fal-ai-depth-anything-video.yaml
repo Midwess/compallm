@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16452504410030067820'
+  name: fal-ai-depth-anything-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/depth-anything-video
+  price:
+    output_duration_ms:
+      amount: '0.04'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/depth-anything-video
+      note: Reference tariff from fal-ai/fal-ai-depth-anything-video@1.
+      estimate: true

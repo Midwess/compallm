@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3448041668211173521'
+  name: xai-grok4-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gmi/gmi@1
+  model: xai/grok4.6
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xai-grok4-6@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xai-grok4-6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xai-grok4-6@1.
+      estimate: true

@@ -13,9 +13,9 @@ pub enum EntityType {
     Member,
     Role,
     Group,
-    Provider,
-    ProviderModel,
-    Model,
+    IntegratedProvider,
+    IntegratedModel,
+    FacingModel,
 }
 
 impl EntityType {
@@ -25,9 +25,9 @@ impl EntityType {
         Self::Member,
         Self::Role,
         Self::Group,
-        Self::Provider,
-        Self::ProviderModel,
-        Self::Model,
+        Self::IntegratedProvider,
+        Self::IntegratedModel,
+        Self::FacingModel,
     ];
 
     pub const fn name(self) -> &'static str {
@@ -37,9 +37,9 @@ impl EntityType {
             Self::Member => "Member",
             Self::Role => "Role",
             Self::Group => "Group",
-            Self::Provider => "Provider",
-            Self::ProviderModel => "ProviderModel",
-            Self::Model => "Model",
+            Self::IntegratedProvider => "Provider",
+            Self::IntegratedModel => "ProviderModel",
+            Self::FacingModel => "Model",
         }
     }
 
@@ -47,8 +47,10 @@ impl EntityType {
         match self {
             Self::User => &[Self::Role, Self::Group, Self::Organization],
             Self::Group => &[Self::Role, Self::Organization],
-            Self::ProviderModel => &[Self::Provider, Self::Organization],
-            Self::Member | Self::Role | Self::Provider | Self::Model => &[Self::Organization],
+            Self::IntegratedModel => &[Self::IntegratedProvider, Self::Organization],
+            Self::Member | Self::Role | Self::IntegratedProvider | Self::FacingModel => {
+                &[Self::Organization]
+            }
             Self::Organization => &[],
         }
     }
@@ -58,16 +60,16 @@ impl EntityType {
             Attribute::entity(AttributeName::Organization, EntityType::Organization);
         const USER: Attribute = Attribute::entity(AttributeName::User, EntityType::User);
         const PROVIDER: Attribute =
-            Attribute::entity(AttributeName::Provider, EntityType::Provider);
+            Attribute::entity(AttributeName::Provider, EntityType::IntegratedProvider);
         const ENABLED: Attribute = Attribute {
             name: AttributeName::Enabled,
             kind: AttributeType::Boolean,
         };
         match self {
             Self::Member => &[ORG, USER],
-            Self::Role | Self::Group | Self::Provider => &[ORG],
-            Self::ProviderModel => &[ORG, PROVIDER, ENABLED],
-            Self::Model => &[ORG, ENABLED],
+            Self::Role | Self::Group | Self::IntegratedProvider => &[ORG],
+            Self::IntegratedModel => &[ORG, PROVIDER, ENABLED],
+            Self::FacingModel => &[ORG, ENABLED],
             Self::User | Self::Organization => &[],
         }
     }
@@ -90,7 +92,7 @@ pub enum AttributeName {
     Enabled,
     Role,
     Member,
-    ProviderModel,
+    IntegratedModel,
 }
 
 impl AttributeName {
@@ -102,7 +104,7 @@ impl AttributeName {
             Self::Enabled => "enabled",
             Self::Role => "role",
             Self::Member => "member",
-            Self::ProviderModel => "providerModel",
+            Self::IntegratedModel => "providerModel",
         }
     }
 }
@@ -183,25 +185,25 @@ actions! {
     GroupRoleAssign => ("group.role.assign", "Assign group roles", "Assign roles to a group.", EntityType::Group, EntityType::Group, Some(Attribute::entity(AttributeName::Role, EntityType::Role))),
     GroupRoleUnassign => ("group.role.unassign", "Remove group roles", "Remove roles assigned to a group.", EntityType::Group, EntityType::Group, Some(Attribute::entity(AttributeName::Role, EntityType::Role))),
     GroupDelete => ("group.delete", "Delete groups", "Delete organization groups.", EntityType::Group, EntityType::Group, None),
-    ProviderRead => ("provider.read", "View providers", "View providers and their credentials.", EntityType::Provider, EntityType::Organization, None),
-    ProviderCreate => ("provider.create", "Create providers", "Create providers in the organization.", EntityType::Provider, EntityType::Organization, None),
-    ProviderConfigurationUpdate => ("provider.configuration.update", "Edit provider settings", "Change a provider configuration.", EntityType::Provider, EntityType::Provider, None),
-    ProviderDelete => ("provider.delete", "Delete providers", "Delete organization providers.", EntityType::Provider, EntityType::Provider, None),
-    ProviderCredentialReplace => ("provider.credential.replace", "Replace provider credentials", "Replace credentials used by a provider.", EntityType::Provider, EntityType::Provider, None),
-    ProviderModelRead => ("provider.model.read", "View provider models", "View models configured for providers.", EntityType::ProviderModel, EntityType::Organization, None),
-    ProviderModelCreate => ("provider.model.create", "Create provider models", "Add models to a provider.", EntityType::ProviderModel, EntityType::Provider, None),
-    ProviderModelConfigurationUpdate => ("provider.model.configuration.update", "Edit provider model settings", "Change a provider model configuration.", EntityType::ProviderModel, EntityType::ProviderModel, None),
-    ProviderModelPricingUpdate => ("provider.model.pricing.update", "Edit provider model prices", "Change provider model pricing.", EntityType::ProviderModel, EntityType::ProviderModel, None),
-    ProviderModelDelete => ("provider.model.delete", "Delete provider models", "Remove models from a provider.", EntityType::ProviderModel, EntityType::ProviderModel, None),
-    ModelRead => ("model.read", "View models", "View organization model details.", EntityType::Model, EntityType::Organization, None),
-    ModelCreate => ("model.create", "Create models", "Create models in the organization.", EntityType::Model, EntityType::Organization, None),
-    ModelConfigurationUpdate => ("model.configuration.update", "Edit model settings", "Change a model configuration.", EntityType::Model, EntityType::Model, None),
-    ModelDelete => ("model.delete", "Delete models", "Delete organization models.", EntityType::Model, EntityType::Model, None),
-    ModelUse => ("model.use", "Use models", "Use an enabled model.", EntityType::Model, EntityType::Model, None),
-    ModelRouteAdd => ("model.route.add", "Add model routes", "Add provider models to a model route.", EntityType::Model, EntityType::Model, Some(Attribute::entity(AttributeName::ProviderModel, EntityType::ProviderModel))),
-    ModelRouteUpdate => ("model.route.update", "Edit model routes", "Change a model route.", EntityType::Model, EntityType::Model, Some(Attribute::entity(AttributeName::ProviderModel, EntityType::ProviderModel))),
-    ModelRouteRemove => ("model.route.remove", "Remove model routes", "Remove provider models from a model route.", EntityType::Model, EntityType::Model, Some(Attribute::entity(AttributeName::ProviderModel, EntityType::ProviderModel))),
-    ModelPricingUpdate => ("model.pricing.update", "Edit model prices", "Change model pricing.", EntityType::Model, EntityType::Model, None),
+    IntegratedProviderRead => ("provider.read", "View providers", "View providers and their credentials.", EntityType::IntegratedProvider, EntityType::Organization, None),
+    IntegratedProviderCreate => ("provider.create", "Create providers", "Create providers in the organization.", EntityType::IntegratedProvider, EntityType::Organization, None),
+    IntegratedProviderConfigurationUpdate => ("provider.configuration.update", "Edit provider settings", "Change a provider configuration.", EntityType::IntegratedProvider, EntityType::IntegratedProvider, None),
+    IntegratedProviderDelete => ("provider.delete", "Delete providers", "Delete organization providers.", EntityType::IntegratedProvider, EntityType::IntegratedProvider, None),
+    IntegratedProviderCredentialReplace => ("provider.credential.replace", "Replace provider credentials", "Replace credentials used by a provider.", EntityType::IntegratedProvider, EntityType::IntegratedProvider, None),
+    IntegratedModelRead => ("provider.model.read", "View provider models", "View models configured for providers.", EntityType::IntegratedModel, EntityType::Organization, None),
+    IntegratedModelCreate => ("provider.model.create", "Create provider models", "Add models to a provider.", EntityType::IntegratedModel, EntityType::IntegratedProvider, None),
+    IntegratedModelConfigurationUpdate => ("provider.model.configuration.update", "Edit provider model settings", "Change a provider model configuration.", EntityType::IntegratedModel, EntityType::IntegratedModel, None),
+    IntegratedModelPricingUpdate => ("provider.model.pricing.update", "Edit provider model prices", "Change provider model pricing.", EntityType::IntegratedModel, EntityType::IntegratedModel, None),
+    IntegratedModelDelete => ("provider.model.delete", "Delete provider models", "Remove models from a provider.", EntityType::IntegratedModel, EntityType::IntegratedModel, None),
+    FacingModelRead => ("model.read", "View models", "View organization model details.", EntityType::FacingModel, EntityType::Organization, None),
+    FacingModelCreate => ("model.create", "Create models", "Create models in the organization.", EntityType::FacingModel, EntityType::Organization, None),
+    FacingModelConfigurationUpdate => ("model.configuration.update", "Edit model settings", "Change a model configuration.", EntityType::FacingModel, EntityType::FacingModel, None),
+    FacingModelDelete => ("model.delete", "Delete models", "Delete organization models.", EntityType::FacingModel, EntityType::FacingModel, None),
+    FacingModelUse => ("model.use", "Use models", "Use an enabled model.", EntityType::FacingModel, EntityType::FacingModel, None),
+    FacingModelRouteAdd => ("model.route.add", "Add model routes", "Add provider models to a model route.", EntityType::FacingModel, EntityType::FacingModel, Some(Attribute::entity(AttributeName::IntegratedModel, EntityType::IntegratedModel))),
+    FacingModelRouteUpdate => ("model.route.update", "Edit model routes", "Change a model route.", EntityType::FacingModel, EntityType::FacingModel, Some(Attribute::entity(AttributeName::IntegratedModel, EntityType::IntegratedModel))),
+    FacingModelRouteRemove => ("model.route.remove", "Remove model routes", "Remove provider models from a model route.", EntityType::FacingModel, EntityType::FacingModel, Some(Attribute::entity(AttributeName::IntegratedModel, EntityType::IntegratedModel))),
+    FacingModelPricingUpdate => ("model.pricing.update", "Edit model prices", "Change model pricing.", EntityType::FacingModel, EntityType::FacingModel, None),
 }
 
 impl From<Action> for EntityUid {

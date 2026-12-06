@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4775729927983473549'
+  name: scx-ai-glm-5-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: scx-ai/scx-ai@1
+  model: GLM-5.2
+  price:
+    cache_read_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://scx.ai/pricing
+      note: Reference tariff from scx-ai/glm-5-2@1.
+      estimate: true
+    output_tokens:
+      amount: '1.98000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://scx.ai/pricing
+      note: Reference tariff from scx-ai/glm-5-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.61000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://scx.ai/pricing
+      note: Reference tariff from scx-ai/glm-5-2@1.
+      estimate: true

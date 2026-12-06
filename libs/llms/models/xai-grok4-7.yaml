@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2515335738950575906'
+  name: xai-grok4-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gmi/gmi@1
+  model: xai/grok4.7
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xai-grok4-7@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xai-grok4-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/xai-grok4-7@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+          note: Reference tariff from gmi/xai-grok4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+          note: Reference tariff from gmi/xai-grok4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+          note: Reference tariff from gmi/xai-grok4-7@1.
+          estimate: true

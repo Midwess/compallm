@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4967734444817053354'
+  name: fireworks-glm-5p2-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: glm-5p2-fast
+  price:
+    cache_read_tokens:
+      amount: '0.21000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/changelog.md
+      note: Reference tariff from fireworks/glm-5p2-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '6.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/changelog.md
+      note: Reference tariff from fireworks/glm-5p2-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/changelog.md
+      note: Reference tariff from fireworks/glm-5p2-fast@1.
+      estimate: true

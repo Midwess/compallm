@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5539255824434007557'
+  name: fal-ai-rundiffusion-fal-juggernaut-flux-base
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: rundiffusion-fal/juggernaut-flux/base
+  price:
+    processed_megapixels:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/rundiffusion-fal/juggernaut-flux/base
+      note: Reference tariff from fal-ai/rundiffusion-fal-juggernaut-flux-base@1.
+      estimate: true

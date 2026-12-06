@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18242932643961518725'
+  name: bedrock-us-gov-xai-grok-4-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us-gov.xai.grok-4.6
+  price:
+    cache_read_tokens:
+      amount: '0.66000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/us-gov-xai-grok-4-6@1.
+      estimate: true
+    output_tokens:
+      amount: '7.92000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/us-gov-xai-grok-4-6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.64000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/us-gov-xai-grok-4-6@1.
+      estimate: true

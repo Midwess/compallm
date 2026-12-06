@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5785210554999932725'
+  name: wan-video-wan-2-5-i2v-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wan-video/wan-2.5-i2v-fast
+  price:
+    output_duration_ms:
+      amount: '0.068'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/wan-video/wan-2.5-i2v-fast
+      note: Reference tariff from replicate/wan-video-wan-2-5-i2v-fast@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.102'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/wan-video/wan-2.5-i2v-fast
+          note: Reference tariff from replicate/wan-video-wan-2-5-i2v-fast@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.068'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/wan-video/wan-2.5-i2v-fast
+          note: Reference tariff from replicate/wan-video-wan-2-5-i2v-fast@1.
+          estimate: true

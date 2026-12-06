@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10683786510450117922'
+  name: azure-mistral-large-2402
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: mistral-large-2402
+  price:
+    output_tokens:
+      amount: '24.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/mistral-large-2402@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/mistral-large-2402@1.
+      estimate: true

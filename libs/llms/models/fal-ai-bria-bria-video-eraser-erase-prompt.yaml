@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12070904556586602890'
+  name: fal-ai-bria-bria-video-eraser-erase-prompt
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/bria_video_eraser/erase/prompt
+  price:
+    output_duration_ms:
+      amount: '0.14'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/bria/bria_video_eraser/erase/prompt
+      note: Reference tariff from fal-ai/bria-bria-video-eraser-erase-prompt@1.
+      estimate: true

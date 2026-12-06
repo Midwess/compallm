@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14916822244076069666'
+  namespace: base-models
+  name: qwen-qwen3-4b
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: Qwen/Qwen3-4B
+  price:
+    uncached_input_tokens:
+      amount: '0.40'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-4B
+      note: Featherless metered API reference rate for Qwen/Qwen3-4B. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+    output_tokens:
+      amount: '0.80'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-4B
+      note: Featherless metered API reference rate for Qwen/Qwen3-4B. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+    cache_read_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-4B
+      note: Featherless metered API reference rate for Qwen/Qwen3-4B. The reference uses the underlying checkpoint offered in the provider’s fast deployment.

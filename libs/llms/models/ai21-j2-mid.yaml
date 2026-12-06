@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2642822574699566258'
+  name: ai21-j2-mid
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ai21/ai21@1
+  model: ai21/j2-mid
+  price:
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ai21/j2-mid@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ai21/j2-mid@1.
+      estimate: true

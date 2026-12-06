@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18288135634340185036'
+  name: nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: nvidia/nvidia-nemotron-3.5-super-vl-120b-a12b
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    forced_tool_choice: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1.
+      estimate: true

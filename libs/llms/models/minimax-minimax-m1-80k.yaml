@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7799674207955581442'
+  name: minimax-minimax-m1-80k
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: minimax/minimax-m1-80k
+  price:
+    output_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/minimaxai-minimax-m1-80k@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/minimaxai-minimax-m1-80k@1.
+      estimate: true

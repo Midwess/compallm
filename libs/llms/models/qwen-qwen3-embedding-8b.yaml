@@ -1,0 +1,31 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8072238433480136354'
+  name: qwen-qwen3-embedding-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: qwen/qwen3-embedding-8b
+  capabilities:
+    embedding: {}
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/models/catalog/embedding/Qwen%2FQwen3-Embedding-8B
+      note: Reference tariff from nebius/qwen-qwen3-embedding-8b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://tokenfactory.nebius.com/models/catalog/embedding/Qwen%2FQwen3-Embedding-8B
+      note: Reference tariff from nebius/qwen-qwen3-embedding-8b@1.
+      estimate: true

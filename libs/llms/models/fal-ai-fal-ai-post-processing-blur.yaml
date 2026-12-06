@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11786124954341072102'
+  name: fal-ai-fal-ai-post-processing-blur
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/post-processing/blur
+  price:
+    output_images:
+      amount: '0.001'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/post-processing/blur
+      note: Reference tariff from fal-ai/fal-ai-post-processing-blur@1.
+      estimate: true

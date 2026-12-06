@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12004303065254841639'
+  namespace: base-models
+  name: nvidia-llama-nemotron-embed-vl-1b-v2
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: nvidia/llama-nemotron-embed-vl-1b-v2
+  price:
+    input_tokens:
+      amount: '0.010'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://deepinfra.com/nvidia/llama-nemotron-embed-vl-1b-v2
+      note: DeepInfra embeddings reference rate for nvidia/llama-nemotron-embed-vl-1b-v2.

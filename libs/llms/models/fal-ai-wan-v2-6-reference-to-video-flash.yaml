@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13643513434555656059'
+  name: fal-ai-wan-v2-6-reference-to-video-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: wan/v2.6/reference-to-video/flash
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/wan/v2.6/reference-to-video/flash
+      note: Reference tariff from fal-ai/wan-v2-6-reference-to-video-flash@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.15'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/wan/v2.6/reference-to-video/flash
+          note: Reference tariff from fal-ai/wan-v2-6-reference-to-video-flash@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/wan/v2.6/reference-to-video/flash
+          note: Reference tariff from fal-ai/wan-v2-6-reference-to-video-flash@1.
+          estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18163669755398299022'
+  name: qwen-qwen2-5-32b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: qwen/qwen2.5-32b-instruct
+  price:
+    output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/qwen-qwen2-5-32b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/qwen-qwen2-5-32b-instruct@1.
+      estimate: true

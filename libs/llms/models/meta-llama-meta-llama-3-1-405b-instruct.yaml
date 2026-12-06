@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12293749907859482695'
+  name: meta-llama-meta-llama-3-1-405b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: hyperbolic/hyperbolic@1
+  model: meta-llama/meta-llama-3.1-405b-instruct
+  price:
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/meta-llama-meta-llama-3-1-405b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/meta-llama-meta-llama-3-1-405b-instruct@1.
+      estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15931615748911663987'
+  name: kyma-llama-3-3-70b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: llama-3.3-70b
+  price:
+    output_tokens:
+      amount: '0.432000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/llama-3-3-70b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.135000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/llama-3-3-70b@1.
+      estimate: true

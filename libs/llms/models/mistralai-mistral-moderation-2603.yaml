@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9658446337518454464'
+  name: mistralai-mistral-moderation-2603
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/mistral-moderation-2603
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-moderation-26-03
+      note: Reference tariff from mistral/mistral-moderation-2603@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-moderation-26-03
+      note: Reference tariff from mistral/mistral-moderation-2603@1.
+      estimate: true

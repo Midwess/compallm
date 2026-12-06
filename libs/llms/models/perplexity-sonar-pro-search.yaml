@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16834990499130716989'
+  name: perplexity-sonar-pro-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: perplexity/sonar-pro-search
+  price:
+    output_tokens:
+      amount: '15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/perplexity-sonar-pro-search@1.
+    uncached_input_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/perplexity-sonar-pro-search@1.

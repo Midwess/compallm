@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4367970851938636490'
+  name: qwen-qwen3-vl-8b-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: modelscope/modelscope@1
+  model: qwen/qwen3-vl-8b-thinking
+  price:
+    output_tokens:
+      amount: '0.717'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio US (Virginia) thinking offer for qwen3-vl-8b-thinking.
+    uncached_input_tokens:
+      amount: '0.072'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio US (Virginia) thinking offer for qwen3-vl-8b-thinking.

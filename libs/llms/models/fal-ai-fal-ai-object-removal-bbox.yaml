@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18394254963006105031'
+  name: fal-ai-fal-ai-object-removal-bbox
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/object-removal/bbox
+  price:
+    output_images:
+      amount: '0.024'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/object-removal/bbox
+      note: Reference tariff from fal-ai/fal-ai-object-removal-bbox@1.
+      estimate: true

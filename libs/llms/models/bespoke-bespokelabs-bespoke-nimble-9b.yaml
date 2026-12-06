@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9292904915967168918'
+  name: bespoke-bespokelabs-bespoke-nimble-9b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bespoke/bespoke@1
+  model: bespokelabs/Bespoke-Nimble-9B
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://github.com/bespokelabsai/nimble
+      note: Reference tariff from bespoke/bespokelabs-bespoke-nimble-9b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://github.com/bespokelabsai/nimble
+      note: Reference tariff from bespoke/bespokelabs-bespoke-nimble-9b@1.
+      estimate: true

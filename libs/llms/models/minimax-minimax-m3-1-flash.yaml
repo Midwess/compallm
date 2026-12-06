@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '585353278095095613'
+  name: minimax-minimax-m3-1-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: minimax/minimax@1
+  model: minimax/minimax-m3.1-flash
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/pricing-paygo
+      note: Reference tariff from minimax/minimax-m3-1-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/pricing-paygo
+      note: Reference tariff from minimax/minimax-m3-1-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.minimax.io/docs/guides/pricing-paygo
+      note: Reference tariff from minimax/minimax-m3-1-flash@1.
+      estimate: true

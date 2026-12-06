@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12143041718244276667'
+  name: openrouter-particle-ai-particle-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: particle-ai/particle-1
+  price:
+    cache_read_tokens:
+      amount: '0.03'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/particle-ai-particle-1@1.
+    output_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/particle-ai-particle-1@1.
+    uncached_input_tokens:
+      amount: '0.07'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/particle-ai-particle-1@1.

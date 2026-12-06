@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17471534102071465054'
+  name: clf-ai-gateway-glm-5-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: glm-5.2
+  price:
+    cache_read_tokens:
+      amount: '0.104000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/glm-5-2@1.
+      estimate: true
+    output_tokens:
+      amount: '1.76000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/glm-5-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.56000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/glm-5-2@1.
+      estimate: true

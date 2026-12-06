@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17285564738087532608'
+  name: vertex-ai-lyria-002
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: lyria-002
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#lyria
+      note: Reference tariff from vertex-ai/lyria-002@1.
+      estimate: true

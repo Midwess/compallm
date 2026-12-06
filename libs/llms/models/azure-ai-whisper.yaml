@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10218758345092078299'
+  name: azure-ai-whisper
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: whisper
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure-ai/whisper@1.
+      estimate: true

@@ -3,69 +3,122 @@ use crate::{
     graphql::{base_type::Payload, error::Error},
     http::authorization::AuthorizationContext,
 };
-use compallm_core::{
-    model::{CatalogCustomization, ModelCatalog as Domain},
-    provider::*,
-};
+use compallm_core::{catalog::ModelCatalog as Domain, catalog::configuration::*};
 use compallm_postgres::catalog::repository::{CatalogRepository, CatalogScope};
 use juniper::ID;
 use validify::Validify;
 
-impl TryFrom<ModelCatalogCustomizeInput> for CatalogCustomization {
-    type Error = Error;
-    fn try_from(v: ModelCatalogCustomizeInput) -> Result<Self, Error> {
-        let price=|v:Option<ModelCatalogPriceInput>|->Result<Option<Option<rust_decimal::Decimal>>,Error>{
-   v.map(|v|if v.enabled {v.value.ok_or_else(||Error::message("Enter a custom price.")).and_then(|v|v.parse().map(Some).map_err(|_|Error::message("Enter a valid custom price.")))}else{Ok(None)}).transpose()
-  };
-        Ok(Self {
-            name: v.name,
-            protocol: v.protocol.map(Into::into),
-            path: v.path,
-            limits: v.limits.map(|v| {
-                (
-                    v.context.map(|v| v.get()),
-                    v.input.map(|v| v.get()),
-                    v.output.map(|v| v.get()),
-                )
-            }),
-            input_price: price(v.input_price)?,
-            output_price: price(v.output_price)?,
-            cached_price: price(v.cached_price)?,
-            capabilities: v
-                .capabilities
-                .map(|v| v.into_iter().map(Into::into).collect()),
-            effort_mapping: v.effort_mapping.map(|v| {
-                [
-                    (EffortLevel::Low, v.low),
-                    (EffortLevel::Medium, v.medium),
-                    (EffortLevel::High, v.high),
-                    (EffortLevel::Xhigh, v.xhigh),
-                    (EffortLevel::Max, v.max),
-                ]
-                .into_iter()
-                .filter_map(|(k, v)| v.map(|v| (k, v)))
-                .collect()
-            }),
-            headers: v
-                .headers
-                .map(|v| v.into_iter().map(|v| (v.key, v.value)).collect()),
-            body_defaults: v
-                .body_defaults
-                .map(|v| {
-                    v.into_iter()
-                        .map(|v| {
-                            Ok((
-                                v.key,
-                                serde_json::from_str(&v.value)
-                                    .map_err(|_| Error::message("Enter a valid JSON value."))?,
-                            ))
-                        })
-                        .collect::<Result<_, Error>>()
-                })
-                .transpose()?,
-        })
+impl ModelCatalogPriceInput {
+    fn amount(self) -> Result<Option<rust_decimal::Decimal>, Error> {
+        if !self.enabled {
+            return Ok(None);
+        }
+        let value = self
+            .value
+            .ok_or_else(|| Error::message("Enter a custom price."))?;
+        value
+            .parse()
+            .map(Some)
+            .map_err(|_| Error::message("Enter a valid custom price."))
     }
 }
+
+impl ModelCatalogCustomizeInput {
+    fn apply_to(self, model: &mut Domain, default: Option<&Domain>) -> Result<Vec<String>, Error> {
+        let input_price = self
+            .input_price
+            .map(ModelCatalogPriceInput::amount)
+            .transpose()?;
+        let output_price = self
+            .output_price
+            .map(ModelCatalogPriceInput::amount)
+            .transpose()?;
+        let cached_price = self
+            .cached_price
+            .map(ModelCatalogPriceInput::amount)
+            .transpose()?;
+        let body_defaults = self
+            .body_defaults
+            .map(|entries| {
+                entries
+                    .into_iter()
+                    .map(|entry| {
+                        let value = serde_json::from_str(&entry.value)
+                            .map_err(|_| Error::message("Enter a valid JSON value."))?;
+                        Ok((entry.key, value))
+                    })
+                    .collect::<Result<BodyDefaults, Error>>()
+            })
+            .transpose()?;
+
+        let mut changed = Vec::new();
+        if let Some(name) = self.name {
+            model.name = name;
+            changed.push("name".into());
+        }
+        if self.protocol.is_some() {
+            changed.push("protocol".into());
+        }
+        if let Some(path) = self.path {
+            model.set_endpoint_path(self.protocol.map(Into::into), path)?;
+            changed.push("path".into());
+        }
+        if let Some(limits) = self.limits {
+            model.set_token_limits(
+                limits.context.map(|value| value.get()),
+                limits.input.map(|value| value.get()),
+                limits.output.map(|value| value.get()),
+                default,
+            );
+            changed.push("limits".into());
+        }
+        if let Some(price) = input_price {
+            model.set_input_price(price, default);
+            changed.push("input_price".into());
+        }
+        if let Some(price) = output_price {
+            model.set_output_price(price, default);
+            changed.push("output_price".into());
+        }
+        if let Some(price) = cached_price {
+            model.set_cached_price(price, default)?;
+            changed.push("cached_price".into());
+        }
+        if let Some(capabilities) = self.capabilities {
+            let capabilities = capabilities.into_iter().map(Into::into).collect::<Vec<_>>();
+            model.set_capabilities(&capabilities)?;
+            changed.push("capabilities".into());
+        }
+        if let Some(effort) = self.effort_mapping {
+            let mapping = [
+                (EffortLevel::Low, effort.low),
+                (EffortLevel::Medium, effort.medium),
+                (EffortLevel::High, effort.high),
+                (EffortLevel::Xhigh, effort.xhigh),
+                (EffortLevel::Max, effort.max),
+            ]
+            .into_iter()
+            .filter_map(|(key, value)| value.map(|value| (key, value)))
+            .collect();
+            model.set_effort_mapping(mapping)?;
+            changed.push("effort_mapping".into());
+        }
+        if let Some(headers) = self.headers {
+            model.headers = headers
+                .into_iter()
+                .map(|entry| (entry.key, entry.value))
+                .collect();
+            changed.push("headers".into());
+        }
+        if let Some(body_defaults) = body_defaults {
+            model.body_defaults = body_defaults;
+            changed.push("body_defaults".into());
+        }
+        model.validate_configuration()?;
+        Ok(changed)
+    }
+}
+
 pub async fn customize(
     provider: ID,
     id: ID,
@@ -74,24 +127,6 @@ pub async fn customize(
     repository: &CatalogRepository,
 ) -> Result<Payload<ModelCatalog>, Error> {
     input.validify()?;
-    let changed = serde_json::to_value(&input)
-        .map_err(|_| Error::invalid_input())?
-        .as_object()
-        .ok_or_else(Error::invalid_input)?
-        .iter()
-        .filter(|(_, v)| !v.is_null())
-        .map(|(key, _)| {
-            match key.as_str() {
-                "inputPrice" => "input_price",
-                "outputPrice" => "output_price",
-                "cachedPrice" => "cached_price",
-                "effortMapping" => "effort_mapping",
-                "bodyDefaults" => "body_defaults",
-                _ => key.as_str(),
-            }
-            .to_owned()
-        })
-        .collect::<Vec<_>>();
     let permission = authority.member_permission().await?;
     let scope = CatalogScope {
         organization_id: permission.organization_id(),
@@ -106,16 +141,12 @@ pub async fn customize(
         .await
         .map_err(|_| Error::internal())?;
     let base = global.as_ref().map(|v| v.row_id);
-    let default = global
-        .clone()
-        .map(Domain::try_from)
-        .transpose()
-        .map_err(|_| Error::internal())?;
+    let default = global.clone().map(Domain::from);
     let row = personal
         .or(global)
         .ok_or_else(|| Error::message("This catalog model is unavailable."))?;
-    let mut model = Domain::try_from(row).map_err(|_| Error::internal())?;
-    CatalogCustomization::try_from(input)?.apply(&mut model, default.as_ref())?;
+    let mut model = Domain::from(row);
+    let changed = input.apply_to(&mut model, default.as_ref())?;
     let result = repository
         .save_personal(model, scope, base, &changed)
         .await
@@ -130,24 +161,6 @@ pub async fn create(
 ) -> Result<Payload<ModelCatalog>, Error> {
     input.validify()?;
     let input = input.configuration;
-    let changed = serde_json::to_value(&input)
-        .map_err(|_| Error::invalid_input())?
-        .as_object()
-        .ok_or_else(Error::invalid_input)?
-        .iter()
-        .filter(|(_, v)| !v.is_null())
-        .map(|(key, _)| {
-            match key.as_str() {
-                "inputPrice" => "input_price",
-                "outputPrice" => "output_price",
-                "cachedPrice" => "cached_price",
-                "effortMapping" => "effort_mapping",
-                "bodyDefaults" => "body_defaults",
-                _ => key.as_str(),
-            }
-            .to_owned()
-        })
-        .collect::<Vec<_>>();
     let permission = authority.member_permission().await?;
     let scope = CatalogScope {
         organization_id: permission.organization_id(),
@@ -169,35 +182,14 @@ pub async fn create(
             .into_iter()
             .find(|v| matches!(v, Authentication::ApiKey(_)));
     }
-    let mut model = Domain {
-        id: format!("custom:{}", uuid::Uuid::new_v4()),
-        custom_fields: Default::default(),
-        research_id: None,
-        provider_catalog_id: provider.to_string(),
-        name: String::new(),
-        display_name: None,
-        description: None,
-        service_kind: Some(ServiceKind::Llm),
-        connections: [(protocol, connection)].into(),
-        headers: Default::default(),
-        body_defaults: Default::default(),
-        text: TextCapabilities {
-            input: CapabilitySupport::supported(TextInput::default(), None),
-            output: CapabilitySupport::supported(TextGeneration::default(), None),
-        },
-        vision: Default::default(),
-        pdf: Default::default(),
-        audio: Default::default(),
-        video: Default::default(),
-        image_generation: Default::default(),
-        tools: Default::default(),
-        structured_output: Default::default(),
-        search: Default::default(),
-        limits: Default::default(),
-        billing: None,
-        route_selection: None,
+    let mut model = Domain::custom(String::new(), ServiceKind::Llm, protocol, connection);
+    model.id = format!("custom:{}", uuid::Uuid::new_v4());
+    model.provider_catalog_id = provider.to_string();
+    model.text = TextCapabilities {
+        input: CapabilitySupport::supported(TextInput::default(), None),
+        output: CapabilitySupport::supported(TextGeneration::default(), None),
     };
-    CatalogCustomization::try_from(input)?.apply(&mut model, None)?;
+    let changed = input.apply_to(&mut model, None)?;
     if model.name.is_empty()
         || model
             .connections
@@ -248,7 +240,7 @@ pub async fn reset(
         .delete_personal(&provider, &id, scope, false)
         .await
         .map_err(|_| Error::internal())?;
-    Ok(ModelCatalog(Domain::try_from(global).map_err(|_| Error::internal())?).into())
+    Ok(ModelCatalog(Domain::from(global)).into())
 }
 pub async fn delete(
     provider: ID,

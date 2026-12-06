@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8184828818911304880'
+  name: bytedance-dreamactor-m2-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: bytedance/dreamactor-m2.0
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/bytedance/dreamactor-m2.0
+      note: Reference tariff from replicate/bytedance-dreamactor-m2-0@1.
+      estimate: true

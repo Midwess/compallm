@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13047333613190448708'
+  name: thinkingmachines-inkling-small
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: thinkingmachines/inkling-small
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/thinkingmachines-inkling-small@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/thinkingmachines-inkling-small@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/thinkingmachines-inkling-small@1.
+      estimate: true

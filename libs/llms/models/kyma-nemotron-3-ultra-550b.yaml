@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17802364044833808533'
+  name: kyma-nemotron-3-ultra-550b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: nemotron-3-ultra-550b
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/nemotron-3-ultra-550b@1.
+      estimate: true
+    output_tokens:
+      amount: '3.375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/nemotron-3-ultra-550b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.675000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/nemotron-3-ultra-550b@1.
+      estimate: true

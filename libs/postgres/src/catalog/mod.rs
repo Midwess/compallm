@@ -1,11 +1,6 @@
-pub mod model_info;
-pub mod semantics;
-
+pub mod assembly;
 pub mod repository;
 
-pub(crate) mod prices;
-pub(crate) mod records;
-
-pub mod assembly;
-mod fallback;
-mod write;
+pub(crate) mod entities;
+pub(crate) mod seed;
+pub(crate) mod write;

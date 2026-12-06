@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15183719354426095604'
+  name: fal-ai-bria-video-background-removal-green-screen-despill
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/video/background-removal/green-screen-despill
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/bria/video/background-removal/green-screen-despill
+      note: Reference tariff from fal-ai/bria-video-background-removal-green-screen-despill@1.
+      estimate: true

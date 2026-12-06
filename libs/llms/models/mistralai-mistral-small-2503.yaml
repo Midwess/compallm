@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6233456318757432064'
+  name: mistralai-mistral-small-2503
+  namespace: base-models
+  revision: '1'
+set:
+  provider: watsonx/watsonx@1
+  model: mistralai/mistral-small-2503
+  price:
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from watsonx/mistralai-mistral-small-2503@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from watsonx/mistralai-mistral-small-2503@1.
+      estimate: true

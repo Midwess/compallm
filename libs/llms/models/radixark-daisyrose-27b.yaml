@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16525673655390553606'
+  name: radixark-daisyrose-27b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: radixark/daisyrose-27b
+  price:
+    cache_read_tokens:
+      amount: '0.0375'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/radixark-daisyrose-27b@1.
+    output_tokens:
+      amount: '1.875'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/radixark-daisyrose-27b@1.
+    uncached_input_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/radixark-daisyrose-27b@1.

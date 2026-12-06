@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4723345049660475875'
+  name: google-gemma-4-26b-a4b-it-maas
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: google/gemma-4-26b-a4b-it-maas
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/maas/google/gemma-4-26b-a4b-it
+      note: Reference tariff from vertex-ai/google-gemma-4-26b-a4b-it-maas@1.
+      estimate: true
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/maas/google/gemma-4-26b-a4b-it
+      note: Reference tariff from vertex-ai/google-gemma-4-26b-a4b-it-maas@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/maas/google/gemma-4-26b-a4b-it
+      note: Reference tariff from vertex-ai/google-gemma-4-26b-a4b-it-maas@1.
+      estimate: true

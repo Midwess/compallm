@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13400013942403388390'
+  name: snowflake-snowflake-arctic-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: snowflake/snowflake-arctic-instruct
+  price:
+    output_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/snowflake/snowflake-arctic-instruct
+      note: Reference tariff from replicate/snowflake-snowflake-arctic-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '20.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/snowflake/snowflake-arctic-instruct
+      note: Reference tariff from replicate/snowflake-snowflake-arctic-instruct@1.
+      estimate: true

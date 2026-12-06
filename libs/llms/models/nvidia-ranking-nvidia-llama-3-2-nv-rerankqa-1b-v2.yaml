@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17479992572828763798'
+  name: nvidia-ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: ranking/nvidia/llama-3.2-nv-rerankqa-1b-v2
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from nvidia/ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from nvidia/ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2@1.
+      estimate: true
+    rerank_queries:
+      amount: '0.0'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from nvidia/ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2@1.
+      estimate: true

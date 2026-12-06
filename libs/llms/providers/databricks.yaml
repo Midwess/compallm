@@ -1,0 +1,6203 @@
+# Databricks (`databricks`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: databricks
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '12666801813360500211'
+  name: databricks
+  namespace: databricks
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    ai-decide: databricks/ai-decide@1
+    databricks-bge-large-en: databricks/databricks-bge-large-en@1
+    databricks-claude-fable-5: databricks/databricks-claude-fable-5@1
+    databricks-claude-fable-5-1: databricks/databricks-claude-fable-5-1@1
+    databricks-claude-fable-5-2: databricks/databricks-claude-fable-5-2@1
+    databricks-claude-haiku-4-5: databricks/databricks-claude-haiku-4-5@1
+    databricks-claude-haiku-5-5: databricks/databricks-claude-haiku-5-5@1
+    databricks-claude-opus-4: databricks/databricks-claude-opus-4@1
+    databricks-claude-opus-4-1: databricks/databricks-claude-opus-4-1@1
+    databricks-claude-opus-4-5: databricks/databricks-claude-opus-4-5@1
+    databricks-claude-opus-4-6: databricks/databricks-claude-opus-4-6@1
+    databricks-claude-opus-4-7: databricks/databricks-claude-opus-4-7@1
+    databricks-claude-opus-4-8: databricks/databricks-claude-opus-4-8@1
+    databricks-claude-opus-5: databricks/databricks-claude-opus-5@1
+    databricks-claude-opus-5-5: databricks/databricks-claude-opus-5-5@1
+    databricks-claude-sonnet-4-1: databricks/databricks-claude-sonnet-4-1@1
+    databricks-claude-sonnet-4-5: databricks/databricks-claude-sonnet-4-5@1
+    databricks-claude-sonnet-4-6: databricks/databricks-claude-sonnet-4-6@1
+    databricks-claude-sonnet-5: databricks/databricks-claude-sonnet-5@1
+    databricks-claude-sonnet-5-5: databricks/databricks-claude-sonnet-5-5@1
+    databricks-deepseek-v4-1-flash-1017: databricks/databricks-deepseek-v4-1-flash-1017@1
+    databricks-gemini-2-5-flash-lite: databricks/databricks-gemini-2-5-flash-lite@1
+    databricks-gemini-3-1-flash-image: databricks/databricks-gemini-3-1-flash-image@1
+    databricks-gemini-3-1-flash-lite: databricks/databricks-gemini-3-1-flash-lite@1
+    databricks-gemini-3-1-flash-lite-image: databricks/databricks-gemini-3-1-flash-lite-image@1
+    databricks-gemini-3-1-pro: databricks/databricks-gemini-3-1-pro@1
+    databricks-gemini-3-5-flash: databricks/databricks-gemini-3-5-flash@1
+    databricks-gemini-3-5-flash-lite: databricks/databricks-gemini-3-5-flash-lite@1
+    databricks-gemini-3-7-flash: databricks/databricks-gemini-3-7-flash@1
+    databricks-gemini-3-8-flash: databricks/databricks-gemini-3-8-flash@1
+    databricks-gemini-3-flash: databricks/databricks-gemini-3-flash@1
+    databricks-gemini-3-pro: databricks/databricks-gemini-3-pro@1
+    databricks-gemini-3-pro-image: databricks/databricks-gemini-3-pro-image@1
+    databricks-gemini-4-argon: databricks/databricks-gemini-4-argon@1
+    databricks-gemini-4-carbon: databricks/databricks-gemini-4-carbon@1
+    databricks-gemini-nano-banana-2-1: databricks/databricks-gemini-nano-banana-2-1@1
+    databricks-gemma-3-12b: databricks/databricks-gemma-3-12b@1
+    databricks-glm-5-2: databricks/databricks-glm-5-2@1
+    databricks-glm-5-3: databricks/databricks-glm-5-3@1
+    databricks-glm-5-3-flash: databricks/databricks-glm-5-3-flash@1
+    databricks-gpt-5: databricks/databricks-gpt-5@1
+    databricks-gpt-5-1: databricks/databricks-gpt-5-1@1
+    databricks-gpt-5-2: databricks/databricks-gpt-5-2@1
+    databricks-gpt-5-3-codex: databricks/databricks-gpt-5-3-codex@1
+    databricks-gpt-5-4: databricks/databricks-gpt-5-4@1
+    databricks-gpt-5-4-mini: databricks/databricks-gpt-5-4-mini@1
+    databricks-gpt-5-4-nano: databricks/databricks-gpt-5-4-nano@1
+    databricks-gpt-5-4-pro: databricks/databricks-gpt-5-4-pro@1
+    databricks-gpt-5-5: databricks/databricks-gpt-5-5@1
+    databricks-gpt-5-5-pro: databricks/databricks-gpt-5-5-pro@1
+    databricks-gpt-5-6-luna: databricks/databricks-gpt-5-6-luna@1
+    databricks-gpt-5-6-sol: databricks/databricks-gpt-5-6-sol@1
+    databricks-gpt-5-6-terra: databricks/databricks-gpt-5-6-terra@1
+    databricks-gpt-5-mini: databricks/databricks-gpt-5-mini@1
+    databricks-gpt-5-nano: databricks/databricks-gpt-5-nano@1
+    databricks-gpt-6-1-sol: databricks/databricks-gpt-6-1-sol@1
+    databricks-gpt-6-1-terra: databricks/databricks-gpt-6-1-terra@1
+    databricks-gpt-6-astra: databricks/databricks-gpt-6-astra@1
+    databricks-gpt-6-luna: databricks/databricks-gpt-6-luna@1
+    databricks-gpt-6-sol: databricks/databricks-gpt-6-sol@1
+    databricks-gpt-image-1: databricks/databricks-gpt-image-1@1
+    databricks-gpt-image-1-5: databricks/databricks-gpt-image-1-5@1
+    databricks-gpt-image-1-mini: databricks/databricks-gpt-image-1-mini@1
+    databricks-gpt-image-2: databricks/databricks-gpt-image-2@1
+    databricks-gpt-oss-120b: databricks/databricks-gpt-oss-120b@1
+    databricks-gpt-oss-20b: databricks/databricks-gpt-oss-20b@1
+    databricks-grok-4-6: databricks/databricks-grok-4-6@1
+    databricks-grok-4-7: databricks/databricks-grok-4-7@1
+    databricks-gte-large-en: databricks/databricks-gte-large-en@1
+    databricks-kimi-k3: databricks/databricks-kimi-k3@1
+    databricks-kimi-k3-1-pro: databricks/databricks-kimi-k3-1-pro@1
+    databricks-kimi-k3-1-pro-fast: databricks/databricks-kimi-k3-1-pro-fast@1
+    databricks-llama-4-maverick: databricks/databricks-llama-4-maverick@1
+    databricks-meta-llama-3-1-8b-instruct: databricks/databricks-meta-llama-3-1-8b-instruct@1
+    databricks-meta-llama-3-3-70b-instruct: databricks/databricks-meta-llama-3-3-70b-instruct@1
+    databricks-openjev-qwen35-4b: databricks/databricks-openjev-qwen35-4b@1
+    databricks-qwen3-embedding-0-6b: databricks/databricks-qwen3-embedding-0-6b@1
+    databricks-qwen3-next-80b-a3b-instruct: databricks/databricks-qwen3-next-80b-a3b-instruct@1
+    databricks-qwen35-122b-a10b: databricks/databricks-qwen35-122b-a10b@1
+    databricks-typesafeai-jev-1-14-0: databricks/databricks-typesafeai-jev-1-14-0@1
+    system-ai-claude-fable-5-2: databricks/system-ai-claude-fable-5-2@1
+    system-ai-gemini-4-carbon: databricks/system-ai-gemini-4-carbon@1
+    system-ai-gemini-4-hydrogen: databricks/system-ai-gemini-4-hydrogen@1
+    system-ai-gemini-4-neon: databricks/system-ai-gemini-4-neon@1
+    system-ai-gpt-6-2-astra: databricks/system-ai-gpt-6-2-astra@1
+    system-ai-gpt-6-2-sol: databricks/system-ai-gpt-6-2-sol@1
+    system-ai-kimi-k3: databricks/system-ai-kimi-k3@1
+---
+# Registry: databricks/ai_decide
+# Provider source: https://docs.databricks.com/api/ai-functions/v1/ai-decide
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3418060612088994339'
+  name: ai-decide
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-ai-decide@1
+set:
+  provider: databricks/databricks@1
+  model: ai_decide
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-ai-decide@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-bge-large-en
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '471809716553619239'
+  name: databricks-bge-large-en
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-bge-large-en@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-bge-large-en
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '1.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-bge-large-en@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-fable-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4495177174774209506'
+  name: databricks-claude-fable-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-fable-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '714.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '14.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '178.572'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-fable-5-1
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4827430830302098226'
+  name: databricks-claude-fable-5-1
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-1@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-fable-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '714.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-fable-5-2
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5662579228781308257'
+  name: databricks-claude-fable-5-2
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-claude-fable-5-2@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-fable-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '114.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '571.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-claude-fable-5-2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-haiku-4-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15258832906329014459'
+  name: databricks-claude-haiku-4-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-haiku-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 4096
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '14.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '1.429'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '17.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-haiku-5-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8521748393318103968'
+  name: databricks-claude-haiku-5-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-haiku-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsSystemMessages: true
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: false
+      defaultEffort: medium
+      enabledByDefault: true
+      supportsDisable: true
+      supportsEffort: false
+      supportsNativeEffort: true
+      supportsAnthropicThinkingPayload: true
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-4
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2902961111044912428'
+  name: databricks-claude-opus-4
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-claude-opus-4@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '214.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1071.4000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-claude-opus-4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-4-1
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5887409971843710176'
+  name: databricks-claude-opus-4-1
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-1@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-4-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '214.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1071.4000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '21.429'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '267.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-4-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2551948207959792320'
+  name: databricks-claude-opus-4-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+      supportsOutputConfig: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 4096
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.14000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '7.143'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '89.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-4-6
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6097362288573998879'
+  name: databricks-claude-opus-4-6
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+    reasoning:
+      supportsLegacyThinking: true
+      supportsAnthropicThinkingPayload: true
+      supportsMinimalEffort: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 4096
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.14000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '7.143'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '89.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-4-7
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6133383688826372414'
+  name: databricks-claude-opus-4-7
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-4-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsAnthropicThinkingPayload: true
+      supportsMinimalEffort: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 2048
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.14000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '7.143'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '89.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-4-8
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '610879448070275565'
+  name: databricks-claude-opus-4-8
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-4-8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsAnthropicThinkingPayload: true
+      supportsMinimalEffort: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.14000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '7.143'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '89.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2795655459971228695'
+  name: databricks-claude-opus-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      enabledByDefault: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.14000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '7.143'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '89.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-opus-5-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12732293027464383539'
+  name: databricks-claude-opus-5-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-opus-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      defaultEffort: medium
+      supportsAnthropicThinkingPayload: true
+      supportsOutputConfig: true
+      supportsNoneEffort: false
+      supportsMinimalEffort: false
+      supportsXhighEffort: true
+      supportsMaxEffort: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '57.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '285.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-sonnet-4
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Upstream deprecation: 2026-10-09
+# Upstream successor: databricks/databricks-claude-sonnet-5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7528728704667847134'
+  name: databricks-claude-sonnet-4
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-claude-sonnet-4@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '42.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '4.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '53.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-claude-sonnet-4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-sonnet-4-1
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12779763680991684404'
+  name: databricks-claude-sonnet-4-1
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-claude-sonnet-4-1@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-4-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '42.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-claude-sonnet-4-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-sonnet-4-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10687928019090689632'
+  name: databricks-claude-sonnet-4-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '42.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '4.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '53.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 64000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-sonnet-4-6
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '663672917151158218'
+  name: databricks-claude-sonnet-4-6
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+    reasoning:
+      supportsLegacyThinking: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '42.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '4.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '53.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-sonnet-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11985157478657261035'
+  name: databricks-claude-sonnet-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      enabledByDefault: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 1024
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '2.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '35.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-claude-sonnet-5-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8314521146077356825'
+  name: databricks-claude-sonnet-5-5
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-claude-sonnet-5-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsAnthropicThinkingPayload: true
+      supportsBetweenToolsThinking: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-deepseek-v4-1-flash
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Upstream deprecation: 2026-11-19
+# Upstream successor: databricks/databricks-deepseek-v4-1-flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '754447985925959118'
+  name: databricks-deepseek-v4-1-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-deepseek-v4-1-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-deepseek-v4-1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    uncached_input_tokens:
+      amount: '4.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '17.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-deepseek-v4-1-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-deepseek-v4-1-flash-1017
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5913475207819538335'
+  name: databricks-deepseek-v4-1-flash-1017
+  namespace: databricks
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-deepseek-v4-1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 384000
+  price:
+    uncached_input_tokens:
+      amount: '4.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '17.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-deepseek-v4-flash-0731
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Upstream deprecation: 2026-11-05
+# Upstream successor: databricks/databricks-deepseek-v4-1-flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11736165243929255685'
+  name: databricks-deepseek-v4-flash-0731
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-deepseek-v4-flash-0731@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-deepseek-v4-flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-deepseek-v4-flash-0731@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-deepseek-v4-pro-0813
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Upstream deprecation: 2026-10-30
+# Upstream successor: databricks/databricks-deepseek-v4-1-flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16451931603855134528'
+  name: databricks-deepseek-v4-pro-0813
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-deepseek-v4-pro-0813@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-deepseek-v4-pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    uncached_input_tokens:
+      amount: '18.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '56.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-deepseek-v4-pro-0813@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-2-5-flash
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Upstream deprecation: 2026-10-02
+# Upstream successor: databricks/databricks-gemini-3-5-flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14531758742536032471'
+  name: databricks-gemini-2-5-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-2-5-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-2-5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65535
+  price:
+    uncached_input_tokens:
+      amount: '4.285999999999999000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '35.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.536'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '5.357'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 65535}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-2-5-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-2-5-flash-lite
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10536963761733107671'
+  name: databricks-gemini-2-5-flash-lite
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-2-5-flash-lite@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-2-5-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    input_audio_tokens:
+      amount: '0.37499000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.786000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-2-5-flash-lite@1
+    fields:
+    - input_audio_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-2-5-pro
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Upstream deprecation: 2026-10-02
+# Upstream successor: databricks/databricks-gemini-3-1-pro
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6239133140446227240'
+  name: databricks-gemini-2-5-pro
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-2-5-pro@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-2-5-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning:
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '17.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '2.232'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '22.321'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 65536}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-2-5-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-1-flash-image
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17656819009818422814'
+  name: databricks-gemini-3-1-flash-image
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-3-1-flash-image@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-1-flash-image
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    image_generation: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.62503000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.62503000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.62503000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.74997000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '0.62503'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    output_image_tokens:
+      amount: '75.0001'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-3-1-flash-image@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - input_image_tokens
+    - output_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-1-flash-lite
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8143999604641862974'
+  name: databricks-gemini-3-1-flash-lite
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-1-flash-lite@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-1-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    input_audio_tokens:
+      amount: '0.62503000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.464000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '26.786000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.446'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '4.464'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  input-cost-per-audio-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        input_audio_tokens:
+          amount: '1.12497000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-flash-lite@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-1-flash-lite-image
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12142514339219821103'
+  name: databricks-gemini-3-1-flash-lite-image
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-3-1-flash-lite-image@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-1-flash-lite-image
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    image_generation: {}
+  limits:
+    input: 65536
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '4.464000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '26.786000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-3-1-flash-lite-image@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-1-pro
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12132977360817696405'
+  name: databricks-gemini-3-1-pro
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-1-pro-preview@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '35.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '3.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '35.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-pro-preview@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-5-flash
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17377742201533359657'
+  name: databricks-gemini-3-5-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-5-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '26.786000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '160.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '2.679'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+    cache_write_tokens:
+      amount: '26.786'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-5-flash-lite
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '852079472642058712'
+  name: databricks-gemini-3-5-flash-lite
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-5-flash-lite@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-5-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '5.357000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '44.643000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.536'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+    cache_write_tokens:
+      amount: '5.357'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash-lite@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-6-flash
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Upstream deprecation: 2026-11-19
+# Upstream successor: databricks/databricks-gemini-3-8-flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5216158613884271'
+  name: databricks-gemini-3-6-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-3-6-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '10.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '53.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '1.071'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+    cache_write_tokens:
+      amount: '10.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-3-6-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-7-flash
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5653119057077157183'
+  name: databricks-gemini-3-7-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.07497000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.74998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.74998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.74997000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.35002000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.13503000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.35002000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.75003000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-8-flash
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1423570998070101593'
+  name: databricks-gemini-3-8-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-8-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.07497000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.74998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.74998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.74997000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.35002000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.13503000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.35002000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.75003000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-flash
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9131850178801994906'
+  name: databricks-gemini-3-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-3-flash-preview@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    audio: {}
+    video: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    input_audio_tokens:
+      amount: '1.24999000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.929000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '53.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.893'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '8.929'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  input-cost-per-audio-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        input_audio_tokens:
+          amount: '2.25001000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-flash-preview@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-pro
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13521769554003954875'
+  name: databricks-gemini-3-pro
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-3-pro@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '35.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-3-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-3-pro-image
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6417740750643208750'
+  name: databricks-gemini-3-pro-image
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-3-pro-image@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-pro-image
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    image_generation: {}
+  limits:
+    input: 65536
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '2.49998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.49998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.49998000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.00002000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2.49998'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    output_image_tokens:
+      amount: '150.0002'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-3-pro-image@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - input_image_tokens
+    - output_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-4-argon
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11243700134210263890'
+  name: databricks-gemini-4-argon
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-4-argon@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-4-argon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-argon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-4-carbon
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14967423490279341711'
+  name: databricks-gemini-4-carbon
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-4-carbon@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-4-carbon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-4-carbon@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemini-nano-banana-2-1
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17116484358307396726'
+  name: databricks-gemini-nano-banana-2-1
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gemini-nano-banana-2-1@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-nano-banana-2-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    prompt_caching: {}
+    image_generation: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '26.786000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '133.929000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gemini-nano-banana-2-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gemma-3-12b
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15289699690780953206'
+  name: databricks-gemma-3-12b
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemma-3-12b-it@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemma-3-12b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    vision: {}
+  limits:
+    input: 128000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '2.1429999999999996000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/google-gemma-3-12b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-glm-5-2
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Upstream deprecation: 2027-02-04
+# Upstream successor: databricks/databricks-glm-5-3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5610875926195368307'
+  name: databricks-glm-5-2
+  namespace: databricks
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-glm-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '20.00000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '62.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '3.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-glm-5-3
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1107283137827584958'
+  name: databricks-glm-5-3
+  namespace: databricks
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-glm-5-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '20.00000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '62.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-glm-5-3-flash
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5114463305918886521'
+  name: databricks-glm-5-3-flash
+  namespace: databricks
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-glm-5-3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '2.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Upstream deprecation: 2026-12-11
+# Upstream successor: databricks/databricks-gpt-6-1-sol
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16613722456478797537'
+  name: databricks-gpt-5
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '17.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '1.786'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '17.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-1
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6457034225285775352'
+  name: databricks-gpt-5-1
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-1@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '17.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '1.786'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '17.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-2
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2171885290950184059'
+  name: databricks-gpt-5-2
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-2@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '25.000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '200.0000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '2.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-3-codex
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9975768232191942526'
+  name: databricks-gpt-5-3-codex
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-3-codex
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '25.000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '200.0000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-4
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15825889565617258501'
+  name: databricks-gpt-5-4
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-4@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '35.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '3.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '35.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-4-mini
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3504437604560667297'
+  name: databricks-gpt-5-4-mini
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-4-mini@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-4-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '10.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '64.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '1.071'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '10.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-4-nano
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '381868273313990123'
+  name: databricks-gpt-5-4-nano
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-4-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '2.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '17.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '2.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-4-pro
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11316946860153764044'
+  name: databricks-gpt-5-4-pro
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gpt-5-4-pro@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-4-pro
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsMinimalEffort: false
+      supportsLowEffort: false
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '428.57000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2571.4000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gpt-5-4-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '180317772021716443'
+  name: databricks-gpt-5-5
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '428.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-5-pro
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10682488801752594888'
+  name: databricks-gpt-5-5-pro
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-5-pro@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-5-pro
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsMinimalEffort: false
+      supportsLowEffort: false
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '428.57000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2571.4000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-6-luna
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6273713840874844432'
+  name: databricks-gpt-5-6-luna
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '2.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '17.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '3.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-6-sol
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10110383780786683334'
+  name: databricks-gpt-5-6-sol
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-6-sol
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '428.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '7.143'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '89.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-6-terra
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3782727270626579424'
+  name: databricks-gpt-5-6-terra
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-6-terra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '171.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '2.857'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '35.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-mini
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Upstream deprecation: 2026-12-11
+# Upstream successor: databricks/databricks-gpt-6-1-terra
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17030157077195309281'
+  name: databricks-gpt-5-mini
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-mini@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '3.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.357'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '3.571'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-5-nano
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Upstream deprecation: 2026-12-11
+# Upstream successor: databricks/databricks-gpt-6-luna
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8127867848433073645'
+  name: databricks-gpt-5-nano
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-5-nano@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-5-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    reasoning: {}
+    vision: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.714000000000001000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '0.071'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+    cache_write_tokens:
+      amount: '0.714'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-6-1-sol
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7034450643950045243'
+  name: databricks-gpt-6-1-sol
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-6-1-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-6-1-terra
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8871933251061211480'
+  name: databricks-gpt-6-1-terra
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-1-terra@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-6-1-terra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '14.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-6-astra
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1778784485473151909'
+  name: databricks-gpt-6-astra
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-6-astra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '714.29000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-6-luna
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12268338417253757934'
+  name: databricks-gpt-6-luna
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-6-luna
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-6-sol
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13498635995010098724'
+  name: databricks-gpt-6-sol
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-sol@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-6-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-image-1
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4699914694689985983'
+  name: databricks-gpt-image-1
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gpt-image-1@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-image-1
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gpt-image-1@1
+    fields:
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-image-1-5
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '933104047969752651'
+  name: databricks-gpt-image-1-5
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gpt-image-1-5@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-image-1-5
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+    pdf: {}
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.86000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gpt-image-1-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-image-1-mini
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5071589313928889814'
+  name: databricks-gpt-image-1-mini
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gpt-image-1-mini@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-image-1-mini
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gpt-image-1-mini@1
+    fields:
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-image-2
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15977177391721664254'
+  name: databricks-gpt-image-2
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gpt-image-2@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-image-2
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+    pdf: {}
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gpt-image-2@1
+    fields:
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-oss-120b
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16891249621458569390'
+  name: databricks-gpt-oss-120b
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '2.1429999999999996000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gpt-oss-20b
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9021398477147472416'
+  name: databricks-gpt-oss-20b
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.285999999999999000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-grok-4-6
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '905904767061380317'
+  name: databricks-grok-4-6
+  namespace: databricks
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-grok-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+  price:
+    uncached_input_tokens:
+      amount: '35.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '107.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-grok-4-7
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8876532442970510360'
+  name: databricks-grok-4-7
+  namespace: databricks
+  revision: '1'
+use: base-models/xai-grok-4-7@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-grok-4-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    uncached_input_tokens:
+      amount: '35.714000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '107.14000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-7@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-gte-large-en
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9653152910859096717'
+  name: databricks-gte-large-en
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-gte-large-en@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-gte-large-en
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '1.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-gte-large-en@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-inkling
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Upstream deprecation: 2026-10-30
+# Upstream successor: databricks/databricks-glm-5-3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17491834903829392726'
+  name: databricks-inkling
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-inkling@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-inkling
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+  price:
+    uncached_input_tokens:
+      amount: '14.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '57.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '2.429'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-inkling@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-kimi-k2-7
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Upstream deprecation: 2026-10-30
+# Upstream successor: databricks/databricks-kimi-k3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1159543181402357732'
+  name: databricks-kimi-k2-7
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-kimi-k2-7@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-kimi-k2-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '13.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '57.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-kimi-k2-7@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-kimi-k3
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13190026765052584576'
+  name: databricks-kimi-k3
+  namespace: databricks
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '42.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '214.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_read_tokens:
+      amount: '4.286'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-kimi-k3-1-pro
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '830808135163791892'
+  name: databricks-kimi-k3-1-pro
+  namespace: databricks
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-kimi-k3-1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-kimi-k3-1-pro-fast
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9389035792221123945'
+  name: databricks-kimi-k3-1-pro-fast
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-kimi-k3-1-pro-fast@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-kimi-k3-1-pro-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-kimi-k3-1-pro-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-llama-4-maverick
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15882501053352844674'
+  name: databricks-llama-4-maverick
+  namespace: databricks
+  revision: '1'
+use: base-models/meta-llama-llama-4-maverick-17b-instruct@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-llama-4-maverick
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '21.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-maverick-17b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-meta-llama-3-1-8b-instruct
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16556632832159875022'
+  name: databricks-meta-llama-3-1-8b-instruct
+  namespace: databricks
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-8b-instruct@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-meta-llama-3-1-8b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '2.1429999999999996000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.429000000000001000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-8b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-meta-llama-3-3-70b-instruct
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10392314850781107024'
+  name: databricks-meta-llama-3-3-70b-instruct
+  namespace: databricks
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-meta-llama-3-3-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '7.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '21.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-openjev-qwen35-4b
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5413933199064788056'
+  name: databricks-openjev-qwen35-4b
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-openjev-qwen35-4b@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-openjev-qwen35-4b
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  price:
+    input_tokens:
+      amount: '0.6000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-openjev-qwen35-4b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-qwen3-embedding-0-6b
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12158710183439076421'
+  name: databricks-qwen3-embedding-0-6b
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-qwen3-embedding-0-6b@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-qwen3-embedding-0-6b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-qwen3-embedding-0-6b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-qwen3-next-80b-a3b-instruct
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13928861569174601820'
+  name: databricks-qwen3-next-80b-a3b-instruct
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-qwen3-next-80b-a3b-instruct@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-qwen3-next-80b-a3b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  price:
+    uncached_input_tokens:
+      amount: '2.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '17.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  limits:
+    input: 262144
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-qwen3-next-80b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-qwen35-122b-a10b
+# Provider source: https://www.databricks.com/product/pricing/foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14997636104224300297'
+  name: databricks-qwen35-122b-a10b
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-qwen35-122b-a10b@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-qwen35-122b-a10b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 25000
+  price:
+    uncached_input_tokens:
+      amount: '3.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '31.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 25000}
+fallback:
+  price:
+  - use: base-models/databricks-databricks-qwen35-122b-a10b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/databricks-typesafeai-jev-1-14-0
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12916720831239042757'
+  name: databricks-typesafeai-jev-1-14-0
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-databricks-typesafeai-jev-1-14-0@1
+set:
+  provider: databricks/databricks@1
+  model: databricks-typesafeai-jev-1-14-0
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  price:
+    input_tokens:
+      amount: '0.6000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/databricks-databricks-typesafeai-jev-1-14-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.claude-fable-5-2
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9236949638640591166'
+  name: system-ai-claude-fable-5-2
+  namespace: databricks
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-2@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.claude-fable-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: false
+      supportsSampling: false
+      supportsMidConversationSystemMessages: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      supportsAnthropicThinkingPayload: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching:
+      minPrefixTokens: 512
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '114.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '571.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.deepseek-v4-flash-0731
+# Provider source: https://docs.databricks.com/aws/en/machine-learning/retired-models-policy
+# Upstream deprecation: 2026-11-05
+# Upstream successor: databricks/databricks-deepseek-v4-1-flash-1017
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '689872644413634394'
+  name: system-ai-deepseek-v4-flash-0731
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-system-ai-deepseek-v4-flash-0731@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.deepseek-v4-flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.0456'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v4-flash-0731.
+    output_tokens:
+      amount: '0.27'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v4-flash-0731.
+    cache_read_tokens:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-v4-flash-0731.
+fallback:
+  price:
+  - use: base-models/databricks-system-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.gemini-4-carbon
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13698571534406530376'
+  name: system-ai-gemini-4-carbon
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-4-carbon@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.gemini-4-carbon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '71.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '357.143000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-carbon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.gemini-4-hydrogen
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3557977146384493279'
+  name: system-ai-gemini-4-hydrogen
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-4-hydrogen@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.gemini-4-hydrogen
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '26.786000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '133.929000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-hydrogen@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.gemini-4-neon
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18382930624286668359'
+  name: system-ai-gemini-4-neon
+  namespace: databricks
+  revision: '1'
+use: base-models/google-gemini-4-neon@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.gemini-4-neon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '53.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '267.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-neon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.gpt-6-2-astra
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1646040735825899581'
+  name: system-ai-gpt-6-2-astra
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-2-astra@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.gpt-6-2-astra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '114.286000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '571.429000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.gpt-6-2-sol
+# Provider source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4629786068438872325'
+  name: system-ai-gpt-6-2-sol
+  namespace: databricks
+  revision: '1'
+use: base-models/openai-gpt-6-2-sol@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.gpt-6-2-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '28.571000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '142.857000000'
+      currency: databricks_dbu
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: databricks/system.ai.kimi-k3
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5479646697666073354'
+  name: system-ai-kimi-k3
+  namespace: databricks
+  revision: '1'
+use: base-models/databricks-system-ai-kimi-k3@1
+set:
+  provider: databricks/databricks@1
+  model: system.ai.kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    prompt_caching: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    vision: {}
+    forced_tool_choice: {}
+  price:
+    uncached_input_tokens:
+      amount: '2.99999000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+    output_tokens:
+      amount: '15.00002000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+  limits:
+    input: 1000000
+    output: 1048576
+fallback:
+  price:
+  - use: base-models/databricks-system-ai-kimi-k3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

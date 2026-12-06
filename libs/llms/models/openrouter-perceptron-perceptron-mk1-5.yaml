@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9397143956373640798'
+  name: openrouter-perceptron-perceptron-mk1-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: perceptron/perceptron-mk1.5
+  price:
+    output_tokens:
+      amount: '1.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/perceptron-perceptron-mk1-5@1.
+    uncached_input_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/perceptron-perceptron-mk1-5@1.

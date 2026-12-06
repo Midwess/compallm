@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10468606173012378189'
+  name: fal-ai-blackforestlabs-flux-3-keyframes-to-video-draft
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: blackforestlabs/flux-3/keyframes-to-video/draft
+  price:
+    output_duration_ms:
+      amount: '0.06'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/blackforestlabs/flux-3/keyframes-to-video/draft
+      note: Reference tariff from fal-ai/blackforestlabs-flux-3-keyframes-to-video-draft@1.
+      estimate: true
+rules:
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.06'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/blackforestlabs/flux-3/keyframes-to-video/draft
+          note: Reference tariff from fal-ai/blackforestlabs-flux-3-keyframes-to-video-draft@1.
+          estimate: true

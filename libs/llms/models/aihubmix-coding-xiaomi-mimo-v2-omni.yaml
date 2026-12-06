@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8726460207711025418'
+  name: aihubmix-coding-xiaomi-mimo-v2-omni
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-xiaomi-mimo-v2-omni
+  price:
+    cache_read_tokens:
+      amount: '0.016000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/coding-xiaomi-mimo-v2-omni@1.
+      estimate: true
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/coding-xiaomi-mimo-v2-omni@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/coding-xiaomi-mimo-v2-omni@1.
+      estimate: true

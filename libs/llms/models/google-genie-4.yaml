@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6984974507405140658'
+  name: google-genie-4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/genie-4
+  price:
+    input_image_tokens:
+      amount: '1.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/genie-4@1.
+      estimate: true
+    output_tokens:
+      amount: '9.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/genie-4@1.
+      estimate: true
+    output_video_tokens:
+      amount: '17.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/genie-4@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/genie-4@1.
+      estimate: true

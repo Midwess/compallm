@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9667717569674973322'
+  name: deepgram-streaming-detect-entities
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/detect_entities
+  price:
+    input_duration_ms:
+      amount: '0.00002833'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/streaming-detect-entities@1.
+      estimate: true

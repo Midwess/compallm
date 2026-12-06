@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9329793027212578731'
+  name: qwen-qwen3-tts
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen/qwen3-tts
+  price:
+    input_characters:
+      amount: '0.00002'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/qwen/qwen3-tts
+      note: Reference tariff from replicate/qwen-qwen3-tts@1.
+      estimate: true

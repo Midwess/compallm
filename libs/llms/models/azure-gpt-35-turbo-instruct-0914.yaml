@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2411998187202675368'
+  name: azure-gpt-35-turbo-instruct-0914
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-35-turbo-instruct-0914
+  price:
+    output_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-35-turbo-instruct-0914@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.65000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/azure-openai/
+      note: Reference tariff from azure/gpt-35-turbo-instruct-0914@1.
+      estimate: true

@@ -1,0 +1,103 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3105474287613588357'
+  name: anthropic-claude-sonnet-4-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anthropic/anthropic@1
+  model: anthropic/claude-sonnet-4-6
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '3.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+      estimate: true
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+          estimate: true
+  cache-creation-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.15000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '1.875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+          estimate: true
+        output_tokens:
+          amount: '7.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference tariff from anthropic/claude-sonnet-4-6@1.
+          estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15469545482791179169'
+  name: deepseek-ai-deepseek-v4-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aiand/aiand@1
+  model: deepseek-ai/deepseek-v4-pro
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/deepseek-ai-deepseek-v4-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/deepseek-ai-deepseek-v4-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.aiand.com/v1/models
+      note: Reference tariff from aiand/deepseek-ai-deepseek-v4-pro@1.
+      estimate: true

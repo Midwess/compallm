@@ -1,0 +1,4089 @@
+# Qianwen AI Platform (`qwen_ai_platform`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: qwen_ai_platform
+# Provider setup fields: api_base, api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17080096160985008329'
+  name: qwen-ai-platform
+  namespace: qwen-ai-platform
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-flash: qwen-ai-platform/deepseek-v4-flash@1
+    deepseek-v4-flash-0731: qwen-ai-platform/deepseek-v4-flash-0731@1
+    deepseek-v4-pro: qwen-ai-platform/deepseek-v4-pro@1
+    glm-5-1: qwen-ai-platform/glm-5-1@1
+    glm-5-2: qwen-ai-platform/glm-5-2@1
+    happyhorse-1-0-i2v: qwen-ai-platform/happyhorse-1-0-i2v@1
+    happyhorse-1-0-r2v: qwen-ai-platform/happyhorse-1-0-r2v@1
+    happyhorse-1-0-t2v: qwen-ai-platform/happyhorse-1-0-t2v@1
+    happyhorse-1-1-i2v: qwen-ai-platform/happyhorse-1-1-i2v@1
+    happyhorse-1-1-r2v: qwen-ai-platform/happyhorse-1-1-r2v@1
+    happyhorse-1-1-t2v: qwen-ai-platform/happyhorse-1-1-t2v@1
+    kimi-k2-7-code: qwen-ai-platform/kimi-k2-7-code@1
+    qwen-coder: qwen-ai-platform/qwen-coder@1
+    qwen-flash: qwen-ai-platform/qwen-flash@1
+    qwen-flash-2025-07-28: qwen-ai-platform/qwen-flash-2025-07-28@1
+    qwen-image-2-0: qwen-ai-platform/qwen-image-2-0@1
+    qwen-image-2-0-pro: qwen-ai-platform/qwen-image-2-0-pro@1
+    qwen-image-3-0: qwen-ai-platform/qwen-image-3-0@1
+    qwen-image-3-0-pro: qwen-ai-platform/qwen-image-3-0-pro@1
+    qwen-max: qwen-ai-platform/qwen-max@1
+    qwen-max-latest: qwen-ai-platform/qwen-max-latest@1
+    qwen-plus: qwen-ai-platform/qwen-plus@1
+    qwen-plus-2025-01-25: qwen-ai-platform/qwen-plus-2025-01-25@1
+    qwen-plus-2025-04-28: qwen-ai-platform/qwen-plus-2025-04-28@1
+    qwen-plus-2025-07-14: qwen-ai-platform/qwen-plus-2025-07-14@1
+    qwen-plus-2025-07-28: qwen-ai-platform/qwen-plus-2025-07-28@1
+    qwen-plus-2025-09-11: qwen-ai-platform/qwen-plus-2025-09-11@1
+    qwen-plus-latest: qwen-ai-platform/qwen-plus-latest@1
+    qwen-turbo: qwen-ai-platform/qwen-turbo@1
+    qwen-turbo-2024-11-01: qwen-ai-platform/qwen-turbo-2024-11-01@1
+    qwen-turbo-2025-04-28: qwen-ai-platform/qwen-turbo-2025-04-28@1
+    qwen-turbo-latest: qwen-ai-platform/qwen-turbo-latest@1
+    qwen3-235b-a22b: qwen-ai-platform/qwen3-235b-a22b@1
+    qwen3-30b-a3b: qwen-ai-platform/qwen3-30b-a3b@1
+    qwen3-32b: qwen-ai-platform/qwen3-32b@1
+    qwen3-5-plus: qwen-ai-platform/qwen3-5-plus@1
+    qwen3-7-max: qwen-ai-platform/qwen3-7-max@1
+    qwen3-7-plus: qwen-ai-platform/qwen3-7-plus@1
+    qwen3-8-flash: qwen-ai-platform/qwen3-8-flash@1
+    qwen3-8-max: qwen-ai-platform/qwen3-8-max@1
+    qwen3-8-omni-flash: qwen-ai-platform/qwen3-8-omni-flash@1
+    qwen3-coder-flash: qwen-ai-platform/qwen3-coder-flash@1
+    qwen3-coder-flash-2025-07-28: qwen-ai-platform/qwen3-coder-flash-2025-07-28@1
+    qwen3-coder-plus: qwen-ai-platform/qwen3-coder-plus@1
+    qwen3-coder-plus-2025-07-22: qwen-ai-platform/qwen3-coder-plus-2025-07-22@1
+    qwen3-max: qwen-ai-platform/qwen3-max@1
+    qwen3-max-2026-01-23: qwen-ai-platform/qwen3-max-2026-01-23@1
+    qwen3-max-preview: qwen-ai-platform/qwen3-max-preview@1
+    qwen3-next-80b-a3b-instruct: qwen-ai-platform/qwen3-next-80b-a3b-instruct@1
+    qwen3-next-80b-a3b-thinking: qwen-ai-platform/qwen3-next-80b-a3b-thinking@1
+    qwen3-vl-235b-a22b-instruct: qwen-ai-platform/qwen3-vl-235b-a22b-instruct@1
+    qwen3-vl-235b-a22b-thinking: qwen-ai-platform/qwen3-vl-235b-a22b-thinking@1
+    qwen3-vl-32b-instruct: qwen-ai-platform/qwen3-vl-32b-instruct@1
+    qwen3-vl-32b-thinking: qwen-ai-platform/qwen3-vl-32b-thinking@1
+    qwen3-vl-plus: qwen-ai-platform/qwen3-vl-plus@1
+    qwq-32b: qwen-ai-platform/qwq-32b@1
+    qwq-plus: qwen-ai-platform/qwq-plus@1
+    wan2-7-i2v: qwen-ai-platform/wan2-7-i2v@1
+    wan2-7-r2v: qwen-ai-platform/wan2-7-r2v@1
+    wan2-7-t2v: qwen-ai-platform/wan2-7-t2v@1
+    wan3-0-video: qwen-ai-platform/wan3-0-video@1
+    wan3-0-video-prime: qwen-ai-platform/wan3-0-video-prime@1
+---
+# Registry: qwen_ai_platform/deepseek-v4-flash
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7629870576847042913'
+  name: deepseek-v4-flash
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-deepseek-v4-flash@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+fallback:
+  price:
+  - use: base-models/qwen-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/deepseek-v4-flash-0731
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6648177944150728918'
+  name: deepseek-v4-flash-0731
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: deepseek-v4-flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/deepseek-v4-pro
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12525616292622570593'
+  name: deepseek-v4-pro
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 393216
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/glm-5.1
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9127787507054889088'
+  name: glm-5-1
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/zai-glm-5-1@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: glm-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 202745
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/glm-5.2
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1117456242826141679'
+  name: glm-5-2
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/happyhorse-1.0-i2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-0-i2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10547929004694648220'
+  name: happyhorse-1-0-i2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-happyhorse-1-0-i2v@1
+set:
+  capabilities:
+    vision: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: happyhorse-1.0-i2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.220034'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.220034'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-happyhorse-1-0-i2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/happyhorse-1.0-r2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-0-r2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12434417435885446077'
+  name: happyhorse-1-0-r2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-happyhorse-1-0-r2v@1
+set:
+  capabilities:
+    vision: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: happyhorse-1.0-r2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.220034'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.220034'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-happyhorse-1-0-r2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/happyhorse-1.0-t2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-0-t2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4377183922183786698'
+  name: happyhorse-1-0-t2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-happyhorse-1-0-t2v@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: happyhorse-1.0-t2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.220034'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.220034'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-happyhorse-1-0-t2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/happyhorse-1.1-i2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-i2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2942380999305273313'
+  name: happyhorse-1-1-i2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-happyhorse-1-1-i2v@1
+set:
+  capabilities:
+    vision: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: happyhorse-1.1-i2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.165026'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.165026'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0618845'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-happyhorse-1-1-i2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/happyhorse-1.1-r2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-r2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17910009417653971081'
+  name: happyhorse-1-1-r2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-happyhorse-1-1-r2v@1
+set:
+  capabilities:
+    vision: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: happyhorse-1.1-r2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.165026'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.165026'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0618845'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-happyhorse-1-1-r2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/happyhorse-1.1-t2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/happyhorse-1-1-t2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16425095252536597719'
+  name: happyhorse-1-1-t2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-happyhorse-1-1-t2v@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: happyhorse-1.1-t2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.165026'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.165026'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0618845'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.123769'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-happyhorse-1-1-t2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/kimi-k2.7-code
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15324524741490503868'
+  name: kimi-k2-7-code
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-kimi-k2-7-code@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: kimi-k2.7-code
+  operations:
+  - chat
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-coder
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4557194170512389639'
+  name: qwen-coder
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-coder@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-coder
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-coder@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-flash
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2839315979004140981'
+  name: qwen-flash
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-flash@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-flash
+  operations:
+  - chat
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-flash-2025-07-28
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '210173363285719855'
+  name: qwen-flash-2025-07-28
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-flash-2025-07-28@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-flash-2025-07-28
+  operations:
+  - chat
+  request:
+    parameters:
+      chat:
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 32768.0
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '2.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+fallback:
+  price:
+  - use: base-models/qwen-qwen-flash-2025-07-28@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-image-2.0
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13296554200767891231'
+  name: qwen-image-2-0
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-image-2-0@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-image-2.0
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://api.together.ai/v1/models
+      note: Reference estimate using together published rate in the catalog for Qwen/Qwen-Image-2.0.
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-2-0@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-image-2.0-pro
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14965575683352209044'
+  name: qwen-image-2-0-pro
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-image-2-0-pro@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-image-2.0-pro
+  operations:
+  - image_generation
+  price:
+    output_images:
+      amount: '0.075'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://api.together.ai/v1/models
+      note: Reference estimate using together published rate in the catalog for Qwen/Qwen-Image-2.0-Pro.
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-2-0-pro@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-image-3.0
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4608581734697508453'
+  name: qwen-image-3-0
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-image-3-0@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-image-3.0
+  operations:
+  - image_generation
+  price:
+    input_images:
+      amount: '0.003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0.
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0.
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-3-0@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-image-3.0-pro
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5646646914791417040'
+  name: qwen-image-3-0-pro
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-image-3-0-pro@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-image-3.0-pro
+  operations:
+  - image_generation
+  price:
+    input_images:
+      amount: '0.003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0-pro.
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0-pro.
+rules:
+  reference-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 100
+    set:
+      price:
+        output_images:
+          amount: '0.075'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+          estimate: true
+          source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+          note: Reference estimate using Alibaba Cloud Model Studio International for qwen-image-3.0-pro.
+fallback:
+  price:
+  - use: base-models/qwen-qwen-image-3-0-pro@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-max
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Static model listing: qwen-max
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2087171215616517024'
+  name: qwen-max
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-max@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 30720
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-max@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: qwen-max-latest
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1380597357601732646'
+  name: qwen-max-latest
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-max@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.32'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+      note: Alibaba Cloud Model Studio Singapore reference rate for qwen-max. Alibaba identifies qwen-max as equivalent to the 2025-01-25 release. The -latest snapshot ID is listed in the retirement notice.
+    output_tokens:
+      amount: '6.40'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+      note: Alibaba Cloud Model Studio Singapore reference rate for qwen-max. Alibaba identifies qwen-max as equivalent to the 2025-01-25 release. The -latest snapshot ID is listed in the retirement notice.
+    uncached_input_tokens:
+      amount: '1.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+      note: Alibaba Cloud Model Studio Singapore reference rate for qwen-max. Alibaba identifies qwen-max as equivalent to the 2025-01-25 release. The -latest snapshot ID is listed in the retirement notice.
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-max-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Static model listing: qwen-plus
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2965375860133748929'
+  name: qwen-plus
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-plus@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 129024
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus-2025-01-25
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12639246984661753648'
+  name: qwen-plus-2025-01-25
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-plus-2025-01-25@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus-2025-01-25
+  operations:
+  - chat
+  request:
+    parameters:
+      chat:
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 8192.0
+  price:
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+    uncached_input_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+fallback:
+  price:
+  - use: base-models/qwen-qwen-plus-2025-01-25@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus-2025-04-28
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6377451632404184921'
+  name: qwen-plus-2025-04-28
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-plus-2025-04-28@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus-2025-04-28
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    reasoning_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    non_reasoning_output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-plus-2025-04-28@1
+    fields:
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus-2025-07-14
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6175862192153583810'
+  name: qwen-plus-2025-07-14
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-plus-2025-07-14@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus-2025-07-14
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    reasoning_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    non_reasoning_output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-plus-2025-07-14@1
+    fields:
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus-2025-07-28
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2887045644116457115'
+  name: qwen-plus-2025-07-28
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-plus-2025-07-28@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus-2025-07-28
+  operations:
+  - chat
+  request:
+    parameters:
+      chat:
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 32768.0
+  price:
+    output_tokens: unknown
+    reasoning_tokens: unknown
+    uncached_input_tokens: unknown
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        reasoning_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '3.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        reasoning_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+fallback:
+  price:
+  - use: base-models/qwen-qwen-plus-2025-07-28@1
+    fields:
+    - output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus-2025-09-11
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13686343211511328584'
+  name: qwen-plus-2025-09-11
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-plus-2025-09-11@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus-2025-09-11
+  operations:
+  - chat
+  request:
+    parameters:
+      chat:
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 32768.0
+  price:
+    output_tokens: unknown
+    reasoning_tokens: unknown
+    uncached_input_tokens: unknown
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        reasoning_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '3.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        reasoning_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+fallback:
+  price:
+  - use: base-models/qwen-qwen-plus-2025-09-11@1
+    fields:
+    - output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-plus-latest
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Static model listing: qwen-plus-latest
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6955609608747120897'
+  name: qwen-plus-latest
+  namespace: qwen-ai-platform
+  revision: '1'
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-plus-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 997952
+    output: 32768
+  price:
+    reasoning_tokens: unknown
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        reasoning_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        reasoning_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: qwen_ai_platform/qwen-turbo
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Static model listing: qwen-turbo
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5283119939759937288'
+  name: qwen-turbo
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-turbo@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-turbo
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    reasoning_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    non_reasoning_output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-turbo@1
+    fields:
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-turbo-2024-11-01
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17421538938768189966'
+  name: qwen-turbo-2024-11-01
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-turbo-2024-11-01@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-turbo-2024-11-01
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/qwen-qwen-turbo-2024-11-01@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-turbo-2025-04-28
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9062632648632893340'
+  name: qwen-turbo-2025-04-28
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen-turbo-2025-04-28@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-turbo-2025-04-28
+  operations:
+  - chat
+  request:
+    parameters:
+      chat:
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 16384.0
+  price:
+    non_reasoning_output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+    reasoning_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+fallback:
+  price:
+  - use: base-models/qwen-qwen-turbo-2025-04-28@1
+    fields:
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen-turbo-latest
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Static model listing: qwen-turbo-latest
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16777967144025016469'
+  name: qwen-turbo-latest
+  namespace: qwen-ai-platform
+  revision: '1'
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-turbo-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    reasoning_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    non_reasoning_output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+---
+# Static model listing: qwen3-235b-a22b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13945432532072480077'
+  name: qwen3-235b-a22b
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-235b-a22b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.287'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+    output_tokens:
+      amount: '1.147'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+    cache_read_tokens:
+      amount: '0.0574'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev merge-gateway published offer for qwen/qwen3-235b-a22b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-30b-a3b
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Static model listing: qwen3-30b-a3b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5357368740343938142'
+  name: qwen3-30b-a3b
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-30b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 129024
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: qwen3-32b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7523976586045719092'
+  name: qwen3-32b
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-32b@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-32b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-32b.
+    output_tokens:
+      amount: '0.28'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-32b.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3.5-plus
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8760635315220012160'
+  name: qwen3-5-plus
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-5-plus@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3.5-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 991808
+    output: 65536
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3.7-max
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8059419396885283701'
+  name: qwen3-7-max
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-7-max@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3.7-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 991808
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  explicit-cache-read-input-token-cost:
+    when: request.cache_read_mode == "explicit"
+    priority: 4000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-max@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3.7-plus
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '489962222318929894'
+  name: qwen3-7-plus
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-7-plus@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3.7-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 991808
+    output: 65536
+  price:
+    cache_write_tokens: unknown
+    cache_read_tokens: unknown
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.08000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens: &id001
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_write_tokens: *id001
+  price-range-2:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.24000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens: &id002
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_write_tokens: *id002
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-7-plus@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3.8-flash
+# Provider source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16385199239407018390'
+  name: qwen3-8-flash
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3.8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    video: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 991808
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.016000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.47000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3.8-max
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8018485266661310373'
+  name: qwen3-8-max
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-8-max@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3.8-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 991808
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3.8-omni-flash
+# Provider source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13238145668382142960'
+  name: qwen3-8-omni-flash
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-8-omni-flash@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3.8-omni-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    video: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 991808
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.016000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.47000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-omni-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-coder-flash
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13147687268501262830'
+  name: qwen3-coder-flash
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-coder-flash@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-coder-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 997952
+    output: 65536
+  price:
+    cache_read_tokens: unknown
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.08000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.12000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-4:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-coder-flash-2025-07-28
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8197314549874512938'
+  name: qwen3-coder-flash-2025-07-28
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-coder-flash-2025-07-28@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-coder-flash-2025-07-28
+  operations:
+  - chat
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-4:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-flash-2025-07-28@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-coder-plus
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11377856291830961050'
+  name: qwen3-coder-plus
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-coder-plus@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-coder-plus
+  operations:
+  - chat
+  price:
+    cache_read_tokens: unknown
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.18000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '3.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-4:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-plus@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-coder-plus-2025-07-22
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3003459698474891828'
+  name: qwen3-coder-plus-2025-07-22
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-coder-plus-2025-07-22@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-coder-plus-2025-07-22
+  operations:
+  - chat
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000 && usage.input_tokens <= 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '3.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-4:
+    when: usage.input_tokens > 256000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-plus-2025-07-22@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-max
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12761418606093156767'
+  name: qwen3-max
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-max@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 258048
+    output: 65536
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '3.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-max-2026-01-23
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4402210430096264689'
+  name: qwen3-max-2026-01-23
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-max-2026-01-23@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-max-2026-01-23
+  operations:
+  - chat
+  request:
+    parameters:
+      chat:
+        max_tokens:
+          type: number
+          min: 1.0
+          max: 65536.0
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '2.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+        uncached_input_tokens:
+          amount: '3.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-max-2026-01-23@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-max-preview
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11208279029602724160'
+  name: qwen3-max-preview
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-max-preview@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-max-preview
+  operations:
+  - chat
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '3.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-max-preview@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-next-80b-a3b-instruct
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7420933586334331658'
+  name: qwen3-next-80b-a3b-instruct
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-next-80b-a3b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-next-80b-a3b-thinking
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12473473052907533459'
+  name: qwen3-next-80b-a3b-thinking
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-next-80b-a3b-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-vl-235b-a22b-instruct
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6889554100130836151'
+  name: qwen3-vl-235b-a22b-instruct
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-vl-235b-a22b-instruct@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-vl-235b-a22b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-235b-a22b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-vl-235b-a22b-thinking
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8609173321803803288'
+  name: qwen3-vl-235b-a22b-thinking
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-vl-235b-a22b-thinking@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-vl-235b-a22b-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-235b-a22b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-vl-32b-instruct
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5848627251305561664'
+  name: qwen3-vl-32b-instruct
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-vl-32b-instruct@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-vl-32b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.64000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-vl-32b-thinking
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17815627714584774399'
+  name: qwen3-vl-32b-thinking
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-vl-32b-thinking@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-vl-32b-thinking
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.87000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-32b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwen3-vl-plus
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7120887413852334275'
+  name: qwen3-vl-plus
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwen3-vl-plus@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen3-vl-plus
+  operations:
+  - chat
+  price:
+    output_tokens: unknown
+    uncached_input_tokens: unknown
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: qwq-32b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12288125089213789478'
+  name: qwq-32b
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwq-32b@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwq-32b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+    output_tokens:
+      amount: '0.45'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+fallback:
+  price:
+  - use: base-models/qwen-qwq-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/qwq-plus
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7773343249430064210'
+  name: qwq-plus
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-qwq-plus@1
+set:
+  capabilities:
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwq-plus
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/qwen-qwq-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: qwen_ai_platform/wan2.7-i2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/wan2-7-i2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18109196039630978349'
+  name: wan2-7-i2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-wan2-7-i2v@1
+set:
+  capabilities:
+    vision: {}
+    audio: {}
+    video: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: wan2.7-i2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.143353'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.143353'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.086012'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-wan2-7-i2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/wan2.7-r2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/wan2-7-r2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5651713508393278923'
+  name: wan2-7-r2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-wan2-7-r2v@1
+set:
+  capabilities:
+    vision: {}
+    audio: {}
+    video: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: wan2.7-r2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.143353'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.143353'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.086012'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-wan2-7-r2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/wan2.7-t2v
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/wan2-7-t2v
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14888254881982027943'
+  name: wan2-7-t2v
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-wan2-7-t2v@1
+set:
+  capabilities:
+    audio: {}
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: wan2.7-t2v
+  operations:
+  - video_generation
+  price:
+    output_duration_ms:
+      amount: '0.143353'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.143353'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.086012'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-wan2-7-t2v@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/wan3.0-video
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '162109131068380186'
+  name: wan3-0-video
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-wan-3-0-video@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: wan3.0-video
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    output_duration_ms:
+      amount: '0.165025'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.165025'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.041256'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.082513'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-wan-3-0-video@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: qwen_ai_platform/wan3.0-video-prime
+# Provider source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
+# Upstream operation paths in registry: /v1/videos
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18181660401412543194'
+  name: wan3-0-video-prime
+  namespace: qwen-ai-platform
+  revision: '1'
+use: base-models/qwen-wan-3-0-video-prime@1
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: wan3.0-video-prime
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    output_duration_ms:
+      amount: '0.254399'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.254399'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0636'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.127199'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/qwen-wan-3-0-video-prime@1
+    fields:
+    - output_duration_ms
+    estimate: true

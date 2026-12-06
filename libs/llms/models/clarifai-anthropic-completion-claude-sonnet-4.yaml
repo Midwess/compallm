@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4292300041067687984'
+  name: clarifai-anthropic-completion-claude-sonnet-4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: anthropic.completion.claude-sonnet-4
+  price:
+    cache_read_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    cache_write_tokens:
+      amount: '3.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    output_tokens:
+      amount: '15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    uncached_input_tokens:
+      amount: '3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+rules:
+  reference-cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600
+    priority: 100
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference estimate using Claude API standard list for Claude Sonnet 4.

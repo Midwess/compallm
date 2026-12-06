@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1011934054472224957'
+  name: voyageai-voyage-context-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: voyage-ai/voyage-ai@1
+  model: voyageai/voyage-context-3
+  price:
+    input_tokens:
+      amount: '0.18000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from voyage-ai/voyage-context-3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from voyage-ai/voyage-context-3@1.
+      estimate: true

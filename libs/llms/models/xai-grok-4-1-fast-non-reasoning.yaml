@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3962383033668523236'
+  name: xai-grok-4-1-fast-non-reasoning
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.1-fast-non-reasoning
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/xai-grok-4-1-fast-non-reasoning@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/xai-grok-4-1-fast-non-reasoning@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/xai-grok-4-1-fast-non-reasoning@1.
+      estimate: true

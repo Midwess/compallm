@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3524711217432361981'
+  name: cohere-c4ai-aya-expanse-32b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/c4ai-aya-expanse-32b
+  price:
+    output_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cohere.com/docs/models
+      note: Reference tariff from cohere/c4ai-aya-expanse-32b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.cohere.com/docs/models
+      note: Reference tariff from cohere/c4ai-aya-expanse-32b@1.
+      estimate: true

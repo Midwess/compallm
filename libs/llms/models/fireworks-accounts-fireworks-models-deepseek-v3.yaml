@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16828544302032904705'
+  name: fireworks-accounts-fireworks-models-deepseek-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/deepseek-v3
+  price:
+    output_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-deepseek-v3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.9000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fireworks.ai/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-deepseek-v3@1.
+      estimate: true

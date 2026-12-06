@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11497790226999361389'
+  name: deepseek-ai-deepseek-chat-v3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: deepseek-ai/deepseek-chat-v3.1
+  price:
+    cache_read_tokens:
+      amount: '0.13'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/deepseek-deepseek-chat-v3-1@1.
+    output_tokens:
+      amount: '0.95'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/deepseek-deepseek-chat-v3-1@1.
+    uncached_input_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/deepseek-deepseek-chat-v3-1@1.

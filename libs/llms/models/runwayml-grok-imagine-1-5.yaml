@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '496397242700907859'
+  name: runwayml-grok-imagine-1-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: grok_imagine_1_5
+  price:
+    output_duration_ms:
+      amount: '0.16'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/grok-imagine-1-5@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.29'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/grok-imagine-1-5@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/grok-imagine-1-5@1.
+          estimate: true

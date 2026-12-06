@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17772136065831480427'
+  name: clarifai-deepseek-ai-deepseek-chat-deepseek-r1-0528-qwen3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: deepseek-ai.deepseek-chat.DeepSeek-R1-0528-Qwen3-8B
+  price:
+    output_tokens:
+      amount: '0.09'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev novita-ai published offer for deepseek/deepseek-r1-0528-qwen3-8b.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev novita-ai published offer for deepseek/deepseek-r1-0528-qwen3-8b.

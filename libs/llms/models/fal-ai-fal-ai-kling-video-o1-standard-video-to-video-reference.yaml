@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8037838779121306816'
+  name: fal-ai-fal-ai-kling-video-o1-standard-video-to-video-reference
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/kling-video/o1/standard/video-to-video/reference
+  price:
+    output_duration_ms:
+      amount: '0.126'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/kling-video/o1/standard/video-to-video/reference
+      note: Reference tariff from fal-ai/fal-ai-kling-video-o1-standard-video-to-video-reference@1.
+      estimate: true

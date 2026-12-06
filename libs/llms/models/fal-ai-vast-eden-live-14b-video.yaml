@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17111610352078618234'
+  name: fal-ai-vast-eden-live-14b-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: vast/eden-live-14b-video
+  price:
+    output_duration_ms:
+      amount: '0.01'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/vast/eden-live-14b-video
+      note: Reference tariff from fal-ai/vast-eden-live-14b-video@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7749123598654433172'
+  name: minimax-minimax-m2-7-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: minimax/minimax-m2.7-turbo
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/minimaxai-minimax-m2-7-turbo@1.
+      estimate: true
+    output_tokens:
+      amount: '1.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/minimaxai-minimax-m2-7-turbo@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.38000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/minimaxai-minimax-m2-7-turbo@1.
+      estimate: true

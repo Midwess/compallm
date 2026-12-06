@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14440408031356176561'
+  name: azure-ai-fw-gpt-oss-120b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: FW-GPT-OSS-120B
+  price:
+    cache_read_tokens:
+      amount: '0.082000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/fw-gpt-oss-120b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.66000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/fw-gpt-oss-120b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.165000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/fw-gpt-oss-120b@1.
+      estimate: true

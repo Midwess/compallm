@@ -1,0 +1,58 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1547306753514798945'
+  name: volcengine-doubao-seedream-5-0-pro-260628
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-5-0-pro-260628
+  price:
+    input_images:
+      amount: '0.002857143'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seedream-5-0-pro-260628@1.
+      estimate: true
+    output_images:
+      amount: '0.085714286'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seedream-5-0-pro-260628@1.
+      estimate: true
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.042857143'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://www.volcengine.com/docs/82379/1544106
+          note: Reference tariff from volcengine/doubao-seedream-5-0-pro-260628@1.
+          estimate: true
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.085714286'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://www.volcengine.com/docs/82379/1544106
+          note: Reference tariff from volcengine/doubao-seedream-5-0-pro-260628@1.
+          estimate: true

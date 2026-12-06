@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4308907035217042247'
+  name: runwayml-gemini-omni-flash-1-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_omni_flash_1.2
+  price:
+    output_duration_ms:
+      amount: '0.07'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/gemini-omni-flash-1-2@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/gemini-omni-flash-1-2@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.21'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.dev.runwayml.com/guides/pricing/
+          note: Reference tariff from runwayml/gemini-omni-flash-1-2@1.
+          estimate: true

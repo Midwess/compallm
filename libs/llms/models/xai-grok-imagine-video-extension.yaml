@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4186868829749946883'
+  name: xai-grok-imagine-video-extension
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: xai/grok-imagine-video-extension
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/xai/grok-imagine-video-extension
+      note: Reference tariff from replicate/xai-grok-imagine-video-extension@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8204160687609446525'
+  name: qwen-qwen-2-5-coder-32b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: qwen/qwen-2.5-coder-32b-instruct
+  price:
+    output_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen-2-5-coder-32b-instruct@1.
+    uncached_input_tokens:
+      amount: '0.66'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen-2-5-coder-32b-instruct@1.

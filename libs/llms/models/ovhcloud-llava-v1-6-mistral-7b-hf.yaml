@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17614990019318886465'
+  name: ovhcloud-llava-v1-6-mistral-7b-hf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: llava-v1.6-mistral-7b-hf
+  price:
+    output_tokens:
+      amount: '0.29000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+      note: Reference tariff from ovhcloud/llava-v1-6-mistral-7b-hf@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.29000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+      note: Reference tariff from ovhcloud/llava-v1-6-mistral-7b-hf@1.
+      estimate: true

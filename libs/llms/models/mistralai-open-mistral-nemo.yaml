@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10763237561849512160'
+  name: mistralai-open-mistral-nemo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/open-mistral-nemo
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://mistral.ai/technology/
+      note: Reference tariff from mistral/open-mistral-nemo@1.
+      estimate: true
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://mistral.ai/technology/
+      note: Reference tariff from mistral/open-mistral-nemo@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://mistral.ai/technology/
+      note: Reference tariff from mistral/open-mistral-nemo@1.
+      estimate: true

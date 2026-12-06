@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2913895815474761084'
+  name: nvidia-nemotron-120b-a12b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: nvidia/nemotron-120b-a12b
+  price:
+    output_tokens:
+      amount: '0.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from baseten/nvidia-nemotron-120b-a12b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from baseten/nvidia-nemotron-120b-a12b@1.
+      estimate: true

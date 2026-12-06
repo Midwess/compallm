@@ -1,0 +1,49 @@
+# Nimble (`nimble`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nimble
+# Provider documentation: https://docs.nimbleway.com/api-reference/search/search
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17605690188388174243'
+  name: nimble
+  namespace: nimble
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: nimble/search@1
+---
+# Registry: nimble/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16216304529521375017'
+  name: search
+  namespace: nimble
+  revision: '1'
+use: base-models/nimble-search@1
+set:
+  provider: nimble/nimble@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 100
+  price:
+    search_queries:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/nimble-search@1
+    fields:
+    - search_queries
+    estimate: true

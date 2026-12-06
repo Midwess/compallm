@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15401135466967485069'
+  name: google-nano-banana-2-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: google/nano-banana-2.1
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://fal.ai/models/google/nano-banana-2.1
+      note: Reference tariff from fal-ai/google-nano-banana-2-1@1.
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/google/nano-banana-2.1
+          note: Reference tariff from fal-ai/google-nano-banana-2-1@1.
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.059'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/google/nano-banana-2.1
+          note: Reference tariff from fal-ai/google-nano-banana-2-1@1.
+  output-cost-per-image-4k:
+    when: request.image.resolution == "4K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.134'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/google/nano-banana-2.1
+          note: Reference tariff from fal-ai/google-nano-banana-2-1@1.

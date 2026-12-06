@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16675650322447020340'
+  name: gryphe-mythomax-l2-13b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: gryphe/mythomax-l2-13b
+  price:
+    cache_read_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/gryphe-mythomax-l2-13b@1.
+    output_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/gryphe-mythomax-l2-13b@1.
+    uncached_input_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/gryphe-mythomax-l2-13b@1.

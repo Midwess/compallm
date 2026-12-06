@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1417250027586386838'
+  name: anthropic-claude-3-sonnet-20240229
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic/claude-3-sonnet-20240229
+  price:
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.

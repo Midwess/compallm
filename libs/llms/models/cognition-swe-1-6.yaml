@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4486538713112251768'
+  name: cognition-swe-1-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cognition/cognition@1
+  model: swe-1.6
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.devin.ai/windsurf/plugins/cascade/models
+      note: Reference tariff from cognition/swe-1-6@1.
+      estimate: true
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.devin.ai/windsurf/plugins/cascade/models
+      note: Reference tariff from cognition/swe-1-6@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.devin.ai/windsurf/plugins/cascade/models
+      note: Reference tariff from cognition/swe-1-6@1.
+      estimate: true

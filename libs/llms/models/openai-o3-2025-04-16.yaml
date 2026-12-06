@@ -1,0 +1,129 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2037204076228721619'
+  name: openai-o3-2025-04-16
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/o3-2025-04-16
+  limits:
+    input: 200000
+    output: 100000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/o3-2025-04-16@1.
+      estimate: true
+    output_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/o3-2025-04-16@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/o3-2025-04-16@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+        output_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+        output_tokens:
+          amount: '14.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://developers.openai.com/api/docs/pricing
+          note: Reference tariff from openai/o3-2025-04-16@1.
+          estimate: true

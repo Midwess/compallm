@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3766062605007713573'
+  name: cohere-command-r7b-arabic-02-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/command-r7b-arabic-02-2025
+  price:
+    output_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Imported catalog rate. Verify the current upstream tariff.
+      source: https://docs.cohere.com/docs/models
+    uncached_input_tokens:
+      amount: '0.0375'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Imported catalog rate. Verify the current upstream tariff.
+      source: https://docs.cohere.com/docs/models

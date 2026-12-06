@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16877309048457212351'
+  name: azure-gpt-4-0125-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-4-0125-preview
+  price:
+    output_tokens:
+      amount: '30.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-4-0125-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from azure/gpt-4-0125-preview@1.
+      estimate: true

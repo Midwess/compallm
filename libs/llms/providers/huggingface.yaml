@@ -1,0 +1,556 @@
+# Huggingface (`huggingface`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: huggingface
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4508856873808420091'
+  name: huggingface
+  namespace: huggingface
+  revision: '1'
+set:
+  config_url: https://huggingface.co/api/models
+  models:
+    meta-llama-llama-2-13b: huggingface/meta-llama-llama-2-13b@1
+    meta-llama-llama-2-13b-chat: huggingface/meta-llama-llama-2-13b-chat@1
+    meta-llama-llama-2-13b-chat-hf: huggingface/meta-llama-llama-2-13b-chat-hf@1
+    meta-llama-llama-2-13b-hf: huggingface/meta-llama-llama-2-13b-hf@1
+    meta-llama-llama-2-70b: huggingface/meta-llama-llama-2-70b@1
+    meta-llama-llama-2-70b-chat: huggingface/meta-llama-llama-2-70b-chat@1
+    meta-llama-llama-2-70b-chat-hf: huggingface/meta-llama-llama-2-70b-chat-hf@1
+    meta-llama-llama-2-70b-hf: huggingface/meta-llama-llama-2-70b-hf@1
+    meta-llama-llama-2-7b: huggingface/meta-llama-llama-2-7b@1
+    meta-llama-llama-2-7b-chat: huggingface/meta-llama-llama-2-7b-chat@1
+    meta-llama-llama-2-7b-chat-hf: huggingface/meta-llama-llama-2-7b-chat-hf@1
+    meta-llama-llama-2-7b-hf: huggingface/meta-llama-llama-2-7b-hf@1
+---
+# Static model listing: meta-llama/Llama-2-13b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2795935966997796725'
+  name: meta-llama-llama-2-13b
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-13b@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-13b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-13b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-13b.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-13b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-13b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-13b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-13b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17101703055402811618'
+  name: meta-llama-llama-2-13b-chat
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-13b-chat@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-13b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-13b-chat-v1.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-13b-chat-v1.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-13b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-13b-chat-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16658606925578614002'
+  name: meta-llama-llama-2-13b-chat-hf
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-13b-chat-hf@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-13b-chat-hf
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-13b-chat-v1.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-13b-chat-v1.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-13b-chat-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-13b-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '185099324694230044'
+  name: meta-llama-llama-2-13b-hf
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-13b-hf@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-13b-hf
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-13b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-13b.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-13b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-13b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-13b-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16362759963885134809'
+  name: meta-llama-llama-2-70b
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-70b@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.65'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-70b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-70b.
+    output_tokens:
+      amount: '2.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-70b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-70b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-70b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '50345660991569748'
+  name: meta-llama-llama-2-70b-chat
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-70b-chat@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-70b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '1.95'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+    output_tokens:
+      amount: '2.56'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-70b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-70b-chat-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17540051359693030574'
+  name: meta-llama-llama-2-70b-chat-hf
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-70b-chat-hf@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-70b-chat-hf
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '1.95'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+    output_tokens:
+      amount: '2.56'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-70b-chat-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-70b-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9293914543270267531'
+  name: meta-llama-llama-2-70b-hf
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-70b-hf@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-70b-hf
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.65'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-70b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-70b.
+    output_tokens:
+      amount: '2.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-70b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-70b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-70b-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5823595475448207874'
+  name: meta-llama-llama-2-7b
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b.
+    output_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-7b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15519387021878634880'
+  name: meta-llama-llama-2-7b-chat
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-chat@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-7b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b-chat
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b-chat.
+    output_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b-chat
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b-chat.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-7b-chat-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7614526944651275173'
+  name: meta-llama-llama-2-7b-chat-hf
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-chat-hf@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-7b-chat-hf
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b-chat
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b-chat.
+    output_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b-chat
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b-chat.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-chat-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-2-7b-hf
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10094392022142412164'
+  name: meta-llama-llama-2-7b-hf
+  namespace: huggingface
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-hf@1
+set:
+  provider: huggingface/huggingface@1
+  model: meta-llama/Llama-2-7b-hf
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b.
+    output_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-7b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-7b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

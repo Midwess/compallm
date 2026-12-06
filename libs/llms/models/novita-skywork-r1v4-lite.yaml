@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17127740636921390420'
+  name: novita-skywork-r1v4-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: skywork/r1v4-lite
+  price:
+    output_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/skywork-r1v4-lite@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/skywork-r1v4-lite@1.
+      estimate: true

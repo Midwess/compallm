@@ -1,9 +1,11 @@
 mutation ProviderProviderCreate($providerCreateInput: ProviderCreateFromCatalogInput!) {
-  providerCreate(input: $providerCreateInput) {
+  integratedProviderCreate(input: $providerCreateInput) {
     node {
       id
       name
-      logoUrl
+      catalog {
+        logoUrl
+      }
     }
   }
 }

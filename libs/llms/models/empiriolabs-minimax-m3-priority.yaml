@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10679344152895063797'
+  name: empiriolabs-minimax-m3-priority
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m3:priority
+  price:
+    cache_read_tokens:
+      amount: '0.0675000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/minimax-m3
+      note: Reference tariff from empiriolabs/minimax-m3-priority@1.
+      estimate: true
+    output_tokens:
+      amount: '1.35000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/minimax-m3
+      note: Reference tariff from empiriolabs/minimax-m3-priority@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/minimax-m3
+      note: Reference tariff from empiriolabs/minimax-m3-priority@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-512k-tokens:
+    when: usage.input_tokens > 512000
+    priority: 612
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.135000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/minimax-m3
+          note: Reference tariff from empiriolabs/minimax-m3-priority@1.
+          estimate: true
+        output_tokens:
+          amount: '2.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/minimax-m3
+          note: Reference tariff from empiriolabs/minimax-m3-priority@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.675000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/minimax-m3
+          note: Reference tariff from empiriolabs/minimax-m3-priority@1.
+          estimate: true

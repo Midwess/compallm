@@ -1,0 +1,72 @@
+# Petals (`petals`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: petals
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4383664524794175094'
+  name: petals
+  namespace: petals
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    petals-team-stablebeluga2: petals/petals-team-stablebeluga2@1
+---
+# Static model listing: petals-team/StableBeluga2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14348237523281886393'
+  name: petals-team-stablebeluga2
+  namespace: petals
+  revision: '1'
+use: base-models/stabilityai-stablebeluga2@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.70'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/stabilityai/StableBeluga2
+      note: Featherless metered API reference rate for stabilityai/StableBeluga2.
+    output_tokens:
+      amount: '8.30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/stabilityai/StableBeluga2
+      note: Featherless metered API reference rate for stabilityai/StableBeluga2.
+    uncached_input_tokens:
+      amount: '3.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/stabilityai/StableBeluga2
+      note: Featherless metered API reference rate for stabilityai/StableBeluga2.
+  provider: petals/petals@1
+  model: petals-team/StableBeluga2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/stabilityai-stablebeluga2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

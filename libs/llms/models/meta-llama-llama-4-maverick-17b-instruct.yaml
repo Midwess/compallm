@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6623502419762894233'
+  name: meta-llama-llama-4-maverick-17b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: meta-llama/llama-4-maverick-17b-instruct
+  price:
+    output_tokens:
+      amount: '0.97000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.md
+      note: Reference tariff from bedrock/meta-llama4-maverick-17b-instruct-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.md
+      note: Reference tariff from bedrock/meta-llama4-maverick-17b-instruct-v1-0@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '0.485000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.md
+          note: Reference tariff from bedrock/meta-llama4-maverick-17b-instruct-v1-0@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-4-maverick-17b-instruct.md
+          note: Reference tariff from bedrock/meta-llama4-maverick-17b-instruct-v1-0@1.
+          estimate: true

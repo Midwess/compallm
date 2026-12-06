@@ -1,0 +1,323 @@
+# Lemonade (`lemonade`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: lemonade
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '14294109008218198266'
+  name: lemonade
+  namespace: lemonade
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    gemma-3-4b-it-gguf: lemonade/gemma-3-4b-it-gguf@1
+    gpt-oss-120b-mxfp-gguf: lemonade/gpt-oss-120b-mxfp-gguf@1
+    gpt-oss-20b-mxfp4-gguf: lemonade/gpt-oss-20b-mxfp4-gguf@1
+    qwen3-4b-instruct-2507-gguf: lemonade/qwen3-4b-instruct-2507-gguf@1
+    qwen3-coder-30b-a3b-instruct-gguf: lemonade/qwen3-coder-30b-a3b-instruct-gguf@1
+---
+# Registry: lemonade/Gemma-3-4b-it-GGUF
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '431111466615280267'
+  name: gemma-3-4b-it-gguf
+  namespace: lemonade
+  revision: '1'
+use: base-models/lemonade-gemma-3-4b-it-gguf@1
+set:
+  provider: lemonade/lemonade@1
+  model: Gemma-3-4b-it-GGUF
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/lemonade-gemma-3-4b-it-gguf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: lemonade/gpt-oss-120b-mxfp-GGUF
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2640770102060216206'
+  name: gpt-oss-120b-mxfp-gguf
+  namespace: lemonade
+  revision: '1'
+use: base-models/lemonade-gpt-oss-120b-mxfp-gguf@1
+set:
+  provider: lemonade/lemonade@1
+  model: gpt-oss-120b-mxfp-GGUF
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/lemonade-gpt-oss-120b-mxfp-gguf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: lemonade/gpt-oss-20b-mxfp4-GGUF
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11001752725163361493'
+  name: gpt-oss-20b-mxfp4-gguf
+  namespace: lemonade
+  revision: '1'
+use: base-models/lemonade-gpt-oss-20b-mxfp4-gguf@1
+set:
+  provider: lemonade/lemonade@1
+  model: gpt-oss-20b-mxfp4-GGUF
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/lemonade-gpt-oss-20b-mxfp4-gguf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: lemonade/Qwen3-4B-Instruct-2507-GGUF
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4289752003819148360'
+  name: qwen3-4b-instruct-2507-gguf
+  namespace: lemonade
+  revision: '1'
+use: base-models/lemonade-qwen3-4b-instruct-2507-gguf@1
+set:
+  provider: lemonade/lemonade@1
+  model: Qwen3-4B-Instruct-2507-GGUF
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32768}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/lemonade-qwen3-4b-instruct-2507-gguf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: lemonade/Qwen3-Coder-30B-A3B-Instruct-GGUF
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '401559815426122491'
+  name: qwen3-coder-30b-a3b-instruct-gguf
+  namespace: lemonade
+  revision: '1'
+use: base-models/lemonade-qwen3-coder-30b-a3b-instruct-gguf@1
+set:
+  provider: lemonade/lemonade@1
+  model: Qwen3-Coder-30B-A3B-Instruct-GGUF
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32768}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/lemonade-qwen3-coder-30b-a3b-instruct-gguf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

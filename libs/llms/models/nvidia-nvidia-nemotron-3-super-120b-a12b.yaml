@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2782232205191184658'
+  name: nvidia-nvidia-nemotron-3-super-120b-a12b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: nvidia/nvidia-nemotron-3-super-120b-a12b
+  price:
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/nvidia-nvidia-nemotron-3-super-120b-a12b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.075000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/nvidia-nvidia-nemotron-3-super-120b-a12b@1.
+      estimate: true

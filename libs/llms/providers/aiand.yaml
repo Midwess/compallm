@@ -1,0 +1,1016 @@
+# ai& (`aiand`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: aiand
+# Provider documentation: https://docs.aiand.com/api/chat-completions/
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '1973847606939506543'
+  name: aiand
+  namespace: aiand
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.aiand.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-ai-deepseek-v4-1-flash-1017: aiand/deepseek-ai-deepseek-v4-1-flash-1017@1
+    deepseek-ai-deepseek-v4-pro: aiand/deepseek-ai-deepseek-v4-pro@1
+    deepseek-ai-deepseek-v4-pro-0813: aiand/deepseek-ai-deepseek-v4-pro-0813@1
+    google-gemma-4-31b-it: aiand/google-gemma-4-31b-it@1
+    meta-muse-spark-open: aiand/meta-muse-spark-open@1
+    moonshotai-kimi-k3: aiand/moonshotai-kimi-k3@1
+    moonshotai-kimi-k3-1-pro: aiand/moonshotai-kimi-k3-1-pro@1
+    motif-technologies-motif-3: aiand/motif-technologies-motif-3@1
+    openai-gpt-oss-120b: aiand/openai-gpt-oss-120b@1
+    qwen-qwen3-6-27b: aiand/qwen-qwen3-6-27b@1
+    qwen-qwen3-8-27b: aiand/qwen-qwen3-8-27b@1
+    zai-org-glm-5-3: aiand/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: aiand/zai-org-glm-5-3-flash@1
+---
+# Registry: aiand/deepseek-ai/deepseek-v4.1-flash
+# Provider source: https://api.aiand.com/v1/models
+# Upstream deprecation: 2026-11-05
+# Upstream successor: aiand/deepseek-ai/deepseek-v4.1-flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5821709267995361193'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: aiand
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: aiand/aiand@1
+  model: deepseek-ai/deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/deepseek-ai/deepseek-v4.1-flash-1017
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6265500298695106516'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: aiand
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: aiand/aiand@1
+  model: deepseek-ai/deepseek-v4.1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/deepseek-ai/deepseek-v4-flash
+# Provider source: https://api.aiand.com/v1/models
+# Upstream deprecation: 2026-10-27
+# Upstream successor: aiand/deepseek-ai/deepseek-v4.1-flash-1017
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12420401313328910788'
+  name: deepseek-ai-deepseek-v4-flash
+  namespace: aiand
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: aiand/aiand@1
+  model: deepseek-ai/deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/deepseek-ai/deepseek-v4-pro
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '33536146386927142'
+  name: deepseek-ai-deepseek-v4-pro
+  namespace: aiand
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: aiand/aiand@1
+  model: deepseek-ai/deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/deepseek-ai/deepseek-v4-pro-0813
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2038986138354109229'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: aiand
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: aiand/aiand@1
+  model: deepseek-ai/deepseek-v4-pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/google/gemma-4-31b-it
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5880814311568190117'
+  name: google-gemma-4-31b-it
+  namespace: aiand
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: aiand/aiand@1
+  model: google/gemma-4-31b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/meta/muse-spark-open
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18212331302425246996'
+  name: meta-muse-spark-open
+  namespace: aiand
+  revision: '1'
+use: base-models/meta-llama-muse-spark-open@1
+set:
+  provider: aiand/aiand@1
+  model: meta/muse-spark-open
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 943718
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-open@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/moonshotai/kimi-k2.7-code
+# Provider source: https://api.aiand.com/v1/models
+# Upstream deprecation: 2026-10-27
+# Upstream successor: aiand/moonshotai/kimi-k3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8231184079097441059'
+  name: moonshotai-kimi-k2-7-code
+  namespace: aiand
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: aiand/aiand@1
+  model: moonshotai/kimi-k2.7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/moonshotai/kimi-k3
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2974739160582304312'
+  name: moonshotai-kimi-k3
+  namespace: aiand
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: aiand/aiand@1
+  model: moonshotai/kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/moonshotai/kimi-k3.1-pro
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5866621388282523507'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: aiand
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: aiand/aiand@1
+  model: moonshotai/kimi-k3.1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/motif-technologies/motif-3
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14828113281829358012'
+  name: motif-technologies-motif-3
+  namespace: aiand
+  revision: '1'
+use: base-models/motif-technologies-motif-3@1
+set:
+  provider: aiand/aiand@1
+  model: motif-technologies/motif-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/motif-technologies-motif-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/openai/gpt-oss-120b
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13576316265485487500'
+  name: openai-gpt-oss-120b
+  namespace: aiand
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: aiand/aiand@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/qwen/qwen3.6-27b
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2732484195374534656'
+  name: qwen-qwen3-6-27b
+  namespace: aiand
+  revision: '1'
+use: base-models/qwen-qwen3-6-27b@1
+set:
+  provider: aiand/aiand@1
+  model: qwen/qwen3.6-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/qwen/qwen3.8-27b
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9927218630579265782'
+  name: qwen-qwen3-8-27b
+  namespace: aiand
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: aiand/aiand@1
+  model: qwen/qwen3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/zai-org/glm-5.2
+# Provider source: https://api.aiand.com/v1/models
+# Upstream deprecation: 2026-10-27
+# Upstream successor: aiand/zai-org/glm-5.3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7709377723067970113'
+  name: zai-org-glm-5-2
+  namespace: aiand
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: aiand/aiand@1
+  model: zai-org/glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/zai-org/glm-5.3
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17125268556059785596'
+  name: zai-org-glm-5-3
+  namespace: aiand
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: aiand/aiand@1
+  model: zai-org/glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: aiand/zai-org/glm-5.3-flash
+# Provider source: https://api.aiand.com/v1/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4042284618809778825'
+  name: zai-org-glm-5-3-flash
+  namespace: aiand
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: aiand/aiand@1
+  model: zai-org/glm-5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048550
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

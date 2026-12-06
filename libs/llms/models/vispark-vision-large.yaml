@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10708401633452368554'
+  name: vispark-vision-large
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vispark/vispark@1
+  model: vision-large
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-large@1.
+      estimate: true
+    output_tokens:
+      amount: '22.11000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-large@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '7.37000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-large@1.
+      estimate: true

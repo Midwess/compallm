@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15839570886094308358'
+  name: aihubmix-doubao-seed-2-0-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-0-mini
+  price:
+    cache_read_tokens:
+      amount: '0.006027000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-0-mini@1.
+      estimate: true
+    output_tokens:
+      amount: '0.30136000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-0-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.030136000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-0-mini@1.
+      estimate: true

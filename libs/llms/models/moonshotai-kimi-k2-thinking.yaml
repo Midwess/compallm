@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2029411773449902805'
+  name: moonshotai-kimi-k2-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: moonshotai/kimi-k2-thinking
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/moonshotai-kimi-k2-thinking@1.
+      estimate: true
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/moonshotai-kimi-k2-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/moonshotai-kimi-k2-thinking@1.
+      estimate: true

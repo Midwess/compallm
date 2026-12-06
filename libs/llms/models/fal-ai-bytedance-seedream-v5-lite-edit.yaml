@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6105180732084973460'
+  name: fal-ai-bytedance-seedream-v5-lite-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bytedance/seedream/v5/lite/edit
+  price:
+    output_images:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/bytedance/seedream/v5/lite/edit
+      note: Reference tariff from fal-ai/bytedance-seedream-v5-lite-edit@1.
+      estimate: true

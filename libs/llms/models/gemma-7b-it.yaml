@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12624333852367537760'
+  name: gemma-7b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: gemma-7b-it
+  price:
+    uncached_input_tokens:
+      amount: '0.10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aihubmix.com/model/gemma-7b-it
+      note: Gemma 7B instruction-tuned chat reference from AIHubMix.
+    output_tokens:
+      amount: '0.10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aihubmix.com/model/gemma-7b-it
+      note: Gemma 7B instruction-tuned chat reference from AIHubMix.

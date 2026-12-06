@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '866865346090054128'
+  name: soniox-stt-rt-v5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: soniox/soniox@1
+  model: soniox/stt-rt-v5
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://soniox.com/pricing
+      note: Reference tariff from soniox/stt-rt-v5@1.
+      estimate: true

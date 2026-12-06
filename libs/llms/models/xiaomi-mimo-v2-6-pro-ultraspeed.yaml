@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8743585171187848154'
+  name: xiaomi-mimo-v2-6-pro-ultraspeed
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: xiaomi/mimo-v2.6-pro-ultraspeed
+  price:
+    cache_read_tokens:
+      amount: '0.036'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/xiaomi-mimo-v2-6-pro-ultraspeed@1.
+    output_tokens:
+      amount: '8.7'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/xiaomi-mimo-v2-6-pro-ultraspeed@1.
+    uncached_input_tokens:
+      amount: '4.35'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/xiaomi-mimo-v2-6-pro-ultraspeed@1.

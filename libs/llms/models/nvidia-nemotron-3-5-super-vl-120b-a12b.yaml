@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1716974331061621923'
+  name: nvidia-nemotron-3-5-super-vl-120b-a12b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/Nemotron-3.5-Super-VL
+  price:
+    uncached_input_tokens:
+      amount: '0.30'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3.5-Super-VL
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3.5-Super-VL. Public BF16 endpoint.
+    output_tokens:
+      amount: '0.90'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3.5-Super-VL
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3.5-Super-VL. Public BF16 endpoint.
+    cache_read_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3.5-Super-VL
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3.5-Super-VL. Public BF16 endpoint.

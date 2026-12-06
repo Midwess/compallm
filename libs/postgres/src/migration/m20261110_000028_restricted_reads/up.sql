@@ -38,9 +38,17 @@ BEGIN
     WHEN 'Role' THEN SELECT compallm_rls.entity(kind, t.id, t.organization_id) INTO result FROM public.organization_roles t WHERE t.organization_id = load_entity.organization_id AND t.id = load_entity.id;
     WHEN 'Group' THEN SELECT compallm_rls.entity(kind, t.id, t.organization_id) INTO result FROM public.organization_groups t WHERE t.organization_id = load_entity.organization_id AND t.id = load_entity.id;
     WHEN 'Member' THEN SELECT compallm_rls.entity(kind, t.user_id, t.organization_id, NULL, NULL, t.user_id) INTO result FROM public.organization_members t WHERE t.organization_id = load_entity.organization_id AND t.user_id = load_entity.id;
-    WHEN 'Provider' THEN SELECT compallm_rls.entity(kind, t.id, t.organization_id) INTO result FROM public.providers t WHERE t.organization_id = load_entity.organization_id AND t.id = load_entity.id;
-    WHEN 'ProviderModel' THEN SELECT compallm_rls.entity(kind, t.id, t.organization_id, t.enabled, t.provider_id) INTO result FROM public.provider_models t WHERE t.organization_id = load_entity.organization_id AND t.id = load_entity.id;
-    WHEN 'Model' THEN SELECT compallm_rls.entity(kind, t.id, t.organization_id, t.enabled) INTO result FROM public.models t WHERE t.organization_id = load_entity.organization_id AND t.id = load_entity.id;
+    WHEN 'Provider' THEN SELECT compallm_rls.entity(kind, t.id, t.organization_id) INTO result FROM public.integrated_providers t WHERE t.organization_id = load_entity.organization_id AND t.id = load_entity.id;
+    WHEN 'ProviderModel' THEN
+      SELECT compallm_rls.entity(kind, t.id, p.organization_id, true, p.id) INTO result
+      FROM public.integrated_models t
+      JOIN public.integrated_providers p ON p.id = t.integrated_provider_id
+      WHERE p.organization_id = load_entity.organization_id AND t.id = load_entity.id;
+    WHEN 'Model' THEN
+      SELECT compallm_rls.entity(kind, t.resource_id::bigint, t.organization_id, t.enabled) INTO result
+      FROM public.facing_models t
+      WHERE t.organization_id = load_entity.organization_id AND t.resource_id = load_entity.id
+      ORDER BY t.revision DESC LIMIT 1;
     ELSE RETURN NULL;
   END CASE;
   RETURN result;

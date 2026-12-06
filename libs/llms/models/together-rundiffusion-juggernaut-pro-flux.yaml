@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6380281921624707589'
+  name: together-rundiffusion-juggernaut-pro-flux
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: RunDiffusion/Juggernaut-pro-flux
+  price:
+    output_images:
+      amount: '0.0049'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/rundiffusion-juggernaut-pro-flux@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2168469067543634097'
+  name: qwen-qwen3-5-397b-a17b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen/qwen3.5-397b-a17b
+  price:
+    cache_read_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-5-397b-a17b@1.
+      estimate: true
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-5-397b-a17b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-5-397b-a17b@1.
+      estimate: true

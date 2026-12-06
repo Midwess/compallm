@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3597239693161722970'
+  name: azure-ai-mai-image-2-5-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: MAI-Image-2.5-Flash
+  price:
+    input_image_tokens:
+      amount: '1.75'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-image-2-5-flash@1.
+      estimate: true
+    output_image_tokens:
+      amount: '19.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-image-2-5-flash@1.
+      estimate: true
+    output_images:
+      amount: '0.02'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-image-2-5-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/mai-image-2-5-flash@1.
+      estimate: true

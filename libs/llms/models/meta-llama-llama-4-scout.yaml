@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10821546178946482034'
+  name: meta-llama-llama-4-scout
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: meta-llama/llama-4-scout
+  price:
+    output_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/meta-llama-llama-4-scout@1.
+    uncached_input_tokens:
+      amount: '0.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/meta-llama-llama-4-scout@1.

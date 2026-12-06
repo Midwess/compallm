@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14621332927414029758'
+  name: fal-ai-decart-lucy-5b-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: decart/lucy-5b/image-to-video
+  price:
+    output_videos:
+      amount: '0.15'
+      per:
+        quantity: '1'
+        unit: video
+      currency: USD
+      source: https://fal.ai/models/decart/lucy-5b/image-to-video
+      note: Reference tariff from fal-ai/decart-lucy-5b-image-to-video@1.
+      estimate: true

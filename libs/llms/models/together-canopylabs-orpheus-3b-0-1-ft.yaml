@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17272371737591454261'
+  name: together-canopylabs-orpheus-3b-0-1-ft
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: canopylabs/orpheus-3b-0.1-ft
+  price:
+    input_characters:
+      amount: '0.000015'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/canopylabs-orpheus-3b-0-1-ft@1.
+      estimate: true

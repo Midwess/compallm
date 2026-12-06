@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17986160051269771400'
+  name: clarifai-openai-chat-completion-gpt-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-5
+  price:
+    cache_read_tokens:
+      amount: '0.125'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.
+    output_tokens:
+      amount: '10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.
+    uncached_input_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.

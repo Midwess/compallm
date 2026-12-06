@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11107937196462801236'
+  name: fal-ai-fal-ai-sana-v1-5-1-6b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/sana/v1.5/1.6b
+  price:
+    processed_megapixels:
+      amount: '0.0075'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/sana/v1.5/1.6b
+      note: Reference tariff from fal-ai/fal-ai-sana-v1-5-1-6b@1.
+      estimate: true

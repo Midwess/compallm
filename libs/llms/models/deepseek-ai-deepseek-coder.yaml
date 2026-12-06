@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10711770613974469876'
+  name: deepseek-ai-deepseek-coder
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-ai/deepseek-coder
+  price:
+    cache_read_tokens:
+      amount: '0.014000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepseek/deepseek-coder@1.
+      estimate: true
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepseek/deepseek-coder@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepseek/deepseek-coder@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12519332664563861697'
+  name: azure-ai-cohere-rerank-v5-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: cohere-rerank-v5-fast
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/cohere-rerank-v5-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure-ai/cohere-rerank-v5-fast@1.
+      estimate: true

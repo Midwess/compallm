@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10186578238069036821'
+  name: elevenlabs-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: elevenlabs/v3
+  price:
+    input_characters:
+      amount: '0.0001'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/elevenlabs/v3
+      note: Reference tariff from replicate/elevenlabs-v3@1.
+      estimate: true

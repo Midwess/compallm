@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9071480295547310008'
+  name: cohere-tiny-aya-water
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/tiny-aya-water
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "cohere_evaluation"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+          estimate: true
+        output_tokens:
+          amount: '0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.cohere.com/docs/rate-limits
+          note: Free Cohere evaluation key, limited to 1,000 API calls per month.
+          estimate: true

@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2500466336844745165'
+  name: kyma-step-5-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: step-5-preview
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/step-5-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '3.645000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/step-5-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.35000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/step-5-preview@1.
+      estimate: true

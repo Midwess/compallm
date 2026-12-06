@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5960868966086639727'
+  name: volcengine-doubao-seedream-5-0-flash-260915
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: doubao-seedream-5-0-flash-260915
+  price:
+    output_images:
+      amount: '0.017142857'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seedream-5-0-flash-260915@1.
+      estimate: true

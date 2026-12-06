@@ -1,0 +1,1999 @@
+# Cloudflare AI Workers (`cloudflare`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: cloudflare
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '887136899579800138'
+  name: cloudflare-ai
+  namespace: cloudflare-ai
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    cf-aisingapore-gemma-sea-lion-v4-27b-it: cloudflare-ai/cf-aisingapore-gemma-sea-lion-v4-27b-it@1
+    cf-cloudflare-clairic: cloudflare-ai/cf-cloudflare-clairic@1
+    cf-cloudflare-clef: cloudflare-ai/cf-cloudflare-clef@1
+    cf-cloudflare-clef-flash: cloudflare-ai/cf-cloudflare-clef-flash@1
+    cf-cloudflare-clef-omni: cloudflare-ai/cf-cloudflare-clef-omni@1
+    cf-deepseek-ai-deepseek-r1-distill-qwen-32b: cloudflare-ai/cf-deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    cf-google-gemma-2b-it-lora: cloudflare-ai/cf-google-gemma-2b-it-lora@1
+    cf-google-gemma-4-26b-a4b-it: cloudflare-ai/cf-google-gemma-4-26b-a4b-it@1
+    cf-google-gemma-7b-it-lora: cloudflare-ai/cf-google-gemma-7b-it-lora@1
+    cf-ibm-granite-granite-4-0-h-micro: cloudflare-ai/cf-ibm-granite-granite-4-0-h-micro@1
+    cf-meta-llama-2-7b-chat-fp16: cloudflare-ai/cf-meta-llama-2-7b-chat-fp16@1
+    cf-meta-llama-2-7b-chat-int8: cloudflare-ai/cf-meta-llama-2-7b-chat-int8@1
+    cf-meta-llama-3-1-8b-instruct-fp8: cloudflare-ai/cf-meta-llama-3-1-8b-instruct-fp8@1
+    cf-meta-llama-3-2-11b-vision-instruct: cloudflare-ai/cf-meta-llama-3-2-11b-vision-instruct@1
+    cf-meta-llama-3-2-1b-instruct: cloudflare-ai/cf-meta-llama-3-2-1b-instruct@1
+    cf-meta-llama-3-2-3b-instruct: cloudflare-ai/cf-meta-llama-3-2-3b-instruct@1
+    cf-meta-llama-3-3-70b-instruct-fp8-fast: cloudflare-ai/cf-meta-llama-3-3-70b-instruct-fp8-fast@1
+    cf-meta-llama-4-scout-17b-16e-instruct: cloudflare-ai/cf-meta-llama-4-scout-17b-16e-instruct@1
+    cf-meta-llama-guard-3-8b: cloudflare-ai/cf-meta-llama-guard-3-8b@1
+    cf-meta-llama-llama-2-7b-chat-hf-lora: cloudflare-ai/cf-meta-llama-llama-2-7b-chat-hf-lora@1
+    cf-mistral-mistral-7b-instruct-v0-1: cloudflare-ai/cf-mistral-mistral-7b-instruct-v0-1@1
+    cf-mistral-mistral-7b-instruct-v0-2-lora: cloudflare-ai/cf-mistral-mistral-7b-instruct-v0-2-lora@1
+    cf-mistralai-mistral-small-3-1-24b-instruct: cloudflare-ai/cf-mistralai-mistral-small-3-1-24b-instruct@1
+    cf-moonshotai-kimi-k2-6: cloudflare-ai/cf-moonshotai-kimi-k2-6@1
+    cf-moonshotai-kimi-k2-7-code: cloudflare-ai/cf-moonshotai-kimi-k2-7-code@1
+    cf-nvidia-nemotron-3-120b-a12b: cloudflare-ai/cf-nvidia-nemotron-3-120b-a12b@1
+    cf-openai-gpt-oss-120b: cloudflare-ai/cf-openai-gpt-oss-120b@1
+    cf-openai-gpt-oss-20b: cloudflare-ai/cf-openai-gpt-oss-20b@1
+    cf-openai-whisper: cloudflare-ai/cf-openai-whisper@1
+    cf-openai-whisper-large-v3-turbo: cloudflare-ai/cf-openai-whisper-large-v3-turbo@1
+    cf-qwen-qwen2-5-coder-32b-instruct: cloudflare-ai/cf-qwen-qwen2-5-coder-32b-instruct@1
+    cf-qwen-qwen3-30b-a3b-fp8: cloudflare-ai/cf-qwen-qwen3-30b-a3b-fp8@1
+    cf-qwen-qwq-32b: cloudflare-ai/cf-qwen-qwq-32b@1
+    cf-thinkingmachines-inkling-2-small: cloudflare-ai/cf-thinkingmachines-inkling-2-small@1
+    cf-zai-org-glm-4-7-flash: cloudflare-ai/cf-zai-org-glm-4-7-flash@1
+    cf-zai-org-glm-5-2: cloudflare-ai/cf-zai-org-glm-5-2@1
+    clairic: cloudflare-ai/clairic@1
+    clef: cloudflare-ai/clef@1
+    clef-flash: cloudflare-ai/clef-flash@1
+    clef-omni: cloudflare-ai/clef-omni@1
+    hf-thebloke-codellama-7b-instruct-awq: cloudflare-ai/hf-thebloke-codellama-7b-instruct-awq@1
+---
+# Registry: cloudflare/@cf/aisingapore/gemma-sea-lion-v4-27b-it
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6844623061168973052'
+  name: cf-aisingapore-gemma-sea-lion-v4-27b-it
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/aisingapore-gemma-sea-lion-v4-27b-it@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/aisingapore/gemma-sea-lion-v4-27b-it'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.351000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.555000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/aisingapore-gemma-sea-lion-v4-27b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/cloudflare/clairic
+# Provider source: https://developers.cloudflare.com/workers-ai/models/clairic/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '243418852841445655'
+  name: cf-cloudflare-clairic
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-cf-cloudflare-clairic@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clairic'
+  operations:
+  - extraction
+  capabilities:
+    extraction: {}
+    vision: {}
+  limits:
+    input: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-cf-cloudflare-clairic@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/cloudflare/clef
+# Provider source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11770208778326858423'
+  name: cf-cloudflare-clef
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-cf-cloudflare-clef@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clef'
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 65536
+  price:
+    input_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-cf-cloudflare-clef@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/cloudflare/clef-flash
+# Provider source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7609880949024424020'
+  name: cf-cloudflare-clef-flash
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-cf-cloudflare-clef-flash@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clef-flash'
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 24576
+  price:
+    input_tokens:
+      amount: '0.038000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-cf-cloudflare-clef-flash@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/cloudflare/clef-omni
+# Provider source: https://developers.cloudflare.com/workers-ai/models/clef-omni/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15438776528585562015'
+  name: cf-cloudflare-clef-omni
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-cf-cloudflare-clef-omni@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clef-omni'
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+    audio: {}
+    video: {}
+  limits:
+    input: 64000
+  price:
+    input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-cf-cloudflare-clef-omni@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/deepseek-ai/deepseek-r1-distill-qwen-32b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11212192664229329418'
+  name: cf-deepseek-ai-deepseek-r1-distill-qwen-32b
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    structured_output: {}
+  limits:
+    input: 80000
+    output: 80000
+  price:
+    uncached_input_tokens:
+      amount: '0.497000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.881000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 80000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-qwen-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/google/gemma-2b-it-lora
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15287970500214473361'
+  name: cf-google-gemma-2b-it-lora
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/google-gemma-2b-it-lora@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/google/gemma-2b-it-lora'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/google-gemma-2b-it-lora@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/google/gemma-4-26b-a4b-it
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6609717551292189119'
+  name: cf-google-gemma-4-26b-a4b-it
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/google/gemma-4-26b-a4b-it'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/google/gemma-7b-it-lora
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1230951173221056319'
+  name: cf-google-gemma-7b-it-lora
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/google-gemma-7b-it-lora@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/google/gemma-7b-it-lora'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 3500
+    output: 3500
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 3500}
+fallback:
+  price:
+  - use: base-models/google-gemma-7b-it-lora@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/ibm-granite/granite-4.0-h-micro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4207419306482188314'
+  name: cf-ibm-granite-granite-4-0-h-micro
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/ibm-granite-granite-4-0-h-micro@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/ibm-granite/granite-4.0-h-micro'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.017000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.112000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131000}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-4-0-h-micro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-2-7b-chat-fp16
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2559727356976709750'
+  name: cf-meta-llama-2-7b-chat-fp16
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-chat-fp16@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-2-7b-chat-fp16'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 3072
+    output: 3072
+  price:
+    uncached_input_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 3072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-chat-fp16@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-2-7b-chat-int8
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17612884574205401301'
+  name: cf-meta-llama-2-7b-chat-int8
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-chat-int8@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-2-7b-chat-int8'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 2048
+    output: 2048
+  price:
+    uncached_input_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 2048}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-chat-int8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-3.1-8b-instruct-fp8
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12685544141504751405'
+  name: cf-meta-llama-3-1-8b-instruct-fp8
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-8b-instruct-fp8@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-3.1-8b-instruct-fp8'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.152000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.287000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-8b-instruct-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-3.2-11b-vision-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '557185954713673886'
+  name: cf-meta-llama-3-2-11b-vision-instruct
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-11b-vision-instruct@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-3.2-11b-vision-instruct'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.0485000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.676000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-11b-vision-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-3.2-1b-instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13590371269645541038'
+  name: cf-meta-llama-3-2-1b-instruct
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-1b-instruct@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-3.2-1b-instruct'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 60000
+    output: 60000
+  price:
+    uncached_input_tokens:
+      amount: '0.027000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.201000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 60000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-1b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-3.2-3b-instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13211861343152612633'
+  name: cf-meta-llama-3-2-3b-instruct
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-3b-instruct@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-3.2-3b-instruct'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 80000
+    output: 80000
+  price:
+    uncached_input_tokens:
+      amount: '0.0509000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.335000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 80000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2813286704701042570'
+  name: cf-meta-llama-3-3-70b-instruct-fp8-fast
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct-fp8-fast@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 24000
+    output: 24000
+  price:
+    uncached_input_tokens:
+      amount: '0.293000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.253000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 24000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct-fp8-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1425663432672235944'
+  name: cf-meta-llama-4-scout-17b-16e-instruct
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-4-scout-17b-16e-instruct'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.85000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta/llama-guard-3-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14860418975083334434'
+  name: cf-meta-llama-guard-3-8b
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-guard-3-8b@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta/llama-guard-3-8b'
+  operations:
+  - chat
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.484000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-guard-3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/meta-llama/llama-2-7b-chat-hf-lora
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3497812974285922108'
+  name: cf-meta-llama-llama-2-7b-chat-hf-lora
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/meta-llama-llama-2-7b-chat-hf-lora@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/meta-llama/llama-2-7b-chat-hf-lora'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-2-7b-chat-hf-lora@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/mistral/mistral-7b-instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '216294743566046209'
+  name: cf-mistral-mistral-7b-instruct-v0-1
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/mistralai-mistral-7b-instruct-v0-1@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/mistral/mistral-7b-instruct-v0.1'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/mistral/mistral-7b-instruct-v0.2-lora
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7332716598946969109'
+  name: cf-mistral-mistral-7b-instruct-v0-2-lora
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/mistralai-mistral-7b-instruct-v0-2-lora@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/mistral/mistral-7b-instruct-v0.2-lora'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 15000
+    output: 15000
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 15000}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-7b-instruct-v0-2-lora@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/mistralai/mistral-small-3.1-24b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17495362667714007471'
+  name: cf-mistralai-mistral-small-3-1-24b-instruct
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/mistralai-mistral-small-3-1-24b-instruct@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/mistralai/mistral-small-3.1-24b-instruct'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.351000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.555000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-3-1-24b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/moonshotai/kimi-k2.6
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7262542552986187498'
+  name: cf-moonshotai-kimi-k2-6
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/moonshotai/kimi-k2.6'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    vision: {}
+    structured_output: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/moonshotai/kimi-k2.7-code
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2692032098194531228'
+  name: cf-moonshotai-kimi-k2-7-code
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/moonshotai/kimi-k2.7-code'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/nvidia/nemotron-3-120b-a12b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12331242381054416743'
+  name: cf-nvidia-nemotron-3-120b-a12b
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/nvidia-nemotron-3-120b-a12b@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/nvidia/nemotron-3-120b-a12b'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-120b-a12b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/openai/gpt-oss-120b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7829613459185737831'
+  name: cf-openai-gpt-oss-120b
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/openai/gpt-oss-120b'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/openai/gpt-oss-20b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5738067868443753656'
+  name: cf-openai-gpt-oss-20b
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/openai/gpt-oss-20b'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/openai/whisper
+# Provider source: https://developers.cloudflare.com/workers-ai/models/whisper/
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17427899621814038943'
+  name: cf-openai-whisper
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/openai-whisper@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/openai/whisper'
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000075'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/openai-whisper@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: cloudflare/@cf/openai/whisper-large-v3-turbo
+# Provider source: https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16581849312112028155'
+  name: cf-openai-whisper-large-v3-turbo
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/openai-whisper-large-v3-turbo@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/openai/whisper-large-v3-turbo'
+  operations:
+  - audio_transcription
+  price:
+    input_duration_ms:
+      amount: '0.0000085'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/openai-whisper-large-v3-turbo@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: cloudflare/@cf/qwen/qwen2.5-coder-32b-instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14636205768982186818'
+  name: cf-qwen-qwen2-5-coder-32b-instruct
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/qwen/qwen2.5-coder-32b-instruct'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.66000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/qwen/qwen3-30b-a3b-fp8
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9756614983592911458'
+  name: cf-qwen-qwen3-30b-a3b-fp8
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b-fp8@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/qwen/qwen3-30b-a3b-fp8'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.0509000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.335000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/qwen/qwq-32b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12123355499481322329'
+  name: cf-qwen-qwq-32b
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/qwen-qwq-32b@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/qwen/qwq-32b'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 24000
+    output: 24000
+  price:
+    uncached_input_tokens:
+      amount: '0.66000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 24000}
+fallback:
+  price:
+  - use: base-models/qwen-qwq-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/thinkingmachines/inkling-2-small
+# Provider source: https://developers.cloudflare.com/workers-ai/models/inkling-2-small/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9877341123921571689'
+  name: cf-thinkingmachines-inkling-2-small
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/thinkingmachines-inkling-2-small@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/thinkingmachines/inkling-2-small'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling-2-small@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/zai-org/glm-4.7-flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1438361387391825823'
+  name: cf-zai-org-glm-4-7-flash
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/zai-glm-4-7-flash@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/zai-org/glm-4.7-flash'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0605000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/@cf/zai-org/glm-5.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11498289294881787494'
+  name: cf-zai-org-glm-5-2
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/zai-org/glm-5.2'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/clairic
+# Provider source: https://developers.cloudflare.com/workers-ai/models/clairic/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5040129223289270302'
+  name: clairic
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-clairic@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: clairic
+  operations:
+  - extraction
+  capabilities:
+    extraction: {}
+    vision: {}
+  limits:
+    input: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-clairic@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: cloudflare/clef
+# Provider source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17600240625622045858'
+  name: clef
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-clef@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: clef
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 65536
+  price:
+    input_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-clef@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cloudflare/clef-flash
+# Provider source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6804462392881654155'
+  name: clef-flash
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-clef-flash@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: clef-flash
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+  limits:
+    input: 24576
+  price:
+    input_tokens:
+      amount: '0.038000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-clef-flash@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cloudflare/clef-omni
+# Provider source: https://developers.cloudflare.com/workers-ai/models/clef-omni/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10056283992459325230'
+  name: clef-omni
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-clef-omni@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: clef-omni
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+    vision: {}
+    audio: {}
+    video: {}
+  limits:
+    input: 64000
+  price:
+    input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-clef-omni@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: cloudflare/@hf/thebloke/codellama-7b-instruct-awq
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4284290425664734218'
+  name: hf-thebloke-codellama-7b-instruct-awq
+  namespace: cloudflare-ai
+  revision: '1'
+use: base-models/cloudflare-ai-hf-thebloke-codellama-7b-instruct-awq@1
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@hf/thebloke/codellama-7b-instruct-awq'
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.923000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/cloudflare-ai-hf-thebloke-codellama-7b-instruct-awq@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

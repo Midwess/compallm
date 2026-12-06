@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11148674401829382564'
+  name: openai-computer-use-preview-2025-03-11
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/computer-use-preview-2025-03-11
+  price:
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/models/computer-use-preview
+      note: Reference tariff from openai/computer-use-preview-2025-03-11@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/models/computer-use-preview
+      note: Reference tariff from openai/computer-use-preview-2025-03-11@1.
+      estimate: true

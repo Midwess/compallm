@@ -1,0 +1,661 @@
+# LibertAI (`libertai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: libertai
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '2070645016495657609'
+  name: libertai
+  namespace: libertai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.libertai.io/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    bge-m3: libertai/bge-m3@1
+    deepseek-v4-flash: libertai/deepseek-v4-flash@1
+    deepseek-v4-flash-thinking: libertai/deepseek-v4-flash-thinking@1
+    gemma-4-31b-it: libertai/gemma-4-31b-it@1
+    gemma-4-31b-it-thinking: libertai/gemma-4-31b-it-thinking@1
+    hermes-3-8b-tee: libertai/hermes-3-8b-tee@1
+    qwen3-5-122b-a10b: libertai/qwen3-5-122b-a10b@1
+    qwen3-5-122b-a10b-thinking: libertai/qwen3-5-122b-a10b-thinking@1
+    qwen3-6-27b: libertai/qwen3-6-27b@1
+    qwen3-6-27b-thinking: libertai/qwen3-6-27b-thinking@1
+    qwen3-6-35b-a3b: libertai/qwen3-6-35b-a3b@1
+    qwen3-6-35b-a3b-thinking: libertai/qwen3-6-35b-a3b-thinking@1
+---
+# Registry: libertai/bge-m3
+# Provider source: https://docs.libertai.io/apis/text/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11056185881491666881'
+  name: bge-m3
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-bge-m3@1
+set:
+  provider: libertai/libertai@1
+  model: bge-m3
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/libertai-bge-m3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: libertai/deepseek-v4-flash
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5980878925179093778'
+  name: deepseek-v4-flash
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-deepseek-v4-flash@1
+set:
+  provider: libertai/libertai@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 200000
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 200000}
+fallback:
+  price:
+  - use: base-models/libertai-deepseek-v4-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/deepseek-v4-flash-thinking
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17511235865986517088'
+  name: deepseek-v4-flash-thinking
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-deepseek-v4-flash-thinking@1
+set:
+  provider: libertai/libertai@1
+  model: deepseek-v4-flash-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 200000
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 200000}
+fallback:
+  price:
+  - use: base-models/libertai-deepseek-v4-flash-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/gemma-4-31b-it
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8161173903227094453'
+  name: gemma-4-31b-it
+  namespace: libertai
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: libertai/libertai@1
+  model: gemma-4-31b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/gemma-4-31b-it-thinking
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8776806141269427997'
+  name: gemma-4-31b-it-thinking
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-gemma-4-31b-it-thinking@1
+set:
+  provider: libertai/libertai@1
+  model: gemma-4-31b-it-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-gemma-4-31b-it-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/hermes-3-8b-tee
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5508660283947277672'
+  name: hermes-3-8b-tee
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-hermes-3-8b-tee@1
+set:
+  provider: libertai/libertai@1
+  model: hermes-3-8b-tee
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 16000
+    output: 16000
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16000}
+fallback:
+  price:
+  - use: base-models/libertai-hermes-3-8b-tee@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/qwen3.5-122b-a10b
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12783848759280502226'
+  name: qwen3-5-122b-a10b
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-qwen3-5-122b-a10b@1
+set:
+  provider: libertai/libertai@1
+  model: qwen3.5-122b-a10b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-qwen3-5-122b-a10b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/qwen3.5-122b-a10b-thinking
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3817748911705985644'
+  name: qwen3-5-122b-a10b-thinking
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-qwen3-5-122b-a10b-thinking@1
+set:
+  provider: libertai/libertai@1
+  model: qwen3.5-122b-a10b-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-qwen3-5-122b-a10b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/qwen3.6-27b
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12479550771644148881'
+  name: qwen3-6-27b
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-qwen3-6-27b@1
+set:
+  provider: libertai/libertai@1
+  model: qwen3.6-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-qwen3-6-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/qwen3.6-27b-thinking
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3517516258794998936'
+  name: qwen3-6-27b-thinking
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-qwen3-6-27b-thinking@1
+set:
+  provider: libertai/libertai@1
+  model: qwen3.6-27b-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-qwen3-6-27b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/qwen3.6-35b-a3b
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7548874485844826438'
+  name: qwen3-6-35b-a3b
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-qwen3-6-35b-a3b@1
+set:
+  provider: libertai/libertai@1
+  model: qwen3.6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-qwen3-6-35b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: libertai/qwen3.6-35b-a3b-thinking
+# Provider source: https://docs.libertai.io/apis/text/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9869950511426024940'
+  name: qwen3-6-35b-a3b-thinking
+  namespace: libertai
+  revision: '1'
+use: base-models/libertai-qwen3-6-35b-a3b-thinking@1
+set:
+  provider: libertai/libertai@1
+  model: qwen3.6-35b-a3b-thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/libertai-qwen3-6-35b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

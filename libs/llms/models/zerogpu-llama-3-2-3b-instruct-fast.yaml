@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2771287287006174221'
+  name: zerogpu-llama-3-2-3b-instruct-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zerogpu/zerogpu@1
+  model: llama-3.2-3b-instruct-fast
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/llama-3-2-3b-instruct-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/llama-3-2-3b-instruct-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/llama-3-2-3b-instruct-fast@1.
+      estimate: true

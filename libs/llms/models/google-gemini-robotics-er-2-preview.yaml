@@ -1,0 +1,149 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1156640694744687608'
+  name: google-gemini-robotics-er-2-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-robotics-er-2-preview
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    pdf: {}
+    audio: {}
+    video: {}
+    search:
+      webFetch: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    forced_tool_choice: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+          estimate: true
+        non_reasoning_output_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+          estimate: true
+  search-high:
+    when: request.search_context_size == "high"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+          estimate: true
+  search-low:
+    when: request.search_context_size == "low"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+          estimate: true
+  search-medium:
+    when: request.search_context_size == "medium"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-robotics-er-2-preview@1.
+          estimate: true

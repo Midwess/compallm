@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3154407365851360260'
+  name: replicate-kwaivgi-kling-v2-5-turbo-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: kwaivgi/kling-v2.5-turbo-pro
+  price:
+    output_duration_ms:
+      amount: '0.07'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/kwaivgi/kling-v2.5-turbo-pro
+      note: Reference tariff from replicate/kwaivgi-kling-v2-5-turbo-pro@1.
+      estimate: true

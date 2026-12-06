@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5807717181668239816'
+  name: pinstripes-ps-deepseek-v4-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/deepseek-v4-flash
+  price:
+    output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pinstripes.io/
+      note: Reference tariff from pinstripes/ps-deepseek-v4-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pinstripes.io/
+      note: Reference tariff from pinstripes/ps-deepseek-v4-flash@1.
+      estimate: true

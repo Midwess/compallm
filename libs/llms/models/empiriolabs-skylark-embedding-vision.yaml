@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18052678559314604888'
+  name: empiriolabs-skylark-embedding-vision
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: skylark-embedding-vision
+  price:
+    input_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/skylark-embedding-vision
+      note: Reference tariff from empiriolabs/skylark-embedding-vision@1.
+      estimate: true

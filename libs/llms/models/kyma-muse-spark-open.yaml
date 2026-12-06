@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9146357101729154347'
+  name: kyma-muse-spark-open
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: muse-spark-open
+  price:
+    output_tokens:
+      amount: '5.738000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/muse-spark-open@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.688000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/muse-spark-open@1.
+      estimate: true

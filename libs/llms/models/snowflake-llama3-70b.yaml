@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15435452263714372804'
+  name: snowflake-llama3-70b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: llama3-70b
+  price:
+    output_tokens:
+      amount: '3.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 70B Instruct.
+    uncached_input_tokens:
+      amount: '2.65'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3 70B Instruct.

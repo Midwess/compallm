@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1366311992244372327'
+  name: aihubmix-doubao-seed-2-1-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: doubao-seed-2-1-turbo
+  price:
+    cache_read_tokens:
+      amount: '0.09295000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-1-turbo@1.
+      estimate: true
+    output_tokens:
+      amount: '2.32375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-1-turbo@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.46475000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/doubao-seed-2-1-turbo@1.
+      estimate: true

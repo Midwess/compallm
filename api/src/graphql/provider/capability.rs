@@ -1,4 +1,4 @@
-use compallm_core::provider as domain;
+use compallm_core::catalog::configuration as domain;
 use juniper::{GraphQLEnum, GraphQLObject};
 
 #[derive(GraphQLEnum)]
@@ -266,16 +266,14 @@ impl From<&domain::CapabilitySupport<domain::Thinking>> for ThinkingSupport {
 
 #[derive(GraphQLObject)]
 pub struct ThinkingBudget {
-    pub min_tokens: f64,
+    pub min_tokens: Option<f64>,
     pub max_tokens: f64,
-    pub default_tokens: Option<f64>,
 }
 impl From<&domain::ThinkingBudget> for ThinkingBudget {
     fn from(v: &domain::ThinkingBudget) -> Self {
         Self {
-            min_tokens: f64::from(v.min_tokens),
+            min_tokens: v.min_tokens.map(f64::from),
             max_tokens: f64::from(v.max_tokens),
-            default_tokens: v.default_tokens.map(f64::from),
         }
     }
 }

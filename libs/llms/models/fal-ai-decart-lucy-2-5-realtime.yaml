@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7909335706837321437'
+  name: fal-ai-decart-lucy-2-5-realtime
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: decart/lucy-2-5/realtime
+  price:
+    output_duration_ms:
+      amount: '0.02'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/decart/lucy-2-5/realtime
+      note: Reference tariff from fal-ai/decart-lucy-2-5-realtime@1.
+      estimate: true

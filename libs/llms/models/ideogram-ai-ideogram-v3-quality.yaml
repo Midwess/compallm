@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8150717300969996421'
+  name: ideogram-ai-ideogram-v3-quality
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: ideogram-ai/ideogram-v3-quality
+  price:
+    output_images:
+      amount: '0.09'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/ideogram-ai/ideogram-v3-quality
+      note: Reference tariff from replicate/ideogram-ai-ideogram-v3-quality@1.
+      estimate: true

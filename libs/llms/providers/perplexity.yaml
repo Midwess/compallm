@@ -1,0 +1,6236 @@
+# Perplexity AI (`perplexity`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: perplexity
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16758098022064310297'
+  name: perplexity
+  namespace: perplexity
+  revision: '1'
+set:
+  config_url: https://api.perplexity.ai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.perplexity.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    anthropic-claude-fable-5: perplexity/anthropic-claude-fable-5@1
+    anthropic-claude-fable-5-1: perplexity/anthropic-claude-fable-5-1@1
+    anthropic-claude-fable-5-2: perplexity/anthropic-claude-fable-5-2@1
+    anthropic-claude-haiku-4-5: perplexity/anthropic-claude-haiku-4-5@1
+    anthropic-claude-haiku-5-5: perplexity/anthropic-claude-haiku-5-5@1
+    anthropic-claude-opus-4-5: perplexity/anthropic-claude-opus-4-5@1
+    anthropic-claude-opus-4-6: perplexity/anthropic-claude-opus-4-6@1
+    anthropic-claude-opus-4-7: perplexity/anthropic-claude-opus-4-7@1
+    anthropic-claude-opus-4-8: perplexity/anthropic-claude-opus-4-8@1
+    anthropic-claude-opus-5: perplexity/anthropic-claude-opus-5@1
+    anthropic-claude-opus-5-5: perplexity/anthropic-claude-opus-5-5@1
+    anthropic-claude-sonnet-4-5: perplexity/anthropic-claude-sonnet-4-5@1
+    anthropic-claude-sonnet-4-6: perplexity/anthropic-claude-sonnet-4-6@1
+    anthropic-claude-sonnet-5: perplexity/anthropic-claude-sonnet-5@1
+    anthropic-claude-sonnet-5-5: perplexity/anthropic-claude-sonnet-5-5@1
+    codellama-34b-instruct: perplexity/codellama-34b-instruct@1
+    codellama-70b-instruct: perplexity/codellama-70b-instruct@1
+    google-gemini-2-5-flash: perplexity/google-gemini-2-5-flash@1
+    google-gemini-2-5-pro: perplexity/google-gemini-2-5-pro@1
+    google-gemini-3-1-flash-lite: perplexity/google-gemini-3-1-flash-lite@1
+    google-gemini-3-1-pro-preview: perplexity/google-gemini-3-1-pro-preview@1
+    google-gemini-3-5-flash: perplexity/google-gemini-3-5-flash@1
+    google-gemini-3-5-flash-lite: perplexity/google-gemini-3-5-flash-lite@1
+    google-gemini-3-6-flash: perplexity/google-gemini-3-6-flash@1
+    google-gemini-3-7-flash: perplexity/google-gemini-3-7-flash@1
+    google-gemini-3-8-flash: perplexity/google-gemini-3-8-flash@1
+    google-gemini-3-flash-preview: perplexity/google-gemini-3-flash-preview@1
+    google-gemini-3-pro-preview: perplexity/google-gemini-3-pro-preview@1
+    google-gemini-4-argon: perplexity/google-gemini-4-argon@1
+    google-gemini-4-carbon: perplexity/google-gemini-4-carbon@1
+    google-gemini-4-hydrogen: perplexity/google-gemini-4-hydrogen@1
+    google-gemini-4-neon: perplexity/google-gemini-4-neon@1
+    llama-2-70b-chat: perplexity/llama-2-70b-chat@1
+    llama-3-1-70b-instruct: perplexity/llama-3-1-70b-instruct@1
+    llama-3-1-8b-instruct: perplexity/llama-3-1-8b-instruct@1
+    mistral-7b-instruct: perplexity/mistral-7b-instruct@1
+    mixtral-8x7b-instruct: perplexity/mixtral-8x7b-instruct@1
+    openai-gpt-5: perplexity/openai-gpt-5@1
+    openai-gpt-5-1: perplexity/openai-gpt-5-1@1
+    openai-gpt-5-2: perplexity/openai-gpt-5-2@1
+    openai-gpt-5-3-codex: perplexity/openai-gpt-5-3-codex@1
+    openai-gpt-5-4: perplexity/openai-gpt-5-4@1
+    openai-gpt-5-4-mini: perplexity/openai-gpt-5-4-mini@1
+    openai-gpt-5-4-nano: perplexity/openai-gpt-5-4-nano@1
+    openai-gpt-5-5: perplexity/openai-gpt-5-5@1
+    openai-gpt-5-6-luna: perplexity/openai-gpt-5-6-luna@1
+    openai-gpt-5-6-sol: perplexity/openai-gpt-5-6-sol@1
+    openai-gpt-5-6-terra: perplexity/openai-gpt-5-6-terra@1
+    openai-gpt-5-mini: perplexity/openai-gpt-5-mini@1
+    openai-gpt-5-nano: perplexity/openai-gpt-5-nano@1
+    openai-gpt-6-1-sol: perplexity/openai-gpt-6-1-sol@1
+    openai-gpt-6-1-terra: perplexity/openai-gpt-6-1-terra@1
+    openai-gpt-6-2-astra: perplexity/openai-gpt-6-2-astra@1
+    openai-gpt-6-2-sol: perplexity/openai-gpt-6-2-sol@1
+    openai-gpt-6-astra: perplexity/openai-gpt-6-astra@1
+    openai-gpt-6-luna: perplexity/openai-gpt-6-luna@1
+    openai-gpt-6-sol: perplexity/openai-gpt-6-sol@1
+    perplexity-deepseek-v4-flash-0731: perplexity/perplexity-deepseek-v4-flash-0731@1
+    perplexity-deepseek-v4-pro-0813: perplexity/perplexity-deepseek-v4-pro-0813@1
+    perplexity-glm-5-2: perplexity/perplexity-glm-5-2@1
+    perplexity-glm-5-3: perplexity/perplexity-glm-5-3@1
+    perplexity-glm-5-3-flash: perplexity/perplexity-glm-5-3-flash@1
+    perplexity-kimi-k2-7-code: perplexity/perplexity-kimi-k2-7-code@1
+    perplexity-kimi-k3: perplexity/perplexity-kimi-k3@1
+    perplexity-nemotron-3-5-lightning-30b-a3b: perplexity/perplexity-nemotron-3-5-lightning-30b-a3b@1
+    perplexity-nemotron-3-5-super-120b-a12b: perplexity/perplexity-nemotron-3-5-super-120b-a12b@1
+    perplexity-nemotron-3-ultra-550b-a55b: perplexity/perplexity-nemotron-3-ultra-550b-a55b@1
+    perplexity-sonar: perplexity/perplexity-sonar@1
+    pplx-70b-chat: perplexity/pplx-70b-chat@1
+    pplx-70b-online: perplexity/pplx-70b-online@1
+    pplx-7b-chat: perplexity/pplx-7b-chat@1
+    pplx-7b-online: perplexity/pplx-7b-online@1
+    pplx-decider-flash-v1-2: perplexity/pplx-decider-flash-v1-2@1
+    pplx-decider-flash-v1-3: perplexity/pplx-decider-flash-v1-3@1
+    pplx-decider-v1-1-27b: perplexity/pplx-decider-v1-1-27b@1
+    pplx-decider-v1-2: perplexity/pplx-decider-v1-2@1
+    pplx-decider-v1-27b: perplexity/pplx-decider-v1-27b@1
+    pplx-decider-v1-3: perplexity/pplx-decider-v1-3@1
+    pplx-embed-context-v1-0-6b: perplexity/pplx-embed-context-v1-0-6b@1
+    pplx-embed-context-v1-4b: perplexity/pplx-embed-context-v1-4b@1
+    pplx-embed-v1-0-6b: perplexity/pplx-embed-v1-0-6b@1
+    pplx-embed-v1-4b: perplexity/pplx-embed-v1-4b@1
+    pplx-embed-v2-context-0-6b: perplexity/pplx-embed-v2-context-0-6b@1
+    pplx-embed-v2-context-9b: perplexity/pplx-embed-v2-context-9b@1
+    search: perplexity/search@1
+    sonar: perplexity/sonar@1
+    sonar-deep-research: perplexity/sonar-deep-research@1
+    sonar-medium-chat: perplexity/sonar-medium-chat@1
+    sonar-medium-online: perplexity/sonar-medium-online@1
+    sonar-pro: perplexity/sonar-pro@1
+    sonar-reasoning: perplexity/sonar-reasoning@1
+    sonar-reasoning-pro: perplexity/sonar-reasoning-pro@1
+    sonar-small-chat: perplexity/sonar-small-chat@1
+    sonar-small-online: perplexity/sonar-small-online@1
+    xai-grok-4-1-fast-non-reasoning: perplexity/xai-grok-4-1-fast-non-reasoning@1
+    xai-grok-4-20-multi-agent: perplexity/xai-grok-4-20-multi-agent@1
+    xai-grok-4-20-non-reasoning: perplexity/xai-grok-4-20-non-reasoning@1
+    xai-grok-4-20-reasoning: perplexity/xai-grok-4-20-reasoning@1
+    xai-grok-4-3: perplexity/xai-grok-4-3@1
+    xai-grok-4-5: perplexity/xai-grok-4-5@1
+    xai-grok-4-6: perplexity/xai-grok-4-6@1
+    xai-grok-4-7: perplexity/xai-grok-4-7@1
+---
+# Registry: perplexity/anthropic/claude-fable-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2973156252666844555'
+  name: anthropic-claude-fable-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-fable-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-fable-5-1
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8642719319974291458'
+  name: anthropic-claude-fable-5-1
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-1@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-fable-5-1
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-fable-5-2
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10181320356745525188'
+  name: anthropic-claude-fable-5-2
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-2@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-fable-5-2
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-haiku-4-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11965958607691699300'
+  name: anthropic-claude-haiku-4-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-haiku-4-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-haiku-5-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8425819781844204017'
+  name: anthropic-claude-haiku-5-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-haiku-5-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-100k-tokens:
+    when: usage.input_tokens > 100000
+    priority: 200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-opus-4-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13151466251425960774'
+  name: anthropic-claude-opus-4-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-opus-4-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-opus-4-6
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15771078076630621967'
+  name: anthropic-claude-opus-4-6
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-opus-4-6
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-opus-4-7
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4431211350674156180'
+  name: anthropic-claude-opus-4-7
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-opus-4-7
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-opus-4-8
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5765000638955019672'
+  name: anthropic-claude-opus-4-8
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-opus-4-8
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-opus-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14817341234613615459'
+  name: anthropic-claude-opus-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-opus-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-opus-5-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13984332024153826437'
+  name: anthropic-claude-opus-5-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-opus-5-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-sonnet-4-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7889062708165970841'
+  name: anthropic-claude-sonnet-4-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-sonnet-4-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-sonnet-4-6
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17332527081596691129'
+  name: anthropic-claude-sonnet-4-6
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-sonnet-4-6
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-sonnet-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8808435088092557641'
+  name: anthropic-claude-sonnet-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-sonnet-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/anthropic/claude-sonnet-5-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8147890551591978808'
+  name: anthropic-claude-sonnet-5-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: anthropic/claude-sonnet-5-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/codellama-34b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15634027232949297614'
+  name: codellama-34b-instruct
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-codellama-34b-instruct@1
+set:
+  provider: perplexity/perplexity@1
+  model: codellama-34b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-codellama-34b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/codellama-70b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12032780474822130734'
+  name: codellama-70b-instruct
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-codellama-70b-instruct@1
+set:
+  provider: perplexity/perplexity@1
+  model: codellama-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-codellama-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-2.5-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13699719668749424232'
+  name: google-gemini-2-5-flash
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-2-5-flash@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-2.5-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev google published offer for gemini-2.5-flash.
+    output_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev google published offer for gemini-2.5-flash.
+    cache_read_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev google published offer for gemini-2.5-flash.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-2-5-flash@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-2.5-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5979677833050619286'
+  name: google-gemini-2-5-pro
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-2-5-pro@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-2.5-pro
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.125'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+    uncached_input_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  reference-cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+        uncached_input_tokens:
+          amount: '2.5'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+        output_tokens:
+          amount: '15'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+fallback:
+  price:
+  - use: base-models/google-gemini-2-5-pro@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.1-flash-lite
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13985957749819660543'
+  name: google-gemini-3-1-flash-lite
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-1-flash-lite@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.1-flash-lite
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-flash-lite@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.1-pro-preview
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15371275835962648806'
+  name: google-gemini-3-1-pro-preview
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-1-pro-preview@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.1-pro-preview
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '18.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-1-pro-preview@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - output_images
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.5-flash
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14056049747066450221'
+  name: google-gemini-3-5-flash
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-5-flash@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.5-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '9.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.5-flash-lite
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '660752663499203038'
+  name: google-gemini-3-5-flash-lite
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-5-flash-lite@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.5-flash-lite
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash-lite@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.6-flash
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3534259458674180952'
+  name: google-gemini-3-6-flash
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-6-flash@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.6-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-6-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.7-flash
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8837747309263749817'
+  name: google-gemini-3-7-flash
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.7-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3.8-flash
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9815054449990461225'
+  name: google-gemini-3-8-flash
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-8-flash@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3.8-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSampling: false
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3-flash-preview
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16907975987681001674'
+  name: google-gemini-3-flash-preview
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-flash-preview@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3-flash-preview
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-flash-preview@1
+    fields:
+    - cache_read_audio_tokens
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-3-pro-preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14416639102930110562'
+  name: google-gemini-3-pro-preview
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-3-pro-preview@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-3-pro-preview
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for gemini-3-pro-preview.
+    output_tokens:
+      amount: '12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for gemini-3-pro-preview.
+    cache_read_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for gemini-3-pro-preview.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/google-gemini-3-pro-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-4-argon
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11253103796257972533'
+  name: google-gemini-4-argon
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-4-argon@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-4-argon
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-argon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-4-carbon
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9572278920725082446'
+  name: google-gemini-4-carbon
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-4-carbon@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-4-carbon
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-carbon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-4-hydrogen
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3170653586634987133'
+  name: google-gemini-4-hydrogen
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-4-hydrogen@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-4-hydrogen
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-hydrogen@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/google/gemini-4-neon
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models#google
+# Upstream operation paths in registry: /v1/responses
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4449041915590773585'
+  name: google-gemini-4-neon
+  namespace: perplexity
+  revision: '1'
+use: base-models/google-gemini-4-neon@1
+set:
+  provider: perplexity/perplexity@1
+  model: google/gemini-4-neon
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-neon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/llama-2-70b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6031235735444109781'
+  name: llama-2-70b-chat
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-llama-2-70b-chat@1
+set:
+  provider: perplexity/perplexity@1
+  model: llama-2-70b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-llama-2-70b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/llama-3.1-70b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13003521095544759178'
+  name: llama-3-1-70b-instruct
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-llama-3-1-70b-instruct@1
+set:
+  provider: perplexity/perplexity@1
+  model: llama-3.1-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-llama-3-1-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/llama-3.1-8b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3746772935635709502'
+  name: llama-3-1-8b-instruct
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-llama-3-1-8b-instruct@1
+set:
+  provider: perplexity/perplexity@1
+  model: llama-3.1-8b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-llama-3-1-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/mistral-7b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16627870093465357655'
+  name: mistral-7b-instruct
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-mistral-7b-instruct@1
+set:
+  provider: perplexity/perplexity@1
+  model: mistral-7b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-mistral-7b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/mixtral-8x7b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10175497312153582834'
+  name: mixtral-8x7b-instruct
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-mixtral-8x7b-instruct@1
+set:
+  provider: perplexity/perplexity@1
+  model: mixtral-8x7b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-mixtral-8x7b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10337644013896867647'
+  name: openai-gpt-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.1
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4078142662042781686'
+  name: openai-gpt-5-1
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-1@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.1
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.2
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9204591694023351835'
+  name: openai-gpt-5-2
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-2@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.2
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.175000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        metadata: {type: json}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.3-codex
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8463475250529461555'
+  name: openai-gpt-5-3-codex
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.3-codex
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '28.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.4
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11306282483200105115'
+  name: openai-gpt-5-4
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-4@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.4
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  input-cost-per-token-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '22.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.4-mini
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13802191988784177993'
+  name: openai-gpt-5-4-mini
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-4-mini@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.4-mini
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.4-nano
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10699090191321685077'
+  name: openai-gpt-5-4-nano
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.4-nano
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15209217309698841267'
+  name: openai-gpt-5-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '45.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.6-luna
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15631237972807853865'
+  name: openai-gpt-5-6-luna
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.6-luna
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.6-sol
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8606357212224884682'
+  name: openai-gpt-5-6-sol
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.6-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5.6-terra
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14151786675569160002'
+  name: openai-gpt-5-6-terra
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5.6-terra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '18.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5-mini
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14810200376099764922'
+  name: openai-gpt-5-mini
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-mini@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5-mini
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-5-nano
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10963428395108873734'
+  name: openai-gpt-5-nano
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-5-nano@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-5-nano
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.005000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6.1-sol
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1639190062753116322'
+  name: openai-gpt-6-1-sol
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6.1-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6.1-terra
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12571972340412758777'
+  name: openai-gpt-6-1-terra
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-1-terra@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6.1-terra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6.2-astra
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13921665181109720601'
+  name: openai-gpt-6-2-astra
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-2-astra@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6.2-astra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6.2-sol
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15652375464233699014'
+  name: openai-gpt-6-2-sol
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-2-sol@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6.2-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6-astra
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15036079323242615194'
+  name: openai-gpt-6-astra
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6-astra
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '75.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6-luna
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16736371091907587424'
+  name: openai-gpt-6-luna
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6-luna
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.02000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.75000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/openai/gpt-6-sol
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '833324162355744369'
+  name: openai-gpt-6-sol
+  namespace: perplexity
+  revision: '1'
+use: base-models/openai-gpt-6-sol@1
+set:
+  provider: perplexity/perplexity@1
+  model: openai/gpt-6-sol
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/deepseek-v4-flash-0731
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9268992950102840616'
+  name: perplexity-deepseek-v4-flash-0731
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-deepseek-v4-flash-0731@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/deepseek-v4-flash-0731
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/deepseek-v4-pro-0813
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12627327787668331724'
+  name: perplexity-deepseek-v4-pro-0813
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-deepseek-v4-pro-0813@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/deepseek-v4-pro-0813
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/glm-5.2
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1891007697280986919'
+  name: perplexity-glm-5-2
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-glm-5-2@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/glm-5.2
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/glm-5.3
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17737828752770939296'
+  name: perplexity-glm-5-3
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-glm-5-3@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/glm-5.3
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/glm-5.3-flash
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9588236738198936037'
+  name: perplexity-glm-5-3-flash
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-glm-5-3-flash@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/glm-5.3-flash
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/kimi-k2.7-code
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7722811768874850832'
+  name: perplexity-kimi-k2-7-code
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-kimi-k2-7-code@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/kimi-k2.7-code
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/kimi-k3
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13236324902836102752'
+  name: perplexity-kimi-k3
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-kimi-k3@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/kimi-k3
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning:
+      efforts:
+      - minimal
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/nemotron-3.5-lightning-30b-a3b
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '820454064511754309'
+  name: perplexity-nemotron-3-5-lightning-30b-a3b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-nemotron-3-5-lightning-30b-a3b@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/nemotron-3.5-lightning-30b-a3b
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.00115000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.0115000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-nemotron-3-5-lightning-30b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/nemotron-3.5-super-120b-a12b
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2424561894883260790'
+  name: perplexity-nemotron-3-5-super-120b-a12b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-nemotron-3-5-super-120b-a12b@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/nemotron-3.5-super-120b-a12b
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-nemotron-3-5-super-120b-a12b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/nemotron-3-ultra-550b-a55b
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10326203271226489696'
+  name: perplexity-nemotron-3-ultra-550b-a55b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/nemotron-3-ultra-550b-a55b
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/perplexity-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/perplexity/sonar
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10581446430328057770'
+  name: perplexity-sonar
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar@1
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/sonar
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.0625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-sonar@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-70b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6420845578687901980'
+  name: pplx-70b-chat
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-70b-chat@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-70b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-70b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-70b-online
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7553069162315097404'
+  name: pplx-70b-online
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-70b-online@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-70b-online
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    provider_requests:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: request
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-70b-online@1
+    fields:
+    - output_tokens
+    - provider_requests
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-7b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14072979471414645130'
+  name: pplx-7b-chat
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-7b-chat@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-7b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-7b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-7b-online
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15406405268964132994'
+  name: pplx-7b-online
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-7b-online@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-7b-online
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    provider_requests:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: request
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-7b-online@1
+    fields:
+    - output_tokens
+    - provider_requests
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-decider-flash-v1.2
+# Provider source: https://docs.perplexity.ai/docs/decisions/quickstart
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6775379468744015727'
+  name: pplx-decider-flash-v1-2
+  namespace: perplexity
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-decider-flash-v1.2
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: perplexity/pplx-decider-flash-v1.3
+# Provider source: https://docs.perplexity.ai/docs/decisions/decisions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4006100413189072685'
+  name: pplx-decider-flash-v1-3
+  namespace: perplexity
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-decider-flash-v1.3
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: perplexity/pplx-decider-v1.1-27b
+# Provider source: https://docs.perplexity.ai/docs/getting-started/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9414812924616353716'
+  name: pplx-decider-v1-1-27b
+  namespace: perplexity
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-decider-v1.1-27b
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: perplexity/pplx-decider-v1.2
+# Provider source: https://docs.perplexity.ai/docs/decisions/quickstart
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3652866029675263458'
+  name: pplx-decider-v1-2
+  namespace: perplexity
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-decider-v1.2
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: perplexity/pplx-decider-v1-27b
+# Provider source: https://docs.perplexity.ai/api-reference/decisions-post
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13574659882958257489'
+  name: pplx-decider-v1-27b
+  namespace: perplexity
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-decider-v1-27b
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: perplexity/pplx-decider-v1.3
+# Provider source: https://docs.perplexity.ai/docs/decisions/decisions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10360233680485259459'
+  name: pplx-decider-v1-3
+  namespace: perplexity
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-decider-v1.3
+  operations:
+  - evaluation
+  capabilities:
+    evaluation: {}
+  limits:
+    input: 262144
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: perplexity/pplx-embed-context-v1-0.6b
+# Provider source: https://docs.perplexity.ai/getting-started/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4731793598532834840'
+  name: pplx-embed-context-v1-0-6b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-embed-context-v1-0-6b@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-context-v1-0.6b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.008000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-embed-context-v1-0-6b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-embed-context-v1-4b
+# Provider source: https://docs.perplexity.ai/getting-started/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8008884018258396335'
+  name: pplx-embed-context-v1-4b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-embed-context-v1-4b@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-context-v1-4b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2560
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-embed-context-v1-4b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-embed-v1-0.6b
+# Provider source: https://docs.perplexity.ai/docs/embeddings/quickstart
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4451687024900824042'
+  name: pplx-embed-v1-0-6b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-embed-v1-0-6b@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-v1-0.6b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.004000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-embed-v1-0-6b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-embed-v1-4b
+# Provider source: https://docs.perplexity.ai/docs/embeddings/quickstart
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9913708407324505376'
+  name: pplx-embed-v1-4b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-embed-v1-4b@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-v1-4b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2560
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-embed-v1-4b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-embed-v2-context-0.6b
+# Provider source: https://docs.perplexity.ai/docs/getting-started/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4223469795879060909'
+  name: pplx-embed-v2-context-0-6b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-embed-v2-context-0-6b@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-v2-context-0.6b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  price:
+    input_image_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/getting-started/pricing
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-embed-v2-context-0-6b@1
+    fields:
+    - input_image_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/pplx-embed-v2-context-9b
+# Provider source: https://docs.perplexity.ai/docs/getting-started/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18417436847917005118'
+  name: pplx-embed-v2-context-9b
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-pplx-embed-v2-context-9b@1
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-v2-context-9b
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 2048
+  price:
+    input_image_tokens:
+      amount: '0.42'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/getting-started/pricing
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-pplx-embed-v2-context-9b@1
+    fields:
+    - input_image_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8599036434963612937'
+  name: search
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-search@1
+set:
+  provider: perplexity/perplexity@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 50
+      maxResultsBySearchType:
+        web: 20
+        fast: 20
+        people: 50
+  price:
+    search_queries:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/perplexity-search@1
+    fields:
+    - search_queries
+    estimate: true
+---
+# Registry: perplexity/sonar
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8265331996724771926'
+  name: sonar
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+  limits:
+    context: 128000
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        disable_search: {type: boolean}
+        enable_search_classifier: {type: boolean}
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        language_preference: {type: text}
+        last_updated_after_filter: {type: text}
+        last_updated_before_filter: {type: text}
+        max_tokens: {type: number, min: 1, max: 128000}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        return_images: {type: boolean}
+        return_related_questions: {type: boolean}
+        return_videos: {type: boolean}
+        search_after_date_filter: {type: text}
+        search_before_date_filter: {type: text}
+        search_context_size: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        search_domain_filter: {type: text}
+        search_mode: {type: select, choices: [{value: academic}, {value: sec}, {value: web}]}
+        search_recency_filter: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_k: {type: number}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-deep-research
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16288186680900932756'
+  name: sonar-deep-research
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-deep-research@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-deep-research
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    context: 128000
+    input: 128000
+    output: 128000
+  price:
+    citation_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    reasoning_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    non_reasoning_output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        disable_search: {type: boolean}
+        enable_search_classifier: {type: boolean}
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        last_updated_after_filter: {type: text}
+        last_updated_before_filter: {type: text}
+        max_tokens: {type: number, min: 1, max: 128000}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        return_images: {type: boolean}
+        return_related_questions: {type: boolean}
+        return_videos: {type: boolean}
+        search_after_date_filter: {type: text}
+        search_before_date_filter: {type: text}
+        search_context_size: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        search_domain_filter: {type: text}
+        search_mode: {type: select, choices: [{value: academic}, {value: sec}, {value: web}]}
+        search_recency_filter: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_k: {type: number}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-deep-research@1
+    fields:
+    - citation_tokens
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-medium-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10401864094139916274'
+  name: sonar-medium-chat
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-medium-chat@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-medium-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-medium-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-medium-online
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7418140303103698756'
+  name: sonar-medium-online
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-medium-online@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-medium-online
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 12000
+    output: 12000
+  price:
+    provider_requests:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: request
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 12000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-medium-online@1
+    fields:
+    - output_tokens
+    - provider_requests
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-pro
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17243947032982359595'
+  name: sonar-pro
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-pro@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    vision: {}
+  limits:
+    context: 200000
+    input: 200000
+    output: 8000
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        disable_search: {type: boolean}
+        enable_search_classifier: {type: boolean}
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        language_preference: {type: text}
+        last_updated_after_filter: {type: text}
+        last_updated_before_filter: {type: text}
+        max_tokens: {type: number, min: 1, max: 8000}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        return_images: {type: boolean}
+        return_related_questions: {type: boolean}
+        return_videos: {type: boolean}
+        search_after_date_filter: {type: text}
+        search_before_date_filter: {type: text}
+        search_context_size: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        search_domain_filter: {type: text}
+        search_mode: {type: select, choices: [{value: academic}, {value: sec}, {value: web}]}
+        search_recency_filter: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_k: {type: number}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-reasoning
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9878441793517601420'
+  name: sonar-reasoning
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-reasoning@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        disable_search: {type: boolean}
+        enable_search_classifier: {type: boolean}
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        last_updated_after_filter: {type: text}
+        last_updated_before_filter: {type: text}
+        max_tokens: {type: number, min: 1, max: 128000}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        return_images: {type: boolean}
+        return_related_questions: {type: boolean}
+        return_videos: {type: boolean}
+        search_after_date_filter: {type: text}
+        search_before_date_filter: {type: text}
+        search_context_size: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        search_domain_filter: {type: text}
+        search_mode: {type: select, choices: [{value: academic}, {value: sec}, {value: web}]}
+        search_recency_filter: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_k: {type: number}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-reasoning@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-reasoning-pro
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6170032982445735922'
+  name: sonar-reasoning-pro
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-reasoning-pro@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-reasoning-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    reasoning: {}
+    vision: {}
+  limits:
+    context: 128000
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        disable_search: {type: boolean}
+        enable_search_classifier: {type: boolean}
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        last_updated_after_filter: {type: text}
+        last_updated_before_filter: {type: text}
+        max_tokens: {type: number, min: 1, max: 128000}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        return_images: {type: boolean}
+        return_related_questions: {type: boolean}
+        return_videos: {type: boolean}
+        search_after_date_filter: {type: text}
+        search_before_date_filter: {type: text}
+        search_context_size: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        search_domain_filter: {type: text}
+        search_mode: {type: select, choices: [{value: academic}, {value: sec}, {value: web}]}
+        search_recency_filter: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_k: {type: number}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-reasoning-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-small-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1475105848349761177'
+  name: sonar-small-chat
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-small-chat@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-small-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 16384
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-small-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/sonar-small-online
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10900047727627392787'
+  name: sonar-small-online
+  namespace: perplexity
+  revision: '1'
+use: base-models/perplexity-sonar-small-online@1
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-small-online
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 12000
+    output: 12000
+  price:
+    provider_requests:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: request
+    uncached_input_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 12000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/perplexity-sonar-small-online@1
+    fields:
+    - output_tokens
+    - provider_requests
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4-1-fast-non-reasoning
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3270426816818577197'
+  name: xai-grok-4-1-fast-non-reasoning
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-1-fast-non-reasoning@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4-1-fast-non-reasoning
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev azure published offer for grok-4-1-fast-non-reasoning.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev azure published offer for grok-4-1-fast-non-reasoning.
+    cache_read_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev azure published offer for grok-4-1-fast-non-reasoning.
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/xai-grok-4-1-fast-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.20-multi-agent
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2857350952899103178'
+  name: xai-grok-4-20-multi-agent
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-20-multi-agent@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.20-multi-agent
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-multi-agent@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.20-non-reasoning
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4855224926622661253'
+  name: xai-grok-4-20-non-reasoning
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-20-non-reasoning@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.20-non-reasoning
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.20-reasoning
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4829577296535817539'
+  name: xai-grok-4-20-reasoning
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-20-reasoning@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.20-reasoning
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.3
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17811851830319959401'
+  name: xai-grok-4-3
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-3@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.3
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-3@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.5
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '710628492038274600'
+  name: xai-grok-4-5
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-5@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.5
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-5@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.6
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '475558246448337294'
+  name: xai-grok-4-6
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.6
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      responses:
+        max_output_tokens: {type: number, min: 1}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity/xai/grok-4.7
+# Provider source: https://docs.perplexity.ai/docs/agent-api/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5123282478396318968'
+  name: xai-grok-4-7
+  namespace: perplexity
+  revision: '1'
+use: base-models/xai-grok-4-7@1
+set:
+  provider: perplexity/perplexity@1
+  model: xai/grok-4.7
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    search:
+      webSearch: true
+    tool_call: {}
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-7@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

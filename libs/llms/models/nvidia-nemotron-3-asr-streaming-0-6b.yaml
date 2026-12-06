@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11921786937212237795'
+  name: nvidia-nemotron-3-asr-streaming-0-6b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: nvidia/nemotron-3-asr-streaming-0.6b
+  price:
+    input_duration_ms:
+      amount: '0.000025'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/nvidia-nemotron-3-asr-streaming-0-6b@1.
+      estimate: true

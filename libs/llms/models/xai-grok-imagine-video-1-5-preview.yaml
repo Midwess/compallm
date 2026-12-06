@@ -1,0 +1,72 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6392889684886873436'
+  name: xai-grok-imagine-video-1-5-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: xai/grok-imagine-video-1-5-preview
+  price:
+    input_images:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+      note: Reference tariff from xai/grok-imagine-video-1-5-preview@1.
+      estimate: true
+    output_duration_ms:
+      amount: '0.08'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+      note: Reference tariff from xai/grok-imagine-video-1-5-preview@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.25'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+          note: Reference tariff from xai/grok-imagine-video-1-5-preview@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+          note: Reference tariff from xai/grok-imagine-video-1-5-preview@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+          note: Reference tariff from xai/grok-imagine-video-1-5-preview@1.
+          estimate: true

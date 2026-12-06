@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6893552572291607945'
+  name: fireworks-kimi-k3-us
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: kimi-k3-us
+  price:
+    cache_read_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/kimi-k3-us@1.
+      estimate: true
+    output_tokens:
+      amount: '22.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/kimi-k3-us@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/kimi-k3-us@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.fireworks.ai/serverless/pricing
+          note: Reference tariff from fireworks/kimi-k3-us@1.
+          estimate: true
+        output_tokens:
+          amount: '28.125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.fireworks.ai/serverless/pricing
+          note: Reference tariff from fireworks/kimi-k3-us@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '5.625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.fireworks.ai/serverless/pricing
+          note: Reference tariff from fireworks/kimi-k3-us@1.
+          estimate: true

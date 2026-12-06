@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15665434331912605304'
+  name: bedrock-anthropic-claude-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic.claude-v2
+  price:
+    output_tokens:
+      amount: '24'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Claude 2.0.
+    uncached_input_tokens:
+      amount: '8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Claude 2.0.

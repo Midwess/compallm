@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4986404040069746479'
+  name: reducto-parse-v3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: reducto/reducto@1
+  model: parse-v3
+  price:
+    ocr_credits:
+      amount: '0.015'
+      per:
+        quantity: '1'
+        unit: credit
+      currency: USD
+      source: https://reducto.ai/pricing
+      note: Reference tariff from reducto/parse-v3@1.
+      estimate: true

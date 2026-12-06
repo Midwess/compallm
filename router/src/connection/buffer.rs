@@ -1,7 +1,51 @@
-use std::{cell::RefCell, mem, rc::Rc};
+use super::{Connection, RingBuffers, request_stream::RequestStream, tcp_reader::TcpReader};
+use file_temp::Pool;
+use http::{HeaderMap, Method};
+use std::{cell::RefCell, mem, net::SocketAddr, rc::Rc};
+use tokio_uring::net::TcpStream;
 
 pub(super) const BUFFER_BYTES: usize = 128 * 1024;
 const MAX_IDLE_BUFFERS: usize = 16;
+
+/// Reusable storage for connections accepted on one worker.
+#[derive(Default)]
+pub struct ConnectionStorage {
+    buffers: BufferPool,
+    ring_buffers: RingBuffers,
+    files: Pool,
+}
+
+impl ConnectionStorage {
+    pub fn new(ring_buffers: RingBuffers) -> Self {
+        Self {
+            buffers: BufferPool::default(),
+            ring_buffers,
+            files: Pool::default(),
+        }
+    }
+
+    /// Builds a connection from parsed metadata and bytes already read from its TCP stream.
+    pub fn open(
+        &self,
+        socket: TcpStream,
+        peer: SocketAddr,
+        method: Method,
+        url: String,
+        headers: HeaderMap,
+        prefix: &[u8],
+    ) -> Connection {
+        let reader = TcpReader::new(socket, self.ring_buffers.clone());
+        let stream = RequestStream::new(
+            reader,
+            url,
+            headers,
+            prefix,
+            &self.buffers,
+            self.files.clone(),
+        );
+        Connection::new(peer, method, stream)
+    }
+}
 
 #[derive(Clone, Default)]
 pub(crate) struct BufferPool(Rc<RefCell<Vec<Vec<u8>>>>);
@@ -29,14 +73,20 @@ impl Buffer {
         self.bytes.extend_from_slice(bytes);
     }
 
-    pub(super) fn resize(&mut self, len: usize) {
+    pub(super) fn append(&mut self, bytes: &[u8]) {
+        if !bytes.is_empty() {
+            self.take_idle();
+            self.bytes.extend_from_slice(bytes);
+        }
+    }
+
+    pub(super) fn reserve(&mut self, len: usize) {
         self.take_idle();
-        self.bytes.resize(len, 0);
+        self.bytes.reserve(len);
     }
 
     pub(super) fn take_for_read(&mut self, len: usize) -> Vec<u8> {
-        self.take_idle();
-        self.bytes.reserve(len);
+        self.reserve(len);
         mem::take(&mut self.bytes)
     }
 

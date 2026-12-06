@@ -1,0 +1,19 @@
+# Hosted VLLM (`hosted_vllm`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: hosted_vllm
+# Provider setup fields: api_base
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '7882971982434676236'
+  name: hosted-vllm
+  namespace: hosted-vllm
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models: {}

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14522781172358785004'
+  name: lemonade-qwen3-coder-30b-a3b-instruct-gguf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: lemonade/lemonade@1
+  model: Qwen3-Coder-30B-A3B-Instruct-GGUF
+  price:
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lemonade/qwen3-coder-30b-a3b-instruct-gguf@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lemonade/qwen3-coder-30b-a3b-instruct-gguf@1.
+      estimate: true

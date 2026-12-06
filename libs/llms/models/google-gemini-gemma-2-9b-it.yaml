@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13189481496284846550'
+  name: google-gemini-gemma-2-9b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-gemma-2-9b-it
+  price:
+    output_tokens:
+      amount: '1.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models#foundation_models
+      note: Reference tariff from gemini/gemini-gemma-2-9b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.35000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models#foundation_models
+      note: Reference tariff from gemini/gemini-gemma-2-9b-it@1.
+      estimate: true

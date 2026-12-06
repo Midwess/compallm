@@ -1,0 +1,72 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10018073345229315719'
+  name: fal-ai-google-gemini-omni-flash-v1-2-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: google/gemini-omni-flash/v1.2/edit
+  price:
+    output_duration_ms:
+      amount: '0.0819'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/google/gemini-omni-flash/v1.2/edit
+      note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-2-edit@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://fal.ai/models/google/gemini-omni-flash/v1.2/edit
+      note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-2-edit@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1229'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/google/gemini-omni-flash/v1.2/edit
+          note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-2-edit@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.2457'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/google/gemini-omni-flash/v1.2/edit
+          note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-2-edit@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0819'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/google/gemini-omni-flash/v1.2/edit
+          note: Reference tariff from fal-ai/google-gemini-omni-flash-v1-2-edit@1.
+          estimate: true

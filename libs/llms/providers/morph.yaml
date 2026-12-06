@@ -1,0 +1,615 @@
+# Morph (`morph`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: morph
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '671674113453597711'
+  name: morph
+  namespace: morph
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.morphllm.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    morph-dsv41flash: morph/morph-dsv41flash@1
+    morph-dsv41flash-1017: morph/morph-dsv41flash-1017@1
+    morph-dsv41flash-abliterated: morph/morph-dsv41flash-abliterated@1
+    morph-dsv4flash: morph/morph-dsv4flash@1
+    morph-glm53-744b: morph/morph-glm53-744b@1
+    morph-glm53flash: morph/morph-glm53flash@1
+    morph-kimik3: morph/morph-kimik3@1
+    morph-kimik3-fast: morph/morph-kimik3-fast@1
+    morph-v3-fast: morph/morph-v3-fast@1
+    morph-v3-large: morph/morph-v3-large@1
+---
+# Registry: morph/morph-dsv41flash
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7302089804305841427'
+  name: morph-dsv41flash
+  namespace: morph
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: morph/morph@1
+  model: morph-dsv41flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.008000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-dsv41flash-1017
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17673681266766280886'
+  name: morph-dsv41flash-1017
+  namespace: morph
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: morph/morph@1
+  model: morph-dsv41flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.008000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-dsv41flash-abliterated
+# Provider source: https://www.morphllm.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15776657514893522246'
+  name: morph-dsv41flash-abliterated
+  namespace: morph
+  revision: '1'
+use: base-models/morph-morph-dsv41flash-abliterated@1
+set:
+  provider: morph/morph@1
+  model: morph-dsv41flash-abliterated
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/morph-morph-dsv41flash-abliterated@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-dsv4flash
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6805248900698014616'
+  name: morph-dsv4flash
+  namespace: morph
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: morph/morph@1
+  model: morph-dsv4flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.0359375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.141953125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.399625000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-glm53-744b
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16308237164944499360'
+  name: morph-glm53-744b
+  namespace: morph
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: morph/morph@1
+  model: morph-glm53-744b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.1955000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-glm53flash
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1382108498524439642'
+  name: morph-glm53flash
+  namespace: morph
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: morph/morph@1
+  model: morph-glm53flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-kimik3
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3476769836664531058'
+  name: morph-kimik3
+  namespace: morph
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: morph/morph@1
+  model: morph-kimik3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-kimik3-fast
+# Provider source: https://www.morphllm.com/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5236291038204433392'
+  name: morph-kimik3-fast
+  namespace: morph
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: morph/morph@1
+  model: morph-kimik3-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      parallelCalls: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '22.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-v3-fast
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17572900107260714403'
+  name: morph-v3-fast
+  namespace: morph
+  revision: '1'
+use: base-models/morph-morph-v3-fast@1
+set:
+  provider: morph/morph@1
+  model: morph-v3-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+  limits:
+    context: 262144
+    input: 16000
+    output: 16000
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/morph-morph-v3-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: morph/morph-v3-large
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14935922884643561262'
+  name: morph-v3-large
+  namespace: morph
+  revision: '1'
+use: base-models/morph-morph-v3-large@1
+set:
+  provider: morph/morph@1
+  model: morph-v3-large
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+  limits:
+    context: 262144
+    input: 16000
+    output: 16000
+  price:
+    uncached_input_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/morph-morph-v3-large@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

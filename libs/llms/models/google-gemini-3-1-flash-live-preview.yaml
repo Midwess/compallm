@@ -1,0 +1,83 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9176191842242072111'
+  name: google-gemini-3-1-flash-live-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-3.1-flash-live-preview
+  price:
+    input_audio_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    input_duration_ms:
+      amount: '0.0000833333333333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    input_image_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    input_video_duration_ms:
+      amount: '0.033333333333333335'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    input_video_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '4.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-live-preview@1.
+      estimate: true

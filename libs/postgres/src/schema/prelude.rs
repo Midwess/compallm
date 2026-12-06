@@ -2,11 +2,10 @@
 
 pub use super::analytic_users_profile::Entity as AnalyticUsersProfile;
 pub use super::api_keys::Entity as ApiKeys;
+pub use super::facing_model_usage::Entity as FacingModelUsage;
+pub use super::facing_models::Entity as FacingModels;
 pub use super::lz4_dictionary::Entity as Lz4Dictionary;
-pub use super::model_router::Entity as ModelRouter;
-pub use super::model_usage::Entity as ModelUsage;
 pub use super::model_usage_limit::Entity as ModelUsageLimit;
-pub use super::models::Entity as Models;
 pub use super::organization_group_members::Entity as OrganizationGroupMembers;
 pub use super::organization_group_roles::Entity as OrganizationGroupRoles;
 pub use super::organization_groups::Entity as OrganizationGroups;
@@ -18,12 +17,12 @@ pub use super::organization_roles::Entity as OrganizationRoles;
 pub use super::organizations::Entity as Organizations;
 pub use super::provider_audio_usage::Entity as ProviderAudioUsage;
 pub use super::provider_image_usage::Entity as ProviderImageUsage;
-pub use super::catalog_model_records::Entity as ProviderModelTemplates;
-pub use super::provider_models::Entity as ProviderModels;
-pub use super::catalog_provider_book::Entity as ProviderTemplates;
 pub use super::provider_token_usage::Entity as ProviderTokenUsage;
 pub use super::provider_video_usage::Entity as ProviderVideoUsage;
-pub use super::providers::Entity as Providers;
+pub use super::router_routes::Entity as RouterRoutes;
 pub use super::user_preferences::Entity as UserPreferences;
 pub use super::user_sessions::Entity as UserSessions;
 pub use super::users::Entity as Users;
+
+pub use super::integrated_models::Entity as IntegratedModels;
+pub use super::integrated_providers::Entity as IntegratedProviders;

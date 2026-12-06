@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5123332201564044930'
+  name: anyscale-codellama-codellama-70b-instruct-hf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anyscale/anyscale@1
+  model: codellama/CodeLlama-70b-Instruct-hf
+  price:
+    output_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/codellama-CodeLlama-70b-Instruct-hf
+      note: Reference tariff from anyscale/codellama-codellama-70b-instruct-hf@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.anyscale.com/preview/endpoints/text-generation/supported-models/codellama-CodeLlama-70b-Instruct-hf
+      note: Reference tariff from anyscale/codellama-codellama-70b-instruct-hf@1.
+      estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4731475796438391498'
+  name: meta-llama-llama-2-7b-chat-hf-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: meta-llama/llama-2-7b-chat-hf-lora
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-meta-llama-llama-2-7b-chat-hf-lora@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-meta-llama-llama-2-7b-chat-hf-lora@1.
+      estimate: true

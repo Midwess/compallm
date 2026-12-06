@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11935903033516883198'
+  name: bria-product-dimensions
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/product-dimensions
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/bria/product-dimensions
+      note: Reference tariff from fal-ai/bria-product-dimensions@1.
+      estimate: true

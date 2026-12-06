@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16193946209001728322'
+  name: poolside-laguna-xs-2-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: laguna-xs-2.1
+  price:
+    uncached_input_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/laguna-xs-2-1/
+      note: OVHcloud AI Endpoints reference rate for laguna-xs-2.1. Public INT4 endpoint.
+    output_tokens:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/laguna-xs-2-1/
+      note: OVHcloud AI Endpoints reference rate for laguna-xs-2.1. Public INT4 endpoint.

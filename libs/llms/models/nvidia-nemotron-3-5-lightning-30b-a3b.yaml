@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9996021461232762089'
+  name: nvidia-nemotron-3-5-lightning-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/Nemotron-3_5-Lightning
+  price:
+    uncached_input_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3_5-Lightning
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3_5-Lightning. Public BF16 endpoint.
+    output_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3_5-Lightning
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3_5-Lightning. Public BF16 endpoint.
+    cache_read_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3_5-Lightning
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3_5-Lightning. Public BF16 endpoint.

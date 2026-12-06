@@ -1,0 +1,273 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '621247092368631956'
+  name: fal-ai-openai-gpt-image-2-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: openai/gpt-image-2/edit
+  price:
+    output_images:
+      amount: '0.151'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/openai/gpt-image-2/edit
+      note: Reference tariff from fal-ai/openai-gpt-image-2-edit@1.
+      estimate: true
+rules:
+  fal-ai-high-1024-x-1024-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x1024" && request.image.quality == "high"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.219'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/high/1024-x-1024/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-high-1024-x-1536-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x1536" && request.image.quality == "high"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.178'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/high/1024-x-1536/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-high-1024-x-768-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x768" && request.image.quality == "high"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.151'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/high/1024-x-768/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-high-1920-x-1080-openai-gpt-image-2-edit:
+    when: request.image.size == "1920x1080" && request.image.quality == "high"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.158'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/high/1920-x-1080/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-high-2560-x-1440-openai-gpt-image-2-edit:
+    when: request.image.size == "2560x1440" && request.image.quality == "high"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.234'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/high/2560-x-1440/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-high-3840-x-2160-openai-gpt-image-2-edit:
+    when: request.image.size == "3840x2160" && request.image.quality == "high"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.413'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/high/3840-x-2160/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-low-1024-x-1024-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x1024" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.015'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/low/1024-x-1024/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-low-1024-x-1536-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x1536" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.018'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/low/1024-x-1536/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-low-1024-x-768-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x768" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.011'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/low/1024-x-768/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-low-1920-x-1080-openai-gpt-image-2-edit:
+    when: request.image.size == "1920x1080" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.017'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/low/1920-x-1080/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-low-2560-x-1440-openai-gpt-image-2-edit:
+    when: request.image.size == "2560x1440" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.019'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/low/2560-x-1440/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-low-3840-x-2160-openai-gpt-image-2-edit:
+    when: request.image.size == "3840x2160" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.024'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/low/3840-x-2160/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-medium-1024-x-1024-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x1024" && request.image.quality == "medium"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.061'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/medium/1024-x-1024/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-medium-1024-x-1536-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x1536" && request.image.quality == "medium"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.054'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/medium/1024-x-1536/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-medium-1024-x-768-openai-gpt-image-2-edit:
+    when: request.image.size == "1024x768" && request.image.quality == "medium"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.043'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/medium/1024-x-768/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-medium-1920-x-1080-openai-gpt-image-2-edit:
+    when: request.image.size == "1920x1080" && request.image.quality == "medium"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.053'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/medium/1920-x-1080/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-medium-2560-x-1440-openai-gpt-image-2-edit:
+    when: request.image.size == "2560x1440" && request.image.quality == "medium"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.068'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/medium/2560-x-1440/openai/gpt-image-2/edit
+          estimate: true
+  fal-ai-medium-3840-x-2160-openai-gpt-image-2-edit:
+    when: request.image.size == "3840x2160" && request.image.quality == "medium"
+    priority: 40001
+    set:
+      price:
+        output_images:
+          amount: '0.113'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: lite
+          note: lite registry entry fal_ai/medium/3840-x-2160/openai/gpt-image-2/edit
+          estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11017929453937918188'
+  name: reflection-beam-1-0-501b-a23b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: baseten/baseten@1
+  model: reflection/beam-1.0-501b-a23b
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/reflection-beam-1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/reflection-beam-1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://inference.baseten.co/v1/models
+      note: Reference tariff from baseten/reflection-beam-1-0@1.
+      estimate: true

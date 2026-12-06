@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '614536196980594789'
+  name: xiaomi-mimo-mimo-v2-6-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: xiaomi-mimo/xiaomi-mimo@1
+  model: mimo-v2.6-flash
+  price:
+    cache_read_tokens:
+      amount: '0.0028000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.xiaomimimo.com/static/docs/price/pay-as-you-go.md
+      note: Reference tariff from xiaomi-mimo/mimo-v2-6-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.xiaomimimo.com/static/docs/price/pay-as-you-go.md
+      note: Reference tariff from xiaomi-mimo/mimo-v2-6-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.xiaomimimo.com/static/docs/price/pay-as-you-go.md
+      note: Reference tariff from xiaomi-mimo/mimo-v2-6-flash@1.
+      estimate: true

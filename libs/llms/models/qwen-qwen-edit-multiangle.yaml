@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11235048645695206358'
+  name: qwen-qwen-edit-multiangle
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen/qwen-edit-multiangle
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/qwen/qwen-edit-multiangle
+      note: Reference tariff from replicate/qwen-qwen-edit-multiangle@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1937709298767251892'
+  name: databricks-databricks-kimi-k2-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-kimi-k2-7
+  price:
+    output_tokens:
+      amount: '57.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-kimi-k2-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '13.571000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/foundation-model-serving
+      note: Reference tariff from databricks/databricks-kimi-k2-7@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2724470273790562425'
+  name: fal-ai-fal-ai-longcat-image-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/longcat-image/edit
+  price:
+    processed_megapixels:
+      amount: '0.15'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/longcat-image/edit
+      note: Reference tariff from fal-ai/fal-ai-longcat-image-edit@1.
+      estimate: true

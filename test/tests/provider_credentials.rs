@@ -1,5 +1,5 @@
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
-use compallm_core::provider::{ProviderApiKey, ProviderApiKeyError, ProviderCredentialCipher};
+use compallm_core::integrated::{ProviderApiKey, ProviderApiKeyError, ProviderCredentialCipher};
 
 fn cipher() -> ProviderCredentialCipher {
     ProviderCredentialCipher::new("provider-credential-test-secret-at-least-32-bytes").unwrap()

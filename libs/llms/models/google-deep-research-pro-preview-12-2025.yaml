@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2009944436092836960'
+  name: google-deep-research-pro-preview-12-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/deep-research-pro-preview-12-2025
+  price:
+    input_images:
+      amount: '0.0011'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models/deep-research-pro-preview-12-2025
+      note: Reference tariff from gemini/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models/deep-research-pro-preview-12-2025
+      note: Reference tariff from gemini/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models/deep-research-pro-preview-12-2025
+      note: Reference tariff from gemini/deep-research-pro-preview-12-2025@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/models/deep-research-pro-preview-12-2025
+          note: Reference tariff from gemini/deep-research-pro-preview-12-2025@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/models/deep-research-pro-preview-12-2025
+          note: Reference tariff from gemini/deep-research-pro-preview-12-2025@1.
+          estimate: true

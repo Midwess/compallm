@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2446006379608441204'
+  name: fal-ai-fal-ai-minimax-hailuo-02-standard-image-to-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/minimax/hailuo-02/standard/image-to-video
+  price:
+    output_duration_ms:
+      amount: '0.045'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/minimax/hailuo-02/standard/image-to-video
+      note: Reference tariff from fal-ai/fal-ai-minimax-hailuo-02-standard-image-to-video@1.
+      estimate: true
+rules:
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.045'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/fal-ai/minimax/hailuo-02/standard/image-to-video
+          note: Reference tariff from fal-ai/fal-ai-minimax-hailuo-02-standard-image-to-video@1.
+          estimate: true

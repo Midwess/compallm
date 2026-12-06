@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4521474831387046580'
+  name: mistralai-pixtral-12b-2409
+  namespace: base-models
+  revision: '1'
+set:
+  provider: scaleway/scaleway@1
+  model: mistralai/pixtral-12b-2409
+  price:
+    output_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from scaleway/mistralai-pixtral-12b-2409@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from scaleway/mistralai-pixtral-12b-2409@1.
+      estimate: true

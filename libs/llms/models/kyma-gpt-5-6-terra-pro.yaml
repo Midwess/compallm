@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6790893121126473529'
+  name: kyma-gpt-5-6-terra-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-terra-pro
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gpt-5-6-terra-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '16.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gpt-5-6-terra-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gpt-5-6-terra-pro@1.
+      estimate: true

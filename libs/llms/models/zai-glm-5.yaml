@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4918799149946807293'
+  name: zai-glm-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zai/zai@1
+  model: zai/glm-5
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-5@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-5@1.
+      estimate: true
+    output_tokens:
+      amount: '3.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.z.ai/guides/overview/pricing
+      note: Reference tariff from zai/glm-5@1.
+      estimate: true

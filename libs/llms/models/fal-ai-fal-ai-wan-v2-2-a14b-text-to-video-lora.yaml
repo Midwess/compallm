@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7959741203975813377'
+  name: fal-ai-fal-ai-wan-v2-2-a14b-text-to-video-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/wan/v2.2-a14b/text-to-video/lora
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/wan/v2.2-a14b/text-to-video/lora
+      note: Reference tariff from fal-ai/fal-ai-wan-v2-2-a14b-text-to-video-lora@1.
+      estimate: true

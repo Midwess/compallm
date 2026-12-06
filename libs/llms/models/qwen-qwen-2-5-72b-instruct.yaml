@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5827504572959042356'
+  name: qwen-qwen-2-5-72b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: qwen/qwen-2.5-72b-instruct
+  price:
+    output_tokens:
+      amount: '0.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen-2-5-72b-instruct@1.
+    uncached_input_tokens:
+      amount: '0.36'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen-2-5-72b-instruct@1.

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4834514096751419232'
+  name: clf-ai-gateway-kimi-k2-7-code
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clf-ai-gateway/clf-ai-gateway@1
+  model: kimi-k2.7-code
+  price:
+    cache_read_tokens:
+      amount: '0.076000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/kimi-k2-7-code@1.
+      estimate: true
+    output_tokens:
+      amount: '1.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/kimi-k2-7-code@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.38000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://clfaigateway.dev/models
+      note: Reference tariff from clf-ai-gateway/kimi-k2-7-code@1.
+      estimate: true

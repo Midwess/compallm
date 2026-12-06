@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16257148549792574439'
+  name: clarifai-xai-chat-completion-grok-2-vision-1212
+  namespace: base-models
+  revision: '1'
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-2-vision-1212
+  price:
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-vision-1212.
+    output_tokens:
+      amount: '10'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-vision-1212.
+    uncached_input_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-vision-1212.

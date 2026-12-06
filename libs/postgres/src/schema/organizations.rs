@@ -17,10 +17,10 @@ pub struct Model {
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {
-    #[sea_orm(has_many = "super::model_usage::Entity")]
-    ModelUsage,
-    #[sea_orm(has_many = "super::models::Entity")]
-    Models,
+    #[sea_orm(has_many = "super::facing_model_usage::Entity")]
+    FacingModelUsage,
+    #[sea_orm(has_many = "super::facing_models::Entity")]
+    FacingModels,
     #[sea_orm(has_many = "super::organization_groups::Entity")]
     OrganizationGroups,
     #[sea_orm(has_many = "super::organization_member_invitations::Entity")]
@@ -31,21 +31,21 @@ pub enum Relation {
     OrganizationOnboardingSettings,
     #[sea_orm(has_many = "super::organization_roles::Entity")]
     OrganizationRoles,
-    #[sea_orm(has_many = "super::providers::Entity")]
-    Providers,
+    #[sea_orm(has_many = "super::integrated_providers::Entity")]
+    IntegratedProviders,
     #[sea_orm(has_many = "super::user_sessions::Entity")]
     UserSessions,
 }
 
-impl Related<super::model_usage::Entity> for Entity {
+impl Related<super::facing_model_usage::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::ModelUsage.def()
+        Relation::FacingModelUsage.def()
     }
 }
 
-impl Related<super::models::Entity> for Entity {
+impl Related<super::facing_models::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::Models.def()
+        Relation::FacingModels.def()
     }
 }
 
@@ -73,9 +73,9 @@ impl Related<super::organization_roles::Entity> for Entity {
     }
 }
 
-impl Related<super::providers::Entity> for Entity {
+impl Related<super::integrated_providers::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::Providers.def()
+        Relation::IntegratedProviders.def()
     }
 }
 

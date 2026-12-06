@@ -1,0 +1,1045 @@
+# Deepseek (`deepseek`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: deepseek
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3930285332033445654'
+  name: deepseek
+  namespace: deepseek
+  revision: '1'
+set:
+  config_url: https://api.deepseek.com/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.deepseek.com/beta
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-coder: deepseek/deepseek-coder@1
+    deepseek-flash: deepseek/deepseek-flash@1
+    deepseek-r1: deepseek/deepseek-r1@1
+    deepseek-v3: deepseek/deepseek-v3@1
+    deepseek-v3-2: deepseek/deepseek-v3-2@1
+    deepseek-v4-flash: deepseek/deepseek-v4-flash@1
+    deepseek-v4-flash-vision-exp: deepseek/deepseek-v4-flash-vision-exp@1
+    deepseek-v4-pro: deepseek/deepseek-v4-pro@1
+    search: deepseek/search@1
+---
+# Registry: deepseek-chat, deepseek/deepseek-chat
+# Provider source: https://api-docs.deepseek.com/quick_start/pricing
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-07-24
+# Upstream successor: deepseek/deepseek-v4-flash
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6538553398224103123'
+  name: deepseek-chat
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-chat@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.42000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-chat@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek/deepseek-coder
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15498243753173393940'
+  name: deepseek-coder
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-coder@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-coder
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 4096
+  price:
+    cache_read_tokens:
+      amount: '0.014000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-coder@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek-flash, deepseek/deepseek-flash
+# Provider source: https://api-docs.deepseek.com/quick_start/pricing
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '308341449254442514'
+  name: deepseek-flash
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNativeEffort: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 393216
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays: &id001
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: 00:00
+      end: 01:00
+    off-peak-2:
+      timezone: UTC
+      weekdays: *id001
+      start: 04:00
+      end: 06:00
+    off-peak-3:
+      timezone: UTC
+      weekdays: *id001
+      start: '10:00'
+      end: '24:00'
+    off-peak-4:
+      timezone: UTC
+      weekdays:
+      - 6
+      - 7
+      start: 00:00
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at) || clock.in_window("off-peak-2", request.started_at) || clock.in_window("off-peak-3", request.started_at) || clock.in_window("off-peak-4", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.003000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek/deepseek-r1
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3831436163683712430'
+  name: deepseek-r1
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-r1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsNativeEffort: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 65536
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.55000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek-reasoner, deepseek/deepseek-reasoner
+# Provider source: https://api-docs.deepseek.com/quick_start/pricing
+# Upstream operation paths in registry: /v1/chat/completions
+# Upstream deprecation: 2026-07-24
+# Upstream successor: deepseek/deepseek-v4-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2921469941768515500'
+  name: deepseek-reasoner
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-reasoner@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-reasoner
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    reasoning:
+      supportsNativeEffort: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.42000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 65536}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-reasoner@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek/deepseek-v3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16276651709034761216'
+  name: deepseek-v3
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-v3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 65536
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek/deepseek-v3.2
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12913639253207088468'
+  name: deepseek-v3-2
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-2@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-v3.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      supportsNativeEffort: true
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 163840
+    output: 163840
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 163840}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek-v4-flash, deepseek/deepseek-v4-flash
+# Provider source: https://api-docs.deepseek.com/quick_start/pricing
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2551430918550276326'
+  name: deepseek-v4-flash
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNativeEffort: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1000000
+    output: 393216
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays: &id001
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: 00:00
+      end: 01:00
+    off-peak-2:
+      timezone: UTC
+      weekdays: *id001
+      start: 04:00
+      end: 06:00
+    off-peak-3:
+      timezone: UTC
+      weekdays: *id001
+      start: '10:00'
+      end: '24:00'
+    off-peak-4:
+      timezone: UTC
+      weekdays:
+      - 6
+      - 7
+      start: 00:00
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at) || clock.in_window("off-peak-2", request.started_at) || clock.in_window("off-peak-3", request.started_at) || clock.in_window("off-peak-4", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.003000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek-v4-flash-vision-exp, deepseek/deepseek-v4-flash-vision-exp
+# Provider source: https://api-docs.deepseek.com/quick_start/pricing
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8869448800283947557'
+  name: deepseek-v4-flash-vision-exp
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-v4-flash-vision-exp
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNativeEffort: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1000000
+    output: 393216
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays: &id001
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: 00:00
+      end: 01:00
+    off-peak-2:
+      timezone: UTC
+      weekdays: *id001
+      start: 04:00
+      end: 06:00
+    off-peak-3:
+      timezone: UTC
+      weekdays: *id001
+      start: '10:00'
+      end: '24:00'
+    off-peak-4:
+      timezone: UTC
+      weekdays:
+      - 6
+      - 7
+      start: 00:00
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at) || clock.in_window("off-peak-2", request.started_at) || clock.in_window("off-peak-3", request.started_at) || clock.in_window("off-peak-4", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.003000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek-v4-pro, deepseek/deepseek-v4-pro
+# Provider source: https://api-docs.deepseek.com/quick_start/pricing
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8660976198777990407'
+  name: deepseek-v4-pro
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsAssistantPrefill: true
+      supportsNativeStreaming: true
+    search:
+      webSearch: true
+    reasoning:
+      supportsNativeEffort: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1000000
+    output: 393216
+  schedule:
+    off-peak-1:
+      timezone: UTC
+      weekdays: &id001
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      start: 00:00
+      end: 01:00
+    off-peak-2:
+      timezone: UTC
+      weekdays: *id001
+      start: 04:00
+      end: 06:00
+    off-peak-3:
+      timezone: UTC
+      weekdays: *id001
+      start: '10:00'
+      end: '24:00'
+    off-peak-4:
+      timezone: UTC
+      weekdays:
+      - 6
+      - 7
+      start: 00:00
+      end: '24:00'
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 393216}
+rules:
+  off-peak:
+    when: clock.in_window("off-peak-1", request.started_at) || clock.in_window("off-peak-2", request.started_at) || clock.in_window("off-peak-3", request.started_at) || clock.in_window("off-peak-4", request.started_at)
+    priority: 30000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.022000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.66000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.98000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: deepseek/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6792560111217182680'
+  name: search
+  namespace: deepseek
+  revision: '1'
+use: base-models/deepseek-ai-search@1
+set:
+  provider: deepseek/deepseek@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search:
+      maxResults: 50
+  price:
+    search_queries:
+      amount: '0.00075'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/deepseek-ai-search@1
+    fields:
+    - search_queries
+    estimate: true

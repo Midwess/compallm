@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5445040696778399136'
+  name: google-veo-3-1-lite-generate-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/veo-3.1-lite-generate-preview
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/deprecations
+      note: Reference tariff from gemini/veo-3-1-lite-generate-preview@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/deprecations
+          note: Reference tariff from gemini/veo-3-1-lite-generate-preview@1.
+          estimate: true

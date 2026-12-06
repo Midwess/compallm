@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3875153145454466734'
+  name: fal-ai-fal-ai-gemini-3-1-flash-image-preview-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/gemini-3.1-flash-image-preview/edit
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/gemini-3.1-flash-image-preview/edit
+      note: Reference tariff from fal-ai/fal-ai-gemini-3-1-flash-image-preview-edit@1.
+      estimate: true

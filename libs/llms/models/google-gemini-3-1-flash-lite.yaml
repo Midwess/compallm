@@ -1,0 +1,225 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17960017847300090113'
+  name: google-gemini-3-1-flash-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-3.1-flash-lite
+  price:
+    cache_read_audio_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.025000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+    maps_queries:
+      amount: '0.014'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_audio_tokens:
+          amount: '0.025'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        cache_read_tokens:
+          amount: '0.0125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        input_audio_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        non_reasoning_output_tokens:
+          amount: '0.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_audio_tokens:
+          amount: '0.025'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        cache_read_tokens:
+          amount: '0.0125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        input_audio_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        non_reasoning_output_tokens:
+          amount: '0.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_audio_tokens:
+          amount: '0.09'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        cache_read_tokens:
+          amount: '0.045000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        input_audio_tokens:
+          amount: '0.9000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        non_reasoning_output_tokens:
+          amount: '2.7000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.45000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/gemini-3-1-flash-lite@1.
+          estimate: true

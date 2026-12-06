@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6744141829122015537'
+  name: novita-kwaipilot-kat-coder-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: kwaipilot/kat-coder-pro
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/kwaipilot-kat-coder-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/kwaipilot-kat-coder-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/kwaipilot-kat-coder-pro@1.
+      estimate: true

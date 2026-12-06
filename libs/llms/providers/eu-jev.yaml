@@ -1,0 +1,103 @@
+# eu/jev (`eu_jev`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: eu_jev
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8264299816066133955'
+  name: eu-jev
+  namespace: eu-jev
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    eu-jeff-1-0-0: eu-jev/eu-jeff-1-0-0@1
+    eu-jeff-latest: eu-jev/eu-jeff-latest@1
+---
+# Registry: eu_jev/eu-jeff-1.0.0
+# Provider source: https://eu-jev.com/docs
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6857555891509668997'
+  name: eu-jeff-1-0-0
+  namespace: eu-jev
+  revision: '1'
+use: base-models/eu-jev-eu-jeff-1-0-0@1
+set:
+  provider: eu-jev/eu-jev@1
+  model: eu-jeff-1.0.0
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.0415000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/eu-jev-eu-jeff-1-0-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: eu_jev/eu-jeff-latest
+# Provider source: https://eu-jev.com/docs
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2661887284259769680'
+  name: eu-jeff-latest
+  namespace: eu-jev
+  revision: '1'
+set:
+  provider: eu-jev/eu-jev@1
+  model: eu-jeff-latest
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.0415000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token

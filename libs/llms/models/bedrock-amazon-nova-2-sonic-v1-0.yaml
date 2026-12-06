@@ -1,0 +1,171 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13631614885764628523'
+  name: bedrock-amazon-nova-2-sonic-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.nova-2-sonic-v1:0
+  price:
+    input_audio_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.md
+      note: Reference tariff from bedrock/amazon-nova-2-sonic-v1-0@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.md
+      note: Reference tariff from bedrock/amazon-nova-2-sonic-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '2.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.md
+      note: Reference tariff from bedrock/amazon-nova-2-sonic-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.33000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.md
+      note: Reference tariff from bedrock/amazon-nova-2-sonic-v1-0@1.
+      estimate: true
+rules:
+  bedrock-ap-northeast-1-amazon-nova-2-sonic-v1-0:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        input_audio_tokens:
+          amount: '3.63000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+        output_audio_tokens:
+          amount: '14.52000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+        output_tokens:
+          amount: '3.311000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.396000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+  bedrock-eu-north-1-amazon-nova-2-sonic-v1-0:
+    when: response.region == "eu-north-1"
+    priority: 40000
+    set:
+      price:
+        input_audio_tokens:
+          amount: '2.91000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+        output_audio_tokens:
+          amount: '11.65000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.992000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.363000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-north-1/amazon.nova-2-sonic-v1:0
+          estimate: true
+  bedrock-us-west-2-amazon-nova-2-sonic-v1-0:
+    when: response.region == "us-west-2"
+    priority: 40000
+    set:
+      price:
+        input_audio_tokens:
+          amount: '3.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-sonic-v1:0
+          estimate: true
+        output_audio_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-sonic-v1:0
+          estimate: true
+        output_tokens:
+          amount: '2.651000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-sonic-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.319000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/amazon.nova-2-sonic-v1:0
+          estimate: true

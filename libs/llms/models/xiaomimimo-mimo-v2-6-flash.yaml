@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14056992394011751479'
+  name: xiaomimimo-mimo-v2-6-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: xiaomimimo/mimo-v2.6-flash
+  price:
+    cache_read_tokens:
+      amount: '0.0028000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Flash
+      note: Reference tariff from deepinfra/xiaomimimo-mimo-v2-6-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Flash
+      note: Reference tariff from deepinfra/xiaomimimo-mimo-v2-6-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/XiaomiMiMo/MiMo-V2.6-Flash
+      note: Reference tariff from deepinfra/xiaomimimo-mimo-v2-6-flash@1.
+      estimate: true

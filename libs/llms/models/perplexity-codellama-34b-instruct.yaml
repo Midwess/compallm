@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4252266833345073551'
+  name: perplexity-codellama-34b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: codellama-34b-instruct
+  price:
+    output_tokens:
+      amount: '1.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/codellama-34b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.35000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/codellama-34b-instruct@1.
+      estimate: true

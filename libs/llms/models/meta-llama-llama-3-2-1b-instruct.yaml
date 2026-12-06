@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12566145929077482425'
+  name: meta-llama-llama-3-2-1b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: meta-llama/llama-3.2-1b-instruct
+  price:
+    output_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/meta-llama-llama-3-2-1b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/meta-llama-llama-3-2-1b-instruct@1.
+      estimate: true

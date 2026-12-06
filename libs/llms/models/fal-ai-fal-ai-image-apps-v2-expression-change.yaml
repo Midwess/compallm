@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18317473684313492714'
+  name: fal-ai-fal-ai-image-apps-v2-expression-change
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/image-apps-v2/expression-change
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/image-apps-v2/expression-change
+      note: Reference tariff from fal-ai/fal-ai-image-apps-v2-expression-change@1.
+      estimate: true

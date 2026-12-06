@@ -1,0 +1,33 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15110849760658105325'
+  name: qwen-qwen3-30b-a3b-thinking-2507
+  namespace: base-models
+  revision: '1'
+set:
+  provider: modelscope/modelscope@1
+  model: qwen/qwen3-30b-a3b-thinking-2507
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    output_tokens:
+      amount: '1.08695652'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev qiniu-ai published offer for qwen3-30b-a3b-thinking-2507.
+    uncached_input_tokens:
+      amount: '0.10869565'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev qiniu-ai published offer for qwen3-30b-a3b-thinking-2507.

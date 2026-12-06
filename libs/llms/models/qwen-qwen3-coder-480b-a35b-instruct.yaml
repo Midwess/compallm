@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7296972357452936756'
+  name: qwen-qwen3-coder-480b-a35b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: qwen/qwen3-coder-480b-a35b-instruct
+  price:
+    cache_read_tokens:
+      amount: '0.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    output_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    uncached_input_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.

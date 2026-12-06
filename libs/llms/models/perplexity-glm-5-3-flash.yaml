@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15648148518316494773'
+  name: perplexity-glm-5-3-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: perplexity/glm-5.3-flash
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-glm-5-3-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-glm-5-3-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-glm-5-3-flash@1.
+      estimate: true

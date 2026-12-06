@@ -1,0 +1,6556 @@
+# xAI (`xai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: xai
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '12657724256577645363'
+  name: xai
+  namespace: xai
+  revision: '1'
+set:
+  config_url: https://api.x.ai/v1/models
+  connection:
+    protocol: xai
+    baseUrl: https://api.x.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    grok-4-20: xai/grok-4-20@1
+    grok-4-20-0309: xai/grok-4-20-0309@1
+    grok-4-20-0309-non-reasoning: xai/grok-4-20-0309-non-reasoning@1
+    grok-4-20-0309-reasoning: xai/grok-4-20-0309-reasoning@1
+    grok-4-20-beta: xai/grok-4-20-beta@1
+    grok-4-20-beta-0309: xai/grok-4-20-beta-0309@1
+    grok-4-20-beta-0309-non-reasoning: xai/grok-4-20-beta-0309-non-reasoning@1
+    grok-4-20-beta-0309-reasoning: xai/grok-4-20-beta-0309-reasoning@1
+    grok-4-20-beta-latest: xai/grok-4-20-beta-latest@1
+    grok-4-20-beta-latest-non-reasoning: xai/grok-4-20-beta-latest-non-reasoning@1
+    grok-4-20-beta-latest-reasoning: xai/grok-4-20-beta-latest-reasoning@1
+    grok-4-20-beta-non-reasoning: xai/grok-4-20-beta-non-reasoning@1
+    grok-4-20-beta-reasoning: xai/grok-4-20-beta-reasoning@1
+    grok-4-20-experimental-beta-0304: xai/grok-4-20-experimental-beta-0304@1
+    grok-4-20-experimental-beta-0304-non-reasoning: xai/grok-4-20-experimental-beta-0304-non-reasoning@1
+    grok-4-20-experimental-beta-0304-reasoning: xai/grok-4-20-experimental-beta-0304-reasoning@1
+    grok-4-20-experimental-beta-latest: xai/grok-4-20-experimental-beta-latest@1
+    grok-4-20-experimental-beta-non-reasoning-latest: xai/grok-4-20-experimental-beta-non-reasoning-latest@1
+    grok-4-20-experimental-beta-reasoning-latest: xai/grok-4-20-experimental-beta-reasoning-latest@1
+    grok-4-20-multi-agent: xai/grok-4-20-multi-agent@1
+    grok-4-20-multi-agent-0309: xai/grok-4-20-multi-agent-0309@1
+    grok-4-20-multi-agent-beta-0309: xai/grok-4-20-multi-agent-beta-0309@1
+    grok-4-20-multi-agent-beta-latest: xai/grok-4-20-multi-agent-beta-latest@1
+    grok-4-20-multi-agent-experimental-beta-0304: xai/grok-4-20-multi-agent-experimental-beta-0304@1
+    grok-4-20-multi-agent-experimental-beta-latest: xai/grok-4-20-multi-agent-experimental-beta-latest@1
+    grok-4-20-multi-agent-latest: xai/grok-4-20-multi-agent-latest@1
+    grok-4-20-non-reasoning: xai/grok-4-20-non-reasoning@1
+    grok-4-20-non-reasoning-gv2: xai/grok-4-20-non-reasoning-gv2@1
+    grok-4-20-non-reasoning-latest: xai/grok-4-20-non-reasoning-latest@1
+    grok-4-20-reasoning: xai/grok-4-20-reasoning@1
+    grok-4-20-reasoning-gv2: xai/grok-4-20-reasoning-gv2@1
+    grok-4-20-reasoning-latest: xai/grok-4-20-reasoning-latest@1
+    grok-4-3: xai/grok-4-3@1
+    grok-4-3-latest: xai/grok-4-3-latest@1
+    grok-4-5: xai/grok-4-5@1
+    grok-4-5-latest: xai/grok-4-5-latest@1
+    grok-4-6: xai/grok-4-6@1
+    grok-4-6-latest: xai/grok-4-6-latest@1
+    grok-4-7: xai/grok-4-7@1
+    grok-4-7-latest: xai/grok-4-7-latest@1
+    grok-build-latest: xai/grok-build-latest@1
+    grok-imagine-image: xai/grok-imagine-image@1
+    grok-imagine-image-2-0: xai/grok-imagine-image-2-0@1
+    grok-imagine-image-2026-03-02: xai/grok-imagine-image-2026-03-02@1
+    grok-imagine-video: xai/grok-imagine-video@1
+    grok-imagine-video-1-5: xai/grok-imagine-video-1-5@1
+    grok-imagine-video-1-5-2026-05-30: xai/grok-imagine-video-1-5-2026-05-30@1
+    grok-imagine-video-1-5-lite: xai/grok-imagine-video-1-5-lite@1
+    grok-imagine-video-1-5-preview: xai/grok-imagine-video-1-5-preview@1
+    grok-voice-2-0: xai/grok-voice-2-0@1
+    grok-voice-3-0: xai/grok-voice-3-0@1
+    grok-voice-latest: xai/grok-voice-latest@1
+    grok-voice-transcribe-2-0: xai/grok-voice-transcribe-2-0@1
+---
+# Registry: xai/grok-4.20
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8805389271907028469'
+  name: grok-4-20
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-0309
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3392216133216309885'
+  name: grok-4-20-0309
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-0309@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-0309
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-0309@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-0309-non-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12325936325084191309'
+  name: grok-4-20-0309-non-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-0309-non-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-0309-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-0309-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-0309-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13610293295082674097'
+  name: grok-4-20-0309-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-0309-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-0309-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-0309-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-beta
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4982882781194350535'
+  name: grok-4-20-beta
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-beta@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-beta@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-beta-0309
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9083905238996931021'
+  name: grok-4-20-beta-0309
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-beta-0309@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-0309
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-beta-0309@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-beta-0309-non-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18436248684719731012'
+  name: grok-4-20-beta-0309-non-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-beta-0309-non-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-0309-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-beta-0309-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-beta-0309-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10428559978153330812'
+  name: grok-4-20-beta-0309-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-beta-0309-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-0309-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-beta-0309-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-beta-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3343323730818921570'
+  name: grok-4-20-beta-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-beta-latest-non-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7867961652118396985'
+  name: grok-4-20-beta-latest-non-reasoning
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-latest-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-beta-latest-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4093720948277406027'
+  name: grok-4-20-beta-latest-reasoning
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-latest-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-beta-non-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7250967489930899136'
+  name: grok-4-20-beta-non-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-beta-non-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-beta-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-beta-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3996106294491405298'
+  name: grok-4-20-beta-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-beta-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-beta-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-beta-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-experimental-beta-0304
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12231629976758460007'
+  name: grok-4-20-experimental-beta-0304
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-experimental-beta-0304@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-experimental-beta-0304
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-experimental-beta-0304@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-experimental-beta-0304-non-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10943262155494125932'
+  name: grok-4-20-experimental-beta-0304-non-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-experimental-beta-0304-non-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-experimental-beta-0304-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-experimental-beta-0304-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-experimental-beta-0304-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15160344123504614309'
+  name: grok-4-20-experimental-beta-0304-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-experimental-beta-0304-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-experimental-beta-0304-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-experimental-beta-0304-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-experimental-beta-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13410673639277643234'
+  name: grok-4-20-experimental-beta-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-experimental-beta-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-experimental-beta-non-reasoning-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14909470324488321702'
+  name: grok-4-20-experimental-beta-non-reasoning-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-experimental-beta-non-reasoning-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-experimental-beta-reasoning-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14626481417908744319'
+  name: grok-4-20-experimental-beta-reasoning-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-experimental-beta-reasoning-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-multi-agent
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3847850467885769946'
+  name: grok-4-20-multi-agent
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-multi-agent@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-multi-agent@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-multi-agent-0309
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1973913212269273775'
+  name: grok-4-20-multi-agent-0309
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-multi-agent-0309@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent-0309
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    pdf: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-multi-agent-0309@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-multi-agent-beta-0309
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6334212235771243143'
+  name: grok-4-20-multi-agent-beta-0309
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-multi-agent-beta-0309@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent-beta-0309
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-multi-agent-beta-0309@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-multi-agent-beta-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4262085234771103874'
+  name: grok-4-20-multi-agent-beta-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent-beta-latest
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-multi-agent-experimental-beta-0304
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10932423291093535405'
+  name: grok-4-20-multi-agent-experimental-beta-0304
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-multi-agent-experimental-beta-0304@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent-experimental-beta-0304
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-multi-agent-experimental-beta-0304@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-multi-agent-experimental-beta-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2905224066740967254'
+  name: grok-4-20-multi-agent-experimental-beta-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent-experimental-beta-latest
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-multi-agent-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream operation paths in registry: /v1/responses
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10839472019876691659'
+  name: grok-4-20-multi-agent-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-multi-agent-latest
+  operations:
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: false
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      responses:
+        prompt_cache_key: {type: text}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-non-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1321116213754516526'
+  name: grok-4-20-non-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-non-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-non-reasoning-gv2
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2217981754276908647'
+  name: grok-4-20-non-reasoning-gv2
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-non-reasoning-gv2@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-non-reasoning-gv2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-non-reasoning-gv2@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-non-reasoning-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6749151575120609709'
+  name: grok-4-20-non-reasoning-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-non-reasoning-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.20-reasoning
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17273255061006605433'
+  name: grok-4-20-reasoning
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-reasoning@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-reasoning-gv2
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '701714754256796753'
+  name: grok-4-20-reasoning-gv2
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-20-reasoning-gv2@1
+set:
+  provider: xai/xai@1
+  model: grok-4.20-reasoning-gv2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-reasoning-gv2@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.20-reasoning-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11630166229667086219'
+  name: grok-4-20-reasoning-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.20-reasoning-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.3
+# Provider source: https://api.x.ai/v1/language-models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9110092339073716453'
+  name: grok-4-3
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-3@1
+set:
+  provider: xai/xai@1
+  model: grok-4.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsToolCalls: true
+      supportsNoneEffort: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 1000000
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-3@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.3-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3194450253177564821'
+  name: grok-4-3-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.3-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsToolCalls: true
+      supportsNoneEffort: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.32000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.16000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.5
+# Provider source: https://api.x.ai/v1/language-models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13248351169198827213'
+  name: grok-4-5
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-5@1
+set:
+  provider: xai/xai@1
+  model: grok-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsToolCalls: true
+      efforts:
+      - minimal
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 500000
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-5@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.5-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14393116046888783736'
+  name: grok-4-5-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.5-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsToolCalls: true
+      efforts:
+      - minimal
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.6
+# Provider source: https://api.x.ai/v1/language-models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6009541203211287233'
+  name: grok-4-6
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: xai/xai@1
+  model: grok-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsToolCalls: true
+      efforts:
+      - minimal
+      - low
+      - medium
+      - high
+      - xhigh
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 500000
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '3.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.6-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13917755773599504939'
+  name: grok-4-6-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.6-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '3.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-4.7
+# Provider source: https://api.x.ai/v1/language-models
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3612199426958675365'
+  name: grok-4-7
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-4-7@1
+set:
+  provider: xai/xai@1
+  model: grok-4.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      alwaysEnabled: true
+      efforts:
+      - low
+      - medium
+      - high
+      - xhigh
+      defaultEffort: high
+    tool_call:
+      supportsCodeExecution: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+      native: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 500000
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 500000}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '3.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-7@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-4.7-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12159814127535739282'
+  name: grok-4-7-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-4.7-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '3.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-build-0.1
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream deprecation: 2026-11-19
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10166978528360109948'
+  name: grok-build-0-1
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-build-0-1@1
+set:
+  provider: xai/xai@1
+  model: grok-build-0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 256000
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-build-0-1@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-build-latest
+# Provider source: https://api.x.ai/v1/language-models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2389392592025871371'
+  name: grok-build-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-build-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    search:
+      webSearch: true
+    reasoning:
+      supportsToolCalls: true
+      efforts:
+      - minimal
+      - low
+      - medium
+      - high
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        prediction: {type: json}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+---
+# Registry: xai/grok-code-fast
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream deprecation: 2026-05-15
+# Upstream successor: xai/grok-build-0.1
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2097148270735444696'
+  name: grok-code-fast
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-code-fast@1
+set:
+  provider: xai/xai@1
+  model: grok-code-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        prediction: {type: json}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-code-fast@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-code-fast-1
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream deprecation: 2026-05-15
+# Upstream successor: xai/grok-build-0.1
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11993399460717072224'
+  name: grok-code-fast-1
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-code-fast-1@1
+set:
+  provider: xai/xai@1
+  model: grok-code-fast-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        prediction: {type: json}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-code-fast-1@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-code-fast-1-0825
+# Provider source: https://api.x.ai/v1/language-models
+# Upstream deprecation: 2026-05-15
+# Upstream successor: xai/grok-build-0.1
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8794286951948467217'
+  name: grok-code-fast-1-0825
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-code-fast-1-0825@1
+set:
+  provider: xai/xai@1
+  model: grok-code-fast-1-0825
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      supportsNoneEffort: false
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_image_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_completion_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        prediction: {type: json}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        prompt_cache_key: {type: text}
+        prompt_cache_retention: {type: select, choices: [{value: in_memory}, {value: 24h}]}
+        response_format: {type: select, choices: [{value: text}, {value: json_object}, {value: json_schema}], valueKey: type}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+        verbosity: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-code-fast-1-0825@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xai/grok-imagine-image
+# Provider source: https://docs.x.ai/docs/models
+# Upstream operation paths in registry: /v1/images/generations
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8987330162772880702'
+  name: grok-imagine-image
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-image@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+  limits:
+    input: 16000
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-image@1
+    fields:
+    - input_images
+    estimate: true
+---
+# Registry: xai/grok-imagine-image-2.0
+# Provider source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+# Upstream operation paths in registry: /v1/images/generations
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15176615186923291899'
+  name: grok-imagine-image-2-0
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-image-2-0@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image-2.0
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+  limits:
+    input: 64000
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.06'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  low-1024-x-1024-grok-imagine-image-2-0:
+    when: request.image.size == "1024x1024" && request.image.quality == "low"
+    priority: 40001
+    set:
+      price:
+        input_images:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+          source: lite
+          note: lite registry entry low/1024-x-1024/grok-imagine-image-2.0
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-image-2-0@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: xai/grok-imagine-image-2026-03-02
+# Provider source: https://docs.x.ai/docs/models
+# Upstream operation paths in registry: /v1/images/generations
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7839941613855539139'
+  name: grok-imagine-image-2026-03-02
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-image-2026-03-02@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image-2026-03-02
+  operations:
+  - image_generation
+  capabilities:
+    vision: {}
+    image_generation: {}
+  price:
+    input_images:
+      amount: '0.02'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+  limits:
+    input: 16000
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-image-2026-03-02@1
+    fields:
+    - input_images
+    estimate: true
+---
+# Registry: xai/grok-imagine-image-pro
+# Provider source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+# Upstream operation paths in registry: /v1/images/generations
+# Upstream deprecation: 2026-05-15
+# Upstream successor: xai/grok-imagine-image-2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13696607599169300441'
+  name: grok-imagine-image-pro
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-image-pro@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image-pro
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.06'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-image-pro@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: xai/grok-imagine-image-quality
+# Provider source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+# Upstream operation paths in registry: /v1/images/generations
+# Upstream deprecation: 2026-11-02
+# Upstream successor: xai/grok-imagine-image-2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6077193580056209157'
+  name: grok-imagine-image-quality
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-image-quality@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image-quality
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.06'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-image-quality@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: xai/grok-imagine-image-quality-20260403
+# Provider source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+# Upstream operation paths in registry: /v1/images/generations
+# Upstream deprecation: 2026-11-02
+# Upstream successor: xai/grok-imagine-image-2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17839712710167419175'
+  name: grok-imagine-image-quality-20260403
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-image-quality-20260403@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image-quality-20260403
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.06'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-image-quality-20260403@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: xai/grok-imagine-image-quality-latest
+# Provider source: https://docs.x.ai/developers/migration/imagine-image-quality-nov-2
+# Upstream operation paths in registry: /v1/images/generations
+# Upstream deprecation: 2026-11-02
+# Upstream successor: xai/grok-imagine-image-2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1685157566720985424'
+  name: grok-imagine-image-quality-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-imagine-image-quality-latest
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.04'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.06'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: image
+---
+# Registry: xai/grok-imagine-video
+# Provider source: https://docs.x.ai/docs/models/grok-imagine-video
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16203579809460726912'
+  name: grok-imagine-video
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-video@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-video
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_duration_ms:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.07'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-video@1
+    fields:
+    - input_images
+    - output_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-imagine-video-1.5
+# Provider source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7977364609110157239'
+  name: grok-imagine-video-1-5
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-video-1-5@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-video-1.5
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    input_images:
+      amount: '0.01'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_duration_ms:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.25'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-video-1-5@1
+    fields:
+    - input_images
+    - output_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-imagine-video-1.5-2026-05-30
+# Provider source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4465096083705885158'
+  name: grok-imagine-video-1-5-2026-05-30
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-video-1-5-2026-05-30@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-video-1.5-2026-05-30
+  operations:
+  - video_generation
+  capabilities:
+    vision: {}
+    audio: {}
+    video: {}
+  price:
+    input_images:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+    output_duration_ms:
+      amount: '0.08'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.25'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-video-1-5-2026-05-30@1
+    fields:
+    - input_images
+    - output_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-imagine-video-1.5-lite
+# Provider source: https://docs.x.ai/developers/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5352153208655026565'
+  name: grok-imagine-video-1-5-lite
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-video-1-5-lite@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-video-1.5-lite
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.01'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_duration_ms:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.02'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.03'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-video-1-5-lite@1
+    fields:
+    - input_images
+    - output_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-imagine-video-1.5-preview
+# Provider source: https://docs.x.ai/docs/models/grok-imagine-video-1.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12254077793179822697'
+  name: grok-imagine-video-1-5-preview
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-imagine-video-1-5-preview@1
+set:
+  provider: xai/xai@1
+  model: grok-imagine-video-1.5-preview
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+    audio: {}
+  price:
+    input_images:
+      amount: '0.01'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_duration_ms:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.25'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-imagine-video-1-5-preview@1
+    fields:
+    - input_images
+    - output_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-voice-2.0
+# Provider source: https://docs.x.ai/developers/pricing
+# Upstream operation paths in registry: /v1/realtime
+# Upstream successor: xai/grok-voice-3.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15915083005420401041'
+  name: grok-voice-2-0
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-voice-2-0@1
+set:
+  provider: xai/xai@1
+  model: grok-voice-2.0
+  operations:
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    audio_generation: {}
+    tool_call: {}
+  price:
+    input_duration_ms:
+      amount: '0.001333333333333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-voice-2-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-voice-3.0
+# Provider source: https://docs.x.ai/developers/pricing
+# Upstream operation paths in registry: /v1/realtime
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14095306872636403978'
+  name: grok-voice-3-0
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-voice-3-0@1
+set:
+  provider: xai/xai@1
+  model: grok-voice-3.0
+  operations:
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    audio_generation: {}
+    tool_call: {}
+    reasoning: {}
+  price:
+    input_duration_ms:
+      amount: '0.001333333333333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-voice-3-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-voice-latest
+# Provider source: https://docs.x.ai/developers/pricing
+# Upstream operation paths in registry: /v1/realtime
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18387561365844049797'
+  name: grok-voice-latest
+  namespace: xai
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: grok-voice-latest
+  operations:
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    audio_generation: {}
+    tool_call: {}
+  price:
+    input_duration_ms:
+      amount: '0.001333333333333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+---
+# Registry: xai/grok-voice-transcribe-1.0
+# Provider source: https://docs.x.ai/developers/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2026-10-02
+# Upstream successor: xai/grok-voice-transcribe-2.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1259493225706363152'
+  name: grok-voice-transcribe-1-0
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-voice-transcribe-1-0@1
+set:
+  provider: xai/xai@1
+  model: grok-voice-transcribe-1.0
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00002778'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-voice-transcribe-1-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: xai/grok-voice-transcribe-2.0
+# Provider source: https://docs.x.ai/developers/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7331594842674483335'
+  name: grok-voice-transcribe-2-0
+  namespace: xai
+  revision: '1'
+use: base-models/xai-grok-voice-transcribe-2-0@1
+set:
+  provider: xai/xai@1
+  model: grok-voice-transcribe-2.0
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00002778'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/xai-grok-voice-transcribe-2-0@1
+    fields:
+    - input_duration_ms
+    estimate: true

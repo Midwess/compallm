@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14086874562966822196'
+  name: fal-ai-speridlabs-iris-z-depth-to-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: speridlabs/iris-z/depth-to-image
+  price:
+    processed_megapixels:
+      amount: '0.14'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/speridlabs/iris-z/depth-to-image
+      note: Reference tariff from fal-ai/speridlabs-iris-z-depth-to-image@1.
+      estimate: true

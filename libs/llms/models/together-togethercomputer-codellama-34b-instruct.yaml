@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17107742718290957903'
+  name: together-togethercomputer-codellama-34b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: togethercomputer/CodeLlama-34b-Instruct
+  price:
+    output_tokens:
+      amount: '0.8000000000000001000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.
+    uncached_input_tokens:
+      amount: '0.8000000000000001000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      note: Catalog datasheet rate. Verify the current upstream tariff.

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9109265303836982675'
+  name: deepgram-streaming-keyterm
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/keyterm
+  price:
+    input_duration_ms:
+      amount: '0.00002167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/streaming-keyterm@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13498267095408931189'
+  name: fireworks-accounts-fireworks-models-glm-5p1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/glm-5p1
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-5p1@1.
+      estimate: true
+    output_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-5p1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-5p1@1.
+      estimate: true

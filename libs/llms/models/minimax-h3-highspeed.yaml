@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10325396975363570901'
+  name: minimax-h3-highspeed
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: minimax/h3-highspeed
+  price:
+    output_duration_ms:
+      amount: '0.03'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/minimax/h3-highspeed
+      note: Reference tariff from replicate/minimax-h3-highspeed@1.
+      estimate: true

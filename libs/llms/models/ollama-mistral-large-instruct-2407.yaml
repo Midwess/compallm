@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3399171469757780420'
+  name: ollama-mistral-large-instruct-2407
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ollama/ollama@1
+  model: mistral-large-instruct-2407
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/mistral-large-instruct-2407@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/mistral-large-instruct-2407@1.
+      estimate: true

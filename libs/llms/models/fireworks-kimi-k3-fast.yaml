@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13752501490559272742'
+  name: fireworks-kimi-k3-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: kimi-k3-fast
+  price:
+    cache_read_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/kimi-k3-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '22.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/kimi-k3-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/serverless/pricing
+      note: Reference tariff from fireworks/kimi-k3-fast@1.
+      estimate: true

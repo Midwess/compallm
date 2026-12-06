@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18242078734636485363'
+  namespace: base-models
+  name: aaditya-llama3-openbiollm-70b
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: aaditya/Llama3-OpenBioLLM-70B
+  price:
+    uncached_input_tokens:
+      amount: '3.50'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/aaditya/Llama3-OpenBioLLM-70B
+      note: Featherless metered API reference rate for aaditya/Llama3-OpenBioLLM-70B.
+    output_tokens:
+      amount: '8.30'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/aaditya/Llama3-OpenBioLLM-70B
+      note: Featherless metered API reference rate for aaditya/Llama3-OpenBioLLM-70B.
+    cache_read_tokens:
+      amount: '0.70'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://featherless.ai/models/aaditya/Llama3-OpenBioLLM-70B
+      note: Featherless metered API reference rate for aaditya/Llama3-OpenBioLLM-70B.

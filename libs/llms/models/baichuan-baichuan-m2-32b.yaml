@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9951781760250850647'
+  name: baichuan-baichuan-m2-32b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: baichuan/baichuan-m2-32b
+  price:
+    output_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baichuan-baichuan-m2-32b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baichuan-baichuan-m2-32b@1.
+      estimate: true

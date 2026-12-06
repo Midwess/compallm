@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12229652999864139098'
+  name: bedrock-mistral-mistral-large-2407-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: mistral.mistral-large-2407-v1:0
+  price:
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json
+      note: Reference tariff from bedrock/mistral-mistral-large-2407-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrock/USD/current/bedrock.json
+      note: Reference tariff from bedrock/mistral-mistral-large-2407-v1-0@1.
+      estimate: true

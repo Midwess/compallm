@@ -1,0 +1,10 @@
+DROP FUNCTION public.publish_router_routes();
+DROP FUNCTION public.restrict_routed_membership_changes();
+DROP FUNCTION public.check_router_route();
+DROP FUNCTION public.check_installed_model_scope();
+DROP FUNCTION public.check_installed_provider_scope();
+DROP FUNCTION public.check_facing_model_scope();
+DROP FUNCTION public.check_catalog_model_scope();
+DROP FUNCTION public.check_catalog_provider_scope();
+DROP FUNCTION public.catalog_reference_scope(bigint, bigint, bigint, bigint);
+DROP SEQUENCE public.catalog_row_id_seq;

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6110837360702488892'
+  name: openrouter-liquid-lfm-3-1-7b-free
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: liquid/lfm-3-1.7b:free
+  price:
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/liquid-lfm-3-1-7b-free@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/liquid-lfm-3-1-7b-free@1.
+      estimate: true

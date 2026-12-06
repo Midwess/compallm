@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5628836957332055471'
+  name: ibm-granite-granite-20b-code-instruct-8k
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: ibm-granite/granite-20b-code-instruct-8k
+  price:
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/ibm-granite/granite-20b-code-instruct-8k
+      note: Reference tariff from replicate/ibm-granite-granite-20b-code-instruct-8k@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/ibm-granite/granite-20b-code-instruct-8k
+      note: Reference tariff from replicate/ibm-granite-granite-20b-code-instruct-8k@1.
+      estimate: true

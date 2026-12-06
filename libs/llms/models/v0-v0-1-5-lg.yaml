@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17525136197630076385'
+  name: v0-v0-1-5-lg
+  namespace: base-models
+  revision: '1'
+set:
+  provider: v0/v0@1
+  model: v0-1.5-lg
+  price:
+    output_tokens:
+      amount: '75.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from v0/v0-1-5-lg@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from v0/v0-1-5-lg@1.
+      estimate: true

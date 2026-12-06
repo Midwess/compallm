@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18199891241368929829'
+  name: runwayml-seedream5-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: seedream5_flash
+  price:
+    output_images:
+      amount: '0.02'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/seedream5-flash@1.
+      estimate: true

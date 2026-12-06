@@ -1,0 +1,46 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9576782423980371457'
+  namespace: base-models
+  name: qwen-max
+  revision: '1'
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen-max
+  price:
+    uncached_input_tokens:
+      amount: '1.60'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+      note: Alibaba Cloud Model Studio Singapore reference rate for qwen-max. Alibaba identifies qwen-max as equivalent to the 2025-01-25 release. The -latest snapshot ID is listed in the retirement notice.
+    output_tokens:
+      amount: '6.40'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+      note: Alibaba Cloud Model Studio Singapore reference rate for qwen-max. Alibaba identifies qwen-max as equivalent to the 2025-01-25 release. The -latest snapshot ID is listed in the retirement notice.
+    cache_read_tokens:
+      amount: '0.32'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/qwen-max
+      note: Alibaba Cloud Model Studio Singapore reference rate for qwen-max. Alibaba identifies qwen-max as equivalent to the 2025-01-25 release. The -latest snapshot ID is listed in the retirement notice.
+use: base-models/qwen-qwen-max@1
+fallback:
+  price:
+  - use: base-models/qwen-qwen-max@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

@@ -1,0 +1,133 @@
+# Gnani (`gnani`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: gnani
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10520301904762221725'
+  name: gnani
+  namespace: gnani
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    prisma-v2-5: gnani/prisma-v2-5@1
+    prisma-v3-0: gnani/prisma-v3-0@1
+    timbre-v3-0: gnani/timbre-v3-0@1
+---
+# Registry: gnani/prisma-v2.5
+# Provider source: https://docs.gnani.ai/api/STT/models/prisma-v2-5
+# Upstream operation paths in registry: /v1/audio/transcriptions, /v1/realtime
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16077494980533656951'
+  name: prisma-v2-5
+  namespace: gnani
+  revision: '1'
+use: base-models/gnani-prisma-v3-0@1
+set:
+  price:
+    input_duration_ms:
+      amount: '27'
+      per:
+        quantity: '3600000'
+        unit: millisecond
+      currency: INR
+      estimate: true
+      source: https://www.callmissed.com/models/gnani-prisma-v3-0
+      note: CallMissed reference rate for gnani-prisma-v3-0.
+  provider: gnani/gnani@1
+  model: prisma-v2.5
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+fallback:
+  price:
+  - use: base-models/gnani-prisma-v3-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: gnani/prisma-v3.0
+# Provider source: https://docs.gnani.ai/api/STT/models/prisma-v3
+# Upstream operation paths in registry: /v1/audio/transcriptions, /v1/realtime
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7497966517554291685'
+  name: prisma-v3-0
+  namespace: gnani
+  revision: '1'
+use: base-models/gnani-prisma-v3-0@1
+set:
+  price:
+    input_duration_ms:
+      amount: '27'
+      per:
+        quantity: '3600000'
+        unit: millisecond
+      currency: INR
+      estimate: true
+      source: https://www.callmissed.com/models/gnani-prisma-v3-0
+      note: CallMissed reference rate for gnani-prisma-v3-0.
+  provider: gnani/gnani@1
+  model: prisma-v3.0
+  operations:
+  - audio_transcription
+  - realtime
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+fallback:
+  price:
+  - use: base-models/gnani-prisma-v3-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: gnani/timbre-v3.0
+# Provider source: https://docs.gnani.ai/api/TTS/tts-inference
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6115304987719798003'
+  name: timbre-v3-0
+  namespace: gnani
+  revision: '1'
+use: base-models/gnani-timbre-v3-0@1
+set:
+  price:
+    input_characters:
+      amount: '27'
+      per:
+        quantity: '10000'
+        unit: character
+      currency: INR
+      estimate: true
+      source: https://www.callmissed.com/models/gnani-timbre-v3-0
+      note: CallMissed reference rate for gnani-timbre-v3-0.
+  provider: gnani/gnani@1
+  model: timbre-v3.0
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+fallback:
+  price:
+  - use: base-models/gnani-timbre-v3-0@1
+    fields:
+    - input_characters
+    estimate: true

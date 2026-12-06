@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6576217371040071933'
+  name: fal-ai-fal-ai-kling-video-v1-6-standard-effects
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/kling-video/v1.6/standard/effects
+  price:
+    output_duration_ms:
+      amount: '0.056'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/kling-video/v1.6/standard/effects
+      note: Reference tariff from fal-ai/fal-ai-kling-video-v1-6-standard-effects@1.
+      estimate: true

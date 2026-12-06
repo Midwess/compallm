@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16963646028762519447'
+  name: mistralai-voxtral-small-2507
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/voxtral-small-2507
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/voxtral-small-25-07
+      note: Reference tariff from mistral/voxtral-small-2507@1.
+      estimate: true
+    output_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/voxtral-small-25-07
+      note: Reference tariff from mistral/voxtral-small-2507@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/voxtral-small-25-07
+      note: Reference tariff from mistral/voxtral-small-2507@1.
+      estimate: true

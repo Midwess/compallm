@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '330441415049513157'
+  name: minimax-minimax-m2-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: minimax/minimax-m2.7
+  price:
+    cache_read_tokens:
+      amount: '0.05916000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/minimax-m2-7@1.
+      estimate: true
+    output_tokens:
+      amount: '1.1832000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/minimax-m2-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2958000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/minimax-m2-7@1.
+      estimate: true

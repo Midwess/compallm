@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9506013956723020726'
+  name: sakana-fugu-ultra
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: sakana/fugu-ultra
+  price:
+    cache_read_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+      note: Reference tariff from empiriolabs/fugu-ultra-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '45.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+      note: Reference tariff from empiriolabs/fugu-ultra-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '7.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+      note: Reference tariff from empiriolabs/fugu-ultra-v1-0@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '3.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+          note: Reference tariff from empiriolabs/fugu-ultra-v1-0@1.
+          estimate: true
+        output_tokens:
+          amount: '67.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+          note: Reference tariff from empiriolabs/fugu-ultra-v1-0@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://empiriolabs.ai/models/fugu-ultra-v1-0
+          note: Reference tariff from empiriolabs/fugu-ultra-v1-0@1.
+          estimate: true

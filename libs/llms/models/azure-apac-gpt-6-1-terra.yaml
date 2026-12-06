@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2256524266533573603'
+  name: azure-apac-gpt-6-1-terra
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: apac/gpt-6.1-terra
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+      note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+      note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+      note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+      note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+          note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '3.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+          note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+          estimate: true
+        output_tokens:
+          amount: '9.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+          note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+          note: Reference tariff from azure/apac-gpt-6-1-terra@1.
+          estimate: true

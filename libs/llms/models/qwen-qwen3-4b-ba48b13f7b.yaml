@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7418045583598990965'
+  name: qwen-qwen3-4b-ba48b13f7b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: modelscope/modelscope@1
+  model: qwen/qwen3-4b
+  price:
+    output_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/qwen-qwen3-4b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/qwen-qwen3-4b@1.
+      estimate: true

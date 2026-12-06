@@ -996,6 +996,25 @@ type EndpointRequirements {
   configuration: EndpointConfiguration!
 }
 
+type FacingModel {
+  id: ID
+  name: String!
+  enabled: Boolean!
+  routerId: ID
+  replacementRouterIds: [ID!]!
+  routes(routerId: ID!): [FacingModelRoute!]
+}
+
+type FacingModelPayload {
+  node: FacingModel!
+}
+
+type FacingModelRoute {
+  id: ID!
+  name: String!
+  integratedModelId: ID!
+}
+
 type FeatureSupport {
   status: CapabilityStatus!
   pricing: CapabilityPricing
@@ -1036,6 +1055,52 @@ type ImageGenerationSupport {
   status: CapabilityStatus!
   pricing: CapabilityPricing
   configuration: ImageGenerationConfiguration
+}
+
+type IntegratedModel {
+  catalog: IntegratedModelCatalog!
+  id: ID!
+  integratedProviderId: ID!
+}
+
+type IntegratedModelCatalog {
+  name: String!
+  protocol: UpstreamProtocol
+  path: String
+  text: TextCapabilities!
+  contextTokens: ContextTokens
+  capabilities: [ProviderModelCapability!]!
+  inputPrice: String
+  outputPrice: String
+  cachedPrice: String
+}
+
+type IntegratedProvider {
+  catalog: IntegratedProviderCatalog!
+  models: [IntegratedModel!]!
+  id: ID!
+  organizationId: ID!
+  name: String!
+}
+
+type IntegratedProviderCatalog {
+  baseUrl: String
+  logoUrl: String
+  description: String
+}
+
+type IntegratedProviderConnection {
+  edges: [IntegratedProviderEdge!]!
+  pageInfo: PageInfo!
+}
+
+type IntegratedProviderEdge {
+  cursor: String!
+  node: IntegratedProvider!
+}
+
+type IntegratedProviderPayload {
+  node: IntegratedProvider!
 }
 
 type Invitation {
@@ -1219,8 +1284,10 @@ type ModelOperation {
 }
 
 type Mutation {
+  facingModelRouteRemove(facingModelId: ID!, routerId: ID!, routeId: ID!): FacingModelPayload!
   providerLogoUpload(input: ImageUploadInput!): ProviderLogoUploadPayload!
-  providerCreate(input: ProviderCreateFromCatalogInput!): ProviderPayload!
+  integratedProviderCreate(input: ProviderCreateFromCatalogInput!): IntegratedProviderPayload!
+  integratedModelRemove(integratedProviderId: ID!, integratedModelId: ID!): BooleanPayload!
   modelCatalogCustomize(providerCatalogId: ID!, id: ID!, input: ModelCatalogCustomizeInput!): ModelCatalogPayload!
   modelCatalogCreate(providerCatalogId: ID!, input: ModelCatalogCreateInput!): ModelCatalogPayload!
   modelCatalogReset(providerCatalogId: ID!, id: ID!): ModelCatalogPayload!
@@ -1427,19 +1494,6 @@ type PolicyActionEdge {
   node: PolicyAction!
 }
 
-type Provider {
-  logoUrl: String
-  description: String
-  connection: ConnectionConfiguration!
-  models: [ProviderModel!]!
-  "Stable provider identity, serialized as a string."
-  id: ID!
-  "Owning organization; a supplied identifier never grants access."
-  organizationId: ID!
-  "Provider display name within its organization."
-  name: String!
-}
-
 type ProviderCatalog {
   id: ID!
   name: String!
@@ -1467,16 +1521,6 @@ type ProviderCatalogPayload {
   node: ProviderCatalog!
 }
 
-type ProviderConnection {
-  edges: [ProviderEdge!]!
-  pageInfo: PageInfo!
-}
-
-type ProviderEdge {
-  cursor: String!
-  node: Provider!
-}
-
 type ProviderLogoUpload {
   id: String!
   upload: AvatarUpload!
@@ -1486,40 +1530,16 @@ type ProviderLogoUploadPayload {
   node: ProviderLogoUpload!
 }
 
-type ProviderModel {
-  capabilities: [ProviderModelCapability!]!
-  inputPrice: String
-  outputPrice: String
-  cachedPrice: String
-  protocol: UpstreamProtocol!
-  connection: ConnectionConfiguration!
-  text: TextCapabilities!
-  contextTokens: ContextTokens
-  "Stable configured-model identity, serialized as a string."
-  id: ID!
-  "Owning organization identity."
-  organizationId: ID!
-  "Owning provider identity."
-  providerId: ID!
-  "Configured upstream model name."
-  name: String!
-  "Configured availability; this flag alone does not authorize invocation."
-  enabled: Boolean!
-}
-
-type ProviderPayload {
-  node: Provider!
-}
-
 type Query {
+  facingModel(id: ID!): FacingModelPayload
   "Public global provider catalog; defaults to 20 providers and caps pages at 100."
   providerCatalogs(search: String, filter: ProviderCatalogFilterInput, orderBy: [ProviderCatalogOrderInput!], first: Int, last: Int, before: String, after: String, offset: Int): ProviderCatalogConnection!
   "Public provider defaults with a complete, unpaginated collection of database-ready models."
   providerCatalog(id: ID!): ProviderCatalogPayload
   "Public configuration defaults for one database-ready model, identified within its provider."
   modelCatalog(providerCatalogId: ID!, id: ID!): ModelCatalogPayload
-  providers(first: Int, after: String): ProviderConnection!
-  provider(id: ID!): ProviderPayload
+  integratedProviders(first: Int, after: String): IntegratedProviderConnection!
+  integratedProvider(id: ID!): IntegratedProviderPayload
   effectiveProviderCatalogs(search: String, first: Int, after: String): ProviderCatalogConnection!
   effectiveProviderCatalog(id: ID!): ProviderCatalogPayload
   effectiveModelCatalog(providerCatalogId: ID!, id: ID!): ModelCatalogPayload
@@ -1714,9 +1734,8 @@ type ThemePreferences {
 }
 
 type ThinkingBudget {
-  minTokens: Float!
+  minTokens: Float
   maxTokens: Float!
-  defaultTokens: Float
 }
 
 type ThinkingConfiguration {

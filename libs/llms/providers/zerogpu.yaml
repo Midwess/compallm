@@ -1,0 +1,753 @@
+# ZeroGPU (`zerogpu`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: zerogpu
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '18368269218958163057'
+  name: zerogpu
+  namespace: zerogpu
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.zerogpu.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash: zerogpu/deepseek-v4-1-flash@1
+    glm-5-3-flash: zerogpu/glm-5-3-flash@1
+    gpt-4-1-mini: zerogpu/gpt-4-1-mini@1
+    gpt-5-4-nano: zerogpu/gpt-5-4-nano@1
+    gpt-5-6-luna: zerogpu/gpt-5-6-luna@1
+    gpt-6-luna: zerogpu/gpt-6-luna@1
+    gpt-oss-120b: zerogpu/gpt-oss-120b@1
+    lfm2-5-1-2b-instruct: zerogpu/lfm2-5-1-2b-instruct@1
+    lfm2-5-1-2b-thinking: zerogpu/lfm2-5-1-2b-thinking@1
+    llama-3-1-8b-instruct-fast: zerogpu/llama-3-1-8b-instruct-fast@1
+    llama-3-2-3b-instruct-fast: zerogpu/llama-3-2-3b-instruct-fast@1
+    qwen3-30b-a3b-fp8: zerogpu/qwen3-30b-a3b-fp8@1
+    qwen3-6-35b-a3b: zerogpu/qwen3-6-35b-a3b@1
+---
+# Registry: zerogpu/deepseek-v4.1-flash
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18106458746446184605'
+  name: deepseek-v4-1-flash
+  namespace: zerogpu
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.003000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/glm-5.3-flash
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8239360019073466073'
+  name: glm-5-3-flash
+  namespace: zerogpu
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/gpt-4.1-mini
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15295155291415969787'
+  name: gpt-4-1-mini
+  namespace: zerogpu
+  revision: '1'
+use: base-models/openai-gpt-4-1-mini@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: gpt-4.1-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1047576
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-4-1-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/gpt-5.4-nano
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14639031834914323358'
+  name: gpt-5-4-nano
+  namespace: zerogpu
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: gpt-5.4-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/gpt-5.6-luna
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1148655750113614811'
+  name: gpt-5-6-luna
+  namespace: zerogpu
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: gpt-5.6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/gpt-6-luna
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12256380192032621569'
+  name: gpt-6-luna
+  namespace: zerogpu
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: gpt-6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/gpt-oss-120b
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '602267419954247059'
+  name: gpt-oss-120b
+  namespace: zerogpu
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/LFM2.5-1.2B-Instruct
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17935481224951639622'
+  name: lfm2-5-1-2b-instruct
+  namespace: zerogpu
+  revision: '1'
+use: base-models/zerogpu-lfm2-5-1-2b-instruct@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: LFM2.5-1.2B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zerogpu-lfm2-5-1-2b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/LFM2.5-1.2B-Thinking
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15743738453090222181'
+  name: lfm2-5-1-2b-thinking
+  namespace: zerogpu
+  revision: '1'
+use: base-models/zerogpu-lfm2-5-1-2b-thinking@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: LFM2.5-1.2B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zerogpu-lfm2-5-1-2b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/llama-3.1-8b-instruct-fast
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4658445986300793688'
+  name: llama-3-1-8b-instruct-fast
+  namespace: zerogpu
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-8b-instruct@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: llama-3.1-8b-instruct-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-8b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/llama-3.2-3b-instruct-fast
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15645983859409929475'
+  name: llama-3-2-3b-instruct-fast
+  namespace: zerogpu
+  revision: '1'
+use: base-models/zerogpu-llama-3-2-3b-instruct-fast@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: llama-3.2-3b-instruct-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zerogpu-llama-3-2-3b-instruct-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/qwen3-30b-a3b-fp8
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12858451560153137847'
+  name: qwen3-30b-a3b-fp8
+  namespace: zerogpu
+  revision: '1'
+use: base-models/zerogpu-qwen3-30b-a3b-fp8@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: qwen3-30b-a3b-fp8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 32768
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zerogpu-qwen3-30b-a3b-fp8@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: zerogpu/qwen3.6-35b-a3b
+# Provider source: https://docs.zerogpu.ai/docs/model-catalog
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9404071428403714739'
+  name: qwen3-6-35b-a3b
+  namespace: zerogpu
+  revision: '1'
+use: base-models/qwen-qwen3-6-35b-a3b@1
+set:
+  provider: zerogpu/zerogpu@1
+  model: qwen3.6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 16384
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

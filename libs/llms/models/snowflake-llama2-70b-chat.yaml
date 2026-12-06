@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13373724203887174930'
+  name: snowflake-llama2-70b-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: llama2-70b-chat
+  price:
+    output_tokens:
+      amount: '2.56'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.
+    uncached_input_tokens:
+      amount: '1.95'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://aws.amazon.com/bedrock/pricing/
+      note: Reference estimate using bedrock published rate in the catalog for meta.llama2-70b-chat-v1.

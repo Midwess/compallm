@@ -1,0 +1,26 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4402185960321146653'
+  name: openai-gpt-realtime-translate
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-realtime-translate
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    audio_generation: {}
+  price:
+    input_duration_ms:
+      amount: '0.000566666666667'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-realtime-translate@1.
+      estimate: true

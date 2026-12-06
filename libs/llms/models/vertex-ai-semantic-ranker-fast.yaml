@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17177589863225081938'
+  name: vertex-ai-semantic-ranker-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: semantic-ranker-fast
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/generative-ai-app-builder/pricing
+      note: Reference tariff from vertex-ai/semantic-ranker-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/generative-ai-app-builder/pricing
+      note: Reference tariff from vertex-ai/semantic-ranker-fast@1.
+      estimate: true
+    rerank_queries:
+      amount: '0.001'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      source: https://cloud.google.com/generative-ai-app-builder/pricing
+      note: Reference tariff from vertex-ai/semantic-ranker-fast@1.
+      estimate: true

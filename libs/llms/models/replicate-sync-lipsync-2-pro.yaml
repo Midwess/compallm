@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16731965010203240462'
+  name: replicate-sync-lipsync-2-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: sync/lipsync-2-pro
+  price:
+    output_duration_ms:
+      amount: '0.08325'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/sync/lipsync-2-pro
+      note: Reference tariff from replicate/sync-lipsync-2-pro@1.
+      estimate: true

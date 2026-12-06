@@ -56,29 +56,16 @@ async fn entity_creation_owns_ids_and_default_policy_relationships() {
             .cedar_source
             .contains(&format!("{}:{}", organization.id, roles[0].id))
     );
-    let mut model = compallm_core::model::Model {
-        id: 999,
-        organization_id: organization.id,
-        name: "Logical model".into(),
-        service_kind: compallm_core::provider::ServiceKind::Llm,
-        enabled: false,
-        text:Default::default(),
-        vision:Default::default(),
-        pdf:Default::default(),
-        audio:Default::default(),
-        video:Default::default(),
-        image_generation:Default::default(),
-        tools:Default::default(),
-        structured_output:Default::default(),
-        search:Default::default(),
-        limits: Default::default(),
-        billing:Some(serde_json::from_value(serde_json::json!({"request":{"rate":{"amount":"0","currency":"USD","quantity":1}}})).unwrap()),
-    };
-    let mut expected = model.clone();
+    let configuration =
+        compallm_core::facing_models::FacingModelConfiguration::new("Logical model");
+    let mut model =
+        compallm_core::facing_models::FacingModel::new(organization.id, configuration.clone());
+    assert!(model.revision().is_none());
     model.initialize_id().await.unwrap();
-    assert_ne!(model.id, expected.id);
-    expected.id = model.id;
-    assert_eq!(model, expected);
+    let revision = model.revision().unwrap();
+    assert_eq!(revision.revision.get(), 1);
+    assert_eq!(revision.row_id, revision.resource_id);
+    assert_eq!(model.configuration(), &configuration);
 }
 
 #[tokio::test]

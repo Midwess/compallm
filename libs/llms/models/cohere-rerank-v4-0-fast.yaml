@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1183075008152736537'
+  name: cohere-rerank-v4-0-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/rerank-v4.0-fast
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/pricing
+      note: Reference tariff from cohere/rerank-v4-0-fast@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cohere.com/pricing
+      note: Reference tariff from cohere/rerank-v4-0-fast@1.
+      estimate: true
+    rerank_queries:
+      amount: '0.002'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      source: https://cohere.com/pricing
+      note: Reference tariff from cohere/rerank-v4-0-fast@1.
+      estimate: true

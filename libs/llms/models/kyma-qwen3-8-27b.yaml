@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12521362211937493928'
+  name: kyma-qwen3-8-27b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: qwen3.8-27b
+  price:
+    output_tokens:
+      amount: '2.732000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen3-8-27b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3826000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen3-8-27b@1.
+      estimate: true

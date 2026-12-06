@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6436132536032701577'
+  name: openai-gpt-5-5-cyber-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-5.5-cyber-preview
+  price:
+    cache_read_tokens:
+      amount: '1.25000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-5-cyber-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '75.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-5-cyber-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '12.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-5-5-cyber-preview@1.
+      estimate: true

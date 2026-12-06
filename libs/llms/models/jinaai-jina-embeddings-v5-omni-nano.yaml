@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16998570165389682012'
+  name: jinaai-jina-embeddings-v5-omni-nano
+  namespace: base-models
+  revision: '1'
+set:
+  provider: jina-ai/jina-ai@1
+  model: jinaai/jina-embeddings-v5-omni-nano
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.jina.ai/v1/models
+      note: Reference tariff from jina-ai/jina-embeddings-v5-omni-nano@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.jina.ai/v1/models
+      note: Reference tariff from jina-ai/jina-embeddings-v5-omni-nano@1.
+      estimate: true

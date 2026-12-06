@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '587829484930016448'
+  name: bedrock-us-twelvelabs-pegasus-1-5-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us.twelvelabs.pegasus-1-5-v1:0
+  price:
+    input_video_duration_ms:
+      amount: '0.49'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-twelvelabs-pegasus-v1-5.html
+      note: Reference tariff from bedrock/us-twelvelabs-pegasus-1-5-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '7.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-twelvelabs-pegasus-v1-5.html
+      note: Reference tariff from bedrock/us-twelvelabs-pegasus-1-5-v1-0@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6770445112183934874'
+  name: fal-ai-fal-ai-qwen-image-layered-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/qwen-image-layered/lora
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/qwen-image-layered/lora
+      note: Reference tariff from fal-ai/fal-ai-qwen-image-layered-lora@1.
+      estimate: true

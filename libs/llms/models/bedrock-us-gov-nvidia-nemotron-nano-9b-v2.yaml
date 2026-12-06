@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5710473739913945927'
+  name: bedrock-us-gov-nvidia-nemotron-nano-9b-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: us-gov.nvidia.nemotron-nano-9b-v2
+  price:
+    output_tokens:
+      amount: '0.276000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-9b-v2.html
+      note: Reference tariff from bedrock/us-gov-nvidia-nemotron-nano-9b-v2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.072000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-nvidia-nvidia-nemotron-nano-9b-v2.html
+      note: Reference tariff from bedrock/us-gov-nvidia-nemotron-nano-9b-v2@1.
+      estimate: true

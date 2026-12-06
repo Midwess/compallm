@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2818308316088091330'
+  name: mistralai-devstral-small
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vercel-ai-gateway/vercel-ai-gateway@1
+  model: mistralai/devstral-small
+  price:
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/mistral-devstral-small@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/mistral-devstral-small@1.
+      estimate: true

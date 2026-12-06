@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12811679629551369218'
+  name: ollama-internlm2-5-20b-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ollama/ollama@1
+  model: internlm2_5-20b-chat
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/internlm2-5-20b-chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from ollama/internlm2-5-20b-chat@1.
+      estimate: true

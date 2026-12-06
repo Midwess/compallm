@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14178858033776134120'
+  name: sambanova-llama-4-maverick-17b-128e-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sambanova/sambanova@1
+  model: Llama-4-Maverick-17B-128E-Instruct
+  price:
+    output_tokens:
+      amount: '1.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/llama-4-maverick-17b-128e-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.63000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.sambanova.ai/plans/pricing
+      note: Reference tariff from sambanova/llama-4-maverick-17b-128e-instruct@1.
+      estimate: true

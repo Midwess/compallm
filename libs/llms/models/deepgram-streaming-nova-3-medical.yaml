@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9408892293675637000'
+  name: deepgram-streaming-nova-3-medical
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/nova-3-medical
+  price:
+    input_duration_ms:
+      amount: '0.00012833'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.businesswire.com/news/home/20250303470439/en
+      note: Reference tariff from deepgram/streaming-nova-3-medical@1.
+      estimate: true

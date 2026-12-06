@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10450995804722589843'
+  name: deepgram-base-voicemail
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/base-voicemail
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/base-voicemail@1.
+      estimate: true

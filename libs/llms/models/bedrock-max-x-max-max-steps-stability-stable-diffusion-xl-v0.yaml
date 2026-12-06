@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3222458306302501853'
+  name: bedrock-max-x-max-max-steps-stability-stable-diffusion-xl-v0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: max-x-max/max-steps/stability.stable-diffusion-xl-v0
+  price:
+    output_images:
+      amount: '0.072'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/max-x-max-max-steps-stability-stable-diffusion-xl-v0@1.
+      estimate: true

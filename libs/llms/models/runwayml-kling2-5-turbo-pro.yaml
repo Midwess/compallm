@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1496824405941818965'
+  name: runwayml-kling2-5-turbo-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: kling2.5_turbo_pro
+  price:
+    output_duration_ms:
+      amount: '0.12'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/kling2-5-turbo-pro@1.
+      estimate: true

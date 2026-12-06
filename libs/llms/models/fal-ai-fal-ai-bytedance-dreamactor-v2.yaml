@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8981999658563538377'
+  name: fal-ai-fal-ai-bytedance-dreamactor-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/bytedance/dreamactor/v2
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/bytedance/dreamactor/v2
+      note: Reference tariff from fal-ai/fal-ai-bytedance-dreamactor-v2@1.
+      estimate: true

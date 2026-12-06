@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10826860910832137504'
+  name: fal-ai-hunyuan-world
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/hunyuan_world
+  price:
+    output_images:
+      amount: '0.15'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/hunyuan_world
+      note: Reference tariff from fal-ai/fal-ai-hunyuan-world@1.
+      estimate: true

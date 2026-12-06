@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2849104466718756097'
+  name: deepgram-nova-2-phonecall
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepgram/deepgram@1
+  model: deepgram/nova-2-phonecall
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://deepgram.com/pricing
+      note: Reference tariff from deepgram/nova-2-phonecall@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17679774934565692615'
+  name: microsoft-mai-code-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: github/github@1
+  model: microsoft/mai-code-2
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+      note: Reference tariff from github/mai-code-2@1.
+      estimate: true
+    output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+      note: Reference tariff from github/mai-code-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+      note: Reference tariff from github/mai-code-2@1.
+      estimate: true

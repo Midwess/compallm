@@ -1,0 +1,222 @@
+# ScaleDown (`scaledown`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: scaledown
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '15424999030063691452'
+  name: scaledown
+  namespace: scaledown
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    classify: scaledown/classify@1
+    compress: scaledown/compress@1
+    decisions: scaledown/decisions@1
+    extract: scaledown/extract@1
+    summarize: scaledown/summarize@1
+---
+# Registry: scaledown/classify
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11988222547086998278'
+  name: classify
+  namespace: scaledown
+  revision: '1'
+use: base-models/scaledown-classify@1
+set:
+  provider: scaledown/scaledown@1
+  model: classify
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: false
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/scaledown-classify@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaledown/compress
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11902832066057148573'
+  name: compress
+  namespace: scaledown
+  revision: '1'
+use: base-models/scaledown-compress@1
+set:
+  provider: scaledown/scaledown@1
+  model: compress
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/scaledown-compress@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaledown/decisions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14751730219118297888'
+  name: decisions
+  namespace: scaledown
+  revision: '1'
+use: base-models/scaledown-decisions@1
+set:
+  provider: scaledown/scaledown@1
+  model: decisions
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: false
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/scaledown-decisions@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaledown/extract
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14731694089336148452'
+  name: extract
+  namespace: scaledown
+  revision: '1'
+use: base-models/scaledown-extract@1
+set:
+  provider: scaledown/scaledown@1
+  model: extract
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: false
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/scaledown-extract@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaledown/summarize
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12986724359704898718'
+  name: summarize
+  namespace: scaledown
+  revision: '1'
+use: base-models/scaledown-summarize@1
+set:
+  provider: scaledown/scaledown@1
+  model: summarize
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/scaledown-summarize@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11980954257044007227'
+  name: anyscale-codellama-codellama-34b-instruct-hf
+  namespace: base-models
+  revision: '1'
+set:
+  provider: anyscale/anyscale@1
+  model: codellama/CodeLlama-34b-Instruct-hf
+  price:
+    output_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from anyscale/codellama-codellama-34b-instruct-hf@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from anyscale/codellama-codellama-34b-instruct-hf@1.
+      estimate: true

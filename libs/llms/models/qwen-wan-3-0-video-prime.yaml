@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16117393470511658881'
+  name: qwen-wan-3-0-video-prime
+  namespace: base-models
+  revision: '1'
+set:
+  provider: qwen-ai-platform/qwen-ai-platform@1
+  model: qwen/wan-3-0-video-prime
+  price:
+    output_duration_ms:
+      amount: '0.254399'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
+      note: Reference tariff from qwen-ai-platform/wan3-0-video-prime@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.254399'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
+          note: Reference tariff from qwen-ai-platform/wan3-0-video-prime@1.
+          estimate: true
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.0636'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
+          note: Reference tariff from qwen-ai-platform/wan3-0-video-prime@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.127199'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
+          note: Reference tariff from qwen-ai-platform/wan3-0-video-prime@1.
+          estimate: true

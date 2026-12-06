@@ -1,0 +1,856 @@
+# LlamaGate (`llamagate`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: llamagate
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '972449734708713097'
+  name: llamagate
+  namespace: llamagate
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.llamagate.dev/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    codellama-7b: llamagate/codellama-7b@1
+    deepseek-coder-6-7b: llamagate/deepseek-coder-6-7b@1
+    deepseek-r1-7b-qwen: llamagate/deepseek-r1-7b-qwen@1
+    deepseek-r1-8b: llamagate/deepseek-r1-8b@1
+    dolphin3-8b: llamagate/dolphin3-8b@1
+    gemma3-4b: llamagate/gemma3-4b@1
+    llama-3-1-8b: llamagate/llama-3-1-8b@1
+    llama-3-2-3b: llamagate/llama-3-2-3b@1
+    llava-7b: llamagate/llava-7b@1
+    mistral-7b-v0-3: llamagate/mistral-7b-v0-3@1
+    nomic-embed-text: llamagate/nomic-embed-text@1
+    openthinker-7b: llamagate/openthinker-7b@1
+    qwen2-5-coder-7b: llamagate/qwen2-5-coder-7b@1
+    qwen3-8b: llamagate/qwen3-8b@1
+    qwen3-embedding-8b: llamagate/qwen3-embedding-8b@1
+    qwen3-vl-8b: llamagate/qwen3-vl-8b@1
+---
+# Registry: llamagate/codellama-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1942576512921389230'
+  name: codellama-7b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-codellama-7b@1
+set:
+  provider: llamagate/llamagate@1
+  model: codellama-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 16384
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-codellama-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/deepseek-coder-6.7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3079132769766504512'
+  name: deepseek-coder-6-7b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-deepseek-coder-6-7b@1
+set:
+  provider: llamagate/llamagate@1
+  model: deepseek-coder-6.7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 16384
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-deepseek-coder-6-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/deepseek-r1-7b-qwen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2637858937865872895'
+  name: deepseek-r1-7b-qwen
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-deepseek-r1-7b-qwen@1
+set:
+  provider: llamagate/llamagate@1
+  model: deepseek-r1-7b-qwen
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 16384}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-deepseek-r1-7b-qwen@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/deepseek-r1-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2637949062118469897'
+  name: deepseek-r1-8b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-deepseek-r1-8b@1
+set:
+  provider: llamagate/llamagate@1
+  model: deepseek-r1-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 65536
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-deepseek-r1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/dolphin3-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15597180636614987010'
+  name: dolphin3-8b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-dolphin3-8b@1
+set:
+  provider: llamagate/llamagate@1
+  model: dolphin3-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-dolphin3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/gemma3-4b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10913535789778177077'
+  name: gemma3-4b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-gemma3-4b@1
+set:
+  provider: llamagate/llamagate@1
+  model: gemma3-4b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-gemma3-4b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/llama-3.1-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13347912350571949232'
+  name: llama-3-1-8b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-llama-3-1-8b@1
+set:
+  provider: llamagate/llamagate@1
+  model: llama-3.1-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-llama-3-1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/llama-3.2-3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3542943368254288835'
+  name: llama-3-2-3b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-llama-3-2-3b@1
+set:
+  provider: llamagate/llamagate@1
+  model: llama-3.2-3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-llama-3-2-3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/llava-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14216482907840111145'
+  name: llava-7b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-llava-7b@1
+set:
+  provider: llamagate/llamagate@1
+  model: llava-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 4096
+    output: 2048
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 2048}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-llava-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/mistral-7b-v0.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13530380690727173577'
+  name: mistral-7b-v0-3
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-mistral-7b-v0-3@1
+set:
+  provider: llamagate/llamagate@1
+  model: mistral-7b-v0.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-mistral-7b-v0-3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/nomic-embed-text
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13890243238353171154'
+  name: nomic-embed-text
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-nomic-embed-text@1
+set:
+  provider: llamagate/llamagate@1
+  model: nomic-embed-text
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/llamagate-nomic-embed-text@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: llamagate/openthinker-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1633031283479754899'
+  name: openthinker-7b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-openthinker-7b@1
+set:
+  provider: llamagate/llamagate@1
+  model: openthinker-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-openthinker-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/qwen2.5-coder-7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16433642993763347153'
+  name: qwen2-5-coder-7b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-qwen2-5-coder-7b@1
+set:
+  provider: llamagate/llamagate@1
+  model: qwen2.5-coder-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-qwen2-5-coder-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/qwen3-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18341405415243552875'
+  name: qwen3-8b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-qwen3-8b@1
+set:
+  provider: llamagate/llamagate@1
+  model: qwen3-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-qwen3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: llamagate/qwen3-embedding-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10274504965015128001'
+  name: qwen3-embedding-8b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-qwen3-embedding-8b@1
+set:
+  provider: llamagate/llamagate@1
+  model: qwen3-embedding-8b
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 40960
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/llamagate-qwen3-embedding-8b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: llamagate/qwen3-vl-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7227121787835540474'
+  name: qwen3-vl-8b
+  namespace: llamagate
+  revision: '1'
+use: base-models/llamagate-qwen3-vl-8b@1
+set:
+  provider: llamagate/llamagate@1
+  model: qwen3-vl-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.55000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/llamagate-qwen3-vl-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7198718048216917418'
+  name: tencent-hy-mt2-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: tencent/hy-mt2-30b-a3b
+  price:
+    output_tokens:
+      amount: '0.295'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tencent-hy-mt2-30b-a3b@1.
+    uncached_input_tokens:
+      amount: '0.074'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/tencent-hy-mt2-30b-a3b@1.

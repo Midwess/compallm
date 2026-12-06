@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9721969969438952929'
+  name: bedrock-cohere-rerank-v3-5-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: cohere.rerank-v3-5:0
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-rerank-3-5.md
+      note: Reference tariff from bedrock/cohere-rerank-v3-5-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-rerank-3-5.md
+      note: Reference tariff from bedrock/cohere-rerank-v3-5-0@1.
+      estimate: true
+    rerank_queries:
+      amount: '0.002'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-rerank-3-5.md
+      note: Reference tariff from bedrock/cohere-rerank-v3-5-0@1.
+      estimate: true

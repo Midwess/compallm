@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15091413101614695240'
+  name: fal-ai-bytedance-seedance-2-5-us-draft-complete
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bytedance/seedance-2.5/us/draft/complete
+  price:
+    output_duration_ms:
+      amount: '1.164'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/bytedance/seedance-2.5/us/draft/complete
+      note: Reference tariff from fal-ai/bytedance-seedance-2-5-us-draft-complete@1.
+      estimate: true

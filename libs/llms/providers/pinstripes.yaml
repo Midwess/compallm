@@ -1,0 +1,327 @@
+# Pinstripes (`pinstripes`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: pinstripes
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '198418917966131226'
+  name: pinstripes
+  namespace: pinstripes
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://pinstripes.io/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    ps-deepseek-v4-flash: pinstripes/ps-deepseek-v4-flash@1
+    ps-glm-4-5-air: pinstripes/ps-glm-4-5-air@1
+    ps-minimax-m2-7: pinstripes/ps-minimax-m2-7@1
+    ps-qwen3-30b-a3b: pinstripes/ps-qwen3-30b-a3b@1
+    ps-qwen3-6-35b-a3b: pinstripes/ps-qwen3-6-35b-a3b@1
+    ps-qwen3-coder-30b-a3b: pinstripes/ps-qwen3-coder-30b-a3b@1
+---
+# Registry: pinstripes/ps/deepseek-v4-flash
+# Provider source: https://pinstripes.io/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18279651088419373043'
+  name: ps-deepseek-v4-flash
+  namespace: pinstripes
+  revision: '1'
+use: base-models/pinstripes-ps-deepseek-v4-flash@1
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 163840
+    output: 163840
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 163840}
+fallback:
+  price:
+  - use: base-models/pinstripes-ps-deepseek-v4-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: pinstripes/ps/glm-4.5-air
+# Provider source: https://pinstripes.io/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17727136777226299445'
+  name: ps-glm-4-5-air
+  namespace: pinstripes
+  revision: '1'
+use: base-models/pinstripes-ps-glm-4-5-air@1
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/glm-4.5-air
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/pinstripes-ps-glm-4-5-air@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: pinstripes/ps/minimax-m2.7
+# Provider source: https://pinstripes.io/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3614032650080725931'
+  name: ps-minimax-m2-7
+  namespace: pinstripes
+  revision: '1'
+use: base-models/pinstripes-ps-minimax-m2-7@1
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/minimax-m2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call: {}
+  limits:
+    input: 1000192
+    output: 1000192
+  price:
+    uncached_input_tokens:
+      amount: '0.255000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.55000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1000192}
+fallback:
+  price:
+  - use: base-models/pinstripes-ps-minimax-m2-7@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: pinstripes/ps/qwen3-30b-a3b
+# Provider source: https://pinstripes.io/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7013772244058428205'
+  name: ps-qwen3-30b-a3b
+  namespace: pinstripes
+  revision: '1'
+use: base-models/pinstripes-ps-qwen3-30b-a3b@1
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/qwen3-30b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/pinstripes-ps-qwen3-30b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: pinstripes/ps/qwen3.6-35b-a3b
+# Provider source: https://pinstripes.io/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12671699977323461157'
+  name: ps-qwen3-6-35b-a3b
+  namespace: pinstripes
+  revision: '1'
+use: base-models/pinstripes-ps-qwen3-6-35b-a3b@1
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/qwen3.6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/pinstripes-ps-qwen3-6-35b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: pinstripes/ps/qwen3-coder-30b-a3b
+# Provider source: https://pinstripes.io/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8576130795395341358'
+  name: ps-qwen3-coder-30b-a3b
+  namespace: pinstripes
+  revision: '1'
+use: base-models/pinstripes-ps-qwen3-coder-30b-a3b@1
+set:
+  provider: pinstripes/pinstripes@1
+  model: ps/qwen3-coder-30b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/pinstripes-ps-qwen3-coder-30b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

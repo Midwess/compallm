@@ -1,0 +1,173 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10572202507737576800'
+  name: google-nano-banana-pro-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/nano-banana-pro-preview
+  price:
+    input_images:
+      amount: '0.0011'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/nano-banana-pro-preview@1.
+      estimate: true
+    output_images:
+      amount: '0.134'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/nano-banana-pro-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/nano-banana-pro-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/nano-banana-pro-preview@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+  input-cost-per-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '21.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+  output-image-tokens:
+    when: request.operation == "image_generation"
+    priority: 20
+    set:
+      price:
+        output_image_tokens:
+          amount: '120'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+  search-high:
+    when: request.search_context_size == "high"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+  search-low:
+    when: request.search_context_size == "low"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true
+  search-medium:
+    when: request.search_context_size == "medium"
+    priority: 10
+    set:
+      price:
+        search_queries:
+          amount: '0.014'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/nano-banana-pro-preview@1.
+          estimate: true

@@ -1,0 +1,937 @@
+# OVHCloud AI Endpoints (`ovhcloud`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: ovhcloud
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10030998307390195376'
+  name: ovhcloud
+  namespace: ovhcloud
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    deepseek-r1-distill-llama-70b: ovhcloud/deepseek-r1-distill-llama-70b@1
+    gpt-oss-120b: ovhcloud/gpt-oss-120b@1
+    gpt-oss-20b: ovhcloud/gpt-oss-20b@1
+    llama-3-1-8b-instruct: ovhcloud/llama-3-1-8b-instruct@1
+    llava-v1-6-mistral-7b-hf: ovhcloud/llava-v1-6-mistral-7b-hf@1
+    mamba-codestral-7b-v0-1: ovhcloud/mamba-codestral-7b-v0-1@1
+    meta-llama-3-1-70b-instruct: ovhcloud/meta-llama-3-1-70b-instruct@1
+    meta-llama-3-3-70b-instruct: ovhcloud/meta-llama-3-3-70b-instruct@1
+    mistral-7b-instruct-v0-3: ovhcloud/mistral-7b-instruct-v0-3@1
+    mistral-nemo-instruct-2407: ovhcloud/mistral-nemo-instruct-2407@1
+    mistral-small-3-2-24b-instruct-2506: ovhcloud/mistral-small-3-2-24b-instruct-2506@1
+    mixtral-8x7b-instruct-v0-1: ovhcloud/mixtral-8x7b-instruct-v0-1@1
+    qwen2-5-coder-32b-instruct: ovhcloud/qwen2-5-coder-32b-instruct@1
+    qwen2-5-vl-72b-instruct: ovhcloud/qwen2-5-vl-72b-instruct@1
+    qwen3-32b: ovhcloud/qwen3-32b@1
+---
+# Registry: ovhcloud/DeepSeek-R1-Distill-Llama-70B
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2748676096722927061'
+  name: deepseek-r1-distill-llama-70b
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-deepseek-r1-distill-llama-70b@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: DeepSeek-R1-Distill-Llama-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.67000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.67000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/ovhcloud-deepseek-r1-distill-llama-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/gpt-oss-120b
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16558222202582089694'
+  name: gpt-oss-120b
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131000}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/gpt-oss-20b
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4119285418604935160'
+  name: gpt-oss-20b
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131000}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Llama-3.1-8B-Instruct
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1187881874584278362'
+  name: llama-3-1-8b-instruct
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-llama-3-1-8b-instruct@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Llama-3.1-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-llama-3-1-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/llava-v1.6-mistral-7b-hf
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13227680544027616973'
+  name: llava-v1-6-mistral-7b-hf
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-llava-v1-6-mistral-7b-hf@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: llava-v1.6-mistral-7b-hf
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.29000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-llava-v1-6-mistral-7b-hf@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/mamba-codestral-7B-v0.1
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15760442609485719121'
+  name: mamba-codestral-7b-v0-1
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-mamba-codestral-7b-v0-1@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: mamba-codestral-7B-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-mamba-codestral-7b-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Meta-Llama-3_1-70B-Instruct
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14257832986321309642'
+  name: meta-llama-3-1-70b-instruct
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-meta-llama-3-1-70b-instruct@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Meta-Llama-3_1-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.67000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.67000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-meta-llama-3-1-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Meta-Llama-3_3-70B-Instruct
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11213041368287401537'
+  name: meta-llama-3-3-70b-instruct
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Meta-Llama-3_3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131000
+    output: 131000
+  price:
+    uncached_input_tokens:
+      amount: '0.67000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.67000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Mistral-7B-Instruct-v0.3
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1182651069485520091'
+  name: mistral-7b-instruct-v0-3
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-mistral-7b-instruct-v0-3@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Mistral-7B-Instruct-v0.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 127000
+    output: 127000
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 127000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-mistral-7b-instruct-v0-3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Mistral-Nemo-Instruct-2407
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2659885183817438197'
+  name: mistral-nemo-instruct-2407
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-mistral-nemo-instruct-2407@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Mistral-Nemo-Instruct-2407
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 118000
+    output: 118000
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 118000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-mistral-nemo-instruct-2407@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Mistral-Small-3.2-24B-Instruct-2506
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2241350050228044640'
+  name: mistral-small-3-2-24b-instruct-2506
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-mistral-small-3-2-24b-instruct-2506@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Mistral-Small-3.2-24B-Instruct-2506
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-mistral-small-3-2-24b-instruct-2506@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Mixtral-8x7B-Instruct-v0.1
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6660552593742074332'
+  name: mixtral-8x7b-instruct-v0-1
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-mixtral-8x7b-instruct-v0-1@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Mixtral-8x7B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.63000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-mixtral-8x7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Qwen2.5-Coder-32B-Instruct
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2682230590453351504'
+  name: qwen2-5-coder-32b-instruct
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/ovhcloud-qwen2-5-coder-32b-instruct@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Qwen2.5-Coder-32B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.87000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.87000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ovhcloud-qwen2-5-coder-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Qwen2.5-VL-72B-Instruct
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10149906604472016089'
+  name: qwen2-5-vl-72b-instruct
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/qwen-qwen2-5-vl-72b-instruct@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Qwen2.5-VL-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.91000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.91000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-vl-72b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ovhcloud/Qwen3-32B
+# Provider source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5688567262912062859'
+  name: qwen3-32b
+  namespace: ovhcloud
+  revision: '1'
+use: base-models/qwen-qwen3-32b@1
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Qwen3-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.23000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

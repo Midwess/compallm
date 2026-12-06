@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17912097139606178543'
+  name: mistralai-mistral-7b-instruct-v0-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: mistralai/mistral-7b-instruct-v0.3
+  price:
+    output_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://api.together.ai/v1/models
+      note: Reference estimate using together published rate in the catalog for mistralai/Mistral-7B-Instruct-v0.3.
+    uncached_input_tokens:
+      amount: '0.2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://api.together.ai/v1/models
+      note: Reference estimate using together published rate in the catalog for mistralai/Mistral-7B-Instruct-v0.3.

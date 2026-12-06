@@ -1,0 +1,56 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11402032700052938429'
+  name: vertex-ai-gemini-robotics-er-1-5-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: gemini-robotics-er-1.5-preview
+  price:
+    cache_read_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models#gemini-robotics-er-1-5-preview
+      note: Reference tariff from vertex-ai/gemini-robotics-er-1-5-preview@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models#gemini-robotics-er-1-5-preview
+      note: Reference tariff from vertex-ai/gemini-robotics-er-1-5-preview@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models#gemini-robotics-er-1-5-preview
+      note: Reference tariff from vertex-ai/gemini-robotics-er-1-5-preview@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models#gemini-robotics-er-1-5-preview
+      note: Reference tariff from vertex-ai/gemini-robotics-er-1-5-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models#gemini-robotics-er-1-5-preview
+      note: Reference tariff from vertex-ai/gemini-robotics-er-1-5-preview@1.
+      estimate: true

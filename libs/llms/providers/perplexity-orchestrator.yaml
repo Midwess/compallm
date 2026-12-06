@@ -1,0 +1,5508 @@
+# Perplexity Orchestrator (`perplexity_orchestrator`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: perplexity_orchestrator
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10904161422222159432'
+  name: perplexity-orchestrator
+  namespace: perplexity-orchestrator
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.perplexity.ai/orchestrator/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    anthropic-claude-fable-5: perplexity-orchestrator/anthropic-claude-fable-5@1
+    anthropic-claude-fable-5-1: perplexity-orchestrator/anthropic-claude-fable-5-1@1
+    anthropic-claude-fable-5-2: perplexity-orchestrator/anthropic-claude-fable-5-2@1
+    anthropic-claude-haiku-4-5: perplexity-orchestrator/anthropic-claude-haiku-4-5@1
+    anthropic-claude-haiku-5-5: perplexity-orchestrator/anthropic-claude-haiku-5-5@1
+    anthropic-claude-opus-4-5: perplexity-orchestrator/anthropic-claude-opus-4-5@1
+    anthropic-claude-opus-4-6: perplexity-orchestrator/anthropic-claude-opus-4-6@1
+    anthropic-claude-opus-4-7: perplexity-orchestrator/anthropic-claude-opus-4-7@1
+    anthropic-claude-opus-4-8: perplexity-orchestrator/anthropic-claude-opus-4-8@1
+    anthropic-claude-opus-5: perplexity-orchestrator/anthropic-claude-opus-5@1
+    anthropic-claude-opus-5-5: perplexity-orchestrator/anthropic-claude-opus-5-5@1
+    anthropic-claude-sonnet-4-5: perplexity-orchestrator/anthropic-claude-sonnet-4-5@1
+    anthropic-claude-sonnet-4-6: perplexity-orchestrator/anthropic-claude-sonnet-4-6@1
+    anthropic-claude-sonnet-5: perplexity-orchestrator/anthropic-claude-sonnet-5@1
+    anthropic-claude-sonnet-5-5: perplexity-orchestrator/anthropic-claude-sonnet-5-5@1
+    google-gemini-3-5-flash: perplexity-orchestrator/google-gemini-3-5-flash@1
+    google-gemini-3-5-flash-lite: perplexity-orchestrator/google-gemini-3-5-flash-lite@1
+    google-gemini-3-6-flash: perplexity-orchestrator/google-gemini-3-6-flash@1
+    google-gemini-3-7-flash: perplexity-orchestrator/google-gemini-3-7-flash@1
+    google-gemini-3-8-flash: perplexity-orchestrator/google-gemini-3-8-flash@1
+    google-gemini-4-hydrogen: perplexity-orchestrator/google-gemini-4-hydrogen@1
+    google-gemini-4-neon: perplexity-orchestrator/google-gemini-4-neon@1
+    openai-gpt-5: perplexity-orchestrator/openai-gpt-5@1
+    openai-gpt-5-1: perplexity-orchestrator/openai-gpt-5-1@1
+    openai-gpt-5-2: perplexity-orchestrator/openai-gpt-5-2@1
+    openai-gpt-5-3-codex: perplexity-orchestrator/openai-gpt-5-3-codex@1
+    openai-gpt-5-4: perplexity-orchestrator/openai-gpt-5-4@1
+    openai-gpt-5-4-mini: perplexity-orchestrator/openai-gpt-5-4-mini@1
+    openai-gpt-5-4-nano: perplexity-orchestrator/openai-gpt-5-4-nano@1
+    openai-gpt-5-5: perplexity-orchestrator/openai-gpt-5-5@1
+    openai-gpt-5-6-luna: perplexity-orchestrator/openai-gpt-5-6-luna@1
+    openai-gpt-5-6-sol: perplexity-orchestrator/openai-gpt-5-6-sol@1
+    openai-gpt-5-6-terra: perplexity-orchestrator/openai-gpt-5-6-terra@1
+    openai-gpt-5-mini: perplexity-orchestrator/openai-gpt-5-mini@1
+    openai-gpt-5-nano: perplexity-orchestrator/openai-gpt-5-nano@1
+    openai-gpt-6-1-sol: perplexity-orchestrator/openai-gpt-6-1-sol@1
+    openai-gpt-6-1-terra: perplexity-orchestrator/openai-gpt-6-1-terra@1
+    openai-gpt-6-2-astra: perplexity-orchestrator/openai-gpt-6-2-astra@1
+    openai-gpt-6-2-sol: perplexity-orchestrator/openai-gpt-6-2-sol@1
+    openai-gpt-6-astra: perplexity-orchestrator/openai-gpt-6-astra@1
+    openai-gpt-6-luna: perplexity-orchestrator/openai-gpt-6-luna@1
+    openai-gpt-6-sol: perplexity-orchestrator/openai-gpt-6-sol@1
+    perplexity-deepseek-v4-pro-0813: perplexity-orchestrator/perplexity-deepseek-v4-pro-0813@1
+    perplexity-glm-5-3: perplexity-orchestrator/perplexity-glm-5-3@1
+    perplexity-glm-5-3-flash: perplexity-orchestrator/perplexity-glm-5-3-flash@1
+    perplexity-kimi-k3: perplexity-orchestrator/perplexity-kimi-k3@1
+    xai-grok-4-5: perplexity-orchestrator/xai-grok-4-5@1
+    xai-grok-4-6: perplexity-orchestrator/xai-grok-4-6@1
+    xai-grok-4-7: perplexity-orchestrator/xai-grok-4-7@1
+---
+# Registry: perplexity_orchestrator/anthropic/claude-fable-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18052948368883241894'
+  name: anthropic-claude-fable-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-fable-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-fable-5-1
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4461928637199101614'
+  name: anthropic-claude-fable-5-1
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-1@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-fable-5-1
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-fable-5-2
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7315720084724184294'
+  name: anthropic-claude-fable-5-2
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-fable-5-2@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-fable-5-2
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-haiku-4-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4596844034191159153'
+  name: anthropic-claude-haiku-4-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-haiku-4-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-haiku-5-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14885697280793169482'
+  name: anthropic-claude-haiku-5-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-haiku-5-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-haiku-5-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: false
+      defaultEffort: medium
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-100k-tokens:
+    when: usage.input_tokens > 100000
+    priority: 200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-1hr-above-100k-tokens:
+    when: usage.input_tokens > 100000 && request.cache_ttl_seconds == 3600
+    priority: 4200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-opus-4-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17361494296577157926'
+  name: anthropic-claude-opus-4-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-opus-4-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-opus-4-6
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3228580815114105174'
+  name: anthropic-claude-opus-4-6
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-6@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-opus-4-6
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsLegacyThinking: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-opus-4-7
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13812744882609557992'
+  name: anthropic-claude-opus-4-7
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-opus-4-7
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-opus-4-8
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '886424731256362760'
+  name: anthropic-claude-opus-4-8
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-8@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-opus-4-8
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-8@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-opus-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10291638278641614006'
+  name: anthropic-claude-opus-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-opus-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '6.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-opus-5-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14108908873444621363'
+  name: anthropic-claude-opus-5-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-opus-5-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-opus-5-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      defaultEffort: medium
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-sonnet-4-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7549737522445645893'
+  name: anthropic-claude-sonnet-4-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-sonnet-4-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-sonnet-4-6
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12006484759860845012'
+  name: anthropic-claude-sonnet-4-6
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-sonnet-4-6
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      supportsLegacyThinking: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-sonnet-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11954917752258682432'
+  name: anthropic-claude-sonnet-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-sonnet-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/anthropic/claude-sonnet-5-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12677046697693424863'
+  name: anthropic-claude-sonnet-5-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: anthropic/claude-sonnet-5-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      supportsBreakpoints: true
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-3.5-flash
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2653601841827001139'
+  name: google-gemini-3-5-flash
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-3-5-flash@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-3.5-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '9.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-3.5-flash-lite
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7831365273873519716'
+  name: google-gemini-3-5-flash-lite
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-3-5-flash-lite@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-3.5-flash-lite
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash-lite@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-3.6-flash
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '750562850219874062'
+  name: google-gemini-3-6-flash
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-3-6-flash@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-3.6-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-6-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-3.7-flash
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13653649456257706142'
+  name: google-gemini-3-7-flash
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-3.7-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-3.8-flash
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16198124351092035381'
+  name: google-gemini-3-8-flash
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-3-8-flash@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-3.8-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-4-hydrogen
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10979721678829173918'
+  name: google-gemini-4-hydrogen
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-4-hydrogen@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-4-hydrogen
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-hydrogen@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/google/gemini-4-neon
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11320171396724418524'
+  name: google-gemini-4-neon
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/google-gemini-4-neon@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: google/gemini-4-neon
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-neon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15476242898980908199'
+  name: openai-gpt-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.1
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14071343032541023373'
+  name: openai-gpt-5-1
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-1@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.1
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.2
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15290326609716071186'
+  name: openai-gpt-5-2
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-2@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.2
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.175000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.875000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.35000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '3.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '28.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.3-codex
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '202405455059578015'
+  name: openai-gpt-5-3-codex
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-3-codex@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.3-codex
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '28.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.175000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.75000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '14.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.7000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '7.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '56.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-3-codex@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.4
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4021477867869821217'
+  name: openai-gpt-5-4
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-4@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.4
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '22.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '11.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '45.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.4-mini
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2378027744286196120'
+  name: openai-gpt-5-4-mini
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-4-mini@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.4-mini
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0375000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.375000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.15000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.4-nano
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12099098121829673797'
+  name: openai-gpt-5-4-nano
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-4-nano@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.4-nano
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.01000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-4-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13996840424546286149'
+  name: openai-gpt-5-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '30.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '45.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '22.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '90.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.6-luna
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3003613852428225162'
+  name: openai-gpt-5-6-luna
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.6-luna
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.02000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.9000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.08000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.01000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.6-sol
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7753050711673314046'
+  name: openai-gpt-5-6-sol
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.6-sol
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '40.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5.6-terra
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13775917307522739566'
+  name: openai-gpt-5-6-terra
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5.6-terra
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '18.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '9.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '36.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '24.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5-mini
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14409678175028780963'
+  name: openai-gpt-5-mini
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-mini@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5-mini
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-5-nano
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16706372193577425845'
+  name: openai-gpt-5-nano
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-5-nano@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-5-nano
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.005000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0025000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.025000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.01000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-nano@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6.1-sol
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3358864813323816843'
+  name: openai-gpt-6-1-sol
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6.1-sol
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6.1-terra
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17691386107443377486'
+  name: openai-gpt-6-1-terra
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-1-terra@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6.1-terra
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '3.75000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.025000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6.2-astra
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16334157387411201394'
+  name: openai-gpt-6-2-astra
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-2-astra@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6.2-astra
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 872000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '8.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '40.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '60.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '40.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '1.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '32.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '120.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '16.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '80.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6.2-sol
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2466586073372169903'
+  name: openai-gpt-6-2-sol
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-2-sol@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6.2-sol
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 872000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-2-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6-astra
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7808714433455548358'
+  name: openai-gpt-6-astra
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6-astra
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '12.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '50.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '75.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '12.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '37.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '50.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '40.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '150.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '25.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '100.0000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6-luna
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14514209503022721988'
+  name: openai-gpt-6-luna
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6-luna
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '0.125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.02000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.75000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.01000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.375000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.04000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.0625000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.005000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.05000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.02000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/openai/gpt-6-sol
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7126848026674013075'
+  name: openai-gpt-6-sol
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/openai-gpt-6-sol@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: openai/gpt-6-sol
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 922000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    cache_write_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '15.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.2000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '7.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_write_tokens:
+          amount: '10.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.8000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '8.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '30.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '1.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.1000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.00000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/perplexity/deepseek-v4-pro-0813
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1138426600197483423'
+  name: perplexity-deepseek-v4-pro-0813
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/perplexity-deepseek-v4-pro-0813@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: perplexity/deepseek-v4-pro-0813
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/perplexity/glm-5.3
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15832875300869762091'
+  name: perplexity-glm-5-3
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/perplexity-glm-5-3@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: perplexity/glm-5.3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/perplexity/glm-5.3-flash
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6479015885141478010'
+  name: perplexity-glm-5-3-flash
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/perplexity-glm-5-3-flash@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: perplexity/glm-5.3-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/perplexity/kimi-k3
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9652142764560622723'
+  name: perplexity-kimi-k3
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/perplexity-kimi-k3@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: perplexity/kimi-k3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/perplexity-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/xai/grok-4.5
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13962557731786814618'
+  name: xai-grok-4-5
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/xai-grok-4-5@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: xai/grok-4.5
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.6000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-5@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/xai/grok-4.6
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12482538592822974374'
+  name: xai-grok-4-6
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: xai/grok-4.6
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: perplexity_orchestrator/xai/grok-4.7
+# Provider source: https://docs.perplexity.ai/docs/orchestrator/models
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10701546822335132259'
+  name: xai-grok-4-7
+  namespace: perplexity-orchestrator
+  revision: '1'
+use: base-models/xai-grok-4-7@1
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: xai/grok-4.7
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 500000
+    output: 500000
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '4.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '12.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-7@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

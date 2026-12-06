@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18051189303730635176'
+  name: qwen-qwen3-5-27b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: qwen/qwen3.5-27b
+  price:
+    output_tokens:
+      amount: '2.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-5-27b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.26000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://deepinfra.com/pricing
+      note: Reference tariff from deepinfra/qwen-qwen3-5-27b@1.
+      estimate: true

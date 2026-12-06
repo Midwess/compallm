@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2022960714974808844'
+  name: together-prism-ml-ternary-bonsai-27b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: Prism-ML/Ternary-Bonsai-27B
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.together.ai/docs/serverless-models
+      note: Reference tariff from together/prism-ml-ternary-bonsai-27b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.together.ai/docs/serverless-models
+      note: Reference tariff from together/prism-ml-ternary-bonsai-27b@1.
+      estimate: true

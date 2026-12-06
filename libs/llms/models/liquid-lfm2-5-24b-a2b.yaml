@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13262221674619093637'
+  name: liquid-lfm2-5-24b-a2b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: liquid/lfm2.5-24b-a2b
+  price:
+    cache_read_tokens:
+      amount: '0.025'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/liquid-lfm-2-5-24b-a2b@1.
+    output_tokens:
+      amount: '0.7'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/liquid-lfm-2-5-24b-a2b@1.
+    uncached_input_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/liquid-lfm-2-5-24b-a2b@1.

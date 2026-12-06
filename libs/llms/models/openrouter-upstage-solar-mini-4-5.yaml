@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11363989834854597271'
+  name: openrouter-upstage-solar-mini-4-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: upstage/solar-mini-4-5
+  price:
+    cache_read_tokens:
+      amount: '0.001'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/upstage-solar-mini-4-5@1.
+    output_tokens:
+      amount: '0.04'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/upstage-solar-mini-4-5@1.
+    uncached_input_tokens:
+      amount: '0.01'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/upstage-solar-mini-4-5@1.

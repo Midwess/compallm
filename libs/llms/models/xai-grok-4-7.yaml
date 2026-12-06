@@ -1,0 +1,144 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11316372856010679272'
+  name: xai-grok-4-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: xai/xai@1
+  model: xai/grok-4.7
+  price:
+    cache_read_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-7@1.
+      estimate: true
+    input_image_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-7@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.x.ai/v1/language-models
+      note: Reference tariff from xai/grok-4-7@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+  cache-read-input-token-cost-above-200k-tokens-batches:
+    when: usage.input_tokens >= 200000 && request.batch == true
+    priority: 10300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '9.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+        output_tokens:
+          amount: '4.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.x.ai/v1/language-models
+          note: Reference tariff from xai/grok-4-7@1.
+          estimate: true

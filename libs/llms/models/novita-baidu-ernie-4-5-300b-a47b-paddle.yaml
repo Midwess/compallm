@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14928668201614991514'
+  name: novita-baidu-ernie-4-5-300b-a47b-paddle
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: baidu/ernie-4.5-300b-a47b-paddle
+  price:
+    output_tokens:
+      amount: '1.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baidu-ernie-4-5-300b-a47b-paddle@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baidu-ernie-4-5-300b-a47b-paddle@1.
+      estimate: true

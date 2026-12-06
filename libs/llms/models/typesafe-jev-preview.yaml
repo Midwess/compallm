@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4355434794101762074'
+  name: typesafe-jev-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: typesafe/typesafe@1
+  model: jev-preview
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.typesafe.ai/models
+      note: Reference tariff from typesafe/jev-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.typesafe.ai/models
+      note: Reference tariff from typesafe/jev-preview@1.
+      estimate: true

@@ -1,0 +1,40 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1210870623166154500'
+  name: google-gemini-3-5-transcribe
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-3.5-transcribe
+  capabilities:
+    audio: {}
+  price:
+    input_audio_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-5-transcribe@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-5-transcribe@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/gemini-3-5-transcribe@1.
+      estimate: true

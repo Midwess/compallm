@@ -1,0 +1,98 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7539333719964738702'
+  name: vertex-ai-deep-research-pro-preview-12-2025
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: deep-research-pro-preview-12-2025
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    input_images:
+      amount: '0.0011'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    output_image_tokens:
+      amount: '120'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    output_images:
+      amount: '0.134'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    output_tokens:
+      amount: '12.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+          estimate: true
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/deep-research-pro-preview-12-2025@1.
+          estimate: true

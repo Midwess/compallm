@@ -1,7 +1,7 @@
-//! A model-scoped TCP router.
+//! A TCP router backed by SEC and io_uring.
 pub mod connection;
 pub mod router;
 
-pub use connection::{ConfiguredConnection, Connection, ConnectionEvent};
-pub use router::{ConnectionPool, Router};
+pub use connection::Connection;
+pub use router::{ConnectionEvent, Router, events, handler, is_llm_target};
 pub use sec;

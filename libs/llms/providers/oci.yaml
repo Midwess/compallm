@@ -1,0 +1,2703 @@
+# OCI (`oci`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: oci
+# Provider setup fields: oci_compartment_id, oci_fingerprint, oci_key, oci_region, oci_tenancy, oci_user
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8620171252392964131'
+  name: oci
+  namespace: oci
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    cohere-command-a-03-2025: oci/cohere-command-a-03-2025@1
+    cohere-command-a-reasoning: oci/cohere-command-a-reasoning@1
+    cohere-command-a-reasoning-08-2025: oci/cohere-command-a-reasoning-08-2025@1
+    cohere-command-a-translate-08-2025: oci/cohere-command-a-translate-08-2025@1
+    cohere-command-a-vision: oci/cohere-command-a-vision@1
+    cohere-command-a-vision-07-2025: oci/cohere-command-a-vision-07-2025@1
+    cohere-command-latest: oci/cohere-command-latest@1
+    cohere-command-plus-latest: oci/cohere-command-plus-latest@1
+    cohere-command-r-08-2024: oci/cohere-command-r-08-2024@1
+    cohere-command-r-plus-08-2024: oci/cohere-command-r-plus-08-2024@1
+    cohere-embed-english-image-v3-0: oci/cohere-embed-english-image-v3-0@1
+    cohere-embed-english-light-image-v3-0: oci/cohere-embed-english-light-image-v3-0@1
+    cohere-embed-english-light-v3-0: oci/cohere-embed-english-light-v3-0@1
+    cohere-embed-english-v3-0: oci/cohere-embed-english-v3-0@1
+    cohere-embed-multilingual-image-v3-0: oci/cohere-embed-multilingual-image-v3-0@1
+    cohere-embed-multilingual-light-image-v3-0: oci/cohere-embed-multilingual-light-image-v3-0@1
+    cohere-embed-multilingual-light-v3-0: oci/cohere-embed-multilingual-light-v3-0@1
+    cohere-embed-multilingual-v3-0: oci/cohere-embed-multilingual-v3-0@1
+    cohere-embed-v4-0: oci/cohere-embed-v4-0@1
+    google-gemini-2-5-flash: oci/google-gemini-2-5-flash@1
+    google-gemini-2-5-flash-lite: oci/google-gemini-2-5-flash-lite@1
+    google-gemini-2-5-pro: oci/google-gemini-2-5-pro@1
+    meta-llama-3-1-405b-instruct: oci/meta-llama-3-1-405b-instruct@1
+    meta-llama-3-1-70b-instruct: oci/meta-llama-3-1-70b-instruct@1
+    meta-llama-3-1-8b-instruct: oci/meta-llama-3-1-8b-instruct@1
+    meta-llama-3-2-11b-vision-instruct: oci/meta-llama-3-2-11b-vision-instruct@1
+    meta-llama-3-2-90b-vision-instruct: oci/meta-llama-3-2-90b-vision-instruct@1
+    meta-llama-3-3-70b-instruct: oci/meta-llama-3-3-70b-instruct@1
+    meta-llama-3-3-70b-instruct-fp8-dynamic: oci/meta-llama-3-3-70b-instruct-fp8-dynamic@1
+    meta-llama-4-maverick-17b-128e-instruct-fp8: oci/meta-llama-4-maverick-17b-128e-instruct-fp8@1
+    meta-llama-4-scout-17b-16e-instruct: oci/meta-llama-4-scout-17b-16e-instruct@1
+    openai-gpt-5: oci/openai-gpt-5@1
+    openai-gpt-5-mini: oci/openai-gpt-5-mini@1
+    openai-gpt-5-nano: oci/openai-gpt-5-nano@1
+    openai-gpt-oss-120b: oci/openai-gpt-oss-120b@1
+    openai-gpt-oss-20b: oci/openai-gpt-oss-20b@1
+    xai-grok-3: oci/xai-grok-3@1
+    xai-grok-3-fast: oci/xai-grok-3-fast@1
+    xai-grok-3-mini: oci/xai-grok-3-mini@1
+    xai-grok-3-mini-fast: oci/xai-grok-3-mini-fast@1
+    xai-grok-4: oci/xai-grok-4@1
+    xai-grok-4-1-fast: oci/xai-grok-4-1-fast@1
+    xai-grok-4-20: oci/xai-grok-4-20@1
+    xai-grok-4-20-0309-non-reasoning: oci/xai-grok-4-20-0309-non-reasoning@1
+    xai-grok-4-20-0309-reasoning: oci/xai-grok-4-20-0309-reasoning@1
+    xai-grok-4-20-multi-agent: oci/xai-grok-4-20-multi-agent@1
+    xai-grok-4-20-non-reasoning: oci/xai-grok-4-20-non-reasoning@1
+    xai-grok-4-20-reasoning: oci/xai-grok-4-20-reasoning@1
+    xai-grok-4-fast: oci/xai-grok-4-fast@1
+    xai-grok-code-fast-1: oci/xai-grok-code-fast-1@1
+---
+# Registry: oci/cohere.command-a-03-2025
+# Provider source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15612542174158226439'
+  name: cohere-command-a-03-2025
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-a-03-2025@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-03-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-a-03-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-a-reasoning
+# Provider source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18114712784683759047'
+  name: cohere-command-a-reasoning
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-a-reasoning@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+  limits:
+    input: 256000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-a-reasoning@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-a-reasoning-08-2025
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5531680150798139500'
+  name: cohere-command-a-reasoning-08-2025
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-a-reasoning-08-2025@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-reasoning-08-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-a-reasoning-08-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-a-translate-08-2025
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8209175014548815257'
+  name: cohere-command-a-translate-08-2025
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-a-translate-08-2025@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-translate-08-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 256000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.09000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-a-translate-08-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-a-vision
+# Provider source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5788938156911653597'
+  name: cohere-command-a-vision
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-a-vision@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-vision
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-a-vision@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-a-vision-07-2025
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1994800901264458879'
+  name: cohere-command-a-vision-07-2025
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-a-vision-07-2025@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-a-vision-07-2025
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-a-vision-07-2025@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-latest
+# Provider source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14477594944874086586'
+  name: cohere-command-latest
+  namespace: oci
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: cohere.command-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: oci/cohere.command-plus-latest
+# Provider source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12864258795026789679'
+  name: cohere-command-plus-latest
+  namespace: oci
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: cohere.command-plus-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: oci/cohere.command-r-08-2024
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17135220410365106459'
+  name: cohere-command-r-08-2024
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-r-08-2024@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-r-08-2024
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-r-08-2024@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.command-r-plus-08-2024
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9712923071396085479'
+  name: cohere-command-r-plus-08-2024
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-command-r-plus-08-2024@1
+set:
+  provider: oci/oci@1
+  model: cohere.command-r-plus-08-2024
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-cohere-command-r-plus-08-2024@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-english-image-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10411807445787827421'
+  name: cohere-embed-english-image-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-english-image-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-english-image-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-english-image-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-english-light-image-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16218850589004380905'
+  name: cohere-embed-english-light-image-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-english-light-image-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-english-light-image-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 384
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-english-light-image-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-english-light-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2156197106135014934'
+  name: cohere-embed-english-light-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-english-light-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-english-light-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 384
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-english-light-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-english-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15089698424013102468'
+  name: cohere-embed-english-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-english-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-english-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-english-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-multilingual-image-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/enterprise-ai/cost-estimator/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10257414472576306076'
+  name: cohere-embed-multilingual-image-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-multilingual-image-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-multilingual-image-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-multilingual-image-v3-0@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-multilingual-light-image-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1923022368743599092'
+  name: cohere-embed-multilingual-light-image-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-multilingual-light-image-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-multilingual-light-image-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 384
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-multilingual-light-image-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-multilingual-light-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9482797295985929748'
+  name: cohere-embed-multilingual-light-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-multilingual-light-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-multilingual-light-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 384
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-multilingual-light-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-multilingual-v3.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8112347114043226276'
+  name: cohere-embed-multilingual-v3-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-multilingual-v3-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-multilingual-v3.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1024
+  limits:
+    input: 512
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-multilingual-v3-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/cohere.embed-v4.0
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17474572679096583920'
+  name: cohere-embed-v4-0
+  namespace: oci
+  revision: '1'
+use: base-models/oci-cohere-embed-v4-0@1
+set:
+  provider: oci/oci@1
+  model: cohere.embed-v4.0
+  operations:
+  - embedding
+  capabilities:
+    embedding:
+      defaultDimensions: 1536
+      supportsImageInput: true
+    vision: {}
+  limits:
+    input: 128000
+  price:
+    input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/oci-cohere-embed-v4-0@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: oci/google.gemini-2.5-flash
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4689049926179310353'
+  name: google-gemini-2-5-flash
+  namespace: oci
+  revision: '1'
+use: base-models/oci-google-gemini-2-5-flash@1
+set:
+  provider: oci/oci@1
+  model: google.gemini-2.5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/oci-google-gemini-2-5-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/google.gemini-2.5-flash-lite
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '590323146063916569'
+  name: google-gemini-2-5-flash-lite
+  namespace: oci
+  revision: '1'
+use: base-models/oci-google-gemini-2-5-flash-lite@1
+set:
+  provider: oci/oci@1
+  model: google.gemini-2.5-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    audio: {}
+    video: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.075000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/oci-google-gemini-2-5-flash-lite@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/google.gemini-2.5-pro
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15749379114547982539'
+  name: google-gemini-2-5-pro
+  namespace: oci
+  revision: '1'
+use: base-models/oci-google-gemini-2-5-pro@1
+set:
+  provider: oci/oci@1
+  model: google.gemini-2.5-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    vision: {}
+    pdf: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/oci-google-gemini-2-5-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.1-405b-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15631347152811533296'
+  name: meta-llama-3-1-405b-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/oci-meta-llama-3-1-405b-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.1-405b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '10.68000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.68000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-meta-llama-3-1-405b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.1-70b-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '676092327376594083'
+  name: meta-llama-3-1-70b-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/oci-meta-llama-3-1-70b-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.1-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-meta-llama-3-1-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.1-8b-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4719375640767910028'
+  name: meta-llama-3-1-8b-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/oci-meta-llama-3-1-8b-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.1-8b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-meta-llama-3-1-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.2-11b-vision-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7246769462957716931'
+  name: meta-llama-3-2-11b-vision-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/oci-meta-llama-3-2-11b-vision-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.2-11b-vision-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+fallback:
+  price:
+  - use: base-models/oci-meta-llama-3-2-11b-vision-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.2-90b-vision-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7226664759862294666'
+  name: meta-llama-3-2-90b-vision-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/oci-meta-llama-3-2-90b-vision-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.2-90b-vision-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-meta-llama-3-2-90b-vision-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.3-70b-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16310111996634304188'
+  name: meta-llama-3-3-70b-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.3-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-3.3-70b-instruct-fp8-dynamic
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17276546094632770214'
+  name: meta-llama-3-3-70b-instruct-fp8-dynamic
+  namespace: oci
+  revision: '1'
+set:
+  provider: oci/oci@1
+  model: meta.llama-3.3-70b-instruct-fp8-dynamic
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4000
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4000}
+---
+# Registry: oci/meta.llama-4-maverick-17b-128e-instruct-fp8
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13674337278010554147'
+  name: meta-llama-4-maverick-17b-128e-instruct-fp8
+  namespace: oci
+  revision: '1'
+use: base-models/oci-meta-llama-4-maverick-17b-128e-instruct-fp8@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-4-maverick-17b-128e-instruct-fp8
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-meta-llama-4-maverick-17b-128e-instruct-fp8@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/meta.llama-4-scout-17b-16e-instruct
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7103774037610806828'
+  name: meta-llama-4-scout-17b-16e-instruct
+  namespace: oci
+  revision: '1'
+use: base-models/meta-llama-llama-4-scout-17b-instruct@1
+set:
+  provider: oci/oci@1
+  model: meta.llama-4-scout-17b-16e-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 10485760
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-scout-17b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/openai.gpt-5
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4186110530768024982'
+  name: openai-gpt-5
+  namespace: oci
+  revision: '1'
+use: base-models/oci-openai-gpt-5@1
+set:
+  provider: oci/oci@1
+  model: openai.gpt-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/oci-openai-gpt-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/openai.gpt-5-mini
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15250316674949576248'
+  name: openai-gpt-5-mini
+  namespace: oci
+  revision: '1'
+use: base-models/oci-openai-gpt-5-mini@1
+set:
+  provider: oci/oci@1
+  model: openai.gpt-5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/oci-openai-gpt-5-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/openai.gpt-5-nano
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6506408444710186226'
+  name: openai-gpt-5-nano
+  namespace: oci
+  revision: '1'
+use: base-models/oci-openai-gpt-5-nano@1
+set:
+  provider: oci/oci@1
+  model: openai.gpt-5-nano
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 272000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/oci-openai-gpt-5-nano@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/openai.gpt-oss-120b
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15154000626467040085'
+  name: openai-gpt-oss-120b
+  namespace: oci
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: oci/oci@1
+  model: openai.gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/openai.gpt-oss-20b
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12038227868975506984'
+  name: openai-gpt-oss-20b
+  namespace: oci
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: oci/oci@1
+  model: openai.gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-3
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10390113750644032390'
+  name: xai-grok-3
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-3@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-3-fast
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7692876767239117900'
+  name: xai-grok-3-fast
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-3-fast@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-3-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-3-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-3-mini
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '188551305840441636'
+  name: xai-grok-3-mini
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-3-mini@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-3-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-3-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-3-mini-fast
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16358709454932287482'
+  name: xai-grok-3-mini-fast
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-3-mini-fast@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-3-mini-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-3-mini-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7847783607396998066'
+  name: xai-grok-4
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.1-fast
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18091524458665517089'
+  name: xai-grok-4-1-fast
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4-1-fast@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.1-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4-1-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.20
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10358007127883335525'
+  name: xai-grok-4-20
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4-20@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4-20@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.20-0309-non-reasoning
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11806116643107355004'
+  name: xai-grok-4-20-0309-non-reasoning
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4-20-0309-non-reasoning@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20-0309-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4-20-0309-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.20-0309-reasoning
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8430259667665658858'
+  name: xai-grok-4-20-0309-reasoning
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4-20-0309-reasoning@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20-0309-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4-20-0309-reasoning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.20-multi-agent
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10762473428400627867'
+  name: xai-grok-4-20-multi-agent
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4-20-multi-agent@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20-multi-agent
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4-20-multi-agent@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.20-non-reasoning
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12387204562261789041'
+  name: xai-grok-4-20-non-reasoning
+  namespace: oci
+  revision: '1'
+use: base-models/xai-grok-4-20-0309-non-reasoning@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20-non-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-0309-non-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4.20-reasoning
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8786022934294598778'
+  name: xai-grok-4-20-reasoning
+  namespace: oci
+  revision: '1'
+use: base-models/xai-grok-4-20-0309-reasoning@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4.20-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        uncached_input_tokens:
+          amount: '2.5000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-0309-reasoning@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-4-fast
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1839195802150582199'
+  name: xai-grok-4-fast
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-4-fast@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-4-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-4-fast@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: oci/xai.grok-code-fast-1
+# Provider source: https://www.oracle.com/artificial-intelligence/generative-ai/generative-ai-service/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8890803030851718800'
+  name: xai-grok-code-fast-1
+  namespace: oci
+  revision: '1'
+use: base-models/oci-xai-grok-code-fast-1@1
+set:
+  provider: oci/oci@1
+  model: xai.grok-code-fast-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '5.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '25.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/oci-xai-grok-code-fast-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

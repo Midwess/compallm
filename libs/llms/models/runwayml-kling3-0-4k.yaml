@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14568295978057123098'
+  name: runwayml-kling3-0-4k
+  namespace: base-models
+  revision: '1'
+set:
+  provider: runwayml/runwayml@1
+  model: kling3.0_4k
+  price:
+    output_duration_ms:
+      amount: '0.43'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.dev.runwayml.com/guides/pricing/
+      note: Reference tariff from runwayml/kling3-0-4k@1.
+      estimate: true

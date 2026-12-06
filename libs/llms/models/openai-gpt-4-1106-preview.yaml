@@ -1,0 +1,30 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '468424642211944126'
+  name: openai-gpt-4-1106-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-4-1106-preview
+  limits:
+    input: 128000
+    output: 4096
+  price:
+    output_tokens:
+      amount: '30.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from openai/gpt-4-1106-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from openai/gpt-4-1106-preview@1.
+      estimate: true

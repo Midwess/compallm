@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10103870069105846725'
+  name: anthropic-claude-4-5-haiku
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: anthropic/claude-4.5-haiku
+  price:
+    output_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/anthropic/claude-4.5-haiku
+      note: Reference tariff from replicate/anthropic-claude-4-5-haiku@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://replicate.com/anthropic/claude-4.5-haiku
+      note: Reference tariff from replicate/anthropic-claude-4-5-haiku@1.
+      estimate: true

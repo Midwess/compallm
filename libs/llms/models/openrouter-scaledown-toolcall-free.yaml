@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9375532552068379084'
+  name: openrouter-scaledown-toolcall-free
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: scaledown/toolcall:free
+  price:
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/scaledown-toolcall-free@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/scaledown-toolcall-free@1.
+      estimate: true

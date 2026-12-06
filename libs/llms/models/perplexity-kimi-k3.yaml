@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11586168691308873785'
+  name: perplexity-kimi-k3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity-orchestrator/perplexity-orchestrator@1
+  model: perplexity/kimi-k3
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-kimi-k3@1.
+      estimate: true
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-kimi-k3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-kimi-k3@1.
+      estimate: true

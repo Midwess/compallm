@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14158457890166131786'
+  name: fal-ai-minimax-h3-max-styles-hand-drawn
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: minimax/h3-max/styles/hand-drawn
+  price:
+    output_duration_ms:
+      amount: '0.08'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/minimax/h3-max/styles/hand-drawn
+      note: Reference tariff from fal-ai/minimax-h3-max-styles-hand-drawn@1.
+      estimate: true
+rules:
+  output-cost-per-second-768p:
+    when: request.video.resolution == "768p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.08'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://fal.ai/models/minimax/h3-max/styles/hand-drawn
+          note: Reference tariff from fal-ai/minimax-h3-max-styles-hand-drawn@1.
+          estimate: true

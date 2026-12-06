@@ -1,0 +1,58 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11295541670230894509'
+  name: volcengine-dola-seedream-5-5-261028
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: dola-seedream-5-5-261028
+  price:
+    input_images:
+      amount: '0.008'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+      note: Reference tariff from volcengine/dola-seedream-5-5-261028@1.
+      estimate: true
+    output_images:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+      note: Reference tariff from volcengine/dola-seedream-5-5-261028@1.
+      estimate: true
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.02'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+          note: Reference tariff from volcengine/dola-seedream-5-5-261028@1.
+          estimate: true
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.035'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://docs.byteplus.com/en/docs/ModelArk/1544106
+          note: Reference tariff from volcengine/dola-seedream-5-5-261028@1.
+          estimate: true

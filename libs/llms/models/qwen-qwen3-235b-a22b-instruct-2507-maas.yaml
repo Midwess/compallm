@@ -1,0 +1,53 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15153585070248042245'
+  name: qwen-qwen3-235b-a22b-instruct-2507-maas
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: qwen/qwen3-235b-a22b-instruct-2507-maas
+  price:
+    output_tokens:
+      amount: '0.88000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/qwen-qwen3-235b-a22b-instruct-2507-maas@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/qwen-qwen3-235b-a22b-instruct-2507-maas@1.
+      estimate: true
+rules:
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '0.44000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/qwen-qwen3-235b-a22b-instruct-2507-maas@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/qwen-qwen3-235b-a22b-instruct-2507-maas@1.
+          estimate: true

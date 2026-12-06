@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3673532016509155433'
+  name: fal-ai-pixelcut-background-removal
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: pixelcut/background-removal
+  price:
+    output_images:
+      amount: '0.016'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/pixelcut/background-removal
+      note: Reference tariff from fal-ai/pixelcut-background-removal@1.
+      estimate: true

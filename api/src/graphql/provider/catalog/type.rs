@@ -7,17 +7,20 @@ use super::super::{
 };
 use crate::graphql::{base_type::Collection, error::Error};
 use compallm_core::persistent::db_context;
-use compallm_core::{model::ModelCatalog as DomainModelCatalog, provider as domain};
+use compallm_core::{
+    catalog::configuration as domain,
+    catalog::{ModelCatalog as DomainModelCatalog, ProviderCatalog as DomainProviderCatalog},
+};
 use compallm_postgres::catalog::repository::CatalogRepository;
 use juniper::{ID, graphql_object};
 
 #[derive(Clone, Debug)]
 pub struct ProviderCatalog(
-    pub domain::ProviderCatalog,
+    pub DomainProviderCatalog,
     pub Option<compallm_postgres::catalog::repository::CatalogScope>,
 );
-impl From<domain::ProviderCatalog> for ProviderCatalog {
-    fn from(value: domain::ProviderCatalog) -> Self {
+impl From<DomainProviderCatalog> for ProviderCatalog {
+    fn from(value: DomainProviderCatalog) -> Self {
         Self(value, None)
     }
 }
@@ -241,23 +244,17 @@ impl ModelCatalog {
             .map_err(|_| Error::internal())
     }
     fn max_input_tokens(&self) -> Result<Option<scalar::ContextTokens>, Error> {
-        let detail = &self.0;
-        detail
-            .text
-            .input
-            .configuration()
-            .and_then(|v| v.max_tokens)
+        self.0
+            .token_limits()
+            .max_input_tokens
             .map(scalar::ContextTokens::try_from)
             .transpose()
             .map_err(|_| Error::internal())
     }
     fn max_output_tokens(&self) -> Result<Option<scalar::ContextTokens>, Error> {
-        let detail = &self.0;
-        detail
-            .text
-            .output
-            .configuration()
-            .and_then(|v| v.max_tokens)
+        self.0
+            .token_limits()
+            .max_output_tokens
             .map(scalar::ContextTokens::try_from)
             .transpose()
             .map_err(|_| Error::internal())

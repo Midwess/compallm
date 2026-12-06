@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8154844053162129311'
+  name: tavily-search-advanced
+  namespace: base-models
+  revision: '1'
+set:
+  provider: tavily/tavily@1
+  model: search-advanced
+  price:
+    search_queries:
+      amount: '0.016'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from tavily/search-advanced@1.
+      estimate: true

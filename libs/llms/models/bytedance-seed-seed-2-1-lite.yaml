@@ -1,0 +1,56 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9008973447311686862'
+  name: bytedance-seed-seed-2-1-lite
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: bytedance-seed/seed-2.1-lite
+  price:
+    cache_read_audio_tokens:
+      amount: '0.345'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-lite-260915@1.
+      estimate: true
+    cache_read_tokens:
+      amount: '0.023000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-lite-260915@1.
+      estimate: true
+    input_audio_tokens:
+      amount: '1.725000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-lite-260915@1.
+      estimate: true
+    output_tokens:
+      amount: '0.388126000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-lite-260915@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.115000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-lite-260915@1.
+      estimate: true

@@ -33,13 +33,13 @@ export class OrganizationController implements Controller {
   seed(result: import('@compallm/contract/houdini').OrganizationProviders$result) {
     const organization = this.getCurrentOrganization()!
     this.seeded = true
-    this.providerCursor = result.providers.pageInfo.endCursor ?? undefined
+    this.providerCursor = result.integratedProviders.pageInfo.endCursor ?? undefined
     this.store.setState({
-      providers: result.providers.edges.map(({ node }) => ({
+      providers: result.integratedProviders.edges.map(({ node }) => ({
         ...node,
         href: `/${encodeURIComponent(organization.name)}/providers/${node.id}`,
       })),
-      providersHasMore: result.providers.pageInfo.hasNextPage,
+      providersHasMore: result.integratedProviders.pageInfo.hasNextPage,
       providersLoading: false,
     })
   }
@@ -75,7 +75,7 @@ export class OrganizationController implements Controller {
               blocking: true,
             })
             .then(requireData)
-        ).providers
+        ).integratedProviders
         if (request.signal.aborted || this.getCurrentOrganization()?.id !== organization.id) return
         this.store.setState((state) => {
           const rows = new Map((append ? state.providers : []).map((value) => [value.id, value]))

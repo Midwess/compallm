@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5364020653302152735'
+  name: fal-ai-bria-fibo-edit-1-5-virtual-try-on
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/fibo-edit-1.5/virtual-try-on
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/bria/fibo-edit-1.5/virtual-try-on
+      note: Reference tariff from fal-ai/bria-fibo-edit-1-5-virtual-try-on@1.
+      estimate: true

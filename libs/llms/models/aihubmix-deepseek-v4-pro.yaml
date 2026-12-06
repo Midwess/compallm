@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16887403363937241568'
+  name: aihubmix-deepseek-v4-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: deepseek-v4-pro
+  price:
+    cache_read_tokens:
+      amount: '0.14027000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/deepseek-v4-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '3.38000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/deepseek-v4-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.69000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/deepseek-v4-pro@1.
+      estimate: true

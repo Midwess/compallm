@@ -1,43 +1,40 @@
 use super::Resource;
 use crate::{
     authorization::{MemberPermissionError, policy::EntityType},
-    provider::{Provider, ProviderModel},
+    integrated::{IntegratedModel, IntegratedProvider},
 };
 use cedar_policy::RestrictedExpression;
 use std::collections::{HashMap, HashSet};
 
-impl TryFrom<&Provider> for Resource {
+impl TryFrom<&IntegratedProvider> for Resource {
     type Error = MemberPermissionError;
-    fn try_from(provider: &Provider) -> Result<Self, Self::Error> {
+    fn try_from(provider: &IntegratedProvider) -> Result<Self, Self::Error> {
         Self::new(
-            EntityType::Provider,
-            provider.organization_id,
-            provider.id,
+            EntityType::IntegratedProvider,
+            provider.organization_id(),
+            provider.id(),
             HashMap::new(),
             HashSet::new(),
         )
     }
 }
 
-impl TryFrom<&ProviderModel> for Resource {
+impl TryFrom<&IntegratedModel> for Resource {
     type Error = MemberPermissionError;
-    fn try_from(model: &ProviderModel) -> Result<Self, Self::Error> {
+    fn try_from(model: &IntegratedModel) -> Result<Self, Self::Error> {
         let provider = Self::new(
-            EntityType::Provider,
-            model.organization_id,
-            model.provider_id,
+            EntityType::IntegratedProvider,
+            model.organization_id(),
+            model.provider_id(),
             HashMap::new(),
             HashSet::new(),
         )?;
         let mut resource = Self::new(
-            EntityType::ProviderModel,
-            model.organization_id,
-            model.id,
+            EntityType::IntegratedModel,
+            model.organization_id(),
+            model.id(),
             HashMap::from([
-                (
-                    "enabled".into(),
-                    RestrictedExpression::new_bool(model.enabled),
-                ),
+                ("enabled".into(), RestrictedExpression::new_bool(true)),
                 (
                     "provider".into(),
                     RestrictedExpression::new_entity_uid(provider.uid.clone()),

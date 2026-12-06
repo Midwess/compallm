@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4828203494666875087'
+  name: qwen-qwen3-5-plus-20260420
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: qwen/qwen3.5-plus-20260420
+  price:
+    cache_write_tokens:
+      amount: '0.375'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-5-plus-20260420@1.
+    output_tokens:
+      amount: '1.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-5-plus-20260420@1.
+    uncached_input_tokens:
+      amount: '0.3'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/qwen-qwen3-5-plus-20260420@1.
+rules:
+  provider-override-1:
+    when: usage.input_tokens >= 256000
+    priority: 256200
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.46875'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-5-plus-20260420@1.
+        output_tokens:
+          amount: '2.25'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-5-plus-20260420@1.
+        uncached_input_tokens:
+          amount: '0.375'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/qwen-qwen3-5-plus-20260420@1.

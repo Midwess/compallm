@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6225864476823555705'
+  name: perplexity-pplx-embed-context-v1-4b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: pplx-embed-context-v1-4b
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/getting-started/pricing
+      note: Reference tariff from perplexity/pplx-embed-context-v1-4b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/getting-started/pricing
+      note: Reference tariff from perplexity/pplx-embed-context-v1-4b@1.
+      estimate: true

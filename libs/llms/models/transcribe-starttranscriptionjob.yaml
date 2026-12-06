@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8052510931157782359'
+  name: transcribe-starttranscriptionjob
+  namespace: base-models
+  revision: '1'
+set:
+  provider: transcribe/transcribe@1
+  model: StartTranscriptionJob
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://aws.amazon.com/transcribe/pricing/
+      note: Reference tariff from transcribe/starttranscriptionjob@1.
+      estimate: true

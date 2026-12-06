@@ -2,7 +2,7 @@ base: template:debian-13
 vmType: vz
 arch: aarch64
 disk: 80GiB
-memory: 48GiB
+memory: 12GiB
 cpus: 12
 mountType: virtiofs
 mounts: []

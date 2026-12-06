@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9356717873003639789'
+  name: publicai-swiss-ai-apertus-70b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: publicai/publicai@1
+  model: swiss-ai/apertus-70b-instruct
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/swiss-ai-apertus-70b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/swiss-ai-apertus-70b-instruct@1.
+      estimate: true

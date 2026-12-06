@@ -1,0 +1,185 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1574614781385057546'
+  name: azure-gpt-6-luna-2026-09-22
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-6-luna-2026-09-22
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+      note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-12hr:
+    when: request.cache_ttl_seconds == 43200
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '0.75000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.01000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '0.125000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '0.375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.005000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '0.0625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.05000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Foundry%20Models'%20and%20armRegionName%20eq%20'eastus'%20and%20priceType%20eq%20'Consumption'
+          note: Reference tariff from azure/gpt-6-luna-2026-09-22@1.
+          estimate: true

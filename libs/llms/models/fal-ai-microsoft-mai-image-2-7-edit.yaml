@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5999591563256843140'
+  name: fal-ai-microsoft-mai-image-2-7-edit
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: microsoft/mai-image-2.7/edit
+  price:
+    output_images:
+      amount: '0.0437'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://fal.ai/models/microsoft/mai-image-2.7/edit
+      note: Reference tariff from fal-ai/microsoft-mai-image-2-7-edit@1.
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.0437'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/microsoft/mai-image-2.7/edit
+          note: Reference tariff from fal-ai/microsoft-mai-image-2-7-edit@1.
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.1482'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          estimate: true
+          source: https://fal.ai/models/microsoft/mai-image-2.7/edit
+          note: Reference tariff from fal-ai/microsoft-mai-image-2-7-edit@1.

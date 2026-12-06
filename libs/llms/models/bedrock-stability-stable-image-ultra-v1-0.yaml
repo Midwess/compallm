@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9045901151387386659'
+  name: bedrock-stability-stable-image-ultra-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: stability.stable-image-ultra-v1:0
+  price:
+    output_images:
+      amount: '0.14'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/stability-stable-image-ultra-v1-0@1.
+      estimate: true

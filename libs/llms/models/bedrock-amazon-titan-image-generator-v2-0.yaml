@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12269899187375591795'
+  name: bedrock-amazon-titan-image-generator-v2-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.titan-image-generator-v2:0
+  price:
+    input_images:
+      amount: '0.0'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-image-generator-g1-v2.html
+      note: Reference tariff from bedrock/amazon-titan-image-generator-v2-0@1.
+      estimate: true
+    output_images:
+      amount: '0.008'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-titan-image-generator-g1-v2.html
+      note: Reference tariff from bedrock/amazon-titan-image-generator-v2-0@1.
+      estimate: true

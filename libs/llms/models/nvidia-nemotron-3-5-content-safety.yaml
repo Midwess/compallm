@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5226219092403184672'
+  name: nvidia-nemotron-3-5-content-safety
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-content-safety
+  price:
+    cache_read_tokens:
+      amount: '0.025'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for nvidia/nemotron-3.5-content-safety.
+    output_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for nvidia/nemotron-3.5-content-safety.
+    uncached_input_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for nvidia/nemotron-3.5-content-safety.

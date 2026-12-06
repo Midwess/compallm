@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3572995161733516612'
+  name: vercel-ai-gateway-typesafe-ai-jev
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vercel-ai-gateway/vercel-ai-gateway@1
+  model: typesafe-ai/jev
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai-gateway.vercel.sh/v1/models
+      note: Reference tariff from vercel-ai-gateway/typesafe-ai-jev@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai-gateway.vercel.sh/v1/models
+      note: Reference tariff from vercel-ai-gateway/typesafe-ai-jev@1.
+      estimate: true

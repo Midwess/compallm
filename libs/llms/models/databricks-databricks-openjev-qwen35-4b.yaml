@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13232654130368561444'
+  name: databricks-databricks-openjev-qwen35-4b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-openjev-qwen35-4b
+  price:
+    input_tokens:
+      amount: '0.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+      note: Reference tariff from databricks/databricks-openjev-qwen35-4b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+      note: Reference tariff from databricks/databricks-openjev-qwen35-4b@1.
+      estimate: true

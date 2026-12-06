@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10078810294537765378'
+  name: snowflake-snowflake-llama-3-1-405b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: snowflake-llama-3.1-405b
+  price:
+    output_tokens:
+      amount: '2.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-west-2/index.json
+      note: Reference estimate using Amazon Bedrock US West (Oregon) price list for Llama 3.1 405B Instruct.
+    uncached_input_tokens:
+      amount: '2.4'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-west-2/index.json
+      note: Reference estimate using Amazon Bedrock US West (Oregon) price list for Llama 3.1 405B Instruct.

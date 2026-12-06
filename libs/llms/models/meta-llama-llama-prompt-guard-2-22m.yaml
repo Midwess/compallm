@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5329173600906645606'
+  name: meta-llama-llama-prompt-guard-2-22m
+  namespace: base-models
+  revision: '1'
+set:
+  provider: groq/groq@1
+  model: meta-llama/llama-prompt-guard-2-22m
+  price:
+    output_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://console.groq.com/docs/models
+      note: Reference tariff from groq/meta-llama-llama-prompt-guard-2-22m@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://console.groq.com/docs/models
+      note: Reference tariff from groq/meta-llama-llama-prompt-guard-2-22m@1.
+      estimate: true

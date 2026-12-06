@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7656240859090837819'
+  name: replicate-inworld-realtime-tts-1-5-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: inworld/realtime-tts-1.5-mini
+  price:
+    input_characters:
+      amount: '0.000015'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://replicate.com/inworld/realtime-tts-1.5-mini
+      note: Reference tariff from replicate/inworld-realtime-tts-1-5-mini@1.
+      estimate: true

@@ -1,0 +1,202 @@
+# Inception (`inception`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: inception, text-completion-inception
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8538660432762833265'
+  name: inception
+  namespace: inception
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.inceptionlabs.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    mercury-2: inception/mercury-2@1
+    mercury-2-5: inception/mercury-2-5@1
+    mercury-edit-2: inception/mercury-edit-2@1
+---
+# Registry: inception/mercury-2
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13251303441916912691'
+  name: mercury-2
+  namespace: inception
+  revision: '1'
+use: base-models/inception-mercury-2@1
+set:
+  provider: inception/inception@1
+  model: mercury-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 50000
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 50000}
+fallback:
+  price:
+  - use: base-models/inception-mercury-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inception/mercury-2.5
+# Provider source: https://docs.inceptionlabs.ai/get-started/models
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13779609640268667566'
+  name: mercury-2-5
+  namespace: inception
+  revision: '1'
+use: base-models/inception-mercury-2-5@1
+set:
+  provider: inception/inception@1
+  model: mercury-2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 260000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+fallback:
+  price:
+  - use: base-models/inception-mercury-2-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: text-completion-inception/mercury-edit-2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15730761663310524295'
+  name: mercury-edit-2
+  namespace: inception
+  revision: '1'
+use: base-models/inception-mercury-edit-2@1
+set:
+  provider: inception/inception@1
+  model: mercury-edit-2
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        max_tokens: {type: number, min: 1, max: 8192}
+fallback:
+  price:
+  - use: base-models/inception-mercury-edit-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6998509444588769513'
+  name: google-diffusiongemma-26b-a4b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nanogpt/nanogpt@1
+  model: google/diffusiongemma
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nano-gpt.com/models/text/google/diffusiongemma
+      note: NanoGPT routed API reference for DiffusionGemma 26B-A4B IT.
+    output_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nano-gpt.com/models/text/google/diffusiongemma
+      note: NanoGPT routed API reference for DiffusionGemma 26B-A4B IT.
+    cache_read_tokens:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nano-gpt.com/models/text/google/diffusiongemma
+      note: NanoGPT routed API reference for DiffusionGemma 26B-A4B IT.

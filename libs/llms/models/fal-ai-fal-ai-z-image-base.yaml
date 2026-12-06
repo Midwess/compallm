@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16128983008802733532'
+  name: fal-ai-fal-ai-z-image-base
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/z-image/base
+  price:
+    processed_megapixels:
+      amount: '0.01'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/z-image/base
+      note: Reference tariff from fal-ai/fal-ai-z-image-base@1.
+      estimate: true

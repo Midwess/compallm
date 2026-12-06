@@ -1,0 +1,253 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9680344176689171847'
+  name: azure-gpt-6-sol-2026-09-22
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: gpt-6-sol-2026-09-22
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+      note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+      note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+      estimate: true
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+      note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+      note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens-flex:
+    when: usage.input_tokens > 272000 && response.service_tier == "flex"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '2.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '7.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-above-272k-tokens-priority:
+    when: usage.input_tokens > 272000 && response.service_tier == "priority"
+    priority: 8372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '10.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '30.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '8.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '1.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+  cache-creation-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '5.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        output_tokens:
+          amount: '20.00000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '4.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+          note: Reference tariff from azure/gpt-6-sol-2026-09-22@1.
+          estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11186870068900581470'
+  name: kyma-mimo-v2-6-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: mimo-v2.6-flash
+  price:
+    output_tokens:
+      amount: '0.378000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/mimo-v2-6-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.189000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/mimo-v2-6-flash@1.
+      estimate: true

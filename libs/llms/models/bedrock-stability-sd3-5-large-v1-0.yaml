@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '74765258012195533'
+  name: bedrock-stability-sd3-5-large-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: stability.sd3-5-large-v1:0
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/stability-sd3-5-large-v1-0@1.
+      estimate: true

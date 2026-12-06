@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6851872569730196233'
+  name: fal-ai-bytedance-seedream-v5-pro-us-text-to-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bytedance/seedream/v5/pro/us/text-to-image
+  price:
+    output_images:
+      amount: '0.135'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/bytedance/seedream/v5/pro/us/text-to-image
+      note: Reference tariff from fal-ai/bytedance-seedream-v5-pro-us-text-to-image@1.
+      estimate: true
+rules:
+  output-cost-per-image-1k:
+    when: request.image.resolution == "1K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.0675'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/bytedance/seedream/v5/pro/us/text-to-image
+          note: Reference tariff from fal-ai/bytedance-seedream-v5-pro-us-text-to-image@1.
+          estimate: true
+  output-cost-per-image-2k:
+    when: request.image.resolution == "2K"
+    priority: 10
+    set:
+      price:
+        output_images:
+          amount: '0.135'
+          per:
+            quantity: '1'
+            unit: image
+          currency: USD
+          source: https://fal.ai/models/bytedance/seedream/v5/pro/us/text-to-image
+          note: Reference tariff from fal-ai/bytedance-seedream-v5-pro-us-text-to-image@1.
+          estimate: true

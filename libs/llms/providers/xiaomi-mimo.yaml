@@ -1,0 +1,165 @@
+# Xiaomi Mimo (`xiaomi_mimo`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: xiaomi_mimo
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4847042114011186465'
+  name: xiaomi-mimo
+  namespace: xiaomi-mimo
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.xiaomimimo.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    mimo-v2-6-flash: xiaomi-mimo/mimo-v2-6-flash@1
+    mimo-v2-6-pro: xiaomi-mimo/mimo-v2-6-pro@1
+---
+# Registry: xiaomi_mimo/mimo-v2.6-flash
+# Provider source: https://platform.xiaomimimo.com/static/docs/price/pay-as-you-go.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17091730204670983057'
+  name: mimo-v2-6-flash
+  namespace: xiaomi-mimo
+  revision: '1'
+use: base-models/xiaomi-mimo-mimo-v2-6-flash@1
+set:
+  provider: xiaomi-mimo/xiaomi-mimo@1
+  model: mimo-v2.6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.0028000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/xiaomi-mimo-mimo-v2-6-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: xiaomi_mimo/mimo-v2.6-pro
+# Provider source: https://platform.xiaomimimo.com/static/docs/price/pay-as-you-go.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17317024006434979654'
+  name: mimo-v2-6-pro
+  namespace: xiaomi-mimo
+  revision: '1'
+use: base-models/xiaomi-mimo-mimo-v2-6-pro@1
+set:
+  provider: xiaomi-mimo/xiaomi-mimo@1
+  model: mimo-v2.6-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    vision: {}
+    audio: {}
+    video: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    search:
+      webSearch: true
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.0036000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.435000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.87000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/xiaomi-mimo-mimo-v2-6-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

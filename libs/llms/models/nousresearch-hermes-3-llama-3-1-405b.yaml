@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12306952613378582760'
+  name: nousresearch-hermes-3-llama-3-1-405b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: nousresearch/hermes-3-llama-3.1-405b
+  price:
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/nousresearch-hermes-3-llama-3-1-405b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/nousresearch-hermes-3-llama-3-1-405b@1.
+      estimate: true

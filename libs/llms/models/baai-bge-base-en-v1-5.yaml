@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6643882828525077899'
+  name: baai-bge-base-en-v1-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: baai/bge-base-en-v1.5
+  price:
+    input_tokens:
+      amount: '0.008000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from together/baai-bge-base-en-v1-5@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from together/baai-bge-base-en-v1-5@1.
+      estimate: true

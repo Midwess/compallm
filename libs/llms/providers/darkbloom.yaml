@@ -1,0 +1,133 @@
+# Darkbloom (`darkbloom`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: darkbloom
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3963807448179709842'
+  name: darkbloom
+  namespace: darkbloom
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.darkbloom.dev/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    gemma-4-26b: darkbloom/gemma-4-26b@1
+    gpt-oss-20b: darkbloom/gpt-oss-20b@1
+---
+# Registry: darkbloom/gemma-4-26b
+# Provider source: https://www.darkbloom.dev/
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1461031458239310721'
+  name: gemma-4-26b
+  namespace: darkbloom
+  revision: '1'
+use: base-models/darkbloom-gemma-4-26b@1
+set:
+  provider: darkbloom/darkbloom@1
+  model: gemma-4-26b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.165000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/darkbloom-gemma-4-26b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: darkbloom/gpt-oss-20b
+# Provider source: https://www.darkbloom.dev/
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18000223688126264218'
+  name: gpt-oss-20b
+  namespace: darkbloom
+  revision: '1'
+use: base-models/darkbloom-gpt-oss-20b@1
+set:
+  provider: darkbloom/darkbloom@1
+  model: gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.0145000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/darkbloom-gpt-oss-20b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

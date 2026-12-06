@@ -1,0 +1,74 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6312398477144991937'
+  name: bedrock-amazon-titan-embed-text-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.titan-embed-text-v1
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/amazon-titan-embed-text-v1@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/amazon-titan-embed-text-v1@1.
+      estimate: true
+rules:
+  bedrock-us-gov-east-1-amazon-titan-embed-text-v1:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        input_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/amazon.titan-embed-text-v1
+          estimate: true
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/amazon.titan-embed-text-v1
+          estimate: true
+  bedrock-us-gov-west-1-amazon-titan-embed-text-v1:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        input_tokens:
+          amount: '0.1000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.titan-embed-text-v1
+          estimate: true
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/amazon.titan-embed-text-v1
+          estimate: true

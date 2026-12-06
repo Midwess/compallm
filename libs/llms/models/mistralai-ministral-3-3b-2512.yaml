@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9606873252281892240'
+  name: mistralai-ministral-3-3b-2512
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/ministral-3-3b-2512
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://mistral.ai/pricing
+      note: Reference tariff from mistral/ministral-3-3b-2512@1.
+      estimate: true
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://mistral.ai/pricing
+      note: Reference tariff from mistral/ministral-3-3b-2512@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://mistral.ai/pricing
+      note: Reference tariff from mistral/ministral-3-3b-2512@1.
+      estimate: true

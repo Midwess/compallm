@@ -1,0 +1,63 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16161668852734202139'
+  name: lightricks-ltx-2-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: lightricks/ltx-2-pro
+  price:
+    output_duration_ms:
+      amount: '0.06'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/lightricks/ltx-2-pro
+      note: Reference tariff from replicate/lightricks-ltx-2-pro@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.06'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/lightricks/ltx-2-pro
+          note: Reference tariff from replicate/lightricks-ltx-2-pro@1.
+          estimate: true
+  output-cost-per-second-2k:
+    when: request.video.resolution == "2k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.12'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/lightricks/ltx-2-pro
+          note: Reference tariff from replicate/lightricks-ltx-2-pro@1.
+          estimate: true
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.24'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/lightricks/ltx-2-pro
+          note: Reference tariff from replicate/lightricks-ltx-2-pro@1.
+          estimate: true

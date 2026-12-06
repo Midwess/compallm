@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15703447497107870154'
+  name: replicate-pixverse-lipsync
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: pixverse/lipsync
+  price:
+    output_duration_ms:
+      amount: '0.04'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/pixverse/lipsync
+      note: Reference tariff from replicate/pixverse-lipsync@1.
+      estimate: true

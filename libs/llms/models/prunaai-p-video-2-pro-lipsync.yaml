@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4241553917100696538'
+  name: prunaai-p-video-2-pro-lipsync
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: prunaai/p-video-2-pro-lipsync
+  price:
+    output_duration_ms:
+      amount: '0.025'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/prunaai/p-video-2-pro-lipsync
+      note: Reference tariff from replicate/prunaai-p-video-2-pro-lipsync@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6828004743528041299'
+  name: bytedance-seed-seed-2-1-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: volcengine/volcengine@1
+  model: bytedance-seed/seed-2.1-pro
+  price:
+    cache_read_tokens:
+      amount: '0.1725000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-pro-260628@1.
+      estimate: true
+    output_tokens:
+      amount: '4.3125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-pro-260628@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.8625000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.volcengine.com/docs/82379/1544106
+      note: Reference tariff from volcengine/doubao-seed-2-1-pro-260628@1.
+      estimate: true

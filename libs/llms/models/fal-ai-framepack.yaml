@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2382144327173508632'
+  name: fal-ai-framepack
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/framepack
+  price:
+    output_duration_ms:
+      amount: '0.0333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/framepack
+      note: Reference tariff from fal-ai/fal-ai-framepack@1.
+      estimate: true

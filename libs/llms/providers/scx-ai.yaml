@@ -1,0 +1,321 @@
+# SCX.ai (`scx-ai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: scx-ai
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8502255391934562093'
+  name: scx-ai
+  namespace: scx-ai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.scx.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-v4-1-flash: scx-ai/deepseek-v4-1-flash@1
+    glm-5-2: scx-ai/glm-5-2@1
+    glm-5-3: scx-ai/glm-5-3@1
+    kimi-k3: scx-ai/kimi-k3@1
+    qwen3-8-max: scx-ai/qwen3-8-max@1
+---
+# Registry: scx-ai/DeepSeek-V4.1-flash
+# Provider source: https://scx.ai/models/deepseek-v4-1-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2023947053958458933'
+  name: deepseek-v4-1-flash
+  namespace: scx-ai
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: scx-ai/scx-ai@1
+  model: DeepSeek-V4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 375000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scx-ai/GLM-5.2
+# Provider source: https://scx.ai/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15835075412521283725'
+  name: glm-5-2
+  namespace: scx-ai
+  revision: '1'
+use: base-models/scx-ai-glm-5-2@1
+set:
+  provider: scx-ai/scx-ai@1
+  model: GLM-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.61000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.98000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/scx-ai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scx-ai/GLM-5.3
+# Provider source: https://scx.ai/models/glm-5-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1650124350233497126'
+  name: glm-5-3
+  namespace: scx-ai
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: scx-ai/scx-ai@1
+  model: GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.98000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scx-ai/Kimi-K3
+# Provider source: https://scx.ai/models/kimi-k3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9716306648420790890'
+  name: kimi-k3
+  namespace: scx-ai
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: scx-ai/scx-ai@1
+  model: Kimi-K3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.83000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '14.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scx-ai/Qwen3.8-Max
+# Provider source: https://scx.ai/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5404512198665168161'
+  name: qwen3-8-max
+  namespace: scx-ai
+  revision: '1'
+use: base-models/qwen-qwen3-8-max@1
+set:
+  provider: scx-ai/scx-ai@1
+  model: Qwen3.8-Max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.21000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.99000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

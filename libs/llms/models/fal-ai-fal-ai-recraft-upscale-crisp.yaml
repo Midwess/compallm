@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5895120440736429727'
+  name: fal-ai-fal-ai-recraft-upscale-crisp
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/recraft/upscale/crisp
+  price:
+    output_images:
+      amount: '0.004'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/recraft/upscale/crisp
+      note: Reference tariff from fal-ai/fal-ai-recraft-upscale-crisp@1.
+      estimate: true

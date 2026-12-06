@@ -1,0 +1,47 @@
+# SearXNG (`searxng`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: searxng
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8315194838255367142'
+  name: searxng
+  namespace: searxng
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    search: searxng/search@1
+---
+# Registry: searxng/search
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9377399112880110823'
+  name: search
+  namespace: searxng
+  revision: '1'
+use: base-models/searxng-search@1
+set:
+  provider: searxng/searxng@1
+  model: search
+  operations:
+  - search
+  capabilities:
+    search: {}
+  price:
+    search_queries:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+fallback:
+  price:
+  - use: base-models/searxng-search@1
+    fields:
+    - search_queries
+    estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '462133732382072917'
+  name: sao10k-l3-3-70b-euryale-v2-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: sao10k/l3.3-70b-euryale-v2.3
+  price:
+    output_tokens:
+      amount: '0.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/sao10k-l3-3-70b-euryale-v2-3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.65000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from deepinfra/sao10k-l3-3-70b-euryale-v2-3@1.
+      estimate: true

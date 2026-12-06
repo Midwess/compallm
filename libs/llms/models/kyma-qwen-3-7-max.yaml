@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14040510589068581095'
+  name: kyma-qwen-3-7-max
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: qwen-3.7-max
+  price:
+    cache_read_tokens:
+      amount: '0.16875000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen-3-7-max@1.
+      estimate: true
+    output_tokens:
+      amount: '6.207000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen-3-7-max@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.071000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen-3-7-max@1.
+      estimate: true

@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4624108417329090650'
+  name: bedrock-eu-deepseek-v3-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: eu.deepseek.v3.2
+  price:
+    output_tokens:
+      amount: '2.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/eu-deepseek-v3-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.74000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/eu-deepseek-v3-2@1.
+      estimate: true
+rules:
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '1.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from bedrock/eu-deepseek-v3-2@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.37000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from bedrock/eu-deepseek-v3-2@1.
+          estimate: true

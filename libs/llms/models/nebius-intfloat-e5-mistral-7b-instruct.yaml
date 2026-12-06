@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8757777524556286407'
+  name: nebius-intfloat-e5-mistral-7b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nebius/nebius@1
+  model: intfloat/e5-mistral-7b-instruct
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/intfloat-e5-mistral-7b-instruct@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://nebius.com/prices
+      note: Reference tariff from nebius/intfloat-e5-mistral-7b-instruct@1.
+      estimate: true

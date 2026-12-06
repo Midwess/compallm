@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12558533155501717133'
+  name: replicate-flux-kontext-apps-change-haircut
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: flux-kontext-apps/change-haircut
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/flux-kontext-apps/change-haircut
+      note: Reference tariff from replicate/flux-kontext-apps-change-haircut@1.
+      estimate: true

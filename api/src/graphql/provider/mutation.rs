@@ -1,14 +1,75 @@
-use super::{Provider, input::ProviderCreateFromCatalogInput};
+use super::{IntegratedProvider, input::ProviderCreateFromCatalogInput};
 use crate::{
     graphql::{base_type::Payload, error::Error},
     http::authorization::AuthorizationContext,
 };
 use compallm_core::{
     authorization::{condition::CheckPermission, policy::Action},
-    provider::*,
+    catalog::configuration::*,
+    integrated::{
+        CreationService, IntegratedModel, IntegratedProvider as CoreProvider, ProviderApiKey,
+        ProviderCreationError, ProviderCredentialCipher,
+    },
 };
 use compallm_postgres::catalog::repository::{CatalogRepository, CatalogScope};
 use validify::{Validate, Validify};
+
+pub async fn remove_model(
+    provider_id: juniper::ID,
+    model_id: juniper::ID,
+    authority: &AuthorizationContext,
+    repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+    routers: &compallm_postgres::repository::router::RouterRepository,
+) -> Result<Payload<bool>, Error> {
+    use compallm_core::{
+        authorization::{condition::ForAction, error::AuthorizationError},
+        persistent::integrated_provider::IntegratedProviderRepositoryError,
+    };
+    let permission = authority.member_permission().await?;
+    for action in [Action::IntegratedProviderRead, Action::IntegratedModelRead] {
+        action
+            .check_permission(&permission)
+            .map_err(AuthorizationError::from)?;
+    }
+    let provider_id = provider_id.parse().map_err(|_| Error::invalid_input())?;
+    let model_id = model_id.parse().map_err(|_| Error::invalid_input())?;
+    let Some(provider) = repository
+        .find_by_id(provider_id)
+        .await
+        .map_err(|_| Error::internal())?
+    else {
+        return Ok(false.into());
+    };
+    let Some(model) = repository
+        .model(&provider, model_id)
+        .await
+        .map_err(|_| Error::internal())?
+    else {
+        return Ok(false.into());
+    };
+    model
+        .for_action(Action::IntegratedModelDelete)
+        .check_permission(&permission)
+        .map_err(AuthorizationError::from)?;
+    match repository.remove_model(provider_id, model_id).await {
+        Ok(removed) => Ok(removed.into()),
+        Err(IntegratedProviderRepositoryError::RoutesInUse) => {
+            let models = if Action::FacingModelRead
+                .check_permission(&permission)
+                .is_ok()
+            {
+                routers
+                    .facing_models_using(permission.organization_id(), model_id)
+                    .await
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            Err(Error::integrated_model_in_use(&models))
+        }
+        Err(_) => Err(Error::internal()),
+    }
+}
 
 pub async fn create(
     mut input: ProviderCreateFromCatalogInput,
@@ -17,10 +78,13 @@ pub async fn create(
     service: &CreationService<'_>,
     cipher: &Option<ProviderCredentialCipher>,
     storage: &Option<std::sync::Arc<compallm_storage::S3Storage>>,
-) -> Result<Payload<Provider>, Error> {
+) -> Result<Payload<IntegratedProvider>, Error> {
     input.validify()?;
     let permission = authority.member_permission().await?;
-    for action in [Action::ProviderCreate, Action::ProviderRead] {
+    for action in [
+        Action::IntegratedProviderCreate,
+        Action::IntegratedProviderRead,
+    ] {
         action
             .check_permission(&permission)
             .map_err(compallm_core::authorization::error::AuthorizationError::from)?;
@@ -64,17 +128,21 @@ pub async fn create(
             .ok_or_else(|| {
                 Error::message("An enabled model is unavailable. Reload its saved configuration.")
             })?;
-        let mut model = ProviderModel::try_from((&template, selected.protocol.into()))?;
-        model.connection.base_url = connection.base_url.clone();
-        model
-            .connection
+        let protocol = selected.protocol.into();
+        let mut model = IntegratedModel::try_from((&template, protocol))?;
+        let model_connection = model
+            .catalog_mut()
+            .connections
+            .get_mut(&protocol)
+            .ok_or_else(Error::internal)?;
+        model_connection.base_url = connection.base_url.clone();
+        model_connection
             .timeout_ms
             .get_or_insert(DEFAULT_REQUEST_TIMEOUT_MS);
-        if model.connection.authentication.is_none() {
-            model.connection.authentication = connection.authentication.clone();
+        if model_connection.authentication.is_none() {
+            model_connection.authentication = connection.authentication.clone();
         }
-        model.connection.endpoint = connection.endpoint.clone();
-        model.organization_id = permission.organization_id();
+        model_connection.endpoint = connection.endpoint.clone();
         model.validate()?;
         models.push(model);
     }
@@ -112,24 +180,33 @@ pub async fn create(
         })?,
     )
     .map_err(|_| Error::message("The API key could not be protected."))?;
-    let provider = compallm_core::provider::Provider {
-        id: 0,
-        organization_id: permission.organization_id(),
-        name: input.name,
-        description: template.description,
-        logo_url,
-        template_id: Some(input.provider_catalog_id),
-        connection,
-        headers: input
-            .headers
-            .into_iter()
-            .map(|v| (v.key, v.value))
-            .collect(),
-        api_key: key,
-        models,
-    };
+    let mut provider = CoreProvider::new(permission.organization_id(), input.name, connection, key);
+    provider.catalog_mut().description = template.description;
+    provider.catalog_mut().logo_url = logo_url;
+    provider.catalog_mut().connection_protocol = template.connection_protocol;
+    provider.catalog_mut().connection_parameters = template.connection_parameters;
+    provider.set_catalog_origin(Some(template.revision_id));
+    if provider
+        .catalog()
+        .connection
+        .base_url
+        .as_deref()
+        .map(|url| url.trim_end_matches('/'))
+        == template
+            .connection
+            .base_url
+            .as_deref()
+            .map(|url| url.trim_end_matches('/'))
+    {
+        provider.catalog_mut().config_url = template.config_url;
+    }
+    provider.catalog_mut().headers = input
+        .headers
+        .into_iter()
+        .map(|v| (v.key, v.value))
+        .collect();
     let created = service
-        .create(&permission, provider)
+        .create(&permission, provider, models)
         .await
         .map_err(|error| match error {
             ProviderCreationError::NameAlreadyExists => {
@@ -141,7 +218,7 @@ pub async fn create(
             }
             _ => Error::internal(),
         })?;
-    Ok(Provider::from(created).into())
+    Ok(IntegratedProvider::from(created).into())
 }
 
 pub async fn logo(
@@ -151,7 +228,7 @@ pub async fn logo(
 ) -> Result<Payload<ProviderLogoUpload>, Error> {
     input.validify()?;
     let p = authority.member_permission().await?;
-    Action::ProviderCreate
+    Action::IntegratedProviderCreate
         .check_permission(&p)
         .map_err(compallm_core::authorization::error::AuthorizationError::from)?;
     let constraints = compallm_core::persistent::storage::AvatarUploadConstraints::image(

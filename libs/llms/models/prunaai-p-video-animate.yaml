@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16963622076103035128'
+  name: prunaai-p-video-animate
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: prunaai/p-video-animate
+  price:
+    output_duration_ms:
+      amount: '0.03'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/prunaai/p-video-animate
+      note: Reference tariff from replicate/prunaai-p-video-animate@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.06'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/prunaai/p-video-animate
+          note: Reference tariff from replicate/prunaai-p-video-animate@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.03'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://replicate.com/prunaai/p-video-animate
+          note: Reference tariff from replicate/prunaai-p-video-animate@1.
+          estimate: true

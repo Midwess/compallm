@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16219213732434414009'
+  name: openrouter-upstage-solar-decide-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: upstage/solar-decide-flash
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/upstage/solar-decide-flash
+      note: Reference tariff from openrouter/upstage-solar-decide-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/upstage/solar-decide-flash
+      note: Reference tariff from openrouter/upstage-solar-decide-flash@1.
+      estimate: true

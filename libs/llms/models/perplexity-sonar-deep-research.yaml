@@ -1,0 +1,43 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1207910851727129274'
+  name: perplexity-sonar-deep-research
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: perplexity/sonar-deep-research
+  price:
+    citation_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/sonar-deep-research@1.
+      estimate: true
+    non_reasoning_output_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/sonar-deep-research@1.
+      estimate: true
+    reasoning_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/sonar-deep-research@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/sonar-deep-research@1.
+      estimate: true

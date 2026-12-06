@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1979274462899182000'
+  name: black-forest-labs-flux-kontext-max
+  namespace: base-models
+  revision: '1'
+set:
+  provider: black-forest-labs/black-forest-labs@1
+  model: black-forest-labs/flux-kontext-max
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://bfl.ai/pricing
+      note: Reference tariff from black-forest-labs/flux-kontext-max@1.
+      estimate: true

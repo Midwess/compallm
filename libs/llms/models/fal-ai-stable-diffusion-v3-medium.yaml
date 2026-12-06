@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7459059231959947722'
+  name: fal-ai-stable-diffusion-v3-medium
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/stable-diffusion-v3-medium
+  price:
+    output_images:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/stable-diffusion-v3-medium
+      note: Reference tariff from fal-ai/fal-ai-stable-diffusion-v3-medium@1.
+      estimate: true

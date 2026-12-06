@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4321312415248602315'
+  name: google-imagen-3-0-generate-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/imagen-3.0-generate-001
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from gemini/imagen-3-0-generate-001@1.
+      estimate: true

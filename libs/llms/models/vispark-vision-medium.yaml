@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3914982811966599787'
+  name: vispark-vision-medium
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vispark/vispark@1
+  model: vision-medium
+  price:
+    cache_read_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-medium@1.
+      estimate: true
+    output_tokens:
+      amount: '12.63000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-medium@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.21000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.lab.vispark.in/v1/models
+      note: Reference tariff from vispark/vision-medium@1.
+      estimate: true

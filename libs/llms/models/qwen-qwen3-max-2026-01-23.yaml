@@ -1,0 +1,91 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5453639656849639817'
+  name: qwen-qwen3-max-2026-01-23
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3-max-2026-01-23
+  limits:
+    input: 258048
+    output: 65536
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    forced_tool_choice: {}
+  price: unknown
+rules:
+  price-range-1:
+    when: usage.input_tokens > 0 && usage.input_tokens <= 32000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '6.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/models
+          note: Reference tariff from dashscope/qwen3-max-2026-01-23@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/models
+          note: Reference tariff from dashscope/qwen3-max-2026-01-23@1.
+          estimate: true
+  price-range-2:
+    when: usage.input_tokens > 32000 && usage.input_tokens <= 128000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/models
+          note: Reference tariff from dashscope/qwen3-max-2026-01-23@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/models
+          note: Reference tariff from dashscope/qwen3-max-2026-01-23@1.
+          estimate: true
+  price-range-3:
+    when: usage.input_tokens > 128000
+    priority: 20000
+    set:
+      price:
+        output_tokens:
+          amount: '15.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/models
+          note: Reference tariff from dashscope/qwen3-max-2026-01-23@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/models
+          note: Reference tariff from dashscope/qwen3-max-2026-01-23@1.
+          estimate: true

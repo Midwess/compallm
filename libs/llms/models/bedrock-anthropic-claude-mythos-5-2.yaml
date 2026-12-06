@@ -1,0 +1,172 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17171583957863796352'
+  name: bedrock-anthropic-claude-mythos-5-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic.claude-mythos-5-2
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/anthropic-claude-mythos-5-2@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/anthropic-claude-mythos-5-2@1.
+      estimate: true
+    output_tokens:
+      amount: '40.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/anthropic-claude-mythos-5-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '8.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/anthropic-claude-mythos-5-2@1.
+      estimate: true
+rules:
+  bedrock-us-gov-east-1-anthropic-claude-mythos-5-2:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.24000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-mythos-5-2
+          estimate: true
+        cache_write_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-mythos-5-2
+          estimate: true
+        output_tokens:
+          amount: '48.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-mythos-5-2
+          estimate: true
+        uncached_input_tokens:
+          amount: '9.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-mythos-5-2
+          estimate: true
+  bedrock-us-gov-east-1-anthropic-claude-mythos-5-2-8f0dd624b0:
+    when: response.region == "us-gov-east-1" && request.cache_ttl_seconds == 3600
+    priority: 44000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '19.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-mythos-5-2
+          estimate: true
+  bedrock-us-gov-west-1-anthropic-claude-mythos-5-2:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.24000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-mythos-5-2
+          estimate: true
+        cache_write_tokens:
+          amount: '12.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-mythos-5-2
+          estimate: true
+        output_tokens:
+          amount: '48.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-mythos-5-2
+          estimate: true
+        uncached_input_tokens:
+          amount: '9.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-mythos-5-2
+          estimate: true
+  bedrock-us-gov-west-1-anthropic-claude-mythos-5-2-63a67b6075:
+    when: response.region == "us-gov-west-1" && request.cache_ttl_seconds == 3600
+    priority: 44000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '19.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-mythos-5-2
+          estimate: true
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '16.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+          note: Reference tariff from bedrock/anthropic-claude-mythos-5-2@1.
+          estimate: true

@@ -1,0 +1,89 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7743859165782999222'
+  name: openai-gpt-5-6-sol-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: openai/gpt-5.6-sol-pro
+  price:
+    cache_read_tokens:
+      amount: '0.5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+    cache_write_tokens:
+      amount: '6.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+    output_tokens:
+      amount: '30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+    uncached_input_tokens:
+      amount: '5'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+rules:
+  provider-override-1:
+    when: usage.input_tokens >= 272000
+    priority: 272200
+    set:
+      price:
+        cache_read_tokens:
+          amount: '1'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+        cache_write_tokens:
+          amount: '12.5'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+        output_tokens:
+          amount: '45'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.
+        uncached_input_tokens:
+          amount: '10'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          estimate: true
+          source: https://openrouter.ai/api/v1/models
+          note: Reference tariff from openrouter/openai-gpt-5-6-sol-pro@1.

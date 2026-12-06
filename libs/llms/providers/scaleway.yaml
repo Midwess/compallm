@@ -1,0 +1,742 @@
+# Scaleway (`scaleway`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: scaleway
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13116544114418095099'
+  name: scaleway
+  namespace: scaleway
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.scaleway.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    baai-bge-multilingual-gemma2: scaleway/baai-bge-multilingual-gemma2@1
+    deepseek-v4-flash-0731: scaleway/deepseek-v4-flash-0731@1
+    google-gemma-4-26b-a4b-it: scaleway/google-gemma-4-26b-a4b-it@1
+    meta-llama-3-3-70b-instruct: scaleway/meta-llama-3-3-70b-instruct@1
+    mistralai-mistral-medium-3-5-128b: scaleway/mistralai-mistral-medium-3-5-128b@1
+    mistralai-mistral-small-3-2-24b-instruct-2506: scaleway/mistralai-mistral-small-3-2-24b-instruct-2506@1
+    openai-gpt-oss-120b: scaleway/openai-gpt-oss-120b@1
+    openai-whisper-large-v3: scaleway/openai-whisper-large-v3@1
+    qwen-qwen3-235b-a22b-instruct-2507: scaleway/qwen-qwen3-235b-a22b-instruct-2507@1
+    qwen-qwen3-5-397b-a17b: scaleway/qwen-qwen3-5-397b-a17b@1
+    qwen-qwen3-6-35b-a3b: scaleway/qwen-qwen3-6-35b-a3b@1
+    qwen-qwen3-embedding-8b: scaleway/qwen-qwen3-embedding-8b@1
+---
+# Registry: scaleway/BAAI/bge-multilingual-gemma2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3572796622304875009'
+  name: baai-bge-multilingual-gemma2
+  namespace: scaleway
+  revision: '1'
+use: base-models/baai-bge-multilingual-gemma2@1
+set:
+  provider: scaleway/scaleway@1
+  model: BAAI/bge-multilingual-gemma2
+  operations:
+  - embedding
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/baai-bge-multilingual-gemma2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: scaleway/deepseek-v4-flash-0731
+# Provider source: https://www.scaleway.com/en/pricing/model-as-a-service/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8259725851681925434'
+  name: deepseek-v4-flash-0731
+  namespace: scaleway
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: scaleway/scaleway@1
+  model: deepseek-v4-flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/glm-5.2
+# Provider source: https://www.scaleway.com/en/pricing/model-as-a-service/
+# Upstream deprecation: 2026-11-16
+# Upstream successor: zai/glm-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9613524570497653575'
+  name: glm-5-2
+  namespace: scaleway
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: scaleway/scaleway@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/google/gemma-4-26b-a4b-it
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10982370439297702651'
+  name: google-gemma-4-26b-a4b-it
+  namespace: scaleway
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: scaleway/scaleway@1
+  model: google/gemma-4-26b-a4b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/meta/llama-3.3-70b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8972788088182568572'
+  name: meta-llama-3-3-70b-instruct
+  namespace: scaleway
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: scaleway/scaleway@1
+  model: meta/llama-3.3-70b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/mistralai/mistral-medium-3.5-128b
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12418602552986906935'
+  name: mistralai-mistral-medium-3-5-128b
+  namespace: scaleway
+  revision: '1'
+use: base-models/mistralai-mistral-medium-3-5-128b@1
+set:
+  provider: scaleway/scaleway@1
+  model: mistralai/mistral-medium-3.5-128b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium-3-5-128b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/mistralai/mistral-small-3.2-24b-instruct-2506
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2220087683922797613'
+  name: mistralai-mistral-small-3-2-24b-instruct-2506
+  namespace: scaleway
+  revision: '1'
+use: base-models/mistralai-mistral-small-3-2-24b-instruct-2506@1
+set:
+  provider: scaleway/scaleway@1
+  model: mistralai/mistral-small-3.2-24b-instruct-2506
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-3-2-24b-instruct-2506@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/mistralai/pixtral-12b-2409
+# Upstream deprecation: 2026-10-01
+# Upstream successor: scaleway/mistralai/mistral-small-3.2-24b-instruct-2506
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '51381761955305012'
+  name: mistralai-pixtral-12b-2409
+  namespace: scaleway
+  revision: '1'
+use: base-models/mistralai-pixtral-12b-2409@1
+set:
+  provider: scaleway/scaleway@1
+  model: mistralai/pixtral-12b-2409
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+fallback:
+  price:
+  - use: base-models/mistralai-pixtral-12b-2409@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/openai/gpt-oss-120b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '696086367973381166'
+  name: openai-gpt-oss-120b
+  namespace: scaleway
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: scaleway/scaleway@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/openai/whisper-large-v3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12966925559579613234'
+  name: openai-whisper-large-v3
+  namespace: scaleway
+  revision: '1'
+use: base-models/openai-whisper-large-v3@1
+set:
+  provider: scaleway/scaleway@1
+  model: openai/whisper-large-v3
+  operations:
+  - audio_transcription
+  price:
+    input_audio_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-whisper-large-v3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: scaleway/qwen/qwen3-235b-a22b-instruct-2507
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12098239167197651705'
+  name: qwen-qwen3-235b-a22b-instruct-2507
+  namespace: scaleway
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+set:
+  provider: scaleway/scaleway@1
+  model: qwen/qwen3-235b-a22b-instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/qwen/qwen3.5-397b-a17b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17399011219604758101'
+  name: qwen-qwen3-5-397b-a17b
+  namespace: scaleway
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: scaleway/scaleway@1
+  model: qwen/qwen3.5-397b-a17b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/qwen/qwen3.6-35b-a3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9160978099418289693'
+  name: qwen-qwen3-6-35b-a3b
+  namespace: scaleway
+  revision: '1'
+use: base-models/qwen-qwen3-6-35b-a3b@1
+set:
+  provider: scaleway/scaleway@1
+  model: qwen/qwen3.6-35b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 256000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 16384}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/qwen/qwen3-coder-30b-a3b-instruct
+# Upstream deprecation: 2026-10-01
+# Upstream successor: scaleway/qwen/qwen3.6-35b-a3b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2108531102612811529'
+  name: qwen-qwen3-coder-30b-a3b-instruct
+  namespace: scaleway
+  revision: '1'
+use: base-models/qwen-qwen3-coder-30b-a3b-instruct@1
+set:
+  provider: scaleway/scaleway@1
+  model: qwen/qwen3-coder-30b-a3b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-30b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: scaleway/qwen/qwen3-embedding-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8920943811367967981'
+  name: qwen-qwen3-embedding-8b
+  namespace: scaleway
+  revision: '1'
+use: base-models/qwen-qwen3-embedding-8b@1
+set:
+  provider: scaleway/scaleway@1
+  model: qwen/qwen3-embedding-8b
+  operations:
+  - embedding
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-embedding-8b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

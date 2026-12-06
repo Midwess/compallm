@@ -1,0 +1,1506 @@
+# Deepgram (`deepgram`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: deepgram
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5838569678966476598'
+  name: deepgram
+  namespace: deepgram
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.deepgram.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Token '
+  models:
+    aura: deepgram/aura@1
+    aura-2: deepgram/aura-2@1
+    base: deepgram/base@1
+    base-conversationalai: deepgram/base-conversationalai@1
+    base-finance: deepgram/base-finance@1
+    base-general: deepgram/base-general@1
+    base-meeting: deepgram/base-meeting@1
+    base-phonecall: deepgram/base-phonecall@1
+    base-video: deepgram/base-video@1
+    base-voicemail: deepgram/base-voicemail@1
+    enhanced: deepgram/enhanced@1
+    enhanced-finance: deepgram/enhanced-finance@1
+    enhanced-general: deepgram/enhanced-general@1
+    enhanced-meeting: deepgram/enhanced-meeting@1
+    enhanced-phonecall: deepgram/enhanced-phonecall@1
+    nova: deepgram/nova@1
+    nova-2: deepgram/nova-2@1
+    nova-2-atc: deepgram/nova-2-atc@1
+    nova-2-automotive: deepgram/nova-2-automotive@1
+    nova-2-conversationalai: deepgram/nova-2-conversationalai@1
+    nova-2-drivethru: deepgram/nova-2-drivethru@1
+    nova-2-finance: deepgram/nova-2-finance@1
+    nova-2-general: deepgram/nova-2-general@1
+    nova-2-meeting: deepgram/nova-2-meeting@1
+    nova-2-phonecall: deepgram/nova-2-phonecall@1
+    nova-2-video: deepgram/nova-2-video@1
+    nova-2-voicemail: deepgram/nova-2-voicemail@1
+    nova-3: deepgram/nova-3@1
+    nova-3-general: deepgram/nova-3-general@1
+    nova-3-medical: deepgram/nova-3-medical@1
+    nova-general: deepgram/nova-general@1
+    nova-phonecall: deepgram/nova-phonecall@1
+    streaming-detect-entities: deepgram/streaming-detect-entities@1
+    streaming-diarize: deepgram/streaming-diarize@1
+    streaming-keyterm: deepgram/streaming-keyterm@1
+    streaming-nova-3: deepgram/streaming-nova-3@1
+    streaming-nova-3-medical: deepgram/streaming-nova-3-medical@1
+    streaming-nova-3-multilingual: deepgram/streaming-nova-3-multilingual@1
+    streaming-redact: deepgram/streaming-redact@1
+    whisper: deepgram/whisper@1
+    whisper-base: deepgram/whisper-base@1
+    whisper-large: deepgram/whisper-large@1
+    whisper-medium: deepgram/whisper-medium@1
+    whisper-small: deepgram/whisper-small@1
+    whisper-tiny: deepgram/whisper-tiny@1
+---
+# Registry: deepgram/aura
+# Provider source: https://deepgram.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5715536941138826274'
+  name: aura
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-aura@1
+set:
+  provider: deepgram/deepgram@1
+  model: aura
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000015'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/deepgram-aura@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: deepgram/aura-2
+# Provider source: https://deepgram.com/pricing
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17293138396753667434'
+  name: aura-2
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-aura-2@1
+set:
+  provider: deepgram/deepgram@1
+  model: aura-2
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/deepgram-aura-2@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: deepgram/base
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3321899851795742309'
+  name: base
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base@1
+set:
+  provider: deepgram/deepgram@1
+  model: base
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-conversationalai
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17467463822795974286'
+  name: base-conversationalai
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-conversationalai@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-conversationalai
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-conversationalai@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-finance
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2019108169222359797'
+  name: base-finance
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-finance@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-finance
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-finance@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-general
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2012628729186641265'
+  name: base-general
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-general@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-general
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-general@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-meeting
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12400985813285012200'
+  name: base-meeting
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-meeting@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-meeting
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-meeting@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-phonecall
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2618687740395885260'
+  name: base-phonecall
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-phonecall@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-phonecall
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-phonecall@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-video
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12368212183209734227'
+  name: base-video
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-video@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-video
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-video@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/base-voicemail
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '291872958176946820'
+  name: base-voicemail
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-base-voicemail@1
+set:
+  provider: deepgram/deepgram@1
+  model: base-voicemail
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00020833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-base-voicemail@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/enhanced
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4882495403378696525'
+  name: enhanced
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-enhanced@1
+set:
+  provider: deepgram/deepgram@1
+  model: enhanced
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-enhanced@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/enhanced-finance
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17387738389975045442'
+  name: enhanced-finance
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-enhanced-finance@1
+set:
+  provider: deepgram/deepgram@1
+  model: enhanced-finance
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-enhanced-finance@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/enhanced-general
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16213258225699742713'
+  name: enhanced-general
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-enhanced-general@1
+set:
+  provider: deepgram/deepgram@1
+  model: enhanced-general
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-enhanced-general@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/enhanced-meeting
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2488393867569090793'
+  name: enhanced-meeting
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-enhanced-meeting@1
+set:
+  provider: deepgram/deepgram@1
+  model: enhanced-meeting
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-enhanced-meeting@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/enhanced-phonecall
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17166558803545619811'
+  name: enhanced-phonecall
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-enhanced-phonecall@1
+set:
+  provider: deepgram/deepgram@1
+  model: enhanced-phonecall
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00024167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-enhanced-phonecall@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4766602099296990347'
+  name: nova
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13315621905830745215'
+  name: nova-2
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-atc
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16912693257766933048'
+  name: nova-2-atc
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-atc@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-atc
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-atc@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-automotive
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7577295419068378478'
+  name: nova-2-automotive
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-automotive@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-automotive
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-automotive@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-conversationalai
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5608690000394566995'
+  name: nova-2-conversationalai
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-conversationalai@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-conversationalai
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-conversationalai@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-drivethru
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9574488568443401854'
+  name: nova-2-drivethru
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-drivethru@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-drivethru
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-drivethru@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-finance
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8227287360387747338'
+  name: nova-2-finance
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-finance@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-finance
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-finance@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-general
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9688670438006210739'
+  name: nova-2-general
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-general@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-general
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-general@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-meeting
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1981026698697019206'
+  name: nova-2-meeting
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-meeting@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-meeting
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-meeting@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-phonecall
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14340578712627334875'
+  name: nova-2-phonecall
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-phonecall@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-phonecall
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-phonecall@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-video
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10180629593789059930'
+  name: nova-2-video
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-video@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-video
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-video@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-2-voicemail
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12637792597183598326'
+  name: nova-2-voicemail
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-2-voicemail@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-2-voicemail
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-2-voicemail@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-3
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1304938064795164138'
+  name: nova-3
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-3@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-3
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-3-general
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9437015188172881405'
+  name: nova-3-general
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-3-general@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-3-general
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-3-general@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-3-medical
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10494401618331331477'
+  name: nova-3-medical
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-3-medical@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-3-medical
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00008667'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-3-medical@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-general
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13019658329631235904'
+  name: nova-general
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-general@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-general
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-general@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/nova-phonecall
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13738590873955439828'
+  name: nova-phonecall
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-nova-phonecall@1
+set:
+  provider: deepgram/deepgram@1
+  model: nova-phonecall
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00007167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-nova-phonecall@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/detect_entities
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13399795565430269091'
+  name: streaming-detect-entities
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-detect-entities@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/detect_entities
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00002833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-detect-entities@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/diarize
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2787571512711775819'
+  name: streaming-diarize
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-diarize@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/diarize
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-diarize@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/keyterm
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17042847596053640129'
+  name: streaming-keyterm
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-keyterm@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/keyterm
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00002167'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-keyterm@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/nova-3
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2579440349129040606'
+  name: streaming-nova-3
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-nova-3@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/nova-3
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00012833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-nova-3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/nova-3-medical
+# Provider source: https://www.businesswire.com/news/home/20250303470439/en
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15972677785201590708'
+  name: streaming-nova-3-medical
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-nova-3-medical@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/nova-3-medical
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00012833'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-nova-3-medical@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/nova-3-multilingual
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15056302951275058325'
+  name: streaming-nova-3-multilingual
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-nova-3-multilingual@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/nova-3-multilingual
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00015333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-nova-3-multilingual@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/streaming/redact
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/listen
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6952416219331279816'
+  name: streaming-redact
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-streaming-redact@1
+set:
+  provider: deepgram/deepgram@1
+  model: streaming/redact
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00003333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-streaming-redact@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/whisper
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16836185833070974081'
+  name: whisper
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-whisper@1
+set:
+  provider: deepgram/deepgram@1
+  model: whisper
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-whisper@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/whisper-base
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1153536530309837255'
+  name: whisper-base
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-whisper-base@1
+set:
+  provider: deepgram/deepgram@1
+  model: whisper-base
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-whisper-base@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/whisper-large
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12588500068366181339'
+  name: whisper-large
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-whisper-large@1
+set:
+  provider: deepgram/deepgram@1
+  model: whisper-large
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-whisper-large@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/whisper-medium
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14197911779784493228'
+  name: whisper-medium
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-whisper-medium@1
+set:
+  provider: deepgram/deepgram@1
+  model: whisper-medium
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-whisper-medium@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/whisper-small
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14039323156189328436'
+  name: whisper-small
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-whisper-small@1
+set:
+  provider: deepgram/deepgram@1
+  model: whisper-small
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-whisper-small@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: deepgram/whisper-tiny
+# Provider source: https://deepgram.com/pricing
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9078466583237835890'
+  name: whisper-tiny
+  namespace: deepgram
+  revision: '1'
+use: base-models/deepgram-whisper-tiny@1
+set:
+  provider: deepgram/deepgram@1
+  model: whisper-tiny
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/deepgram-whisper-tiny@1
+    fields:
+    - input_duration_ms
+    estimate: true

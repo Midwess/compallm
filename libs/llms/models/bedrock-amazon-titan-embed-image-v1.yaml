@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16169536898537483529'
+  name: bedrock-amazon-titan-embed-image-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: amazon.titan-embed-image-v1
+  price:
+    input_images:
+      amount: '0.00006'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/providers?model=amazon.titan-image-generator-v1
+      note: Reference tariff from bedrock/amazon-titan-embed-image-v1@1.
+      estimate: true
+    input_tokens:
+      amount: '0.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/providers?model=amazon.titan-image-generator-v1
+      note: Reference tariff from bedrock/amazon-titan-embed-image-v1@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://us-east-1.console.aws.amazon.com/bedrock/home?region=us-east-1#/providers?model=amazon.titan-image-generator-v1
+      note: Reference tariff from bedrock/amazon-titan-embed-image-v1@1.
+      estimate: true

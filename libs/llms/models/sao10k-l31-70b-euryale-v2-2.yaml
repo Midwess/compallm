@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1729830816350108347'
+  name: sao10k-l31-70b-euryale-v2-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: sao10k/l31-70b-euryale-v2.2
+  price:
+    output_tokens:
+      amount: '1.48000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/sao10k-l31-70b-euryale-v2-2@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.48000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/sao10k-l31-70b-euryale-v2-2@1.
+      estimate: true

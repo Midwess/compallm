@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9534467351057742861'
+  name: meta-muse-voice-transcribe-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: meta/meta@1
+  model: muse-voice-transcribe-1.0
+  price:
+    input_duration_ms:
+      amount: '0.00005'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://dev.meta.ai/docs/speech-to-text
+      note: Reference tariff from meta/muse-voice-transcribe-1-0@1.
+      estimate: true

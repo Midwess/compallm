@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7225949368984191403'
+  name: perplexity-nemotron-3-5-super-120b-a12b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: perplexity/nemotron-3.5-super-120b-a12b
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-nemotron-3-5-super-120b-a12b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-nemotron-3-5-super-120b-a12b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.perplexity.ai/docs/agent-api/models
+      note: Reference tariff from perplexity/perplexity-nemotron-3-5-super-120b-a12b@1.
+      estimate: true

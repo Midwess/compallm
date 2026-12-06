@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4250491779546756130'
+  name: elevenlabs-eleven-v3-conversational
+  namespace: base-models
+  revision: '1'
+set:
+  provider: elevenlabs/elevenlabs@1
+  model: elevenlabs/eleven_v3_conversational
+  price:
+    input_characters:
+      amount: '0.00004'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://elevenlabs.io/pricing/api
+      note: Reference tariff from elevenlabs/eleven-v3-conversational@1.
+      estimate: true

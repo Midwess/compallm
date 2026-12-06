@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9508404479852025507'
+  name: wandb-jetbrains-mellum2-12b-a2-5b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: wandb/wandb@1
+  model: JetBrains/Mellum2-12B-A2.5B-Instruct
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://wandb.ai/site/pricing/tokens/
+      note: Reference tariff from wandb/jetbrains-mellum2-12b-a2-5b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://wandb.ai/site/pricing/tokens/
+      note: Reference tariff from wandb/jetbrains-mellum2-12b-a2-5b-instruct@1.
+      estimate: true

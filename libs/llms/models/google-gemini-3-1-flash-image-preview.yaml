@@ -1,0 +1,131 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2197369534201083620'
+  name: google-gemini-3-1-flash-image-preview
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/gemini-3.1-flash-image-preview
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+      estimate: true
+    input_images:
+      amount: '0.00056'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+      estimate: true
+    output_images:
+      amount: '0.0672'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+      estimate: true
+    output_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+      note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.025000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+          estimate: true
+        output_tokens:
+          amount: '1.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+          estimate: true
+  output-image-tokens:
+    when: request.operation == "image_generation"
+    priority: 20
+    set:
+      price:
+        output_image_tokens:
+          amount: '60'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+          estimate: true
+  output-image-tokens-2:
+    when: request.batch == true && request.operation == "image_generation"
+    priority: 10020
+    set:
+      price:
+        output_image_tokens:
+          amount: '30'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+          estimate: true
+  output-image-tokens-3:
+    when: response.service_tier == "priority" && request.operation == "image_generation"
+    priority: 8020
+    set:
+      price:
+        output_image_tokens:
+          amount: '108'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+          note: Reference tariff from vertex-ai/gemini-3-1-flash-image-preview@1.
+          estimate: true

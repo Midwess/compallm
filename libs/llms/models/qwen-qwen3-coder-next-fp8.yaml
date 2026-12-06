@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15136335496652924813'
+  name: qwen-qwen3-coder-next-fp8
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: qwen/qwen3-coder-next-fp8
+  price:
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/qwen-qwen3-coder-next-fp8@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/qwen-qwen3-coder-next-fp8@1.
+      estimate: true

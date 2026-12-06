@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7395448202107412315'
+  name: fireworks-accounts-fireworks-models-nous-hermes-2-mixtral-8x7b-dpo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/nous-hermes-2-mixtral-8x7b-dpo
+  price:
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-nous-hermes-2-mixtral-8x7b-dpo@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from fireworks/accounts-fireworks-models-nous-hermes-2-mixtral-8x7b-dpo@1.
+      estimate: true

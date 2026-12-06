@@ -1,0 +1,1495 @@
+# Clarifai (`clarifai`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: clarifai
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '17830867870924777490'
+  name: clarifai
+  namespace: clarifai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.clarifai.com/v2/ext/openai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    anthropic-completion-claude-3-5-haiku: clarifai/anthropic-completion-claude-3-5-haiku@1
+    anthropic-completion-claude-3-7-sonnet: clarifai/anthropic-completion-claude-3-7-sonnet@1
+    anthropic-completion-claude-opus-4: clarifai/anthropic-completion-claude-opus-4@1
+    anthropic-completion-claude-sonnet-4: clarifai/anthropic-completion-claude-sonnet-4@1
+    deepseek-ai-deepseek-chat-deepseek-r1-0528-qwen3-8b: clarifai/deepseek-ai-deepseek-chat-deepseek-r1-0528-qwen3-8b@1
+    gcp-generate-gemini-2-5-pro: clarifai/gcp-generate-gemini-2-5-pro@1
+    meta-llama-3-llama-3-2-3b-instruct: clarifai/meta-llama-3-llama-3-2-3b-instruct@1
+    microsoft-text-generation-phi-4: clarifai/microsoft-text-generation-phi-4@1
+    microsoft-text-generation-phi-4-reasoning-plus: clarifai/microsoft-text-generation-phi-4-reasoning-plus@1
+    openai-chat-completion-gpt-4o: clarifai/openai-chat-completion-gpt-4o@1
+    openai-chat-completion-gpt-5: clarifai/openai-chat-completion-gpt-5@1
+    openai-chat-completion-gpt-5-mini: clarifai/openai-chat-completion-gpt-5-mini@1
+    openai-chat-completion-gpt-oss-120b: clarifai/openai-chat-completion-gpt-oss-120b@1
+    openai-chat-completion-gpt-oss-20b: clarifai/openai-chat-completion-gpt-oss-20b@1
+    openai-chat-completion-o3: clarifai/openai-chat-completion-o3@1
+    qwen-qwen-vl-qwen2-5-vl-7b-instruct: clarifai/qwen-qwen-vl-qwen2-5-vl-7b-instruct@1
+    qwen-qwen3-qwen3-next-80b-a3b-thinking: clarifai/qwen-qwen3-qwen3-next-80b-a3b-thinking@1
+    qwen-qwencoder-qwen3-coder-30b-a3b-instruct: clarifai/qwen-qwencoder-qwen3-coder-30b-a3b-instruct@1
+    qwen-qwenlm-qwen3-14b: clarifai/qwen-qwenlm-qwen3-14b@1
+    qwen-qwenlm-qwen3-30b-a3b-instruct-2507: clarifai/qwen-qwenlm-qwen3-30b-a3b-instruct-2507@1
+    qwen-qwenlm-qwq-32b-awq: clarifai/qwen-qwenlm-qwq-32b-awq@1
+    xai-chat-completion-grok-2-1212: clarifai/xai-chat-completion-grok-2-1212@1
+    xai-chat-completion-grok-2-vision-1212: clarifai/xai-chat-completion-grok-2-vision-1212@1
+    xai-chat-completion-grok-3: clarifai/xai-chat-completion-grok-3@1
+    xai-chat-completion-grok-code-fast-1: clarifai/xai-chat-completion-grok-code-fast-1@1
+    xai-image-generation-grok-2-image-1212: clarifai/xai-image-generation-grok-2-image-1212@1
+---
+# Static model listing: clarifai/anthropic.completion.claude-3_5-haiku
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13021539505758774020'
+  name: anthropic-completion-claude-3-5-haiku
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-anthropic-completion-claude-3-5-haiku@1
+set:
+  provider: clarifai/clarifai@1
+  model: anthropic.completion.claude-3_5-haiku
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+    output_tokens:
+      amount: '4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+    cache_read_tokens:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+    cache_write_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.5-haiku.
+fallback:
+  price:
+  - use: base-models/clarifai-anthropic-completion-claude-3-5-haiku@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/anthropic.completion.claude-3_7-sonnet
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17841490184488378622'
+  name: anthropic-completion-claude-3-7-sonnet
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-anthropic-completion-claude-3-7-sonnet@1
+set:
+  provider: clarifai/clarifai@1
+  model: anthropic.completion.claude-3_7-sonnet
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+    cache_read_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+    cache_write_tokens:
+      amount: '3.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for claude-3.7-sonnet.
+fallback:
+  price:
+  - use: base-models/clarifai-anthropic-completion-claude-3-7-sonnet@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/anthropic.completion.claude-opus-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17411829690714724862'
+  name: anthropic-completion-claude-opus-4
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-anthropic-completion-claude-opus-4@1
+set:
+  provider: clarifai/clarifai@1
+  model: anthropic.completion.claude-opus-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.
+    output_tokens:
+      amount: '75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.
+    cache_read_tokens:
+      amount: '1.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.
+    cache_write_tokens:
+      amount: '18.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Opus 4.
+rules:
+  reference-cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600
+    priority: 100
+    set:
+      price:
+        cache_write_tokens:
+          amount: '30'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference estimate using Claude API standard list for Claude Opus 4.
+fallback:
+  price:
+  - use: base-models/clarifai-anthropic-completion-claude-opus-4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/anthropic.completion.claude-sonnet-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9434905172139310227'
+  name: anthropic-completion-claude-sonnet-4
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-anthropic-completion-claude-sonnet-4@1
+set:
+  provider: clarifai/clarifai@1
+  model: anthropic.completion.claude-sonnet-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    cache_read_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+    cache_write_tokens:
+      amount: '3.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://platform.claude.com/docs/en/about-claude/pricing
+      note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+rules:
+  reference-cache-write-one-hour:
+    when: request.cache_ttl_seconds == 3600
+    priority: 100
+    set:
+      price:
+        cache_write_tokens:
+          amount: '6'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://platform.claude.com/docs/en/about-claude/pricing
+          note: Reference estimate using Claude API standard list for Claude Sonnet 4.
+fallback:
+  price:
+  - use: base-models/clarifai-anthropic-completion-claude-sonnet-4@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/deepseek-ai.deepseek-chat.DeepSeek-R1-0528-Qwen3-8B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11576823146324317209'
+  name: deepseek-ai-deepseek-chat-deepseek-r1-0528-qwen3-8b
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-deepseek-ai-deepseek-chat-deepseek-r1-0528-qwen3-8b@1
+set:
+  provider: clarifai/clarifai@1
+  model: deepseek-ai.deepseek-chat.DeepSeek-R1-0528-Qwen3-8B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev novita-ai published offer for deepseek/deepseek-r1-0528-qwen3-8b.
+    output_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev novita-ai published offer for deepseek/deepseek-r1-0528-qwen3-8b.
+fallback:
+  price:
+  - use: base-models/clarifai-deepseek-ai-deepseek-chat-deepseek-r1-0528-qwen3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/gcp.generate.gemini-2_5-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11568382190073025373'
+  name: gcp-generate-gemini-2-5-pro
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-gcp-generate-gemini-2-5-pro@1
+set:
+  provider: clarifai/clarifai@1
+  model: gcp.generate.gemini-2_5-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    cache_read_tokens:
+      amount: '0.125'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+    uncached_input_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+rules:
+  reference-cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.25'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+        uncached_input_tokens:
+          amount: '2.5'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+        output_tokens:
+          amount: '15'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference estimate using gemini published rate in the catalog for gemini-2.5-pro.
+fallback:
+  price:
+  - use: base-models/clarifai-gcp-generate-gemini-2-5-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/meta.Llama-3.Llama-3_2-3B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18343247628873426931'
+  name: meta-llama-3-llama-3-2-3b-instruct
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-meta-llama-3-llama-3-2-3b-instruct@1
+set:
+  provider: clarifai/clarifai@1
+  model: meta.Llama-3.Llama-3_2-3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.2-3b-instruct.
+    output_tokens:
+      amount: '0.33'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-3.2-3b-instruct.
+fallback:
+  price:
+  - use: base-models/clarifai-meta-llama-3-llama-3-2-3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/microsoft.text-generation.phi-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '221440829101863998'
+  name: microsoft-text-generation-phi-4
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-microsoft-text-generation-phi-4@1
+set:
+  provider: clarifai/clarifai@1
+  model: microsoft.text-generation.phi-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for microsoft/phi-4.
+    output_tokens:
+      amount: '0.14'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for microsoft/phi-4.
+fallback:
+  price:
+  - use: base-models/clarifai-microsoft-text-generation-phi-4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/microsoft.text-generation.Phi-4-reasoning-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6198772958414798378'
+  name: microsoft-text-generation-phi-4-reasoning-plus
+  namespace: clarifai
+  revision: '1'
+use: base-models/microsoft-phi-4-reasoning-plus@1
+set:
+  price:
+    output_tokens:
+      amount: '0.5000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://prices.azure.com/api/retail/prices?%24filter=contains%28meterName%2C%20%27Phi%27%29
+      note: Microsoft Azure East US standard inference reference rate for microsoft/Phi-4-reasoning-plus.
+    uncached_input_tokens:
+      amount: '0.125000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://prices.azure.com/api/retail/prices?%24filter=contains%28meterName%2C%20%27Phi%27%29
+      note: Microsoft Azure East US standard inference reference rate for microsoft/Phi-4-reasoning-plus.
+  provider: clarifai/clarifai@1
+  model: microsoft.text-generation.Phi-4-reasoning-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/microsoft-phi-4-reasoning-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/openai.chat-completion.gpt-4o
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17350723039418784960'
+  name: openai-chat-completion-gpt-4o
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-openai-chat-completion-gpt-4o@1
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-4o
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '2.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+    cache_read_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-4o.
+fallback:
+  price:
+  - use: base-models/clarifai-openai-chat-completion-gpt-4o@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/openai.chat-completion.gpt-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18278401586380455693'
+  name: openai-chat-completion-gpt-5
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-openai-chat-completion-gpt-5@1
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '1.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.
+    cache_read_tokens:
+      amount: '0.125'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5.
+fallback:
+  price:
+  - use: base-models/clarifai-openai-chat-completion-gpt-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/openai.chat-completion.gpt-5-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5064919947139696357'
+  name: openai-chat-completion-gpt-5-mini
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-openai-chat-completion-gpt-5-mini@1
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-5-mini
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5-mini.
+    output_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5-mini.
+    cache_read_tokens:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for gpt-5-mini.
+fallback:
+  price:
+  - use: base-models/clarifai-openai-chat-completion-gpt-5-mini@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/openai.chat-completion.gpt-oss-120b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '702620803708711018'
+  name: openai-chat-completion-gpt-oss-120b
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-openai-chat-completion-gpt-oss-120b@1
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-120b.
+    output_tokens:
+      amount: '0.187'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-120b.
+    cache_read_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-120b.
+fallback:
+  price:
+  - use: base-models/clarifai-openai-chat-completion-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/openai.chat-completion.gpt-oss-20b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12966609095134969305'
+  name: openai-chat-completion-gpt-oss-20b
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-openai-chat-completion-gpt-oss-20b@1
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    output_tokens:
+      amount: '0.36'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    cache_read_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+fallback:
+  price:
+  - use: base-models/clarifai-openai-chat-completion-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/openai.chat-completion.o3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5092020982338550322'
+  name: openai-chat-completion-o3
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-openai-chat-completion-o3@1
+set:
+  provider: clarifai/clarifai@1
+  model: openai.chat-completion.o3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for o3.
+    output_tokens:
+      amount: '8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for o3.
+    cache_read_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference estimate using OpenAI API Standard for o3.
+fallback:
+  price:
+  - use: base-models/clarifai-openai-chat-completion-o3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/qwen.qwen-VL.Qwen2_5-VL-7B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1138348672402511906'
+  name: qwen-qwen-vl-qwen2-5-vl-7b-instruct
+  namespace: clarifai
+  revision: '1'
+use: base-models/qwen2-5-vl-7b-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '1.68'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: CNY
+      estimate: true
+      source: https://www.tutujin.com/en/models/qwen2.5-vl-7b-instruct
+      note: Tutujin China Models reference rate for qwen2.5-vl-7b-instruct.
+    uncached_input_tokens:
+      amount: '0.42'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: CNY
+      estimate: true
+      source: https://www.tutujin.com/en/models/qwen2.5-vl-7b-instruct
+      note: Tutujin China Models reference rate for qwen2.5-vl-7b-instruct.
+  provider: clarifai/clarifai@1
+  model: qwen.qwen-VL.Qwen2_5-VL-7B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen2-5-vl-7b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/qwen.qwen3.qwen3-next-80B-A3B-Thinking
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2300760171835822691'
+  name: qwen-qwen3-qwen3-next-80b-a3b-thinking
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-qwen-qwen3-qwen3-next-80b-a3b-thinking@1
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwen3.qwen3-next-80B-A3B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-thinking.
+    output_tokens:
+      amount: '1.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference estimate using dashscope published rate in the catalog for qwen3-next-80b-a3b-thinking.
+fallback:
+  price:
+  - use: base-models/clarifai-qwen-qwen3-qwen3-next-80b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/qwen.qwenCoder.Qwen3-Coder-30B-A3B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8435209525514884628'
+  name: qwen-qwencoder-qwen3-coder-30b-a3b-instruct
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-qwen-qwencoder-qwen3-coder-30b-a3b-instruct@1
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwenCoder.Qwen3-Coder-30B-A3B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-coder-30b-a3b-instruct.
+    output_tokens:
+      amount: '0.28'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-coder-30b-a3b-instruct.
+fallback:
+  price:
+  - use: base-models/clarifai-qwen-qwencoder-qwen3-coder-30b-a3b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/qwen.qwenLM.Qwen3-14B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4989381491338596770'
+  name: qwen-qwenlm-qwen3-14b
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-qwen-qwenlm-qwen3-14b@1
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwenLM.Qwen3-14B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-14b.
+    output_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-14b.
+fallback:
+  price:
+  - use: base-models/clarifai-qwen-qwenlm-qwen3-14b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/qwen.qwenLM.Qwen3-30B-A3B-Instruct-2507
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11162224925617549546'
+  name: qwen-qwenlm-qwen3-30b-a3b-instruct-2507
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-qwen-qwenlm-qwen3-30b-a3b-instruct-2507@1
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwenLM.Qwen3-30B-A3B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b-instruct-2507.
+    output_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b-instruct-2507.
+    cache_read_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen3-30b-a3b-instruct-2507.
+fallback:
+  price:
+  - use: base-models/clarifai-qwen-qwenlm-qwen3-30b-a3b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/qwen.qwenLM.QwQ-32B-AWQ
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5013555194502865853'
+  name: qwen-qwenlm-qwq-32b-awq
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-qwen-qwenlm-qwq-32b-awq@1
+set:
+  provider: clarifai/clarifai@1
+  model: qwen.qwenLM.QwQ-32B-AWQ
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+    output_tokens:
+      amount: '0.45'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for Qwen/QwQ-32B.
+fallback:
+  price:
+  - use: base-models/clarifai-qwen-qwenlm-qwq-32b-awq@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/xai.chat-completion.grok-2-1212
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5803509481943936536'
+  name: xai-chat-completion-grok-2-1212
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-xai-chat-completion-grok-2-1212@1
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-2-1212
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://grok.com/news/grok-1212#api-access
+      note: Reference estimate using xAI published launch rate for grok-2-1212.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://grok.com/news/grok-1212#api-access
+      note: Reference estimate using xAI published launch rate for grok-2-1212.
+fallback:
+  price:
+  - use: base-models/clarifai-xai-chat-completion-grok-2-1212@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/xai.chat-completion.grok-2-vision-1212
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7577890982777289489'
+  name: xai-chat-completion-grok-2-vision-1212
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-xai-chat-completion-grok-2-vision-1212@1
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-2-vision-1212
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-vision-1212.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-vision-1212.
+    input_image_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-vision-1212.
+fallback:
+  price:
+  - use: base-models/clarifai-xai-chat-completion-grok-2-vision-1212@1
+    fields:
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/xai.chat-completion.grok-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1070913580168957060'
+  name: xai-chat-completion-grok-3
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-xai-chat-completion-grok-3@1
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for grok-3.
+    output_tokens:
+      amount: '15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for grok-3.
+    cache_read_tokens:
+      amount: '0.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev helicone published offer for grok-3.
+fallback:
+  price:
+  - use: base-models/clarifai-xai-chat-completion-grok-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/xai.chat-completion.grok-code-fast-1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13687624418536585302'
+  name: xai-chat-completion-grok-code-fast-1
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-xai-chat-completion-grok-code-fast-1@1
+set:
+  provider: clarifai/clarifai@1
+  model: xai.chat-completion.grok-code-fast-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    cache_read_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.x.ai/v1/language-models
+      note: Reference estimate using xai published rate in the catalog for grok-code-fast-1.
+    uncached_input_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.x.ai/v1/language-models
+      note: Reference estimate using xai published rate in the catalog for grok-code-fast-1.
+    output_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.x.ai/v1/language-models
+      note: Reference estimate using xai published rate in the catalog for grok-code-fast-1.
+rules:
+  reference-cache-read-input-token-cost-above-200k-tokens:
+    when: usage.input_tokens >= 200000
+    priority: 300
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.4'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://api.x.ai/v1/language-models
+          note: Reference estimate using xai published rate in the catalog for grok-code-fast-1.
+        uncached_input_tokens:
+          amount: '2'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://api.x.ai/v1/language-models
+          note: Reference estimate using xai published rate in the catalog for grok-code-fast-1.
+        output_tokens:
+          amount: '4'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          estimate: true
+          source: https://api.x.ai/v1/language-models
+          note: Reference estimate using xai published rate in the catalog for grok-code-fast-1.
+fallback:
+  price:
+  - use: base-models/clarifai-xai-chat-completion-grok-code-fast-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: clarifai/xai.image-generation.grok-2-image-1212
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9040734793099944007'
+  name: xai-image-generation-grok-2-image-1212
+  namespace: clarifai
+  revision: '1'
+use: base-models/clarifai-xai-image-generation-grok-2-image-1212@1
+set:
+  provider: clarifai/clarifai@1
+  model: xai.image-generation.grok-2-image-1212
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    output_images:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+      estimate: true
+      source: https://docs.grok.com/developers/rest-api-reference/management/auth
+      note: Reference estimate using the xAI legacy API rate for grok-2-image-1212.
+fallback:
+  price:
+  - use: base-models/clarifai-xai-image-generation-grok-2-image-1212@1
+    fields:
+    - output_images
+    estimate: true

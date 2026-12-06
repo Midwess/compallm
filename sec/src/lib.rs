@@ -34,9 +34,7 @@ pub use orchestrator::{
 /// # Ok::<_, io::Error>(())
 /// ```
 pub use sec_stream_events::stream_events;
-#[cfg(target_os = "linux")]
-pub use tasks::uring_task;
-pub use tasks::{Task, task_pool, thread_pool};
+pub use tasks::{Task, task_pool, thread_pool, uring_task};
 
 #[doc(hidden)]
 pub mod __private {

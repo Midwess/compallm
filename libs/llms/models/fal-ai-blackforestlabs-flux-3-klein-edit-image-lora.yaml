@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6377050474785147707'
+  name: fal-ai-blackforestlabs-flux-3-klein-edit-image-lora
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: blackforestlabs/flux-3/klein/edit-image/lora
+  price:
+    processed_megapixels:
+      amount: '0.012'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/blackforestlabs/flux-3/klein/edit-image/lora
+      note: Reference tariff from fal-ai/blackforestlabs-flux-3-klein-edit-image-lora@1.
+      estimate: true

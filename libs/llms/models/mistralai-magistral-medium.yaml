@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1241020431531585476'
+  name: mistralai-magistral-medium
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vercel-ai-gateway/vercel-ai-gateway@1
+  model: mistralai/magistral-medium
+  price:
+    output_tokens:
+      amount: '5.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/mistral-magistral-medium@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from vercel-ai-gateway/mistral-magistral-medium@1.
+      estimate: true

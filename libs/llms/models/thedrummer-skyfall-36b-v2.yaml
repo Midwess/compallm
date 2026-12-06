@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2335141232539503418'
+  name: thedrummer-skyfall-36b-v2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: thedrummer/skyfall-36b-v2
+  price:
+    cache_read_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/thedrummer-skyfall-36b-v2@1.
+    output_tokens:
+      amount: '0.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/thedrummer-skyfall-36b-v2@1.
+    uncached_input_tokens:
+      amount: '0.55'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/thedrummer-skyfall-36b-v2@1.

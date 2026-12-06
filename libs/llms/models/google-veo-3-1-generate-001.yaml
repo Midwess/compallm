@@ -1,0 +1,39 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12262626662013711917'
+  name: google-veo-3-1-generate-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/veo-3.1-generate-001
+  limits:
+    input: 1024
+  capabilities:
+    video: {}
+  price:
+    output_duration_ms:
+      amount: '0.4'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/pricing
+      note: Reference tariff from gemini/veo-3-1-generate-001@1.
+      estimate: true
+rules:
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.6'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://ai.google.dev/gemini-api/docs/pricing
+          note: Reference tariff from gemini/veo-3-1-generate-001@1.
+          estimate: true

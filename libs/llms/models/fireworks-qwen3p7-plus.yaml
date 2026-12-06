@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8590630295548262665'
+  name: fireworks-qwen3p7-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: qwen3p7-plus
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.fireworks.ai/v1/serverless/models
+      note: Reference tariff from fireworks/qwen3p7-plus@1.
+      estimate: true
+    output_tokens:
+      amount: '1.6000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.fireworks.ai/v1/serverless/models
+      note: Reference tariff from fireworks/qwen3p7-plus@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.fireworks.ai/v1/serverless/models
+      note: Reference tariff from fireworks/qwen3p7-plus@1.
+      estimate: true

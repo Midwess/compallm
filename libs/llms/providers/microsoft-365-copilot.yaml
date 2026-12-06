@@ -1,0 +1,57 @@
+# Microsoft 365 Copilot (`microsoft_365_copilot`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: microsoft_365_copilot
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '15606369444509094964'
+  name: microsoft-365-copilot
+  namespace: microsoft-365-copilot
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    chat: microsoft-365-copilot/chat@1
+---
+# Registry: microsoft_365_copilot/chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17265732752034051047'
+  name: chat
+  namespace: microsoft-365-copilot
+  revision: '1'
+use: base-models/microsoft-365-copilot-chat@1
+set:
+  provider: microsoft-365-copilot/microsoft-365-copilot@1
+  model: chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsMidConversationSystemMessages: true
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/microsoft-365-copilot-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

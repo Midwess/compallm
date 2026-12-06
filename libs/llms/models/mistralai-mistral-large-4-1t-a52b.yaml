@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3584669822460078619'
+  name: mistralai-mistral-large-4-1t-a52b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: mistralai/mistral-large-4-1t-a52b
+  price:
+    cache_read_tokens:
+      amount: '0.07'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for mistralai/Mistral-Large-4-1T-A52B.
+    output_tokens:
+      amount: '2.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for mistralai/Mistral-Large-4-1T-A52B.
+    uncached_input_tokens:
+      amount: '0.7'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for mistralai/Mistral-Large-4-1T-A52B.

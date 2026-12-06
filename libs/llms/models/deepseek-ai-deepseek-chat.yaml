@@ -1,0 +1,47 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14415919372637676484'
+  name: deepseek-ai-deepseek-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-ai/deepseek-chat
+  price:
+    cache_read_tokens:
+      amount: '0.028000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-chat@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-chat@1.
+      estimate: true
+    output_tokens:
+      amount: '0.42000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api-docs.deepseek.com/quick_start/pricing
+      note: Reference tariff from deepseek/deepseek-chat@1.
+      estimate: true

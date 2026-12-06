@@ -14,7 +14,6 @@ borrowed_box = "allow"
 bytes = { version = "1", default-features = false }
 futures-core = { version = "0.3", default-features = false }
 futures-io = { version = "0.3", default-features = false }
-reqwest = { version = "0.12", default-features = false }
 tokio-util = { version = "0.7", default-features = false }
 compallm-db-context = { path = "libs/db-context" }
 compallm-query-derive = { path = "libs/query-derive" }
@@ -64,7 +63,7 @@ heck = { version = "0.5", default-features = false }
 pluralizer = { version = "0.5", default-features = false }
 syn = { version = "2", default-features = false }
 tempfile = { version = "3", default-features = false }
-midwess-uring = { git = "https://github.com/Midwess/io-uring.git", rev = "d3ccbeea173065a3f4bdae509063b6fee740318f" }
+tokio-uring = "0.5"
 minijinja = { version = "3.1", default-features = false }
 cedar-policy = { version = "4" }
 rayon = { version = "1" }

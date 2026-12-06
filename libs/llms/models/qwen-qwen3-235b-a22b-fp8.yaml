@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3444358845545476785'
+  name: qwen-qwen3-235b-a22b-fp8
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gmi/gmi@1
+  model: qwen/qwen3-235b-a22b-fp8
+  price:
+    output_tokens:
+      amount: '1.09000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/qwen-qwen3-235b-a22b-fp8@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.17000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ie-api.gmicloud.ai/v1/artifact/get_public_artifacts
+      note: Reference tariff from gmi/qwen-qwen3-235b-a22b-fp8@1.
+      estimate: true

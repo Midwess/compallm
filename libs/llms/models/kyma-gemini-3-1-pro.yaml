@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12929783746731620421'
+  name: kyma-gemini-3-1-pro
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.1-pro
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gemini-3-1-pro@1.
+      estimate: true
+    output_tokens:
+      amount: '16.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gemini-3-1-pro@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gemini-3-1-pro@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7975316372813243682'
+  name: openrouter-baidu-ernie-light-dt-1-0-intl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: baidu/ernie-light-dt-1.0-intl
+  price:
+    cache_read_tokens:
+      amount: '0.113'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/baidu-ernie-light-dt-1-0-intl@1.
+    output_tokens:
+      amount: '3.94'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/baidu-ernie-light-dt-1-0-intl@1.
+    uncached_input_tokens:
+      amount: '1.13'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/baidu-ernie-light-dt-1-0-intl@1.

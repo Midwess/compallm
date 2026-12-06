@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11082658382091668676'
+  name: stepfun-ai-step-3-7-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: stepfun-ai/step-3.7-flash
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/step-3-7-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '1.32000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/step-3-7-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.22000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/step-3-7-flash@1.
+      estimate: true

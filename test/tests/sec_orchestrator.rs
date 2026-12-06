@@ -1,13 +1,11 @@
-#![cfg(target_os = "linux")]
-
 use hero::cancellation::{CancellationToken, FutureExtension};
-use midwess_uring::net::UnixStream;
 use sec::{
     Components, Mut, Read, Res, World, entity::Entities, orchestrator, orchestrator::Orchestrator,
     tasks::uring_task::UringRuntime,
 };
 use std::{cell::Cell, io, os::unix::net, pin::pin, rc::Rc, thread, time::Duration};
 use tokio::sync::oneshot;
+use tokio_uring::net::UnixStream;
 
 #[derive(PartialEq)]
 enum Event {
@@ -89,58 +87,58 @@ async fn finish(mut request: Mut<'_, Request>) -> io::Result<()> {
     Ok(())
 }
 
-#[tokio::test]
-async fn another_entity_finishes_while_an_ordered_handler_awaits_ring_io() -> anyhow::Result<()> {
-    let deadline = CancellationToken::timeout(Duration::from_secs(5));
-    let mut ring = UringRuntime::new()?;
-    ring.run(async {
-        let dispatcher = Orchestrator::new(orchestrator! {
-            on Event::Ready {
-                async read;
-                async finish;
-            }
-        })?;
-        let world = world();
-        let worker = thread::current().id();
-        let (reader, writer) = net::UnixStream::pair()?;
-        let (waiting, ready) = oneshot::channel();
-        let mut entities = Entities::default();
-        let slow = entities.spawn(entity(Request {
-            socket: Some(UnixStream::from_std(reader)),
-            waiting: Some(waiting),
-            ..Request::default()
-        }));
-        let fast = entities.spawn(entity(Request::default()));
-        let [slow, fast] = entities.get_disjoint_mut([slow, fast]).unwrap();
-        let slow_run = dispatcher.run(slow, &world, observe);
-        let fast_run = async {
-            ready.await?;
-            dispatcher.run(fast, &world, observe).await?;
-            let fast = fast.read::<Request>()?;
-            assert_eq!(fast.steps, [Step::Reading, Step::Read, Step::Finished]);
-            assert_eq!(fast.worker, Some(worker));
-            UnixStream::from_std(writer).write_all(vec![42]).await.0?;
-            Ok::<(), anyhow::Error>(())
-        };
-        let (slow_result, fast_result) = tokio::join!(slow_run, fast_run);
-        fast_result?;
-        slow_result?;
-        let slow = slow.read::<Request>()?;
-        assert_eq!(slow.steps, [Step::Reading, Step::Read, Step::Finished]);
-        assert_eq!(slow.worker, Some(worker));
-        Ok(())
+#[test]
+fn another_entity_finishes_while_an_ordered_handler_awaits_ring_io() -> anyhow::Result<()> {
+    UringRuntime::new(&tokio_uring::builder())?.block_on(async {
+        let deadline = CancellationToken::timeout(Duration::from_secs(5));
+        async {
+            let dispatcher = Orchestrator::new(orchestrator! {
+                on Event::Ready {
+                    async read;
+                    async finish;
+                }
+            })?;
+            let world = world();
+            let worker = thread::current().id();
+            let (reader, writer) = net::UnixStream::pair()?;
+            let (waiting, ready) = oneshot::channel();
+            let mut entities = Entities::default();
+            let slow = entities.spawn(entity(Request {
+                socket: Some(UnixStream::from_std(reader)),
+                waiting: Some(waiting),
+                ..Request::default()
+            }));
+            let fast = entities.spawn(entity(Request::default()));
+            let [slow, fast] = entities.get_disjoint_mut([slow, fast]).unwrap();
+            let slow_run = dispatcher.run(slow, &world, observe);
+            let fast_run = async {
+                ready.await?;
+                dispatcher.run(fast, &world, observe).await?;
+                let fast = fast.read::<Request>()?;
+                assert_eq!(fast.steps, [Step::Reading, Step::Read, Step::Finished]);
+                assert_eq!(fast.worker, Some(worker));
+                UnixStream::from_std(writer).write_all(vec![42]).await.0?;
+                Ok::<(), anyhow::Error>(())
+            };
+            let (slow_result, fast_result) = tokio::join!(slow_run, fast_run);
+            fast_result?;
+            slow_result?;
+            let slow = slow.read::<Request>()?;
+            assert_eq!(slow.steps, [Step::Reading, Step::Read, Step::Finished]);
+            assert_eq!(slow.worker, Some(worker));
+            Ok(())
+        }
+        .with_cancel(&deadline)
+        .await
+        .expect("ordered ring dispatch deadline")
     })
-    .with_cancel(&deadline)
-    .await
-    .expect("ordered ring dispatch deadline")
 }
 
-#[tokio::test]
-async fn dropping_dispatch_releases_entity_state_and_skips_the_next_handler() -> anyhow::Result<()>
-{
-    let deadline = CancellationToken::timeout(Duration::from_secs(5));
-    let mut ring = UringRuntime::new()?;
-    ring.run(async {
+#[test]
+fn dropping_dispatch_releases_entity_state_and_skips_the_next_handler() -> anyhow::Result<()> {
+    UringRuntime::new(&tokio_uring::builder())?.block_on(async {
+        let deadline = CancellationToken::timeout(Duration::from_secs(5));
+        async {
         let dispatcher = Orchestrator::new(orchestrator! {
             on Event::Ready {
                 parallel {
@@ -171,10 +169,11 @@ async fn dropping_dispatch_releases_entity_state_and_skips_the_next_handler() ->
         assert_eq!(fast.steps, [Step::Reading, Step::Read, Step::Finished]);
         assert_eq!(fast.worker, slow.worker);
         Ok(())
+        }
+        .with_cancel(&deadline)
+        .await
+        .expect("ordered cancellation deadline")
     })
-    .with_cancel(&deadline)
-    .await
-    .expect("ordered cancellation deadline")
 }
 
 #[tokio::test]
@@ -261,60 +260,61 @@ async fn finish_after_route(
     Ok(())
 }
 
-#[tokio::test]
-async fn a_waiting_member_does_not_block_compatible_work() -> anyhow::Result<()> {
-    let deadline = CancellationToken::timeout(Duration::from_secs(5));
-    let mut ring = UringRuntime::new()?;
-    ring.run(async {
-        let dispatcher = Orchestrator::new(orchestrator! {
-            on Event::Ready {
-                parallel {
+#[test]
+fn a_waiting_member_does_not_block_compatible_work() -> anyhow::Result<()> {
+    UringRuntime::new(&tokio_uring::builder())?.block_on(async {
+        let deadline = CancellationToken::timeout(Duration::from_secs(5));
+        async {
+            let dispatcher = Orchestrator::new(orchestrator! {
+                on Event::Ready {
                     parallel {
-                        async read;
-                        async finish_after_route;
+                        parallel {
+                            async read;
+                            async finish_after_route;
+                        }
+                        async route;
                     }
-                    async route;
                 }
-            }
-        })?;
-        let (reader, writer) = net::UnixStream::pair()?;
-        let (waiting, wait_for_read) = oneshot::channel();
-        let (finished, wait_for_read_finish) = oneshot::channel();
-        let (routing, wait_for_route) = oneshot::channel();
-        let (release_route, wait_for_route_release) = oneshot::channel();
-        let mut request = entity(Request {
-            socket: Some(UnixStream::from_std(reader)),
-            waiting: Some(waiting),
-            read_finished: Some(finished),
-            ..Request::default()
-        });
-        request.insert(RouteNotice {
-            started: Cell::new(Some(routing)),
-            release: Cell::new(Some(wait_for_route_release)),
-            finished: Cell::new(false),
-        });
-        let world = world();
-        let dispatch = dispatcher.dispatch(&Event::Ready, &mut request, &world);
-        let release = async {
-            wait_for_read.await?;
-            wait_for_route.await?;
-            UnixStream::from_std(writer).write_all(vec![42]).await.0?;
-            wait_for_read_finish.await?;
-            release_route.send(()).unwrap();
-            Ok::<_, anyhow::Error>(())
-        };
-        let (dispatched, released) = tokio::join!(dispatch, release);
-        dispatched?;
-        released?;
-        assert_eq!(
-            request.read::<Request>()?.steps,
-            [Step::Reading, Step::Read, Step::Finished]
-        );
-        Ok(())
+            })?;
+            let (reader, writer) = net::UnixStream::pair()?;
+            let (waiting, wait_for_read) = oneshot::channel();
+            let (finished, wait_for_read_finish) = oneshot::channel();
+            let (routing, wait_for_route) = oneshot::channel();
+            let (release_route, wait_for_route_release) = oneshot::channel();
+            let mut request = entity(Request {
+                socket: Some(UnixStream::from_std(reader)),
+                waiting: Some(waiting),
+                read_finished: Some(finished),
+                ..Request::default()
+            });
+            request.insert(RouteNotice {
+                started: Cell::new(Some(routing)),
+                release: Cell::new(Some(wait_for_route_release)),
+                finished: Cell::new(false),
+            });
+            let world = world();
+            let dispatch = dispatcher.dispatch(&Event::Ready, &mut request, &world);
+            let release = async {
+                wait_for_read.await?;
+                wait_for_route.await?;
+                UnixStream::from_std(writer).write_all(vec![42]).await.0?;
+                wait_for_read_finish.await?;
+                release_route.send(()).unwrap();
+                Ok::<_, anyhow::Error>(())
+            };
+            let (dispatched, released) = tokio::join!(dispatch, release);
+            dispatched?;
+            released?;
+            assert_eq!(
+                request.read::<Request>()?.steps,
+                [Step::Reading, Step::Read, Step::Finished]
+            );
+            Ok(())
+        }
+        .with_cancel(&deadline)
+        .await
+        .expect("parallel dispatch deadline")
     })
-    .with_cancel(&deadline)
-    .await
-    .expect("parallel dispatch deadline")
 }
 
 #[test]
@@ -350,8 +350,8 @@ fn replacing_a_packed_component_drops_only_the_replaced_value() -> io::Result<()
     Ok(())
 }
 
-#[tokio::test]
-async fn emitted_events_overlap_io_and_wait_for_conflicting_borrows() -> anyhow::Result<()> {
+#[test]
+fn emitted_events_overlap_io_and_wait_for_conflicting_borrows() -> anyhow::Result<()> {
     #[sec::stream_events]
     async fn read_and_emit(
         request: Mut<'_, Request>,
@@ -362,70 +362,71 @@ async fn emitted_events_overlap_io_and_wait_for_conflicting_borrows() -> anyhow:
         Ok(Some(Event::Finished))
     }
 
-    let deadline = CancellationToken::timeout(Duration::from_secs(5));
-    let mut ring = UringRuntime::new()?;
-    ring.run(async {
-        let schedule = Orchestrator::new(orchestrator! {
-            on Event::Ready {
-                async read_and_emit;
-            }
-            on Event::Other {
-                parallel {
-                    async finish;
-                    async route;
+    UringRuntime::new(&tokio_uring::builder())?.block_on(async {
+        let deadline = CancellationToken::timeout(Duration::from_secs(5));
+        async {
+            let schedule = Orchestrator::new(orchestrator! {
+                on Event::Ready {
+                    async read_and_emit;
                 }
-            }
-            on Event::Finished {
-                async verify;
-            }
-        })?;
-        let (reader, writer) = net::UnixStream::pair()?;
-        let (waiting, wait_for_read) = oneshot::channel();
-        let (routing, wait_for_route) = oneshot::channel();
-        let (release_route, wait_for_route_release) = oneshot::channel();
-        let mut components = entity(Request {
-            socket: Some(UnixStream::from_std(reader)),
-            waiting: Some(waiting),
-            ..Request::default()
-        });
-        components.insert(RouteNotice {
-            started: Cell::new(Some(routing)),
-            release: Cell::new(Some(wait_for_route_release)),
-            finished: Cell::new(false),
-        });
-        let world = world();
-        let dispatch = schedule.dispatch(&Event::Ready, &mut components, &world);
-        let release = async {
-            wait_for_read.await?;
-            wait_for_route.await?;
-            release_route.send(()).unwrap();
-            UnixStream::from_std(writer).write_all(vec![42]).await.0?;
-            Ok::<_, anyhow::Error>(())
-        };
-        let (dispatched, released) = tokio::join!(dispatch, release);
-        dispatched?;
-        released?;
-        assert_eq!(
-            components.read::<Request>()?.steps,
-            [Step::Reading, Step::Read, Step::Finished, Step::Verified]
-        );
-        schedule
-            .dispatch(&Event::Finished, &mut components, &world)
-            .await?;
-        assert_eq!(
-            components
-                .read::<Request>()?
-                .steps
-                .iter()
-                .filter(|step| **step == Step::Verified)
-                .count(),
-            2
-        );
-        Ok(())
+                on Event::Other {
+                    parallel {
+                        async finish;
+                        async route;
+                    }
+                }
+                on Event::Finished {
+                    async verify;
+                }
+            })?;
+            let (reader, writer) = net::UnixStream::pair()?;
+            let (waiting, wait_for_read) = oneshot::channel();
+            let (routing, wait_for_route) = oneshot::channel();
+            let (release_route, wait_for_route_release) = oneshot::channel();
+            let mut components = entity(Request {
+                socket: Some(UnixStream::from_std(reader)),
+                waiting: Some(waiting),
+                ..Request::default()
+            });
+            components.insert(RouteNotice {
+                started: Cell::new(Some(routing)),
+                release: Cell::new(Some(wait_for_route_release)),
+                finished: Cell::new(false),
+            });
+            let world = world();
+            let dispatch = schedule.dispatch(&Event::Ready, &mut components, &world);
+            let release = async {
+                wait_for_read.await?;
+                wait_for_route.await?;
+                release_route.send(()).unwrap();
+                UnixStream::from_std(writer).write_all(vec![42]).await.0?;
+                Ok::<_, anyhow::Error>(())
+            };
+            let (dispatched, released) = tokio::join!(dispatch, release);
+            dispatched?;
+            released?;
+            assert_eq!(
+                components.read::<Request>()?.steps,
+                [Step::Reading, Step::Read, Step::Finished, Step::Verified]
+            );
+            schedule
+                .dispatch(&Event::Finished, &mut components, &world)
+                .await?;
+            assert_eq!(
+                components
+                    .read::<Request>()?
+                    .steps
+                    .iter()
+                    .filter(|step| **step == Step::Verified)
+                    .count(),
+                2
+            );
+            Ok(())
+        }
+        .with_cancel(&deadline)
+        .await
+        .expect("overlapping event deadline")
     })
-    .with_cancel(&deadline)
-    .await
-    .expect("overlapping event deadline")
 }
 
 async fn verify(mut request: Mut<'_, Request>) -> io::Result<()> {

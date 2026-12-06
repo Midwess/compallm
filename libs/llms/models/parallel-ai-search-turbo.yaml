@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4389550062004849650'
+  name: parallel-ai-search-turbo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: parallel-ai/parallel-ai@1
+  model: search-turbo
+  price:
+    search_queries:
+      amount: '0.001'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from parallel-ai/search-turbo@1.
+      estimate: true

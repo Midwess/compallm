@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8602372710661773942'
+  name: llamagate-nomic-embed-text
+  namespace: base-models
+  revision: '1'
+set:
+  provider: llamagate/llamagate@1
+  model: nomic-embed-text
+  price:
+    input_tokens:
+      amount: '0.02000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/nomic-embed-text@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/nomic-embed-text@1.
+      estimate: true

@@ -1,0 +1,18 @@
+# GitHub Models (`github`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: github
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '2051508487826257547'
+  name: github-models
+  namespace: github-models
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://models.inference.ai.azure.com
+  models: {}

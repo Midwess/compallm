@@ -1,0 +1,23 @@
+# Charity Engine (`charity_engine`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: charity_engine
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '10280101499230447236'
+  name: charity-engine
+  namespace: charity-engine
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.charityengine.services/remotejobs/v2/inference
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models: {}

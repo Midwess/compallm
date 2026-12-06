@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16527513152237109697'
+  name: deepseek-ai-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepseek/deepseek@1
+  model: deepseek-ai/search
+  price:
+    search_queries:
+      amount: '0.00075'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from deepseek/search@1.
+      estimate: true

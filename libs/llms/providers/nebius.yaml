@@ -1,0 +1,4529 @@
+# Nebius AI Studio (`nebius`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nebius
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '5258444287878974152'
+  name: nebius
+  namespace: nebius
+  revision: '1'
+set:
+  config_url: https://api.tokenfactory.nebius.com/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.studio.nebius.ai/v1
+  models:
+    aaditya-llama3-openbiollm-70b: nebius/aaditya-llama3-openbiollm-70b@1
+    all-hands-openhands-lm-32b-v0-1: nebius/all-hands-openhands-lm-32b-v0-1@1
+    baai-bge-en-icl: nebius/baai-bge-en-icl@1
+    baai-bge-multilingual-gemma2: nebius/baai-bge-multilingual-gemma2@1
+    deepseek-ai-deepseek-r1: nebius/deepseek-ai-deepseek-r1@1
+    deepseek-ai-deepseek-r1-0528: nebius/deepseek-ai-deepseek-r1-0528@1
+    deepseek-ai-deepseek-r1-distill-llama-70b: nebius/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    deepseek-ai-deepseek-v3: nebius/deepseek-ai-deepseek-v3@1
+    deepseek-ai-deepseek-v3-0324: nebius/deepseek-ai-deepseek-v3-0324@1
+    deepseek-ai-deepseek-v4-1-flash: nebius/deepseek-ai-deepseek-v4-1-flash@1
+    deepseek-ai-deepseek-v4-1-flash-1017: nebius/deepseek-ai-deepseek-v4-1-flash-1017@1
+    deepseek-ai-deepseek-v4-1-flash-1017-fast: nebius/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+    deepseek-ai-deepseek-v4-flash: nebius/deepseek-ai-deepseek-v4-flash@1
+    deepseek-ai-deepseek-v4-flash-0731: nebius/deepseek-ai-deepseek-v4-flash-0731@1
+    deepseek-ai-deepseek-v4-pro: nebius/deepseek-ai-deepseek-v4-pro@1
+    deepseek-ai-deepseek-v4-pro-0813: nebius/deepseek-ai-deepseek-v4-pro-0813@1
+    google-gemma-2-2b-it: nebius/google-gemma-2-2b-it@1
+    google-gemma-2-9b-it-fast: nebius/google-gemma-2-9b-it-fast@1
+    google-gemma-3-27b-it: nebius/google-gemma-3-27b-it@1
+    intfloat-e5-mistral-7b-instruct: nebius/intfloat-e5-mistral-7b-instruct@1
+    meta-llama-llama-3-3-70b-instruct: nebius/meta-llama-llama-3-3-70b-instruct@1
+    meta-llama-llama-guard-3-8b: nebius/meta-llama-llama-guard-3-8b@1
+    meta-llama-meta-llama-3-1-405b-instruct: nebius/meta-llama-meta-llama-3-1-405b-instruct@1
+    meta-llama-meta-llama-3-1-70b-instruct: nebius/meta-llama-meta-llama-3-1-70b-instruct@1
+    meta-llama-meta-llama-3-1-8b-instruct: nebius/meta-llama-meta-llama-3-1-8b-instruct@1
+    meta-models-muse-spark-open: nebius/meta-models-muse-spark-open@1
+    microsoft-phi-4: nebius/microsoft-phi-4@1
+    minimaxai-minimax-m2-5: nebius/minimaxai-minimax-m2-5@1
+    minimaxai-minimax-m3: nebius/minimaxai-minimax-m3@1
+    minimaxai-minimax-m3-1-flash: nebius/minimaxai-minimax-m3-1-flash@1
+    mistralai-devstral-small-2505: nebius/mistralai-devstral-small-2505@1
+    mistralai-mistral-nemo-instruct-2407: nebius/mistralai-mistral-nemo-instruct-2407@1
+    moonshotai-kimi-k2-6: nebius/moonshotai-kimi-k2-6@1
+    moonshotai-kimi-k2-7-code: nebius/moonshotai-kimi-k2-7-code@1
+    moonshotai-kimi-k2-instruct: nebius/moonshotai-kimi-k2-instruct@1
+    moonshotai-kimi-k3: nebius/moonshotai-kimi-k3@1
+    moonshotai-kimi-k3-1-pro: nebius/moonshotai-kimi-k3-1-pro@1
+    nousresearch-hermes-3-llama-3-1-405b: nebius/nousresearch-hermes-3-llama-3-1-405b@1
+    nousresearch-hermes-4-405b: nebius/nousresearch-hermes-4-405b@1
+    nousresearch-hermes-4-70b: nebius/nousresearch-hermes-4-70b@1
+    nvidia-cosmos3-super-reasoner: nebius/nvidia-cosmos3-super-reasoner@1
+    nvidia-llama-3-1-nemotron-ultra-253b-v1: nebius/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+    nvidia-llama-3-1-nemotron-ultra-253b-v1-0c8113249c: nebius/nvidia-llama-3-1-nemotron-ultra-253b-v1-0c8113249c@1
+    nvidia-llama-3-3-nemotron-super-49b-v1: nebius/nvidia-llama-3-3-nemotron-super-49b-v1@1
+    nvidia-llama-3-3-nemotron-super-49b-v1-f01c01dd91: nebius/nvidia-llama-3-3-nemotron-super-49b-v1-f01c01dd91@1
+    nvidia-nemotron-3-5-lightning: nebius/nvidia-nemotron-3-5-lightning@1
+    nvidia-nemotron-3-5-super-vl: nebius/nvidia-nemotron-3-5-super-vl@1
+    nvidia-nemotron-3-nano-omni: nebius/nvidia-nemotron-3-nano-omni@1
+    nvidia-nemotron-3-super-120b-a12b: nebius/nvidia-nemotron-3-super-120b-a12b@1
+    nvidia-nemotron-3-ultra-550b-a55b: nebius/nvidia-nemotron-3-ultra-550b-a55b@1
+    nvidia-nvidia-nemotron-3-nano-30b-a3b: nebius/nvidia-nvidia-nemotron-3-nano-30b-a3b@1
+    openai-gpt-oss-120b: nebius/openai-gpt-oss-120b@1
+    openai-gpt-oss-20b: nebius/openai-gpt-oss-20b@1
+    openbmb-minicpm-v-4-5: nebius/openbmb-minicpm-v-4-5@1
+    prodeusunity-stellar-odyssey-12b-v0-0: nebius/prodeusunity-stellar-odyssey-12b-v0-0@1
+    qwen-qwen2-5-32b-instruct: nebius/qwen-qwen2-5-32b-instruct@1
+    qwen-qwen2-5-72b-instruct: nebius/qwen-qwen2-5-72b-instruct@1
+    qwen-qwen2-5-coder-32b-instruct: nebius/qwen-qwen2-5-coder-32b-instruct@1
+    qwen-qwen2-5-coder-7b: nebius/qwen-qwen2-5-coder-7b@1
+    qwen-qwen2-5-vl-72b-instruct: nebius/qwen-qwen2-5-vl-72b-instruct@1
+    qwen-qwen2-vl-72b-instruct: nebius/qwen-qwen2-vl-72b-instruct@1
+    qwen-qwen2-vl-7b-instruct: nebius/qwen-qwen2-vl-7b-instruct@1
+    qwen-qwen3-14b: nebius/qwen-qwen3-14b@1
+    qwen-qwen3-235b-a22b: nebius/qwen-qwen3-235b-a22b@1
+    qwen-qwen3-235b-a22b-instruct-2507: nebius/qwen-qwen3-235b-a22b-instruct-2507@1
+    qwen-qwen3-30b-a3b: nebius/qwen-qwen3-30b-a3b@1
+    qwen-qwen3-30b-a3b-instruct-2507: nebius/qwen-qwen3-30b-a3b-instruct-2507@1
+    qwen-qwen3-30b-a3b-thinking-2507: nebius/qwen-qwen3-30b-a3b-thinking-2507@1
+    qwen-qwen3-32b: nebius/qwen-qwen3-32b@1
+    qwen-qwen3-4b: nebius/qwen-qwen3-4b@1
+    qwen-qwen3-4b-fast: nebius/qwen-qwen3-4b-fast@1
+    qwen-qwen3-5-397b-a17b: nebius/qwen-qwen3-5-397b-a17b@1
+    qwen-qwen3-8-27b: nebius/qwen-qwen3-8-27b@1
+    qwen-qwen3-coder-480b-a35b-instruct: nebius/qwen-qwen3-coder-480b-a35b-instruct@1
+    qwen-qwen3-embedding-8b: nebius/qwen-qwen3-embedding-8b@1
+    qwen-qwen3-next-80b-a3b-thinking: nebius/qwen-qwen3-next-80b-a3b-thinking@1
+    qwen-qwq-32b: nebius/qwen-qwq-32b@1
+    reflection-beam: nebius/reflection-beam@1
+    thinkingmachines-inkling-2-small: nebius/thinkingmachines-inkling-2-small@1
+    zai-org-glm-4-5: nebius/zai-org-glm-4-5@1
+    zai-org-glm-4-5-air: nebius/zai-org-glm-4-5-air@1
+    zai-org-glm-5-1: nebius/zai-org-glm-5-1@1
+    zai-org-glm-5-2: nebius/zai-org-glm-5-2@1
+    zai-org-glm-5-3: nebius/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: nebius/zai-org-glm-5-3-flash@1
+---
+# Static model listing: aaditya/Llama3-OpenBioLLM-70B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14926252859809333432'
+  name: aaditya-llama3-openbiollm-70b
+  namespace: nebius
+  revision: '1'
+use: base-models/aaditya-llama3-openbiollm-70b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.70'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/aaditya/Llama3-OpenBioLLM-70B
+      note: Featherless metered API reference rate for aaditya/Llama3-OpenBioLLM-70B.
+    output_tokens:
+      amount: '8.30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/aaditya/Llama3-OpenBioLLM-70B
+      note: Featherless metered API reference rate for aaditya/Llama3-OpenBioLLM-70B.
+    uncached_input_tokens:
+      amount: '3.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/aaditya/Llama3-OpenBioLLM-70B
+      note: Featherless metered API reference rate for aaditya/Llama3-OpenBioLLM-70B.
+  provider: nebius/nebius@1
+  model: aaditya/Llama3-OpenBioLLM-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/aaditya-llama3-openbiollm-70b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: all-hands/openhands-lm-32b-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6557976302511876074'
+  name: all-hands-openhands-lm-32b-v0-1
+  namespace: nebius
+  revision: '1'
+use: base-models/openhands-openhands-lm-32b-v0-1@1
+set:
+  price:
+    output_tokens:
+      amount: '4.8'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/OpenHands/openhands-lm-32b-v0.1
+      note: Featherless metered API reference rate for OpenHands/openhands-lm-32b-v0.1.
+    uncached_input_tokens:
+      amount: '2.72'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/OpenHands/openhands-lm-32b-v0.1
+      note: Featherless metered API reference rate for OpenHands/openhands-lm-32b-v0.1.
+  provider: nebius/nebius@1
+  model: all-hands/openhands-lm-32b-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/openhands-openhands-lm-32b-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/BAAI/bge-en-icl
+# Provider source: https://nebius.com/prices
+# Static model listing: BAAI/bge-en-icl
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13185151614826832164'
+  name: baai-bge-en-icl
+  namespace: nebius
+  revision: '1'
+use: base-models/baai-bge-en-icl@1
+set:
+  provider: nebius/nebius@1
+  model: BAAI/bge-en-icl
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/baai-bge-en-icl@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nebius/BAAI/bge-multilingual-gemma2
+# Provider source: https://nebius.com/prices
+# Static model listing: BAAI/bge-multilingual-gemma2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8080407200125650853'
+  name: baai-bge-multilingual-gemma2
+  namespace: nebius
+  revision: '1'
+use: base-models/baai-bge-multilingual-gemma2@1
+set:
+  provider: nebius/nebius@1
+  model: BAAI/bge-multilingual-gemma2
+  operations:
+  - embedding
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/baai-bge-multilingual-gemma2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-R1
+# Provider source: https://nebius.com/prices
+# Static model listing: deepseek-ai/DeepSeek-R1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11200264746358669517'
+  name: deepseek-ai-deepseek-r1
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-R1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-R1-0528
+# Provider source: https://nebius.com/prices
+# Static model listing: deepseek-ai/DeepSeek-R1-0528
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15374425208057189536'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-0528@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-R1-0528
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 164000
+    output: 164000
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 164000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-0528@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+# Provider source: https://nebius.com/prices
+# Static model listing: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1372843908638801117'
+  name: deepseek-ai-deepseek-r1-distill-llama-70b
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-distill-llama-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V3
+# Provider source: https://nebius.com/prices
+# Static model listing: deepseek-ai/DeepSeek-V3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15063026189068146867'
+  name: deepseek-ai-deepseek-v3
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V3-0324
+# Provider source: https://nebius.com/prices
+# Static model listing: deepseek-ai/DeepSeek-V3-0324
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16047256732810598307'
+  name: deepseek-ai-deepseek-v3-0324
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-0324@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V3-0324
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-0324@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4.1-Flash
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8066455272548516516'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4.1-Flash-1017
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14537906779803554252'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast
+# Provider source: https://tokenfactory.nebius.com/models/catalog/image2text/deepseek-ai%2FDeepSeek-V4.1-Flash-1017-fast
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8332685668565275497'
+  name: deepseek-ai-deepseek-v4-1-flash-1017-fast
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.012000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4-Flash
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/deepseek-ai%2FDeepSeek-V4-Flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3821417828161614768'
+  name: deepseek-ai-deepseek-v4-flash
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4-Flash-0731
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10078646389157576741'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4-Flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+    output: 1024000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1024000}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4-Pro
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8999156102714024737'
+  name: deepseek-ai-deepseek-v4-pro
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/deepseek-ai/DeepSeek-V4-Pro-0813
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4673028786316917473'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: nebius
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: nebius/nebius@1
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 1048576
+    output: 979000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.32000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: google/gemma-2-2b-it
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7946576409262493986'
+  name: google-gemma-2-2b-it
+  namespace: nebius
+  revision: '1'
+use: base-models/google-gemma-2-2b-it@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.064'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-2b-it
+      note: Featherless metered API reference rate for google/gemma-2-2b-it.
+    output_tokens:
+      amount: '1.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-2b-it
+      note: Featherless metered API reference rate for google/gemma-2-2b-it.
+    uncached_input_tokens:
+      amount: '0.32'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-2b-it
+      note: Featherless metered API reference rate for google/gemma-2-2b-it.
+  provider: nebius/nebius@1
+  model: google/gemma-2-2b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/google-gemma-2-2b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: google/gemma-2-9b-it-fast
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1032919826545294200'
+  name: google-gemma-2-9b-it-fast
+  namespace: nebius
+  revision: '1'
+use: base-models/google-gemma-2-9b-it@1
+set:
+  price:
+    output_tokens:
+      amount: '1.12'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-9b-it
+      note: Featherless metered API reference rate for google/gemma-2-9b-it. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+    uncached_input_tokens:
+      amount: '0.431'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2-9b-it
+      note: Featherless metered API reference rate for google/gemma-2-9b-it. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+  provider: nebius/nebius@1
+  model: google/gemma-2-9b-it-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/google-gemma-2-9b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/google/gemma-3-27b-it
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12180880676981536442'
+  name: google-gemma-3-27b-it
+  namespace: nebius
+  revision: '1'
+use: base-models/google-gemma-3-27b-it@1
+set:
+  provider: nebius/nebius@1
+  model: google/gemma-3-27b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 110000
+    input: 110000
+    output: 110000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 110000}
+fallback:
+  price:
+  - use: base-models/google-gemma-3-27b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/intfloat/e5-mistral-7b-instruct
+# Provider source: https://nebius.com/prices
+# Static model listing: intfloat/e5-mistral-7b-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1300848395998900312'
+  name: intfloat-e5-mistral-7b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/nebius-intfloat-e5-mistral-7b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: intfloat/e5-mistral-7b-instruct
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 32768
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nebius-intfloat-e5-mistral-7b-instruct@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nebius/meta-llama/Llama-3.3-70B-Instruct
+# Provider source: https://nebius.com/prices
+# Static model listing: meta-llama/Llama-3.3-70B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17251031852655270002'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: meta-llama/Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/meta-llama/Llama-Guard-3-8B
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16016785405367823547'
+  name: meta-llama-llama-guard-3-8b
+  namespace: nebius
+  revision: '1'
+use: base-models/meta-llama-llama-guard-3-8b@1
+set:
+  provider: nebius/nebius@1
+  model: meta-llama/Llama-Guard-3-8B
+  operations:
+  - chat
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-guard-3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/meta-llama/Meta-Llama-3.1-405B-Instruct
+# Provider source: https://nebius.com/prices
+# Static model listing: meta-llama/Meta-Llama-3.1-405B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15059468769527859571'
+  name: meta-llama-meta-llama-3-1-405b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-1-405b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: meta-llama/Meta-Llama-3.1-405B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-1-405b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/meta-llama/Meta-Llama-3.1-70B-Instruct
+# Provider source: https://nebius.com/prices
+# Static model listing: meta-llama/Meta-Llama-3.1-70B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7416390035976737974'
+  name: meta-llama-meta-llama-3-1-70b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-1-70b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: meta-llama/Meta-Llama-3.1-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-1-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/meta-llama/Meta-Llama-3.1-8B-Instruct
+# Provider source: https://nebius.com/prices
+# Static model listing: meta-llama/Meta-Llama-3.1-8B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13605774053426048192'
+  name: meta-llama-meta-llama-3-1-8b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/meta-llama-meta-llama-3-1-8b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: meta-llama/Meta-Llama-3.1-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/meta-llama-meta-llama-3-1-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/meta-models/muse-spark-open
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4031057088264593386'
+  name: meta-models-muse-spark-open
+  namespace: nebius
+  revision: '1'
+use: base-models/meta-llama-muse-spark-open@1
+set:
+  provider: nebius/nebius@1
+  model: meta-models/muse-spark-open
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-spark-open@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: microsoft/phi-4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16087449656630224061'
+  name: microsoft-phi-4
+  namespace: nebius
+  revision: '1'
+use: base-models/microsoft-phi-4@1
+set:
+  provider: nebius/nebius@1
+  model: microsoft/phi-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for microsoft/phi-4.
+    output_tokens:
+      amount: '0.14'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for microsoft/phi-4.
+fallback:
+  price:
+  - use: base-models/microsoft-phi-4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/MiniMaxAI/MiniMax-M2.5
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/MiniMaxAI%2FMiniMax-M2.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '199591029375445592'
+  name: minimaxai-minimax-m2-5
+  namespace: nebius
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: nebius/nebius@1
+  model: MiniMaxAI/MiniMax-M2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 196608
+    output: 196608
+  price:
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 196608}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/MiniMaxAI/MiniMax-M3
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7729654402143908741'
+  name: minimaxai-minimax-m3
+  namespace: nebius
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: nebius/nebius@1
+  model: MiniMaxAI/MiniMax-M3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/MiniMaxAI/MiniMax-M3.1-Flash
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5856848555931340103'
+  name: minimaxai-minimax-m3-1-flash
+  namespace: nebius
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: nebius/nebius@1
+  model: MiniMaxAI/MiniMax-M3.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: mistralai/Devstral-Small-2505
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13328483853824911710'
+  name: mistralai-devstral-small-2505
+  namespace: nebius
+  revision: '1'
+use: base-models/mistralai-devstral-small-2505@1
+set:
+  provider: nebius/nebius@1
+  model: mistralai/Devstral-Small-2505
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for mistralai/devstral-small-2505.
+    output_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for mistralai/devstral-small-2505.
+    cache_read_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for mistralai/devstral-small-2505.
+fallback:
+  price:
+  - use: base-models/mistralai-devstral-small-2505@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/mistralai/Mistral-Nemo-Instruct-2407
+# Provider source: https://nebius.com/prices
+# Static model listing: mistralai/Mistral-Nemo-Instruct-2407
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3438445904266236611'
+  name: mistralai-mistral-nemo-instruct-2407
+  namespace: nebius
+  revision: '1'
+use: base-models/mistralai-mistral-nemo-instruct-2407-8acf28004e@1
+set:
+  provider: nebius/nebius@1
+  model: mistralai/Mistral-Nemo-Instruct-2407
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-nemo-instruct-2407-8acf28004e@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/moonshotai/Kimi-K2.6
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16068854525533861445'
+  name: moonshotai-kimi-k2-6
+  namespace: nebius
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: nebius/nebius@1
+  model: moonshotai/Kimi-K2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/moonshotai/Kimi-K2.7-Code
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2115592181516861966'
+  name: moonshotai-kimi-k2-7-code
+  namespace: nebius
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: nebius/nebius@1
+  model: moonshotai/Kimi-K2.7-Code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.95000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: moonshotai/Kimi-K2-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9022654190356109155'
+  name: moonshotai-kimi-k2-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: moonshotai/Kimi-K2-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.57'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev jiekou published offer for moonshotai/kimi-k2-instruct.
+    output_tokens:
+      amount: '2.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev jiekou published offer for moonshotai/kimi-k2-instruct.
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/moonshotai/Kimi-K3
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2023821747872350402'
+  name: moonshotai-kimi-k3
+  namespace: nebius
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: nebius/nebius@1
+  model: moonshotai/Kimi-K3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 1048576
+    output: 1024000
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1024000}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/moonshotai/Kimi-K3.1-Pro
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13774125875378819406'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: nebius
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: nebius/nebius@1
+  model: moonshotai/Kimi-K3.1-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.00000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/NousResearch/Hermes-3-Llama-3.1-405B
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '949185649455275363'
+  name: nousresearch-hermes-3-llama-3-1-405b
+  namespace: nebius
+  revision: '1'
+use: base-models/nousresearch-hermes-3-llama-3-1-405b@1
+set:
+  provider: nebius/nebius@1
+  model: NousResearch/Hermes-3-Llama-3.1-405B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/nousresearch-hermes-3-llama-3-1-405b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/NousResearch/Hermes-4-405B
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15201482883884087345'
+  name: nousresearch-hermes-4-405b
+  namespace: nebius
+  revision: '1'
+use: base-models/nousresearch-hermes-4-405b@1
+set:
+  provider: nebius/nebius@1
+  model: NousResearch/Hermes-4-405B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 131072
+    input: 131072
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/nousresearch-hermes-4-405b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/NousResearch/Hermes-4-70B
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/NousResearch%2FHermes-4-70B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3676400519702495475'
+  name: nousresearch-hermes-4-70b
+  namespace: nebius
+  revision: '1'
+use: base-models/nousresearch-hermes-4-70b@1
+set:
+  provider: nebius/nebius@1
+  model: NousResearch/Hermes-4-70B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/nousresearch-hermes-4-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Cosmos3-Super-Reasoner
+# Provider source: https://tokenfactory.nebius.com/models/catalog/image2text/nvidia%2FCosmos3-Super-Reasoner
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2858760301744098203'
+  name: nvidia-cosmos3-super-reasoner
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-cosmos3-super-reasoner@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Cosmos3-Super-Reasoner
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/nvidia-cosmos3-super-reasoner@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Llama-3.1-Nemotron-Ultra-253B-v1
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2235122616062121483'
+  name: nvidia-llama-3-1-nemotron-ultra-253b-v1
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Llama-3.1-Nemotron-Ultra-253B-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/nvidia%2FLlama-3_1-Nemotron-Ultra-253B-v1
+# Static model listing: nvidia/Llama-3_1-Nemotron-Ultra-253B-v1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10112258448063948'
+  name: nvidia-llama-3-1-nemotron-ultra-253b-v1-0c8113249c
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Llama-3_1-Nemotron-Ultra-253B-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Llama-3.3-Nemotron-Super-49B-v1
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6089215453328695496'
+  name: nvidia-llama-3-3-nemotron-super-49b-v1
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-llama-3-3-nemotron-super-49b-v1@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Llama-3.3-Nemotron-Super-49B-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-3-nemotron-super-49b-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: nvidia/Llama-3_3-Nemotron-Super-49B-v1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '283247811904125360'
+  name: nvidia-llama-3-3-nemotron-super-49b-v1-f01c01dd91
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-llama-3-3-nemotron-super-49b-v1@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Llama-3_3-Nemotron-Super-49B-v1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for nvidia/Llama-3.3-Nemotron-Super-49B-v1.
+    output_tokens:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for nvidia/Llama-3.3-Nemotron-Super-49B-v1.
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-3-nemotron-super-49b-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Nemotron-3_5-Lightning
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17234417934522896385'
+  name: nvidia-nemotron-3-5-lightning
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-lightning@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Nemotron-3_5-Lightning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-lightning@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Nemotron-3.5-Super-VL
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16476296688611670868'
+  name: nvidia-nemotron-3-5-super-vl
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-super-vl@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Nemotron-3.5-Super-VL
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-super-vl@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Nemotron-3-Nano-Omni
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/nvidia%2FNemotron-3-Nano-Omni
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10204768270533497164'
+  name: nvidia-nemotron-3-nano-omni
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-nemotron-3-nano-omni@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Nemotron-3-Nano-Omni
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-nano-omni@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/nemotron-3-super-120b-a12b
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16965691984145691762'
+  name: nvidia-nemotron-3-super-120b-a12b
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-nemotron-3-super-120b-a12b@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/nemotron-3-super-120b-a12b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-super-120b-a12b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/Nemotron-3-Ultra-550b-a55b
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3709790469282406274'
+  name: nvidia-nemotron-3-ultra-550b-a55b
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/Nemotron-3-Ultra-550b-a55b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17825045894738897484'
+  name: nvidia-nvidia-nemotron-3-nano-30b-a3b
+  namespace: nebius
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-nano-30b-a3b@1
+set:
+  provider: nebius/nebius@1
+  model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.012000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-nano-30b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/openai/gpt-oss-120b
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Static model listing: openai/gpt-oss-120b
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14880677948336596698'
+  name: openai-gpt-oss-120b
+  namespace: nebius
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: nebius/nebius@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 131072
+    input: 131072
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: openai/gpt-oss-20b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5811661726078032878'
+  name: openai-gpt-oss-20b
+  namespace: nebius
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: nebius/nebius@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    output_tokens:
+      amount: '0.36'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    cache_read_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/openbmb/MiniCPM-V-4_5
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15617195217548120498'
+  name: openbmb-minicpm-v-4-5
+  namespace: nebius
+  revision: '1'
+use: base-models/openbmb-minicpm-v-4-5@1
+set:
+  provider: nebius/nebius@1
+  model: openbmb/MiniCPM-V-4_5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    cache_read_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.658000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.11000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32000}
+fallback:
+  price:
+  - use: base-models/openbmb-minicpm-v-4-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: ProdeusUnity/Stellar-Odyssey-12b-v0.0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11745418305713537828'
+  name: prodeusunity-stellar-odyssey-12b-v0-0
+  namespace: nebius
+  revision: '1'
+use: base-models/prodeusunity-stellar-odyssey-12b-v0-0@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+    output_tokens:
+      amount: '0.99'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+    uncached_input_tokens:
+      amount: '0.87'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/ProdeusUnity/Stellar-Odyssey-12b-v0.0
+      note: Featherless metered API reference rate for ProdeusUnity/Stellar-Odyssey-12b-v0.0.
+  provider: nebius/nebius@1
+  model: ProdeusUnity/Stellar-Odyssey-12b-v0.0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/prodeusunity-stellar-odyssey-12b-v0-0@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen2.5-32B-Instruct
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4525436308210637812'
+  name: qwen-qwen2-5-32b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-5-32b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2.5-32B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen2.5-72B-Instruct
+# Provider source: https://nebius.com/prices
+# Static model listing: Qwen/Qwen2.5-72B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5258507294445103744'
+  name: qwen-qwen2-5-72b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-5-72b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2.5-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-72b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen2.5-Coder-32B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17693139860697347381'
+  name: qwen-qwen2-5-coder-32b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2.5-Coder-32B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.66'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen-2.5-coder-32b-instruct.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for qwen/qwen-2.5-coder-32b-instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-32b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen2.5-Coder-7B
+# Provider source: https://nebius.com/prices
+# Static model listing: Qwen/Qwen2.5-Coder-7B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9730461719614043766'
+  name: qwen-qwen2-5-coder-7b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-5-coder-7b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2.5-Coder-7B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-coder-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen2.5-VL-72B-Instruct
+# Provider source: https://tokenfactory.nebius.com/models/catalog/image2text/Qwen%2FQwen2.5-VL-72B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17187247861293020857'
+  name: qwen-qwen2-5-vl-72b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-5-vl-72b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2.5-VL-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 32000
+    output: 32000
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-5-vl-72b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen2-VL-72B-Instruct
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1565203402353676514'
+  name: qwen-qwen2-vl-72b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-vl-72b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2-VL-72B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-vl-72b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen2-VL-7B-Instruct
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3024618571379336392'
+  name: qwen-qwen2-vl-7b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen2-vl-7b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen2-VL-7B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/qwen-qwen2-vl-7b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-14B
+# Provider source: https://nebius.com/prices
+# Static model listing: Qwen/Qwen3-14B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6771988030019175068'
+  name: qwen-qwen3-14b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-14b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-14B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-14b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-235B-A22B
+# Provider source: https://nebius.com/prices
+# Static model listing: Qwen/Qwen3-235B-A22B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17070074845217992733'
+  name: qwen-qwen3-235b-a22b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-235B-A22B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-235B-A22B-Instruct-2507
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Static model listing: Qwen/Qwen3-235B-A22B-Instruct-2507
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7872744935728097364'
+  name: qwen-qwen3-235b-a22b-instruct-2507
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-235B-A22B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-30B-A3B
+# Provider source: https://nebius.com/prices
+# Static model listing: Qwen/Qwen3-30B-A3B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3885864204894119522'
+  name: qwen-qwen3-30b-a3b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-30B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-30B-A3B-Instruct-2507
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Static model listing: Qwen/Qwen3-30B-A3B-Instruct-2507
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2842505354568803386'
+  name: qwen-qwen3-30b-a3b-instruct-2507
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b-instruct-2507@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-30B-A3B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-30B-A3B-Thinking-2507
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4711434779848658625'
+  name: qwen-qwen3-30b-a3b-thinking-2507
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b-thinking-2507@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-30B-A3B-Thinking-2507
+  operations:
+  - chat
+  price:
+    uncached_input_tokens:
+      amount: '0.10869565'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev qiniu-ai published offer for qwen3-30b-a3b-thinking-2507.
+    output_tokens:
+      amount: '1.08695652'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev qiniu-ai published offer for qwen3-30b-a3b-thinking-2507.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b-thinking-2507@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-32B
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/Qwen%2FQwen3-32B
+# Static model listing: Qwen/Qwen3-32B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '885782964615724402'
+  name: qwen-qwen3-32b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-32b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 40960
+    output: 40960
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 40960}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-4B
+# Provider source: https://nebius.com/prices
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3437397522488975572'
+  name: qwen-qwen3-4b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-4b-ba48b13f7b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-4B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.24000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-4b-ba48b13f7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-4B-fast
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11619254655695146621'
+  name: qwen-qwen3-4b-fast
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-4b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.08'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-4B
+      note: Featherless metered API reference rate for Qwen/Qwen3-4B. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+    output_tokens:
+      amount: '0.80'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-4B
+      note: Featherless metered API reference rate for Qwen/Qwen3-4B. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+    uncached_input_tokens:
+      amount: '0.40'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Qwen/Qwen3-4B
+      note: Featherless metered API reference rate for Qwen/Qwen3-4B. The reference uses the underlying checkpoint offered in the provider’s fast deployment.
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-4B-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-4b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3.5-397B-A17B
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3151893566663395169'
+  name: qwen-qwen3-5-397b-a17b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-5-397b-a17b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3.5-397B-A17B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-397b-a17b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3.8-27B
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16570657913916350511'
+  name: qwen-qwen3-8-27b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3.8-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 1000000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-Coder-480B-A35B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5104901652096197308'
+  name: qwen-qwen3-coder-480b-a35b-instruct
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-coder-480b-a35b-instruct@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-Coder-480B-A35B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    cache_read_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-480b-a35b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-Embedding-8B
+# Provider source: https://tokenfactory.nebius.com/models/catalog/embedding/Qwen%2FQwen3-Embedding-8B
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7949617640717896599'
+  name: qwen-qwen3-embedding-8b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-embedding-8b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-Embedding-8B
+  operations:
+  - embedding
+  limits:
+    context: 40960
+    input: 40960
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-embedding-8b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/Qwen3-Next-80B-A3B-Thinking
+# Provider source: https://tokenfactory.nebius.com/models/catalog/text2text/Qwen%2FQwen3-Next-80B-A3B-Thinking
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8687232403849755521'
+  name: qwen-qwen3-next-80b-a3b-thinking
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/Qwen3-Next-80B-A3B-Thinking
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-next-80b-a3b-thinking@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/Qwen/QwQ-32B
+# Provider source: https://nebius.com/prices
+# Static model listing: Qwen/QwQ-32B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15833189804363408371'
+  name: qwen-qwq-32b
+  namespace: nebius
+  revision: '1'
+use: base-models/qwen-qwq-32b@1
+set:
+  provider: nebius/nebius@1
+  model: Qwen/QwQ-32B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.45000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/qwen-qwq-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/reflection/beam
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1152177753579547204'
+  name: reflection-beam
+  namespace: nebius
+  revision: '1'
+use: base-models/reflection-beam-1-0-501b-a23b@1
+set:
+  provider: nebius/nebius@1
+  model: reflection/beam
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/reflection-beam-1-0-501b-a23b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/thinkingmachines/Inkling-2-Small
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5289923840705056860'
+  name: thinkingmachines-inkling-2-small
+  namespace: nebius
+  revision: '1'
+use: base-models/thinkingmachines-inkling-2-small@1
+set:
+  provider: nebius/nebius@1
+  model: thinkingmachines/Inkling-2-Small
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/thinkingmachines-inkling-2-small@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: zai-org/GLM-4.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6938300377866302874'
+  name: zai-org-glm-4-5
+  namespace: nebius
+  revision: '1'
+use: base-models/zai-glm-4-5@1
+set:
+  provider: nebius/nebius@1
+  model: zai-org/GLM-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5.
+    output_tokens:
+      amount: '2.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5.
+    cache_read_tokens:
+      amount: '0.11'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5.
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: zai-org/GLM-4.5-Air
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9166240180319845815'
+  name: zai-org-glm-4-5-air
+  namespace: nebius
+  revision: '1'
+use: base-models/zai-glm-4-5-air@1
+set:
+  provider: nebius/nebius@1
+  model: zai-org/GLM-4.5-Air
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5-air.
+    output_tokens:
+      amount: '1.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5-air.
+    cache_read_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5-air.
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5-air@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/zai-org/GLM-5.1
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8415650487040809202'
+  name: zai-org-glm-5-1
+  namespace: nebius
+  revision: '1'
+use: base-models/zai-glm-5-1@1
+set:
+  provider: nebius/nebius@1
+  model: zai-org/GLM-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+  limits:
+    input: 202752
+    output: 202752
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 202752}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/zai-org/GLM-5.2
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5483688222268607173'
+  name: zai-org-glm-5-2
+  namespace: nebius
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: nebius/nebius@1
+  model: zai-org/GLM-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/zai-org/GLM-5.3
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18103816076243586358'
+  name: zai-org-glm-5-3
+  namespace: nebius
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: nebius/nebius@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 1048576
+    output: 1024000
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nebius/zai-org/GLM-5.3-Flash
+# Provider source: https://tokenfactory.nebius.com/api/public/models_info
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12281027903715170572'
+  name: zai-org-glm-5-3-flash
+  namespace: nebius
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: nebius/nebius@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    input: 1048576
+    output: 1024000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1024000}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

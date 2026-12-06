@@ -63,6 +63,36 @@ fn enum_and_model_alias_collisions_are_rejected() {
 }
 
 #[test]
+fn codegen_preserves_manual_models_and_skips_catalog_entities() {
+    let directory = tempfile::tempdir().unwrap();
+    let root = directory.path();
+    fs::write(root.join("mod.rs"), "pub mod users;").unwrap();
+    for name in [
+        "users",
+        "integrated_models",
+        "integrated_providers",
+        "router_routes",
+        "facing_models",
+    ] {
+        fs::write(root.join(format!("{name}.rs")), "pub struct Model;").unwrap();
+    }
+    SchemaAliases::generate(root).unwrap();
+    let aliases = fs::read_to_string(root.join("mod.rs")).unwrap();
+    let ignored = SchemaAliases::ignored_tables();
+    for (module, alias) in [
+        ("integrated_models", "IntegratedModelSchema"),
+        ("integrated_providers", "IntegratedProviderSchema"),
+        ("router_routes", "RouterRouteSchema"),
+        ("facing_models", "FacingModelSchema"),
+    ] {
+        assert!(aliases.contains(&format!("pub(crate) mod {module};")));
+        assert!(aliases.contains(&format!("pub use self::{module}::Model as {alias};")));
+        assert!(ignored.split(',').any(|table| table == module));
+    }
+    assert!(ignored.split(',').any(|table| table == "catalog_models"));
+}
+
+#[test]
 fn conflicting_names_fail_without_replacing_existing_aliases() {
     let directory = tempfile::tempdir().unwrap();
     let root = directory.path();

@@ -18,8 +18,8 @@ pub struct Model {
 pub enum Relation {
     #[sea_orm(has_many = "super::api_keys::Entity")]
     ApiKeys,
-    #[sea_orm(has_many = "super::model_usage::Entity")]
-    ModelUsage,
+    #[sea_orm(has_many = "super::facing_model_usage::Entity")]
+    FacingModelUsage,
     #[sea_orm(has_many = "super::model_usage_limit::Entity")]
     ModelUsageLimit,
     #[sea_orm(has_many = "super::organization_group_members::Entity")]
@@ -58,9 +58,9 @@ impl Related<super::api_keys::Entity> for Entity {
     }
 }
 
-impl Related<super::model_usage::Entity> for Entity {
+impl Related<super::facing_model_usage::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::ModelUsage.def()
+        Relation::FacingModelUsage.def()
     }
 }
 

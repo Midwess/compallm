@@ -1,4 +1,10 @@
+<script module lang="ts">
+  import type { AuthController } from './types'
+  const shownAccessPanels = new WeakSet<AuthController>()
+</script>
+
 <script lang="ts">
+  import { onMount, tick } from 'svelte'
   import { getAuthController } from '../../context'
   import BookOpenIcon from 'phosphor-svelte/lib/BookOpenIcon'
   import FingerprintIcon from 'phosphor-svelte/lib/FingerprintIcon'
@@ -10,6 +16,7 @@
   import { Dialog } from '../../components/dialog'
   import EmailField from '../../components/EmailField.svelte'
   import CodeEntry from '../../components/CodeEntry.svelte'
+  import RichMessage from '../../components/RichMessage.svelte'
   import { Form } from '../../components/form'
   let {
     intent = 'login',
@@ -24,13 +31,20 @@
   } = $props()
   const controller = getAuthController()
   const model = controller.form
+  let hasEntered = $state(shownAccessPanels.has(controller))
+  let axis = $derived<'vertical' | 'horizontal'>(intent !== 'verify' && hasEntered ? 'horizontal' : 'vertical')
+  onMount(() => {
+    if (intent === 'verify') return
+    shownAccessPanels.add(controller)
+    void tick().then(() => (hasEntered = true))
+  })
   let step = $derived(controller.store.getState().step)
   let pending = $derived(controller.store.getState().pending)
   let email = $derived(controller.store.getState().email)
   let last = $derived(controller.store.getState().lastLoginMethod)
   let remaining = $derived(controller.store.getState().remaining)
   let serverError = $derived(controller.store.getState().serverError)
-  let failure = $derived(serverError ?? controller.store.getState().error)
+  let failure = $derived(controller.store.getState().error)
   let complete = $derived(step === 'complete')
   let code = $derived(step === 'code')
   let verifying = $derived(intent === 'verify')
@@ -88,14 +102,14 @@
     >
       {#if complete}<CheckIcon size={24} aria-hidden="true" />{:else}<BookOpenIcon size={24} aria-hidden="true" />{/if}
     </div>{/if}
-  {#key heading}<EntranceMotion subtle>
+  {#key heading}<EntranceMotion {axis} subtle>
       {#if verifying}<Dialog.Title class="mb-4 text-sm font-medium">Verify your identity</Dialog.Title>{:else}<h1
           class="m-0 text-2xl font-medium tracking-tight"
         >
           {heading}
         </h1>{/if}
     </EntranceMotion>{/key}
-  {#if !verifying}{#key message}<EntranceMotion subtle order={1}>
+  {#if !verifying}{#key message}<EntranceMotion {axis} subtle order={1}>
         <p class="mt-3 mb-0 text-sm leading-6 text-muted-foreground">{message}</p>
       </EntranceMotion>{/key}{/if}
   {#if !verifying && !complete && (accountEmail || code)}<div
@@ -124,7 +138,7 @@
                 disabled={pending !== null}
               /><Form.Error name="email" />
             </div>{/if}
-          <EntranceMotion order={0} class="text-center">
+          <EntranceMotion {axis} order={0} class="text-center">
             <Button
               size={verifying ? 'compact' : 'standard'}
               class={verifying ? 'h-8 w-full px-3' : 'h-12 w-fit rounded-full px-6 text-sm'}
@@ -134,7 +148,11 @@
               {code ? (pending === 'verify' ? 'Verifying…' : 'Verify email') : 'Continue with email'}
             </Button>
           </EntranceMotion>
-          {#if code}<EntranceMotion order={1} class="flex items-center justify-center gap-1 text-xs text-muted-foreground">
+          {#if code}<EntranceMotion
+              {axis}
+              order={1}
+              class="flex items-center justify-center gap-1 text-xs text-muted-foreground"
+            >
               Didn’t get a code?<Button
                 variant="link"
                 disabled={remaining > 0 || pending !== null}
@@ -143,7 +161,7 @@
                 {remaining > 0 ? `Resend in ${remaining}s` : 'Resend code'}
               </Button>
             </EntranceMotion>{/if}
-          {#if !signup || code}<EntranceMotion order={code ? 2 : 1} class="text-center">
+          {#if !signup || code}<EntranceMotion {axis} order={code ? 2 : 1} class="text-center">
               <Button
                 variant="link"
                 class="mx-auto text-xs text-muted-foreground"
@@ -156,7 +174,7 @@
             </EntranceMotion>{/if}
         </Form.Root>
       {:else}<div class={verifying ? 'grid w-full gap-2' : 'mx-auto grid w-max max-w-full gap-3'}>
-          {#each methods as method, index (method)}<EntranceMotion order={index} subtle={verifying} class="grid min-w-0">
+          {#each methods as method, index (method)}<EntranceMotion {axis} order={index} subtle={verifying} class="grid min-w-0">
               <Button
                 size={verifying ? 'compact' : 'standard'}
                 variant={index === 0 ? 'primary' : 'neutral'}
@@ -188,15 +206,16 @@
               Complete the prompt on your device.<br />You can use email instead at any time.
             </p>{/if}
         </div>{/if}
-      {#if failure}<p role="alert" class="mt-4 mb-0 text-center text-xs leading-5 text-destructive">
-          {serverError ??
-            (failure === 'incorrect-code'
+      {#if serverError || failure}<p role="alert" class="mt-4 mb-0 text-center text-xs leading-5 text-destructive">
+          {#if serverError}<RichMessage message={serverError} navigate={controller.navigate} />{:else}
+            {failure === 'incorrect-code'
               ? 'Incorrect code. Check it and try again.'
               : failure === 'expired-code'
                 ? 'This code has expired. Request a new code.'
                 : failure === 'throttled'
                   ? 'Please wait before requesting another code.'
-                  : 'Verification was unsuccessful. Please try again.')}
+                  : 'Verification was unsuccessful. Please try again.'}
+          {/if}
         </p>{/if}
     </div>{/if}
   {#if !verifying}<div class="mt-7 pt-5 text-xs leading-5 text-muted-foreground">

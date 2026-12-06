@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9382949461490077961'
+  name: fal-ai-fal-ai-qwen-image-edit-plus-lora-gallery-group-photo
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/qwen-image-edit-plus-lora-gallery/group-photo
+  price:
+    processed_megapixels:
+      amount: '0.035'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/qwen-image-edit-plus-lora-gallery/group-photo
+      note: Reference tariff from fal-ai/fal-ai-qwen-image-edit-plus-lora-gallery-group-photo@1.
+      estimate: true

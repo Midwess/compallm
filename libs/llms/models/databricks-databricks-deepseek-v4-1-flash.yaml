@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13371742321127843775'
+  name: databricks-databricks-deepseek-v4-1-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-deepseek-v4-1-flash
+  price:
+    output_tokens:
+      amount: '17.143000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+      note: Reference tariff from databricks/databricks-deepseek-v4-1-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.286000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+      note: Reference tariff from databricks/databricks-deepseek-v4-1-flash@1.
+      estimate: true

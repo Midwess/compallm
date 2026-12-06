@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12827173006739947838'
+  name: fal-ai-fal-ai-bytedance-omnihuman-v1-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/bytedance/omnihuman/v1.5
+  price:
+    output_duration_ms:
+      amount: '0.16'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/bytedance/omnihuman/v1.5
+      note: Reference tariff from fal-ai/fal-ai-bytedance-omnihuman-v1-5@1.
+      estimate: true

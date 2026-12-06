@@ -1,0 +1,1642 @@
+# RunwayML (`runwayml`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: runwayml
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '8267989749913268812'
+  name: runwayml
+  namespace: runwayml
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.dev.runwayml.com
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    aleph2: runwayml/aleph2@1
+    bria-fibo-edit-1-5: runwayml/bria-fibo-edit-1-5@1
+    eleven-multilingual-v2: runwayml/eleven-multilingual-v2@1
+    eleven-v3: runwayml/eleven-v3@1
+    eleven-v4: runwayml/eleven-v4@1
+    gemini-2-5-flash: runwayml/gemini-2-5-flash@1
+    gemini-image3-1-flash-lite: runwayml/gemini-image3-1-flash-lite@1
+    gemini-omni-flash: runwayml/gemini-omni-flash@1
+    gemini-omni-flash-1-1: runwayml/gemini-omni-flash-1-1@1
+    gemini-omni-flash-1-2: runwayml/gemini-omni-flash-1-2@1
+    gen4-5: runwayml/gen4-5@1
+    gen4-image: runwayml/gen4-image@1
+    gen4-image-turbo: runwayml/gen4-image-turbo@1
+    gen4-turbo: runwayml/gen4-turbo@1
+    grok-imagine-1-5: runwayml/grok-imagine-1-5@1
+    grok-imagine-1-5-lite: runwayml/grok-imagine-1-5-lite@1
+    h3-max: runwayml/h3-max@1
+    hailuo3: runwayml/hailuo3@1
+    happyhorse-1-0: runwayml/happyhorse-1-0@1
+    kling-4: runwayml/kling-4@1
+    kling-4-flash: runwayml/kling-4-flash@1
+    kling2-5-turbo-pro: runwayml/kling2-5-turbo-pro@1
+    kling3-0-4k: runwayml/kling3-0-4k@1
+    kling3-0-pro: runwayml/kling3-0-pro@1
+    kling3-0-standard: runwayml/kling3-0-standard@1
+    klingo3-4k: runwayml/klingo3-4k@1
+    klingo3-pro: runwayml/klingo3-pro@1
+    klingo3-standard: runwayml/klingo3-standard@1
+    muse-image: runwayml/muse-image@1
+    seedance2: runwayml/seedance2@1
+    seedance2-5: runwayml/seedance2-5@1
+    seedance2-5-flash: runwayml/seedance2-5-flash@1
+    seedance2-fast: runwayml/seedance2-fast@1
+    seedance2-mini: runwayml/seedance2-mini@1
+    seedream5-flash: runwayml/seedream5-flash@1
+    seedream5-lite: runwayml/seedream5-lite@1
+    veo3-1: runwayml/veo3-1@1
+    veo3-1-fast: runwayml/veo3-1-fast@1
+    wan3: runwayml/wan3@1
+    wan3-prime: runwayml/wan3-prime@1
+---
+# Registry: runwayml/aleph2
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12197176548456597328'
+  name: aleph2
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-aleph2@1
+set:
+  provider: runwayml/runwayml@1
+  model: aleph2
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+  price:
+    output_duration_ms:
+      amount: '0.28'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-aleph2@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/bria_fibo_edit_1_5
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12426657820509383807'
+  name: bria-fibo-edit-1-5
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-bria-fibo-edit-1-5@1
+set:
+  provider: runwayml/runwayml@1
+  model: bria_fibo_edit_1_5
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-bria-fibo-edit-1-5@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/eleven_multilingual_v2
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7477649190435452764'
+  name: eleven-multilingual-v2
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-eleven-multilingual-v2@1
+set:
+  provider: runwayml/runwayml@1
+  model: eleven_multilingual_v2
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.0002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/runwayml-eleven-multilingual-v2@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: runwayml/eleven_v3
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3175304170875059292'
+  name: eleven-v3
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-eleven-v3@1
+set:
+  provider: runwayml/runwayml@1
+  model: eleven_v3
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.0002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/runwayml-eleven-v3@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: runwayml/eleven_v4
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7072187373496471537'
+  name: eleven-v4
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-eleven-v4@1
+set:
+  provider: runwayml/runwayml@1
+  model: eleven_v4
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/runwayml-eleven-v4@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: runwayml/gemini_2.5_flash
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2118470023009345540'
+  name: gemini-2-5-flash
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gemini-2-5-flash@1
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_2.5_flash
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-gemini-2-5-flash@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/gemini_image3.1_flash_lite
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11764330349931141522'
+  name: gemini-image3-1-flash-lite
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gemini-image3-1-flash-lite@1
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_image3.1_flash_lite
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-gemini-image3-1-flash-lite@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/gemini_omni_flash
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11511510016600978749'
+  name: gemini-omni-flash
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gemini-omni-flash@1
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_omni_flash
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-gemini-omni-flash@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/gemini_omni_flash_1.1
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2500869129384492124'
+  name: gemini-omni-flash-1-1
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gemini-omni-flash-1-1@1
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_omni_flash_1.1
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.15'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.3'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-gemini-omni-flash-1-1@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/gemini_omni_flash_1.2
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7850069499550560353'
+  name: gemini-omni-flash-1-2
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gemini-omni-flash-1-2@1
+set:
+  provider: runwayml/runwayml@1
+  model: gemini_omni_flash_1.2
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.21'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-gemini-omni-flash-1-2@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/gen4.5
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1765060811098450003'
+  name: gen4-5
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gen4-5@1
+set:
+  provider: runwayml/runwayml@1
+  model: gen4.5
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-gen4-5@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/gen4_image
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16693906947123081152'
+  name: gen4-image
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gen4-image@1
+set:
+  provider: runwayml/runwayml@1
+  model: gen4_image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_images:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-gen4-image@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/gen4_image_turbo
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1050539783617496962'
+  name: gen4-image-turbo
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gen4-image-turbo@1
+set:
+  provider: runwayml/runwayml@1
+  model: gen4_image_turbo
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    input_images:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+    output_images:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-gen4-image-turbo@1
+    fields:
+    - input_images
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/gen4_turbo
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6593521494924813053'
+  name: gen4-turbo
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-gen4-turbo@1
+set:
+  provider: runwayml/runwayml@1
+  model: gen4_turbo
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-gen4-turbo@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/grok_imagine_1_5
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15710605575200756690'
+  name: grok-imagine-1-5
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-grok-imagine-1-5@1
+set:
+  provider: runwayml/runwayml@1
+  model: grok_imagine_1_5
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.16'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.29'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.1'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-grok-imagine-1-5@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/grok_imagine_1_5_lite
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16295930250697750166'
+  name: grok-imagine-1-5-lite
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-grok-imagine-1-5-lite@1
+set:
+  provider: runwayml/runwayml@1
+  model: grok_imagine_1_5_lite
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.02'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-grok-imagine-1-5-lite@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/h3_max
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8646380908787612802'
+  name: h3-max
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-h3-max@1
+set:
+  provider: runwayml/runwayml@1
+  model: h3_max
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-h3-max@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/hailuo3
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15262439498210908607'
+  name: hailuo3
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-hailuo3@1
+set:
+  provider: runwayml/runwayml@1
+  model: hailuo3
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.15'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-hailuo3@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/happyhorse_1_0
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6908538660941459227'
+  name: happyhorse-1-0
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-happyhorse-1-0@1
+set:
+  provider: runwayml/runwayml@1
+  model: happyhorse_1_0
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.3'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-happyhorse-1-0@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/kling_4
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4919175021034765406'
+  name: kling-4
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-kling-4@1
+set:
+  provider: runwayml/runwayml@1
+  model: kling_4
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.157'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.235'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-kling-4@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/kling_4_flash
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10295955372801310238'
+  name: kling-4-flash
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-kling-4-flash@1
+set:
+  provider: runwayml/runwayml@1
+  model: kling_4_flash
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.094'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-kling-4-flash@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/kling2.5_turbo_pro
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14340701043520066642'
+  name: kling2-5-turbo-pro
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-kling2-5-turbo-pro@1
+set:
+  provider: runwayml/runwayml@1
+  model: kling2.5_turbo_pro
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.12'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-kling2-5-turbo-pro@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/kling3.0_4k
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10265282745645375237'
+  name: kling3-0-4k
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-kling3-0-4k@1
+set:
+  provider: runwayml/runwayml@1
+  model: kling3.0_4k
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.43'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-kling3-0-4k@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/kling3.0_pro
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7596697310148241142'
+  name: kling3-0-pro
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-kling3-0-pro@1
+set:
+  provider: runwayml/runwayml@1
+  model: kling3.0_pro
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-kling3-0-pro@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/kling3.0_standard
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '913713232172184300'
+  name: kling3-0-standard
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-kling3-0-standard@1
+set:
+  provider: runwayml/runwayml@1
+  model: kling3.0_standard
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.13'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-kling3-0-standard@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/klingO3_4k
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3126910872665035581'
+  name: klingo3-4k
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-klingo3-4k@1
+set:
+  provider: runwayml/runwayml@1
+  model: klingO3_4k
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.43'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-klingo3-4k@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/klingO3_pro
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11847004271524869566'
+  name: klingo3-pro
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-klingo3-pro@1
+set:
+  provider: runwayml/runwayml@1
+  model: klingO3_pro
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-klingo3-pro@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/klingO3_standard
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4885121342300294169'
+  name: klingo3-standard
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-klingo3-standard@1
+set:
+  provider: runwayml/runwayml@1
+  model: klingO3_standard
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.13'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-klingo3-standard@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/muse_image
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7637830994774693183'
+  name: muse-image
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-muse-image@1
+set:
+  provider: runwayml/runwayml@1
+  model: muse_image
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.01'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-muse-image@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/seedance2
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11295646892883735789'
+  name: seedance2
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedance2@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedance2
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.4'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.14'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '1.5'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-seedance2@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/seedance2_5
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12917482303067672133'
+  name: seedance2-5
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedance2-5@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedance2_5
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.68'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.2'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-4k:
+    when: request.video.resolution == "4k"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '1.1'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-seedance2-5@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/seedance2_5_flash
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9531163135324207483'
+  name: seedance2-5-flash
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedance2-5-flash@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedance2_5_flash
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.13'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-seedance2-5-flash@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/seedance2_fast
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2202829894840103288'
+  name: seedance2-fast
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedance2-fast@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedance2_fast
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.11'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-seedance2-fast@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/seedance2_mini
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9981580639835021046'
+  name: seedance2-mini
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedance2-mini@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedance2_mini
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.07'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-seedance2-mini@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/seedream5_flash
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5181500984248356948'
+  name: seedream5-flash
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedream5-flash@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedream5_flash
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.02'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-seedream5-flash@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/seedream5_lite
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4915802170132602135'
+  name: seedream5-lite
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-seedream5-lite@1
+set:
+  provider: runwayml/runwayml@1
+  model: seedream5_lite
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+    vision: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/runwayml-seedream5-lite@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: runwayml/veo3.1
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15361841881894417984'
+  name: veo3-1
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-veo3-1@1
+set:
+  provider: runwayml/runwayml@1
+  model: veo3.1
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-veo3-1@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/veo3.1_fast
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5342528507293096482'
+  name: veo3-1-fast
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-veo3-1-fast@1
+set:
+  provider: runwayml/runwayml@1
+  model: veo3.1_fast
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-veo3-1-fast@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/wan3
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16228272382934277138'
+  name: wan3
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-wan3@1
+set:
+  provider: runwayml/runwayml@1
+  model: wan3
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.2'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.05'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-wan3@1
+    fields:
+    - output_duration_ms
+    estimate: true
+---
+# Registry: runwayml/wan3_prime
+# Provider source: https://docs.dev.runwayml.com/guides/pricing/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13376155407429109102'
+  name: wan3-prime
+  namespace: runwayml
+  revision: '1'
+use: base-models/runwayml-wan3-prime@1
+set:
+  provider: runwayml/runwayml@1
+  model: wan3_prime
+  operations:
+  - video_generation
+  capabilities:
+    video: {}
+    vision: {}
+  price:
+    output_duration_ms:
+      amount: '0.14'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.28'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+  output-cost-per-second-480p:
+    when: request.video.resolution == "480p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.068'
+          currency: USD
+          per:
+            quantity: '1000'
+            unit: millisecond
+fallback:
+  price:
+  - use: base-models/runwayml-wan3-prime@1
+    fields:
+    - output_duration_ms
+    estimate: true

@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14526829659810583487'
+  name: linkup-search-deep
+  namespace: base-models
+  revision: '1'
+set:
+  provider: linkup/linkup@1
+  model: search-deep
+  price:
+    search_queries:
+      amount: '0.05867'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from linkup/search-deep@1.
+      estimate: true

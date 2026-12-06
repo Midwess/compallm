@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5007022317632381360'
+  namespace: base-models
+  name: nvidia-llama3-chatqa-1-5-70b
+  revision: '1'
+set:
+  provider: featherless/featherless@1
+  model: nvidia/Llama3-ChatQA-1.5-70B
+  price:
+    uncached_input_tokens:
+      amount: '3.50'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama3-ChatQA-1.5-70B.
+    output_tokens:
+      amount: '8.30'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama3-ChatQA-1.5-70B.

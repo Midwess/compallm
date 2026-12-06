@@ -1,0 +1,26 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18375172556941918291'
+  name: azure-dall-e-2
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure/azure@1
+  model: dall-e-2
+  price: unknown
+rules:
+  azure-standard-1024-x-1024-dall-e-2:
+    when: request.image.size == "1024x1024" && request.image.quality == "standard"
+    priority: 40001
+    set:
+      price:
+        output_tokens:
+          amount: '0.0'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry azure/standard/1024-x-1024/dall-e-2
+          estimate: true

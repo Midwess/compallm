@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2791184130792169984'
+  name: zai-autoglm-phone-9b-multilingual
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: zai/autoglm-phone-9b-multilingual
+  price:
+    output_tokens:
+      amount: '0.138000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/zai-org-autoglm-phone-9b-multilingual@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.035000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/zai-org-autoglm-phone-9b-multilingual@1.
+      estimate: true

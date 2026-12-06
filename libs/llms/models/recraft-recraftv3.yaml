@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16148845298977127176'
+  name: recraft-recraftv3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: recraft/recraft@1
+  model: recraftv3
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.recraft.ai/docs#pricing
+      note: Reference tariff from recraft/recraftv3@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5496913260535032075'
+  name: publicai-aisingapore-gemma-sea-lion-v4-27b-it
+  namespace: base-models
+  revision: '1'
+set:
+  provider: publicai/publicai@1
+  model: aisingapore/Gemma-SEA-LION-v4-27B-IT
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/aisingapore-gemma-sea-lion-v4-27b-it@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://platform.publicai.co/docs
+      note: Reference tariff from publicai/aisingapore-gemma-sea-lion-v4-27b-it@1.
+      estimate: true

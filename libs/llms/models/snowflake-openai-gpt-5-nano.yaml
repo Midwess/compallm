@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3251517195144934521'
+  name: snowflake-openai-gpt-5-nano
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: openai-gpt-5-nano
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/openai-gpt-5-nano@1.
+      estimate: true
+    output_tokens:
+      amount: '0.44000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/openai-gpt-5-nano@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/openai-gpt-5-nano@1.
+      estimate: true

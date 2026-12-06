@@ -1,35 +1,33 @@
 query ProviderProvider($providerId: ID!) {
-  provider(id: $providerId) {
+  integratedProvider(id: $providerId) {
     node {
       id
       name
-      description
-      logoUrl
-      connection {
+      catalog {
+        logoUrl
         baseUrl
       }
       models {
         id
-        name
-        enabled
-        capabilities
-        inputPrice
-        outputPrice
-        cachedPrice
-        protocol
-        connection {
+        catalog {
+          name
+          capabilities
+          inputPrice
+          outputPrice
+          cachedPrice
+          protocol
           path
-        }
-        contextTokens
-        text {
-          input {
-            configuration {
-              maxTokens
+          contextTokens
+          text {
+            input {
+              configuration {
+                maxTokens
+              }
             }
-          }
-          output {
-            configuration {
-              maxTokens
+            output {
+              configuration {
+                maxTokens
+              }
             }
           }
         }

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '428581123410608151'
+  name: fal-ai-fal-ai-nafnet-deblur
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/nafnet/deblur
+  price:
+    processed_megapixels:
+      amount: '0.0225'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/nafnet/deblur
+      note: Reference tariff from fal-ai/fal-ai-nafnet-deblur@1.
+      estimate: true

@@ -1,0 +1,60 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8722975142147434337'
+  name: openai-gpt-audio-2025-08-28
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-audio-2025-08-28
+  limits:
+    input: 128000
+    output: 16384
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    audio: {}
+    audio_generation: {}
+    tool_call:
+      parallelCalls: true
+    forced_tool_choice: {}
+  price:
+    input_audio_tokens:
+      amount: '32.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-2025-08-28@1.
+      estimate: true
+    output_audio_tokens:
+      amount: '64.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-2025-08-28@1.
+      estimate: true
+    output_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-2025-08-28@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '2.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-audio-2025-08-28@1.
+      estimate: true

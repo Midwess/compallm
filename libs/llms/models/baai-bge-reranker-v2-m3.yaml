@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16263709184977486565'
+  name: baai-bge-reranker-v2-m3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: baai/bge-reranker-v2-m3
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baai-bge-reranker-v2-m3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/baai-bge-reranker-v2-m3@1.
+      estimate: true

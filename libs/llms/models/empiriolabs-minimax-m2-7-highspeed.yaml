@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4493985609131240559'
+  name: empiriolabs-minimax-m2-7-highspeed
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: minimax-m2-7-highspeed
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/minimax-m2-7-highspeed
+      note: Reference tariff from empiriolabs/minimax-m2-7-highspeed@1.
+      estimate: true
+    output_tokens:
+      amount: '1.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/minimax-m2-7-highspeed
+      note: Reference tariff from empiriolabs/minimax-m2-7-highspeed@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/minimax-m2-7-highspeed
+      note: Reference tariff from empiriolabs/minimax-m2-7-highspeed@1.
+      estimate: true

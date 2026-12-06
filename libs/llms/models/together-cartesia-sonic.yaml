@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18111474419951089538'
+  name: together-cartesia-sonic
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: cartesia/sonic
+  price:
+    input_characters:
+      amount: '0.000065'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/cartesia-sonic@1.
+      estimate: true

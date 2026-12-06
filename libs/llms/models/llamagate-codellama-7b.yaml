@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8698320912300958673'
+  name: llamagate-codellama-7b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: llamagate/llamagate@1
+  model: codellama-7b
+  price:
+    output_tokens:
+      amount: '0.12000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/codellama-7b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from llamagate/codellama-7b@1.
+      estimate: true

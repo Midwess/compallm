@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6233738923905516483'
+  name: lightricks-ltx-2-distilled
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: lightricks/ltx-2-distilled
+  price:
+    output_duration_ms:
+      amount: '0.02'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/lightricks/ltx-2-distilled
+      note: Reference tariff from replicate/lightricks-ltx-2-distilled@1.
+      estimate: true

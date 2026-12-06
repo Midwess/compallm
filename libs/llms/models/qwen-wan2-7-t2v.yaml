@@ -1,0 +1,52 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16862265831382061667'
+  name: qwen-wan2-7-t2v
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/wan2.7-t2v
+  capabilities:
+    audio: {}
+    video: {}
+  price:
+    output_duration_ms:
+      amount: '0.143353'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/wan2-7-t2v
+      note: Reference tariff from dashscope/wan2-7-t2v@1.
+      estimate: true
+rules:
+  output-cost-per-second-1080p:
+    when: request.video.resolution == "1080p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.143353'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan2-7-t2v
+          note: Reference tariff from dashscope/wan2-7-t2v@1.
+          estimate: true
+  output-cost-per-second-720p:
+    when: request.video.resolution == "720p"
+    priority: 10
+    set:
+      price:
+        output_duration_ms:
+          amount: '0.086012'
+          per:
+            quantity: '1000'
+            unit: millisecond
+          currency: USD
+          source: https://www.alibabacloud.com/help/en/model-studio/wan2-7-t2v
+          note: Reference tariff from dashscope/wan2-7-t2v@1.
+          estimate: true

@@ -1,0 +1,49 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16157384853121239355'
+  name: kyma-qwen-3-6-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: qwen-3.6-plus
+  price:
+    output_tokens:
+      amount: '2.633000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen-3-6-plus@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.4388000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/qwen-3-6-plus@1.
+      estimate: true
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        output_tokens:
+          amount: '5.265000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/qwen-3-6-plus@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.755000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          note: Reference tariff from kyma/qwen-3-6-plus@1.
+          estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5978809078109717849'
+  name: empiriolabs-tongyi-embedding-vision-plus
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: tongyi-embedding-vision-plus
+  price:
+    input_tokens:
+      amount: '0.09000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/tongyi-embedding-vision-plus
+      note: Reference tariff from empiriolabs/tongyi-embedding-vision-plus@1.
+      estimate: true

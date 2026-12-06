@@ -1,0 +1,33 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15124275875766884738'
+  name: deepseek-ai-deepseek-r1-distill-qwen-1-5b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: modelscope/modelscope@1
+  model: deepseek-ai/deepseek-r1-distill-qwen-1.5b
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    output_tokens:
+      amount: '0.09000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference tariff from nscale/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.09000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#chat-models
+      note: Reference tariff from nscale/deepseek-ai-deepseek-r1-distill-qwen-1-5b@1.
+      estimate: true

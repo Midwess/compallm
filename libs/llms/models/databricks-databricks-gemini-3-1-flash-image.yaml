@@ -1,0 +1,65 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2428643120982740108'
+  name: databricks-databricks-gemini-3-1-flash-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-1-flash-image
+  price:
+    cache_read_tokens:
+      amount: '0.62503000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-image@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.62503000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-image@1.
+      estimate: true
+    input_image_tokens:
+      amount: '0.62503'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-image@1.
+      estimate: true
+    output_image_tokens:
+      amount: '75.0001'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-image@1.
+      estimate: true
+    output_tokens:
+      amount: '3.74997000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-image@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.62503000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-image@1.
+      estimate: true

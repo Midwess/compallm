@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9307466401194469824'
+  name: bytedance-seedream-3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: bytedance/seedream-3
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/bytedance/seedream-3
+      note: Reference tariff from replicate/bytedance-seedream-3@1.
+      estimate: true

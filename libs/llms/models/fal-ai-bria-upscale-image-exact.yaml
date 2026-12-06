@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '648788109613175152'
+  name: fal-ai-bria-upscale-image-exact
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: bria/upscale/image/exact
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      estimate: true
+      source: https://fal.ai/models/bria/upscale/image/exact
+      note: Reference tariff from fal-ai/bria-upscale-image-exact@1.

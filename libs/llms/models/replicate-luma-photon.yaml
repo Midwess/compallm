@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11277379612089086563'
+  name: replicate-luma-photon
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: luma/photon
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/luma/photon
+      note: Reference tariff from replicate/luma-photon@1.
+      estimate: true

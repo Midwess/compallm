@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11836091606854040632'
+  name: mindlab-macaron-v1-tall
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: mindlab/macaron-v1-tall
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://novita.ai/pricing
+      note: Reference tariff from novita/mindai-macaron-v1-tall@1.
+      estimate: true
+    output_tokens:
+      amount: '1.43000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://novita.ai/pricing
+      note: Reference tariff from novita/mindai-macaron-v1-tall@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.2475000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://novita.ai/pricing
+      note: Reference tariff from novita/mindai-macaron-v1-tall@1.
+      estimate: true

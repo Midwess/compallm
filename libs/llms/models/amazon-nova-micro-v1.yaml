@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11123850350022044451'
+  name: amazon-nova-micro-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: amazon/nova-micro-v1
+  price:
+    output_tokens:
+      amount: '0.14'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/amazon-nova-micro-v1@1.
+    uncached_input_tokens:
+      amount: '0.035'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/amazon-nova-micro-v1@1.

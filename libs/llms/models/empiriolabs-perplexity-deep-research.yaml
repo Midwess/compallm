@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1679455918420700455'
+  name: empiriolabs-perplexity-deep-research
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: perplexity-deep-research
+  price:
+    output_tokens:
+      amount: '19.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/perplexity-deep-research
+      note: Reference tariff from empiriolabs/perplexity-deep-research@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/perplexity-deep-research
+      note: Reference tariff from empiriolabs/perplexity-deep-research@1.
+      estimate: true

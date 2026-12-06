@@ -6,9 +6,9 @@ use cedar_policy::{
 };
 use compallm_core::{
     authorization::{SystemPolicy, all_policies},
-    model::Model,
+    facing_models::FacingModel,
+    integrated::{IntegratedModel, IntegratedProvider},
     organization::{Group, Organization, OrganizationMember, Role},
-    provider::{Provider, ProviderModel},
     user::User,
 };
 use serde_json::json;
@@ -36,9 +36,9 @@ fn all_entity_policies_assemble_into_one_cached_schema() {
         Group::policy(),
         Organization::policy(),
         OrganizationMember::policy(),
-        Provider::policy(),
-        ProviderModel::policy(),
-        Model::policy(),
+        IntegratedProvider::policy(),
+        IntegratedModel::policy(),
+        FacingModel::policy(),
     ])
     .unwrap();
     assert_eq!(

@@ -1,0 +1,56 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8251048366582629877'
+  name: vertex-ai-multimodalembedding-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: multimodalembedding@001
+  price:
+    input_characters:
+      amount: '0.0000002'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/multimodalembedding-001@1.
+      estimate: true
+    input_images:
+      amount: '0.0001'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/multimodalembedding-001@1.
+      estimate: true
+    input_tokens:
+      amount: '0.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/multimodalembedding-001@1.
+      estimate: true
+    input_video_duration_ms:
+      amount: '0.5'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/multimodalembedding-001@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models
+      note: Reference tariff from vertex-ai/multimodalembedding-001@1.
+      estimate: true

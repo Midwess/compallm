@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3028789386919191449'
+  name: qwen-qwen3-8b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: modelscope/modelscope@1
+  model: qwen/qwen3-8b
+  price:
+    cache_read_tokens:
+      amount: '0.235'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-8b.
+    output_tokens:
+      amount: '0.47'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-8b.
+    uncached_input_tokens:
+      amount: '0.47'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-8b.

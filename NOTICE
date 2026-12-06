@@ -7,6 +7,9 @@ Compallm is licensed under the Elastic License 2.0 (ELv2). See LICENSE.
 
 Third-party components retain their respective licenses and notices.
 
+Predefined provider catalog source data. Copyright (c) 2023 Berri AI.
+See libs/llms/_catalog.yaml for the MIT license and source revision.
+
 Provider template catalog metadata: Copyright (c) 2024-2026 decolua and contributors.
 Licensed under the MIT License; see libs/postgres/LICENSE-provider-templates.
 

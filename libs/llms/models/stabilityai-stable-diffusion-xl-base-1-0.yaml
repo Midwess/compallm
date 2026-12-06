@@ -1,0 +1,22 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7684715347315778893'
+  name: stabilityai-stable-diffusion-xl-base-1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nscale/nscale@1
+  model: stabilityai/stable-diffusion-xl-base-1.0
+  capabilities:
+    image_generation: {}
+  price:
+    input_pixels:
+      amount: '0.003'
+      per:
+        quantity: '1000000'
+        unit: pixel
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#image-models
+      note: Reference tariff from nscale/stabilityai-stable-diffusion-xl-base-1-0@1.
+      estimate: true

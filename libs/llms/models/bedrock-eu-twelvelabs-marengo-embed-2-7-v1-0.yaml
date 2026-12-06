@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8797254769899578566'
+  name: bedrock-eu-twelvelabs-marengo-embed-2-7-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: eu.twelvelabs.marengo-embed-2-7-v1:0
+  price:
+    input_images:
+      amount: '0.0001'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      note: Reference tariff from bedrock/eu-twelvelabs-marengo-embed-2-7-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/eu-twelvelabs-marengo-embed-2-7-v1-0@1.
+      estimate: true

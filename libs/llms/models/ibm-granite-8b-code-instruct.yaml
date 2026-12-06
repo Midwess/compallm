@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10374165370115560007'
+  namespace: base-models
+  name: ibm-granite-8b-code-instruct
+  revision: '1'
+set:
+  provider: watsonx/watsonx@1
+  model: ibm/granite-8b-code-instruct
+  price:
+    uncached_input_tokens:
+      amount: '0.636'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models
+      note: IBM watsonx.ai published text rate reference rate for ibm/granite-8b-code-instruct. IBM lists this checkpoint as deprecated.
+    output_tokens:
+      amount: '0.636'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models
+      note: IBM watsonx.ai published text rate reference rate for ibm/granite-8b-code-instruct. IBM lists this checkpoint as deprecated.

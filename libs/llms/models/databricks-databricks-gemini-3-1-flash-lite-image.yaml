@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9521707947112427356'
+  name: databricks-databricks-gemini-3-1-flash-lite-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-gemini-3-1-flash-lite-image
+  price:
+    output_tokens:
+      amount: '26.786000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-lite-image@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '4.464000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://www.databricks.com/product/pricing/proprietary-foundation-model-serving
+      note: Reference tariff from databricks/databricks-gemini-3-1-flash-lite-image@1.
+      estimate: true

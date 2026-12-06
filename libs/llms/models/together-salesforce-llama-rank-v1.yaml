@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1637681558307805299'
+  name: together-salesforce-llama-rank-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: Salesforce/Llama-Rank-V1
+  price:
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/salesforce-llama-rank-v1@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.together.ai/v1/models
+      note: Reference tariff from together/salesforce-llama-rank-v1@1.
+      estimate: true

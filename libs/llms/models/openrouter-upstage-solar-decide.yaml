@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6565528902370451666'
+  name: openrouter-upstage-solar-decide
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: upstage/solar-decide
+  price:
+    input_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/upstage/solar-decide
+      note: Reference tariff from openrouter/upstage-solar-decide@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/upstage/solar-decide
+      note: Reference tariff from openrouter/upstage-solar-decide@1.
+      estimate: true

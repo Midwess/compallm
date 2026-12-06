@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9266851631331252798'
+  name: ideogram-ideogram-3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: ideogram/ideogram-3.0
+  price:
+    output_images:
+      amount: '0.06'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/ideogram-ideogram-3-0@1.
+      estimate: true

@@ -14,9 +14,9 @@ use std::sync::LazyLock;
 use cedar_policy::{Schema, SchemaFragment};
 
 use crate::{
-    model::Model,
+    facing_models::FacingModel,
+    integrated::{IntegratedModel, IntegratedProvider},
     organization::{Group, Organization, OrganizationMember, Role},
-    provider::{Provider, ProviderModel},
     user::User,
 };
 
@@ -47,9 +47,9 @@ pub fn all_policies() -> &'static Schema {
             Group::policy(),
             Organization::policy(),
             OrganizationMember::policy(),
-            Provider::policy(),
-            ProviderModel::policy(),
-            Model::policy(),
+            IntegratedProvider::policy(),
+            IntegratedModel::policy(),
+            FacingModel::policy(),
         ])
         .expect("Core SystemPolicy fragments must form a complete, valid Cedar schema")
     });

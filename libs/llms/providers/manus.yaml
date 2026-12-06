@@ -1,0 +1,17 @@
+# Manus (`manus`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: manus
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16357507432865653529'
+  name: manus
+  namespace: manus
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.manus.im
+  models: {}

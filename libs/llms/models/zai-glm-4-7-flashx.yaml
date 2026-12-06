@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16316490331562703410'
+  name: zai-glm-4-7-flashx
+  namespace: base-models
+  revision: '1'
+set:
+  provider: empiriolabs/empiriolabs@1
+  model: zai/glm-4.7-flashx
+  price:
+    cache_read_tokens:
+      amount: '0.063000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/glm-4-7-flashx
+      note: Reference tariff from empiriolabs/glm-4-7-flashx@1.
+      estimate: true
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/glm-4-7-flashx
+      note: Reference tariff from empiriolabs/glm-4-7-flashx@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/glm-4-7-flashx
+      note: Reference tariff from empiriolabs/glm-4-7-flashx@1.
+      estimate: true

@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5495038936997831963'
+  name: darkbloom-gpt-oss-20b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: darkbloom/darkbloom@1
+  model: gpt-oss-20b
+  price:
+    output_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.darkbloom.dev/
+      note: Reference tariff from darkbloom/gpt-oss-20b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0145000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.darkbloom.dev/
+      note: Reference tariff from darkbloom/gpt-oss-20b@1.
+      estimate: true

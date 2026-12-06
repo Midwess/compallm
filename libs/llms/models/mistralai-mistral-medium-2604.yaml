@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4554046998597205828'
+  name: mistralai-mistral-medium-2604
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/mistral-medium-2604
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+      note: Reference tariff from mistral/mistral-medium-2604@1.
+      estimate: true
+    output_tokens:
+      amount: '7.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+      note: Reference tariff from mistral/mistral-medium-2604@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+      note: Reference tariff from mistral/mistral-medium-2604@1.
+      estimate: true

@@ -1,0 +1,71 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2409640469203601538'
+  name: fireworks-glm-5p3-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: glm-5p3-flash
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.fireworks.ai/v1/serverless/models
+      note: Reference tariff from fireworks/glm-5p3-flash@1.
+      estimate: true
+    output_tokens:
+      amount: '0.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.fireworks.ai/v1/serverless/models
+      note: Reference tariff from fireworks/glm-5p3-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.15000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.fireworks.ai/v1/serverless/models
+      note: Reference tariff from fireworks/glm-5p3-flash@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.0375000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.fireworks.ai/v1/serverless/models
+          note: Reference tariff from fireworks/glm-5p3-flash@1.
+          estimate: true
+        output_tokens:
+          amount: '0.625000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.fireworks.ai/v1/serverless/models
+          note: Reference tariff from fireworks/glm-5p3-flash@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.1875000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://api.fireworks.ai/v1/serverless/models
+          note: Reference tariff from fireworks/glm-5p3-flash@1.
+          estimate: true

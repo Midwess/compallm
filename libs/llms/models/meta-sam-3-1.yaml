@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3438654963448246236'
+  name: meta-sam-3-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: meta/meta@1
+  model: sam-3.1
+  price:
+    input_images:
+      amount: '0.0025'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://dev.meta.ai/docs/pricing-rate-limits.md
+      note: Reference tariff from meta/sam-3-1@1.
+      estimate: true

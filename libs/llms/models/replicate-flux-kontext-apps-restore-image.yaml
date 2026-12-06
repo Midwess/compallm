@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6968323602878894094'
+  name: replicate-flux-kontext-apps-restore-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: flux-kontext-apps/restore-image
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/flux-kontext-apps/restore-image
+      note: Reference tariff from replicate/flux-kontext-apps-restore-image@1.
+      estimate: true

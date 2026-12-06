@@ -4,9 +4,9 @@ use compallm_core::{
         SystemPolicy,
         policy::{Action, EntityType, Policy},
     },
-    model::Model,
+    facing_models::FacingModel,
+    integrated::{IntegratedModel, IntegratedProvider},
     organization::{Group, Organization, OrganizationMember, Role},
-    provider::{Provider, ProviderModel},
     user::User,
 };
 use serde_json::Value;
@@ -21,9 +21,9 @@ fn typed_vocabulary_matches_current_schema() -> anyhow::Result<()> {
         OrganizationMember::policy(),
         Role::policy(),
         Group::policy(),
-        Provider::policy(),
-        ProviderModel::policy(),
-        Model::policy(),
+        IntegratedProvider::policy(),
+        IntegratedModel::policy(),
+        FacingModel::policy(),
     ];
     assert_eq!(EntityType::ALL.len(), fragments.len());
     let baseline: Vec<Value> =

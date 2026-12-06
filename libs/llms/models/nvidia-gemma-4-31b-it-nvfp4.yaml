@@ -1,0 +1,103 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8264632892155077913'
+  name: nvidia-gemma-4-31b-it-nvfp4
+  namespace: base-models
+  revision: '1'
+set:
+  provider: sail/sail@1
+  model: nvidia/gemma-4-31b-it-nvfp4
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.sailresearch.com/models
+      note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+      estimate: true
+    output_tokens:
+      amount: '0.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.sailresearch.com/models
+      note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.sailresearch.com/models
+      note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+      estimate: true
+rules:
+  cache-read-input-token-cost-balanced:
+    when: response.service_tier == "balanced"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.06000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+          estimate: true
+        output_tokens:
+          amount: '0.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+          estimate: true
+  cache-read-input-token-cost-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.04000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+          estimate: true
+        output_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.07000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://docs.sailresearch.com/models
+          note: Reference tariff from sail/nvidia-gemma-4-31b-it-nvfp4@1.
+          estimate: true

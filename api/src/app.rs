@@ -79,8 +79,6 @@ impl Hooks for App {
     }
 
     async fn serve(app: AxumRouter, ctx: &AppContext, serve_params: &ServeParams) -> Result<()> {
-        use std::net::SocketAddr;
-
         let listener = Self::tcp_listener(serve_params.port).await?;
         let frontend = compallm_api::http::frontend::Frontend::new(
             serde_json::from_value(
@@ -94,21 +92,8 @@ impl Hooks for App {
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?,
         )
         .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
-        let app = app.fallback_service(frontend.router());
-
-        let app = app.layer(
-            tower_http::compression::CompressionLayer::new()
-                .no_deflate()
-                .no_zstd()
-                .quality(tower_http::CompressionLevel::Precise(4)),
-        );
-
         let shutdown_context = ctx.clone();
-        axum::serve(
-            listener,
-            app.into_make_service_with_connect_info::<SocketAddr>(),
-        )
-        .with_graceful_shutdown(async move {
+        compallm_api::http::uring::serve(listener.into_std()?, app, frontend, async move {
             loco_rs::boot::shutdown_signal().await;
             Self::on_shutdown(&shutdown_context).await;
         })
@@ -208,9 +193,15 @@ impl Hooks for App {
                         .no_deflate()
                         .no_zstd(),
                 )
-                .layer(tower_http::limit::RequestBodyLimitLayer::new(
-                    di.max_request_body_bytes(),
-                )),
+                .layer::<_, std::convert::Infallible>(
+                    tower_http::limit::RequestBodyLimitLayer::new(di.max_request_body_bytes()),
+                )
+                .layer(
+                    tower_http::compression::CompressionLayer::new()
+                        .no_deflate()
+                        .no_zstd()
+                        .quality(tower_http::CompressionLevel::Precise(4)),
+                ),
         );
         router = router.route(
             "/api/invitations/open",

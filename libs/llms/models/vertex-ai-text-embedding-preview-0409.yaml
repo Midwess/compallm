@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2671781722975214182'
+  name: vertex-ai-text-embedding-preview-0409
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: text-embedding-preview-0409
+  price:
+    input_tokens:
+      amount: '0.00625000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/text-embedding-preview-0409@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+      note: Reference tariff from vertex-ai/text-embedding-preview-0409@1.
+      estimate: true

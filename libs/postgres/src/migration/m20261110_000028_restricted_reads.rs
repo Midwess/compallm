@@ -14,6 +14,10 @@ impl MigrationTrait for Migration {
             "m20261110_000028_restricted_reads/policies.sql"
         ))
         .await?;
+        db.execute_unprepared(include_str!(
+            "m20261110_000028_restricted_reads/model_policies.sql"
+        ))
+        .await?;
         db.execute_unprepared(include_str!("m20261110_000028_restricted_reads/guards.sql"))
             .await?;
         Ok(())

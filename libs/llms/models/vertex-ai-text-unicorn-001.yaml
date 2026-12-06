@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8429922189512345801'
+  name: vertex-ai-text-unicorn-001
+  namespace: base-models
+  revision: '1'
+set:
+  provider: vertex-ai/vertex-ai@1
+  model: text-unicorn@001
+  price:
+    output_tokens:
+      amount: '28.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models#foundation_models
+      note: Reference tariff from vertex-ai/text-unicorn-001@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '10.00000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://cloud.google.com/vertex-ai/generative-ai/docs/learn/models#foundation_models
+      note: Reference tariff from vertex-ai/text-unicorn-001@1.
+      estimate: true

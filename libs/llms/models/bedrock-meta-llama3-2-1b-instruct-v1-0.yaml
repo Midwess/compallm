@@ -1,0 +1,99 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13470062085152756193'
+  name: bedrock-meta-llama3-2-1b-instruct-v1-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: meta.llama3-2-1b-instruct-v1:0
+  price:
+    output_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-1b-instruct.md
+      note: Reference tariff from bedrock/meta-llama3-2-1b-instruct-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-meta-llama-3-2-1b-instruct.md
+      note: Reference tariff from bedrock/meta-llama3-2-1b-instruct-v1-0@1.
+      estimate: true
+rules:
+  bedrock-eu-central-1-meta-llama3-2-1b-instruct-v1-0:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.13000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/meta.llama3-2-1b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.13000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/meta.llama3-2-1b-instruct-v1:0
+          estimate: true
+  bedrock-eu-west-1-meta-llama3-2-1b-instruct-v1-0:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/meta.llama3-2-1b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.11000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-1/meta.llama3-2-1b-instruct-v1:0
+          estimate: true
+  bedrock-eu-west-3-meta-llama3-2-1b-instruct-v1-0:
+    when: response.region == "eu-west-3"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '0.13000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/meta.llama3-2-1b-instruct-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.13000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-west-3/meta.llama3-2-1b-instruct-v1:0
+          estimate: true

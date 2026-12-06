@@ -1,0 +1,18 @@
+# CometAPI (`cometapi`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: cometapi
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '4086666135779380740'
+  name: cometapi
+  namespace: cometapi
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models: {}

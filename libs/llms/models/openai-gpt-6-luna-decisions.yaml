@@ -1,0 +1,84 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6215409533722701362'
+  name: openai-gpt-6-luna-decisions
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: openai/gpt-6-luna-decisions
+  limits:
+    input: 1050000
+  capabilities:
+    evaluation: {}
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai-gateway.vercel.sh/v1/models
+      note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '0.125000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai-gateway.vercel.sh/v1/models
+      note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+      estimate: true
+    input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai-gateway.vercel.sh/v1/models
+      note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai-gateway.vercel.sh/v1/models
+      note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.02000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai-gateway.vercel.sh/v1/models
+          note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+          estimate: true
+        cache_write_tokens:
+          amount: '0.25000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai-gateway.vercel.sh/v1/models
+          note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+          estimate: true
+        input_tokens:
+          amount: '0.2000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://ai-gateway.vercel.sh/v1/models
+          note: Reference tariff from vercel-ai-gateway/openai-gpt-6-luna-decisions@1.
+          estimate: true

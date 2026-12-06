@@ -1,0 +1,40 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8450466618870669453'
+  name: qwen-qwen3-vl-32b-thinking
+  namespace: base-models
+  revision: '1'
+set:
+  provider: dashscope/dashscope@1
+  model: qwen/qwen3-vl-32b-thinking
+  limits:
+    input: 131072
+    output: 32768
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    forced_tool_choice: {}
+  price:
+    output_tokens:
+      amount: '2.87000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-vl-32b-thinking@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.16000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+      note: Reference tariff from dashscope/qwen3-vl-32b-thinking@1.
+      estimate: true

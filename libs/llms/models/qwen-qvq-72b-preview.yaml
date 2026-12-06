@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18171922957806685360'
+  namespace: base-models
+  name: qwen-qvq-72b-preview
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: Qwen/QVQ-72B-Preview
+  price:
+    uncached_input_tokens:
+      amount: '1.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QVQ-72B-Preview
+      note: AIHubMix public API reference rate for Qwen/QVQ-72B-Preview.
+    output_tokens:
+      amount: '1.20'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://aihubmix.com/model/Qwen/QVQ-72B-Preview
+      note: AIHubMix public API reference rate for Qwen/QVQ-72B-Preview.

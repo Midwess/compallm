@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16283243656545321927'
+  name: openinfer-oi-glm-5-3-flash
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openinfer/openinfer@1
+  model: '@oi/GLM-5.3-Flash'
+  price:
+    output_tokens:
+      amount: '1.56000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.openinfer.ai/v1/models
+      note: Reference tariff from openinfer/oi-glm-5-3-flash@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.195000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.openinfer.ai/v1/models
+      note: Reference tariff from openinfer/oi-glm-5-3-flash@1.
+      estimate: true

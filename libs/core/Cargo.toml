@@ -10,6 +10,8 @@ publish = false
 workspace = true
 
 [dependencies]
+cel = { version = "0.16.1", default-features = false }
+serde-saphyr = "2.2.0"
 tracing = { workspace = true, features = ["std"] }
 compallm-db-context.workspace = true
 compallm-query.workspace = true

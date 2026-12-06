@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17456865004157910015'
+  name: cohere-rerank-multilingual-v3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/rerank-multilingual-v3.0
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cohere/rerank-multilingual-v3-0@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cohere/rerank-multilingual-v3-0@1.
+      estimate: true
+    rerank_queries:
+      amount: '0.002'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from cohere/rerank-multilingual-v3-0@1.
+      estimate: true

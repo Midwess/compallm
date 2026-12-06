@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10089432809547546014'
+  name: ovhcloud-qwen2-5-coder-32b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: ovhcloud/ovhcloud@1
+  model: Qwen2.5-Coder-32B-Instruct
+  price:
+    output_tokens:
+      amount: '0.87000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+      note: Reference tariff from ovhcloud/qwen2-5-coder-32b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.87000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
+      note: Reference tariff from ovhcloud/qwen2-5-coder-32b-instruct@1.
+      estimate: true

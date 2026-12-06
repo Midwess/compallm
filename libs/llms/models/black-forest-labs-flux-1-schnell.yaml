@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9314161480965776316'
+  name: black-forest-labs-flux-1-schnell
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nscale/nscale@1
+  model: black-forest-labs/flux.1-schnell
+  price:
+    input_pixels:
+      amount: '0.0013'
+      per:
+        quantity: '1000000'
+        unit: pixel
+      currency: USD
+      source: https://docs.nscale.com/docs/inference/serverless-models/current#image-models
+      note: Reference tariff from nscale/black-forest-labs-flux-1-schnell@1.
+      estimate: true

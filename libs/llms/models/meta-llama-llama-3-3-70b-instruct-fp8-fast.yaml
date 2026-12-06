@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18201516550316610718'
+  name: meta-llama-llama-3-3-70b-instruct-fp8-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: meta-llama/llama-3.3-70b-instruct-fp8-fast
+  price:
+    output_tokens:
+      amount: '2.253000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-meta-llama-3-3-70b-instruct-fp8-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.293000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from cloudflare-ai/cf-meta-llama-3-3-70b-instruct-fp8-fast@1.
+      estimate: true

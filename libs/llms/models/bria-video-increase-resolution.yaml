@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7891978266011314327'
+  name: bria-video-increase-resolution
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: bria/video-increase-resolution
+  price:
+    output_duration_ms:
+      amount: '0.05'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://replicate.com/bria/video-increase-resolution
+      note: Reference tariff from replicate/bria-video-increase-resolution@1.
+      estimate: true

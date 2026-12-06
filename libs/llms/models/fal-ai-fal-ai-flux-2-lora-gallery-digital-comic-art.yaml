@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8877787745101694394'
+  name: fal-ai-fal-ai-flux-2-lora-gallery-digital-comic-art
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/flux-2-lora-gallery/digital-comic-art
+  price:
+    processed_megapixels:
+      amount: '0.021'
+      per:
+        quantity: '1'
+        unit: megapixel
+      currency: USD
+      source: https://fal.ai/models/fal-ai/flux-2-lora-gallery/digital-comic-art
+      note: Reference tariff from fal-ai/fal-ai-flux-2-lora-gallery-digital-comic-art@1.
+      estimate: true

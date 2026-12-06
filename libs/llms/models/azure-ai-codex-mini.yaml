@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8939593834652829178'
+  name: azure-ai-codex-mini
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: codex-mini
+  price:
+    cache_read_tokens:
+      amount: '0.375000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure-ai/codex-mini@1.
+      estimate: true
+    output_tokens:
+      amount: '6.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure-ai/codex-mini@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/
+      note: Reference tariff from azure-ai/codex-mini@1.
+      estimate: true

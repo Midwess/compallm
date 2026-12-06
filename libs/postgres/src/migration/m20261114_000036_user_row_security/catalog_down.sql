@@ -1,0 +1,30 @@
+REVOKE USAGE ON SEQUENCE public.catalog_row_id_seq FROM compallm_restricted;
+REVOKE SELECT, INSERT ON public.catalog_providers, public.catalog_models, public.price_books, public.model_capabilities, public.price_rates, public.rules, public.default_sources FROM compallm_restricted;
+
+DROP POLICY catalog_insert ON public.catalog_providers;
+DROP POLICY catalog_read ON public.catalog_providers;
+ALTER TABLE public.catalog_providers DISABLE ROW LEVEL SECURITY;
+DROP POLICY catalog_insert ON public.catalog_models;
+DROP POLICY catalog_read ON public.catalog_models;
+ALTER TABLE public.catalog_models DISABLE ROW LEVEL SECURITY;
+DROP POLICY catalog_insert ON public.price_books;
+DROP POLICY catalog_read ON public.price_books;
+ALTER TABLE public.price_books DISABLE ROW LEVEL SECURITY;
+DROP POLICY catalog_insert ON public.model_capabilities;
+DROP POLICY catalog_read ON public.model_capabilities;
+ALTER TABLE public.model_capabilities DISABLE ROW LEVEL SECURITY;
+DROP POLICY catalog_insert ON public.price_rates;
+DROP POLICY catalog_read ON public.price_rates;
+ALTER TABLE public.price_rates DISABLE ROW LEVEL SECURITY;
+DROP POLICY catalog_insert ON public.rules;
+DROP POLICY catalog_read ON public.rules;
+ALTER TABLE public.rules DISABLE ROW LEVEL SECURITY;
+DROP POLICY catalog_insert ON public.default_sources;
+DROP POLICY catalog_read ON public.default_sources;
+ALTER TABLE public.default_sources DISABLE ROW LEVEL SECURITY;
+
+DROP FUNCTION compallm_rls.copy_model_source(public.default_sources);
+DROP FUNCTION compallm_rls.copy_model_rule(public.rules);
+DROP FUNCTION compallm_rls.catalog_child_write(numeric, numeric, numeric);
+DROP FUNCTION compallm_rls.catalog_child_visible(numeric, numeric, bigint, numeric);
+DROP FUNCTION compallm_rls.catalog_write(bigint, bigint);

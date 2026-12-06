@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17406904969135125331'
+  name: fal-ai-fal-ai-pixverse-lipsync
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/pixverse/lipsync
+  price:
+    output_duration_ms:
+      amount: '0.04'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/pixverse/lipsync
+      note: Reference tariff from fal-ai/fal-ai-pixverse-lipsync@1.
+      estimate: true

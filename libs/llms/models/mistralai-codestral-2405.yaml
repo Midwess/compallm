@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16467149285246212635'
+  name: mistralai-codestral-2405
+  namespace: base-models
+  revision: '1'
+set:
+  provider: codestral/codestral@1
+  model: mistralai/codestral-2405
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/capabilities/code_generation/
+      note: Reference tariff from codestral/codestral-2405@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/capabilities/code_generation/
+      note: Reference tariff from codestral/codestral-2405@1.
+      estimate: true

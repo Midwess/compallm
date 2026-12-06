@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15337591983441249386'
+  name: fal-ai-moonvalley-marey-motion-transfer
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: moonvalley/marey/motion-transfer
+  price:
+    output_videos:
+      amount: '2'
+      per:
+        quantity: '1'
+        unit: video
+      currency: USD
+      source: https://fal.ai/models/moonvalley/marey/motion-transfer
+      note: Reference tariff from fal-ai/moonvalley-marey-motion-transfer@1.
+      estimate: true

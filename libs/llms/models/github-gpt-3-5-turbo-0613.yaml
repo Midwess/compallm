@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16504885554961008548'
+  name: github-gpt-3-5-turbo-0613
+  namespace: base-models
+  revision: '1'
+set:
+  provider: github/github@1
+  model: gpt-3.5-turbo-0613
+  price:
+    output_tokens:
+      amount: '2'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-3.5-turbo-0613.
+    uncached_input_tokens:
+      amount: '1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-3.5-turbo-0613.

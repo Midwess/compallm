@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14688863938067428673'
+  name: prunaai-p-image-ideogram
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: prunaai/p-image-ideogram
+  price:
+    output_images:
+      amount: '0.00225'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/prunaai-p-image-ideogram@1.
+      estimate: true

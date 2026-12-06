@@ -1,0 +1,1627 @@
+# Ollama (`ollama`) / Ollama Chat (`ollama_chat`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: ollama, ollama_chat
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '2840278728233662505'
+  name: ollama
+  namespace: ollama
+  revision: '1'
+set:
+  config_url: http://localhost:11434/v1/models
+  connection:
+    baseUrl: http://localhost:11434
+  authentication:
+    type: none
+  models:
+    codegeex4: ollama/codegeex4@1
+    codegemma: ollama/codegemma@1
+    codellama: ollama/codellama@1
+    deepseek-coder-v2-base: ollama/deepseek-coder-v2-base@1
+    deepseek-coder-v2-instruct: ollama/deepseek-coder-v2-instruct@1
+    deepseek-coder-v2-lite-base: ollama/deepseek-coder-v2-lite-base@1
+    deepseek-coder-v2-lite-instruct: ollama/deepseek-coder-v2-lite-instruct@1
+    deepseek-v3-1-671b-cloud: ollama/deepseek-v3-1-671b-cloud@1
+    gpt-oss-120b-cloud: ollama/gpt-oss-120b-cloud@1
+    gpt-oss-20b-cloud: ollama/gpt-oss-20b-cloud@1
+    internlm2-5-20b-chat: ollama/internlm2-5-20b-chat@1
+    llama2: ollama/llama2@1
+    llama2-13b: ollama/llama2-13b@1
+    llama2-70b: ollama/llama2-70b@1
+    llama2-7b: ollama/llama2-7b@1
+    llama2-uncensored: ollama/llama2-uncensored@1
+    llama3: ollama/llama3@1
+    llama3-1: ollama/llama3-1@1
+    llama3-70b: ollama/llama3-70b@1
+    llama3-8b: ollama/llama3-8b@1
+    mistral: ollama/mistral@1
+    mistral-7b-instruct-v0-1: ollama/mistral-7b-instruct-v0-1@1
+    mistral-7b-instruct-v0-2: ollama/mistral-7b-instruct-v0-2@1
+    mistral-large-instruct-2407: ollama/mistral-large-instruct-2407@1
+    mixtral-8x22b-instruct-v0-1: ollama/mixtral-8x22b-instruct-v0-1@1
+    mixtral-8x7b-instruct-v0-1: ollama/mixtral-8x7b-instruct-v0-1@1
+    orca-mini: ollama/orca-mini@1
+    qwen3-coder-480b-cloud: ollama/qwen3-coder-480b-cloud@1
+    vicuna: ollama/vicuna@1
+---
+# Registry: ollama/codegeex4
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4158604759338463419'
+  name: codegeex4
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-codegeex4@1
+set:
+  provider: ollama/ollama@1
+  model: codegeex4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-codegeex4@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/codegemma
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12135557135218144682'
+  name: codegemma
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-codegemma@1
+set:
+  provider: ollama/ollama@1
+  model: codegemma
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-codegemma@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/codellama
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16787706024819379669'
+  name: codellama
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-codellama@1
+set:
+  provider: ollama/ollama@1
+  model: codellama
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-codellama@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/deepseek-coder-v2-base
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17898310762137237323'
+  name: deepseek-coder-v2-base
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-deepseek-coder-v2-base@1
+set:
+  provider: ollama/ollama@1
+  model: deepseek-coder-v2-base
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-deepseek-coder-v2-base@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/deepseek-coder-v2-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5486561217561544845'
+  name: deepseek-coder-v2-instruct
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-deepseek-coder-v2-instruct@1
+set:
+  provider: ollama/ollama@1
+  model: deepseek-coder-v2-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-deepseek-coder-v2-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/deepseek-coder-v2-lite-base
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13140570138651248294'
+  name: deepseek-coder-v2-lite-base
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-deepseek-coder-v2-lite-base@1
+set:
+  provider: ollama/ollama@1
+  model: deepseek-coder-v2-lite-base
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-deepseek-coder-v2-lite-base@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/deepseek-coder-v2-lite-instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1070140801668930509'
+  name: deepseek-coder-v2-lite-instruct
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-deepseek-coder-v2-lite-instruct@1
+set:
+  provider: ollama/ollama@1
+  model: deepseek-coder-v2-lite-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-deepseek-coder-v2-lite-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/deepseek-v3.1:671b-cloud
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16870078921544055975'
+  name: deepseek-v3-1-671b-cloud
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-deepseek-v3-1-671b-cloud@1
+set:
+  provider: ollama/ollama@1
+  model: deepseek-v3.1:671b-cloud
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 163840
+    output: 163840
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 163840}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-deepseek-v3-1-671b-cloud@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/gpt-oss:120b-cloud
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3227258485538812710'
+  name: gpt-oss-120b-cloud
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-gpt-oss-120b-cloud@1
+set:
+  provider: ollama/ollama@1
+  model: gpt-oss:120b-cloud
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-gpt-oss-120b-cloud@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/gpt-oss:20b-cloud
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14933576077651411446'
+  name: gpt-oss-20b-cloud
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-gpt-oss-20b-cloud@1
+set:
+  provider: ollama/ollama@1
+  model: gpt-oss:20b-cloud
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-gpt-oss-20b-cloud@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/internlm2_5-20b-chat
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5807946391124993643'
+  name: internlm2-5-20b-chat
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-internlm2-5-20b-chat@1
+set:
+  provider: ollama/ollama@1
+  model: internlm2_5-20b-chat
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-internlm2-5-20b-chat@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama2
+# Static model listing: llama2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17857648037822590525'
+  name: llama2
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama2@1
+set:
+  provider: ollama/ollama@1
+  model: llama2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama2:13b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5276335255915608144'
+  name: llama2-13b
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama2-13b@1
+set:
+  provider: ollama/ollama@1
+  model: llama2:13b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama2-13b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama2:70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17356027002166438623'
+  name: llama2-70b
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama2-70b@1
+set:
+  provider: ollama/ollama@1
+  model: llama2:70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama2-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama2:7b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16628159446773929138'
+  name: llama2-7b
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama2-7b@1
+set:
+  provider: ollama/ollama@1
+  model: llama2:7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 4096}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama2-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama2-uncensored
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12179492352915546384'
+  name: llama2-uncensored
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama2-uncensored@1
+set:
+  provider: ollama/ollama@1
+  model: llama2-uncensored
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama2-uncensored@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6489578899440421352'
+  name: llama3
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama3@1
+set:
+  provider: ollama/ollama@1
+  model: llama3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama3.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3462498283326636699'
+  name: llama3-1
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama3-1@1
+set:
+  provider: ollama/ollama@1
+  model: llama3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama3-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama3:70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3688443805773948155'
+  name: llama3-70b
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama3-70b@1
+set:
+  provider: ollama/ollama@1
+  model: llama3:70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/llama3:8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10836674423804644831'
+  name: llama3-8b
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-llama3-8b@1
+set:
+  provider: ollama/ollama@1
+  model: llama3:8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-llama3-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/mistral
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9020958391138410749'
+  name: mistral
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-mistral@1
+set:
+  provider: ollama/ollama@1
+  model: mistral
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-mistral@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/mistral-7B-Instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13721734965758938167'
+  name: mistral-7b-instruct-v0-1
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-mistral-7b-instruct-v0-1@1
+set:
+  provider: ollama/ollama@1
+  model: mistral-7B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 8192
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 8192}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-mistral-7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/mistral-7B-Instruct-v0.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11394495139148793408'
+  name: mistral-7b-instruct-v0-2
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-mistral-7b-instruct-v0-2@1
+set:
+  provider: ollama/ollama@1
+  model: mistral-7B-Instruct-v0.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-mistral-7b-instruct-v0-2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/mistral-large-instruct-2407
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11756623865171444213'
+  name: mistral-large-instruct-2407
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-mistral-large-instruct-2407@1
+set:
+  provider: ollama/ollama@1
+  model: mistral-large-instruct-2407
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 65536
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8192}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-mistral-large-instruct-2407@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/mixtral-8x22B-Instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17469416598326275352'
+  name: mixtral-8x22b-instruct-v0-1
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-mixtral-8x22b-instruct-v0-1@1
+set:
+  provider: ollama/ollama@1
+  model: mixtral-8x22B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 65536
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 65536}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-mixtral-8x22b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/mixtral-8x7B-Instruct-v0.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12006936271670512911'
+  name: mixtral-8x7b-instruct-v0-1
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-mixtral-8x7b-instruct-v0-1@1
+set:
+  provider: ollama/ollama@1
+  model: mixtral-8x7B-Instruct-v0.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 32768
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 32768}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-mixtral-8x7b-instruct-v0-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/orca-mini
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3790811842186040543'
+  name: orca-mini
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-orca-mini@1
+set:
+  provider: ollama/ollama@1
+  model: orca-mini
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 4096
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 4096}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-orca-mini@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/qwen3-coder:480b-cloud
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18019849611537933723'
+  name: qwen3-coder-480b-cloud
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-qwen3-coder-480b-cloud@1
+set:
+  provider: ollama/ollama@1
+  model: qwen3-coder:480b-cloud
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        repetition_penalty: {type: number, min: 1, max: 2}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2}
+        top_k: {type: number, min: 1, max: 100}
+        top_p: {type: number, min: 0, max: 1}
+fallback:
+  price:
+  - use: base-models/ollama-qwen3-coder-480b-cloud@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: ollama/vicuna
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8800360893434440033'
+  name: vicuna
+  namespace: ollama
+  revision: '1'
+use: base-models/ollama-vicuna@1
+set:
+  provider: ollama/ollama@1
+  model: vicuna
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 2048
+    output: 2048
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      completion:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 2048}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/ollama-vicuna@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

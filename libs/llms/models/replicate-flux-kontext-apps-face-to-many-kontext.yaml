@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1051767667123624001'
+  name: replicate-flux-kontext-apps-face-to-many-kontext
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: flux-kontext-apps/face-to-many-kontext
+  price:
+    output_images:
+      amount: '0.04'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/flux-kontext-apps/face-to-many-kontext
+      note: Reference tariff from replicate/flux-kontext-apps-face-to-many-kontext@1.
+      estimate: true

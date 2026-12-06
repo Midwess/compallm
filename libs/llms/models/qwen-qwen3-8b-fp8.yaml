@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14327357070257913527'
+  name: qwen-qwen3-8b-fp8
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: qwen/qwen3-8b-fp8
+  price:
+    output_tokens:
+      amount: '0.138000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/qwen-qwen3-8b-fp8@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.035000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from novita/qwen-qwen3-8b-fp8@1.
+      estimate: true

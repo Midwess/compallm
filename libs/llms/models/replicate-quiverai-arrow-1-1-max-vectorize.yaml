@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6117201142779280003'
+  name: replicate-quiverai-arrow-1-1-max-vectorize
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: quiverai/arrow-1.1-max-vectorize
+  price:
+    output_images:
+      amount: '0.2'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/quiverai/arrow-1.1-max-vectorize
+      note: Reference tariff from replicate/quiverai-arrow-1-1-max-vectorize@1.
+      estimate: true

@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16738667464719674176'
+  name: azure-ai-flux-2-flex
+  namespace: base-models
+  revision: '1'
+set:
+  provider: azure-ai/azure-ai@1
+  model: FLUX.2-flex
+  price:
+    input_pixels:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: pixel
+      currency: USD
+      source: https://azure.microsoft.com/en-us/pricing/details/ai-foundry-models/black-forest-labs/
+      note: Reference tariff from azure-ai/flux-2-flex@1.
+      estimate: true

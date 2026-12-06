@@ -1,0 +1,32 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2538390323083588603'
+  name: nvidia-nemotron-3-nano-omni-30b-a3b-reasoning
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+  limits:
+    context: 256000
+    output: 65536
+  price:
+    output_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev vultr published offer for nemotron-3-nano-omni-30b-a3b-reasoning.
+    uncached_input_tokens:
+      amount: '0.1'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev vultr published offer for nemotron-3-nano-omni-30b-a3b-reasoning.

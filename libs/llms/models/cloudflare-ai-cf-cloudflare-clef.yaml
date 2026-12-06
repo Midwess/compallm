@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16176996576701417482'
+  name: cloudflare-ai-cf-cloudflare-clef
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cloudflare-ai/cloudflare-ai@1
+  model: '@cf/cloudflare/clef'
+  price:
+    input_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+      note: Reference tariff from cloudflare-ai/cf-cloudflare-clef@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://developers.cloudflare.com/workers-ai/platform/pricing/
+      note: Reference tariff from cloudflare-ai/cf-cloudflare-clef@1.
+      estimate: true

@@ -1,0 +1,18 @@
+# Empower (`empower`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: empower
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '467081556798979269'
+  name: empower
+  namespace: empower
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://app.empower.dev/api/v1
+  models: {}

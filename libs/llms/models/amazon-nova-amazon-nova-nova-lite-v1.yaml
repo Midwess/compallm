@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14811912970986333347'
+  name: amazon-nova-amazon-nova-nova-lite-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: amazon-nova/amazon-nova@1
+  model: amazon-nova/nova-lite-v1
+  price:
+    output_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from amazon-nova/amazon-nova-nova-lite-v1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.06000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from amazon-nova/amazon-nova-nova-lite-v1@1.
+      estimate: true

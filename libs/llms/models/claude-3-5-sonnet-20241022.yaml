@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3848366762995579125'
+  namespace: base-models
+  name: claude-3-5-sonnet-20241022
+  revision: '1'
+set:
+  provider: anthropic/anthropic@1
+  model: claude-3-5-sonnet-20241022
+  price:
+    uncached_input_tokens:
+      amount: '3.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: AWS Bedrock historical Claude 3.5 Sonnet v2 price list reference rate for claude-3-5-sonnet-20241022. The dated Claude release is the latest 3.5 Sonnet checkpoint listed by Anthropic.
+    output_tokens:
+      amount: '15.00'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: AWS Bedrock historical Claude 3.5 Sonnet v2 price list reference rate for claude-3-5-sonnet-20241022. The dated Claude release is the latest 3.5 Sonnet checkpoint listed by Anthropic.

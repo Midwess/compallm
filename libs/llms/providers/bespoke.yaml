@@ -1,0 +1,150 @@
+# Bespoke Nimble (`bespoke`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: bespoke
+# Provider setup fields: api_base
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '13907709701765913819'
+  name: bespoke
+  namespace: bespoke
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    bespokelabs-bespoke-nimble-9b: bespoke/bespokelabs-bespoke-nimble-9b@1
+    nimble: bespoke/nimble@1
+    nimble-latest: bespoke/nimble-latest@1
+---
+# Registry: bespoke/bespokelabs/Bespoke-Nimble-9B
+# Provider source: https://github.com/bespokelabsai/nimble
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14367724504806685680'
+  name: bespokelabs-bespoke-nimble-9b
+  namespace: bespoke
+  revision: '1'
+use: base-models/bespoke-bespokelabs-bespoke-nimble-9b@1
+set:
+  provider: bespoke/bespoke@1
+  model: bespokelabs/Bespoke-Nimble-9B
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/bespoke-bespokelabs-bespoke-nimble-9b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: bespoke/nimble
+# Provider source: https://ollama.com/library/nimble
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8491104662340106625'
+  name: nimble
+  namespace: bespoke
+  revision: '1'
+use: base-models/bespoke-nimble@1
+set:
+  provider: bespoke/bespoke@1
+  model: nimble
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/bespoke-nimble@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: bespoke/nimble-latest
+# Provider source: https://github.com/bespokelabsai/nimble
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1438541381771016559'
+  name: nimble-latest
+  namespace: bespoke
+  revision: '1'
+set:
+  provider: bespoke/bespoke@1
+  model: nimble-latest
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  limits:
+    input: 8192
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token

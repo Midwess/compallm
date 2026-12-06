@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6317745249600291923'
+  name: qwen-qwen3-tts-12hz-1-7b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: together/together@1
+  model: qwen/qwen3-tts-12hz-1.7b
+  price:
+    input_characters:
+      amount: '0.00002'
+      per:
+        quantity: '1'
+        unit: character
+      currency: USD
+      source: https://www.together.ai/pricing
+      note: Reference tariff from together/qwen-qwen3-tts-12hz-1-7b@1.
+      estimate: true

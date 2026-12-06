@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12341203103463835859'
+  name: kyma-gpt-oss-120b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: kyma/kyma@1
+  model: gpt-oss-120b
+  price:
+    output_tokens:
+      amount: '0.2303000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gpt-oss-120b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0473000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from kyma/gpt-oss-120b@1.
+      estimate: true

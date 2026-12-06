@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13472920369272933585'
+  name: openrouter-jaredpalmer-kev-4b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: jaredpalmer/kev-4b
+  price:
+    input_tokens:
+      amount: '0.042000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/jaredpalmer/kev-4b
+      note: Reference tariff from openrouter/jaredpalmer-kev-4b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://openrouter.ai/jaredpalmer/kev-4b
+      note: Reference tariff from openrouter/jaredpalmer-kev-4b@1.
+      estimate: true

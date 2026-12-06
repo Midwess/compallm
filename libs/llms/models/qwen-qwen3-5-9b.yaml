@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13380167299498468787'
+  name: qwen-qwen3-5-9b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: deepinfra/deepinfra@1
+  model: qwen/qwen3.5-9b
+  price:
+    cache_read_tokens:
+      amount: '0.045000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-9b
+      note: Reference tariff from empiriolabs/qwen3-5-9b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.13000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-9b
+      note: Reference tariff from empiriolabs/qwen3-5-9b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.09000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-5-9b
+      note: Reference tariff from empiriolabs/qwen3-5-9b@1.
+      estimate: true

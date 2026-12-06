@@ -1,0 +1,152 @@
+# Laya (`laya`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: laya
+# Provider setup fields: api_base
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '12523114657954111169'
+  name: laya
+  namespace: laya
+  revision: '1'
+set:
+  config_url: unknown
+  models:
+    english: laya/english@1
+    multilingual: laya/multilingual@1
+    typed-decisions: laya/typed-decisions@1
+---
+# Registry: laya/english
+# Provider source: https://github.com/NandhaKishorM/laya
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3818741255589760615'
+  name: english
+  namespace: laya
+  revision: '1'
+use: base-models/laya-english@1
+set:
+  provider: laya/laya@1
+  model: english
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/laya-english@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: laya/multilingual
+# Provider source: https://github.com/NandhaKishorM/laya
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5977974820253218317'
+  name: multilingual
+  namespace: laya
+  revision: '1'
+use: base-models/laya-multilingual@1
+set:
+  provider: laya/laya@1
+  model: multilingual
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/laya-multilingual@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: laya/typed-decisions
+# Provider source: https://github.com/NandhaKishorM/laya
+# Upstream operation paths in registry: /v1/systemone
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13199861674386426970'
+  name: typed-decisions
+  namespace: laya
+  revision: '1'
+use: base-models/laya-typed-decisions@1
+set:
+  provider: laya/laya@1
+  model: typed-decisions
+  operations:
+  - evaluation
+  - decisions
+  capabilities:
+    text:
+      input: true
+      output: true
+    evaluation: {}
+    decisions: {}
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/laya-typed-decisions@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true

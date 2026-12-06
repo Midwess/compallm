@@ -203,6 +203,15 @@ impl<S: ScalarValue> IntoFieldError<S> for Error {
 }
 
 impl Error {
+    pub(super) fn facing_model_revision_conflict() -> Self {
+        Self {
+            issues: vec![],
+            code: "CONFLICT",
+            status: 409,
+            message: "The facing model's routes changed. Reload and try again.".into(),
+        }
+    }
+
     pub(crate) fn message(message: &'static str) -> Self {
         Self {
             issues: vec![],
@@ -258,6 +267,23 @@ impl From<compallm_core::authorization::error::AuthorizationError> for Error {
 }
 
 impl Error {
+    pub(super) fn integrated_model_in_use(facing_models: &[String]) -> Self {
+        let message = if facing_models.is_empty() {
+            "Remove or replace the routes using this integrated model first.".into()
+        } else {
+            format!(
+                "Remove or replace the routes using this integrated model first. Facing models include: {}.",
+                facing_models.join(", ")
+            )
+        };
+        Self {
+            issues: vec![],
+            code: "INTEGRATED_MODEL_IN_USE",
+            status: 409,
+            message: message.into(),
+        }
+    }
+
     pub(super) fn internal() -> Self {
         Self {
             issues: vec![],

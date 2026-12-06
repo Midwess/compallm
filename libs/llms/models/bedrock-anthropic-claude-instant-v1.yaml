@@ -1,0 +1,120 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3033767389628884603'
+  name: bedrock-anthropic-claude-instant-v1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic.claude-instant-v1
+  price:
+    output_tokens:
+      amount: '2.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-instant-v1@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-instant-v1@1.
+      estimate: true
+rules:
+  bedrock-ap-northeast-1-anthropic-claude-instant-v1:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '7.55000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/anthropic.claude-instant-v1
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.23000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/ap-northeast-1/anthropic.claude-instant-v1
+          estimate: true
+  bedrock-eu-central-1-anthropic-claude-instant-v1:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '8.38000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/anthropic.claude-instant-v1
+          estimate: true
+        uncached_input_tokens:
+          amount: '2.48000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/eu-central-1/anthropic.claude-instant-v1
+          estimate: true
+  bedrock-us-east-1-anthropic-claude-instant-v1:
+    when: response.region == "us-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/anthropic.claude-instant-v1
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-east-1/anthropic.claude-instant-v1
+          estimate: true
+  bedrock-us-west-2-anthropic-claude-instant-v1:
+    when: response.region == "us-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.4000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/anthropic.claude-instant-v1
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.8000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-west-2/anthropic.claude-instant-v1
+          estimate: true

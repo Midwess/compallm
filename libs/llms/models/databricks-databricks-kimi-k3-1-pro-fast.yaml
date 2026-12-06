@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8172228588891346438'
+  name: databricks-databricks-kimi-k3-1-pro-fast
+  namespace: base-models
+  revision: '1'
+set:
+  provider: databricks/databricks@1
+  model: databricks-kimi-k3-1-pro-fast
+  price:
+    output_tokens:
+      amount: '142.857000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+      note: Reference tariff from databricks/databricks-kimi-k3-1-pro-fast@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '28.571000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: databricks_dbu
+      source: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+      note: Reference tariff from databricks/databricks-kimi-k3-1-pro-fast@1.
+      estimate: true

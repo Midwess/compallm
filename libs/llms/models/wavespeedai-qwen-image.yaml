@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6207702843605965366'
+  name: wavespeedai-qwen-image
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: wavespeedai/qwen-image
+  price:
+    output_images:
+      amount: '0.025'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/wavespeedai/qwen-image
+      note: Reference tariff from replicate/wavespeedai-qwen-image@1.
+      estimate: true

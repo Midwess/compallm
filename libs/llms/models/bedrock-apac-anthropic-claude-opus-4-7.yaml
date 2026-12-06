@@ -1,0 +1,62 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14047889366071301201'
+  name: bedrock-apac-anthropic-claude-opus-4-7
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: apac.anthropic.claude-opus-4-7
+  price:
+    cache_read_tokens:
+      amount: '0.55000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/apac-anthropic-claude-opus-4-7@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '6.875000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/apac-anthropic-claude-opus-4-7@1.
+      estimate: true
+    output_tokens:
+      amount: '27.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/apac-anthropic-claude-opus-4-7@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '5.5000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+      note: Reference tariff from bedrock/apac-anthropic-claude-opus-4-7@1.
+      estimate: true
+rules:
+  cache-creation-input-token-cost-above-1hr:
+    when: request.cache_ttl_seconds == 3600
+    priority: 4000
+    set:
+      price:
+        cache_write_tokens:
+          amount: '11.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/index.json
+          note: Reference tariff from bedrock/apac-anthropic-claude-opus-4-7@1.
+          estimate: true

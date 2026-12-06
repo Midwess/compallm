@@ -1,0 +1,150 @@
+# AWS - Polly (`aws_polly`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: aws_polly
+# Endpoint: Supply a provider account URL or configure the native adapter.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '83922774715357976'
+  name: aws-polly
+  namespace: aws-polly
+  revision: '1'
+set:
+  config_url: unknown
+  authentication:
+    type: adapter
+    name: aws_sigv4
+  models:
+    generative: aws-polly/generative@1
+    long-form: aws-polly/long-form@1
+    neural: aws-polly/neural@1
+    standard: aws-polly/standard@1
+---
+# Registry: aws_polly/generative
+# Provider source: https://aws.amazon.com/polly/pricing/
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17663836584587100928'
+  name: generative
+  namespace: aws-polly
+  revision: '1'
+use: base-models/aws-polly-generative@1
+set:
+  provider: aws-polly/aws-polly@1
+  model: generative
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.00003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/aws-polly-generative@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: aws_polly/long-form
+# Provider source: https://aws.amazon.com/polly/pricing/
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7684072912995414217'
+  name: long-form
+  namespace: aws-polly
+  revision: '1'
+use: base-models/aws-polly-long-form@1
+set:
+  provider: aws-polly/aws-polly@1
+  model: long-form
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/aws-polly-long-form@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: aws_polly/neural
+# Provider source: https://aws.amazon.com/polly/pricing/
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7369194167823689424'
+  name: neural
+  namespace: aws-polly
+  revision: '1'
+use: base-models/aws-polly-neural@1
+set:
+  provider: aws-polly/aws-polly@1
+  model: neural
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000016'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/aws-polly-neural@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: aws_polly/standard
+# Provider source: https://aws.amazon.com/polly/pricing/
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14845473714464126371'
+  name: standard
+  namespace: aws-polly
+  revision: '1'
+use: base-models/aws-polly-standard@1
+set:
+  provider: aws-polly/aws-polly@1
+  model: standard
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/aws-polly-standard@1
+    fields:
+    - input_characters
+    estimate: true

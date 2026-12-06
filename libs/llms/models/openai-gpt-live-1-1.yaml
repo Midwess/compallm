@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2000062746864307350'
+  name: openai-gpt-live-1-1
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openai/openai@1
+  model: openai/gpt-live-1.1
+  price:
+    input_duration_ms:
+      amount: '0.000833333333333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://developers.openai.com/api/docs/pricing
+      note: Reference tariff from openai/gpt-live-1-1@1.
+      estimate: true

@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15047877425182681417'
+  name: nvidia-nemotron-nano-3-30b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-nano-3-30b-a3b
+  price:
+    cache_read_tokens:
+      amount: '0.012'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models/nvidia/nemotron-3-nano-30b-a3b/endpoints
+      note: Reference estimate using Nebius offer listed by OpenRouter for nvidia/nemotron-3-nano-30b-a3b.
+    output_tokens:
+      amount: '0.24'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models/nvidia/nemotron-3-nano-30b-a3b/endpoints
+      note: Reference estimate using Nebius offer listed by OpenRouter for nvidia/nemotron-3-nano-30b-a3b.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models/nvidia/nemotron-3-nano-30b-a3b/endpoints
+      note: Reference estimate using Nebius offer listed by OpenRouter for nvidia/nemotron-3-nano-30b-a3b.

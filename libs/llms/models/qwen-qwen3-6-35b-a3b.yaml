@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9137151447191556305'
+  name: qwen-qwen3-6-35b-a3b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: qwen/qwen3.6-35b-a3b
+  price:
+    cache_read_tokens:
+      amount: '0.035000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-6-35b-a3b
+      note: Reference tariff from empiriolabs/qwen3-6-35b-a3b@1.
+      estimate: true
+    output_tokens:
+      amount: '0.42000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-6-35b-a3b
+      note: Reference tariff from empiriolabs/qwen3-6-35b-a3b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.07000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://empiriolabs.ai/models/qwen3-6-35b-a3b
+      note: Reference tariff from empiriolabs/qwen3-6-35b-a3b@1.
+      estimate: true

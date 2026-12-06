@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9689770087301529524'
+  name: lambda-ai-hermes3-405b
+  namespace: base-models
+  revision: '1'
+set:
+  provider: lambda-ai/lambda-ai@1
+  model: hermes3-405b
+  price:
+    output_tokens:
+      amount: '0.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lambda-ai/hermes3-405b@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.8000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from lambda-ai/hermes3-405b@1.
+      estimate: true

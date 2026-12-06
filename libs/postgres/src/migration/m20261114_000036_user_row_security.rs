@@ -10,10 +10,22 @@ impl MigrationTrait for Migration {
             .get_connection()
             .execute_unprepared(include_str!("m20261114_000036_user_row_security/up.sql"))
             .await?;
+        manager
+            .get_connection()
+            .execute_unprepared(include_str!(
+                "m20261114_000036_user_row_security/catalog.sql"
+            ))
+            .await?;
         Ok(())
     }
 
     async fn down(&self, manager: &SchemaManager) -> Result<(), DbErr> {
+        manager
+            .get_connection()
+            .execute_unprepared(include_str!(
+                "m20261114_000036_user_row_security/catalog_down.sql"
+            ))
+            .await?;
         manager
             .get_connection()
             .execute_unprepared(include_str!("m20261114_000036_user_row_security/down.sql"))

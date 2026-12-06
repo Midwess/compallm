@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2792434921523291813'
+  name: qwen-qwen-image-edit-2511
+  namespace: base-models
+  revision: '1'
+set:
+  provider: replicate/replicate@1
+  model: qwen/qwen-image-edit-2511
+  price:
+    output_images:
+      amount: '0.03'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://replicate.com/qwen/qwen-image-edit-2511
+      note: Reference tariff from replicate/qwen-qwen-image-edit-2511@1.
+      estimate: true

@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12024394891965662084'
+  name: snowflake-llama4-maverick
+  namespace: base-models
+  revision: '1'
+set:
+  provider: snowflake/snowflake@1
+  model: llama4-maverick
+  price:
+    output_tokens:
+      amount: '0.97000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/llama4-maverick@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.24000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from snowflake/llama4-maverick@1.
+      estimate: true

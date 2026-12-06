@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15792324488460380915'
+  name: cohere-parse-v5-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: cohere/cohere@1
+  model: cohere/parse-v5.0
+  price:
+    ocr_pages:
+      amount: '0.0015'
+      per:
+        quantity: '1'
+        unit: page
+      currency: USD
+      source: https://cohere.com/blog/parse
+      note: Reference tariff from cohere/parse-v5-0@1.
+      estimate: true

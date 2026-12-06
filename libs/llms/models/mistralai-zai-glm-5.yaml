@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11966177386362139652'
+  name: mistralai-zai-glm-5
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/zai-glm-5
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/zai-glm-5-3
+      note: Reference tariff from mistral/zai-glm-5@1.
+      estimate: true
+    output_tokens:
+      amount: '4.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/zai-glm-5-3
+      note: Reference tariff from mistral/zai-glm-5@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '1.4000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.mistral.ai/models/zai-glm-5-3
+      note: Reference tariff from mistral/zai-glm-5@1.
+      estimate: true

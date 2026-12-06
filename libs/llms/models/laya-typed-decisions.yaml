@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9549942901367047825'
+  name: laya-typed-decisions
+  namespace: base-models
+  revision: '1'
+set:
+  provider: laya/laya@1
+  model: typed-decisions
+  price:
+    input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://github.com/NandhaKishorM/laya
+      note: Reference tariff from laya/typed-decisions@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://github.com/NandhaKishorM/laya
+      note: Reference tariff from laya/typed-decisions@1.
+      estimate: true

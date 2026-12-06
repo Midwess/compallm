@@ -1,0 +1,2323 @@
+# Inference APIs (`inferenceapis`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: inferenceapis
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16643847527923520863'
+  name: inferenceapis
+  namespace: inferenceapis
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.inferenceapis.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    deepseek-ai-deepseek-v3: inferenceapis/deepseek-ai-deepseek-v3@1
+    deepseek-ai-deepseek-v4-1-flash: inferenceapis/deepseek-ai-deepseek-v4-1-flash@1
+    deepseek-ai-deepseek-v4-flash: inferenceapis/deepseek-ai-deepseek-v4-flash@1
+    deepseek-ai-deepseek-v4-flash-0731: inferenceapis/deepseek-ai-deepseek-v4-flash-0731@1
+    deepseek-ai-deepseek-v4-pro: inferenceapis/deepseek-ai-deepseek-v4-pro@1
+    deepseek-ai-deepseek-v4-pro-0813: inferenceapis/deepseek-ai-deepseek-v4-pro-0813@1
+    deepseek-chat: inferenceapis/deepseek-chat@1
+    deepseek-flash: inferenceapis/deepseek-flash@1
+    deepseek-reasoner: inferenceapis/deepseek-reasoner@1
+    deepseek-v3: inferenceapis/deepseek-v3@1
+    deepseek-v4-1-flash: inferenceapis/deepseek-v4-1-flash@1
+    deepseek-v4-flash: inferenceapis/deepseek-v4-flash@1
+    deepseek-v4-pro: inferenceapis/deepseek-v4-pro@1
+    glm-5-3: inferenceapis/glm-5-3@1
+    glm-5-3-flash: inferenceapis/glm-5-3-flash@1
+    gpt-oss-120b: inferenceapis/gpt-oss-120b@1
+    gpt-oss-20b: inferenceapis/gpt-oss-20b@1
+    kimi-k2-7-code: inferenceapis/kimi-k2-7-code@1
+    llama-3-1-8b-instant: inferenceapis/llama-3-1-8b-instant@1
+    llama-3-3-70b: inferenceapis/llama-3-3-70b@1
+    llama-3-3-70b-instruct: inferenceapis/llama-3-3-70b-instruct@1
+    llama-3-3-70b-versatile: inferenceapis/llama-3-3-70b-versatile@1
+    meta-llama-llama-3-3-70b-instruct: inferenceapis/meta-llama-llama-3-3-70b-instruct@1
+    meta-llama-llama-3-3-70b-instruct-turbo: inferenceapis/meta-llama-llama-3-3-70b-instruct-turbo@1
+    minimax-m3: inferenceapis/minimax-m3@1
+    minimaxai-minimax-m3: inferenceapis/minimaxai-minimax-m3@1
+    minimaxai-minimax-m3-1-flash: inferenceapis/minimaxai-minimax-m3-1-flash@1
+    moonshotai-kimi-k2-6: inferenceapis/moonshotai-kimi-k2-6@1
+    moonshotai-kimi-k2-7-code: inferenceapis/moonshotai-kimi-k2-7-code@1
+    moonshotai-kimi-k3-1-pro: inferenceapis/moonshotai-kimi-k3-1-pro@1
+    nvidia-nvidia-nemotron-3-5-super-vl: inferenceapis/nvidia-nvidia-nemotron-3-5-super-vl@1
+    openai-gpt-oss-120b: inferenceapis/openai-gpt-oss-120b@1
+    openai-gpt-oss-20b: inferenceapis/openai-gpt-oss-20b@1
+    qwen-qwen3-8-flash: inferenceapis/qwen-qwen3-8-flash@1
+    qwen-qwen3-vl-235b-a22b-instruct: inferenceapis/qwen-qwen3-vl-235b-a22b-instruct@1
+    qwen3-8-flash: inferenceapis/qwen3-8-flash@1
+    qwen3-vl: inferenceapis/qwen3-vl@1
+    qwen3-vl-235b: inferenceapis/qwen3-vl-235b@1
+    zai-org-glm-5-3: inferenceapis/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: inferenceapis/zai-org-glm-5-3-flash@1
+---
+# Registry: inferenceapis/deepseek-ai/DeepSeek-V3
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17986582182008461981'
+  name: deepseek-ai-deepseek-v3
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-ai/DeepSeek-V3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-ai/DeepSeek-V4.1-Flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10157501121839960266'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-ai/DeepSeek-V4-Flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '151617162399118496'
+  name: deepseek-ai-deepseek-v4-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-ai/DeepSeek-V4-Flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-ai/DeepSeek-V4-Flash-0731
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11554354308124306027'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-ai/DeepSeek-V4-Flash-0731
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-ai/DeepSeek-V4-Pro
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '954915679340543284'
+  name: deepseek-ai-deepseek-v4-pro
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-ai/DeepSeek-V4-Pro
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-ai/DeepSeek-V4-Pro-0813
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2924718374391610131'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-chat
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15226632266324564646'
+  name: deepseek-chat
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-chat@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-chat
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-chat@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13494418660349364996'
+  name: deepseek-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-reasoner
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3678650811850478941'
+  name: deepseek-reasoner
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-reasoner@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-reasoner
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-reasoner@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-v3
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1108421513925034708'
+  name: deepseek-v3
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-v3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-v4.1-flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16660795831306945371'
+  name: deepseek-v4-1-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-deepseek-v4-1-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-v4-flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10950803508475916388'
+  name: deepseek-v4-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-deepseek-v4-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/deepseek-v4-pro
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7213988553966401082'
+  name: deepseek-v4-pro
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-deepseek-v4-pro@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: deepseek-v4-pro
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/glm-5.3
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9104602154896978763'
+  name: glm-5-3
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: glm-5.3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.34000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.82000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/glm-5.3-flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5329963530529929410'
+  name: glm-5-3-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.66000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/gpt-oss-120b
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15345779520318922191'
+  name: gpt-oss-120b
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-gpt-oss-120b@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: gpt-oss-120b
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-gpt-oss-120b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/gpt-oss-20b
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '56353681071920885'
+  name: gpt-oss-20b
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-gpt-oss-20b@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: gpt-oss-20b
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-gpt-oss-20b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/kimi-k2.7-code
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5172657220121181628'
+  name: kimi-k2-7-code
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-kimi-k2-7-code@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: kimi-k2.7-code
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.89000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.42000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/llama-3.1-8b-instant
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18172563627584781508'
+  name: llama-3-1-8b-instant
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-llama-3-1-8b-instant@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: llama-3.1-8b-instant
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-llama-3-1-8b-instant@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/llama-3.3-70b
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5634138991416529536'
+  name: llama-3-3-70b
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-llama-3-3-70b@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: llama-3.3-70b
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-llama-3-3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/llama-3.3-70b-instruct
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9326136757514664041'
+  name: llama-3-3-70b-instruct
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-llama-3-3-70b-instruct@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: llama-3.3-70b-instruct
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-llama-3-3-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/llama-3.3-70b-versatile
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9573533476063266982'
+  name: llama-3-3-70b-versatile
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-llama-3-3-70b-versatile@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: llama-3.3-70b-versatile
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-llama-3-3-70b-versatile@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/meta-llama/Llama-3.3-70B-Instruct
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14067180761645570318'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: meta-llama/Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/meta-llama/Llama-3.3-70B-Instruct-Turbo
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14783884473775272915'
+  name: meta-llama-llama-3-3-70b-instruct-turbo
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct-turbo@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: meta-llama/Llama-3.3-70B-Instruct-Turbo
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct-turbo@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/minimax-m3
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11332770177730798400'
+  name: minimax-m3
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: minimax-m3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 524288
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.39000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/MiniMaxAI/MiniMax-M3
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2995770637179044729'
+  name: minimaxai-minimax-m3
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: MiniMaxAI/MiniMax-M3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 524288
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.08000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.39000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.56000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/MiniMaxAI/MiniMax-M3.1-Flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2108310746867067302'
+  name: minimaxai-minimax-m3-1-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: MiniMaxAI/MiniMax-M3.1-Flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.78000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/moonshotai/Kimi-K2.6
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5935443352383590105'
+  name: moonshotai-kimi-k2-6
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: moonshotai/Kimi-K2.6
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.98000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.55000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/moonshotai/Kimi-K2.7-Code
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4460244019834249791'
+  name: moonshotai-kimi-k2-7-code
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: moonshotai/Kimi-K2.7-Code
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.18000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.89000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.42000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/moonshotai/Kimi-K3.1-Pro
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5813141101623898616'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: moonshotai/Kimi-K3.1-Pro
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '13.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/nvidia/NVIDIA-Nemotron-3.5-Super-VL
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3452617756878684604'
+  name: nvidia-nvidia-nemotron-3-5-super-vl
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-super-vl@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Super-VL
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-super-vl@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/openai/gpt-oss-120b
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '445479363096809500'
+  name: openai-gpt-oss-120b
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/openai/gpt-oss-20b
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11657944755668134255'
+  name: openai-gpt-oss-20b
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/Qwen/Qwen3.8-Flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7932974678395941792'
+  name: qwen-qwen3-8-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: Qwen/Qwen3.8-Flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/Qwen/Qwen3-VL-235B-A22B-Instruct
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18439025934735348303'
+  name: qwen-qwen3-vl-235b-a22b-instruct
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/qwen-qwen3-vl-235b-a22b-instruct@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: Qwen/Qwen3-VL-235B-A22B-Instruct
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-vl-235b-a22b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/qwen3.8-flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2918719970749669469'
+  name: qwen3-8-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: qwen3.8-flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1000000
+    output: 1000000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/qwen3-vl
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9338630926038765686'
+  name: qwen3-vl
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-qwen3-vl@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: qwen3-vl
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-qwen3-vl@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/qwen3-vl-235b
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13972226971281509207'
+  name: qwen3-vl-235b
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/inferenceapis-qwen3-vl-235b@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: qwen3-vl-235b
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.26000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/inferenceapis-qwen3-vl-235b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/zai-org/GLM-5.3
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13408162762383931177'
+  name: zai-org-glm-5-3
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.34000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.82000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.72000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: inferenceapis/zai-org/GLM-5.3-Flash
+# Provider source: https://inferenceapis.com/pricing
+# Upstream operation paths in registry: /v1/chat/completions, /v1/responses, /v1/messages
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '609081143232530176'
+  name: zai-org-glm-5-3-flash
+  namespace: inferenceapis
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: inferenceapis/inferenceapis@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  - responses
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsNativeStreaming: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048575
+    output: 1048575
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.66000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

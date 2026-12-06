@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2108369448241257800'
+  name: fal-ai-fal-ai-ltx-2-3-retake-video
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/ltx-2.3/retake-video
+  price:
+    output_duration_ms:
+      amount: '0.1'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://fal.ai/models/fal-ai/ltx-2.3/retake-video
+      note: Reference tariff from fal-ai/fal-ai-ltx-2-3-retake-video@1.
+      estimate: true

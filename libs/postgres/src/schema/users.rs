@@ -25,8 +25,8 @@ pub struct Model {
 pub enum Relation {
     #[sea_orm(has_many = "super::analytic_users_profile::Entity")]
     AnalyticUsersProfile,
-    #[sea_orm(has_many = "super::model_usage::Entity")]
-    ModelUsage,
+    #[sea_orm(has_many = "super::facing_model_usage::Entity")]
+    FacingModelUsage,
     #[sea_orm(has_many = "super::organization_members::Entity")]
     OrganizationMembers,
     #[sea_orm(has_one = "super::user_preferences::Entity")]
@@ -41,9 +41,9 @@ impl Related<super::analytic_users_profile::Entity> for Entity {
     }
 }
 
-impl Related<super::model_usage::Entity> for Entity {
+impl Related<super::facing_model_usage::Entity> for Entity {
     fn to() -> RelationDef {
-        Relation::ModelUsage.def()
+        Relation::FacingModelUsage.def()
     }
 }
 

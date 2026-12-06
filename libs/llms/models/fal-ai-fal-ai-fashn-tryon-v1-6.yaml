@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2540697040547260315'
+  name: fal-ai-fal-ai-fashn-tryon-v1-6
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fal-ai/fal-ai@1
+  model: fal-ai/fashn/tryon/v1.6
+  price:
+    output_images:
+      amount: '0.075'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://fal.ai/models/fal-ai/fashn/tryon/v1.6
+      note: Reference tariff from fal-ai/fal-ai-fashn-tryon-v1-6@1.
+      estimate: true

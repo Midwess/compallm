@@ -1,0 +1,18 @@
+# LM Studio (`lm_studio`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: lm_studio
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '14452797482849153111'
+  name: lm-studio
+  namespace: lm-studio
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+  models: {}

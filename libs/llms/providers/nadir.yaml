@@ -1,0 +1,17 @@
+# Nadir (`nadir`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nadir
+# Provider setup fields: api_key
+# Endpoint: Supply a provider account URL or configure the native adapter.
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '14976380274947281328'
+  name: nadir
+  namespace: nadir
+  revision: '1'
+set:
+  config_url: unknown
+  models: {}

@@ -1,0 +1,758 @@
+# Stability AI (`stability`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: stability
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '6658789106067877288'
+  name: stability-ai
+  namespace: stability-ai
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    baseUrl: https://api.stability.ai
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    conservative: stability-ai/conservative@1
+    creative: stability-ai/creative@1
+    erase: stability-ai/erase@1
+    fast: stability-ai/fast@1
+    inpaint: stability-ai/inpaint@1
+    outpaint: stability-ai/outpaint@1
+    remove-background: stability-ai/remove-background@1
+    replace-background-and-relight: stability-ai/replace-background-and-relight@1
+    sd3: stability-ai/sd3@1
+    sd3-5-large: stability-ai/sd3-5-large@1
+    sd3-5-large-turbo: stability-ai/sd3-5-large-turbo@1
+    sd3-5-medium: stability-ai/sd3-5-medium@1
+    sd3-large: stability-ai/sd3-large@1
+    sd3-large-turbo: stability-ai/sd3-large-turbo@1
+    sd3-medium: stability-ai/sd3-medium@1
+    search-and-recolor: stability-ai/search-and-recolor@1
+    search-and-replace: stability-ai/search-and-replace@1
+    sketch: stability-ai/sketch@1
+    stable-image-core: stability-ai/stable-image-core@1
+    stable-image-ultra: stability-ai/stable-image-ultra@1
+    structure: stability-ai/structure@1
+    style: stability-ai/style@1
+    style-transfer: stability-ai/style-transfer@1
+---
+# Registry: stability/conservative
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11969186836496425876'
+  name: conservative
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-conservative@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: conservative
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-conservative@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/creative
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7882650303598164734'
+  name: creative
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-creative@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: creative
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-creative@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/erase
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8301912681598464461'
+  name: erase
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-erase@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: erase
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-erase@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/fast
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7137523246667822179'
+  name: fast
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-fast@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: fast
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-fast@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/inpaint
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16015470971268224140'
+  name: inpaint
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-inpaint@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: inpaint
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-inpaint@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/outpaint
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9945748054609597976'
+  name: outpaint
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-outpaint@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: outpaint
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-outpaint@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/remove-background
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12890017573683603809'
+  name: remove-background
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-remove-background@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: remove-background
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-remove-background@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/replace-background-and-relight
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17338023674994948841'
+  name: replace-background-and-relight
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-replace-background-and-relight@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: replace-background-and-relight
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.008'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-replace-background-and-relight@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/sd3
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2567369284409734836'
+  name: sd3
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.065'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/sd3.5-large
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7922886891808332900'
+  name: sd3-5-large
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3-5-large@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3.5-large
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.065'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3-5-large@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/sd3.5-large-turbo
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16635280340343824486'
+  name: sd3-5-large-turbo
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3-5-large-turbo@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3.5-large-turbo
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3-5-large-turbo@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/sd3.5-medium
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15597653824660927351'
+  name: sd3-5-medium
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3-5-medium@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3.5-medium
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3-5-medium@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/sd3-large
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15892367251483059444'
+  name: sd3-large
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3-large@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3-large
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.065'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3-large@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/sd3-large-turbo
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9142129054859906736'
+  name: sd3-large-turbo
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3-large-turbo@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3-large-turbo
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3-large-turbo@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/sd3-medium
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11379186235912944972'
+  name: sd3-medium
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sd3-medium@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sd3-medium
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.035'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sd3-medium@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/search-and-recolor
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12554556090816096117'
+  name: search-and-recolor
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-search-and-recolor@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: search-and-recolor
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-search-and-recolor@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/search-and-replace
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10804827794707133693'
+  name: search-and-replace
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-search-and-replace@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: search-and-replace
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-search-and-replace@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/sketch
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1374023336648449473'
+  name: sketch
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-sketch@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: sketch
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-sketch@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/stable-image-core
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11163785957003180745'
+  name: stable-image-core
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-stable-image-core@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: stable-image-core
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-stable-image-core@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/stable-image-ultra
+# Upstream operation paths in registry: /v1/images/generations
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14554438053296731930'
+  name: stable-image-ultra
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-stable-image-ultra@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: stable-image-ultra
+  operations:
+  - image_generation
+  capabilities:
+    image_generation: {}
+  price:
+    output_images:
+      amount: '0.08'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-stable-image-ultra@1
+    fields:
+    - output_images
+    estimate: true
+---
+# Registry: stability/structure
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2981257927720137696'
+  name: structure
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-structure@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: structure
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-structure@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/style
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13753844326817846312'
+  name: style
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-style@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: style
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-style@1
+    fields:
+    - edited_images
+    estimate: true
+---
+# Registry: stability/style-transfer
+# Upstream operation paths in registry: /v1/images/edits
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3693214949460759571'
+  name: style-transfer
+  namespace: stability-ai
+  revision: '1'
+use: base-models/stabilityai-style-transfer@1
+set:
+  provider: stability-ai/stability-ai@1
+  model: style-transfer
+  operations:
+  - image_edit
+  capabilities:
+    image_generation: {}
+  price:
+    edited_images:
+      amount: '0.008'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: image
+fallback:
+  price:
+  - use: base-models/stabilityai-style-transfer@1
+    fields:
+    - edited_images
+    estimate: true

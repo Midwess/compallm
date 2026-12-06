@@ -1,0 +1,789 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14393902226845959668'
+  name: bedrock-mantle-qwen-qwen3-vl-235b-a22b-instruct
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock-mantle/bedrock-mantle@1
+  model: qwen.qwen3-vl-235b-a22b-instruct
+  price:
+    output_tokens:
+      amount: '2.66000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.53000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+      estimate: true
+rules:
+  bedrock-mantle-ap-northeast-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "ap-northeast-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.22000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.64000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-northeast-1-qwen-qwen3-vl-235b-a22b-instruct-0493af5ae2:
+    when: response.region == "ap-northeast-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.61000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-northeast-1-qwen-qwen3-vl-235b-a22b-instruct-69332c55ba:
+    when: response.region == "ap-northeast-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.64000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-northeast-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-south-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "ap-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.13000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.62000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-south-1-qwen-qwen3-vl-235b-a22b-instruct-3382ff0bc5:
+    when: response.region == "ap-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.48000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-south-1-qwen-qwen3-vl-235b-a22b-instruct-83f81fe35c:
+    when: response.region == "ap-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.56000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.31000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-southeast-2-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "ap-southeast-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '2.7398000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.5459000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-southeast-2-qwen-qwen3-vl-235b-a22b-instruct-91b0036a95:
+    when: response.region == "ap-southeast-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.3699000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.27295000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-southeast-2-qwen-qwen3-vl-235b-a22b-instruct-bcbd72d43b:
+    when: response.region == "ap-southeast-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '4.79465000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.955325000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-southeast-3-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "ap-southeast-3"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.192000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.636000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-southeast-3-qwen-qwen3-vl-235b-a22b-instruct-5d9501c227:
+    when: response.region == "ap-southeast-3" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.596000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.318000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-ap-southeast-3-qwen-qwen3-vl-235b-a22b-instruct-7f6fa1b936:
+    when: response.region == "ap-southeast-3" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.586000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.113000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/ap-southeast-3/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-central-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "eu-central-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.192000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.636000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-central-1-qwen-qwen3-vl-235b-a22b-instruct-62ddc57854:
+    when: response.region == "eu-central-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.586000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.113000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-central-1-qwen-qwen3-vl-235b-a22b-instruct-f3ffb0d402:
+    when: response.region == "eu-central-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.596000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.318000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-central-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-north-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "eu-north-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.192000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.636000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-north-1-qwen-qwen3-vl-235b-a22b-instruct-2b49481a5f:
+    when: response.region == "eu-north-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.586000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.113000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-north-1-qwen-qwen3-vl-235b-a22b-instruct-d85ac60ac1:
+    when: response.region == "eu-north-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.596000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.318000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-north-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-south-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "eu-south-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.62000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-south-1-qwen-qwen3-vl-235b-a22b-instruct-15e7e7f1b8:
+    when: response.region == "eu-south-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.56000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.31000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-south-1-qwen-qwen3-vl-235b-a22b-instruct-b12c0b9815:
+    when: response.region == "eu-south-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.46000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-south-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-west-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "eu-west-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.62000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-west-1-qwen-qwen3-vl-235b-a22b-instruct-0b22c707fe:
+    when: response.region == "eu-west-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.46000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.09000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-west-1-qwen-qwen3-vl-235b-a22b-instruct-768e48af8e:
+    when: response.region == "eu-west-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.56000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.31000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-west-2-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "eu-west-2"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '4.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.82000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-west-2-qwen-qwen3-vl-235b-a22b-instruct-505c96c395:
+    when: response.region == "eu-west-2" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '2.06000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.41000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-eu-west-2-qwen-qwen3-vl-235b-a22b-instruct-ecaf84dc53:
+    when: response.region == "eu-west-2" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '7.21000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.44000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/eu-west-2/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-sa-east-1-qwen-qwen3-vl-235b-a22b-instruct:
+    when: response.region == "sa-east-1"
+    priority: 40000
+    set:
+      price:
+        output_tokens:
+          amount: '3.22000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.64000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-sa-east-1-qwen-qwen3-vl-235b-a22b-instruct-03e3abef2a:
+    when: response.region == "sa-east-1" && response.service_tier == "flex"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '1.61000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.32000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  bedrock-mantle-sa-east-1-qwen-qwen3-vl-235b-a22b-instruct-3f2cc48f64:
+    when: response.region == "sa-east-1" && response.service_tier == "priority"
+    priority: 48000
+    set:
+      price:
+        output_tokens:
+          amount: '5.64000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+        uncached_input_tokens:
+          amount: '1.12000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock_mantle/sa-east-1/qwen.qwen3-vl-235b-a22b-instruct
+          estimate: true
+  input-cost-per-token-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        output_tokens:
+          amount: '1.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.26000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+          estimate: true
+  input-cost-per-token-flex:
+    when: response.service_tier == "flex"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '1.33000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.26000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+          estimate: true
+  input-cost-per-token-priority:
+    when: response.service_tier == "priority"
+    priority: 8000
+    set:
+      price:
+        output_tokens:
+          amount: '4.66000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+          estimate: true
+        uncached_input_tokens:
+          amount: '0.93000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+          note: Reference tariff from bedrock-mantle/qwen-qwen3-vl-235b-a22b-instruct@1.
+          estimate: true

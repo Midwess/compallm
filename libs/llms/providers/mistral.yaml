@@ -1,0 +1,4541 @@
+# Mistral AI API (`mistral`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: mistral
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '15867022656580617186'
+  name: mistral
+  namespace: mistral
+  revision: '1'
+set:
+  config_url: https://api.mistral.ai/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://api.mistral.ai/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    codestral-2508: mistral/codestral-2508@1
+    codestral-embed: mistral/codestral-embed@1
+    codestral-embed-2505: mistral/codestral-embed-2505@1
+    codestral-latest: mistral/codestral-latest@1
+    codestral-mamba-latest: mistral/codestral-mamba-latest@1
+    deepseek-v4-1-flash-1017: mistral/deepseek-v4-1-flash-1017@1
+    glm-5-latest: mistral/glm-5-latest@1
+    labs-leanstral-1-5-1: mistral/labs-leanstral-1-5-1@1
+    ministral-14b-2512: mistral/ministral-14b-2512@1
+    ministral-14b-latest: mistral/ministral-14b-latest@1
+    ministral-3-14b-2512: mistral/ministral-3-14b-2512@1
+    ministral-3-3b-2512: mistral/ministral-3-3b-2512@1
+    ministral-3-8b-2512: mistral/ministral-3-8b-2512@1
+    ministral-3b-2512: mistral/ministral-3b-2512@1
+    ministral-3b-latest: mistral/ministral-3b-latest@1
+    ministral-8b-2512: mistral/ministral-8b-2512@1
+    ministral-8b-latest: mistral/ministral-8b-latest@1
+    mistral-code-agent-latest: mistral/mistral-code-agent-latest@1
+    mistral-code-fim-latest: mistral/mistral-code-fim-latest@1
+    mistral-code-latest: mistral/mistral-code-latest@1
+    mistral-embed: mistral/mistral-embed@1
+    mistral-embed-2312: mistral/mistral-embed-2312@1
+    mistral-large-2512: mistral/mistral-large-2512@1
+    mistral-large-3: mistral/mistral-large-3@1
+    mistral-large-4: mistral/mistral-large-4@1
+    mistral-large-4-0: mistral/mistral-large-4-0@1
+    mistral-large-latest: mistral/mistral-large-latest@1
+    mistral-medium: mistral/mistral-medium@1
+    mistral-medium-2604: mistral/mistral-medium-2604@1
+    mistral-medium-3: mistral/mistral-medium-3@1
+    mistral-medium-3-5: mistral/mistral-medium-3-5@1
+    mistral-medium-3-5-4429689797: mistral/mistral-medium-3-5-4429689797@1
+    mistral-medium-latest: mistral/mistral-medium-latest@1
+    mistral-moderation-2603: mistral/mistral-moderation-2603@1
+    mistral-ocr-2512: mistral/mistral-ocr-2512@1
+    mistral-ocr-3: mistral/mistral-ocr-3@1
+    mistral-ocr-3-0: mistral/mistral-ocr-3-0@1
+    mistral-ocr-4: mistral/mistral-ocr-4@1
+    mistral-ocr-4-1: mistral/mistral-ocr-4-1@1
+    mistral-ocr-latest: mistral/mistral-ocr-latest@1
+    mistral-small: mistral/mistral-small@1
+    mistral-small-2603: mistral/mistral-small-2603@1
+    mistral-small-latest: mistral/mistral-small-latest@1
+    mistral-tiny: mistral/mistral-tiny@1
+    mistral-vibe-cli-fast: mistral/mistral-vibe-cli-fast@1
+    mistral-vibe-cli-latest: mistral/mistral-vibe-cli-latest@1
+    mistral-vibe-cli-with-tools: mistral/mistral-vibe-cli-with-tools@1
+    voxtral-mini-2602: mistral/voxtral-mini-2602@1
+    voxtral-mini-latest: mistral/voxtral-mini-latest@1
+    voxtral-mini-realtime-2602: mistral/voxtral-mini-realtime-2602@1
+    voxtral-mini-realtime-latest: mistral/voxtral-mini-realtime-latest@1
+    voxtral-mini-transcribe-3: mistral/voxtral-mini-transcribe-3@1
+    voxtral-mini-transcribe-3-0: mistral/voxtral-mini-transcribe-3-0@1
+    voxtral-mini-transcribe-latest: mistral/voxtral-mini-transcribe-latest@1
+    voxtral-mini-transcribe-realtime-2602: mistral/voxtral-mini-transcribe-realtime-2602@1
+    voxtral-mini-transcribe-realtime-3: mistral/voxtral-mini-transcribe-realtime-3@1
+    voxtral-mini-transcribe-realtime-3-0: mistral/voxtral-mini-transcribe-realtime-3-0@1
+    voxtral-mini-transcribe-realtime-latest: mistral/voxtral-mini-transcribe-realtime-latest@1
+    voxtral-mini-tts-2603: mistral/voxtral-mini-tts-2603@1
+    voxtral-mini-tts-3: mistral/voxtral-mini-tts-3@1
+    voxtral-mini-tts-3-0: mistral/voxtral-mini-tts-3-0@1
+    voxtral-mini-tts-latest: mistral/voxtral-mini-tts-latest@1
+    voxtral-small-2507: mistral/voxtral-small-2507@1
+    voxtral-small-latest: mistral/voxtral-small-latest@1
+    voxtral-small-transcribe-3: mistral/voxtral-small-transcribe-3@1
+    voxtral-small-transcribe-3-0: mistral/voxtral-small-transcribe-3-0@1
+    voxtral-small-transcribe-latest: mistral/voxtral-small-transcribe-latest@1
+    zai-glm-5: mistral/zai-glm-5@1
+    zai-glm-5-3: mistral/zai-glm-5-3@1
+    zai-glm-5-3-flash: mistral/zai-glm-5-3-flash@1
+    zai-glm-latest: mistral/zai-glm-latest@1
+---
+# Registry: mistral/codestral-2508
+# Provider source: https://docs.mistral.ai/models/model-cards/codestral-25-08
+# Upstream deprecation: 2026-12-31
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7483511224361212'
+  name: codestral-2508
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-codestral-2508@1
+set:
+  provider: mistral/mistral@1
+  model: codestral-2508
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 256000
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-codestral-2508@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/codestral-embed
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9188973237567615144'
+  name: codestral-embed
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-codestral-embed@1
+set:
+  provider: mistral/mistral@1
+  model: codestral-embed
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-codestral-embed@1
+    fields:
+    - cache_read_tokens
+    - input_tokens
+    estimate: true
+---
+# Registry: mistral/codestral-embed-2505
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3852257591704886046'
+  name: codestral-embed-2505
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-codestral-embed-2505@1
+set:
+  provider: mistral/mistral@1
+  model: codestral-embed-2505
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-codestral-embed-2505@1
+    fields:
+    - cache_read_tokens
+    - input_tokens
+    estimate: true
+---
+# Registry: mistral/codestral-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/codestral-25-08
+# Upstream deprecation: 2026-12-31
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7924762462903984851'
+  name: codestral-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: codestral-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 256000
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        maxTokens: {type: number}
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1}
+        topP: {type: number, min: 0}
+---
+# Registry: mistral/codestral-mamba-latest
+# Provider source: https://mistral.ai/technology/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16897041996068529193'
+  name: codestral-mamba-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: codestral-mamba-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 256000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: mistral/deepseek-v4-1-flash-1017
+# Provider source: https://docs.mistral.ai/models/deepseek-v4-flash-1017
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11287181799350552512'
+  name: deepseek-v4-1-flash-1017
+  namespace: mistral
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: mistral/mistral@1
+  model: deepseek-v4-1-flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - low
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.007000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/devstral-latest
+# Provider source: https://mistral.ai/news/devstral-2-vibe-cli
+# Upstream deprecation: 2026-07-31
+# Upstream successor: mistral/mistral-medium-3-5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1883201447681724053'
+  name: devstral-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: devstral-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 262144
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+---
+# Registry: mistral/devstral-medium-latest
+# Provider source: https://mistral.ai/news/devstral-2-vibe-cli
+# Upstream deprecation: 2026-07-31
+# Upstream successor: mistral/mistral-medium-3-5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '467328955645196533'
+  name: devstral-medium-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: devstral-medium-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 262144
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+---
+# Registry: mistral/devstral-small-latest
+# Provider source: https://docs.mistral.ai/models/devstral-small-2-25-12
+# Upstream deprecation: 2026-03-31
+# Upstream successor: mistral/mistral-medium-3-5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6995329063111316084'
+  name: devstral-small-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: devstral-small-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+---
+# Registry: mistral/glm-5-2
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-2
+# Upstream deprecation: 2026-10-31
+# Upstream successor: mistral/zai-glm-5-3
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4596802490140174958'
+  name: glm-5-2
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-glm-5-2@1
+set:
+  provider: mistral/mistral@1
+  model: glm-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - minimal
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/glm-5-latest
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16974659516258240292'
+  name: glm-5-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: glm-5-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: mistral/labs-leanstral-1-5
+# Provider source: https://docs.mistral.ai/models/model-cards/leanstral-1-5
+# Upstream deprecation: 2026-09-30
+# Upstream successor: mistral/labs-leanstral-1-5-1
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2037528392866559310'
+  name: labs-leanstral-1-5
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-labs-leanstral-1-5@1
+set:
+  provider: mistral/mistral@1
+  model: labs-leanstral-1-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-labs-leanstral-1-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/labs-leanstral-1-5-1
+# Provider source: https://docs.mistral.ai/models/model-cards/leanstral-1-5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15808720787591130485'
+  name: labs-leanstral-1-5-1
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-labs-leanstral-1-5-1@1
+set:
+  provider: mistral/mistral@1
+  model: labs-leanstral-1-5-1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-labs-leanstral-1-5-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/magistral-medium-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Upstream deprecation: 2026-07-31
+# Upstream successor: mistral/mistral-medium-3-5
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8016114919675673187'
+  name: magistral-medium-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: magistral-medium-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: mistral/magistral-small-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+# Upstream deprecation: 2026-07-31
+# Upstream successor: mistral/mistral-small-2603
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13911290642759514545'
+  name: magistral-small-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: magistral-small-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: mistral/ministral-14b-2512
+# Provider source: https://docs.mistral.ai/models/ministral-3-14b-25-12
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13158912499278203204'
+  name: ministral-14b-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-ministral-3-14b-instruct-2512@1
+set:
+  provider: mistral/mistral@1
+  model: ministral-14b-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-14b-instruct-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/ministral-14b-latest
+# Provider source: https://docs.mistral.ai/models/ministral-3-14b-25-12
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13727512273046584609'
+  name: ministral-14b-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: ministral-14b-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+---
+# Registry: mistral/ministral-3-14b-2512
+# Provider source: https://mistral.ai/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5955724351635372652'
+  name: ministral-3-14b-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-ministral-3-14b-2512@1
+set:
+  provider: mistral/mistral@1
+  model: ministral-3-14b-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-14b-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/ministral-3-3b-2512
+# Provider source: https://mistral.ai/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18176253455267711979'
+  name: ministral-3-3b-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-ministral-3-3b-2512@1
+set:
+  provider: mistral/mistral@1
+  model: ministral-3-3b-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 131072
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-3b-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/ministral-3-8b-2512
+# Provider source: https://mistral.ai/pricing
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6523725087908352681'
+  name: ministral-3-8b-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-ministral-3-8b-2512@1
+set:
+  provider: mistral/mistral@1
+  model: ministral-3-8b-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-8b-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/ministral-3b-2512
+# Provider source: https://docs.mistral.ai/models/ministral-3-3b-25-12
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4305833819747053250'
+  name: ministral-3b-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-ministral-3-3b-instruct-2512@1
+set:
+  provider: mistral/mistral@1
+  model: ministral-3b-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-3b-instruct-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/ministral-3b-latest
+# Provider source: https://docs.mistral.ai/models/ministral-3-3b-25-12
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16262068586053476516'
+  name: ministral-3b-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: ministral-3b-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    input: 262144
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: mistral/ministral-8b-2512
+# Provider source: https://mistral.ai/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14077199905566062182'
+  name: ministral-8b-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-ministral-3-8b-instruct-2512@1
+set:
+  provider: mistral/mistral@1
+  model: ministral-8b-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-ministral-3-8b-instruct-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/ministral-8b-latest
+# Provider source: https://mistral.ai/pricing
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12110971851451214596'
+  name: ministral-8b-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: ministral-8b-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+---
+# Registry: mistral/mistral-code-agent-latest
+# Provider source: https://mistral.ai/news/devstral-2-vibe-cli
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12381015577830449074'
+  name: mistral-code-agent-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-code-agent-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 256000
+    output: 256000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 256000}
+---
+# Registry: mistral/mistral-code-fim-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/codestral-25-08
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4349411606439908204'
+  name: mistral-code-fim-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-code-fim-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+---
+# Registry: mistral/mistral-code-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/codestral-25-08
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8691312892359110347'
+  name: mistral-code-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-code-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.9000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+---
+# Registry: mistral/mistral-embed
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2961240217094933628'
+  name: mistral-embed
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-embed@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-embed
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-embed@1
+    fields:
+    - cache_read_tokens
+    - input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-embed-2312
+# Provider source: https://docs.mistral.ai/models/mistral-embed-23-12
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15808234412526217945'
+  name: mistral-embed-2312
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-embed-2312@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-embed-2312
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+  limits:
+    input: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-embed-2312@1
+    fields:
+    - cache_read_tokens
+    - input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-large-2512
+# Provider source: https://docs.mistral.ai/models/mistral-large-3-25-12
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/mistral-large-4
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7869654303362467178'
+  name: mistral-large-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-large-2512@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-large-2512
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-large-2512@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-large-3
+# Provider source: https://docs.mistral.ai/models/mistral-large-3-25-12
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5090990906012707585'
+  name: mistral-large-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-large-3@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-large-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-large-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-large-4
+# Provider source: https://docs.mistral.ai/models/mistral-large-4-0
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14779574331921075725'
+  name: mistral-large-4
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-large-4@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-large-4
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-large-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-large-4-0
+# Provider source: https://docs.mistral.ai/models/mistral-large-4-0
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6680508106963125296'
+  name: mistral-large-4-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-large-4@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-large-4-0
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-large-4@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-large-latest
+# Provider source: https://docs.mistral.ai/models/mistral-large-4-0
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10436994035560822766'
+  name: mistral-large-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-large-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - medium
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        maxTokens: {type: number}
+        max_tokens: {type: number, min: 1}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1}
+        topP: {type: number, min: 0}
+---
+# Registry: mistral/mistral-medium
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3317450494203412313'
+  name: mistral-medium
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-medium@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-medium
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-medium-2604
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10276551097272648245'
+  name: mistral-medium-2604
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-medium-2604@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-medium-2604
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium-2604@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-medium-3
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13868284565893044148'
+  name: mistral-medium-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-medium-3@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-medium-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium-3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-medium-3-5
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/mistral-large-4
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1558633020947227714'
+  name: mistral-medium-3-5
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-medium-3-5@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-medium-3-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium-3-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-medium-3.5
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1626146842661484459'
+  name: mistral-medium-3-5-4429689797
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-medium-3-5@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-medium-3.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-medium-3-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-medium-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/mistral-large-4
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6705674973455303692'
+  name: mistral-medium-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-medium-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: mistral/mistral-moderation-2603
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-moderation-26-03
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15255132799132609964'
+  name: mistral-moderation-2603
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-moderation-2603@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-moderation-2603
+  operations:
+  - moderation
+  capabilities:
+    moderation: {}
+  limits:
+    input: 131072
+  price:
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-moderation-2603@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-2512
+# Provider source: https://mistral.ai/pricing#api-pricing
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16857909731420881343'
+  name: mistral-ocr-2512
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-ocr-2512@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-2512
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+    vision: {}
+  price:
+    annotation_pages:
+      amount: '0.003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0015'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.001'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-ocr-2512@1
+    fields:
+    - annotation_pages
+    - ocr_pages
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-3
+# Provider source: https://mistral.ai/pricing#api-pricing
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12222376379775687489'
+  name: mistral-ocr-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-ocr-3@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-3
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+    vision: {}
+  price:
+    annotation_pages:
+      amount: '0.003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0015'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.001'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-ocr-3@1
+    fields:
+    - annotation_pages
+    - ocr_pages
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-3-0
+# Provider source: https://mistral.ai/pricing#api-pricing
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17067691421389341399'
+  name: mistral-ocr-3-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-ocr-3-0@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-3-0
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+    vision: {}
+  price:
+    annotation_pages:
+      amount: '0.003'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.002'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0015'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.001'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-ocr-3-0@1
+    fields:
+    - annotation_pages
+    - ocr_pages
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-4
+# Provider source: https://docs.mistral.ai/models/model-cards/ocr-4-1
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9109244045798858359'
+  name: mistral-ocr-4
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-ocr-4@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-4
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+    vision: {}
+  price:
+    annotation_pages:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0025'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.002'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-ocr-4@1
+    fields:
+    - annotation_pages
+    - ocr_pages
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-4-0
+# Provider source: https://mistral.ai/pricing#api-pricing
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+# Upstream deprecation: 2026-09-30
+# Upstream successor: mistral/mistral-ocr-4-1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6304210669758619070'
+  name: mistral-ocr-4-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-ocr-4-0@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-4-0
+  operations:
+  - ocr
+  price:
+    annotation_pages:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0025'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.002'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-ocr-4-0@1
+    fields:
+    - annotation_pages
+    - ocr_pages
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-4-1
+# Provider source: https://docs.mistral.ai/models/model-cards/ocr-4-1
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10960410405536671481'
+  name: mistral-ocr-4-1
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-ocr-4-1@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-4-1
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+    vision: {}
+  price:
+    annotation_pages:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0025'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.002'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-ocr-4-1@1
+    fields:
+    - annotation_pages
+    - ocr_pages
+    estimate: true
+---
+# Registry: mistral/mistral-ocr-latest
+# Provider source: https://mistral.ai/pricing#api-pricing
+# Upstream operation paths in registry: /v1/ocr, /v1/batch
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14974170464314770879'
+  name: mistral-ocr-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-ocr-latest
+  operations:
+  - ocr
+  capabilities:
+    ocr: {}
+    vision: {}
+  price:
+    annotation_pages:
+      amount: '0.005'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+    ocr_pages:
+      amount: '0.004'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: page
+rules:
+  annotation-cost-per-page-batches:
+    when: request.batch == true
+    priority: 10000
+    set:
+      price:
+        annotation_pages:
+          amount: '0.0025'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+        ocr_pages:
+          amount: '0.002'
+          currency: USD
+          per:
+            quantity: '1'
+            unit: page
+---
+# Registry: mistral/mistral-small
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12362141217363193901'
+  name: mistral-small
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-small@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-small
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 32000
+    output: 8191
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8191}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-small-2603
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7739913480505669366'
+  name: mistral-small-2603
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-small-2603@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-small-2603
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-small-2603@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-small-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13580757474457502459'
+  name: mistral-small-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-small-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+      supportsDeveloperRole: false
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 262144
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        max_tokens: {type: number, min: 1}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: mistral/mistral-tiny
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3577603875122109604'
+  name: mistral-tiny
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-tiny@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-tiny
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 32000
+    output: 8191
+  price:
+    cache_read_tokens:
+      amount: '0.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 8191}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-tiny@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-vibe-cli-fast
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4609491789775027237'
+  name: mistral-vibe-cli-fast
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-vibe-cli-fast@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-vibe-cli-fast
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-vibe-cli-fast@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/mistral-vibe-cli-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7930659341738183894'
+  name: mistral-vibe-cli-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistral-vibe-cli-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+---
+# Registry: mistral/mistral-vibe-cli-with-tools
+# Provider source: https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9113072902064744527'
+  name: mistral-vibe-cli-with-tools
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-mistral-vibe-cli-with-tools@1
+set:
+  provider: mistral/mistral@1
+  model: mistral-vibe-cli-with-tools
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - none
+      - high
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '7.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-vibe-cli-with-tools@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/open-mistral-nemo
+# Provider source: https://mistral.ai/technology/
+# Upstream deprecation: 2026-07-31
+# Upstream successor: mistral/ministral-8b-2512
+# Context source: https://docs.mistral.ai/models/mistral-nemo-12b-24-07
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '157446737641555003'
+  name: open-mistral-nemo
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-open-mistral-nemo@1
+set:
+  provider: mistral/mistral@1
+  model: open-mistral-nemo
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    tool_call:
+      supportsToolChoice: true
+  limits:
+    context: 128000
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        maxTokens: {type: number}
+        max_tokens: {type: number, min: 1, max: 128000}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 1}
+        topP: {type: number, min: 0}
+fallback:
+  price:
+  - use: base-models/mistralai-open-mistral-nemo@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/pixtral-large-latest
+# Upstream deprecation: 2026-05-31
+# Upstream successor: mistral/mistral-medium-3-5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9054565233680228451'
+  name: pixtral-large-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: pixtral-large-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        max_tokens: {type: number, min: 1, max: 128000}
+        response_format: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+---
+# Registry: mistral/voxtral-mini-2602
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-26-02
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/voxtral-mini-transcribe-3-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6926163547262161935'
+  name: voxtral-mini-2602
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-2602@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-2602
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00005'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-2602@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-26-02
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/voxtral-mini-transcribe-3-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4004894299597978788'
+  name: voxtral-mini-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-latest
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.00005'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+---
+# Registry: mistral/voxtral-mini-realtime-2602
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-realtime-26-02
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '563628256423547431'
+  name: voxtral-mini-realtime-2602
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-realtime-2602@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-realtime-2602
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-realtime-2602@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-realtime-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-realtime-26-02
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/voxtral-mini-transcribe-realtime-3-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '314069164842056671'
+  name: voxtral-mini-realtime-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-realtime-latest
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+---
+# Registry: mistral/voxtral-mini-transcribe-3
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1441543972902864191'
+  name: voxtral-mini-transcribe-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-transcribe-3@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-3
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000583333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-transcribe-3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-transcribe-3-0
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5489769211602809023'
+  name: voxtral-mini-transcribe-3-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-transcribe-3-0@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-3-0
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000583333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-transcribe-3-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-transcribe-latest
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9711564939097698359'
+  name: voxtral-mini-transcribe-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-latest
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000583333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+---
+# Registry: mistral/voxtral-mini-transcribe-realtime-2602
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-realtime-26-02
+# Upstream operation paths in registry: /v1/audio/transcriptions
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/voxtral-mini-transcribe-realtime-3-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5285463065824814800'
+  name: voxtral-mini-transcribe-realtime-2602
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-transcribe-realtime-2602@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-realtime-2602
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0001'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-transcribe-realtime-2602@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-transcribe-realtime-3
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2277837343960452324'
+  name: voxtral-mini-transcribe-realtime-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-transcribe-realtime-3@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-realtime-3
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000133333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-transcribe-realtime-3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-transcribe-realtime-3-0
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15584460204563181231'
+  name: voxtral-mini-transcribe-realtime-3-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-transcribe-realtime-3-0@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-realtime-3-0
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000133333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-transcribe-realtime-3-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-transcribe-realtime-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-mini-transcribe-realtime-26-02
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17160767868328803503'
+  name: voxtral-mini-transcribe-realtime-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-transcribe-realtime-latest
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.000133333'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+---
+# Registry: mistral/voxtral-mini-tts-2603
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-tts-26-03
+# Upstream operation paths in registry: /v1/audio/speech
+# Upstream deprecation: 2027-04-30
+# Upstream successor: mistral/voxtral-mini-tts-3-0
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17587246688428003934'
+  name: voxtral-mini-tts-2603
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-tts-2603@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-tts-2603
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000016'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-tts-2603@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-tts-3
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-tts-3-0
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13662192194894547505'
+  name: voxtral-mini-tts-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-tts-3@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-tts-3
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000013'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-tts-3@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-tts-3-0
+# Provider source: https://docs.mistral.ai/models/voxtral-mini-tts-3-0
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7563126194976375802'
+  name: voxtral-mini-tts-3-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-mini-tts-3-0@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-tts-3-0
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000013'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-mini-tts-3-0@1
+    fields:
+    - input_characters
+    estimate: true
+---
+# Registry: mistral/voxtral-mini-tts-latest
+# Provider source: https://docs.mistral.ai/models/model-cards/voxtral-tts-26-03
+# Upstream operation paths in registry: /v1/audio/speech
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13960538170331064068'
+  name: voxtral-mini-tts-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-mini-tts-latest
+  operations:
+  - audio_speech
+  capabilities:
+    audio_generation: {}
+  price:
+    input_characters:
+      amount: '0.000013'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: character
+---
+# Registry: mistral/voxtral-small-2507
+# Provider source: https://docs.mistral.ai/models/voxtral-small-25-07
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6940976173052351540'
+  name: voxtral-small-2507
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-small-2507@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-small-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 32768
+    input: 32768
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-small-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/voxtral-small-latest
+# Provider source: https://docs.mistral.ai/models/voxtral-small-25-07
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1268515056061212571'
+  name: voxtral-small-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-small-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    audio: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 32768
+    input: 32768
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.01000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+---
+# Registry: mistral/voxtral-small-transcribe-3
+# Provider source: https://docs.mistral.ai/models/voxtral-small-transcribe-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3956768816419968448'
+  name: voxtral-small-transcribe-3
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-small-transcribe-3@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-small-transcribe-3
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000666667'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-small-transcribe-3@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-small-transcribe-3-0
+# Provider source: https://docs.mistral.ai/models/voxtral-small-transcribe-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2529743657182447077'
+  name: voxtral-small-transcribe-3-0
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-voxtral-small-transcribe-3-0@1
+set:
+  provider: mistral/mistral@1
+  model: voxtral-small-transcribe-3-0
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000666667'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+fallback:
+  price:
+  - use: base-models/mistralai-voxtral-small-transcribe-3-0@1
+    fields:
+    - input_duration_ms
+    estimate: true
+---
+# Registry: mistral/voxtral-small-transcribe-latest
+# Provider source: https://docs.mistral.ai/models/voxtral-small-transcribe-3-0
+# Upstream operation paths in registry: /v1/audio/transcriptions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9682007868941041936'
+  name: voxtral-small-transcribe-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: voxtral-small-transcribe-latest
+  operations:
+  - audio_transcription
+  capabilities:
+    audio: {}
+  price:
+    input_duration_ms:
+      amount: '0.0000666667'
+      currency: USD
+      per:
+        quantity: '1000'
+        unit: millisecond
+---
+# Registry: mistral/zai-glm-5
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1775816948910314145'
+  name: zai-glm-5
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-zai-glm-5@1
+set:
+  provider: mistral/mistral@1
+  model: zai-glm-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-zai-glm-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/zai-glm-5-2
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-2
+# Upstream deprecation: 2026-10-31
+# Upstream successor: mistral/zai-glm-5-3
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16835969845622995573'
+  name: zai-glm-5-2
+  namespace: mistral
+  revision: '1'
+use: base-models/mistralai-zai-glm-5-2@1
+set:
+  provider: mistral/mistral@1
+  model: zai-glm-5-2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - none
+      - minimal
+      - low
+      - medium
+      - high
+      - xhigh
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/mistralai-zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/zai-glm-5-3
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-3
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4731723230332136512'
+  name: zai-glm-5-3
+  namespace: mistral
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: mistral/mistral@1
+  model: zai-glm-5-3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/zai-glm-5-3-flash
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-3-flash
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14048339658357858714'
+  name: zai-glm-5-3-flash
+  namespace: mistral
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: mistral/mistral@1
+  model: zai-glm-5-3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    vision: {}
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+    pdf: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: mistral/zai-glm-latest
+# Provider source: https://docs.mistral.ai/models/zai-glm-5-3
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1487417456019793014'
+  name: zai-glm-latest
+  namespace: mistral
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: zai-glm-latest
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsAssistantPrefill: true
+    reasoning:
+      efforts:
+      - low
+      - high
+      - max
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}

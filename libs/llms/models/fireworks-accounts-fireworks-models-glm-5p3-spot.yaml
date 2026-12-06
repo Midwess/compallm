@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18231531816338918731'
+  name: fireworks-accounts-fireworks-models-glm-5p3-spot
+  namespace: base-models
+  revision: '1'
+set:
+  provider: fireworks/fireworks@1
+  model: accounts/fireworks/models/glm-5p3-spot
+  price:
+    cache_read_tokens:
+      amount: '0.13000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/guides/spot-serverless.md
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-5p3-spot@1.
+      estimate: true
+    output_tokens:
+      amount: '2.2000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/guides/spot-serverless.md
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-5p3-spot@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.7000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.fireworks.ai/guides/spot-serverless.md
+      note: Reference tariff from fireworks/accounts-fireworks-models-glm-5p3-spot@1.
+      estimate: true

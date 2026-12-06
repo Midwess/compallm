@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15258936325562361715'
+  name: libertai-bge-m3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: libertai/libertai@1
+  model: bge-m3
+  price:
+    input_tokens:
+      amount: '0.01000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/bge-m3@1.
+      estimate: true
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.libertai.io/apis/text/
+      note: Reference tariff from libertai/bge-m3@1.
+      estimate: true

@@ -1,0 +1,126 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12757352407567824300'
+  name: anthropic-claude-3-7-sonnet-20250219
+  namespace: base-models
+  revision: '1'
+set:
+  provider: bedrock/bedrock@1
+  model: anthropic/claude-3-7-sonnet-20250219
+  price:
+    cache_read_tokens:
+      amount: '0.3000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20250219-v1-0@1.
+      estimate: true
+    cache_write_tokens:
+      amount: '3.75000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20250219-v1-0@1.
+      estimate: true
+    output_tokens:
+      amount: '15.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20250219-v1-0@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '3.000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from bedrock/anthropic-claude-3-7-sonnet-20250219-v1-0@1.
+      estimate: true
+rules:
+  bedrock-us-gov-east-1-anthropic-claude-3-7-sonnet-20250219-v1-0:
+    when: response.region == "us-gov-east-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '4.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+        output_tokens:
+          amount: '18.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-east-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+  bedrock-us-gov-west-1-anthropic-claude-3-7-sonnet-20250219-v1-0:
+    when: response.region == "us-gov-west-1"
+    priority: 40000
+    set:
+      price:
+        cache_read_tokens:
+          amount: '0.36000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+        cache_write_tokens:
+          amount: '4.5000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+        output_tokens:
+          amount: '18.000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true
+        uncached_input_tokens:
+          amount: '3.6000000'
+          per:
+            quantity: '1000000'
+            unit: token
+          currency: USD
+          source: lite
+          note: lite registry entry bedrock/us-gov-west-1/anthropic.claude-3-7-sonnet-20250219-v1:0
+          estimate: true

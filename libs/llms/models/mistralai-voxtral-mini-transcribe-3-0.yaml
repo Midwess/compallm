@@ -1,0 +1,20 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10997002598763315177'
+  name: mistralai-voxtral-mini-transcribe-3-0
+  namespace: base-models
+  revision: '1'
+set:
+  provider: mistral/mistral@1
+  model: mistralai/voxtral-mini-transcribe-3-0
+  price:
+    input_duration_ms:
+      amount: '0.0000583333'
+      per:
+        quantity: '1000'
+        unit: millisecond
+      currency: USD
+      source: https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0
+      note: Reference tariff from mistral/voxtral-mini-transcribe-3-0@1.
+      estimate: true

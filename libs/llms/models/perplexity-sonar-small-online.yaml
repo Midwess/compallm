@@ -1,0 +1,35 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11008644334936745044'
+  name: perplexity-sonar-small-online
+  namespace: base-models
+  revision: '1'
+set:
+  provider: perplexity/perplexity@1
+  model: sonar-small-online
+  price:
+    output_tokens:
+      amount: '0.28000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/sonar-small-online@1.
+      estimate: true
+    provider_requests:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: request
+      currency: USD
+      note: Reference tariff from perplexity/sonar-small-online@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from perplexity/sonar-small-online@1.
+      estimate: true

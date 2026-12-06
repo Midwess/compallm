@@ -1,0 +1,4619 @@
+# Kyma API (`kyma`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: kyma
+# Provider setup fields: api_key
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '3810119774297403537'
+  name: kyma
+  namespace: kyma
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://kymaapi.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    claude-fable-5: kyma/claude-fable-5@1
+    claude-fable-5-1: kyma/claude-fable-5-1@1
+    claude-haiku-4-5: kyma/claude-haiku-4-5@1
+    claude-haiku-5-5: kyma/claude-haiku-5-5@1
+    claude-opus-4-7: kyma/claude-opus-4-7@1
+    claude-opus-5: kyma/claude-opus-5@1
+    claude-opus-5-5: kyma/claude-opus-5-5@1
+    claude-sonnet-4-6: kyma/claude-sonnet-4-6@1
+    claude-sonnet-5: kyma/claude-sonnet-5@1
+    claude-sonnet-5-5: kyma/claude-sonnet-5-5@1
+    deepseek-r1: kyma/deepseek-r1@1
+    deepseek-v3: kyma/deepseek-v3@1
+    deepseek-v4-1-flash: kyma/deepseek-v4-1-flash@1
+    deepseek-v4-flash: kyma/deepseek-v4-flash@1
+    deepseek-v4-flash-vision-exp: kyma/deepseek-v4-flash-vision-exp@1
+    gemini-3-1-pro: kyma/gemini-3-1-pro@1
+    gemini-3-5-flash: kyma/gemini-3-5-flash@1
+    gemini-3-5-flash-lite: kyma/gemini-3-5-flash-lite@1
+    gemini-3-6-flash: kyma/gemini-3-6-flash@1
+    gemini-3-7-flash: kyma/gemini-3-7-flash@1
+    gemini-3-8-flash: kyma/gemini-3-8-flash@1
+    gemini-3-flash: kyma/gemini-3-flash@1
+    gemini-4-argon: kyma/gemini-4-argon@1
+    gemma-4-31b: kyma/gemma-4-31b@1
+    glm-4-5-air: kyma/glm-4-5-air@1
+    glm-4-7-flash: kyma/glm-4-7-flash@1
+    glm-5-1: kyma/glm-5-1@1
+    glm-5-2: kyma/glm-5-2@1
+    glm-5-3: kyma/glm-5-3@1
+    glm-5-3-flash: kyma/glm-5-3-flash@1
+    gpt-5-6-luna: kyma/gpt-5-6-luna@1
+    gpt-5-6-luna-pro: kyma/gpt-5-6-luna-pro@1
+    gpt-5-6-sol: kyma/gpt-5-6-sol@1
+    gpt-5-6-sol-pro: kyma/gpt-5-6-sol-pro@1
+    gpt-5-6-terra: kyma/gpt-5-6-terra@1
+    gpt-5-6-terra-pro: kyma/gpt-5-6-terra-pro@1
+    gpt-6-1-sol: kyma/gpt-6-1-sol@1
+    gpt-6-astra: kyma/gpt-6-astra@1
+    gpt-6-luna: kyma/gpt-6-luna@1
+    gpt-oss-120b: kyma/gpt-oss-120b@1
+    grok-4-20: kyma/grok-4-20@1
+    grok-4-20-multi-agent: kyma/grok-4-20-multi-agent@1
+    grok-4-3: kyma/grok-4-3@1
+    grok-4-5: kyma/grok-4-5@1
+    grok-4-6: kyma/grok-4-6@1
+    grok-4-7: kyma/grok-4-7@1
+    grok-build: kyma/grok-build@1
+    hy3: kyma/hy3@1
+    hy4-preview: kyma/hy4-preview@1
+    kimi-k2-6: kyma/kimi-k2-6@1
+    kimi-k2-7-code: kyma/kimi-k2-7-code@1
+    kimi-k3: kyma/kimi-k3@1
+    kimi-k3-1-pro: kyma/kimi-k3-1-pro@1
+    llama-3-3-70b: kyma/llama-3-3-70b@1
+    llama-4-maverick: kyma/llama-4-maverick@1
+    mimo-v2-5: kyma/mimo-v2-5@1
+    mimo-v2-6-flash: kyma/mimo-v2-6-flash@1
+    mimo-v2-6-pro: kyma/mimo-v2-6-pro@1
+    minimax-m2-5: kyma/minimax-m2-5@1
+    minimax-m2-7: kyma/minimax-m2-7@1
+    minimax-m3: kyma/minimax-m3@1
+    minimax-m3-1-flash: kyma/minimax-m3-1-flash@1
+    muse-glimmer-30b: kyma/muse-glimmer-30b@1
+    muse-spark-1-1: kyma/muse-spark-1-1@1
+    muse-spark-1-2: kyma/muse-spark-1-2@1
+    muse-spark-1-3: kyma/muse-spark-1-3@1
+    muse-spark-open: kyma/muse-spark-open@1
+    muse-wonder: kyma/muse-wonder@1
+    nemotron-3-5-super-vl: kyma/nemotron-3-5-super-vl@1
+    nemotron-3-ultra-550b: kyma/nemotron-3-ultra-550b@1
+    qwen-3-32b: kyma/qwen-3-32b@1
+    qwen-3-6-plus: kyma/qwen-3-6-plus@1
+    qwen-3-7-max: kyma/qwen-3-7-max@1
+    qwen-3-7-plus: kyma/qwen-3-7-plus@1
+    qwen-3-8-max: kyma/qwen-3-8-max@1
+    qwen-3-coder: kyma/qwen-3-coder@1
+    qwen3-7-flash: kyma/qwen3-7-flash@1
+    qwen3-8-27b: kyma/qwen3-8-27b@1
+    qwen3-8-flash: kyma/qwen3-8-flash@1
+    sonar: kyma/sonar@1
+    sonar-pro: kyma/sonar-pro@1
+    step-3-7-flash: kyma/step-3-7-flash@1
+    step-5-preview: kyma/step-5-preview@1
+---
+# Registry: kyma/claude-fable-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17775976844656448675'
+  name: claude-fable-5
+  namespace: kyma
+  revision: '1'
+use: base-models/anthropic-claude-fable-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-fable-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '67.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-fable-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-fable-5.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11520060212105157578'
+  name: claude-fable-5-1
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-claude-fable-5-1@1
+set:
+  provider: kyma/kyma@1
+  model: claude-fable-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '67.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-claude-fable-5-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-haiku-4-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8321681717037834148'
+  name: claude-haiku-4-5
+  namespace: kyma
+  revision: '1'
+use: base-models/anthropic-claude-haiku-4-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-haiku-4-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 4096
+  limits:
+    input: 200000
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-haiku-4-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-haiku-5.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7710399498402823563'
+  name: claude-haiku-5-5
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-claude-haiku-5-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-haiku-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: false
+      defaultEffort: medium
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.0135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-claude-haiku-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-opus-4-7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8210157547503035651'
+  name: claude-opus-4-7
+  namespace: kyma
+  revision: '1'
+use: base-models/anthropic-claude-opus-4-7@1
+set:
+  provider: kyma/kyma@1
+  model: claude-opus-4-7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 2048
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '6.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '33.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-4-7@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-opus-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12056947204886046667'
+  name: claude-opus-5
+  namespace: kyma
+  revision: '1'
+use: base-models/anthropic-claude-opus-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-opus-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '6.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '33.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-opus-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-opus-5.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8348909469416896584'
+  name: claude-opus-5-5
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-claude-opus-5-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-opus-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+      defaultEffort: medium
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '27.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-claude-opus-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-sonnet-4-6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10505576882130302276'
+  name: claude-sonnet-4-6
+  namespace: kyma
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-4-6@1
+set:
+  provider: kyma/kyma@1
+  model: claude-sonnet-4-6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.405000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '4.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-4-6@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-sonnet-5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15289969278458904363'
+  name: claude-sonnet-5
+  namespace: kyma
+  revision: '1'
+use: base-models/anthropic-claude-sonnet-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-sonnet-5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 1024
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/anthropic-claude-sonnet-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/claude-sonnet-5.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3337201030896710107'
+  name: claude-sonnet-5-5
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-claude-sonnet-5-5@1
+set:
+  provider: kyma/kyma@1
+  model: claude-sonnet-5.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning:
+      supportsAdaptive: true
+      alwaysEnabled: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching:
+      minPrefixTokens: 512
+  limits:
+    input: 1000000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-claude-sonnet-5-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/deepseek-r1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13419716038624460562'
+  name: deepseek-r1
+  namespace: kyma
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1@1
+set:
+  provider: kyma/kyma@1
+  model: deepseek-r1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 64000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.7425000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.957000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/deepseek-v3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18354458790687664009'
+  name: deepseek-v3
+  namespace: kyma
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3@1
+set:
+  provider: kyma/kyma@1
+  model: deepseek-v3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 160000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.518000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.7571000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/deepseek-v4.1-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11447011642674019350'
+  name: deepseek-v4-1-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-deepseek-v4-1-flash@1
+set:
+  provider: kyma/kyma@1
+  model: deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.81000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-deepseek-v4-1-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/deepseek-v4-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5858319997559782781'
+  name: deepseek-v4-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-deepseek-v4-flash@1
+set:
+  provider: kyma/kyma@1
+  model: deepseek-v4-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0243000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.123000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2458000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/deepseek-v4-flash-vision-exp
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2720822218867659385'
+  name: deepseek-v4-flash-vision-exp
+  namespace: kyma
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-vision-exp@1
+set:
+  provider: kyma/kyma@1
+  model: deepseek-v4-flash-vision-exp
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 384000
+  price:
+    uncached_input_tokens:
+      amount: '0.3892000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.168000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-vision-exp@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3.1-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15365881802338485697'
+  name: gemini-3-1-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gemini-3-1-pro@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '16.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gemini-3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3.5-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11959366922029376696'
+  name: gemini-3-5-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/google-gemini-3-5-flash@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.5-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.2025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '12.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3.5-flash-lite
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11988657731139335130'
+  name: gemini-3-5-flash-lite
+  namespace: kyma
+  revision: '1'
+use: base-models/google-gemini-3-5-flash-lite@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.5-flash-lite
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.0405000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.405000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-5-flash-lite@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3.6-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5578882560565670734'
+  name: gemini-3-6-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/google-gemini-3-6-flash@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.10125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.013000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.063000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-6-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3.7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10388094573876402160'
+  name: gemini-3-7-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/google-gemini-3-7-flash@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.10125000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.026000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.126000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3.8-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11238965858256679138'
+  name: gemini-3-8-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/google-gemini-3-8-flash@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3.8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '2.026000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '10.126000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-3-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8354140214520634504'
+  name: gemini-3-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gemini-3-flash@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.0675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gemini-3-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemini-4-argon
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7986403344996075909'
+  name: gemini-4-argon
+  namespace: kyma
+  revision: '1'
+use: base-models/google-gemini-4-argon@1
+set:
+  provider: kyma/kyma@1
+  model: gemini-4-argon
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '27.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemini-4-argon@1
+    fields:
+    - cache_read_tokens
+    - input_audio_tokens
+    - maps_queries
+    - non_reasoning_output_tokens
+    - reasoning_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gemma-4-31b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9930152374102401632'
+  name: gemma-4-31b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gemma-4-31b@1
+set:
+  provider: kyma/kyma@1
+  model: gemma-4-31b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.1642000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1642000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4689000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gemma-4-31b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/glm-4.5-air
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2313399714937342385'
+  name: glm-4-5-air
+  namespace: kyma
+  revision: '1'
+use: base-models/zai-glm-4-5-air@1
+set:
+  provider: kyma/kyma@1
+  model: glm-4.5-air
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.03375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1797000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.175000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5-air@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/glm-4.7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2004742614539308536'
+  name: glm-4-7-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/zai-glm-4-7-flash@1
+set:
+  provider: kyma/kyma@1
+  model: glm-4.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 203000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.0135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.081000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.54000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-4-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/glm-5.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7137179295666515744'
+  name: glm-5-1
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-glm-5-1@1
+set:
+  provider: kyma/kyma@1
+  model: glm-5.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 203000
+    output: 65536
+  price:
+    cache_read_tokens:
+      amount: '0.27675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.89000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.94000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-glm-5-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/glm-5.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2866073954776466760'
+  name: glm-5-2
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-glm-5-2@1
+set:
+  provider: kyma/kyma@1
+  model: glm-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.29835000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.9029000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.083000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/glm-5.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1703562417653989670'
+  name: glm-5-3
+  namespace: kyma
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: kyma/kyma@1
+  model: glm-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1310720
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '1.178000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.702000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/glm-5.3-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10964639229607794814'
+  name: glm-5-3-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: kyma/kyma@1
+  model: glm-5.3-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1310720
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.172000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.5733000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-5.6-luna
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12783713042036428818'
+  name: gpt-5-6-luna
+  namespace: kyma
+  revision: '1'
+use: base-models/openai-gpt-5-6-luna@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.027000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2944000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.767000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-5.6-luna-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3509260954723442549'
+  name: gpt-5-6-luna-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gpt-5-6-luna-pro@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-luna-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.027000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2703000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.621000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gpt-5-6-luna-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-5.6-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14200766152219207144'
+  name: gpt-5-6-sol
+  namespace: kyma
+  revision: '1'
+use: base-models/openai-gpt-5-6-sol@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-sol
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '27.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-5.6-sol-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11444386215629785996'
+  name: gpt-5-6-sol-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gpt-5-6-sol-pro@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-sol-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '5.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '27.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gpt-5-6-sol-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-5.6-terra
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4813038968034533825'
+  name: gpt-5-6-terra
+  namespace: kyma
+  revision: '1'
+use: base-models/openai-gpt-5-6-terra@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-terra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '16.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '5.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '24.3000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-5-6-terra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-5.6-terra-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7474451754307211942'
+  name: gpt-5-6-terra-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gpt-5-6-terra-pro@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-5.6-terra-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '16.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gpt-5-6-terra-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-6.1-sol
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10088288566333636142'
+  name: gpt-6-1-sol
+  namespace: kyma
+  revision: '1'
+use: base-models/openai-gpt-6-1-sol@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-6.1-sol
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '5.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '20.25000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-1-sol@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-6-astra
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12022238311259878161'
+  name: gpt-6-astra
+  namespace: kyma
+  revision: '1'
+use: base-models/openai-gpt-6-astra@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-6-astra
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '67.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-astra@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-6-luna
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1641136027902518933'
+  name: gpt-6-luna
+  namespace: kyma
+  revision: '1'
+use: base-models/openai-gpt-6-luna@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-6-luna
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1050000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.0135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1639000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8195000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-272k-tokens:
+    when: usage.input_tokens > 272000
+    priority: 372
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.27000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.0125000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/openai-gpt-6-luna@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/gpt-oss-120b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12406026094021171281'
+  name: gpt-oss-120b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-gpt-oss-120b@1
+set:
+  provider: kyma/kyma@1
+  model: gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.0473000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2303000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-gpt-oss-120b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-4.20
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4332758314950573306'
+  name: grok-4-20
+  namespace: kyma
+  revision: '1'
+use: base-models/xai-grok-4-20@1
+set:
+  provider: kyma/kyma@1
+  model: grok-4.20
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 2000000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.763000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.528000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-4.20-multi-agent
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5104608311770368068'
+  name: grok-4-20-multi-agent
+  namespace: kyma
+  revision: '1'
+use: base-models/xai-grok-4-20-multi-agent@1
+set:
+  provider: kyma/kyma@1
+  model: grok-4.20-multi-agent
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 2000000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.767000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.534000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-20-multi-agent@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-4.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8661912117646253512'
+  name: grok-4-3
+  namespace: kyma
+  revision: '1'
+use: base-models/xai-grok-4-3@1
+set:
+  provider: kyma/kyma@1
+  model: grok-4.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.92000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.838000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '3.375000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '6.75000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-3@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-4.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1832149935522970898'
+  name: grok-4-5
+  namespace: kyma
+  revision: '1'
+use: base-models/xai-grok-4-5@1
+set:
+  provider: kyma/kyma@1
+  model: grok-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 500000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '2.73000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.189000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-5@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-4.6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9713689377966080319'
+  name: grok-4-6
+  namespace: kyma
+  revision: '1'
+use: base-models/xai-grok-4-6@1
+set:
+  provider: kyma/kyma@1
+  model: grok-4.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 500000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '2.758000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '8.274000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-6@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-4.7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18263729854611623626'
+  name: grok-4-7
+  namespace: kyma
+  revision: '1'
+use: base-models/xai-grok-4-7@1
+set:
+  provider: kyma/kyma@1
+  model: grok-4.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 500000
+    output: 450000
+  price:
+    cache_read_tokens:
+      amount: '0.54000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.16000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.48000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/xai-grok-4-7@1
+    fields:
+    - cache_read_tokens
+    - input_image_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/grok-build
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2503415298046281055'
+  name: grok-build
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-grok-build@1
+set:
+  provider: kyma/kyma@1
+  model: grok-build
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.389000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.777000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-200k-tokens:
+    when: usage.input_tokens > 200000
+    priority: 300
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '2.7000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.4000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/kyma-grok-build@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/hy3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13023528219313789698'
+  name: hy3
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-hy3@1
+set:
+  provider: kyma/kyma@1
+  model: hy3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.1594000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.6576000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-hy3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/hy4-preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4968675468926750624'
+  name: hy4-preview
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-hy4-preview@1
+set:
+  provider: kyma/kyma@1
+  model: hy4-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 64000
+  price:
+    uncached_input_tokens:
+      amount: '1.1259000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.3764000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-hy4-preview@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/kimi-k2.6
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1518597546855106908'
+  name: kimi-k2-6
+  namespace: kyma
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: kyma/kyma@1
+  model: kimi-k2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.5909000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.758000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/kimi-k2.7-code
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14004870474885013134'
+  name: kimi-k2-7-code
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-kimi-k2-7-code@1
+set:
+  provider: kyma/kyma@1
+  model: kimi-k2.7-code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '1.009000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '4.774000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-kimi-k2-7-code@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/kimi-k3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16666384910713622744'
+  name: kimi-k3
+  namespace: kyma
+  revision: '1'
+use: base-models/moonshotai-kimi-k3@1
+set:
+  provider: kyma/kyma@1
+  model: kimi-k3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.405000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '3.052000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '15.258000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/kimi-k3.1-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10630508281328929029'
+  name: kimi-k3-1-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: kyma/kyma@1
+  model: kimi-k3.1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 943718
+  price:
+    cache_read_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.7000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '13.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/llama-3.3-70b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18273222933520555848'
+  name: llama-3-3-70b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-llama-3-3-70b@1
+set:
+  provider: kyma/kyma@1
+  model: llama-3.3-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 128000
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.432000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-llama-3-3-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/llama-4-maverick
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17159388328058443486'
+  name: llama-4-maverick
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-llama-4-maverick@1
+set:
+  provider: kyma/kyma@1
+  model: llama-4-maverick
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.3344000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.337000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-llama-4-maverick@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/mimo-v2.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17551356309343372102'
+  name: mimo-v2-5
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-mimo-v2-5@1
+set:
+  provider: kyma/kyma@1
+  model: mimo-v2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.1859000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3718000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-mimo-v2-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/mimo-v2.6-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '137999293587200543'
+  name: mimo-v2-6-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-mimo-v2-6-flash@1
+set:
+  provider: kyma/kyma@1
+  model: mimo-v2.6-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.189000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.378000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-mimo-v2-6-flash@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/mimo-v2.6-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16334052429373462981'
+  name: mimo-v2-6-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-mimo-v2-6-pro@1
+set:
+  provider: kyma/kyma@1
+  model: mimo-v2.6-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1050000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.5805000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.1745000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-mimo-v2-6-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/minimax-m2.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8504961226950844278'
+  name: minimax-m2-5
+  namespace: kyma
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: kyma/kyma@1
+  model: minimax-m2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 196608
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.4188000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/minimax-m2.7
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15804199624686468649'
+  name: minimax-m2-7
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-minimax-m2-7@1
+set:
+  provider: kyma/kyma@1
+  model: minimax-m2.7
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 204800
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.405000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.62000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-minimax-m2-7@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/minimax-m3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15792587868515025253'
+  name: minimax-m3
+  namespace: kyma
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: kyma/kyma@1
+  model: minimax-m3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.0756000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3956000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.582000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/minimax-m3.1-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10933387041584913828'
+  name: minimax-m3-1-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: kyma/kyma@1
+  model: minimax-m3.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 524288
+  price:
+    cache_read_tokens:
+      amount: '0.02025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.81000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/muse-glimmer-30b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2822491853334151071'
+  name: muse-glimmer-30b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-muse-glimmer-30b@1
+set:
+  provider: kyma/kyma@1
+  model: muse-glimmer-30b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 131072
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.4554000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.821000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-muse-glimmer-30b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/muse-spark-1.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14644046029069716084'
+  name: muse-spark-1-1
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-muse-spark-1-1@1
+set:
+  provider: kyma/kyma@1
+  model: muse-spark-1.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.542000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.243000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-muse-spark-1-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/muse-spark-1.2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4636011463664094518'
+  name: muse-spark-1-2
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-muse-spark-1-2@1
+set:
+  provider: kyma/kyma@1
+  model: muse-spark-1.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.773000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.025000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-muse-spark-1-2@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/muse-spark-1.3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9659078134352565014'
+  name: muse-spark-1-3
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-muse-spark-1-3@1
+set:
+  provider: kyma/kyma@1
+  model: muse-spark-1.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '1.688000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.738000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-muse-spark-1-3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/muse-spark-open
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2910208748117323110'
+  name: muse-spark-open
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-muse-spark-open@1
+set:
+  provider: kyma/kyma@1
+  model: muse-spark-open
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 943718
+  price:
+    uncached_input_tokens:
+      amount: '1.688000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '5.738000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-muse-spark-open@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/muse-wonder
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9848039148126989909'
+  name: muse-wonder
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-muse-wonder@1
+set:
+  provider: kyma/kyma@1
+  model: muse-wonder
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    pdf: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 943718
+  price:
+    uncached_input_tokens:
+      amount: '5.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '27.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-muse-wonder@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/nemotron-3.5-super-vl
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8225771467322501667'
+  name: nemotron-3-5-super-vl
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-nemotron-3-5-super-vl@1
+set:
+  provider: kyma/kyma@1
+  model: nemotron-3.5-super-vl
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 235929
+  price:
+    cache_read_tokens:
+      amount: '0.0135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.081000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.4725000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-nemotron-3-5-super-vl@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/nemotron-3-ultra-550b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2384208345750706371'
+  name: nemotron-3-ultra-550b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-nemotron-3-ultra-550b@1
+set:
+  provider: kyma/kyma@1
+  model: nemotron-3-ultra-550b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.675000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.375000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-nemotron-3-ultra-550b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen-3-32b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10596970787211597159'
+  name: qwen-3-32b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen-3-32b@1
+set:
+  provider: kyma/kyma@1
+  model: qwen-3-32b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 32768
+    output: 8192
+  price:
+    uncached_input_tokens:
+      amount: '0.108000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.378000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen-3-32b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen-3.6-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5185099088891905823'
+  name: qwen-3-6-plus
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen-3-6-plus@1
+set:
+  provider: kyma/kyma@1
+  model: qwen-3.6-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.4388000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.633000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.755000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.265000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen-3-6-plus@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen-3.7-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13422567265262172359'
+  name: qwen-3-7-max
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen-3-7-max@1
+set:
+  provider: kyma/kyma@1
+  model: qwen-3.7-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.16875000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.071000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.207000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen-3-7-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen-3.7-plus
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15549829019483274649'
+  name: qwen-3-7-plus
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen-3-7-plus@1
+set:
+  provider: kyma/kyma@1
+  model: qwen-3.7-plus
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.0864000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4325000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.731000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '1.296000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '5.184000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen-3-7-plus@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen-3.8-max
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11368240735263917450'
+  name: qwen-3-8-max
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen-3-8-max@1
+set:
+  provider: kyma/kyma@1
+  model: qwen-3.8-max
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    cache_read_tokens:
+      amount: '0.2781000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '2.228000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '6.684000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen-3-8-max@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen-3-coder
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3558210551679939853'
+  name: qwen-3-coder
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen-3-coder@1
+set:
+  provider: kyma/kyma@1
+  model: qwen-3-coder
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 131072
+    output: 32768
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3546000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.612000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen-3-coder@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen3.7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11031428039461173130'
+  name: qwen3-7-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen3-7-flash@1
+set:
+  provider: kyma/kyma@1
+  model: qwen3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.0081000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.0435000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1886000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+rules:
+  input-cost-per-token-above-256k-tokens:
+    when: usage.input_tokens > 256000
+    priority: 356
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.27000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '1.08000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+  input-cost-per-token-above-32k-tokens:
+    when: usage.input_tokens > 32000
+    priority: 132
+    set:
+      price:
+        uncached_input_tokens:
+          amount: '0.135000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+        output_tokens:
+          amount: '0.54000000'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen3.8-27b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14853822382176480330'
+  name: qwen3-8-27b
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-qwen3-8-27b@1
+set:
+  provider: kyma/kyma@1
+  model: qwen3.8-27b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.3826000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.732000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-qwen3-8-27b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/qwen3.8-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16351720580013272350'
+  name: qwen3-8-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/qwen-qwen3-8-flash@1
+set:
+  provider: kyma/kyma@1
+  model: qwen3.8-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1000000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.2045000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.641000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/sonar
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5535023017775321587'
+  name: sonar
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-sonar@1
+set:
+  provider: kyma/kyma@1
+  model: sonar
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    prompt_caching: {}
+  limits:
+    input: 127072
+    output: 4096
+  price:
+    uncached_input_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-sonar@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/sonar-pro
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4237329028671508742'
+  name: sonar-pro
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-sonar-pro@1
+set:
+  provider: kyma/kyma@1
+  model: sonar-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    prompt_caching: {}
+  limits:
+    input: 200000
+    output: 8000
+  price:
+    uncached_input_tokens:
+      amount: '4.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '20.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-sonar-pro@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/step-3.7-flash
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17114399529510932019'
+  name: step-3-7-flash
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-step-3-7-flash@1
+set:
+  provider: kyma/kyma@1
+  model: step-3.7-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 256000
+    output: 8192
+  price:
+    cache_read_tokens:
+      amount: '0.054000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.2229000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.282000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-step-3-7-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: kyma/step-5-preview
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13384997456410749547'
+  name: step-5-preview
+  namespace: kyma
+  revision: '1'
+use: base-models/kyma-step-5-preview@1
+set:
+  provider: kyma/kyma@1
+  model: step-5-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  limits:
+    input: 1048576
+    output: 64000
+  price:
+    cache_read_tokens:
+      amount: '0.135000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.35000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.645000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/kyma-step-5-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

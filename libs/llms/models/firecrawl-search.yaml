@@ -1,0 +1,142 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8675323386670656958'
+  name: firecrawl-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: firecrawl/firecrawl@1
+  model: search
+  price: unknown
+rules:
+  price-range-1:
+    when: request.max_results >= 1 && request.max_results <= 10
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00166'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-10:
+    when: request.max_results >= 91 && request.max_results <= 100
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.0166'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-2:
+    when: request.max_results >= 11 && request.max_results <= 20
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00332'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-3:
+    when: request.max_results >= 21 && request.max_results <= 30
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00498'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-4:
+    when: request.max_results >= 31 && request.max_results <= 40
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00664'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-5:
+    when: request.max_results >= 41 && request.max_results <= 50
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.0083'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-6:
+    when: request.max_results >= 51 && request.max_results <= 60
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.00996'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-7:
+    when: request.max_results >= 61 && request.max_results <= 70
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.01162'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-8:
+    when: request.max_results >= 71 && request.max_results <= 80
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.01328'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true
+  price-range-9:
+    when: request.max_results >= 81 && request.max_results <= 90
+    priority: 20000
+    set:
+      price:
+        search_queries:
+          amount: '0.01494'
+          per:
+            quantity: '1'
+            unit: query
+          currency: USD
+          note: Reference tariff from firecrawl/search@1.
+          estimate: true

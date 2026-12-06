@@ -1,0 +1,2850 @@
+# Nvidia NIM (`nvidia_nim`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: nvidia_nim
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '6178647896368449753'
+  name: nvidia
+  namespace: nvidia
+  revision: '1'
+set:
+  config_url: https://integrate.api.nvidia.com/v1/models
+  connection:
+    protocol: openai
+    baseUrl: https://integrate.api.nvidia.com/v1
+  authentication:
+    type: api_key
+    placement:
+      type: header
+      name: Authorization
+      prefix: 'Bearer '
+  models:
+    01-ai-yi-large: nvidia/01-ai-yi-large@1
+    bigcode-starcoder2-15b: nvidia/bigcode-starcoder2-15b@1
+    databricks-dbrx-instruct: nvidia/databricks-dbrx-instruct@1
+    deepseek-ai-deepseek-v4-1-flash: nvidia/deepseek-ai-deepseek-v4-1-flash@1
+    google-codegemma-7b: nvidia/google-codegemma-7b@1
+    google-diffusiongemma-26b-a4b-it: nvidia/google-diffusiongemma-26b-a4b-it@1
+    google-gemma-2b: nvidia/google-gemma-2b@1
+    google-gemma-4-31b-it: nvidia/google-gemma-4-31b-it@1
+    ibm-granite-8b-code-instruct: nvidia/ibm-granite-8b-code-instruct@1
+    meta-llama-3-2-90b-vision-instruct: nvidia/meta-llama-3-2-90b-vision-instruct@1
+    meta-llama-guard-4-12b: nvidia/meta-llama-guard-4-12b@1
+    meta-llama2-70b: nvidia/meta-llama2-70b@1
+    meta-muse-glimmer-30b: nvidia/meta-muse-glimmer-30b@1
+    minimaxai-minimax-m3-1-flash: nvidia/minimaxai-minimax-m3-1-flash@1
+    mistralai-mistral-large-4-1t-a52b: nvidia/mistralai-mistral-large-4-1t-a52b@1
+    moonshotai-kimi-k3-1-pro: nvidia/moonshotai-kimi-k3-1-pro@1
+    nv-mistralai-mistral-nemo-12b-instruct: nvidia/nv-mistralai-mistral-nemo-12b-instruct@1
+    nvidia-cosmos-reason2-8b: nvidia/nvidia-cosmos-reason2-8b@1
+    nvidia-ising-calibration-1-5-31b: nvidia/nvidia-ising-calibration-1-5-31b@1
+    nvidia-llama-3-2-nv-rerankqa-1b-v2: nvidia/nvidia-llama-3-2-nv-rerankqa-1b-v2@1
+    nvidia-llama-nemotron-embed-vl-1b-v2: nvidia/nvidia-llama-nemotron-embed-vl-1b-v2@1
+    nvidia-nemotron-3-5-bolt-e4b: nvidia/nvidia-nemotron-3-5-bolt-e4b@1
+    nvidia-nemotron-3-5-content-safety: nvidia/nvidia-nemotron-3-5-content-safety@1
+    nvidia-nemotron-3-5-lightning-30b-a3b: nvidia/nvidia-nemotron-3-5-lightning-30b-a3b@1
+    nvidia-nemotron-3-5-super-vl-120b-a12b: nvidia/nvidia-nemotron-3-5-super-vl-120b-a12b@1
+    nvidia-nemotron-3-embed-1b: nvidia/nvidia-nemotron-3-embed-1b@1
+    nvidia-nemotron-3-nano-omni-30b-a3b-reasoning: nvidia/nvidia-nemotron-3-nano-omni-30b-a3b-reasoning@1
+    nvidia-nemotron-3-super-120b-a12b: nvidia/nvidia-nemotron-3-super-120b-a12b@1
+    nvidia-nemotron-3-ultra-550b-a55b: nvidia/nvidia-nemotron-3-ultra-550b-a55b@1
+    nvidia-nv-rerankqa-mistral-4b-v3: nvidia/nvidia-nv-rerankqa-mistral-4b-v3@1
+    nvidia-riva-translate-4b-instruct-v2: nvidia/nvidia-riva-translate-4b-instruct-v2@1
+    openai-gpt-oss-20b: nvidia/openai-gpt-oss-20b@1
+    poolside-laguna-xs-2-1: nvidia/poolside-laguna-xs-2-1@1
+    ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2: nvidia/ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2@1
+    stepfun-ai-step-5-preview: nvidia/stepfun-ai-step-5-preview@1
+    writer-palmyra-fin-70b-32k: nvidia/writer-palmyra-fin-70b-32k@1
+    writer-palmyra-med-70b: nvidia/writer-palmyra-med-70b@1
+    writer-palmyra-med-70b-32k: nvidia/writer-palmyra-med-70b-32k@1
+---
+# Registry: nvidia_nim/01-ai/yi-large
+# Provider source: https://build.nvidia.com/01-ai/yi-large.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7956326080410719801'
+  name: 01-ai-yi-large
+  namespace: nvidia
+  revision: '1'
+use: base-models/accounts-fireworks-models-yi-large@1
+set:
+  price:
+    output_tokens:
+      amount: '3.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ctrlaltdebrief.com/tools/pricing/models/yi-large
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/yi-large. Archived price for the exact Fireworks model offer.
+    uncached_input_tokens:
+      amount: '3.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ctrlaltdebrief.com/tools/pricing/models/yi-large
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/yi-large. Archived price for the exact Fireworks model offer.
+  provider: nvidia/nvidia@1
+  model: 01-ai/yi-large
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/accounts-fireworks-models-yi-large@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/ai21labs/jamba-1.5-large-instruct
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17762946054854169144'
+  name: ai21labs-jamba-1-5-large-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-ai21labs-jamba-1-5-large-instruct@1
+set:
+  provider: nvidia/nvidia@1
+  model: ai21labs/jamba-1.5-large-instruct
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba 1.5 Large.
+    output_tokens:
+      amount: '8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Jamba 1.5 Large.
+fallback:
+  price:
+  - use: base-models/nvidia-ai21labs-jamba-1-5-large-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/bigcode/starcoder2-15b
+# Provider source: https://build.nvidia.com/bigcode/starcoder2-15b.md
+# Upstream operation paths in registry: /v1/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14921779519111142019'
+  name: bigcode-starcoder2-15b
+  namespace: nvidia
+  revision: '1'
+use: base-models/accounts-fireworks-models-starcoder2-15b@1
+set:
+  price:
+    output_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://impulse.viveshy.com/models/other/starcoder2-15b
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/starcoder2-15b. Archived price for the exact Fireworks model offer.
+    uncached_input_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://impulse.viveshy.com/models/other/starcoder2-15b
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/starcoder2-15b. Archived price for the exact Fireworks model offer.
+  provider: nvidia/nvidia@1
+  model: bigcode/starcoder2-15b
+  operations:
+  - completion
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/accounts-fireworks-models-starcoder2-15b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/databricks/dbrx-instruct
+# Provider source: https://build.nvidia.com/databricks/dbrx-instruct.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10206960023804575043'
+  name: databricks-dbrx-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/accounts-fireworks-models-dbrx-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '1.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ctrlaltdebrief.com/tools/pricing/models/dbrx-instruct
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/dbrx-instruct. Archived price for the exact Fireworks model offer.
+    uncached_input_tokens:
+      amount: '1.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://ctrlaltdebrief.com/tools/pricing/models/dbrx-instruct
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/dbrx-instruct. Archived price for the exact Fireworks model offer.
+  provider: nvidia/nvidia@1
+  model: databricks/dbrx-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/accounts-fireworks-models-dbrx-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/deepseek-ai/deepseek-v4.1-flash
+# Provider source: https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash.md
+# Upstream operation paths in registry: /v1/chat/completions
+# The model card specifies a shared context ceiling. https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash.md
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10185736646339323252'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: nvidia
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: nvidia/nvidia@1
+  model: deepseek-ai/deepseek-v4.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for deepseek-ai/DeepSeek-V4.1-Flash.
+    output_tokens:
+      amount: '1.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for deepseek-ai/DeepSeek-V4.1-Flash.
+    cache_read_tokens:
+      amount: '0.006'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for deepseek-ai/DeepSeek-V4.1-Flash.
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/google/codegemma-7b
+# Provider source: https://build.nvidia.com/google/codegemma-7b.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17927388982461529747'
+  name: google-codegemma-7b
+  namespace: nvidia
+  revision: '1'
+use: base-models/accounts-fireworks-models-codegemma-7b@1
+set:
+  price:
+    output_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://agent2l.com/models/codegemma-7b
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/codegemma-7b. Archived price for the exact Fireworks model offer.
+    uncached_input_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://agent2l.com/models/codegemma-7b
+      note: Fireworks historical serverless offer reference rate for accounts/fireworks/models/codegemma-7b. Archived price for the exact Fireworks model offer.
+  provider: nvidia/nvidia@1
+  model: google/codegemma-7b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/accounts-fireworks-models-codegemma-7b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/google/diffusiongemma-26b-a4b-it
+# Provider source: https://build.nvidia.com/google/diffusiongemma-26b-a4b-it.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18113282405563194231'
+  name: google-diffusiongemma-26b-a4b-it
+  namespace: nvidia
+  revision: '1'
+use: base-models/google-diffusiongemma-26b-a4b-it@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.025'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nano-gpt.com/models/text/google/diffusiongemma
+      note: NanoGPT routed API reference for DiffusionGemma 26B-A4B IT.
+    output_tokens:
+      amount: '0.15'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nano-gpt.com/models/text/google/diffusiongemma
+      note: NanoGPT routed API reference for DiffusionGemma 26B-A4B IT.
+    uncached_input_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nano-gpt.com/models/text/google/diffusiongemma
+      note: NanoGPT routed API reference for DiffusionGemma 26B-A4B IT.
+  provider: nvidia/nvidia@1
+  model: google/diffusiongemma-26b-a4b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  limits:
+    context: 262144
+    output: 32768
+fallback:
+  price:
+  - use: base-models/google-diffusiongemma-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/google/gemma-2b
+# Provider source: https://build.nvidia.com/google/gemma-2b.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16638972526353266494'
+  name: google-gemma-2b
+  namespace: nvidia
+  revision: '1'
+use: base-models/google-gemma-2b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.064'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2b
+      note: Featherless metered API reference rate for google/gemma-2b.
+    output_tokens:
+      amount: '1.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2b
+      note: Featherless metered API reference rate for google/gemma-2b.
+    uncached_input_tokens:
+      amount: '0.32'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/google/gemma-2b
+      note: Featherless metered API reference rate for google/gemma-2b.
+  provider: nvidia/nvidia@1
+  model: google/gemma-2b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/google-gemma-2b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/google/gemma-3-12b-it
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+# Historical limits for this retired deployment. https://github.com/anomalyco/models.dev/blob/5c40e591a65246bcbf2e6a890d90516086ba72de/providers/nvidia/models/google/gemma-3-12b-it.toml
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4744346460988402124'
+  name: google-gemma-3-12b-it
+  namespace: nvidia
+  revision: '1'
+use: base-models/google-gemma-3-12b-it@1
+set:
+  provider: nvidia/nvidia@1
+  model: google/gemma-3-12b-it
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for google/gemma-3-12b-it.
+    output_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for google/gemma-3-12b-it.
+  limits:
+    output: 16384
+fallback:
+  price:
+  - use: base-models/google-gemma-3-12b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/google/gemma-3-4b-it
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+# Historical limits for this retired deployment. https://github.com/anomalyco/models.dev/blob/5c40e591a65246bcbf2e6a890d90516086ba72de/providers/nvidia/models/google/gemma-3-4b-it.toml
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6091590183927593461'
+  name: google-gemma-3-4b-it
+  namespace: nvidia
+  revision: '1'
+use: base-models/google-gemma-3-4b-it@1
+set:
+  provider: nvidia/nvidia@1
+  model: google/gemma-3-4b-it
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for google/gemma-3-4b-it.
+    output_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for google/gemma-3-4b-it.
+  limits:
+    output: 16384
+fallback:
+  price:
+  - use: base-models/google-gemma-3-4b-it@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/google/gemma-4-31b-it
+# Provider source: https://build.nvidia.com/google/gemma-4-31b-it.md
+# Upstream operation paths in registry: /v1/chat/completions
+# The model card lists a 262,144-token context. https://build.nvidia.com/google/gemma-4-31b-it.md
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9732018259411275501'
+  name: google-gemma-4-31b-it
+  namespace: nvidia
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: nvidia/nvidia@1
+  model: google/gemma-4-31b-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for google/gemma-4-31b-it.
+    output_tokens:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for google/gemma-4-31b-it.
+  limits:
+    context: 262144
+    output: 16384
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/ibm/granite-3.0-8b-instruct
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18349952872515155911'
+  name: ibm-granite-3-0-8b-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/ibm-granite-granite-3-0-8b-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '0.25'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://replicate.com/ibm-granite/granite-3.0-8b-instruct
+      note: Replicate historical token rate reference rate for ibm-granite/granite-3.0-8b-instruct.
+    uncached_input_tokens:
+      amount: '0.05'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://replicate.com/ibm-granite/granite-3.0-8b-instruct
+      note: Replicate historical token rate reference rate for ibm-granite/granite-3.0-8b-instruct.
+  provider: nvidia/nvidia@1
+  model: ibm/granite-3.0-8b-instruct
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-3-0-8b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/ibm/granite-8b-code-instruct
+# Provider source: https://build.nvidia.com/ibm/granite-8b-code-instruct.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13406655654655883069'
+  name: ibm-granite-8b-code-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/ibm-granite-8b-code-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '0.636'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models
+      note: IBM watsonx.ai published text rate reference rate for ibm/granite-8b-code-instruct. IBM lists this checkpoint as deprecated.
+    uncached_input_tokens:
+      amount: '0.636'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.ibm.com/docs/en/watsonx/saas?topic=solutions-supported-foundation-models
+      note: IBM watsonx.ai published text rate reference rate for ibm/granite-8b-code-instruct. IBM lists this checkpoint as deprecated.
+  provider: nvidia/nvidia@1
+  model: ibm/granite-8b-code-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/ibm-granite-8b-code-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/meta/llama-3.2-90b-vision-instruct
+# Provider source: https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12172310894936764269'
+  name: meta-llama-3-2-90b-vision-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/meta-llama-llama-3-2-90b-vision-instruct@1
+set:
+  provider: nvidia/nvidia@1
+  model: meta/llama-3.2-90b-vision-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    tool_call: {}
+    structured_output: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.72'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3.2 90B.
+    output_tokens:
+      amount: '0.72'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json
+      note: Reference estimate using Amazon Bedrock US East (N. Virginia) price list for Llama 3.2 90B.
+  limits:
+    context: 131072
+    output: 8192
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-2-90b-vision-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/meta/llama-guard-4-12b
+# Provider source: https://build.nvidia.com/meta/llama-guard-4-12b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2248620971526785808'
+  name: meta-llama-guard-4-12b
+  namespace: nvidia
+  revision: '1'
+use: base-models/meta-llama-llama-guard-4-12b@1
+set:
+  provider: nvidia/nvidia@1
+  model: meta/llama-guard-4-12b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    structured_output: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.18'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-guard-4-12b.
+    output_tokens:
+      amount: '0.18'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for meta-llama/llama-guard-4-12b.
+  limits:
+    context: 163840
+    output: 16384
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-guard-4-12b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/meta/llama2-70b
+# Provider source: https://build.nvidia.com/meta/llama2-70b.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5178433409041977290'
+  name: meta-llama2-70b
+  namespace: nvidia
+  revision: '1'
+use: base-models/meta-llama-llama2-70b@1
+set:
+  provider: nvidia/nvidia@1
+  model: meta/llama2-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.65'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-70b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-70b.
+    output_tokens:
+      amount: '2.75'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://replicate.com/meta/llama-2-70b
+      note: Reference estimate using replicate published rate in the catalog for meta/llama-2-70b.
+fallback:
+  price:
+  - use: base-models/meta-llama-llama2-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/meta/muse-glimmer-30b
+# Provider source: https://build.nvidia.com/meta/muse-glimmer-30b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6141282260379545914'
+  name: meta-muse-glimmer-30b
+  namespace: nvidia
+  revision: '1'
+use: base-models/meta-llama-muse-glimmer-30b@1
+set:
+  provider: nvidia/nvidia@1
+  model: meta/muse-glimmer-30b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 131072
+    output: 16384
+  price:
+    uncached_input_tokens:
+      amount: '0.35'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for meta-models/Muse-Glimmer-30B.
+    output_tokens:
+      amount: '1.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for meta-models/Muse-Glimmer-30B.
+    cache_read_tokens:
+      amount: '0.04'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for meta-models/Muse-Glimmer-30B.
+fallback:
+  price:
+  - use: base-models/meta-llama-muse-glimmer-30b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/microsoft/phi-3.5-moe-instruct
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13361728246228714034'
+  name: microsoft-phi-3-5-moe-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/microsoft-phi-3-5-moe-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '0.64000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://prices.azure.com/api/retail/prices?%24filter=contains%28meterName%2C%20%27Phi%27%29
+      note: Microsoft Azure East US standard inference reference rate for microsoft/Phi-3.5-MoE-instruct.
+    uncached_input_tokens:
+      amount: '0.16000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://prices.azure.com/api/retail/prices?%24filter=contains%28meterName%2C%20%27Phi%27%29
+      note: Microsoft Azure East US standard inference reference rate for microsoft/Phi-3.5-MoE-instruct.
+  provider: nvidia/nvidia@1
+  model: microsoft/phi-3.5-moe-instruct
+fallback:
+  price:
+  - use: base-models/microsoft-phi-3-5-moe-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/minimaxai/minimax-m3.1-flash
+# Provider source: https://build.nvidia.com/minimaxai/minimax-m3.1-flash.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14368729813933039695'
+  name: minimaxai-minimax-m3-1-flash
+  namespace: nvidia
+  revision: '1'
+use: base-models/minimax-minimax-m3-1-flash@1
+set:
+  provider: nvidia/nvidia@1
+  model: minimaxai/minimax-m3.1-flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    video: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 1048576
+    output: 65536
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for MiniMaxAI/MiniMax-M3.1-Flash.
+    output_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for MiniMaxAI/MiniMax-M3.1-Flash.
+    cache_read_tokens:
+      amount: '0.015'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for MiniMaxAI/MiniMax-M3.1-Flash.
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3-1-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/mistralai/codestral-22b-instruct-v0.1
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2367981783121912354'
+  name: mistralai-codestral-22b-instruct-v0-1
+  namespace: nvidia
+  revision: '1'
+use: base-models/codestral-2405@1
+set:
+  price:
+    output_tokens:
+      amount: '0.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Codestral pricing reference rate for codestral-2405.
+    uncached_input_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Codestral pricing reference rate for codestral-2405.
+  provider: nvidia/nvidia@1
+  model: mistralai/codestral-22b-instruct-v0.1
+fallback:
+  price:
+  - use: base-models/codestral-2405@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/mistralai/mistral-7b-instruct-v0.3
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+# Historical limits for this retired deployment. https://github.com/anomalyco/models.dev/blob/5c40e591a65246bcbf2e6a890d90516086ba72de/providers/nvidia/models/mistralai/mistral-7b-instruct-v0.3.toml
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1036629103019352168'
+  name: mistralai-mistral-7b-instruct-v0-3
+  namespace: nvidia
+  revision: '1'
+use: base-models/mistralai-mistral-7b-instruct-v0-3@1
+set:
+  provider: nvidia/nvidia@1
+  model: mistralai/mistral-7b-instruct-v0.3
+  price:
+    uncached_input_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.together.ai/v1/models
+      note: Reference estimate using together published rate in the catalog for mistralai/Mistral-7B-Instruct-v0.3.
+    output_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://api.together.ai/v1/models
+      note: Reference estimate using together published rate in the catalog for mistralai/Mistral-7B-Instruct-v0.3.
+  limits:
+    context: 65536
+    output: 65536
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-7b-instruct-v0-3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/mistralai/mistral-large-2-instruct
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18097847234494898700'
+  name: mistralai-mistral-large-2-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/mistral-large-2407@1
+set:
+  price:
+    output_tokens:
+      amount: '6.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Mistral Large 2 pricing reference rate for mistral-large-2407.
+    uncached_input_tokens:
+      amount: '2.00'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://mistral.ai/news/september-24-release/
+      note: Mistral La Plateforme historical Mistral Large 2 pricing reference rate for mistral-large-2407.
+  provider: nvidia/nvidia@1
+  model: mistralai/mistral-large-2-instruct
+fallback:
+  price:
+  - use: base-models/mistral-large-2407@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/mistralai/mistral-large-4-1t-a52b
+# Provider source: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4195661466801356685'
+  name: mistralai-mistral-large-4-1t-a52b
+  namespace: nvidia
+  revision: '1'
+use: base-models/mistralai-mistral-large-4-1t-a52b@1
+set:
+  provider: nvidia/nvidia@1
+  model: mistralai/mistral-large-4-1t-a52b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsLogprobs: false
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+  limits:
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.7'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for mistralai/Mistral-Large-4-1T-A52B.
+    output_tokens:
+      amount: '2.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for mistralai/Mistral-Large-4-1T-A52B.
+    cache_read_tokens:
+      amount: '0.07'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for mistralai/Mistral-Large-4-1T-A52B.
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-large-4-1t-a52b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/moonshotai/kimi-k2.6
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15115371245128486563'
+  name: moonshotai-kimi-k2-6
+  namespace: nvidia
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: nvidia/nvidia@1
+  model: moonshotai/kimi-k2.6
+  price:
+    uncached_input_tokens:
+      amount: '0.65'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for moonshotai/kimi-k2.6.
+    output_tokens:
+      amount: '3.41'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for moonshotai/kimi-k2.6.
+    cache_read_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for moonshotai/kimi-k2.6.
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/moonshotai/kimi-k3.1-pro
+# Provider source: https://integrate.api.nvidia.com/v1/models
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12274373606202547370'
+  name: moonshotai-kimi-k3-1-pro
+  namespace: nvidia
+  revision: '1'
+use: base-models/moonshotai-kimi-k3-1-pro@1
+set:
+  provider: nvidia/nvidia@1
+  model: moonshotai/kimi-k3.1-pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsLogprobs: false
+  price:
+    uncached_input_tokens:
+      amount: '2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for moonshotai/Kimi-K3.1-Pro.
+    output_tokens:
+      amount: '10'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for moonshotai/Kimi-K3.1-Pro.
+    cache_read_tokens:
+      amount: '0.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for moonshotai/Kimi-K3.1-Pro.
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k3-1-pro@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nv-mistralai/mistral-nemo-12b-instruct
+# Provider source: https://build.nvidia.com/nv-mistralai/mistral-nemo-12b-instruct.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16796205098376844623'
+  name: nv-mistralai-mistral-nemo-12b-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/mistralai-mistral-nemo-instruct-2407@1
+set:
+  price:
+    output_tokens:
+      amount: '0.030'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/mistralai/Mistral-Nemo-Instruct-2407
+      note: DeepInfra standard inference reference rate for mistralai/Mistral-Nemo-Instruct-2407.
+    uncached_input_tokens:
+      amount: '0.029'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/mistralai/Mistral-Nemo-Instruct-2407
+      note: DeepInfra standard inference reference rate for mistralai/Mistral-Nemo-Instruct-2407.
+  provider: nvidia/nvidia@1
+  model: nv-mistralai/mistral-nemo-12b-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/mistralai-mistral-nemo-instruct-2407@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/cosmos-reason2-8b
+# Provider source: https://build.nvidia.com/nvidia/cosmos-reason2-8b/modelcard
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6090831360679214242'
+  name: nvidia-cosmos-reason2-8b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-cosmos-reason2-8b@1
+set:
+  price:
+    provider_requests:
+      amount: '1'
+      per:
+        quantity: '1000'
+        unit: request
+      currency: USD
+      estimate: true
+      source: https://www.openrobotics.dev/models/nvidia/cosmos-reason-2
+      note: OpenRobotics hosted inference reference rate for nvidia/Cosmos-Reason2-8B.
+  provider: nvidia/nvidia@1
+  model: nvidia/cosmos-reason2-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 131072
+    output: 4096
+fallback:
+  price:
+  - use: base-models/nvidia-cosmos-reason2-8b@1
+    fields:
+    - provider_requests
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/ising-calibration-1.5-31b
+# Provider source: https://build.nvidia.com/nvidia/ising-calibration-1.5-31b.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4833553303393969586'
+  name: nvidia-ising-calibration-1-5-31b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-ising-calibration-1-5-31b@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/ising-calibration-1.5-31b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "nvidia_build_trial"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://build.nvidia.com/nvidia/ising-calibration-1.5-31b?section=deploy
+          note: Free NVIDIA Build prototyping endpoint. The rate applies during the NVIDIA API trial.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://build.nvidia.com/nvidia/ising-calibration-1.5-31b?section=deploy
+          note: Free NVIDIA Build prototyping endpoint. The rate applies during the NVIDIA API trial.
+fallback:
+  price:
+  - use: base-models/nvidia-ising-calibration-1-5-31b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/llama-3.1-nemotron-70b-instruct
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12476898378581906429'
+  name: nvidia-llama-3-1-nemotron-70b-instruct
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-llama-3-1-nemotron-70b-instruct@1
+set:
+  price:
+    output_tokens:
+      amount: '0.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.edenai.co/models?q=llama
+      note: Eden AI reference rate for nvidia/llama-3.1-nemotron-70b-instruct.
+    uncached_input_tokens:
+      amount: '0.60'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.edenai.co/models?q=llama
+      note: Eden AI reference rate for nvidia/llama-3.1-nemotron-70b-instruct.
+  provider: nvidia/nvidia@1
+  model: nvidia/llama-3.1-nemotron-70b-instruct
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-1-nemotron-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/llama-3.1-nemotron-safety-guard-8b-v3
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3865645480877291412'
+  name: nvidia-llama-3-1-nemotron-safety-guard-8b-v3
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-llama-3-1-nemotron-safety-guard-8b-v3@1
+set:
+  price:
+    output_tokens:
+      amount: '0.32'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3.
+    uncached_input_tokens:
+      amount: '0.20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3.
+  provider: nvidia/nvidia@1
+  model: nvidia/llama-3.1-nemotron-safety-guard-8b-v3
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-1-nemotron-safety-guard-8b-v3@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/llama-3.1-nemotron-ultra-253b-v1
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+# Historical limits for this retired deployment. https://github.com/anomalyco/models.dev/blob/5c40e591a65246bcbf2e6a890d90516086ba72de/providers/nvidia/models/nvidia/llama-3.1-nemotron-ultra-253b-v1.toml
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2470822514052296988'
+  name: nvidia-llama-3-1-nemotron-ultra-253b-v1
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/llama-3.1-nemotron-ultra-253b-v1
+  price:
+    uncached_input_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for nvidia/Llama-3.1-Nemotron-Ultra-253B-v1.
+    output_tokens:
+      amount: '1.8'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://nebius.com/prices
+      note: Reference estimate using nebius published rate in the catalog for nvidia/Llama-3.1-Nemotron-Ultra-253B-v1.
+  limits:
+    output: 16384
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-1-nemotron-ultra-253b-v1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/llama-3_2-nv-rerankqa-1b-v2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17461606698914423196'
+  name: nvidia-llama-3-2-nv-rerankqa-1b-v2
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-llama-3-2-nv-rerankqa-1b-v2@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/llama-3_2-nv-rerankqa-1b-v2
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  price:
+    rerank_queries:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-llama-3-2-nv-rerankqa-1b-v2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/llama-nemotron-embed-vl-1b-v2
+# Provider source: https://build.nvidia.com/nvidia/llama-nemotron-embed-vl-1b-v2.md
+# Upstream operation paths in registry: /v1/embeddings
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18313500656411351556'
+  name: nvidia-llama-nemotron-embed-vl-1b-v2
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-llama-nemotron-embed-vl-1b-v2@1
+set:
+  price:
+    input_tokens:
+      amount: '0.010'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/nvidia/llama-nemotron-embed-vl-1b-v2
+      note: DeepInfra embeddings reference rate for nvidia/llama-nemotron-embed-vl-1b-v2.
+  provider: nvidia/nvidia@1
+  model: nvidia/llama-nemotron-embed-vl-1b-v2
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+fallback:
+  price:
+  - use: base-models/nvidia-llama-nemotron-embed-vl-1b-v2@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/llama3-chatqa-1.5-70b
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8059067168965905915'
+  name: nvidia-llama3-chatqa-1-5-70b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-llama3-chatqa-1-5-70b@1
+set:
+  price:
+    output_tokens:
+      amount: '8.30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama3-ChatQA-1.5-70B.
+    uncached_input_tokens:
+      amount: '3.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://api.featherless.ai/v1/models?all=true
+      note: Featherless metered API reference rate for nvidia/Llama3-ChatQA-1.5-70B.
+  provider: nvidia/nvidia@1
+  model: nvidia/llama3-chatqa-1.5-70b
+fallback:
+  price:
+  - use: base-models/nvidia-llama3-chatqa-1-5-70b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3.5-bolt-e4b
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17913922580904546396'
+  name: nvidia-nemotron-3-5-bolt-e4b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-bolt-e4b@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-bolt-e4b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsLogprobs: false
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+  limits:
+    context: 65536
+    output: 65536
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "nvidia_build_trial"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b
+          note: Free NVIDIA Build prototyping endpoint. The rate applies during the NVIDIA API trial.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b
+          note: Free NVIDIA Build prototyping endpoint. The rate applies during the NVIDIA API trial.
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-bolt-e4b@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3.5-content-safety
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3.5-content-safety.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2850915056850419966'
+  name: nvidia-nemotron-3-5-content-safety
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-content-safety@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-content-safety
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.05'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for nvidia/nemotron-3.5-content-safety.
+    output_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for nvidia/nemotron-3.5-content-safety.
+    cache_read_tokens:
+      amount: '0.025'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for nvidia/nemotron-3.5-content-safety.
+  limits:
+    context: 131072
+    output: 4096
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-content-safety@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3.5-embed-1b
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14850473830048184587'
+  name: nvidia-nemotron-3-5-embed-1b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-embed-1b-bf16@1
+set:
+  price:
+    input_image_tokens:
+      amount: '0.035'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3.5-Embed-1B-BF16.
+    input_tokens:
+      amount: '0.015'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3.5-Embed-1B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3.5-Embed-1B-BF16.
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-embed-1b
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-embed-1b-bf16@1
+    fields:
+    - input_image_tokens
+    - input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3.5-embed-8b
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6212103633627578265'
+  name: nvidia-nemotron-3-5-embed-8b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-embed-8b-bf16@1
+set:
+  price:
+    input_image_tokens:
+      amount: '0.070'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3.5-Embed-8B-BF16.
+    input_tokens:
+      amount: '0.035'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3.5-Embed-8B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3.5-Embed-8B-BF16.
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-embed-8b
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-embed-8b-bf16@1
+    fields:
+    - input_image_tokens
+    - input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3.5-lightning-30b-a3b
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6919250664640157149'
+  name: nvidia-nemotron-3-5-lightning-30b-a3b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-lightning-30b-a3b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.03'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3_5-Lightning
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3_5-Lightning. Public BF16 endpoint.
+    output_tokens:
+      amount: '0.24'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3_5-Lightning
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3_5-Lightning. Public BF16 endpoint.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3_5-Lightning
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3_5-Lightning. Public BF16 endpoint.
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-lightning-30b-a3b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 262144
+    output: 32768
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-lightning-30b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16398286131803676235'
+  name: nvidia-nemotron-3-5-super-vl-120b-a12b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-5-super-vl-120b-a12b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3.5-Super-VL
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3.5-Super-VL. Public BF16 endpoint.
+    output_tokens:
+      amount: '0.90'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3.5-Super-VL
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3.5-Super-VL. Public BF16 endpoint.
+    uncached_input_tokens:
+      amount: '0.30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://nebius.com/models/nvidia/Nemotron-3.5-Super-VL
+      note: Nebius Token Factory reference rate for nvidia/Nemotron-3.5-Super-VL. Public BF16 endpoint.
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3.5-super-vl-120b-a12b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    forced_tool_choice: {}
+    vision: {}
+    reasoning: {}
+  limits:
+    context: 1048576
+    output: 131072
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-5-super-vl-120b-a12b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3-embed-1b
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3-embed-1b.md
+# Upstream operation paths in registry: /v1/embeddings
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2761447885645073153'
+  name: nvidia-nemotron-3-embed-1b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-embed-1b-bf16@1
+set:
+  price:
+    input_tokens:
+      amount: '0.015'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://deepinfra.com/nvidia/Nemotron-3-Embed-1B-BF16
+      note: DeepInfra embeddings reference rate for nvidia/Nemotron-3-Embed-1B-BF16.
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3-embed-1b
+  operations:
+  - embedding
+  capabilities:
+    embedding: {}
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-embed-1b-bf16@1
+    fields:
+    - input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3077701754613781714'
+  name: nvidia-nemotron-3-nano-omni-30b-a3b-reasoning
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-nano-omni-30b-a3b-reasoning@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    audio: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev vultr published offer for nemotron-3-nano-omni-30b-a3b-reasoning.
+    output_tokens:
+      amount: '0.25'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev vultr published offer for nemotron-3-nano-omni-30b-a3b-reasoning.
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-nano-omni-30b-a3b-reasoning@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3-super-120b-a12b
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '262643868696418585'
+  name: nvidia-nemotron-3-super-120b-a12b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-super-120b-a12b@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3-super-120b-a12b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.075'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-super-120b-a12b.
+    output_tokens:
+      amount: '0.4'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-super-120b-a12b.
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-super-120b-a12b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b
+# Provider source: https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing limits checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17591658104297401288'
+  name: nvidia-nemotron-3-ultra-550b-a55b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-3-ultra-550b-a55b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call: {}
+    structured_output: {}
+  limits:
+    context: 1000000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-ultra-550b-a55b.
+    output_tokens:
+      amount: '2.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-ultra-550b-a55b.
+    cache_read_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for nvidia/nemotron-3-ultra-550b-a55b.
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nemotron-nano-3-30b-a3b
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '1266715286238029229'
+  name: nvidia-nemotron-nano-3-30b-a3b
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nemotron-nano-3-30b-a3b@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nemotron-nano-3-30b-a3b
+  price:
+    uncached_input_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models/nvidia/nemotron-3-nano-30b-a3b/endpoints
+      note: Reference estimate using Nebius offer listed by OpenRouter for nvidia/nemotron-3-nano-30b-a3b.
+    output_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models/nvidia/nemotron-3-nano-30b-a3b/endpoints
+      note: Reference estimate using Nebius offer listed by OpenRouter for nvidia/nemotron-3-nano-30b-a3b.
+    cache_read_tokens:
+      amount: '0.012'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models/nvidia/nemotron-3-nano-30b-a3b/endpoints
+      note: Reference estimate using Nebius offer listed by OpenRouter for nvidia/nemotron-3-nano-30b-a3b.
+fallback:
+  price:
+  - use: base-models/nvidia-nemotron-nano-3-30b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/nv-rerankqa-mistral-4b-v3
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13016366051244332231'
+  name: nvidia-nv-rerankqa-mistral-4b-v3
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-nv-rerankqa-mistral-4b-v3@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/nv-rerankqa-mistral-4b-v3
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  price:
+    rerank_queries:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nv-rerankqa-mistral-4b-v3@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: nvidia_nim/nvidia/riva-translate-4b-instruct-v2
+# Provider source: https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9340180027223920510'
+  name: nvidia-riva-translate-4b-instruct-v2
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-riva-translate-4b-instruct-v2@1
+set:
+  provider: nvidia/nvidia@1
+  model: nvidia/riva-translate-4b-instruct-v2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    output: 4096
+  price: unknown
+rules:
+  trial-pricing:
+    when: request.billing_plan == "nvidia_build_trial"
+    priority: 100
+    set:
+      price:
+        input_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2
+          note: Free NVIDIA Build prototyping endpoint. The rate applies during the NVIDIA API trial.
+        output_tokens:
+          amount: '0'
+          currency: USD
+          per:
+            quantity: '1000000'
+            unit: token
+          source: https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2
+          note: Free NVIDIA Build prototyping endpoint. The rate applies during the NVIDIA API trial.
+fallback:
+  price:
+  - use: base-models/nvidia-riva-translate-4b-instruct-v2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/openai/gpt-oss-20b
+# Provider source: https://build.nvidia.com/openai/gpt-oss-20b.md
+# Upstream operation paths in registry: /v1/chat/completions
+# The model card gives an input cap of 128,000 tokens. https://build.nvidia.com/openai/gpt-oss-20b.md
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9976382711322538424'
+  name: openai-gpt-oss-20b
+  namespace: nvidia
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: nvidia/nvidia@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+    reasoning: {}
+    structured_output: {}
+  limits:
+    context: 131072
+    input: 128000
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    output_tokens:
+      amount: '0.36'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+    cache_read_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for openai/gpt-oss-20b.
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/poolside/laguna-xs-2.1
+# Provider source: https://build.nvidia.com/poolside/laguna-xs-2.1.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5724731782533569681'
+  name: poolside-laguna-xs-2-1
+  namespace: nvidia
+  revision: '1'
+use: base-models/poolside-laguna-xs-2-1@1
+set:
+  price:
+    output_tokens:
+      amount: '0.12'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/laguna-xs-2-1/
+      note: OVHcloud AI Endpoints reference rate for laguna-xs-2.1. Public INT4 endpoint.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/laguna-xs-2-1/
+      note: OVHcloud AI Endpoints reference rate for laguna-xs-2.1. Public INT4 endpoint.
+  provider: nvidia/nvidia@1
+  model: poolside/laguna-xs-2.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsLogprobs: false
+    reasoning: {}
+    tool_call: {}
+  limits:
+    context: 262144
+    output: 16384
+fallback:
+  price:
+  - use: base-models/poolside-laguna-xs-2-1@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/ranking/nvidia/llama-3.2-nv-rerankqa-1b-v2
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9230768102125559042'
+  name: ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2
+  namespace: nvidia
+  revision: '1'
+use: base-models/nvidia-ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2@1
+set:
+  provider: nvidia/nvidia@1
+  model: ranking/nvidia/llama-3.2-nv-rerankqa-1b-v2
+  operations:
+  - rerank
+  capabilities:
+    rerank: {}
+  price:
+    rerank_queries:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1'
+        unit: query
+    input_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.0'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-ranking-nvidia-llama-3-2-nv-rerankqa-1b-v2@1
+    fields:
+    - input_tokens
+    - output_tokens
+    - rerank_queries
+    estimate: true
+---
+# Registry: nvidia_nim/stepfun-ai/step-5-preview
+# Provider source: https://build.nvidia.com/stepfun-ai/step-5-preview.md
+# Upstream operation paths in registry: /v1/chat/completions
+# Missing fields checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11659889372989251786'
+  name: stepfun-ai-step-5-preview
+  namespace: nvidia
+  revision: '1'
+use: base-models/stepfun-ai-step-5-preview@1
+set:
+  provider: nvidia/nvidia@1
+  model: stepfun-ai/step-5-preview
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+    forced_tool_choice: {}
+    vision: {}
+    reasoning: {}
+  limits:
+    context: 1048576
+    input: 1048576
+    output: 1048576
+  price:
+    uncached_input_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev stepfun-ai published offer for step-5-preview.
+    output_tokens:
+      amount: '2.7'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev stepfun-ai published offer for step-5-preview.
+    cache_read_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev stepfun-ai published offer for step-5-preview.
+fallback:
+  price:
+  - use: base-models/stepfun-ai-step-5-preview@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/writer/palmyra-fin-70b-32k
+# Provider source: https://build.nvidia.com/writer/palmyra-fin-70b-32k.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15583591706292430328'
+  name: writer-palmyra-fin-70b-32k
+  namespace: nvidia
+  revision: '1'
+use: base-models/writer-palmyra-fin-70b-32k@1
+set:
+  price:
+    output_tokens:
+      amount: '20'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Fin-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Fin-70B-32K.
+    uncached_input_tokens:
+      amount: '12'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Fin-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Fin-70B-32K.
+  provider: nvidia/nvidia@1
+  model: writer/palmyra-fin-70b-32k
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/writer-palmyra-fin-70b-32k@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/writer/palmyra-med-70b
+# Provider source: https://build.nvidia.com/writer/palmyra-med-70b.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16795022286166392950'
+  name: writer-palmyra-med-70b
+  namespace: nvidia
+  revision: '1'
+use: base-models/writer-palmyra-med-70b@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.70'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Med-70B
+      note: Featherless metered API reference rate for Writer/Palmyra-Med-70B.
+    output_tokens:
+      amount: '8.30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Med-70B
+      note: Featherless metered API reference rate for Writer/Palmyra-Med-70B.
+    uncached_input_tokens:
+      amount: '3.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Med-70B
+      note: Featherless metered API reference rate for Writer/Palmyra-Med-70B.
+  provider: nvidia/nvidia@1
+  model: writer/palmyra-med-70b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/writer-palmyra-med-70b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/writer/palmyra-med-70b-32k
+# Provider source: https://build.nvidia.com/writer/palmyra-med-70b-32k.md
+# Upstream operation paths in registry: /v1/chat/completions
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16925492245426675235'
+  name: writer-palmyra-med-70b-32k
+  namespace: nvidia
+  revision: '1'
+use: base-models/writer-palmyra-med-70b-32k@1
+set:
+  price:
+    cache_read_tokens:
+      amount: '0.70'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Med-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Med-70B-32K.
+    output_tokens:
+      amount: '8.30'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Med-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Med-70B-32K.
+    uncached_input_tokens:
+      amount: '3.50'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://featherless.ai/models/Writer/Palmyra-Med-70B-32K
+      note: Featherless metered API reference rate for Writer/Palmyra-Med-70B-32K.
+  provider: nvidia/nvidia@1
+  model: writer/palmyra-med-70b-32k
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+fallback:
+  price:
+  - use: base-models/writer-palmyra-med-70b-32k@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: nvidia_nim/z-ai/glm-5.3-flash
+# Provider source: https://integrate.api.nvidia.com/v1/models
+# Operations: The registry has no recognized operation for this model.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9562001195648853831'
+  name: z-ai-glm-5-3-flash
+  namespace: nvidia
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: nvidia/nvidia@1
+  model: z-ai/glm-5.3-flash
+  price:
+    uncached_input_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for zai-org/GLM-5.3-Flash.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for zai-org/GLM-5.3-Flash.
+    cache_read_tokens:
+      amount: '0.03'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://docs.together.ai/docs/serverless/models.md
+      note: Reference estimate using Together serverless list for zai-org/GLM-5.3-Flash.
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

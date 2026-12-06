@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9620388040905820788'
+  name: google-lyria-realtime-exp
+  namespace: base-models
+  revision: '1'
+set:
+  provider: gemini/gemini@1
+  model: google/lyria-realtime-exp
+  price:
+    output_images:
+      amount: '0.08'
+      per:
+        quantity: '1'
+        unit: image
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models/lyria-realtime-exp
+      note: Reference tariff from gemini/lyria-realtime-exp@1.
+      estimate: true
+    output_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models/lyria-realtime-exp
+      note: Reference tariff from gemini/lyria-realtime-exp@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://ai.google.dev/gemini-api/docs/models/lyria-realtime-exp
+      note: Reference tariff from gemini/lyria-realtime-exp@1.
+      estimate: true

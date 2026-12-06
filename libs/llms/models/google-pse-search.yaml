@@ -1,0 +1,19 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10863329943383050521'
+  name: google-pse-search
+  namespace: base-models
+  revision: '1'
+set:
+  provider: google-pse/google-pse@1
+  model: search
+  price:
+    search_queries:
+      amount: '0.005'
+      per:
+        quantity: '1'
+        unit: query
+      currency: USD
+      note: Reference tariff from google-pse/search@1.
+      estimate: true

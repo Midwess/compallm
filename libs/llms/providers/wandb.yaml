@@ -1,0 +1,2635 @@
+# WandB Inference (`wandb`)
+# Catalog source: lite. See _catalog.yaml for attribution and coverage.
+---
+# Provider adapters: wandb
+# Authentication: Configure from the provider adapter or account requirements.
+apiVersion: compallm/v1alpha1
+kind: Provider
+metadata:
+  id: '16113051982576875935'
+  name: wandb
+  namespace: wandb
+  revision: '1'
+set:
+  config_url: unknown
+  connection:
+    protocol: openai
+    baseUrl: https://api.inference.wandb.ai/v1
+  models:
+    deepseek-ai-deepseek-r1-0528: wandb/deepseek-ai-deepseek-r1-0528@1
+    deepseek-ai-deepseek-v3-0324: wandb/deepseek-ai-deepseek-v3-0324@1
+    deepseek-ai-deepseek-v3-1: wandb/deepseek-ai-deepseek-v3-1@1
+    deepseek-ai-deepseek-v4-1-flash: wandb/deepseek-ai-deepseek-v4-1-flash@1
+    deepseek-ai-deepseek-v4-1-flash-1017: wandb/deepseek-ai-deepseek-v4-1-flash-1017@1
+    deepseek-ai-deepseek-v4-flash-0731: wandb/deepseek-ai-deepseek-v4-flash-0731@1
+    deepseek-ai-deepseek-v4-pro-0813: wandb/deepseek-ai-deepseek-v4-pro-0813@1
+    google-gemma-4-26b-a4b-it: wandb/google-gemma-4-26b-a4b-it@1
+    google-gemma-4-31b-it: wandb/google-gemma-4-31b-it@1
+    ibm-granite-granite-4-2-8b: wandb/ibm-granite-granite-4-2-8b@1
+    meta-llama-llama-3-1-8b-instruct: wandb/meta-llama-llama-3-1-8b-instruct@1
+    meta-llama-llama-3-3-70b-instruct: wandb/meta-llama-llama-3-3-70b-instruct@1
+    meta-llama-llama-4-scout-17b-16e-instruct: wandb/meta-llama-llama-4-scout-17b-16e-instruct@1
+    microsoft-phi-4-mini-instruct: wandb/microsoft-phi-4-mini-instruct@1
+    minimaxai-minimax-m2-5: wandb/minimaxai-minimax-m2-5@1
+    minimaxai-minimax-m3: wandb/minimaxai-minimax-m3@1
+    moonshotai-kimi-k2-5: wandb/moonshotai-kimi-k2-5@1
+    moonshotai-kimi-k2-6: wandb/moonshotai-kimi-k2-6@1
+    moonshotai-kimi-k2-7-code: wandb/moonshotai-kimi-k2-7-code@1
+    moonshotai-kimi-k2-instruct: wandb/moonshotai-kimi-k2-instruct@1
+    nvidia-nvidia-nemotron-3-5-lightning-30b-a3b: wandb/nvidia-nvidia-nemotron-3-5-lightning-30b-a3b@1
+    nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b: wandb/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1
+    nvidia-nvidia-nemotron-3-ultra-550b-a55b: wandb/nvidia-nvidia-nemotron-3-ultra-550b-a55b@1
+    openai-gpt-oss-120b: wandb/openai-gpt-oss-120b@1
+    openai-gpt-oss-20b: wandb/openai-gpt-oss-20b@1
+    qwen-qwen3-235b-a22b-instruct-2507: wandb/qwen-qwen3-235b-a22b-instruct-2507@1
+    qwen-qwen3-235b-a22b-thinking-2507: wandb/qwen-qwen3-235b-a22b-thinking-2507@1
+    qwen-qwen3-6-35b-a3b: wandb/qwen-qwen3-6-35b-a3b@1
+    qwen-qwen3-8-27b: wandb/qwen-qwen3-8-27b@1
+    qwen-qwen3-coder-480b-a35b-instruct: wandb/qwen-qwen3-coder-480b-a35b-instruct@1
+    reflection-beam-1-0-501b-a23b: wandb/reflection-beam-1-0-501b-a23b@1
+    zai-org-glm-4-5: wandb/zai-org-glm-4-5@1
+    zai-org-glm-5-2: wandb/zai-org-glm-5-2@1
+    zai-org-glm-5-3: wandb/zai-org-glm-5-3@1
+    zai-org-glm-5-3-flash: wandb/zai-org-glm-5-3-flash@1
+---
+# Static model listing: deepseek-ai/DeepSeek-R1-0528
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16825268020563698861'
+  name: deepseek-ai-deepseek-r1-0528
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-r1-0528@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-R1-0528
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    reasoning: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-r1-0528.
+    output_tokens:
+      amount: '2.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-r1-0528.
+    cache_read_tokens:
+      amount: '0.35'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for deepseek/deepseek-r1-0528.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 161000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-r1-0528@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: deepseek-ai/DeepSeek-V3-0324
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3206694070823259782'
+  name: deepseek-ai-deepseek-v3-0324
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-0324@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V3-0324
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    prompt_caching: {}
+    tool_call:
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.24'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev edenai published offer for deepseek-v3-0324.
+    output_tokens:
+      amount: '0.9'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev edenai published offer for deepseek-v3-0324.
+    cache_read_tokens:
+      amount: '0.135'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev edenai published offer for deepseek-v3-0324.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 161000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-0324@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V3.1
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+# Static model listing: deepseek-ai/DeepSeek-V3.1
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14508328375549327921'
+  name: deepseek-ai-deepseek-v3-1
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v3-1@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V3.1
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequencyPenalty: {type: number, min: 0, max: 2, step: 0.01}
+        maxTokens: {type: number}
+        max_tokens: {type: number, min: 1, max: 128000}
+        responseFormat: {type: select, choices: [{value: json_schema, fields: {json_schema: {type: json}}}, {value: json_object}, {value: text}], valueKey: type}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        topP: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v3-1@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V4.1-Flash
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14203519381264438220'
+  name: deepseek-ai-deepseek-v4-1-flash
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1049000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.002000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V4.1-Flash-1017
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '11587276007352199368'
+  name: deepseek-ai-deepseek-v4-1-flash-1017
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1049000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.006000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-1-flash-1017@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V4-Flash
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/deepseek-ai/DeepSeek-V4-Flash-0731
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16532083132509102955'
+  name: deepseek-ai-deepseek-v4-flash
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V4-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1049000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.28000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V4-Flash-0731
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8321127070467901191'
+  name: deepseek-ai-deepseek-v4-flash-0731
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V4-Flash-0731
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.27000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-flash-0731@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V4-Pro
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/deepseek-ai/DeepSeek-V4-Pro-0813
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15294637110556532784'
+  name: deepseek-ai-deepseek-v4-pro
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V4-Pro
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1049000
+    output: 1048576
+  price:
+    cache_read_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.55000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 1048576}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/deepseek-ai/DeepSeek-V4-Pro-0813
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10492349074945023326'
+  name: deepseek-ai-deepseek-v4-pro-0813
+  namespace: wandb
+  revision: '1'
+use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+set:
+  provider: wandb/wandb@1
+  model: deepseek-ai/DeepSeek-V4-Pro-0813
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 1049000
+  price:
+    cache_read_tokens:
+      amount: '0.044000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '1.31000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/deepseek-ai-deepseek-v4-pro-0813@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/google/gemma-4-26B-A4B-it
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7833673807993751058'
+  name: google-gemma-4-26b-a4b-it
+  namespace: wandb
+  revision: '1'
+use: base-models/google-gemma-4-26b-a4b-it@1
+set:
+  provider: wandb/wandb@1
+  model: google/gemma-4-26B-A4B-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/google-gemma-4-26b-a4b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/google/gemma-4-31B-it
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9959330231018333553'
+  name: google-gemma-4-31b-it
+  namespace: wandb
+  revision: '1'
+use: base-models/google-gemma-4-31b-it@1
+set:
+  provider: wandb/wandb@1
+  model: google/gemma-4-31B-it
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.34000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/google-gemma-4-31b-it@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/ibm-granite/granite-4.1-8b
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/ibm-granite/granite-4.2-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14421995941173534818'
+  name: ibm-granite-granite-4-1-8b
+  namespace: wandb
+  revision: '1'
+use: base-models/ibm-granite-granite-4-1-8b@1
+set:
+  provider: wandb/wandb@1
+  model: ibm-granite/granite-4.1-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-4-1-8b@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/ibm-granite/granite-4.2-8b
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5812299801636158029'
+  name: ibm-granite-granite-4-2-8b
+  namespace: wandb
+  revision: '1'
+use: base-models/ibm-granite-granite-4-2-8b@1
+set:
+  provider: wandb/wandb@1
+  model: ibm-granite/granite-4.2-8b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 131000
+  price:
+    cache_read_tokens:
+      amount: '0.015000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.06000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/ibm-granite-granite-4-2-8b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/JetBrains/Mellum2-12B-A2.5B-Instruct
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/ibm-granite/granite-4.2-8b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '8267724777848449027'
+  name: jetbrains-mellum2-12b-a2-5b-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/wandb-jetbrains-mellum2-12b-a2-5b-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: JetBrains/Mellum2-12B-A2.5B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+fallback:
+  price:
+  - use: base-models/wandb-jetbrains-mellum2-12b-a2-5b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/meta-llama/Llama-3.1-70B-Instruct
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/meta-llama/Llama-3.3-70B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9624900402525532978'
+  name: meta-llama-llama-3-1-70b-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-70b-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: meta-llama/Llama-3.1-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 131000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.8000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 128000}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-70b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/meta-llama/Llama-3.1-8B-Instruct
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+# Static model listing: meta-llama/Llama-3.1-8B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18162835716552176711'
+  name: meta-llama-llama-3-1-8b-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/meta-llama-llama-3-1-8b-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: meta-llama/Llama-3.1-8B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-1-8b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/meta-llama/Llama-3.3-70B-Instruct
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Static model listing: meta-llama/Llama-3.3-70B-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18409359517033883096'
+  name: meta-llama-llama-3-3-70b-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/meta-llama-llama-3-3-70b-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: meta-llama/Llama-3.3-70B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 128000
+    output: 128000
+  price:
+    uncached_input_tokens:
+      amount: '0.71000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.71000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-3-3-70b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: meta-llama/Llama-4-Scout-17B-16E-Instruct
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18199894900487426092'
+  name: meta-llama-llama-4-scout-17b-16e-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: meta-llama/Llama-4-Scout-17B-16E-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for meta-llama/Llama-4-Scout-17B-16E-Instruct.
+    output_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for meta-llama/Llama-4-Scout-17B-16E-Instruct.
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 64000}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/meta-llama-llama-4-scout-17b-16e-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: microsoft/Phi-4-mini-instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '18060334673013214800'
+  name: microsoft-phi-4-mini-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/microsoft-phi-4-mini-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: microsoft/Phi-4-mini-instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call: {}
+  price:
+    uncached_input_tokens:
+      amount: '0.17'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for phi-4-mini-instruct.
+    output_tokens:
+      amount: '0.68'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for phi-4-mini-instruct.
+    cache_read_tokens:
+      amount: '0.085'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for phi-4-mini-instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/microsoft-phi-4-mini-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: MiniMaxAI/MiniMax-M2.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '165473296484684040'
+  name: minimaxai-minimax-m2-5
+  namespace: wandb
+  revision: '1'
+use: base-models/minimax-minimax-m2-5@1
+set:
+  provider: wandb/wandb@1
+  model: MiniMaxAI/MiniMax-M2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for minimax/minimax-m2.5.
+    output_tokens:
+      amount: '1.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for minimax/minimax-m2.5.
+    cache_read_tokens:
+      amount: '0.06'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for minimax/minimax-m2.5.
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m2-5@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/MiniMaxAI/MiniMax-M3
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4596903918537020292'
+  name: minimaxai-minimax-m3
+  namespace: wandb
+  revision: '1'
+use: base-models/minimax-minimax-m3@1
+set:
+  provider: wandb/wandb@1
+  model: MiniMaxAI/MiniMax-M3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.23000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.96000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/minimax-minimax-m3@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/moonshotai/Kimi-K2.5
+# Provider source: https://wandb.ai/inference/coreweave/cw_moonshotai_Kimi-K2.5
+# Static model listing: moonshotai/Kimi-K2.5
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '6461182061157445533'
+  name: moonshotai-kimi-k2-5
+  namespace: wandb
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-5@1
+set:
+  provider: wandb/wandb@1
+  model: moonshotai/Kimi-K2.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call: {}
+    structured_output:
+      jsonSchema: true
+  limits:
+    input: 262144
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-5@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/moonshotai/Kimi-K2.6
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10400490129494926150'
+  name: moonshotai-kimi-k2-6
+  namespace: wandb
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-6@1
+set:
+  provider: wandb/wandb@1
+  model: moonshotai/Kimi-K2.6
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.65000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.41000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-6@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/moonshotai/Kimi-K2.7-Code
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13657117431185415751'
+  name: moonshotai-kimi-k2-7-code
+  namespace: wandb
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-7-code@1
+set:
+  provider: wandb/wandb@1
+  model: moonshotai/Kimi-K2.7-Code
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-7-code@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: moonshotai/Kimi-K2-Instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17301877607032704233'
+  name: moonshotai-kimi-k2-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/moonshotai-kimi-k2-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: moonshotai/Kimi-K2-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.57'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev jiekou published offer for moonshotai/kimi-k2-instruct.
+    output_tokens:
+      amount: '2.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev jiekou published offer for moonshotai/kimi-k2-instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 128000}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/moonshotai-kimi-k2-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '7119923361083793052'
+  name: nvidia-nvidia-nemotron-3-5-lightning-30b-a3b
+  namespace: wandb
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-lightning-30b-a3b@1
+set:
+  provider: wandb/wandb@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.07000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.2000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-lightning-30b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '956082706566046458'
+  name: nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b
+  namespace: wandb
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1
+set:
+  capabilities:
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+  provider: wandb/wandb@1
+  model: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B
+  operations:
+  - chat
+  limits:
+    input: 1049000
+    output: 943718
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.47000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '10422275608630142581'
+  name: nvidia-nvidia-nemotron-3-ultra-550b-a55b
+  namespace: wandb
+  revision: '1'
+use: base-models/nvidia-nvidia-nemotron-3-ultra-550b-a55b@1
+set:
+  provider: wandb/wandb@1
+  model: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.5000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/nvidia-nvidia-nemotron-3-ultra-550b-a55b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/openai/gpt-oss-120b
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Static model listing: openai/gpt-oss-120b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14423121111574287996'
+  name: openai-gpt-oss-120b
+  namespace: wandb
+  revision: '1'
+use: base-models/openai-gpt-oss-120b@1
+set:
+  provider: wandb/wandb@1
+  model: openai/gpt-oss-120b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+  limits:
+    input: 131000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.17000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-120b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/openai/gpt-oss-20b
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Static model listing: openai/gpt-oss-20b
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '13376987596932868986'
+  name: openai-gpt-oss-20b
+  namespace: wandb
+  revision: '1'
+use: base-models/openai-gpt-oss-20b@1
+set:
+  provider: wandb/wandb@1
+  model: openai/gpt-oss-20b
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+  limits:
+    input: 131000
+    output: 131072
+  price:
+    uncached_input_tokens:
+      amount: '0.03000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.13000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 131072}
+        reasoning_effort: {type: select, choices: [{value: low}, {value: medium}, {value: high}]}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+fallback:
+  price:
+  - use: base-models/openai-gpt-oss-20b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/OpenPipe/Qwen3-14B-Instruct
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/Qwen/Qwen3.8-27B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '17244796257722725791'
+  name: openpipe-qwen3-14b-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/wandb-openpipe-qwen3-14b-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: OpenPipe/Qwen3-14B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 32800
+    output: 32768
+  price:
+    uncached_input_tokens:
+      amount: '0.05000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.22000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 32768}
+fallback:
+  price:
+  - use: base-models/wandb-openpipe-qwen3-14b-instruct@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-235B-A22B-Instruct-2507
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5218526934109738438'
+  name: qwen-qwen3-235b-a22b-instruct-2507
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3-235B-A22B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+      supportsSystemMessages: true
+    tool_call:
+      parallelCalls: true
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.09'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for Qwen/Qwen3-235B-A22B-Instruct-2507.
+    output_tokens:
+      amount: '0.55'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev deepinfra published offer for Qwen/Qwen3-235B-A22B-Instruct-2507.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 262144}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-235B-A22B-Thinking-2507
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9906618131788322437'
+  name: qwen-qwen3-235b-a22b-thinking-2507
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-235b-a22b-thinking-2507@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3-235B-A22B-Thinking-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+    output_tokens:
+      amount: '0.5'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+    cache_read_tokens:
+      amount: '0.15'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev nano-gpt published offer for qwen/qwen3-235b-a22b-thinking-2507.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 262144}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-235b-a22b-thinking-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/Qwen/Qwen3-30B-A3B-Instruct-2507
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/Qwen/Qwen3.6-35B-A3B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '862521373569079847'
+  name: qwen-qwen3-30b-a3b-instruct-2507
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-30b-a3b-instruct-2507@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3-30B-A3B-Instruct-2507
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-30b-a3b-instruct-2507@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/Qwen/Qwen3.5-35B-A3B
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/Qwen/Qwen3.6-35B-A3B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '15456512718498399942'
+  name: qwen-qwen3-5-35b-a3b
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-5-35b-a3b@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3.5-35B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    uncached_input_tokens:
+      amount: '0.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.25000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-5-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/Qwen/Qwen3.6-27B
+# Provider source: https://wandb.ai/site/pricing/tokens/
+# Upstream deprecation: 2026-10-05
+# Upstream successor: wandb/Qwen/Qwen3.8-27B
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2662145677773032730'
+  name: qwen-qwen3-6-27b
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-6-27b@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3.6-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.6000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/Qwen/Qwen3.6-35B-A3B
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14482668104753605665'
+  name: qwen-qwen3-6-35b-a3b
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-6-35b-a3b@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3.6-35B-A3B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.035000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.1000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.89000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-6-35b-a3b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/Qwen/Qwen3.8-27B
+# Provider source: https://wandb.ai/site/pricing/tokens/
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12769306452877039318'
+  name: qwen-qwen3-8-27b
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-8-27b@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3.8-27B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.15000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.4000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-8-27b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: Qwen/Qwen3-Coder-480B-A35B-Instruct
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '5528874165771759011'
+  name: qwen-qwen3-coder-480b-a35b-instruct
+  namespace: wandb
+  revision: '1'
+use: base-models/qwen-qwen3-coder-480b-a35b-instruct@1
+set:
+  provider: wandb/wandb@1
+  model: Qwen/Qwen3-Coder-480B-A35B-Instruct
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    structured_output:
+      jsonSchema: true
+    tool_call:
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.3'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    output_tokens:
+      amount: '1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+    cache_read_tokens:
+      amount: '0.1'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://models.dev/api.json
+      note: Reference estimate using models.dev huggingface published offer for Qwen/Qwen3-Coder-480B-A35B-Instruct.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 262144}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/qwen-qwen3-coder-480b-a35b-instruct@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/reflection/Beam-1.0-501B-A23B
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14136265437477433607'
+  name: reflection-beam-1-0-501b-a23b
+  namespace: wandb
+  revision: '1'
+use: base-models/reflection-beam-1-0-501b-a23b@1
+set:
+  provider: wandb/wandb@1
+  model: reflection/Beam-1.0-501B-A23B
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1049000
+  price:
+    cache_read_tokens:
+      amount: '0.04000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.3000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '1.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/reflection-beam-1-0-501b-a23b@1
+    fields:
+    - cache_read_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Static model listing: zai-org/GLM-4.5
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '4673317743040597668'
+  name: zai-org-glm-4-5
+  namespace: wandb
+  revision: '1'
+use: base-models/zai-glm-4-5@1
+set:
+  provider: wandb/wandb@1
+  model: zai-org/GLM-4.5
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    tool_call:
+      supportsToolChoice: true
+  price:
+    uncached_input_tokens:
+      amount: '0.6'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5.
+    output_tokens:
+      amount: '2.2'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5.
+    cache_read_tokens:
+      amount: '0.11'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference estimate using OpenRouter advertised routed offer for z-ai/glm-4.5.
+  request:
+    parameters:
+      chat:
+        frequency_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        logit_bias: {type: json}
+        logprobs: {type: boolean}
+        max_tokens: {type: number, min: 1, max: 131072}
+        metadata: {type: json}
+        'n': {type: number, min: 1, max: 10, step: 1}
+        presence_penalty: {type: number, min: 0, max: 2, step: 0.01}
+        seed: {type: number, min: 0, max: 100}
+        stop: {type: array, items: {type: text, min: 1, max: 4}}
+        stream: {type: boolean}
+        temperature: {type: number, min: 0, max: 2, step: 0.01}
+        top_logprobs: {type: number, min: 0, max: 5, step: 1}
+        top_p: {type: number, min: 0, max: 1, step: 0.01}
+fallback:
+  price:
+  - use: base-models/zai-glm-4-5@1
+    fields:
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/zai-org/GLM-5.2
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3269791601593164491'
+  name: zai-org-glm-5-2
+  namespace: wandb
+  revision: '1'
+use: base-models/zai-glm-5-2@1
+set:
+  provider: wandb/wandb@1
+  model: zai-org/GLM-5.2
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    prompt_caching: {}
+  limits:
+    input: 262000
+    output: 262144
+  price:
+    cache_read_tokens:
+      amount: '0.14000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.62000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '2.42000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1, max: 262144}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-2@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/zai-org/GLM-5.3
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '587720592397020400'
+  name: zai-org-glm-5-3
+  namespace: wandb
+  revision: '1'
+use: base-models/zai-glm-5-3@1
+set:
+  provider: wandb/wandb@1
+  model: zai-org/GLM-5.3
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1049000
+  price:
+    cache_read_tokens:
+      amount: '0.19000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.75000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '3.000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true
+---
+# Registry: wandb/zai-org/GLM-5.3-Flash
+# Provider source: https://www.coreweave.com/products/coreweave-forge/serverless-inference
+# Missing capability settings checked against catalog sources. See _catalog.yaml.
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '9618490820368569468'
+  name: zai-org-glm-5-3-flash
+  namespace: wandb
+  revision: '1'
+use: base-models/zai-glm-5-3-flash@1
+set:
+  provider: wandb/wandb@1
+  model: zai-org/GLM-5.3-Flash
+  operations:
+  - chat
+  capabilities:
+    text:
+      input: true
+      output: true
+    vision: {}
+    reasoning: {}
+    tool_call:
+      supportsToolChoice: true
+    structured_output:
+      jsonSchema: true
+    prompt_caching: {}
+    forced_tool_choice: {}
+  limits:
+    input: 1049000
+  price:
+    cache_read_tokens:
+      amount: '0.02000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    uncached_input_tokens:
+      amount: '0.12000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+    output_tokens:
+      amount: '0.38000000'
+      currency: USD
+      per:
+        quantity: '1000000'
+        unit: token
+  request:
+    parameters:
+      chat:
+        max_tokens: {type: number, min: 1}
+fallback:
+  price:
+  - use: base-models/zai-glm-5-3-flash@1
+    fields:
+    - cache_read_tokens
+    - cache_write_tokens
+    - output_tokens
+    - uncached_input_tokens
+    estimate: true

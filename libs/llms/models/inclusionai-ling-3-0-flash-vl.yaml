@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '12979369684566392586'
+  name: inclusionai-ling-3-0-flash-vl
+  namespace: base-models
+  revision: '1'
+set:
+  provider: openrouter/openrouter@1
+  model: inclusionai/ling-3.0-flash-vl
+  price:
+    cache_read_tokens:
+      amount: '0.012'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/inclusionai-ling-3-0-flash-vl@1.
+    output_tokens:
+      amount: '0.18'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/inclusionai-ling-3-0-flash-vl@1.
+    uncached_input_tokens:
+      amount: '0.06'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      estimate: true
+      source: https://openrouter.ai/api/v1/models
+      note: Reference tariff from openrouter/inclusionai-ling-3-0-flash-vl@1.

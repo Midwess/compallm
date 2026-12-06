@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '14376821128160622167'
+  name: aihubmix-coding-kimi-k3
+  namespace: base-models
+  revision: '1'
+set:
+  provider: aihubmix/aihubmix@1
+  model: coding-kimi-k3
+  price:
+    cache_read_tokens:
+      amount: '0.066000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/coding-kimi-k3@1.
+      estimate: true
+    output_tokens:
+      amount: '1.61333000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/coding-kimi-k3@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.44000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://aihubmix.com/api/v1/models
+      note: Reference tariff from aihubmix/coding-kimi-k3@1.
+      estimate: true

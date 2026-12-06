@@ -1,0 +1,27 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '3036866058329890995'
+  name: microsoft-365-copilot-chat
+  namespace: base-models
+  revision: '1'
+set:
+  provider: microsoft-365-copilot/microsoft-365-copilot@1
+  model: chat
+  price:
+    output_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from microsoft-365-copilot/chat@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.0'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      note: Reference tariff from microsoft-365-copilot/chat@1.
+      estimate: true

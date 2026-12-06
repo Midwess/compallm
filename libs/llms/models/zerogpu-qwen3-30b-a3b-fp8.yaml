@@ -1,0 +1,38 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '16733594845298902640'
+  name: zerogpu-qwen3-30b-a3b-fp8
+  namespace: base-models
+  revision: '1'
+set:
+  provider: zerogpu/zerogpu@1
+  model: qwen3-30b-a3b-fp8
+  price:
+    cache_read_tokens:
+      amount: '0.05000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/qwen3-30b-a3b-fp8@1.
+      estimate: true
+    output_tokens:
+      amount: '0.45000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/qwen3-30b-a3b-fp8@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.1000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://docs.zerogpu.ai/docs/model-catalog
+      note: Reference tariff from zerogpu/qwen3-30b-a3b-fp8@1.
+      estimate: true

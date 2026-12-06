@@ -1,0 +1,29 @@
+apiVersion: compallm/v1alpha1
+kind: Model
+metadata:
+  id: '2647350834283327652'
+  name: novita-deepseek-deepseek-v3-community
+  namespace: base-models
+  revision: '1'
+set:
+  provider: novita/novita@1
+  model: deepseek/deepseek-v3/community
+  price:
+    output_tokens:
+      amount: '0.8900000000000001000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/deepseek-deepseek-v3-community@1.
+      estimate: true
+    uncached_input_tokens:
+      amount: '0.8900000000000001000000'
+      per:
+        quantity: '1000000'
+        unit: token
+      currency: USD
+      source: https://api.novita.ai/v3/openai/models
+      note: Reference tariff from novita/deepseek-deepseek-v3-community@1.
+      estimate: true

@@ -7,7 +7,7 @@ pub struct Model {
     pub id: i64,
     pub organization_id: i64,
     pub name: String,
-    pub provider_catalog_id: BigDecimal,
+    pub provider_catalog_id: i64,
     pub credentials: Option<String>,
 }
 

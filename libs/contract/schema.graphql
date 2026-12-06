@@ -1059,12 +1059,14 @@ type ImageGenerationSupport {
 }
 
 type IntegratedModel {
+  enabled: Boolean!
   catalog: IntegratedModelCatalog!
   id: ID!
   integratedProviderId: ID!
 }
 
 type IntegratedModelCatalog {
+  catalogKey: String!
   headerNames: [String!]!
   bodyDefaults: [ConfigurationEntry!]!
   name: String!
@@ -1083,6 +1085,7 @@ type IntegratedModelPayload {
 }
 
 type IntegratedProvider {
+  providerCatalogId: ID
   catalog: IntegratedProviderCatalog!
   models: [IntegratedModel!]!
   id: ID!
@@ -1300,6 +1303,8 @@ type Mutation {
   integratedProviderReplaceKey(id: ID!, apiKey: String!): BooleanPayload!
   integratedProviderDelete(id: ID!): BooleanPayload!
   integratedModelUpdate(providerId: ID!, id: ID!, input: ModelCatalogCustomizeInput!): IntegratedModelPayload!
+  integratedModelAdd(providerId: ID!, catalogKey: ID!, protocol: TextModelProtocol!): IntegratedModelPayload!
+  integratedModelSetEnabled(providerId: ID!, modelId: ID!, enabled: Boolean!): BooleanPayload!
   integratedModelRemove(integratedProviderId: ID!, integratedModelId: ID!): BooleanPayload!
   modelCatalogCustomize(providerCatalogId: ID!, id: ID!, input: ModelCatalogCustomizeInput!): ModelCatalogPayload!
   modelCatalogCreate(providerCatalogId: ID!, input: ModelCatalogCreateInput!): ModelCatalogPayload!

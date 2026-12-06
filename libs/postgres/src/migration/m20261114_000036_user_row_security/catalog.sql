@@ -12,7 +12,7 @@ LANGUAGE sql STABLE SET search_path = pg_catalog AS $$
     ), false);
 $$;
 
-CREATE FUNCTION compallm_rls.catalog_child_visible(provider numeric, model numeric, proxy bigint, book numeric)
+CREATE FUNCTION compallm_rls.catalog_child_visible(provider bigint, model bigint, proxy bigint, book bigint)
 RETURNS boolean LANGUAGE sql STABLE SET search_path = pg_catalog AS $$
     SELECT EXISTS (SELECT 1 FROM public.catalog_providers WHERE id = provider)
         OR EXISTS (SELECT 1 FROM public.catalog_models WHERE id = model)
@@ -20,7 +20,7 @@ RETURNS boolean LANGUAGE sql STABLE SET search_path = pg_catalog AS $$
         OR EXISTS (SELECT 1 FROM public.price_books WHERE id = book);
 $$;
 
-CREATE FUNCTION compallm_rls.catalog_child_write(provider numeric, model numeric, book numeric)
+CREATE FUNCTION compallm_rls.catalog_child_write(provider bigint, model bigint, book bigint)
 RETURNS boolean LANGUAGE sql STABLE SET search_path = pg_catalog AS $$
     SELECT EXISTS (
         SELECT 1 FROM public.catalog_providers WHERE id = provider
@@ -73,11 +73,11 @@ GRANT EXECUTE ON FUNCTION compallm_rls.copy_model_rule(public.rules) TO compallm
 GRANT EXECUTE ON FUNCTION compallm_rls.copy_model_source(public.default_sources) TO compallm_restricted;
 
 REVOKE ALL ON FUNCTION compallm_rls.catalog_write(bigint, bigint) FROM PUBLIC;
-REVOKE ALL ON FUNCTION compallm_rls.catalog_child_visible(numeric, numeric, bigint, numeric) FROM PUBLIC;
-REVOKE ALL ON FUNCTION compallm_rls.catalog_child_write(numeric, numeric, numeric) FROM PUBLIC;
+REVOKE ALL ON FUNCTION compallm_rls.catalog_child_visible(bigint, bigint, bigint, bigint) FROM PUBLIC;
+REVOKE ALL ON FUNCTION compallm_rls.catalog_child_write(bigint, bigint, bigint) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION compallm_rls.catalog_write(bigint, bigint) TO compallm_restricted;
-GRANT EXECUTE ON FUNCTION compallm_rls.catalog_child_visible(numeric, numeric, bigint, numeric) TO compallm_restricted;
-GRANT EXECUTE ON FUNCTION compallm_rls.catalog_child_write(numeric, numeric, numeric) TO compallm_restricted;
+GRANT EXECUTE ON FUNCTION compallm_rls.catalog_child_visible(bigint, bigint, bigint, bigint) TO compallm_restricted;
+GRANT EXECUTE ON FUNCTION compallm_rls.catalog_child_write(bigint, bigint, bigint) TO compallm_restricted;
 
 ALTER TABLE public.catalog_providers ENABLE ROW LEVEL SECURITY;
 CREATE POLICY catalog_read ON public.catalog_providers FOR SELECT TO compallm_restricted USING (

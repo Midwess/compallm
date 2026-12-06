@@ -1,0 +1,44 @@
+mutation IntegratedModelAdd($providerId: ID!, $catalogKey: ID!, $protocol: TextModelProtocol!) {
+  integratedModelAdd(providerId: $providerId, catalogKey: $catalogKey, protocol: $protocol) {
+    node {
+      enabled
+      id
+      catalog {
+        catalogKey
+        headerNames
+        bodyDefaults {
+          key
+          value
+        }
+        name
+        capabilities
+        inputPrice
+        outputPrice
+        cachedPrice
+        protocol
+        path
+        contextTokens
+        text {
+          input {
+            configuration {
+              maxTokens
+            }
+          }
+          output {
+            configuration {
+              maxTokens
+              thinking {
+                configuration {
+                  effortMapping {
+                    level
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

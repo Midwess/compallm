@@ -86,6 +86,7 @@ export interface CreateProviderState {
   providersHasMore?: boolean
   providersLoadError?: string | null
   providerLoading?: boolean
+  availableModelsLoading?: boolean
   modelLoading?: boolean
   catalogError?: string | null
   navigationRequest: NavigationRequest | null
@@ -152,7 +153,7 @@ export interface CreateProviderController {
   validateModel?(draft: ModelDraft, fields?: string[]): { path: PropertyKey[]; message: string }[] | undefined
   onResetModel?(): Promise<void>
   onDeleteModel?(): Promise<void>
-  onDisableIntegratedModel?(id: string): Promise<void>
+  onToggleIntegratedModel?(model: ProviderModel, enabled: boolean): Promise<boolean>
   onSaveModel(draft: ModelDraft, fields?: string[]): ModelDraft | false | Promise<ModelDraft | false>
   onCancelModel(): void
   onTestConnection(): void | Promise<void>

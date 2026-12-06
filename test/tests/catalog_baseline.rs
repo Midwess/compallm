@@ -508,6 +508,8 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         assert_eq!(edited.id(), target_id);
         let routed = RouterRepository.find_by_id(organization, next.router_id().unwrap()).await?.unwrap();
         assert_eq!(routed.integrated_models().next().unwrap().catalog().name, "revised-upstream");
+        assert!(matches!(installations.set_model_enabled(saved.id(), target_id, false).await,
+            Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
         assert!(matches!(installations.remove_model(saved.id(), target_id).await,
             Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
         assert!(matches!(installations.delete(organization, saved.id()).await,

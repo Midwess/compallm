@@ -4,7 +4,7 @@ use compallm_core::{
     integrated::{IntegratedModel, IntegratedProvider, ProviderApiKey},
     persistent::integrated_provider::IntegratedProviderRepositoryError,
 };
-use sea_orm::{Set, prelude::BigDecimal};
+use sea_orm::Set;
 
 use crate::{
     catalog::entities::provider,
@@ -12,10 +12,10 @@ use crate::{
 };
 
 pub(crate) struct ProviderSnapshot {
-    pub(crate) id: BigDecimal,
-    pub(crate) resource_id: BigDecimal,
-    pub(crate) revision: BigDecimal,
-    pub(crate) origin: Option<BigDecimal>,
+    pub(crate) id: i64,
+    pub(crate) resource_id: i64,
+    pub(crate) revision: i64,
+    pub(crate) origin: Option<i64>,
     pub(crate) namespace: String,
     pub(crate) resource_key: String,
 }
@@ -41,7 +41,7 @@ impl TryFrom<(ProviderSnapshot, &IntegratedProvider)> for provider::ActiveModel 
             fields.push("config_url".into());
         }
         Ok(Self {
-            id: Set(snapshot.id.into()),
+            id: Set(snapshot.id),
             resource_id: Set(snapshot.resource_id),
             namespace: Set(snapshot.namespace),
             resource_key: Set(snapshot.resource_key),
@@ -93,7 +93,8 @@ impl TryFrom<InstalledProvider> for IntegratedProvider {
         let origin = config
             .based_on_id
             .as_ref()
-            .map(|id| id.to_plain_string().parse())
+            .copied()
+            .map(crate::from_bigint)
             .transpose()
             .context("provider origin identity")?;
         let catalog = ProviderCatalog::try_from(config).context("stored provider catalog")?;
@@ -136,6 +137,8 @@ impl TryFrom<InstalledModel<'_>> for IntegratedModel {
             crate::from_bigint(installed.id).context("installed model identity")?,
         )
         .context("zero installed model identity")?;
-        Ok(Self::from_catalog(catalog).with_installation(id, provider))
+        let mut model = Self::from_catalog(catalog).with_installation(id, provider);
+        model.set_enabled(installed.enabled);
+        Ok(model)
     }
 }

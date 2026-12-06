@@ -8,7 +8,6 @@ use compallm_query::{IntoQuery, OrderBy, Pagination, Predicate, Query as Filter}
 use sea_orm::{
     ColumnTrait, Condition, DbErr, EntityTrait, ExprTrait, QueryFilter, QueryOrder, QuerySelect,
     QueryTrait, Select,
-    prelude::BigDecimal,
     sea_query::{
         Alias, Expr, Func, LikeExpr, NullOrdering, Order, Query, extension::postgres::PgBinOper,
     },
@@ -249,6 +248,53 @@ impl CatalogRepository {
             .transpose()
     }
 
+    pub async fn provider_key(&self, revision: u64) -> Result<Option<String>, DbErr> {
+        let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
+        let db = PostgresConnection::from_context(&context)
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
+        Ok(provider::Entity::find_by_id(
+            crate::to_bigint(revision).map_err(|error| DbErr::Custom(error.to_string()))?,
+        )
+        .filter(provider::Column::OrganizationId.is_null())
+        .filter(provider::Column::UserId.is_null())
+        .one(db)
+        .await?
+        .map(|row| row.resource_key))
+    }
+
+    pub async fn selected_models(
+        &self,
+        provider: &str,
+        ids: Vec<String>,
+        scope: CatalogScope,
+    ) -> Result<HashMap<String, ModelCatalog>, DbErr> {
+        if ids.is_empty() {
+            return Ok(HashMap::new());
+        }
+        use model::Column as M;
+        let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
+        let db = PostgresConnection::from_context(&context)
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
+        let rows = latest_models()
+            .filter(M::ProviderId.in_subquery(keyed_membership(provider)))
+            .filter(M::ResourceKey.is_in(ids))
+            .filter(model_visibility(Some(scope))?)
+            .filter(M::Listed.eq(true))
+            .filter(eligible_models())
+            .order_by_with_nulls(M::UserId, Order::Asc, NullOrdering::First)
+            .order_by_asc(M::Revision)
+            .all(db)
+            .await?;
+        Ok(assembly::resolve(db, rows)
+            .await?
+            .into_iter()
+            .map(|row| {
+                let model = row.into_catalog();
+                (model.id.clone(), model)
+            })
+            .collect())
+    }
+
     pub async fn models(
         &self,
         provider: &str,
@@ -402,15 +448,19 @@ pub(crate) async fn personal_revision(
 
 pub(crate) async fn load_models(
     db: &PostgresConnection,
-    ids: &[BigDecimal],
-) -> Result<HashMap<BigDecimal, ModelCatalog>, DbErr> {
+    ids: &[i64],
+) -> Result<HashMap<i64, ModelCatalog>, DbErr> {
     let rows = model::Entity::find()
         .filter(model::Column::Id.is_in(ids.iter().cloned()))
         .all(db)
         .await?;
-    Ok(assembly::resolve(db, rows)
+    assembly::resolve(db, rows)
         .await?
         .into_iter()
-        .map(|row| (BigDecimal::from(row.row_id), row.catalog))
-        .collect())
+        .map(|row| {
+            let id =
+                crate::to_bigint(row.row_id).map_err(|error| DbErr::Custom(error.to_string()))?;
+            Ok((id, row.catalog))
+        })
+        .collect()
 }

@@ -1240,6 +1240,10 @@ export declare type CacheTypeDef = {
 						type: Record<CacheTypeDef, "IntegratedModelCatalog">;
 						args: never;
 					};
+					enabled: {
+						type: boolean;
+						args: never;
+					};
 					id: {
 						type: string;
 						args: never;
@@ -1268,6 +1272,10 @@ export declare type CacheTypeDef = {
 					};
 					capabilities: {
 						type: (ProviderModelCapability$options)[];
+						args: never;
+					};
+					catalogKey: {
+						type: string;
 						args: never;
 					};
 					contextTokens: {
@@ -1346,6 +1354,10 @@ export declare type CacheTypeDef = {
 					};
 					organizationId: {
 						type: string;
+						args: never;
+					};
+					providerCatalogId: {
+						type: string | null;
 						args: never;
 					};
 				};
@@ -2171,11 +2183,27 @@ export declare type CacheTypeDef = {
 							input: GroupUpdateInput;
 						};
 					};
+					integratedModelAdd: {
+						type: Record<CacheTypeDef, "IntegratedModelPayload">;
+						args: {
+							catalogKey: string | number;
+							protocol: TextModelProtocol$options;
+							providerId: string | number;
+						};
+					};
 					integratedModelRemove: {
 						type: Record<CacheTypeDef, "BooleanPayload">;
 						args: {
 							integratedModelId: string | number;
 							integratedProviderId: string | number;
+						};
+					};
+					integratedModelSetEnabled: {
+						type: Record<CacheTypeDef, "BooleanPayload">;
+						args: {
+							enabled: boolean;
+							modelId: string | number;
+							providerId: string | number;
 						};
 					};
 					integratedModelUpdate: {

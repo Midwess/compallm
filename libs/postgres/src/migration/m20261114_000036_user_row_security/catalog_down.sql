@@ -25,6 +25,6 @@ ALTER TABLE public.default_sources DISABLE ROW LEVEL SECURITY;
 
 DROP FUNCTION compallm_rls.copy_model_source(public.default_sources);
 DROP FUNCTION compallm_rls.copy_model_rule(public.rules);
-DROP FUNCTION compallm_rls.catalog_child_write(numeric, numeric, numeric);
-DROP FUNCTION compallm_rls.catalog_child_visible(numeric, numeric, bigint, numeric);
+DROP FUNCTION compallm_rls.catalog_child_write(bigint, bigint, bigint);
+DROP FUNCTION compallm_rls.catalog_child_visible(bigint, bigint, bigint, bigint);
 DROP FUNCTION compallm_rls.catalog_write(bigint, bigint);

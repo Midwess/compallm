@@ -1,0 +1,5 @@
+mutation IntegratedModelSetEnabled($providerId: ID!, $modelId: ID!, $enabled: Boolean!) {
+  integratedModelSetEnabled(providerId: $providerId, modelId: $modelId, enabled: $enabled) {
+    node
+  }
+}

@@ -10,6 +10,7 @@ metadata:
   namespace: black-forest-labs
   revision: '1'
 set:
+  logoUrl: /assets/providers/black-forest-labs.png
   config_url: unknown
   connection:
     baseUrl: https://api.bfl.ai

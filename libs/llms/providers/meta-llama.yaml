@@ -11,6 +11,7 @@ metadata:
   namespace: meta-llama
   revision: '1'
 set:
+  logoUrl: /assets/providers/meta-llama.svg
   config_url: unknown
   connection:
     protocol: openai

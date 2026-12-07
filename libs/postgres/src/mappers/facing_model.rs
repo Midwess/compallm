@@ -5,7 +5,7 @@ use compallm_core::{
     facing_models::{FacingModel, FacingModelConfiguration, FacingModelRevision, FacingModelRule},
     persistent::facing_model::FacingModelRepositoryError,
 };
-use sea_orm::{ActiveEnum, Set, prelude::BigDecimal};
+use sea_orm::{ActiveEnum, Set};
 use serde::de::DeserializeOwned;
 
 use crate::{catalog::entities::rule, schema::facing_models};
@@ -16,8 +16,8 @@ fn decode<E: ActiveEnum<Value = String>, T: DeserializeOwned>(
     Ok(serde_json::from_value(value.to_value().into())?)
 }
 
-fn number(value: BigDecimal) -> Result<u64, anyhow::Error> {
-    Ok(value.to_string().parse()?)
+fn number(value: i64) -> Result<u64, anyhow::Error> {
+    Ok(crate::from_bigint(value)?)
 }
 
 fn positive(value: u64) -> Result<NonZeroU64, anyhow::Error> {
@@ -91,15 +91,23 @@ impl TryFrom<&FacingModel> for facing_models::ActiveModel {
         Ok(Self {
             id: Set(crate::to_bigint(identity.row_id.get()).context("model revision identity")?),
             router_id: Set(crate::to_bigint(router_id.get()).context("router identity")?),
-            resource_id: Set(BigDecimal::from(resource_id)),
+            resource_id: Set(crate::to_bigint(resource_id).context("model identity")?),
             namespace: Set(format!("org-{organization}")),
             resource_key: Set(format!("model-{resource_id}")),
-            revision: Set(BigDecimal::from(identity.revision.get())),
+            revision: Set(crate::to_bigint(identity.revision.get()).context("model revision")?),
             set_fields: Set(vec!["match.model".into()]),
             organization_id: Set(organization),
             name: Set(value.name.clone()),
-            model_catalog_id: Set(value.catalog_id.map(BigDecimal::from)),
-            price_book_id: Set(value.price_book_id.map(BigDecimal::from)),
+            model_catalog_id: Set(value
+                .catalog_id
+                .map(crate::to_bigint)
+                .transpose()
+                .context("model catalog identity")?),
+            price_book_id: Set(value
+                .price_book_id
+                .map(crate::to_bigint)
+                .transpose()
+                .context("price book identity")?),
             enabled: Set(value.enabled),
             unknown_cost_policy: Set(value
                 .unknown_cost_policy

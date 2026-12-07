@@ -10,6 +10,7 @@ metadata:
   namespace: featherless
   revision: '1'
 set:
+  logoUrl: /assets/providers/featherless.svg
   config_url: https://api.featherless.ai/v1/models
   connection:
     protocol: openai

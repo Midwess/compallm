@@ -11,6 +11,7 @@ metadata:
   namespace: groq
   revision: '1'
 set:
+  logoUrl: /assets/providers/groq.svg
   config_url: https://api.groq.com/openai/v1/models
   connection:
     protocol: openai

@@ -1,0 +1,16 @@
+mutation IntegratedModelUpdate($providerId: ID!, $id: ID!, $input: ModelCatalogCustomizeInput!) {
+  integratedModelUpdate(providerId: $providerId, id: $id, input: $input) {
+    node {
+      id
+      catalog {
+        name
+        path
+        contextTokens
+        inputPrice
+        outputPrice
+        cachedPrice
+        headerNames
+      }
+    }
+  }
+}

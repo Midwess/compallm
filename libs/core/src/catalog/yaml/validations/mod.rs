@@ -59,12 +59,41 @@ fn validate_provider<'a>(
                 rule.remove_price_rates.is_empty(),
                 "provider rules cannot remove price rates"
             );
+            ensure!(
+                rule.set.logo_url.is_none(),
+                "provider logos cannot vary by rule"
+            );
             validate_provider_patch(&rule.set)
         },
     )
 }
 
 fn validate_provider_patch(patch: &ProviderPatch) -> Result<()> {
+    if let Some(logo) = &patch.logo_url {
+        ensure!(
+            !logo.chars().any(|ch| ch.is_whitespace() || ch.is_control()),
+            "provider logo URL cannot contain whitespace or control characters"
+        );
+        if let Some(path) = logo.strip_prefix('/') {
+            ensure!(
+                !path.is_empty() && !path.starts_with('/') && !path.contains('\\'),
+                "expected a same-origin provider logo path"
+            );
+        } else {
+            let url = url::Url::parse(logo).context("invalid provider logo URL")?;
+            let absolute = logo.split_once("://").is_some_and(|(scheme, authority)| {
+                scheme.eq_ignore_ascii_case(url.scheme()) && !authority.starts_with(['/', '\\'])
+            });
+            ensure!(
+                absolute
+                    && matches!(url.scheme(), "http" | "https")
+                    && url.host().is_some()
+                    && url.username().is_empty()
+                    && url.password().is_none(),
+                "expected an HTTP provider logo URL without credentials"
+            );
+        }
+    }
     if let Some(url) = patch.config_url.as_ref().and_then(ConfigUrl::url) {
         validate_provider_url(url).context("invalid provider discovery URL")?;
     }

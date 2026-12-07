@@ -101,7 +101,34 @@ const artifact = {
         },
 
         "types": {
+            "ModelCatalogCustomizeInput": {
+                "bodyDefaults": "ProviderBodyDefault",
+                "cachedPrice": "ModelCatalogPriceInput",
+                "capabilities": "ProviderModelCapability",
+                "effortMapping": "ProviderEffortMapping",
+                "headers": "ProviderHeader",
+                "inputPrice": "ModelCatalogPriceInput",
+                "limits": "ModelCatalogLimitsInput",
+                "name": "String",
+                "outputPrice": "ModelCatalogPriceInput",
+                "path": "String",
+                "protocol": "TextModelProtocol",
+            },
+            "ModelCatalogLimitsInput": {
+                "context": "ContextTokens",
+                "input": "ContextTokens",
+                "output": "ContextTokens",
+            },
+            "ModelCatalogPriceInput": {
+                "enabled": "Boolean",
+                "value": "String",
+            },
+            "ProviderBodyDefault": {
+                "key": "String",
+                "value": "String",
+            },
             "ProviderCatalogModelInput": {
+                "configuration": "ModelCatalogCustomizeInput",
                 "id": "String",
                 "protocol": "TextModelProtocol",
             },
@@ -114,6 +141,13 @@ const artifact = {
                 "models": "ProviderCatalogModelInput",
                 "name": "String",
                 "providerCatalogId": "String",
+            },
+            "ProviderEffortMapping": {
+                "high": "String",
+                "low": "String",
+                "max": "String",
+                "medium": "String",
+                "xhigh": "String",
             },
             "ProviderHeader": {
                 "key": "String",

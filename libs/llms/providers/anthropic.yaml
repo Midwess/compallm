@@ -10,6 +10,7 @@ metadata:
   namespace: anthropic
   revision: '1'
 set:
+  logoUrl: /assets/providers/anthropic.svg
   config_url: https://api.anthropic.com/v1/models
   connection:
     protocol: anthropic

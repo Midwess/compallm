@@ -11,6 +11,7 @@ metadata:
   namespace: sambanova
   revision: '1'
 set:
+  logoUrl: /assets/providers/sambanova.svg
   config_url: https://api.sambanova.ai/v1/models
   connection:
     protocol: openai

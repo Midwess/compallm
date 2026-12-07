@@ -13,6 +13,7 @@ metadata:
   namespace: gradient-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/digitalocean.svg
   config_url: unknown
   models:
     alibaba-qwen3-32b: gradient-ai/alibaba-qwen3-32b@1

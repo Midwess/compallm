@@ -45,7 +45,7 @@ BEGIN
       JOIN public.integrated_providers p ON p.id = t.integrated_provider_id
       WHERE p.organization_id = load_entity.organization_id AND t.id = load_entity.id;
     WHEN 'Model' THEN
-      SELECT compallm_rls.entity(kind, t.resource_id::bigint, t.organization_id, t.enabled) INTO result
+      SELECT compallm_rls.entity(kind, t.resource_id, t.organization_id, t.enabled) INTO result
       FROM public.facing_models t
       WHERE t.organization_id = load_entity.organization_id AND t.resource_id = load_entity.id
       ORDER BY t.revision DESC LIMIT 1;

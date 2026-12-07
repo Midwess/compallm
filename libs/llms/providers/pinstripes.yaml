@@ -10,6 +10,7 @@ metadata:
   namespace: pinstripes
   revision: '1'
 set:
+  logoUrl: /assets/providers/pinstripes.png
   config_url: unknown
   connection:
     protocol: openai

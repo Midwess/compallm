@@ -12,6 +12,7 @@ metadata:
   namespace: gradium
   revision: '1'
 set:
+  logoUrl: /assets/providers/gradium.png
   config_url: unknown
   connection:
     baseUrl: https://api.gradium.ai

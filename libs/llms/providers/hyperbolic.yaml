@@ -10,6 +10,7 @@ metadata:
   namespace: hyperbolic
   revision: '1'
 set:
+  logoUrl: /assets/providers/hyperbolic.svg
   config_url: unknown
   connection:
     protocol: openai

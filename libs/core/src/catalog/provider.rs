@@ -22,6 +22,12 @@ catalog_enum!(Protocol {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ProviderPatch {
     #[serde(
+        default,
+        deserialize_with = "present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logo_url: Option<String>,
+    #[serde(
         rename = "config_url",
         default,
         deserialize_with = "present",

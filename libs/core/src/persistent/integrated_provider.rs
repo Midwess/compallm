@@ -11,6 +11,8 @@ pub enum IntegratedProviderRepositoryError {
     NameAlreadyExists,
     #[error("remove or replace routes using this integration first")]
     RoutesInUse,
+    #[error("configuration changed; reload and retry")]
+    Stale,
     #[error("database operation failed")]
     Database(#[from] anyhow::Error),
 }

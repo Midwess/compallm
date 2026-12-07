@@ -33,6 +33,19 @@ pub(super) async fn create(manager: &SchemaManager<'_>) -> Result<(), DbErr> {
             )
             .await?;
     }
+    for (suffix, field) in [
+        ("public_name_page", "name"),
+        ("public_key_page", "resource_key"),
+    ] {
+        manager
+            .create_index(
+                index("catalog_providers", suffix, &[field, "id"])
+                    .and_where(Expr::col(Alias::new("organization_id")).is_null())
+                    .and_where(Expr::col(Alias::new("user_id")).is_null())
+                    .to_owned(),
+            )
+            .await?;
+    }
     manager
         .create_index(
             index(

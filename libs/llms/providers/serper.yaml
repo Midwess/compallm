@@ -12,6 +12,7 @@ metadata:
   namespace: serper
   revision: '1'
 set:
+  logoUrl: /assets/providers/serper.png
   config_url: unknown
   models:
     search: serper/search@1

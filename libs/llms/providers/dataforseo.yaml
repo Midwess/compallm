@@ -12,6 +12,7 @@ metadata:
   namespace: dataforseo
   revision: '1'
 set:
+  logoUrl: /assets/providers/dataforseo.png
   config_url: unknown
   models:
     search: dataforseo/search@1

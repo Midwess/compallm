@@ -88,7 +88,7 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
         .name,
         original.name
     );
-    personal
+    let catalog_page = personal
         .scope(async {
             Ok::<_, anyhow::Error>(
                 catalog
@@ -104,12 +104,12 @@ async fn private_templates_layer_reset_and_preserve_independent_commits() -> any
                         }],
                         "private-catalog-check",
                         Some("private-name"),
-                        Some(scope),
                     )
                     .await?,
             )
         })
         .await?;
+    assert!(catalog_page.edges.is_empty());
     let mut stale = original.clone();
     stale.headers.insert("x-test".into(), "value".into());
     personal
@@ -326,9 +326,16 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
         global["data"]["modelCatalog"]["node"]["name"]
     );
     let search=execute(r#"{effectiveProviderCatalogs(search:"private-upstream",first:20){edges{node{id}} pageInfo{hasNextPage}}}"#).await?;
+    assert!(search["errors"].is_null(), "{search}");
     assert_eq!(
-        search["data"]["effectiveProviderCatalogs"]["edges"][0]["node"]["id"], "openai",
-        "{search}"
+        search["data"]["effectiveProviderCatalogs"]["edges"],
+        serde_json::json!([])
+    );
+    let detail = execute(r#"{effectiveProviderCatalog(id:"openai"){node{models(filter:{name:{eq:"private-upstream"}}){edges{node{name}}}}}}"#).await?;
+    assert_eq!(
+        detail["data"]["effectiveProviderCatalog"]["node"]["models"]["edges"][0]["node"]["name"],
+        "private-upstream",
+        "{detail}"
     );
     for term in [
         "openai",
@@ -351,13 +358,13 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
             .iter()
             .map(|v| v["node"]["id"].as_str().unwrap())
             .collect::<Vec<_>>();
-        if term.trim().eq_ignore_ascii_case("openai") || term.contains("gpt-4o") {
+        if term.trim().eq_ignore_ascii_case("openai") {
             assert!(ids.contains(&"openai"), "{term}: {ids:?}");
         }
-        if term == "%" {
+        if term == "%" || term.contains("gpt-4o") {
             assert!(
                 ids.is_empty(),
-                "literal wildcard unexpectedly matched {ids:?}"
+                "unexpected provider matches for {term}: {ids:?}"
             );
         }
     }
@@ -382,6 +389,62 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
     let provider = &create["data"]["integratedProviderCreate"]["node"];
     assert_eq!(provider["models"].as_array().unwrap().len(), 1);
     assert_eq!(provider["models"][0]["catalog"]["name"], "private-upstream");
+    let integration_id = provider["id"].as_str().unwrap();
+    let model_id = provider["models"][0]["id"].as_str().unwrap();
+    for enabled in [false, true] {
+        let changed = execute(&format!(r#"mutation{{integratedModelSetEnabled(providerId:"{integration_id}",modelId:"{model_id}",enabled:{enabled}){{node}}}}"#)).await?;
+        assert_eq!(
+            changed["data"]["integratedModelSetEnabled"]["node"], true,
+            "{changed}"
+        );
+        let detail = execute(&format!(
+            r#"{{integratedProvider(id:"{integration_id}"){{node{{models{{id enabled}}}}}}}}"#
+        ))
+        .await?;
+        let row = &detail["data"]["integratedProvider"]["node"]["models"][0];
+        assert_eq!(row["id"], model_id, "{detail}");
+        assert_eq!(row["enabled"], enabled);
+    }
+    let added_model = execute(&format!(r#"mutation{{integratedModelAdd(providerId:"{integration_id}",catalogKey:"gpt-4o-mini",protocol:OPENAI_CHAT_COMPLETIONS){{node{{enabled catalog{{catalogKey}}}}}}}}"#)).await?;
+    assert_eq!(
+        added_model["data"]["integratedModelAdd"]["node"]["catalog"]["catalogKey"], "gpt-4o-mini",
+        "{added_model}"
+    );
+    let second_name = format!("{test_name} second");
+    let second = execute(&format!(r#"mutation{{integratedProviderCreate(input:{{name:"{second_name}",providerCatalogId:"openai",baseUrl:"https://api.openai.com/v1",apiKey:"test-only-provider-key",headers:[],models:[{{id:"gpt-4o",protocol:OPENAI_CHAT_COMPLETIONS,configuration:{{name:"draft-override"}}}}]}}){{node{{id models{{catalog{{name}}}}}}}}}}"#)).await?;
+    assert!(second["errors"].is_null(), "{second}");
+    let second = &second["data"]["integratedProviderCreate"]["node"];
+    let second_id = second["id"].as_str().unwrap();
+    assert_eq!(second["models"][0]["catalog"]["name"], "draft-override");
+    let edited = execute(&format!(r#"mutation{{integratedModelUpdate(providerId:"{integration_id}",id:"{model_id}",input:{{name:"installed-only"}}){{node{{id catalog{{name}}}}}}}}"#)).await?;
+    assert!(edited["errors"].is_null(), "{edited}");
+    assert_eq!(
+        edited["data"]["integratedModelUpdate"]["node"]["id"],
+        model_id
+    );
+    let update = execute(&format!(r#"mutation{{integratedProviderUpdate(id:"{integration_id}",input:{{baseUrl:"https://example.test/v1"}}){{node{{catalog{{baseUrl}}}}}}}}"#)).await?;
+    assert!(update["errors"].is_null(), "{update}");
+    let key = execute(&format!(r#"mutation{{integratedProviderReplaceKey(id:"{integration_id}",apiKey:"synthetic-replacement-key"){{node}}}}"#)).await?;
+    assert_eq!(
+        key["data"]["integratedProviderReplaceKey"]["node"], true,
+        "{key}"
+    );
+    let second = execute(&format!(
+        r#"{{integratedProvider(id:"{second_id}"){{node{{models{{catalog{{name}}}}}}}}}}"#
+    ))
+    .await?;
+    assert_eq!(
+        second["data"]["integratedProvider"]["node"]["models"][0]["catalog"]["name"],
+        "draft-override"
+    );
+    let deleted = execute(&format!(
+        r#"mutation{{integratedProviderDelete(id:"{second_id}"){{node}}}}"#
+    ))
+    .await?;
+    assert_eq!(
+        deleted["data"]["integratedProviderDelete"]["node"], true,
+        "{deleted}"
+    );
     assert!(
         execute(
             r#"mutation{modelCatalogReset(providerCatalogId:"openai",id:"gpt-4o"){node{origin}}}"#
@@ -396,7 +459,7 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
     .await?;
     assert_eq!(
         detail["data"]["integratedProvider"]["node"]["models"][0]["catalog"]["name"],
-        "private-upstream"
+        "installed-only"
     );
     if let Ok(path) = std::env::var("PROVIDER_BROWSER_FIXTURE") {
         std::fs::write(
@@ -411,7 +474,8 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
 
 #[tokio::test]
 #[ignore = "requires PERSONAL_CATALOG_TEST_URL with all migrations applied to an isolated database"]
-async fn provider_chooser_only_lists_providers_with_configurable_models() -> anyhow::Result<()> {
+async fn provider_chooser_searches_provider_fields_and_loads_models_on_detail() -> anyhow::Result<()>
+{
     let pool = Arc::new(Database::connect(std::env::var("PERSONAL_CATALOG_TEST_URL")?).await?);
     let root = DbContext::new(Arc::new(PostgresConnection::new(pool)));
     root.scope(async {
@@ -427,24 +491,24 @@ async fn provider_chooser_only_lists_providers_with_configurable_models() -> any
                     vec![],
                     "chooser-test",
                     search,
-                    None,
                 )
                 .await?;
-            if search.is_none() || search == Some("openai") || search == Some("opus") {
+            if search.is_none() || search == Some("openai") {
                 assert!(!providers.edges.is_empty());
             }
-            assert!(providers.edges.len() <= 100);
-            for edge in providers.edges {
-                let models = catalog
-                    .models(
-                        &edge.node.id,
-                        Box::new(compallm_query::Query::default()),
-                        None,
-                    )
-                    .await?;
-                assert!(!models.is_empty(), "empty provider {}", edge.node.id);
+            if let Some(term) = search {
+                assert!(providers.edges.iter().all(|edge| {
+                    edge.node.id.to_lowercase().contains(term)
+                        || edge.node.name.to_lowercase().contains(term)
+                }));
             }
         }
+        assert!(
+            !catalog
+                .models("openai", Box::new(compallm_query::Query::default()), None)
+                .await?
+                .is_empty()
+        );
         assert!(
             catalog
                 .models("bedrock", Box::new(compallm_query::Query::default()), None)

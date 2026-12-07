@@ -10,6 +10,7 @@ metadata:
   namespace: amazon-nova
   revision: '1'
 set:
+  logoUrl: /assets/providers/aws.svg
   config_url: unknown
   connection:
     protocol: openai

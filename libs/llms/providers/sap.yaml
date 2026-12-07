@@ -13,5 +13,6 @@ metadata:
   namespace: sap
   revision: '1'
 set:
+  logoUrl: /assets/providers/sap.png
   config_url: unknown
   models: {}

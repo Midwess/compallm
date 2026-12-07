@@ -6,9 +6,8 @@ use crate::{postgres_connection::PostgresConnection, query::IntoSeaQuery};
 use compallm_core::{catalog::ModelCatalog, catalog::ProviderCatalog, persistent::DbContext};
 use compallm_query::{IntoQuery, OrderBy, Pagination, Predicate, Query as Filter};
 use sea_orm::{
-    ColumnTrait, Condition, DbErr, EntityTrait, ExprTrait, JoinType, QueryFilter, QueryOrder,
-    QuerySelect, QueryTrait, Select,
-    prelude::BigDecimal,
+    ColumnTrait, Condition, DbErr, EntityTrait, ExprTrait, QueryFilter, QueryOrder, QuerySelect,
+    QueryTrait, Select,
     sea_query::{
         Alias, Expr, Func, LikeExpr, NullOrdering, Order, Query, extension::postgres::PgBinOper,
     },
@@ -44,19 +43,22 @@ impl CatalogScope {
 fn public_providers() -> Select<provider::Entity> {
     use provider::Column as P;
     let newer = Alias::new("newer_provider");
-    let exists = Query::select()
-        .expr(Expr::val(1))
+    let latest = Query::select()
+        .column((newer.clone(), P::Revision))
         .from_as(provider::Entity, newer.clone())
         .and_where(
             Expr::col((newer.clone(), P::ResourceId))
                 .eq(Expr::col((provider::Entity, P::ResourceId))),
         )
-        .and_where(Expr::col((newer, P::Revision)).gt(Expr::col((provider::Entity, P::Revision))))
+        .and_where(Expr::col((newer.clone(), P::OrganizationId)).is_null())
+        .and_where(Expr::col((newer.clone(), P::UserId)).is_null())
+        .order_by((newer, P::Revision), Order::Desc)
+        .limit(1)
         .to_owned();
     provider::Entity::find()
         .filter(P::OrganizationId.is_null())
         .filter(P::UserId.is_null())
-        .filter(Expr::exists(exists).not())
+        .filter(Expr::col((provider::Entity, P::Revision)).eq(Expr::from(latest)))
 }
 
 fn keyed_membership(provider_key: &str) -> sea_orm::sea_query::SelectStatement {
@@ -168,65 +170,26 @@ fn contains(expression: Expr, pattern: &str) -> Expr {
     Expr::expr(Func::lower(expression)).like(LikeExpr::new(pattern).escape('!'))
 }
 
-fn filter_search(
-    select: Select<provider::Entity>,
-    terms: &[String],
-    owner: Option<CatalogScope>,
-) -> Result<Select<provider::Entity>, DbErr> {
-    use model::Column as M;
+fn provider_search(terms: &[String]) -> Condition {
     use provider::Column as P;
 
-    let mut provider_match = Condition::all();
-    let mut model_match = Condition::all();
+    let mut matches = Condition::all();
     for term in terms {
         let escaped = term
             .replace('!', "!!")
             .replace('%', "!%")
             .replace('_', "!_");
         let pattern = format!("%{escaped}%");
-        let provider_term = Condition::any()
-            .add(contains(
-                Expr::col((provider::Entity, P::ResourceKey)),
-                &pattern,
-            ))
-            .add(contains(Expr::col((provider::Entity, P::Name)), &pattern));
-        provider_match = provider_match.add(provider_term.clone());
-        let model_term = Condition::any()
-            .add(contains(
-                Expr::col((model::Entity, M::ResourceKey)),
-                &pattern,
-            ))
-            .add(contains(
-                Expr::col((model::Entity, M::UpstreamModelId)),
-                &pattern,
-            ))
-            .add(contains(
-                Expr::col((model::Entity, M::DisplayName)),
-                &pattern,
-            ));
-        model_match = model_match.add(if terms.len() == 1 {
-            model_term
-        } else {
-            model_term.add(provider_term)
-        });
+        matches = matches.add(
+            Condition::any()
+                .add(contains(
+                    Expr::col((provider::Entity, P::ResourceKey)),
+                    &pattern,
+                ))
+                .add(contains(Expr::col((provider::Entity, P::Name)), &pattern)),
+        );
     }
-    let mut matches = latest_models()
-        .select_only()
-        .column(P::ResourceId)
-        .filter(M::Listed.eq(true))
-        .filter(eligible_models())
-        .filter(model_visibility(owner)?)
-        .filter(if terms.is_empty() {
-            Condition::all()
-        } else {
-            Condition::any().add(provider_match).add(model_match)
-        });
-    QuerySelect::query(&mut matches).join(
-        JoinType::InnerJoin,
-        provider::Entity,
-        Expr::col((provider::Entity, P::Id)).eq(Expr::col((model::Entity, M::ProviderId))),
-    );
-    Ok(select.filter(P::ResourceId.in_subquery(matches.into_query())))
+    matches
 }
 
 impl CatalogRepository {
@@ -237,7 +200,6 @@ impl CatalogRepository {
         mut ordering: Vec<OrderBy>,
         scope: &str,
         search: Option<&str>,
-        scope_owner: Option<CatalogScope>,
     ) -> Result<compallm_query::Connection<ProviderCatalog>, crate::query::QueryCompileError> {
         let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
         let db = PostgresConnection::from_context(&context)
@@ -245,17 +207,15 @@ impl CatalogRepository {
         let terms = compallm_core::catalog::CatalogSearch::try_from(search.unwrap_or_default())
             .map_err(|error| DbErr::Custom(error.into()))?
             .terms;
-        let select = filter_search(
-            public_providers().filter(api_key_provider()),
-            &terms,
-            scope_owner,
-        )?;
+        let select = public_providers()
+            .filter(api_key_provider())
+            .filter(provider_search(&terms));
         for entry in &mut ordering {
             if entry.field == "id" {
                 entry.field = "resource_key".into();
             }
         }
-        let scope = format!("{scope}:catalog-revisions:{terms:?}");
+        let scope = format!("{scope}:provider-only:{terms:?}");
         let result = renamed_filter(query, false)
             .plan_page(select, pagination, ordering, 100, &scope)?
             .fetch(db)
@@ -286,6 +246,53 @@ impl CatalogRepository {
             .await?
             .map(TryInto::try_into)
             .transpose()
+    }
+
+    pub async fn provider_key(&self, revision: u64) -> Result<Option<String>, DbErr> {
+        let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
+        let db = PostgresConnection::from_context(&context)
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
+        Ok(provider::Entity::find_by_id(
+            crate::to_bigint(revision).map_err(|error| DbErr::Custom(error.to_string()))?,
+        )
+        .filter(provider::Column::OrganizationId.is_null())
+        .filter(provider::Column::UserId.is_null())
+        .one(db)
+        .await?
+        .map(|row| row.resource_key))
+    }
+
+    pub async fn selected_models(
+        &self,
+        provider: &str,
+        ids: Vec<String>,
+        scope: CatalogScope,
+    ) -> Result<HashMap<String, ModelCatalog>, DbErr> {
+        if ids.is_empty() {
+            return Ok(HashMap::new());
+        }
+        use model::Column as M;
+        let context = DbContext::current().map_err(|error| DbErr::Custom(error.to_string()))?;
+        let db = PostgresConnection::from_context(&context)
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
+        let rows = latest_models()
+            .filter(M::ProviderId.in_subquery(keyed_membership(provider)))
+            .filter(M::ResourceKey.is_in(ids))
+            .filter(model_visibility(Some(scope))?)
+            .filter(M::Listed.eq(true))
+            .filter(eligible_models())
+            .order_by_with_nulls(M::UserId, Order::Asc, NullOrdering::First)
+            .order_by_asc(M::Revision)
+            .all(db)
+            .await?;
+        Ok(assembly::resolve(db, rows)
+            .await?
+            .into_iter()
+            .map(|row| {
+                let model = row.into_catalog();
+                (model.id.clone(), model)
+            })
+            .collect())
     }
 
     pub async fn models(
@@ -441,15 +448,19 @@ pub(crate) async fn personal_revision(
 
 pub(crate) async fn load_models(
     db: &PostgresConnection,
-    ids: &[BigDecimal],
-) -> Result<HashMap<BigDecimal, ModelCatalog>, DbErr> {
+    ids: &[i64],
+) -> Result<HashMap<i64, ModelCatalog>, DbErr> {
     let rows = model::Entity::find()
         .filter(model::Column::Id.is_in(ids.iter().cloned()))
         .all(db)
         .await?;
-    Ok(assembly::resolve(db, rows)
+    assembly::resolve(db, rows)
         .await?
         .into_iter()
-        .map(|row| (BigDecimal::from(row.row_id), row.catalog))
-        .collect())
+        .map(|row| {
+            let id =
+                crate::to_bigint(row.row_id).map_err(|error| DbErr::Custom(error.to_string()))?;
+            Ok((id, row.catalog))
+        })
+        .collect()
 }

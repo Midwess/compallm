@@ -32,6 +32,7 @@ pub struct IntegratedModel {
     organization_id: u64,
     provider_id: u64,
     catalog: ModelCatalog,
+    enabled: bool,
 }
 
 impl IntegratedProvider {
@@ -117,6 +118,7 @@ impl IntegratedModel {
             organization_id: 0,
             provider_id: 0,
             catalog,
+            enabled: true,
         }
     }
     pub fn id(&self) -> u64 {
@@ -139,6 +141,14 @@ impl IntegratedModel {
         self.organization_id = provider.organization_id();
         self.provider_id = provider.id();
         self
+    }
+
+    pub fn enabled(&self) -> bool {
+        self.enabled
+    }
+
+    pub fn set_enabled(&mut self, enabled: bool) {
+        self.enabled = enabled;
     }
 
     pub async fn initialize_id(

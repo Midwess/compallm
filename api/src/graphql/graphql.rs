@@ -43,7 +43,7 @@ impl Query {
         after: Option<String>,
         offset: Option<i32>,
         #[graphql(context)] repository: &compallm_postgres::catalog::repository::CatalogRepository,
-    ) -> Result<Collection<super::provider::catalog::ProviderCatalog>, Error> {
+    ) -> Result<Collection<super::provider::catalog::ProviderCatalogSummary>, Error> {
         super::provider::catalog::query::list(
             search,
             filter,
@@ -111,7 +111,7 @@ impl Query {
         after: Option<String>,
         #[graphql(context)] authority: &AuthorizationContext,
         #[graphql(context)] repository: &compallm_postgres::catalog::repository::CatalogRepository,
-    ) -> Result<Collection<super::provider::catalog::ProviderCatalog>, Error> {
+    ) -> Result<Collection<super::provider::catalog::ProviderCatalogSummary>, Error> {
         super::provider::catalog::query::effective_list(search, first, after, authority, repository)
             .await
     }
@@ -396,6 +396,82 @@ impl Mutation {
         #[graphql(context)] storage: &Option<std::sync::Arc<compallm_storage::S3Storage>>,
     ) -> Result<Payload<super::provider::IntegratedProvider>, Error> {
         super::provider::mutation::create(input, authority, catalog, service, cipher, storage).await
+    }
+
+    async fn integrated_provider_update(
+        id: ID,
+        input: super::provider::input::ProviderPatchInput,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+    ) -> Result<Payload<super::provider::IntegratedProvider>, Error> {
+        super::provider::mutation::update(id, input, authority, repository).await
+    }
+
+    async fn integrated_provider_replace_key(
+        id: ID,
+        api_key: String,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+        #[graphql(context)] cipher: &Option<compallm_core::integrated::ProviderCredentialCipher>,
+    ) -> Result<Payload<bool>, Error> {
+        super::provider::mutation::replace_key(id, api_key, authority, repository, cipher).await
+    }
+
+    async fn integrated_provider_delete(
+        id: ID,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+        #[graphql(context)] routers: &compallm_postgres::repository::router::RouterRepository,
+    ) -> Result<Payload<bool>, Error> {
+        super::provider::mutation::delete(id, authority, repository, routers).await
+    }
+
+    async fn integrated_model_update(
+        provider_id: ID,
+        id: ID,
+        input: super::provider::catalog::input::ModelCatalogCustomizeInput,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+    ) -> Result<Payload<super::provider::IntegratedModel>, Error> {
+        super::provider::mutation::update_model(provider_id, id, input, authority, repository).await
+    }
+
+    async fn integrated_model_add(
+        provider_id: ID,
+        catalog_key: ID,
+        protocol: super::provider::input::TextModelProtocol,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+        #[graphql(context)] catalog: &compallm_postgres::catalog::repository::CatalogRepository,
+    ) -> Result<Payload<super::provider::IntegratedModel>, Error> {
+        super::provider::mutation::add_model(
+            provider_id,
+            catalog_key,
+            protocol,
+            authority,
+            repository,
+            catalog,
+        )
+        .await
+    }
+
+    async fn integrated_model_set_enabled(
+        provider_id: ID,
+        model_id: ID,
+        enabled: bool,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+        #[graphql(context)] routers: &compallm_postgres::repository::router::RouterRepository,
+    ) -> Result<Payload<bool>, Error> {
+        super::provider::mutation::set_model_enabled(
+            provider_id,
+            model_id,
+            enabled,
+            authority,
+            repository,
+            routers,
+        )
+        .await
     }
 
     async fn integrated_model_remove(

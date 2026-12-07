@@ -5,6 +5,7 @@ use crate::{
 use compallm_core::{
     authentication::{AuthError, AuthService, TokenLifetimes},
     authorization::rbac::RbacService,
+    integrated::ProviderCredentialCipher,
     mail::EmailService,
     organization::{ConfigService, CreationService},
     persistent::dictionary::DictionaryRepository,
@@ -13,7 +14,7 @@ use compallm_core::{
     user::RegistrationService,
 };
 use compallm_postgres::postgres_connection::PostgresConnection;
-use loco_rs::app::AppContext;
+use loco_rs::{app::AppContext, environment::Environment};
 use serde::Deserialize;
 use std::{sync::OnceLock, time::Duration};
 use tokio::sync::OnceCell;
@@ -60,6 +61,8 @@ pub struct AuthSettings {
 struct Settings {
     auth: AuthSettings,
     #[serde(default)]
+    provider_credential_secret: Option<String>,
+    #[serde(default)]
     graphql: GraphqlSettings,
     #[serde(default)]
     smtp: Option<compallm_mailing::SmtpSettings>,
@@ -72,7 +75,7 @@ pub struct Di {
     providers: compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
     routers: compallm_postgres::repository::router::RouterRepository,
     facing_models: compallm_postgres::repository::facing_model::FacingModelRepository,
-    provider_cipher: Option<compallm_core::integrated::ProviderCredentialCipher>,
+    provider_cipher: Option<ProviderCredentialCipher>,
     provider_creation: OnceLock<Box<compallm_core::integrated::CreationService<'static>>>,
     catalog: compallm_postgres::catalog::repository::CatalogRepository,
     db: Box<DbContext>,
@@ -137,7 +140,32 @@ impl Di {
                     .map(compallm_mailing::MailingService::new)
                     .transpose()
                     .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
-                let mut di = Self::new(db, settings.auth, settings.graphql, None);
+                let secret = settings
+                    .provider_credential_secret
+                    .or_else(|| std::env::var("PROVIDER_CREDENTIAL_SECRET").ok());
+                let provider_cipher = secret
+                    .as_deref()
+                    .filter(|value| !value.is_empty())
+                    .map(|value| {
+                        if ctx.environment == Environment::Development && value == "shh" {
+                            ProviderCredentialCipher::new(&value.repeat(12))
+                        } else {
+                            ProviderCredentialCipher::new(value)
+                        }
+                    })
+                    .transpose()
+                    .map_err(|_| {
+                        loco_rs::Error::Message(
+                            "PROVIDER_CREDENTIAL_SECRET must be at least 32 bytes".into(),
+                        )
+                    })?;
+                let mut di = Self::with_provider_cipher(
+                    db,
+                    settings.auth,
+                    settings.graphql,
+                    None,
+                    provider_cipher,
+                );
                 di.mailing = mailing.map(Box::new);
                 if let Some(settings) = settings.s3.filter(|settings| settings.enabled) {
                     let s3 = std::sync::Arc::new(
@@ -162,6 +190,19 @@ impl Di {
         graphql_settings: GraphqlSettings,
         email: Option<Box<dyn EmailService>>,
     ) -> Self {
+        let cipher = std::env::var("PROVIDER_CREDENTIAL_SECRET")
+            .ok()
+            .and_then(|secret| ProviderCredentialCipher::new(&secret).ok());
+        Self::with_provider_cipher(db, settings, graphql_settings, email, cipher)
+    }
+
+    fn with_provider_cipher(
+        db: DbContext,
+        settings: AuthSettings,
+        graphql_settings: GraphqlSettings,
+        email: Option<Box<dyn EmailService>>,
+        provider_cipher: Option<ProviderCredentialCipher>,
+    ) -> Self {
         let dictionaries =
             compallm_postgres::repository::dictionary::DictionaryRepository::new(db.clone())
                 .expect("application dictionary connection must be committed");
@@ -169,9 +210,7 @@ impl Di {
             providers: Default::default(),
             routers: Default::default(),
             facing_models: Default::default(),
-            provider_cipher: std::env::var("PROVIDER_CREDENTIAL_SECRET")
-                .ok()
-                .and_then(|v| compallm_core::integrated::ProviderCredentialCipher::new(&v).ok()),
+            provider_cipher,
             provider_creation: OnceLock::new(),
             catalog: Default::default(),
             db: Box::new(db),

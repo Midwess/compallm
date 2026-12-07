@@ -192,7 +192,7 @@ BEGIN
             action := 'model.route.update';
         END IF;
         IF action IS NOT NULL AND NOT compallm_rls.allowed(action, compallm_rls.entity(
-            'Model', owner.resource_id::bigint, owner.organization_id, coalesce(previous.enabled, owner.enabled)
+            'Model', owner.resource_id, owner.organization_id, coalesce(previous.enabled, owner.enabled)
         ), compallm_rls.load_entity('ProviderModel', owner.organization_id, NEW.integrated_model_id)) THEN
             RAISE EXCEPTION 'route change denied' USING ERRCODE = '42501';
         END IF;
@@ -245,7 +245,7 @@ BEGIN
         AND revision < NEW.revision ORDER BY revision DESC LIMIT 1;
 
     IF current_setting('role', true) = 'compallm_restricted' THEN
-        resource := compallm_rls.entity('Model', NEW.resource_id::bigint,
+        resource := compallm_rls.entity('Model', NEW.resource_id,
             NEW.organization_id, coalesce(previous.enabled, NEW.enabled));
         FOR removed_model_id IN
             WITH old_routes AS (

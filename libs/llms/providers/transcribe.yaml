@@ -12,6 +12,7 @@ metadata:
   namespace: transcribe
   revision: '1'
 set:
+  logoUrl: /assets/providers/aws.svg
   config_url: unknown
   models:
     starttranscriptionjob: transcribe/starttranscriptionjob@1

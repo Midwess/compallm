@@ -136,7 +136,6 @@ export function parseProvider(state: CreateProviderState): {
     const normalized = 'providers' in result.data ? result.data.providers[0] : result.data
     return {
       values: {
-        name: normalized.name,
         baseUrl: normalized.baseUrl,
         apiKey: state.apiKey,
         models: state.models,

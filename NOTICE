@@ -10,6 +10,12 @@ Third-party components retain their respective licenses and notices.
 Predefined provider catalog source data. Copyright (c) 2023 Berri AI.
 See libs/llms/_catalog.yaml for the MIT license and source revision.
 
+Bundled provider logos include artwork from LiteLLM, LobeHub, models.dev, and
+provider sites. See portal/static/assets/providers/manifest.json for sources,
+attribution, and checksums. The LiteLLM MIT license is in libs/llms/_catalog.yaml;
+the LobeHub MIT license is in libs/storybook/src/assets/provider-logos/LICENSE;
+the models.dev MIT license is in portal/static/assets/providers/LICENSE-models-dev.
+
 Provider template catalog metadata: Copyright (c) 2024-2026 decolua and contributors.
 Licensed under the MIT License; see libs/postgres/LICENSE-provider-templates.
 

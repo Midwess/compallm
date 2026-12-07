@@ -1,27 +1,4 @@
 use sea_orm::entity::prelude::*;
-use sea_orm::{DeriveValueType, TryFromU64};
-
-#[derive(Clone, Debug, PartialEq, Eq, Hash, DeriveValueType)]
-pub struct CatalogId(pub BigDecimal);
-
-impl TryFromU64 for CatalogId {
-    fn try_from_u64(value: u64) -> Result<Self, DbErr> {
-        Ok(Self(BigDecimal::from(value)))
-    }
-}
-
-impl From<BigDecimal> for CatalogId {
-    fn from(value: BigDecimal) -> Self {
-        Self(value)
-    }
-}
-
-impl From<CatalogId> for BigDecimal {
-    fn from(value: CatalogId) -> Self {
-        value.0
-    }
-}
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq, EnumIter, DeriveActiveEnum)]
 #[sea_orm(rs_type = "String", db_type = "Enum", enum_name = "operation")]
 pub enum Operation {
@@ -397,7 +374,7 @@ pub(crate) mod source {
     #[sea_orm(table_name = "catalog_sources")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
+        pub id: i64,
         pub name: String,
         pub details: Json,
         pub notes: Option<String>,
@@ -416,17 +393,17 @@ pub(crate) mod provider {
     #[sea_orm(table_name = "catalog_providers")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
-        pub resource_id: BigDecimal,
+        pub id: i64,
+        pub resource_id: i64,
         pub namespace: String,
         pub resource_key: String,
-        pub revision: BigDecimal,
+        pub revision: i64,
         pub set_fields: Vec<String>,
-        pub use_id: Option<BigDecimal>,
+        pub use_id: Option<i64>,
         pub definition: Option<Json>,
         pub organization_id: Option<i64>,
         pub user_id: Option<i64>,
-        pub based_on_id: Option<BigDecimal>,
+        pub based_on_id: Option<i64>,
         pub name: String,
         pub description: Option<String>,
         pub logo_url: Option<String>,
@@ -434,7 +411,7 @@ pub(crate) mod provider {
         pub config_url: Option<String>,
         pub headers: Json,
         pub authentication_options: Json,
-        pub source_id: Option<BigDecimal>,
+        pub source_id: Option<i64>,
     }
 
     #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
@@ -450,18 +427,18 @@ pub(crate) mod model {
     #[sea_orm(table_name = "catalog_models")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
-        pub resource_id: BigDecimal,
+        pub id: i64,
+        pub resource_id: i64,
         pub namespace: String,
         pub resource_key: String,
-        pub revision: BigDecimal,
+        pub revision: i64,
         pub set_fields: Vec<String>,
-        pub use_id: Option<BigDecimal>,
+        pub use_id: Option<i64>,
         pub definition: Option<Json>,
         pub organization_id: Option<i64>,
         pub user_id: Option<i64>,
-        pub based_on_id: Option<BigDecimal>,
-        pub provider_id: BigDecimal,
+        pub based_on_id: Option<i64>,
+        pub provider_id: i64,
         pub listed: bool,
         pub upstream_model_id: String,
         pub display_name: Option<String>,
@@ -474,8 +451,8 @@ pub(crate) mod model {
         pub headers: Json,
         pub body_defaults: Json,
         pub request_parameters: Json,
-        pub price_book_id: Option<BigDecimal>,
-        pub source_id: Option<BigDecimal>,
+        pub price_book_id: Option<i64>,
+        pub source_id: Option<i64>,
     }
 
     #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
@@ -491,7 +468,7 @@ pub(crate) mod capability {
     #[sea_orm(table_name = "model_capabilities")]
     pub struct Model {
         #[sea_orm(primary_key, auto_increment = false)]
-        pub model_id: CatalogId,
+        pub model_id: i64,
         #[sea_orm(primary_key, auto_increment = false)]
         pub capability: Capability,
         pub configuration: Json,
@@ -516,12 +493,12 @@ pub(crate) mod price_book {
     #[sea_orm(table_name = "price_books")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
+        pub id: i64,
         pub name: String,
         pub organization_id: Option<i64>,
         pub user_id: Option<i64>,
         pub explicit_unknown: bool,
-        pub source_id: Option<BigDecimal>,
+        pub source_id: Option<i64>,
     }
 
     #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
@@ -537,15 +514,15 @@ pub(crate) mod rate {
     #[sea_orm(table_name = "price_rates")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
-        pub price_book_id: BigDecimal,
+        pub id: i64,
+        pub price_book_id: i64,
         pub meter: UsageMeter,
         pub amount: Option<BigDecimal>,
         pub per_quantity: Option<BigDecimal>,
         pub unit: BillingUnit,
         pub currency: Option<CurrencyCode>,
         pub estimate: bool,
-        pub source_id: Option<BigDecimal>,
+        pub source_id: Option<i64>,
         pub note: Option<String>,
     }
 
@@ -562,16 +539,16 @@ pub(crate) mod rule {
     #[sea_orm(table_name = "rules")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
-        pub catalog_provider_id: Option<BigDecimal>,
-        pub catalog_model_id: Option<BigDecimal>,
+        pub id: i64,
+        pub catalog_provider_id: Option<i64>,
+        pub catalog_model_id: Option<i64>,
         pub facing_model_revision_id: Option<i64>,
         pub name: String,
         pub priority: i32,
         pub when_cel: String,
         pub router_id: Option<i64>,
         pub then_changes: Json,
-        pub then_price_book_id: Option<BigDecimal>,
+        pub then_price_book_id: Option<i64>,
         pub remove_price_rates: Vec<UsageMeter>,
     }
 
@@ -588,18 +565,18 @@ pub(crate) mod default_source {
     #[sea_orm(table_name = "default_sources")]
     pub struct Model {
         #[sea_orm(primary_key)]
-        pub id: CatalogId,
-        pub catalog_provider_id: Option<BigDecimal>,
-        pub catalog_model_id: Option<BigDecimal>,
+        pub id: i64,
+        pub catalog_provider_id: Option<i64>,
+        pub catalog_model_id: Option<i64>,
         pub facing_model_revision_id: Option<i64>,
-        pub price_book_id: Option<BigDecimal>,
+        pub price_book_id: Option<i64>,
         pub section: FallbackSection,
         pub position: i32,
         pub kind: FallbackSourceKind,
-        pub source_catalog_provider_id: Option<BigDecimal>,
-        pub source_catalog_model_id: Option<BigDecimal>,
+        pub source_catalog_provider_id: Option<i64>,
+        pub source_catalog_model_id: Option<i64>,
         pub source_facing_model_revision_id: Option<i64>,
-        pub source_price_book_id: Option<BigDecimal>,
+        pub source_price_book_id: Option<i64>,
         pub fields: Option<Vec<String>>,
         pub source_fields: Option<Vec<String>>,
         pub adapter: Option<String>,

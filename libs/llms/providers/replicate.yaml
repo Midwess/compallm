@@ -10,6 +10,7 @@ metadata:
   namespace: replicate
   revision: '1'
 set:
+  logoUrl: /assets/providers/replicate.svg
   config_url: unknown
   connection:
     baseUrl: https://api.replicate.com/v1

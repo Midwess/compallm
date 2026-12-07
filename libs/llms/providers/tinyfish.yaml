@@ -13,6 +13,7 @@ metadata:
   namespace: tinyfish
   revision: '1'
 set:
+  logoUrl: /assets/providers/tinyfish.png
   config_url: unknown
   models:
     search: tinyfish/search@1

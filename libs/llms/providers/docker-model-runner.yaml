@@ -12,6 +12,7 @@ metadata:
   namespace: docker-model-runner
   revision: '1'
 set:
+  logoUrl: /assets/providers/docker-model-runner.png
   config_url: unknown
   connection:
     protocol: openai

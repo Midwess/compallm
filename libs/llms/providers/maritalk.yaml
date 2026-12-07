@@ -12,5 +12,6 @@ metadata:
   namespace: maritalk
   revision: '1'
 set:
+  logoUrl: /assets/providers/maritalk.png
   config_url: unknown
   models: {}

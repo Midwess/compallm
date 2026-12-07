@@ -16,7 +16,6 @@ use compallm_core::{
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, ConnectionTrait, EntityTrait, ExprTrait, QueryFilter,
     QueryOrder, QuerySelect, Select, Set,
-    prelude::BigDecimal,
     sea_query::{Alias, Expr, Func, Query},
 };
 
@@ -39,7 +38,7 @@ impl FacingModelRepository {
         let context = DbContext::current()?;
         let connection = PostgresConnection::from_context(&context)?;
         let Some(row) = latest(database_id(organization_id)?)
-            .filter(facing_models::Column::ResourceId.eq(BigDecimal::from(facing_model_id)))
+            .filter(facing_models::Column::ResourceId.eq(database_id(facing_model_id)?))
             .one(connection)
             .await
             .map_err(FacingModelRepositoryError::database)?
@@ -101,7 +100,7 @@ async fn check_name(
         .map_err(FacingModelRepositoryError::database)?;
     if latest(namespace)
         .filter(facing_models::Column::Name.eq(&model.configuration().name))
-        .filter(facing_models::Column::ResourceId.ne(BigDecimal::from(resource.get())))
+        .filter(facing_models::Column::ResourceId.ne(database_id(resource.get())?))
         .one(connection)
         .await
         .map_err(FacingModelRepositoryError::database)?
@@ -148,10 +147,7 @@ async fn copy_sources(
         .map_err(FacingModelRepositoryError::database)?
     {
         let mut carried: default_source::ActiveModel = row.into();
-        carried.id = Set(BigDecimal::from(
-            crate::next_id().await.context("default source identity")?,
-        )
-        .into());
+        carried.id = Set(fresh_id().await?);
         carried.facing_model_revision_id = Set(Some(next));
         carried
             .insert(connection)
@@ -249,7 +245,7 @@ async fn publish(
     let revision = model.revision().context("missing facing model revision")?;
     check_name(connection, &model).await?;
     let current = latest(database_id(model.organization_id())?)
-        .filter(facing_models::Column::ResourceId.eq(BigDecimal::from(revision.resource_id.get())))
+        .filter(facing_models::Column::ResourceId.eq(database_id(revision.resource_id.get())?))
         .one(connection)
         .await
         .map_err(FacingModelRepositoryError::database)?
@@ -300,7 +296,7 @@ async fn publish(
     for rule in rules {
         let previous_router = rule.router_id;
         let mut carried: rule::ActiveModel = rule.into();
-        carried.id = Set(BigDecimal::from(crate::next_id().await.context("rule identity")?).into());
+        carried.id = Set(fresh_id().await?);
         carried.facing_model_revision_id = Set(Some(saved.id));
         let router_id = if previous_router.is_some() {
             Some(fresh_id().await?)
@@ -429,7 +425,7 @@ impl CoreFacingModelRepository for FacingModelRepository {
             let context = DbContext::current()?;
             let connection = PostgresConnection::from_context(&context)?;
             let current = latest(database_id(organization_id)?)
-                .filter(facing_models::Column::ResourceId.eq(BigDecimal::from(facing_model_id)))
+                .filter(facing_models::Column::ResourceId.eq(database_id(facing_model_id)?))
                 .one(connection)
                 .await
                 .map_err(FacingModelRepositoryError::database)?

@@ -12,6 +12,7 @@ metadata:
   namespace: microsoft-365-copilot
   revision: '1'
 set:
+  logoUrl: /assets/providers/microsoft-365-copilot.svg
   config_url: unknown
   models:
     chat: microsoft-365-copilot/chat@1

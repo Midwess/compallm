@@ -26,7 +26,7 @@ fn catalog_sources() -> TableCreateStatement {
         .table(Alias::new("catalog_sources"))
         .col(
             ColumnDef::new("id")
-                .decimal_len(20, 0)
+                .big_integer()
                 .not_null()
                 .primary_key()
                 .default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")),
@@ -40,7 +40,7 @@ fn catalog_sources() -> TableCreateStatement {
         )
         .col(ColumnDef::new("notes").text())
         .check(Expr::cust("jsonb_typeof(details) = 'object'"))
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
         .to_owned()
 }
 
@@ -49,7 +49,7 @@ fn price_books() -> TableCreateStatement {
         .table(Alias::new("price_books"))
         .col(
             ColumnDef::new("id")
-                .decimal_len(20, 0)
+                .big_integer()
                 .not_null()
                 .primary_key()
                 .default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")),
@@ -63,10 +63,10 @@ fn price_books() -> TableCreateStatement {
                 .not_null()
                 .default(false),
         )
-        .col(ColumnDef::new("source_id").decimal_len(20, 0))
+        .col(ColumnDef::new("source_id").big_integer())
         .check(Expr::cust("user_id IS NULL OR organization_id IS NOT NULL"))
         .check(Expr::cust("btrim(name) <> ''"))
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
         .foreign_key(&mut reference(
             "tariff_source",
             "price_books",
@@ -97,18 +97,18 @@ fn price_books() -> TableCreateStatement {
 fn price_rates() -> TableCreateStatement {
     Table::create()
         .table(Alias::new("price_rates"))
-        .col(ColumnDef::new("id").decimal_len(20, 0).not_null().primary_key().default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")))
-        .col(ColumnDef::new("price_book_id").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("id").big_integer().not_null().primary_key().default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")))
+        .col(ColumnDef::new("price_book_id").big_integer().not_null())
         .col(ColumnDef::new("meter").custom("usage_meter").not_null())
         .col(ColumnDef::new("amount").decimal())
         .col(ColumnDef::new("per_quantity").decimal())
         .col(ColumnDef::new("unit").custom("billing_unit").not_null())
         .col(ColumnDef::new("currency").custom("currency_code"))
         .col(ColumnDef::new("estimate").boolean().not_null().default(false))
-        .col(ColumnDef::new("source_id").decimal_len(20, 0))
+        .col(ColumnDef::new("source_id").big_integer())
         .col(ColumnDef::new("note").text())
         .check(Expr::cust("num_nonnulls(amount, per_quantity, currency) = 0 OR (amount IS NOT NULL AND amount >= 0 AND amount < 'Infinity'::numeric AND per_quantity IS NOT NULL AND per_quantity > 0 AND per_quantity < 'Infinity'::numeric AND currency IS NOT NULL)"))
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
         .foreign_key(&mut reference("book_rates", "price_rates", "price_book_id", "price_books", "id", ForeignKeyAction::Cascade))
         .foreign_key(&mut reference("rate_evidence", "price_rates", "source_id", "catalog_sources", "id", ForeignKeyAction::Restrict))
         .to_owned()
@@ -119,15 +119,15 @@ fn catalog_providers() -> TableCreateStatement {
         .table(Alias::new("catalog_providers"))
         .col(
             ColumnDef::new("id")
-                .decimal_len(20, 0)
+                .big_integer()
                 .not_null()
                 .primary_key()
                 .default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")),
         )
-        .col(ColumnDef::new("resource_id").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("resource_id").big_integer().not_null())
         .col(ColumnDef::new("namespace").text().not_null())
         .col(ColumnDef::new("resource_key").text().not_null())
-        .col(ColumnDef::new("revision").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("revision").big_integer().not_null())
         .col(
             ColumnDef::new("set_fields")
                 .array(ColumnType::Text)
@@ -135,8 +135,8 @@ fn catalog_providers() -> TableCreateStatement {
         )
         .col(ColumnDef::new("organization_id").big_integer())
         .col(ColumnDef::new("user_id").big_integer())
-        .col(ColumnDef::new("based_on_id").decimal_len(20, 0))
-        .col(ColumnDef::new("use_id").decimal_len(20, 0))
+        .col(ColumnDef::new("based_on_id").big_integer())
+        .col(ColumnDef::new("use_id").big_integer())
         .col(ColumnDef::new("definition").json_binary())
         .col(ColumnDef::new("name").text().not_null())
         .col(ColumnDef::new("description").text())
@@ -155,7 +155,7 @@ fn catalog_providers() -> TableCreateStatement {
                 .not_null()
                 .default(Expr::cust("'[]'::jsonb")),
         )
-        .col(ColumnDef::new("source_id").decimal_len(20, 0))
+        .col(ColumnDef::new("source_id").big_integer())
         .check(Expr::cust("user_id IS NULL OR organization_id IS NOT NULL"))
         .check(Expr::cust("based_on_id IS NULL OR based_on_id <> id"))
         .check(Expr::cust(
@@ -170,9 +170,11 @@ fn catalog_providers() -> TableCreateStatement {
         .check(Expr::cust("jsonb_typeof(connection) = 'object'"))
         .check(Expr::cust("jsonb_typeof(headers) = 'object'"))
         .check(Expr::cust("jsonb_typeof(authentication_options) = 'array'"))
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
-        .check(Expr::cust("resource_id BETWEEN 1 AND 18446744073709551615"))
-        .check(Expr::cust("revision BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
+        .check(Expr::cust(
+            "resource_id <> 0 AND (organization_id IS NULL OR resource_id > 0)",
+        ))
+        .check(Expr::cust("revision > 0"))
         .foreign_key(&mut reference(
             "provider_origin",
             "catalog_providers",
@@ -211,17 +213,17 @@ fn catalog_providers() -> TableCreateStatement {
 fn catalog_models() -> TableCreateStatement {
     Table::create()
         .table(Alias::new("catalog_models"))
-        .col(ColumnDef::new("id").decimal_len(20, 0).not_null().primary_key().default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")))
-        .col(ColumnDef::new("provider_id").decimal_len(20, 0).not_null())
-        .col(ColumnDef::new("resource_id").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("id").big_integer().not_null().primary_key().default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")))
+        .col(ColumnDef::new("provider_id").big_integer().not_null())
+        .col(ColumnDef::new("resource_id").big_integer().not_null())
         .col(ColumnDef::new("namespace").text().not_null())
         .col(ColumnDef::new("resource_key").text().not_null())
-        .col(ColumnDef::new("revision").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("revision").big_integer().not_null())
         .col(ColumnDef::new("set_fields").array(ColumnType::Text).not_null())
         .col(ColumnDef::new("organization_id").big_integer())
         .col(ColumnDef::new("user_id").big_integer())
-        .col(ColumnDef::new("based_on_id").decimal_len(20, 0))
-        .col(ColumnDef::new("use_id").decimal_len(20, 0))
+        .col(ColumnDef::new("based_on_id").big_integer())
+        .col(ColumnDef::new("use_id").big_integer())
         .col(ColumnDef::new("definition").json_binary())
         .col(ColumnDef::new("upstream_model_id").text().not_null())
         .col(ColumnDef::new("display_name").text())
@@ -234,8 +236,8 @@ fn catalog_models() -> TableCreateStatement {
         .col(ColumnDef::new("headers").json_binary().not_null().default(Expr::cust("'{}'::jsonb")))
         .col(ColumnDef::new("body_defaults").json_binary().not_null().default(Expr::cust("'{}'::jsonb")))
         .col(ColumnDef::new("request_parameters").json_binary().not_null().default(Expr::cust("'{}'::jsonb")))
-        .col(ColumnDef::new("price_book_id").decimal_len(20, 0))
-        .col(ColumnDef::new("source_id").decimal_len(20, 0))
+        .col(ColumnDef::new("price_book_id").big_integer())
+        .col(ColumnDef::new("source_id").big_integer())
         .col(ColumnDef::new("listed").boolean().not_null().default(false))
         .check(Expr::cust("user_id IS NULL OR organization_id IS NOT NULL"))
         .check(Expr::cust("based_on_id IS NULL OR based_on_id <> id"))
@@ -246,9 +248,9 @@ fn catalog_models() -> TableCreateStatement {
         .check(Expr::cust("jsonb_typeof(request_parameters) = 'object'"))
         .check(Expr::cust("schedules IS NULL OR jsonb_typeof(schedules) = 'object'"))
 
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
-        .check(Expr::cust("resource_id BETWEEN 1 AND 18446744073709551615"))
-        .check(Expr::cust("revision BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
+        .check(Expr::cust("resource_id <> 0 AND (organization_id IS NULL OR resource_id > 0)"))
+        .check(Expr::cust("revision > 0"))
         .foreign_key(&mut reference("model_provider", "catalog_models", "provider_id", "catalog_providers", "id", ForeignKeyAction::Restrict))
         .foreign_key(&mut reference("model_origin", "catalog_models", "based_on_id", "catalog_models", "id", ForeignKeyAction::Restrict))
         .foreign_key(&mut reference("model_pricing", "catalog_models", "price_book_id", "price_books", "id", ForeignKeyAction::Restrict))
@@ -261,7 +263,7 @@ fn catalog_models() -> TableCreateStatement {
 fn model_capabilities() -> TableCreateStatement {
     Table::create()
         .table(Alias::new("model_capabilities"))
-        .col(ColumnDef::new("model_id").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("model_id").big_integer().not_null())
         .col(ColumnDef::new("capability").custom("capability").not_null())
         .col(
             ColumnDef::new("configuration")
@@ -315,7 +317,7 @@ fn integrated_providers() -> TableCreateStatement {
         .col(ColumnDef::new("name").text().not_null())
         .col(
             ColumnDef::new("provider_catalog_id")
-                .decimal_len(20, 0)
+                .big_integer()
                 .not_null(),
         )
         .col(ColumnDef::new("credentials").text())
@@ -349,11 +351,7 @@ fn integrated_models() -> TableCreateStatement {
                 .big_integer()
                 .not_null(),
         )
-        .col(
-            ColumnDef::new("model_catalog_id")
-                .decimal_len(20, 0)
-                .not_null(),
-        )
+        .col(ColumnDef::new("model_catalog_id").big_integer().not_null())
         .check(Expr::cust("id > 0"))
         .foreign_key(&mut reference(
             "integrated_model_owner",
@@ -378,10 +376,10 @@ fn facing_models() -> TableCreateStatement {
     Table::create()
         .table(Alias::new("facing_models"))
         .col(ColumnDef::new("id").big_integer().not_null().primary_key())
-        .col(ColumnDef::new("resource_id").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("resource_id").big_integer().not_null())
         .col(ColumnDef::new("namespace").text().not_null())
         .col(ColumnDef::new("resource_key").text().not_null())
-        .col(ColumnDef::new("revision").decimal_len(20, 0).not_null())
+        .col(ColumnDef::new("revision").big_integer().not_null())
         .col(
             ColumnDef::new("set_fields")
                 .array(ColumnType::Text)
@@ -390,8 +388,8 @@ fn facing_models() -> TableCreateStatement {
         .col(ColumnDef::new("organization_id").big_integer().not_null())
         .col(ColumnDef::new("router_id").big_integer().not_null())
         .col(ColumnDef::new("name").text().not_null())
-        .col(ColumnDef::new("model_catalog_id").decimal_len(20, 0))
-        .col(ColumnDef::new("price_book_id").decimal_len(20, 0))
+        .col(ColumnDef::new("model_catalog_id").big_integer())
+        .col(ColumnDef::new("price_book_id").big_integer())
         .col(ColumnDef::new("enabled").boolean().not_null().default(true))
         .col(ColumnDef::new("unknown_cost_policy").custom("unknown_cost_policy"))
         .col(ColumnDef::new("estimated_cost_policy").custom("estimated_cost_policy"))
@@ -403,10 +401,9 @@ fn facing_models() -> TableCreateStatement {
                 .unique(),
         )
         .check(Expr::cust("btrim(name) <> ''"))
-        .check(Expr::cust("resource_id <= 9223372036854775807"))
         .check(Expr::cust("id > 0"))
-        .check(Expr::cust("resource_id BETWEEN 1 AND 18446744073709551615"))
-        .check(Expr::cust("revision BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("resource_id > 0"))
+        .check(Expr::cust("revision > 0"))
         .foreign_key(&mut reference(
             "facing_model_configuration",
             "facing_models",
@@ -439,13 +436,13 @@ fn rules() -> TableCreateStatement {
         .table(Alias::new("rules"))
         .col(
             ColumnDef::new("id")
-                .decimal_len(20, 0)
+                .big_integer()
                 .not_null()
                 .primary_key()
                 .default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")),
         )
-        .col(ColumnDef::new("catalog_provider_id").decimal_len(20, 0))
-        .col(ColumnDef::new("catalog_model_id").decimal_len(20, 0))
+        .col(ColumnDef::new("catalog_provider_id").big_integer())
+        .col(ColumnDef::new("catalog_model_id").big_integer())
         .col(ColumnDef::new("facing_model_revision_id").big_integer())
         .col(ColumnDef::new("name").text().not_null())
         .col(ColumnDef::new("priority").integer().not_null().default(0))
@@ -457,7 +454,7 @@ fn rules() -> TableCreateStatement {
                 .not_null()
                 .default(Expr::cust("'{}'::jsonb")),
         )
-        .col(ColumnDef::new("then_price_book_id").decimal_len(20, 0))
+        .col(ColumnDef::new("then_price_book_id").big_integer())
         .col(
             ColumnDef::new("remove_price_rates")
                 .array(ColumnType::custom("usage_meter"))
@@ -475,7 +472,7 @@ fn rules() -> TableCreateStatement {
         .check(Expr::cust(
             "cardinality(remove_price_rates) = 0 OR catalog_model_id IS NOT NULL",
         ))
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
         .foreign_key(&mut reference(
             "provider_rules",
             "rules",
@@ -514,18 +511,18 @@ fn rules() -> TableCreateStatement {
 fn default_sources() -> TableCreateStatement {
     Table::create()
         .table(Alias::new("default_sources"))
-        .col(ColumnDef::new("id").decimal_len(20, 0).not_null().primary_key().default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")))
-        .col(ColumnDef::new("catalog_provider_id").decimal_len(20, 0))
-        .col(ColumnDef::new("catalog_model_id").decimal_len(20, 0))
+        .col(ColumnDef::new("id").big_integer().not_null().primary_key().default(Expr::cust("nextval('public.catalog_row_id_seq'::regclass)")))
+        .col(ColumnDef::new("catalog_provider_id").big_integer())
+        .col(ColumnDef::new("catalog_model_id").big_integer())
         .col(ColumnDef::new("facing_model_revision_id").big_integer())
-        .col(ColumnDef::new("price_book_id").decimal_len(20, 0))
+        .col(ColumnDef::new("price_book_id").big_integer())
         .col(ColumnDef::new("section").custom("fallback_section").not_null())
         .col(ColumnDef::new("position").integer().not_null())
         .col(ColumnDef::new("kind").custom("fallback_source_kind").not_null())
-        .col(ColumnDef::new("source_catalog_provider_id").decimal_len(20, 0))
-        .col(ColumnDef::new("source_catalog_model_id").decimal_len(20, 0))
+        .col(ColumnDef::new("source_catalog_provider_id").big_integer())
+        .col(ColumnDef::new("source_catalog_model_id").big_integer())
         .col(ColumnDef::new("source_facing_model_revision_id").big_integer())
-        .col(ColumnDef::new("source_price_book_id").decimal_len(20, 0))
+        .col(ColumnDef::new("source_price_book_id").big_integer())
         .col(ColumnDef::new("fields").array(ColumnType::Text))
         .col(ColumnDef::new("source_fields").array(ColumnType::Text))
         .col(ColumnDef::new("adapter").text())
@@ -537,7 +534,7 @@ fn default_sources() -> TableCreateStatement {
         .check(Expr::cust("source_fields IS NULL OR (fields IS NOT NULL AND cardinality(fields) = cardinality(source_fields))"))
         .check(Expr::cust("(kind = 'definition' AND num_nonnulls(source_catalog_provider_id, source_catalog_model_id, source_facing_model_revision_id) = 1 AND source_price_book_id IS NULL AND adapter IS NULL AND max_age_seconds IS NULL) OR (kind = 'price_book' AND source_price_book_id IS NOT NULL AND num_nonnulls(source_catalog_provider_id, source_catalog_model_id, source_facing_model_revision_id, adapter, max_age_seconds) = 0) OR (kind = 'provider_metadata' AND adapter IS NOT NULL AND max_age_seconds IS NOT NULL AND num_nonnulls(source_catalog_provider_id, source_catalog_model_id, source_facing_model_revision_id, source_price_book_id) = 0)"))
         .check(Expr::cust("kind <> 'definition' OR (catalog_provider_id IS NOT NULL AND source_catalog_provider_id IS NOT NULL OR catalog_model_id IS NOT NULL AND source_catalog_model_id IS NOT NULL OR facing_model_revision_id IS NOT NULL AND source_facing_model_revision_id IS NOT NULL)"))
-        .check(Expr::cust("id BETWEEN 1 AND 18446744073709551615"))
+        .check(Expr::cust("id > 0"))
         .foreign_key(&mut reference("provider_default_sources", "default_sources", "catalog_provider_id", "catalog_providers", "id", ForeignKeyAction::Cascade))
         .foreign_key(&mut reference("catalog_model_default_sources", "default_sources", "catalog_model_id", "catalog_models", "id", ForeignKeyAction::Cascade))
         .foreign_key(&mut reference("facing_model_default_sources", "default_sources", "facing_model_revision_id", "facing_models", "id", ForeignKeyAction::Cascade))

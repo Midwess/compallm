@@ -13,5 +13,6 @@ metadata:
   namespace: azure-speech
   revision: '1'
 set:
+  logoUrl: /assets/providers/azure.svg
   config_url: unknown
   models: {}

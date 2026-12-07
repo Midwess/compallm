@@ -62,7 +62,6 @@ export class DemoCreateProviderController implements CreateProviderController {
   private generation = 0
   private nextModelId = 0
   private configuredProviderId: string | null | undefined
-  private avatarObjectUrl: string | undefined
   private timer: ReturnType<typeof setTimeout> | undefined
   constructor(
     scenario: Scenario,
@@ -89,7 +88,7 @@ export class DemoCreateProviderController implements CreateProviderController {
         this.store.setState({ name: 'Internal inference', baseUrl: 'https://inference.example.com/v1' })
       this.store.setState({ intent: 'edit', apiKey: '' })
       this.store.setState({ savedProvider: { ...providerSnapshot(this.store.getState()), id: '101' } })
-      if (scenario === 'changed') this.onConnectionChanged('name', 'OpenAI production updated')
+      if (scenario === 'changed') this.onConnectionChanged('baseUrl', 'https://api.openai.com/v2')
       if (scenario === 'clone') this.onCloneProvider()
     }
     if (scenario === 'model-add') this.onAddModel()
@@ -153,7 +152,6 @@ export class DemoCreateProviderController implements CreateProviderController {
   stop = () => {
     this.generation += 1
     if (this.timer) clearTimeout(this.timer)
-    if (this.avatarObjectUrl) URL.revokeObjectURL(this.avatarObjectUrl)
   }
   private invalidateTest() {
     this.generation += 1
@@ -190,12 +188,12 @@ export class DemoCreateProviderController implements CreateProviderController {
     this.configuredProviderId = preset.id
     this.store.setState({
       step: 'configure',
-      name: `${preset.name} production`,
+      name: preset.name,
       baseUrl: preset.baseUrl ?? '',
       protocol: preset.protocol,
       apiKey: '',
       headers: [],
-      avatarUrl: null,
+      avatarUrl: preset.logoPath ?? null,
       mode: preset.protocol === 'anthropic' ? 'messages' : 'chat_completions',
       models: preset.id === 'openai' ? openaiModels.map((model) => ({ ...model })) : [],
       modelQuery: '',
@@ -209,7 +207,7 @@ export class DemoCreateProviderController implements CreateProviderController {
     this.store.setState({
       step: 'configure',
       selectedProviderId: null,
-      name: '',
+      name: 'Custom provider',
       baseUrl: '',
       apiKey: '',
       headers: [],
@@ -223,7 +221,7 @@ export class DemoCreateProviderController implements CreateProviderController {
     this.endpoint()
   }
   onChooseProvider = () => this.store.setState({ step: 'choose' })
-  onConnectionChanged = (field: 'name' | 'baseUrl' | 'apiKey', value: string) => {
+  onConnectionChanged: CreateProviderController['onConnectionChanged'] = (field, value) => {
     if (this.store.getState().submitting) return
     this.invalidateTest()
     this.store.setState({ [field]: value })
@@ -268,11 +266,6 @@ export class DemoCreateProviderController implements CreateProviderController {
   onHeadersChanged = (headers: HeaderEntry[]) => {
     this.invalidateTest()
     this.store.setState({ headers })
-  }
-  onAvatarChanged = (file: File | null) => {
-    if (this.avatarObjectUrl) URL.revokeObjectURL(this.avatarObjectUrl)
-    this.avatarObjectUrl = file ? URL.createObjectURL(file) : undefined
-    this.store.setState({ avatarUrl: this.avatarObjectUrl ?? null })
   }
   onModelFiltersChanged = (filters: {
     status?: import('../../../../src/pages/organization/create-provider').ModelStatusFilter

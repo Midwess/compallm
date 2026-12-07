@@ -11,6 +11,7 @@ metadata:
   namespace: anyscale
   revision: '1'
 set:
+  logoUrl: /assets/providers/anyscale.svg
   config_url: unknown
   connection:
     protocol: openai

@@ -10,10 +10,23 @@ impl From<CoreProvider> for IntegratedProvider {
     }
 }
 
-pub struct IntegratedModel(CoreModel);
+pub struct IntegratedModel(pub(super) CoreModel);
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedProvider {
+    async fn provider_catalog_id(
+        &self,
+        #[graphql(context)] repository: &compallm_postgres::catalog::repository::CatalogRepository,
+    ) -> Result<Option<ID>, crate::graphql::error::Error> {
+        let Some(origin) = self.0.catalog_origin_id() else {
+            return Ok(None);
+        };
+        Ok(repository
+            .provider_key(origin)
+            .await
+            .map_err(|_| crate::graphql::error::Error::internal())?
+            .map(ID::new))
+    }
     fn catalog(&self) -> IntegratedProviderCatalog<'_> {
         IntegratedProviderCatalog(self.0.catalog())
     }
@@ -50,6 +63,9 @@ impl IntegratedProvider {
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedModel {
+    fn enabled(&self) -> bool {
+        self.0.enabled()
+    }
     fn catalog(&self) -> IntegratedModelCatalog<'_> {
         IntegratedModelCatalog(self.0.catalog())
     }
@@ -65,6 +81,13 @@ pub struct IntegratedProviderCatalog<'a>(&'a ProviderCatalog);
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedProviderCatalog<'_> {
+    fn name(&self) -> &str {
+        &self.0.name
+    }
+
+    fn header_names(&self) -> Vec<&str> {
+        self.0.headers.keys().map(String::as_str).collect()
+    }
     fn base_url(&self) -> Option<&str> {
         self.0.connection.base_url.as_deref()
     }
@@ -80,6 +103,23 @@ pub struct IntegratedModelCatalog<'a>(&'a ModelCatalog);
 
 #[graphql_object(context=crate::graphql::GraphqlContext)]
 impl IntegratedModelCatalog<'_> {
+    fn catalog_key(&self) -> &str {
+        &self.0.id
+    }
+    fn header_names(&self) -> Vec<&str> {
+        self.0.headers.keys().map(String::as_str).collect()
+    }
+
+    fn body_defaults(&self) -> Vec<super::configuration::ConfigurationEntry> {
+        self.0
+            .body_defaults
+            .iter()
+            .map(|(key, value)| super::configuration::ConfigurationEntry {
+                key: key.clone(),
+                value: value.to_string(),
+            })
+            .collect()
+    }
     fn name(&self) -> &str {
         &self.0.name
     }

@@ -13,6 +13,7 @@ metadata:
   namespace: webiq
   revision: '1'
 set:
+  logoUrl: /assets/providers/webiq.png
   config_url: unknown
   models:
     search: webiq/search@1

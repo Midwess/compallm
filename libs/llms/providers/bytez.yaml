@@ -12,5 +12,6 @@ metadata:
   namespace: bytez
   revision: '1'
 set:
+  logoUrl: /assets/providers/bytez.png
   config_url: unknown
   models: {}

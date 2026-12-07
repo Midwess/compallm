@@ -12,6 +12,7 @@ metadata:
   namespace: minimax
   revision: '1'
 set:
+  logoUrl: /assets/providers/minimax.svg
   config_url: https://api.minimax.io/v1/models
   connection:
     protocol: minimax

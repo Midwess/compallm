@@ -13,6 +13,7 @@ metadata:
   namespace: parallel-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/parallel-ai.png
   config_url: unknown
   models:
     decision: parallel-ai/decision@1

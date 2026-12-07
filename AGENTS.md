@@ -185,6 +185,8 @@ rust-style:
       and authorization is still enforced by the API and Core.
 
   database:
+    identity-columns: |
+      Use PostgreSQL BIGINT for numeric IDs and their foreign keys. Use SeaORM big_integer() in migrations and i64 in persistence models. Check conversions for positive application IDs. Imported unsigned catalog resource IDs use a lossless signed bit representation; do not truncate or renumber them. Keep opaque UUIDs and external text identifiers in their native types. Use NUMERIC for exact decimal values such as prices, not for numeric identities.
     repository-queries:
       must: SeaORM syntax
       never: raw SQL

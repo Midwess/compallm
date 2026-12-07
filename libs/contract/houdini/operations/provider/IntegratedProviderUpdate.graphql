@@ -1,0 +1,12 @@
+mutation IntegratedProviderUpdate($id: ID!, $input: ProviderPatchInput!) {
+  integratedProviderUpdate(id: $id, input: $input) {
+    node {
+      id
+      name
+      catalog {
+        baseUrl
+        headerNames
+      }
+    }
+  }
+}

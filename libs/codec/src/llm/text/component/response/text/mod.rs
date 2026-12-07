@@ -1,5 +1,8 @@
 use super::super::request::{Message, ReasoningDetail, ToolCall};
-use super::{CitationFormat, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use super::{
+    CitationFormat, CompletionStatus, IncompleteReason, ResponseChoice, ResponseError,
+    ResponseMetadata, ResponseScope, ResponseUsage,
+};
 use crate::json::JsonView;
 
 /// A completed value from a non-streaming text response.
@@ -14,10 +17,25 @@ pub enum TextResponseComponent<S = String> {
         format: CitationFormat,
     },
     ToolCall(ToolCall<S>),
+    /// A provider-executed tool call or result, never a client function call.
+    HostedToolBlock(JsonView<S>),
     ReasoningBlock(ReasoningDetail<S>),
     StopReason {
         normalized: Option<S>,
         native: Option<S>,
+    },
+    FinishReason {
+        scope: ResponseScope,
+        normalized: Option<S>,
+        native: Option<S>,
+    },
+    CompletionStatus {
+        scope: ResponseScope,
+        status: CompletionStatus,
+    },
+    IncompleteReason {
+        scope: ResponseScope,
+        reason: IncompleteReason<S>,
     },
     Usage(ResponseUsage<S>),
     Error(ResponseError<S>),
@@ -29,6 +47,41 @@ pub struct ResponseMessage<S = String> {
     pub incomplete: bool,
     pub message: Message<S>,
     pub refusal: Option<S>,
+    pub audio: Option<JsonView<S>>,
+    pub annotations: Option<JsonView<S>>,
+    pub gemini_grounding: GeminiGrounding<S>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GeminiGrounding<S = String> {
+    pub grounding_metadata: Option<JsonView<S>>,
+    pub citation_metadata: Option<JsonView<S>>,
+    pub text_part_indices: Vec<usize>,
+}
+
+impl<S> Default for GeminiGrounding<S> {
+    fn default() -> Self {
+        Self {
+            grounding_metadata: None,
+            citation_metadata: None,
+            text_part_indices: Vec::new(),
+        }
+    }
+}
+
+impl<S> GeminiGrounding<S> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> GeminiGrounding<T> {
+        GeminiGrounding {
+            grounding_metadata: self
+                .grounding_metadata
+                .map(|view| view.map_text(&mut convert)),
+            citation_metadata: self.citation_metadata.map(|view| view.map_text(convert)),
+            text_part_indices: self.text_part_indices,
+        }
+    }
 }
 
 impl<S> TextResponseComponent<S> {
@@ -40,7 +93,10 @@ impl<S> TextResponseComponent<S> {
                     id: value.id.map(&mut *convert),
                     incomplete: value.incomplete,
                     message: value.message.map_text(&mut *convert),
-                    refusal: value.refusal.map(convert),
+                    refusal: value.refusal.map(&mut *convert),
+                    audio: value.audio.map(|view| view.map_text(&mut *convert)),
+                    annotations: value.annotations.map(|view| view.map_text(&mut *convert)),
+                    gemini_grounding: value.gemini_grounding.map_text(convert),
                 },
                 &mut convert,
             )),
@@ -55,6 +111,9 @@ impl<S> TextResponseComponent<S> {
                 citations: citations.map_text(convert),
                 format,
             },
+            Self::HostedToolBlock(value) => {
+                TextResponseComponent::HostedToolBlock(value.map_text(convert))
+            }
             Self::ToolCall(value) => TextResponseComponent::ToolCall(value.map_text(convert)),
             Self::ReasoningBlock(value) => {
                 TextResponseComponent::ReasoningBlock(value.map_text(convert))
@@ -62,6 +121,22 @@ impl<S> TextResponseComponent<S> {
             Self::StopReason { normalized, native } => TextResponseComponent::StopReason {
                 normalized: normalized.map(&mut convert),
                 native: native.map(convert),
+            },
+            Self::FinishReason {
+                scope,
+                normalized,
+                native,
+            } => TextResponseComponent::FinishReason {
+                scope,
+                normalized: normalized.map(&mut convert),
+                native: native.map(convert),
+            },
+            Self::CompletionStatus { scope, status } => {
+                TextResponseComponent::CompletionStatus { scope, status }
+            }
+            Self::IncompleteReason { scope, reason } => TextResponseComponent::IncompleteReason {
+                scope,
+                reason: reason.map_text(convert),
             },
             Self::Error(value) => TextResponseComponent::Error(value.map_text(convert)),
         }

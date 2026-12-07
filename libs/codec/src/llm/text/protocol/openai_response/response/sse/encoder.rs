@@ -282,6 +282,7 @@ impl OpenAIResponseSseEncoder {
                     None | Some(Content::Null) => 0,
                     Some(Content::Text(_) | Content::Object(_)) => 1,
                     Some(Content::Array(parts)) => parts.len(),
+                    Some(Content::TextBlocksView(_)) => return false,
                 };
                 count + usize::from(item.refusal.is_some()) == self.parts as usize
             }

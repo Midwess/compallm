@@ -1,8 +1,9 @@
 use super::CollectionWire;
 use super::tools::ToolTypeWire;
 use crate::llm::text::component::*;
+use crate::llm::text::protocol::copenai::request::ContentVisitor;
 use compallm_serde_rules::borrowed;
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use serde::{Deserialize, Serialize, Serializer};
 use serde_with::{SerializeAs, serde_as};
 
 #[serde_as]
@@ -24,13 +25,15 @@ pub(in crate::llm::text::protocol::openai_completion::request) struct MessageWir
     tool_calls: Option<Collection<ToolCall<T>, T>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     tool_call_id: Option<T>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    reasoning: Option<T>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    reasoning_content: Option<T>,
-    #[serde_as(as = "Option<CollectionWire<ReasoningWire<T>>>")]
-    #[serde(skip_serializing_if = "Option::is_none")]
-    reasoning_details: Option<Collection<ReasoningDetail<T>, T>>,
+}
+
+impl<S: Serialize + AsRef<str>> MessageWire<S> {
+    pub(super) fn serialize_request<T: Serializer>(
+        message: &Message<S>,
+        serializer: T,
+    ) -> Result<T::Ok, T::Error> {
+        Message::serialize_chat_request_message(message, serializer, Self::serialize)
+    }
 }
 
 #[derive(Serialize, Deserialize)]
@@ -46,51 +49,64 @@ pub(in crate::llm::text::protocol::openai_completion::request) enum RoleWire {
 #[serde_as]
 #[derive(Serialize)]
 #[serde(remote = "Content", untagged)]
-pub(super) enum ContentWire<T: Serialize> {
+pub(super) enum ContentWire<T: Serialize + AsRef<str>> {
     Null,
     Text(T),
-    Object(#[serde(with = "ObjectMessageWire")] ObjectMessage<T>),
+    Object(
+        #[serde(serialize_with = "ContentWire::<T>::serialize_text_part_array")] ObjectMessage<T>,
+    ),
     Array(#[serde_as(as = "Vec<ObjectMessageWire<T>>")] Vec<ObjectMessage<T>>),
+    TextBlocksView(crate::json::JsonView<T>),
 }
 
-impl<T: Serialize> SerializeAs<Content<T>> for ContentWire<T> {
+impl<T: Serialize + AsRef<str>> ContentWire<T> {
+    fn serialize_text_part_array<S: Serializer>(
+        part: &ObjectMessage<T>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        <[ObjectMessageWire<T>]>::serialize_as(std::slice::from_ref(part), serializer)
+    }
+}
+
+impl<T: Serialize + AsRef<str>> SerializeAs<Content<T>> for ContentWire<T> {
     fn serialize_as<S: Serializer>(value: &Content<T>, serializer: S) -> Result<S::Ok, S::Error> {
+        if let Content::TextBlocksView(view) = value {
+            return crate::llm::text::request::TextBlocks(view.borrowed()).serialize(serializer);
+        }
         Self::serialize(value, serializer)
     }
 }
 
-#[derive(Serialize)]
-#[serde(
-    remote = "ObjectMessage",
-    tag = "type",
-    rename_all = "snake_case",
-    deny_unknown_fields
-)]
-enum ObjectMessageWire<T: Serialize> {
-    Text {
-        text: T,
-    },
-    #[serde(skip)]
-    AnnotatedText {
-        text: T,
-        citations: crate::json::JsonView<T>,
-        format: crate::llm::text::component::CitationFormat,
-    },
-    #[serde(skip)]
-    ScoredText {
-        text: T,
-        citations: Option<crate::json::JsonView<T>>,
-        logprobs: crate::json::JsonView<T>,
-        format: crate::llm::text::component::CitationFormat,
-    },
-}
+struct ObjectMessageWire<T>(std::marker::PhantomData<T>);
 
-impl<T: Serialize> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {
+impl<T: AsRef<str>> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {
     fn serialize_as<S: Serializer>(
         value: &ObjectMessage<T>,
         serializer: S,
     ) -> Result<S::Ok, S::Error> {
-        Self::serialize(value, serializer)
+        use serde::ser::SerializeStruct;
+        let mut part = serializer.serialize_struct("Part", 2)?;
+        match value {
+            ObjectMessage::Text { text } => {
+                part.serialize_field("type", "text")?;
+                part.serialize_field("text", text.as_ref())?;
+            }
+            ObjectMessage::Image { source } => {
+                #[derive(Serialize)]
+                struct Image<U> {
+                    url: U,
+                }
+                part.serialize_field("type", "image_url")?;
+                part.serialize_field(
+                    "image_url",
+                    &Image {
+                        url: crate::llm::text::component::image::ImageUrl(source),
+                    },
+                )?;
+            }
+            _ => return Err(serde::ser::Error::custom("unsupported chat content part")),
+        }
+        part.end()
     }
 }
 
@@ -115,43 +131,6 @@ impl<T: Serialize + AsRef<str>> SerializeAs<ToolCall<T>> for ToolCallWire<T> {
 struct FunctionCallWire<T: Serialize + AsRef<str>> {
     name: T,
     arguments: crate::json::JsonArgument<T>,
-}
-
-#[derive(Serialize)]
-#[serde(remote = "ReasoningDetail")]
-struct ReasoningWire<T: Serialize> {
-    #[serde(flatten, with = "ReasoningContentWire")]
-    content: ReasoningDetailContent<T>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    id: Option<T>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    format: Option<T>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    index: Option<u32>,
-}
-
-#[derive(Serialize)]
-#[serde(remote = "ReasoningDetailContent", tag = "type")]
-enum ReasoningContentWire<T: Serialize> {
-    #[serde(rename = "reasoning.summary")]
-    Summary { summary: T },
-    #[serde(rename = "reasoning.text")]
-    Text {
-        text: T,
-        #[serde(skip_serializing_if = "Option::is_none")]
-        signature: Option<T>,
-    },
-    #[serde(rename = "reasoning.encrypted")]
-    Encrypted { data: T },
-}
-
-impl<T: Serialize> SerializeAs<ReasoningDetail<T>> for ReasoningWire<T> {
-    fn serialize_as<S: Serializer>(
-        value: &ReasoningDetail<T>,
-        serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        Self::serialize(value, serializer)
-    }
 }
 
 #[serde_as]
@@ -199,37 +178,21 @@ impl<'a> TryFrom<MessageInput<'a>> for Message<&'a str> {
                 || value.reasoning_details.is_some()))
             || (value.role == Role::Tool
                 && (value.tool_call_id.as_ref().is_none_or(|v| v.is_empty())
-                    || !matches!(value.content, Some(Content::Text(_)))))
+                    || !matches!(
+                        value.content,
+                        Some(
+                            Content::Text(_)
+                                | Content::TextBlocksView(_)
+                                | Content::Array(_)
+                                | Content::Object(_)
+                        )
+                    )))
             || (value.role != Role::Tool && value.tool_call_id.is_some())
             || (!has_content && !(value.role == Role::Assistant && history))
         {
             return Err("invalid request message");
         }
         Ok(value)
-    }
-}
-
-impl ContentVisitor {
-    pub(in crate::llm::text::protocol::openai_completion::request) fn deserialize<
-        'de,
-        D: Deserializer<'de>,
-    >(
-        deserializer: D,
-    ) -> Result<Option<Content<&'de str>>, D::Error> {
-        deserializer.deserialize_any(ContentVisitor).map(Some)
-    }
-}
-pub(in crate::llm::text::protocol::openai_completion::request) struct ContentVisitor;
-impl<'de> serde::de::Visitor<'de> for ContentVisitor {
-    type Value = Content<&'de str>;
-    fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("null, text, a text object, or an array of text objects")
-    }
-    fn visit_unit<E: serde::de::Error>(self) -> Result<Self::Value, E> {
-        Ok(Content::Null)
-    }
-    fn visit_borrowed_str<E: serde::de::Error>(self, v: &'de str) -> Result<Self::Value, E> {
-        Ok(Content::Text(v))
     }
 }
 

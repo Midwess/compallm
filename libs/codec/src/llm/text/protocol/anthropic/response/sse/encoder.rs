@@ -13,6 +13,8 @@ enum Step {
     Text,
     Citation,
     OpenTool,
+    OpenHosted,
+    CloseHosted,
     OpenThinking,
     Thinking,
     Signature,
@@ -48,6 +50,7 @@ struct Chunk<'a> {
     text: Option<&'a str>,
     content_index: Option<u32>,
     citation: Option<crate::json::JsonView<&'a str>>,
+    hosted: Option<crate::json::JsonView<&'a str>>,
     tool: Option<Tool<'a>>,
     reasoning: Option<(u32, Reason<'a>)>,
     stop: Option<&'static str>,
@@ -198,7 +201,27 @@ impl<'a, S: AsRef<str>> TryFrom<&'a SSETextResponseComponent<S>> for Chunk<'a> {
             (_, Some("error")) if component.error().is_some() => None,
             _ => return Err(EncoderError::Unsupported("Anthropic stop reason")),
         };
+        let hosted = delta
+            .hosted_tool_block
+            .as_ref()
+            .map(crate::json::JsonView::borrowed);
+        if let Some(block) = hosted {
+            let kind = block
+                .member("type")
+                .ok_or(EncoderError::InvalidInput("missing hosted tool type"))?;
+            if !kind
+                .decode_string(&mut [0; 64])
+                .is_ok_and(super::super::wire::StopReason::is_hosted_tool_kind)
+                || text.is_some()
+                || tool.is_some()
+                || reasoning.is_some()
+                || delta.citation.is_some()
+            {
+                return Err(EncoderError::InvalidInput("invalid hosted tool delta"));
+            }
+        }
         Ok(Self {
+            hosted,
             text,
             content_index: delta.content_index,
             citation,
@@ -287,7 +310,8 @@ impl AnthropicSseResponseEncoder {
                 && ((!same
                     && (chunk.has_text_block()
                         || chunk.tool.is_some()
-                        || chunk.reasoning.is_some()))
+                        || chunk.reasoning.is_some()
+                        || chunk.hosted.is_some()))
                     || (delta && !matches!(chunk.reasoning, Some((_, Reason::Signature(_))))))
             {
                 return Err(EncoderError::InvalidInput("missing thinking signature"));
@@ -304,6 +328,7 @@ impl AnthropicSseResponseEncoder {
             if chunk.has_text_block()
                 || chunk.tool.is_some()
                 || chunk.reasoning.is_some()
+                || chunk.hosted.is_some()
                 || delta
                 || component.usage().is_some()
             {
@@ -335,6 +360,11 @@ impl AnthropicSseResponseEncoder {
                 Step::Text => {
                     EventOutput::text(self.index, chunk.text.ok_or(EncoderError::InvalidState)?)
                 }
+                Step::OpenHosted => EventOutput::HostedBlockStart {
+                    index: self.index,
+                    content_block: chunk.hosted.ok_or(EncoderError::InvalidState)?,
+                },
+                Step::CloseHosted => EventOutput::ContentBlockStop { index: self.index },
                 Step::OpenTool => {
                     let (id, name) = chunk
                         .tool
@@ -392,6 +422,11 @@ impl AnthropicSseResponseEncoder {
                     Some(chunk.text_step())
                 }
                 Step::Text | Step::Citation | Step::Arguments => self.delta_step(delta),
+                Step::OpenHosted => Some(Step::CloseHosted),
+                Step::CloseHosted => {
+                    self.close_block()?;
+                    self.delta_step(delta)
+                }
                 Step::OpenTool => {
                     let tool = chunk.tool.as_ref().ok_or(EncoderError::InvalidState)?;
                     self.block = Some(Block::Tool(tool.index));
@@ -457,6 +492,13 @@ impl AnthropicSseResponseEncoder {
     }
 
     fn content_step(&self, chunk: &Chunk<'_>, delta: bool) -> Option<Step> {
+        if chunk.hosted.is_some() {
+            return Some(if self.block.is_some() {
+                Step::SwitchBlock
+            } else {
+                Step::OpenHosted
+            });
+        }
         if chunk.has_text_block() {
             return Some(match self.block {
                 None => Step::OpenBlock,

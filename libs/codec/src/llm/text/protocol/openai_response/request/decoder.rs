@@ -14,6 +14,8 @@ enum Field {
     ResponseFormat,
     Reasoning,
     ToolChoice,
+    Include,
+    Conversation,
 }
 
 #[derive(Debug)]
@@ -22,6 +24,9 @@ pub struct OpenAIResponseRequestDecoder {
     have_token_limit: bool,
     have_model: bool,
     have_messages: bool,
+    have_instructions: bool,
+    have_continuation: bool,
+    have_conversation: bool,
 }
 
 impl OpenAIResponseRequestDecoder {
@@ -31,6 +36,9 @@ impl OpenAIResponseRequestDecoder {
             have_token_limit: false,
             have_model: false,
             have_messages: false,
+            have_instructions: false,
+            have_continuation: false,
+            have_conversation: false,
         }
     }
 }
@@ -59,9 +67,9 @@ impl Decoder for OpenAIResponseRequestDecoder {
                     return Ok(DecoderStatus::Finished);
                 }
                 RequestStep::Closed => {
-                    if !self.have_model || !self.have_messages {
+                    if !self.have_model || (!self.have_messages && !self.have_conversation) {
                         return Err(DecoderError::InvalidInput(
-                            "model and messages are required",
+                            "model and input or conversation are required",
                         ));
                     }
                 }
@@ -71,10 +79,12 @@ impl Decoder for OpenAIResponseRequestDecoder {
                         JsonToken::ArrayStart(Some(key)) => match key {
                             "input" => Field::Messages,
                             "tools" => Field::Tools,
+                            "include" => Field::Include,
                             _ => return Err(DecoderError::Unsupported("request array")),
                         },
                         JsonToken::ObjectStart(Some(key)) => match key {
                             "text" => Field::ResponseFormat,
+                            "conversation" => Field::Conversation,
                             "reasoning" => Field::Reasoning,
                             "tool_choice" => Field::ToolChoice,
                             _ => return Err(DecoderError::Unsupported("request object")),
@@ -82,7 +92,9 @@ impl Decoder for OpenAIResponseRequestDecoder {
                         _ => {
                             if matches!(
                                 self.request.current(source)?,
-                                JsonToken::ValueNull(Some("top_p"))
+                                JsonToken::ValueNull(Some(
+                                    "top_p" | "store" | "include" | "conversation"
+                                ))
                             ) {
                                 continue;
                             }
@@ -96,6 +108,15 @@ impl Decoder for OpenAIResponseRequestDecoder {
                     };
                     self.request
                         .enter(field, mode, matches!(field, Field::Messages))?;
+                    if matches!(mode, CaptureMode::Value) {
+                        if let Some(source) =
+                            self.request.advance_opened_value(input, source, eof)?
+                        {
+                            break (Ready::Value(field), source);
+                        }
+                        self.request.complete();
+                        return Ok(DecoderStatus::NeedInput);
+                    }
                 }
             }
         };
@@ -105,6 +126,44 @@ impl Decoder for OpenAIResponseRequestDecoder {
                 let component = match json.current(source)? {
                     JsonToken::ValueString(Some("model"), value) if !value.is_empty() => {
                         C::Model(value)
+                    }
+                    JsonToken::ValueString(Some("previous_response_id"), id)
+                        if !id.is_empty() && !self.have_continuation =>
+                    {
+                        self.have_continuation = true;
+                        C::PreviousResponseId(id)
+                    }
+                    JsonToken::ValueString(Some("previous_response_id"), _) => {
+                        return Err(DecoderError::InvalidInput(
+                            "invalid or conflicting Responses continuation",
+                        ));
+                    }
+                    JsonToken::ValueString(Some("conversation"), id)
+                        if !id.is_empty() && !self.have_continuation =>
+                    {
+                        self.have_continuation = true;
+                        self.have_conversation = true;
+                        C::ConversationId(id)
+                    }
+                    JsonToken::ValueString(Some("conversation"), _) => {
+                        return Err(DecoderError::InvalidInput(
+                            "invalid or conflicting Responses continuation",
+                        ));
+                    }
+                    JsonToken::ValueBoolean(Some("store"), value) => C::Store(value),
+                    JsonToken::ValueString(Some("instructions"), text)
+                        if !self.have_messages && !self.have_instructions =>
+                    {
+                        self.have_instructions = true;
+                        C::Message(Message {
+                            role: Role::System,
+                            content: Some(Content::Text(text)),
+                            tool_calls: None,
+                            tool_call_id: None,
+                            reasoning: None,
+                            reasoning_content: None,
+                            reasoning_details: None,
+                        })
                     }
                     JsonToken::ValueString(Some("input"), text) => {
                         self.have_messages = true;
@@ -160,9 +219,35 @@ impl Decoder for OpenAIResponseRequestDecoder {
                 component
             }
             Ready::Value(field) => match field {
+                Field::Include => C::Include(
+                    json.deserialize_current::<super::component::IncludeInput<'_>>(source)?
+                        .0,
+                ),
+                Field::Conversation => {
+                    let value = json
+                        .deserialize_current::<super::component::ConversationInput<'_>>(source)?;
+                    if value.id.is_empty() || self.have_continuation {
+                        return Err(DecoderError::InvalidInput(
+                            "invalid or conflicting Responses continuation",
+                        ));
+                    }
+                    self.have_continuation = true;
+                    self.have_conversation = true;
+                    C::ConversationId(value.id)
+                }
                 Field::Messages => {
                     let value = json.deserialize_current::<MessageInput<'_>>(source)?;
-                    let message = value.try_into().map_err(DecoderError::InvalidInput)?;
+                    let reasoning_source = if value.needs_reasoning_source() {
+                        Some(
+                            json.deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
+                                .0,
+                        )
+                    } else {
+                        None
+                    };
+                    let message = value
+                        .into_message(reasoning_source)
+                        .map_err(DecoderError::InvalidInput)?;
                     self.have_messages = true;
                     C::Message(message)
                 }

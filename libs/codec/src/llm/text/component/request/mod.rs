@@ -11,7 +11,7 @@ mod tools;
 
 pub use message::*;
 pub use provider::Provider;
-pub use reasoning::{Reasoning, ReasoningEffort};
+pub use reasoning::{Reasoning, ReasoningDisplay, ReasoningEffort};
 pub use response_format::{JsonSchema, ResponseFormat};
 pub use stop::Stop;
 pub use stream_options::StreamOptions;
@@ -49,6 +49,18 @@ pub enum TextRequestComponent<S = String> {
     Stream(bool),
     /// Configures streamed response metadata, such as token usage; None represents explicit null.
     StreamOptions(Option<StreamOptions>),
+    /// Continues a native OpenAI Responses conversation by response ID.
+    PreviousResponseId(S),
+    /// Identifies prior Chat Completions output for caller-side history lookup.
+    PreviousCompletionId(S),
+    /// Controls native Responses storage for later retrieval.
+    Store(bool),
+    /// Requests additional native Responses output fields as a JSON string array.
+    Include(crate::json::JsonView<S>),
+    /// Selects an existing native Responses conversation.
+    ConversationId(S),
+    /// Configures automatic prompt caching for a target that supports it.
+    CacheControl(crate::json::JsonView<S>),
 }
 
 impl<S> TextRequestComponent<S> {
@@ -81,6 +93,18 @@ impl<S> TextRequestComponent<S> {
             Self::Provider(value) => TextRequestComponent::Provider(value),
             Self::Stream(value) => TextRequestComponent::Stream(value),
             Self::StreamOptions(value) => TextRequestComponent::StreamOptions(value),
+            Self::Store(value) => TextRequestComponent::Store(value),
+            Self::Include(value) => TextRequestComponent::Include(value.map_text(&mut convert)),
+            Self::CacheControl(value) => {
+                TextRequestComponent::CacheControl(value.map_text(&mut convert))
+            }
+            Self::ConversationId(value) => TextRequestComponent::ConversationId(convert(value)),
+            Self::PreviousCompletionId(value) => {
+                TextRequestComponent::PreviousCompletionId(convert(value))
+            }
+            Self::PreviousResponseId(value) => {
+                TextRequestComponent::PreviousResponseId(convert(value))
+            }
         }
     }
 }

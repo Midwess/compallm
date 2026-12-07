@@ -9,9 +9,7 @@ use crate::json::{
     JsonArrayView, JsonContainer, JsonDecodeError, JsonDecoder, JsonObjectView, JsonToken, JsonView,
 };
 use crate::llm::text::component::ResponseUsage;
-use crate::llm::text::response::{
-    skip_nested, sse::decoder::SseFrameError, text::decoder::RetainedText,
-};
+use crate::llm::text::response::{sse::decoder::SseFrameError, text::decoder::RetainedText};
 use compallm_serde_rules::borrowed::Text;
 use std::ops::Range;
 
@@ -214,7 +212,7 @@ impl Fields {
                 DecoderStatus::Component(()) => {}
             }
             let token = json.current(source)?;
-            if skip_nested(&mut self.skip, &token) {
+            if crate::json::JsonToken::skip_nested(&mut self.skip, &token) {
                 continue;
             }
             use Section as S;

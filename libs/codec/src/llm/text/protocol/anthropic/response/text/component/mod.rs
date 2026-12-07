@@ -6,6 +6,23 @@ use crate::llm::text::component::{
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
 
+impl Block<'_> {
+    pub(super) fn is_hosted_tool_block(view: JsonView<&str>) -> bool {
+        let Some(kind) = view
+            .members()
+            .into_iter()
+            .flatten()
+            .find_map(|(key, value)| {
+                (key.decode_string(&mut [0; 4]).ok() == Some("type")).then_some(value)
+            })
+        else {
+            return false;
+        };
+        kind.decode_string(&mut [0; 64])
+            .is_ok_and(super::super::wire::StopReason::is_hosted_tool_kind)
+    }
+}
+
 #[derive(Deserialize)]
 pub(super) struct Block<'a> {
     #[serde(rename = "type")]
@@ -215,6 +232,11 @@ impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {
         use serde::ser::SerializeSeq;
         let len = match self.0 {
             None | Some(Content::Null) => 0,
+            Some(Content::TextBlocksView(_)) => {
+                return Err(serde::ser::Error::custom(
+                    "tool-result blocks are not response content",
+                ));
+            }
             Some(Content::Text(_) | Content::Object(_)) => 1,
             Some(Content::Array(parts)) => parts.len(),
         };
@@ -236,6 +258,11 @@ impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {
         };
         match self.0 {
             None | Some(Content::Null) => {}
+            Some(Content::TextBlocksView(_)) => {
+                return Err(serde::ser::Error::custom(
+                    "tool-result blocks are not response content",
+                ));
+            }
             Some(Content::Text(text)) => {
                 seq.serialize_element(&BlockOutput::from(text.as_ref()))?
             }

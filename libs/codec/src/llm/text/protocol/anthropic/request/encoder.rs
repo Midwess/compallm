@@ -1,9 +1,13 @@
-use super::component::{MessageOutput, ReasoningOutput, StopOutput};
+use super::component::{
+    BlockOutput, Choice, Effort, Format, MessageOutput, OutputConfig, ReasoningOutput, StopOutput,
+    Thinking, ToolsOutput,
+};
 use crate::encoder::{Encoder, EncoderStatus};
 use crate::json::{JsonEncoder, JsonToken};
-use crate::llm::text::component::{ReasoningEffort, TextRequestComponent};
+use crate::llm::text::component::{ReasoningEffort, Role, TextRequestComponent};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::result_group::ResultGroup;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct AnthropicRequestEncoderConfiguration<'model> {
@@ -20,6 +24,10 @@ pub struct AnthropicRequestEncoder<'model> {
     has_token_limit: bool,
     has_system: bool,
     reasoning_effort: Option<ReasoningEffort>,
+    output_config_written: bool,
+    parallel: Option<bool>,
+    tool_choice_written: bool,
+    results: ResultGroup,
 }
 
 impl<'model> AnthropicRequestEncoder<'model> {
@@ -35,6 +43,10 @@ impl<'model> AnthropicRequestEncoder<'model> {
             has_token_limit: false,
             has_system: false,
             reasoning_effort: configuration.reasoning_effort,
+            output_config_written: false,
+            parallel: None,
+            tool_choice_written: false,
+            results: ResultGroup::Idle,
         }
     }
 
@@ -43,30 +55,14 @@ impl<'model> AnthropicRequestEncoder<'model> {
         component: &TextRequestComponent<S>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, RequestEncodeError> {
-        let written = match self.request.prepare_messages(output)? {
-            EncoderStatus::ComponentFinished { written } => written,
-            status => return Ok(status),
+        let TextRequestComponent::Message(message) = component else {
+            return Err(RequestEncodeError::InvalidState);
         };
-        match self.request.encode_value(
-            None,
-            &MessageOutput::try_from(match component {
-                TextRequestComponent::Message(message) => message,
-                _ => return Err(RequestEncodeError::InvalidState),
-            })
-            .map_err(|_| RequestEncodeError::InvalidState)?,
-            &mut output[written..],
-        )? {
-            EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
-                written: written + count,
-            }),
-            EncoderStatus::ComponentFinished { written: count } => {
-                self.has_messages = true;
-                Ok(EncoderStatus::ComponentFinished {
-                    written: written + count,
-                })
-            }
-            EncoderStatus::Finished { .. } => Err(RequestEncodeError::InvalidState),
-        }
+        let value =
+            MessageOutput::try_from(message).map_err(|_| RequestEncodeError::InvalidState)?;
+        let status = self.request.encode_message_item(&value, output)?;
+        self.has_messages |= matches!(status, EncoderStatus::ComponentFinished { .. });
+        Ok(status)
     }
 
     fn complete_component(
@@ -109,6 +105,25 @@ impl<'model> AnthropicRequestEncoder<'model> {
                 _ => return Err(RequestEncodeError::InvalidState),
             }
         }
+        if let Some(parallel) = self.parallel {
+            let mut choice = Choice::from(&crate::llm::text::component::ToolChoice::<&str>::Auto);
+            choice.disable_parallel_tool_use = Some(!parallel);
+            match self
+                .request
+                .encode_value(Some("tool_choice"), &choice, &mut output[written..])?
+            {
+                EncoderStatus::ComponentFinished { written: count } => {
+                    written += count;
+                    self.parallel = None;
+                }
+                EncoderStatus::NeedOutput { written: count } => {
+                    return Ok(EncoderStatus::NeedOutput {
+                        written: written + count,
+                    });
+                }
+                EncoderStatus::Finished { .. } => return Err(RequestEncodeError::InvalidState),
+            }
+        }
         match self.request.close(&mut output[written..])? {
             EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
                 written: written + count,
@@ -135,6 +150,54 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         component: Option<&mut TextRequestComponent<S>>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, Self::Error> {
+        if self.request.check(component.is_some())? {
+            return Ok(EncoderStatus::Finished { written: 0 });
+        }
+        if let Some(TextRequestComponent::Message(message)) = component.as_deref()
+            && message.role == Role::Tool
+        {
+            let result = BlockOutput::tool_result(message)
+                .map_err(|_| RequestEncodeError::InvalidState)
+                .and_then(|block| {
+                    self.results
+                        .append(&mut self.request, "content", &block, output)
+                });
+            self.has_messages |= matches!(result, Ok(EncoderStatus::ComponentFinished { .. }));
+            return self.complete_component(result);
+        }
+        let prefix = match self
+            .results
+            .close(&mut self.request, output)
+            .inspect_err(|_| self.request.poison())?
+        {
+            EncoderStatus::ComponentFinished { written } => written,
+            status => return Ok(status),
+        };
+        self.encode_component(component, &mut output[prefix..])
+            .map(|status| match status {
+                EncoderStatus::NeedOutput { written } => EncoderStatus::NeedOutput {
+                    written: prefix + written,
+                },
+                EncoderStatus::ComponentFinished { written } => EncoderStatus::ComponentFinished {
+                    written: prefix + written,
+                },
+                EncoderStatus::Finished { written } => EncoderStatus::Finished {
+                    written: prefix + written,
+                },
+            })
+    }
+
+    fn finish(self) -> Result<(), Self::Error> {
+        self.request.finish()
+    }
+}
+
+impl AnthropicRequestEncoder<'_> {
+    fn encode_component<S: serde::Serialize + AsRef<str>>(
+        &mut self,
+        component: Option<&mut TextRequestComponent<S>>,
+        output: &mut [u8],
+    ) -> Result<EncoderStatus, RequestEncodeError> {
         use crate::llm::text::component::Role;
         use TextRequestComponent as C;
 
@@ -178,12 +241,23 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                     self.request.poison();
                     return Err(RequestEncodeError::InvalidState);
                 }
-                let value = MessageOutput::try_from(message).map_err(|_| {
-                    self.request.poison();
-                    RequestEncodeError::InvalidState
-                })?;
-                let mut token = JsonToken::ValueString(Some("system"), value.content);
-                let result = self.request.encode_token(&mut token, output);
+                let result = (|| {
+                    if message.tool_calls.is_some()
+                        || message.tool_call_id.is_some()
+                        || message.reasoning.is_some()
+                        || message.reasoning_content.is_some()
+                        || message.reasoning_details.is_some()
+                    {
+                        return Err(RequestEncodeError::InvalidState);
+                    }
+                    let content = message
+                        .content
+                        .as_ref()
+                        .ok_or(RequestEncodeError::InvalidState)?;
+                    let value = super::component::ResultOutput::try_from(content)
+                        .map_err(|_| RequestEncodeError::InvalidState)?;
+                    self.request.encode_value(Some("system"), &value, output)
+                })();
                 return self.complete_component(result);
             }
             Some(component @ C::Message(_)) => {
@@ -192,6 +266,36 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             }
             Some(C::MaxTokens(value)) => {
                 JsonToken::ValueNumber(Some("max_tokens"), (*value).into())
+            }
+            Some(C::Tools(tools)) => {
+                let result = self
+                    .request
+                    .encode_value(Some("tools"), &ToolsOutput(tools), output);
+                return self.complete_component(result);
+            }
+            Some(C::ToolChoice(choice)) if !self.tool_choice_written => {
+                let result = if self.parallel.is_some()
+                    && matches!(choice, crate::llm::text::component::ToolChoice::None)
+                {
+                    Err(RequestEncodeError::InvalidState)
+                } else {
+                    let mut choice = Choice::from(choice);
+                    choice.disable_parallel_tool_use = self.parallel.map(|parallel| !parallel);
+                    self.request
+                        .encode_value(Some("tool_choice"), &choice, output)
+                };
+                if matches!(result, Ok(EncoderStatus::ComponentFinished { .. })) {
+                    self.tool_choice_written = true;
+                    self.parallel = None;
+                }
+                return self.complete_component(result);
+            }
+            Some(C::ParallelToolCalls(parallel))
+                if !self.tool_choice_written && self.parallel.is_none() =>
+            {
+                self.parallel = Some(*parallel);
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
             Some(C::Stop(value)) => {
                 let value = StopOutput::try_from(value).map_err(|_| {
@@ -203,14 +307,80 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                     .encode_value(Some("stop_sequences"), &value, output);
                 return self.complete_component(result);
             }
-            Some(C::TopP(_) | C::StreamOptions(_)) => {
+            Some(C::TopP(value)) => JsonToken::ValueNumber(
+                Some("top_p"),
+                serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
+            ),
+            Some(C::TopK(value)) => JsonToken::ValueNumber(Some("top_k"), (*value).into()),
+            Some(
+                C::Provider(_)
+                | C::StreamOptions(_)
+                | C::PreviousResponseId(_)
+                | C::PreviousCompletionId(_)
+                | C::Store(_)
+                | C::Include(_)
+                | C::ConversationId(_),
+            ) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
+            Some(C::CacheControl(value)) => {
+                let result = if value.borrowed().members().is_some() {
+                    self.request
+                        .encode_value(Some("cache_control"), value, output)
+                } else {
+                    Err(RequestEncodeError::InvalidState)
+                };
+                return self.complete_component(result);
+            }
             Some(C::Reasoning(value)) => {
+                if self.output_config_written && value.effort.is_some() {
+                    self.request.poison();
+                    return Err(RequestEncodeError::InvalidState);
+                }
                 self.reasoning_effort = self.reasoning_effort.or(value.effort);
+                if value.enabled.is_some()
+                    || value.max_tokens.is_some()
+                    || value.between_tools
+                    || value.display.is_some()
+                {
+                    let mut settings = *value;
+                    if self.reasoning_effort.is_some() {
+                        settings.max_tokens = None;
+                    }
+                    let result = self.request.encode_value(
+                        Some("thinking"),
+                        &Thinking::from(&settings),
+                        output,
+                    );
+                    return self.complete_component(result);
+                }
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
+            Some(C::ResponseFormat(value)) if !self.output_config_written => {
+                let result = (|| {
+                    let format =
+                        Format::try_from(value).map_err(|()| RequestEncodeError::InvalidState)?;
+                    let effort = self
+                        .reasoning_effort
+                        .map(Effort::try_from)
+                        .transpose()
+                        .map_err(|()| RequestEncodeError::InvalidState)?;
+                    self.request.encode_value(
+                        Some("output_config"),
+                        &OutputConfig {
+                            effort,
+                            format: Some(format),
+                        },
+                        output,
+                    )
+                })();
+                if matches!(result, Ok(EncoderStatus::ComponentFinished { .. })) {
+                    self.output_config_written = true;
+                    self.reasoning_effort = None;
+                }
+                return self.complete_component(result);
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(_) => {
@@ -228,10 +398,6 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         let result = self.request.encode_token(&mut token, output);
         self.complete_component(result)
     }
-
-    fn finish(self) -> Result<(), Self::Error> {
-        self.request.finish()
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -241,8 +407,15 @@ enum Field {
     System,
     MaxTokens,
     Stop,
+    Tools,
+    ToolChoice,
+    ParallelToolCalls,
+    TopP,
+    TopK,
     Stream,
     Reasoning,
+    ResponseFormat,
+    CacheControl,
     Omitted,
 }
 
@@ -257,10 +430,22 @@ impl<S> TryFrom<&TextRequestComponent<S>> for Field {
             C::Message(_) => Self::Messages,
             C::MaxTokens(_) => Self::MaxTokens,
             C::Stop(_) => Self::Stop,
+            C::Tools(_) => Self::Tools,
+            C::ToolChoice(_) => Self::ToolChoice,
+            C::ParallelToolCalls(_) => Self::ParallelToolCalls,
             C::Stream(_) => Self::Stream,
             C::Reasoning(_) => Self::Reasoning,
-            C::TopP(_) | C::StreamOptions(_) => Self::Omitted,
-            _ => return Err(RequestEncodeError::InvalidState),
+            C::CacheControl(_) => Self::CacheControl,
+            C::ResponseFormat(_) => Self::ResponseFormat,
+            C::TopP(_) => Self::TopP,
+            C::TopK(_) => Self::TopK,
+            C::Provider(_)
+            | C::StreamOptions(_)
+            | C::PreviousResponseId(_)
+            | C::PreviousCompletionId(_)
+            | C::Store(_)
+            | C::Include(_)
+            | C::ConversationId(_) => Self::Omitted,
         })
     }
 }

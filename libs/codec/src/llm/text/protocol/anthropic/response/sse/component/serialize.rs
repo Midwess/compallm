@@ -12,6 +12,11 @@ pub(in crate::llm::text::protocol::anthropic::response::sse) enum EventOutput<'a
         index: u32,
         content_block: BlockOutput<'a>,
     },
+    #[serde(rename = "content_block_start")]
+    HostedBlockStart {
+        index: u32,
+        content_block: crate::json::JsonView<&'a str>,
+    },
     ContentBlockDelta {
         index: u32,
         delta: BlockOutput<'a>,
@@ -179,7 +184,9 @@ impl<'a> EventOutput<'a> {
     pub(in crate::llm::text::protocol::anthropic::response::sse) fn header(&self) -> &'static [u8] {
         match self {
             Self::MessageStart { .. } => b"event: message_start\n",
-            Self::ContentBlockStart { .. } => b"event: content_block_start\n",
+            Self::ContentBlockStart { .. } | Self::HostedBlockStart { .. } => {
+                b"event: content_block_start\n"
+            }
             Self::ContentBlockDelta { .. } => b"event: content_block_delta\n",
             Self::ContentBlockStop { .. } => b"event: content_block_stop\n",
             Self::MessageDelta { .. } => b"event: message_delta\n",

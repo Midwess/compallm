@@ -48,9 +48,7 @@ impl Grammar {
         self.key_starts.fill(0);
         self.byte_starts.fill(0);
     }
-}
 
-impl Grammar {
     pub(super) fn key(&self) -> Option<&str> {
         self.keys.last().map(|range| &self.key_bytes[range.clone()])
     }

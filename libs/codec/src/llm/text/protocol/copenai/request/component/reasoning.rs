@@ -15,6 +15,10 @@ pub(in crate::llm::text::protocol::copenai::request) struct ReasoningWire {
     max_tokens: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     exclude: Option<bool>,
+    #[serde(skip)]
+    between_tools: bool,
+    #[serde(skip)]
+    display: Option<crate::llm::text::component::ReasoningDisplay>,
 }
 
 #[serde_as]

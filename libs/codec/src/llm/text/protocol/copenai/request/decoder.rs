@@ -105,6 +105,15 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                     };
                     self.request
                         .enter(field, mode, matches!(field, Field::Messages))?;
+                    if matches!(mode, CaptureMode::Value) {
+                        if let Some(source) =
+                            self.request.advance_opened_value(input, source, eof)?
+                        {
+                            break (Ready::Value(field), source);
+                        }
+                        self.request.complete();
+                        return Ok(DecoderStatus::NeedInput);
+                    }
                 }
             }
         };

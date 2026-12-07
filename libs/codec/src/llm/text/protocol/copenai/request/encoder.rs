@@ -4,6 +4,7 @@ use crate::json::{JsonEncoder, JsonToken};
 use crate::llm::text::component::TextRequestComponent;
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::image::PendingToolImages;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CompatibleOpenAIRequestEncoderConfiguration<'model> {
@@ -17,6 +18,7 @@ pub struct CompatibleOpenAIRequestEncoder<'model> {
     request: TextRequestEncoder<Field>,
     has_model: bool,
     has_messages: bool,
+    pending_tool_images: PendingToolImages,
     reasoning: Option<crate::llm::text::component::Reasoning>,
     reasoning_effort: Option<crate::llm::text::component::ReasoningEffort>,
     reasoning_written: bool,
@@ -32,6 +34,7 @@ impl<'model> CompatibleOpenAIRequestEncoder<'model> {
             model: configuration.model,
             has_model: false,
             has_messages: false,
+            pending_tool_images: PendingToolImages::default(),
             reasoning: None,
             reasoning_effort: configuration.reasoning_effort,
             reasoning_written: false,
@@ -43,25 +46,16 @@ impl<'model> CompatibleOpenAIRequestEncoder<'model> {
         component: &TextRequestComponent<S>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, RequestEncodeError> {
-        let written = match self.request.prepare_messages(output)? {
-            EncoderStatus::ComponentFinished { written } => written,
-            status => return Ok(status),
-        };
-        match self
+        let status = self
             .request
-            .encode_value(None, &Request(component), &mut output[written..])?
-        {
-            EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
-                written: written + count,
-            }),
-            EncoderStatus::ComponentFinished { written: count } => {
-                self.has_messages = true;
-                Ok(EncoderStatus::ComponentFinished {
-                    written: written + count,
-                })
+            .encode_message_item(&Request(component), output)?;
+        if matches!(status, EncoderStatus::ComponentFinished { .. }) {
+            self.has_messages = true;
+            if let Some(parts) = PendingToolImages::tool_images(component) {
+                self.pending_tool_images.retain(parts);
             }
-            EncoderStatus::Finished { .. } => Err(RequestEncodeError::InvalidState),
         }
+        Ok(status)
     }
 
     fn configured_reasoning(&self) -> ConfiguredReasoning {
@@ -143,6 +137,42 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         component: Option<&mut TextRequestComponent<S>>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, Self::Error> {
+        if self.request.check(component.is_some())? {
+            return Ok(EncoderStatus::Finished { written: 0 });
+        }
+        let prefix = match self
+            .pending_tool_images
+            .flush(&mut self.request, component.as_deref(), output)
+            .inspect_err(|_| self.request.poison())?
+        {
+            EncoderStatus::ComponentFinished { written } => written,
+            status => return Ok(status),
+        };
+        self.encode(component, &mut output[prefix..])
+            .map(|status| match status {
+                EncoderStatus::NeedOutput { written } => EncoderStatus::NeedOutput {
+                    written: prefix + written,
+                },
+                EncoderStatus::ComponentFinished { written } => EncoderStatus::ComponentFinished {
+                    written: prefix + written,
+                },
+                EncoderStatus::Finished { written } => EncoderStatus::Finished {
+                    written: prefix + written,
+                },
+            })
+    }
+
+    fn finish(self) -> Result<(), Self::Error> {
+        self.request.finish()
+    }
+}
+
+impl CompatibleOpenAIRequestEncoder<'_> {
+    fn encode<S: serde::Serialize + AsRef<str>>(
+        &mut self,
+        component: Option<&mut TextRequestComponent<S>>,
+        output: &mut [u8],
+    ) -> Result<EncoderStatus, RequestEncodeError> {
         use crate::llm::text::component::{Stop, ToolChoice};
         use TextRequestComponent as C;
 
@@ -211,6 +241,10 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             Some(C::MaxTokens(value)) => {
                 JsonToken::ValueNumber(Some("max_tokens"), (*value).into())
             }
+            Some(C::Reasoning(value)) if value.between_tools => {
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
             Some(C::Reasoning(value)) => {
                 let mut value = *value;
                 value.effort = None;
@@ -248,6 +282,17 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(C::StreamOptions(None)) => JsonToken::ValueNull(Some("stream_options")),
+            Some(
+                C::PreviousResponseId(_)
+                | C::PreviousCompletionId(_)
+                | C::Store(_)
+                | C::Include(_)
+                | C::ConversationId(_)
+                | C::CacheControl(_),
+            ) => {
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
             None => {
                 let result = self.finalize(output);
                 if result.is_err() {
@@ -259,15 +304,12 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         let result = self.request.encode_token(&mut token, output);
         self.complete_component(result)
     }
-
-    fn finish(self) -> Result<(), Self::Error> {
-        self.request.finish()
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
     Model,
+    PreviousResponseId,
     Messages,
     Tools,
     ToolChoice,
@@ -288,6 +330,12 @@ impl<S> From<&TextRequestComponent<S>> for Field {
         use TextRequestComponent as C;
         match component {
             C::Model(_) => Self::Model,
+            C::PreviousResponseId(_)
+            | C::PreviousCompletionId(_)
+            | C::Store(_)
+            | C::Include(_)
+            | C::ConversationId(_)
+            | C::CacheControl(_) => Self::PreviousResponseId,
             C::Message(_) => Self::Messages,
             C::Tools(_) => Self::Tools,
             C::ToolChoice(_) => Self::ToolChoice,
@@ -310,6 +358,7 @@ impl Field {
         Some(match self {
             Self::Messages => return None,
             Self::Model => "model",
+            Self::PreviousResponseId => return None,
             Self::Tools => "tools",
             Self::ToolChoice => "tool_choice",
             Self::ParallelToolCalls => "parallel_tool_calls",

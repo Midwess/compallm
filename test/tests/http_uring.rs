@@ -76,15 +76,15 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
 
         let mut ollama = TcpStream::connect(address).await?;
         ollama
-            .write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
+            .write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\n")
             .await?;
-        assert_eq!(read_response(&mut ollama).await?.0, 501);
+        assert_eq!(read_response(&mut ollama).await?.0, 401);
 
         let mut llm = TcpStream::connect(address).await?;
         llm.write_all(b"POST /v1beta/models/gemini:streamGenerate")
             .await?;
         llm.write_all(
-            b"Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\nbody",
+            b"Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer test-key\r\nContent-Length: 4\r\n\r\nbody",
         )
         .await?;
         assert_eq!(read_response(&mut llm).await?.0, 501);

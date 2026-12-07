@@ -1,4 +1,4 @@
-use router::handler::llm::get_request_decoder;
+use router::handler::protocol::get_protocol;
 
 const PROVIDER_ENDPOINTS: [&str; 7] = [
     "/v1/chat/completions",
@@ -25,13 +25,10 @@ const OTHER_TARGETS: [&str; 11] = [
 ];
 
 #[test]
-fn the_provider_endpoints_are_llm_targets_with_a_request_decoder() {
+fn the_provider_endpoints_are_llm_targets_with_a_protocol() {
     for path in PROVIDER_ENDPOINTS {
         assert!(router::is_llm_target(path), "{path} is an LLM target");
-        assert!(
-            get_request_decoder(path).is_some(),
-            "{path} has a request decoder"
-        );
+        assert!(get_protocol(path).is_some(), "{path} has a protocol");
     }
 }
 
@@ -48,10 +45,7 @@ fn the_provider_endpoints_ignore_the_query_string() {
     for path in PROVIDER_ENDPOINTS {
         let target = format!("{path}?stream=true");
         assert!(router::is_llm_target(&target), "{target} is an LLM target");
-        assert!(
-            get_request_decoder(&target).is_some(),
-            "{target} has a request decoder"
-        );
+        assert_eq!(get_protocol(&target), get_protocol(path));
     }
 }
 
@@ -59,9 +53,6 @@ fn the_provider_endpoints_ignore_the_query_string() {
 fn the_other_targets_are_not_llm_targets() {
     for path in OTHER_TARGETS {
         assert!(!router::is_llm_target(path), "{path} is not an LLM target");
-        assert!(
-            get_request_decoder(path).is_none(),
-            "{path} has no request decoder"
-        );
+        assert!(get_protocol(path).is_none(), "{path} has no protocol");
     }
 }

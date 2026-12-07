@@ -3,5 +3,5 @@ pub mod connection;
 pub mod router;
 
 pub use connection::Connection;
-pub use router::{ConnectionEvent, Router, events, handler, is_llm_target};
+pub use router::{ConnectionEvent, Protocol, Router, events, handler, is_llm_target};
 pub use sec;

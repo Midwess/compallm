@@ -539,6 +539,79 @@ test('provider creation publishes its confirmed resource and ignores completion 
   assert.equal(writes.length, 2)
 })
 
+test('saved provider keeps untoggled catalog models and reuses installed model identity', async (t) => {
+  const writes = []
+  transport(t, (operation) => {
+    if (operation.operationName === 'ProviderCatalogEffectiveProviderCatalog') {
+      const models = ['gpt-4o', 'gpt-4o-mini'].map((id) => ({
+        id,
+        name: id,
+        displayName: id,
+        capabilities: ['TEXT'],
+        operations: [{ operation: 'OPENAI_CHAT_COMPLETIONS', path: '/chat/completions' }],
+      }))
+      return reply({ effectiveProviderCatalog: { node: { id: 'openai', models: connection(models) } } })
+    }
+    assert.equal(operation.operationName, 'IntegratedModelSetEnabled')
+    writes.push(operation.variables)
+    return reply({ integratedModelSetEnabled: { node: true } })
+  })
+  const controller = new CreateProviderController(new UrlController(), {}, new AppController(0))
+  controller.seed({
+    saved: {
+      integratedProvider: {
+        node: {
+          id: '21',
+          name: 'OpenAI integration',
+          providerCatalogId: 'openai',
+          catalog: { name: 'OpenAI', headerNames: [] },
+          models: [
+            {
+              id: '31',
+              enabled: true,
+              catalog: {
+                catalogKey: 'gpt-4o',
+                name: 'Configured model',
+                protocol: 'OPENAI',
+                headerNames: [],
+                bodyDefaults: [],
+                capabilities: ['TEXT'],
+                text: { input: { configuration: null }, output: { configuration: null } },
+              },
+            },
+          ],
+        },
+      },
+    },
+  })
+  t.after(controller.startSaved('21'))
+  const models = () => controller.store.getState().models
+  await until(() => models().length === 2)
+  assert.deepEqual(
+    models().map(({ id, enabled }) => [id, enabled]),
+    [
+      ['31', true],
+      ['gpt-4o-mini', false],
+    ],
+  )
+
+  for (const enabled of [false, true]) {
+    assert.equal(await controller.onToggleIntegratedModel(models()[0], enabled), true)
+    assert.deepEqual(
+      models().map(({ id, enabled }) => [id, enabled]),
+      [
+        ['31', enabled],
+        ['gpt-4o-mini', false],
+      ],
+    )
+    assert.equal(models()[0].name, 'Configured model')
+  }
+  assert.deepEqual(writes, [
+    { providerId: '21', modelId: '31', enabled: false },
+    { providerId: '21', modelId: '31', enabled: true },
+  ])
+})
+
 test('profile saves return authoritative values and ignore responses for a disposed identity', async (t) => {
   const profile = { id: user.userId, displayName: 'Alex', username: 'alex', email: 'alex@example.com', avatarUrl: null }
   let release

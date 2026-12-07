@@ -3,6 +3,7 @@ query ProviderProvider($providerId: ID!) {
     node {
       id
       name
+      providerCatalogId
       catalog {
         name
         headerNames
@@ -10,8 +11,10 @@ query ProviderProvider($providerId: ID!) {
         baseUrl
       }
       models {
+        enabled
         id
         catalog {
+          catalogKey
           headerNames
           bodyDefaults {
             key

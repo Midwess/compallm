@@ -18,6 +18,8 @@ import type { AuthSessionStore } from '$houdini/plugins/houdini-svelte/stores/Au
 import type { AuthSession2Store } from '$houdini/plugins/houdini-svelte/stores/AuthSession2'
 import type { AuthSessionRevokeStore } from '$houdini/plugins/houdini-svelte/stores/AuthSessionRevoke'
 import type { AuthUserProfileStore } from '$houdini/plugins/houdini-svelte/stores/AuthUserProfile'
+import type { IntegratedModelAddStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedModelAdd'
+import type { IntegratedModelSetEnabledStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedModelSetEnabled'
 import type { IntegratedModelUpdateStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedModelUpdate'
 import type { IntegratedProviderDeleteStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedProviderDelete'
 import type { IntegratedProviderReplaceKeyStore } from '$houdini/plugins/houdini-svelte/stores/IntegratedProviderReplaceKey'
@@ -319,46 +321,73 @@ export function graphql(str: `query AuthUserProfile($userProfileId: ID!) {
   }
 }
 `): AuthUserProfileStore;
-export function graphql(str: `mutation IntegratedModelUpdate($providerId: ID!, $id: ID!, $input: ModelCatalogCustomizeInput!) {
-  integratedModelUpdate(providerId: $providerId, id: $id, input: $input) {
+export function graphql(str: `mutation IntegratedModelAdd($providerId: ID!, $catalogKey: ID!, $protocol: TextModelProtocol!) {
+  integratedModelAdd(providerId: $providerId, catalogKey: $catalogKey, protocol: $protocol) {
     node {
+      enabled
       id
       catalog {
+        catalogKey
+        headerNames
+        bodyDefaults {
+          key
+          value
+        }
         name
-        path
-        contextTokens
+        capabilities
         inputPrice
         outputPrice
         cachedPrice
-        headerNames
+        protocol
+        path
+        contextTokens
+        text {
+          input {
+            configuration {
+              maxTokens
+            }
+          }
+          output {
+            configuration {
+              maxTokens
+              thinking {
+                configuration {
+                  effortMapping {
+                    level
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
+  }
+}
+`): IntegratedModelAddStore;
+export function graphql(str: `mutation IntegratedModelSetEnabled($providerId: ID!, $modelId: ID!, $enabled: Boolean!) {
+  integratedModelSetEnabled(providerId: $providerId, modelId: $modelId, enabled: $enabled) {
+    node
+  }
+}
+`): IntegratedModelSetEnabledStore;
+export function graphql(str: `mutation IntegratedModelUpdate($providerId: ID!, $id: ID!, $input: ModelCatalogCustomizeInput!) {
+  integratedModelUpdate(providerId: $providerId, id: $id, input: $input) {
+    node { id catalog { name path contextTokens inputPrice outputPrice cachedPrice headerNames } }
   }
 }
 `): IntegratedModelUpdateStore;
 export function graphql(str: `mutation IntegratedProviderDelete($id: ID!) {
-  integratedProviderDelete(id: $id) {
-    node
-  }
+  integratedProviderDelete(id: $id) { node }
 }
 `): IntegratedProviderDeleteStore;
 export function graphql(str: `mutation IntegratedProviderReplaceKey($id: ID!, $apiKey: String!) {
-  integratedProviderReplaceKey(id: $id, apiKey: $apiKey) {
-    node
-  }
+  integratedProviderReplaceKey(id: $id, apiKey: $apiKey) { node }
 }
 `): IntegratedProviderReplaceKeyStore;
 export function graphql(str: `mutation IntegratedProviderUpdate($id: ID!, $input: ProviderPatchInput!) {
-  integratedProviderUpdate(id: $id, input: $input) {
-    node {
-      id
-      name
-      catalog {
-        baseUrl
-        headerNames
-      }
-    }
-  }
+  integratedProviderUpdate(id: $id, input: $input) { node { id name catalog { baseUrl headerNames } } }
 }
 `): IntegratedProviderUpdateStore;
 export function graphql(str: `mutation OnboardingAnalyticUserProfilePut($analyticUserProfilePutInput: AnalyticUserProfilePutInput!) {
@@ -1423,6 +1452,7 @@ export function graphql(str: `query ProviderProvider($providerId: ID!) {
     node {
       id
       name
+      providerCatalogId
       catalog {
         name
         headerNames
@@ -1430,8 +1460,10 @@ export function graphql(str: `query ProviderProvider($providerId: ID!) {
         baseUrl
       }
       models {
+        enabled
         id
         catalog {
+          catalogKey
           headerNames
           bodyDefaults {
             key

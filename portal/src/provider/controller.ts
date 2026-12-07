@@ -6,7 +6,8 @@ import {
   IntegratedProviderDeleteStore,
   IntegratedModelUpdateStore,
   ProviderProviderCreateStore,
-  ProviderIntegratedModelRemoveStore,
+  IntegratedModelAddStore,
+  IntegratedModelSetEnabledStore,
 } from '@compallm/contract/houdini'
 import type { AppController, AppLoadingTask } from '@compallm/storybook'
 import {
@@ -50,6 +51,7 @@ export class CreateProviderController implements Controller {
   private initialModels = new Map<string, ModelDraft>()
   private draftOverrides = new Map<string, ReturnType<typeof ModelCatalogCustomizeInput.parse>>()
   private writes = new Map<string, Promise<unknown>>()
+  private catalogProviderId?: string
   private cursor?: string
   private appendFailed = false
   private loadedProvider?: string
@@ -124,6 +126,7 @@ export class CreateProviderController implements Controller {
     this.owner = owner
     if (this.seeded) {
       this.seeded = false
+      void this.loadAvailableModels(id, owner.signal)
       return this.stop
     }
     this.store.setState({
@@ -151,7 +154,10 @@ export class CreateProviderController implements Controller {
             .then(requireData)
     )
       .then((result) => {
-        if (!owner.signal.aborted) this.adoptSaved(result)
+        if (!owner.signal.aborted) {
+          this.adoptSaved(result)
+          void this.loadAvailableModels(id, owner.signal)
+        }
       })
       .catch((error) => {
         if (!owner.signal.aborted) notify.error(error)
@@ -165,10 +171,38 @@ export class CreateProviderController implements Controller {
   private adoptSaved(result: NonNullable<ProviderRouteData['saved']>) {
     const value = result.integratedProvider?.node
     if (!value) return
-    const models: ProviderModel[] = value.models.map(({ id, catalog: v }) => ({
+    this.catalogProviderId = value.providerCatalogId ?? undefined
+    const models = value.models.map((model) => this.installedModel(model))
+    for (const model of models) this.confirmedModels.set(model.id, cloneFormValue(model))
+    const saved = {
+      id: value.id,
+      providerName: value.catalog.name,
+      headers: value.catalog.headerNames.map((key) => ({ id: key, key, value: '' })),
+      name: value.name,
+      baseUrl: value.catalog.baseUrl ?? '',
+      models,
+      protocol: 'provider_specific' as const,
+      mode: 'chat_completions' as const,
+      avatarUrl: value.catalog.logoUrl,
+    }
+    this.store.setState({
+      ...saved,
+      savedProvider: saved,
+      providerLoaded: true,
+      availableModelsLoading: !!this.catalogProviderId,
+    })
+  }
+  private installedModel({
+    id,
+    enabled,
+    catalog: v,
+  }: NonNullable<NonNullable<ProviderRouteData['saved']>['integratedProvider']>['node']['models'][number]): ProviderModel {
+    return {
       id,
       name: v.name,
-      enabled: true,
+      enabled,
+      persistedId: id,
+      catalogRef: this.catalogProviderId ? { provider: this.catalogProviderId, model: v.catalogKey } : undefined,
       protocol: (
         {
           OPENAI: 'openai_chat_completions',
@@ -202,38 +236,64 @@ export class CreateProviderController implements Controller {
       inputPrice: v.inputPrice ?? '',
       outputPrice: v.outputPrice ?? '',
       cachedPrice: v.cachedPrice ?? '',
-    }))
-    for (const model of models) this.confirmedModels.set(model.id, cloneFormValue(model))
-    const saved = {
-      id: value.id,
-      providerName: value.catalog.name,
-      headers: value.catalog.headerNames.map((key) => ({ id: key, key, value: '' })),
-      name: value.name,
-      baseUrl: value.catalog.baseUrl ?? '',
-      models,
-      protocol: 'provider_specific' as const,
-      mode: 'chat_completions' as const,
-      avatarUrl: value.catalog.logoUrl,
     }
-    this.store.setState({ ...saved, savedProvider: saved, providerLoaded: true })
   }
-  onDisableIntegratedModel = async (id: string) => {
+  private async loadAvailableModels(id: string, signal: AbortSignal) {
+    const provider = this.catalogProviderId
+    if (!provider) return
+    this.store.setState({ catalogError: null, availableModelsLoading: true })
+    try {
+      const detail = await getProvider(provider, signal)
+      if (!detail || signal.aborted || this.store.getState().savedProvider?.id !== id) return
+      const available: ProviderModel[] = []
+      await processInSlices(detail.models.edges, ({ node }) => available.push(modelRow(node, provider)), signal)
+      if (signal.aborted) return
+      this.store.setState((state) => {
+        const installed = state.models.filter((model) => model.persistedId)
+        const keys = new Set(installed.map((model) => model.catalogRef?.model))
+        return { models: [...installed, ...available.filter((model) => !keys.has(model.id))] }
+      })
+    } catch {
+      if (!signal.aborted) this.store.setState({ catalogError: 'Could not load available catalog models. Try again.' })
+    } finally {
+      if (!signal.aborted) this.store.setState({ availableModelsLoading: false })
+    }
+  }
+  onToggleIntegratedModel = async (model: ProviderModel, enabled: boolean) => {
     const owner = this.owner
     const provider = this.store.getState().savedProvider
-    if (!owner || !provider?.id) return
+    if (!owner || !provider?.id) return false
     try {
-      const response = await new ProviderIntegratedModelRemoveStore()
-        .mutate({ integratedProviderId: provider.id, integratedModelId: id }, { fetch: graphqlClient.fetch(owner.signal) })
-        .then(requireData)
-      if (owner.signal.aborted || !response.integratedModelRemove.node) return
+      let added: ProviderModel | undefined
+      const options = { fetch: graphqlClient.fetch(owner.signal) }
+      if (model.persistedId) {
+        const result = await new IntegratedModelSetEnabledStore()
+          .mutate({ providerId: provider.id, modelId: model.persistedId, enabled }, options)
+          .then(requireData)
+        if (!result.integratedModelSetEnabled.node) return false
+      } else {
+        if (!enabled || !model.catalogRef || !model.protocol) return false
+        const protocol = TextModelProtocol.parse(model.protocol.toUpperCase())
+        const result = await new IntegratedModelAddStore()
+          .mutate({ providerId: provider.id, catalogKey: model.catalogRef.model, protocol }, options)
+          .then(requireData)
+        added = this.installedModel(result.integratedModelAdd.node)
+      }
+      if (owner.signal.aborted || this.owner !== owner) return false
+      const current = this.store.getState().models.find((item) => item.id === model.id)
+      if (!current) return false
+      const next = added ?? { ...current, enabled }
+      this.confirmedModels.set(next.id, cloneFormValue(next))
       this.store.setState((state) => {
         const saved = state.savedProvider
         if (!saved || saved.id !== provider.id) return {}
-        const models = saved.models.filter((model) => model.id !== id)
-        return { models, savedProvider: { ...saved, models } }
+        const models = state.models.map((item) => (item.id === model.id ? next : item))
+        return { models, savedProvider: { ...saved, models: models.filter((item) => item.persistedId) } }
       })
+      return true
     } catch (error) {
       if (!owner.signal.aborted) notify.error(error)
+      return false
     }
   }
   seed(data: ProviderRouteData) {
@@ -634,7 +694,9 @@ export class CreateProviderController implements Controller {
   }
   onRetryCatalog = () => {
     const s = this.store.getState()
-    if (s.step === 'choose') void this.loadProviders(this.appendFailed)
+    const savedId = s.savedProvider?.id
+    if (s.intent === 'edit' && savedId && this.owner) void this.loadAvailableModels(savedId, this.owner.signal)
+    else if (s.step === 'choose') void this.loadProviders(this.appendFailed)
     else if (this.provider && this.loadedProvider !== this.provider) void this.loadProvider(this.provider)
     else if (this.model) void this.loadModel(this.model)
   }

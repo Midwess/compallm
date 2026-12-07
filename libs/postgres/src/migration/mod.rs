@@ -3,6 +3,9 @@
 use sea_orm_migration::prelude::*;
 mod m20261205_000001_create_catalog;
 mod m20261205_000002_edit_integrated_models;
+mod m20261205_000003_integrated_model_availability;
+mod m20261206_000001_plan_catalog_child_reads;
+mod m20261206_000002_cost_catalog_parent_checks;
 
 mod m20261104_000001_create_users;
 mod m20261104_000002_create_organizations;
@@ -115,6 +118,9 @@ impl MigratorTrait for Migrator {
             Box::new(m20261117_000045_drop_session_location::Migration),
             Box::new(m20261117_000046_session_lifetime::Migration),
             Box::new(m20261205_000002_edit_integrated_models::Migration),
+            Box::new(m20261205_000003_integrated_model_availability::Migration),
+            Box::new(m20261206_000001_plan_catalog_child_reads::Migration),
+            Box::new(m20261206_000002_cost_catalog_parent_checks::Migration),
             // inject-above (do not remove this comment)
         ]
     }

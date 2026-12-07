@@ -250,6 +250,126 @@ pub async fn update_model(
     Ok(super::IntegratedModel(saved).into())
 }
 
+pub async fn add_model(
+    provider_id: ID,
+    catalog_key: ID,
+    protocol: super::input::TextModelProtocol,
+    authority: &AuthorizationContext,
+    repository: &IntegratedProviderRepository,
+    catalog: &CatalogRepository,
+) -> Result<Payload<super::IntegratedModel>, Error> {
+    let permission = authority.member_permission().await?;
+    for action in [Action::IntegratedProviderRead, Action::IntegratedModelRead] {
+        action
+            .check_permission(&permission)
+            .map_err(compallm_core::authorization::error::AuthorizationError::from)?;
+    }
+    let provider = repository
+        .find_by_id(provider_id.parse().map_err(|_| Error::invalid_input())?)
+        .await
+        .map_err(management_error)?
+        .ok_or_else(|| Error::message("Integration is unavailable."))?;
+    provider
+        .for_action(Action::IntegratedModelCreate)
+        .check_permission(&permission)
+        .map_err(compallm_core::authorization::error::AuthorizationError::from)?;
+    let origin = provider
+        .catalog_origin_id()
+        .ok_or_else(Error::invalid_input)?;
+    let key = catalog
+        .provider_key(origin)
+        .await
+        .map_err(|_| Error::internal())?
+        .ok_or_else(Error::invalid_input)?;
+    let scope = CatalogScope {
+        organization_id: permission.organization_id(),
+        user_id: permission.user_id(),
+    };
+    let template = catalog
+        .selected_models(&key, vec![catalog_key.to_string()], scope)
+        .await
+        .map_err(|_| Error::internal())?
+        .remove(&catalog_key.to_string())
+        .ok_or_else(|| Error::message("Model is unavailable."))?;
+    let protocol = protocol.into();
+    let mut model = IntegratedModel::try_from((&template, protocol))?;
+    let connection = model
+        .catalog_mut()
+        .connections
+        .get_mut(&protocol)
+        .ok_or_else(Error::internal)?;
+    let parent = &provider.catalog().connection;
+    connection.base_url.clone_from(&parent.base_url);
+    connection.endpoint.clone_from(&parent.endpoint);
+    connection
+        .timeout_ms
+        .get_or_insert(parent.timeout_ms.unwrap_or(DEFAULT_REQUEST_TIMEOUT_MS));
+    if connection.authentication.is_none() {
+        connection.authentication.clone_from(&parent.authentication);
+    }
+    model.validate()?;
+    model
+        .initialize_id(&provider)
+        .await
+        .map_err(|_| Error::internal())?;
+    Ok(super::IntegratedModel(
+        repository
+            .add_model(&provider, model)
+            .await
+            .map_err(management_error)?,
+    )
+    .into())
+}
+
+pub async fn set_model_enabled(
+    provider_id: ID,
+    model_id: ID,
+    enabled: bool,
+    authority: &AuthorizationContext,
+    repository: &IntegratedProviderRepository,
+    routers: &RouterRepository,
+) -> Result<Payload<bool>, Error> {
+    let permission = authority.member_permission().await?;
+    let provider = repository
+        .find_by_id(provider_id.parse().map_err(|_| Error::invalid_input())?)
+        .await
+        .map_err(management_error)?
+        .ok_or_else(Error::invalid_input)?;
+    let model = repository
+        .model(
+            &provider,
+            model_id.parse().map_err(|_| Error::invalid_input())?,
+        )
+        .await
+        .map_err(management_error)?
+        .ok_or_else(Error::invalid_input)?;
+    model
+        .for_action(Action::IntegratedModelConfigurationUpdate)
+        .check_permission(&permission)
+        .map_err(compallm_core::authorization::error::AuthorizationError::from)?;
+    match repository
+        .set_model_enabled(provider.id(), model.id(), enabled)
+        .await
+    {
+        Ok(found) => Ok(found.into()),
+        Err(IntegratedProviderRepositoryError::RoutesInUse) => {
+            let names = if Action::FacingModelRead
+                .check_permission(&permission)
+                .is_ok()
+            {
+                routers
+                    .facing_models_using(permission.organization_id(), model.id())
+                    .await
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            Err(Error::integrated_model_in_use(&names))
+        }
+        Err(error) => Err(management_error(error)),
+    }
+}
+
 pub async fn remove_model(
     provider_id: juniper::ID,
     model_id: juniper::ID,
@@ -355,14 +475,22 @@ pub async fn create(
         organization_id: permission.organization_id(),
         user_id: permission.user_id(),
     };
+    let selected_ids = input
+        .models
+        .iter()
+        .filter_map(|selected| selected.id.clone())
+        .collect();
+    let templates = catalog
+        .selected_models(&input.provider_catalog_id, selected_ids, scope)
+        .await
+        .map_err(|_| Error::internal())?;
     let mut models = Vec::with_capacity(input.models.len());
     for selected in input.models {
         let protocol = selected.protocol.into();
         let mut model = if let Some(id) = selected.id {
-            let mut model = catalog
-                .model(&input.provider_catalog_id, &id, Some(scope))
-                .await
-                .map_err(|_| Error::internal())?
+            let mut model = templates
+                .get(&id)
+                .cloned()
                 .ok_or_else(|| Error::message("An enabled model is unavailable."))?;
             if let Some(mut patch) = selected.configuration {
                 patch.protocol = Some(selected.protocol);

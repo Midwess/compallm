@@ -2,12 +2,13 @@ import type { ProviderModelCapability$options, ThinkingEffortLevel$options, Upst
 const artifact = {
     "name": "ProviderProvider",
     "kind": "HoudiniQuery",
-    "hash": "d477e04c88b08a4e84bc836d819fa877bee33da099471bee3bdd74bb177a99da",
+    "hash": "80ea54f81e816d368ec3d396242ac442b0704c5bcb1a71a461e91f592f54cc49",
     "raw": `query ProviderProvider($providerId: ID!) {
     integratedProvider(id: $providerId) {
         node {
             id
             name
+            providerCatalogId
             catalog {
                 name
                 headerNames
@@ -16,8 +17,10 @@ const artifact = {
                 __typename
             }
             models {
+                enabled
                 id
                 catalog {
+                    catalogKey
                     headerNames
                     bodyDefaults {
                         key
@@ -101,6 +104,13 @@ const artifact = {
                                         "visible": true,
                                     },
 
+                                    "providerCatalogId": {
+                                        "type": "ID",
+                                        "keyRaw": "providerCatalogId",
+                                        "nullable": true,
+                                        "visible": true,
+                                    },
+
                                     "catalog": {
                                         "type": "IntegratedProviderCatalog",
                                         "keyRaw": "catalog",
@@ -149,6 +159,12 @@ const artifact = {
 
                                         "selection": {
                                             "fields": {
+                                                "enabled": {
+                                                    "type": "Boolean",
+                                                    "keyRaw": "enabled",
+                                                    "visible": true,
+                                                },
+
                                                 "id": {
                                                     "type": "ID",
                                                     "keyRaw": "id",
@@ -161,6 +177,12 @@ const artifact = {
 
                                                     "selection": {
                                                         "fields": {
+                                                            "catalogKey": {
+                                                                "type": "String",
+                                                                "keyRaw": "catalogKey",
+                                                                "visible": true,
+                                                            },
+
                                                             "headerNames": {
                                                                 "type": "String",
                                                                 "keyRaw": "headerNames",
@@ -478,6 +500,7 @@ export type ProviderProvider$result = {
 		readonly node: {
 			readonly id: string;
 			readonly name: string;
+			readonly providerCatalogId: string | null;
 			readonly catalog: {
 				readonly name: string;
 				readonly headerNames: (string)[];
@@ -485,8 +508,10 @@ export type ProviderProvider$result = {
 				readonly baseUrl: string | null;
 			};
 			readonly models: ({
+				readonly enabled: boolean;
 				readonly id: string;
 				readonly catalog: {
+					readonly catalogKey: string;
 					readonly headerNames: (string)[];
 					readonly bodyDefaults: ({
 						readonly key: string;
@@ -535,6 +560,7 @@ export type ProviderProvider$unmasked = {
 		readonly node: {
 			readonly id: string;
 			readonly name: string;
+			readonly providerCatalogId: string | null;
 			readonly catalog: {
 				readonly name: string;
 				readonly headerNames: (string)[];
@@ -543,8 +569,10 @@ export type ProviderProvider$unmasked = {
 				readonly __typename: "IntegratedProviderCatalog";
 			};
 			readonly models: ({
+				readonly enabled: boolean;
 				readonly id: string;
 				readonly catalog: {
+					readonly catalogKey: string;
 					readonly headerNames: (string)[];
 					readonly bodyDefaults: ({
 						readonly key: string;
@@ -599,4 +627,4 @@ export type ProviderProvider$unmasked = {
 
 export type ProviderProvider$artifact = typeof artifact
 
-"HoudiniHash=d477e04c88b08a4e84bc836d819fa877bee33da099471bee3bdd74bb177a99da"
+"HoudiniHash=80ea54f81e816d368ec3d396242ac442b0704c5bcb1a71a461e91f592f54cc49"

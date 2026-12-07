@@ -436,6 +436,44 @@ impl Mutation {
         super::provider::mutation::update_model(provider_id, id, input, authority, repository).await
     }
 
+    async fn integrated_model_add(
+        provider_id: ID,
+        catalog_key: ID,
+        protocol: super::provider::input::TextModelProtocol,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+        #[graphql(context)] catalog: &compallm_postgres::catalog::repository::CatalogRepository,
+    ) -> Result<Payload<super::provider::IntegratedModel>, Error> {
+        super::provider::mutation::add_model(
+            provider_id,
+            catalog_key,
+            protocol,
+            authority,
+            repository,
+            catalog,
+        )
+        .await
+    }
+
+    async fn integrated_model_set_enabled(
+        provider_id: ID,
+        model_id: ID,
+        enabled: bool,
+        #[graphql(context)] authority: &AuthorizationContext,
+        #[graphql(context)] repository: &compallm_postgres::repository::integrated_provider::IntegratedProviderRepository,
+        #[graphql(context)] routers: &compallm_postgres::repository::router::RouterRepository,
+    ) -> Result<Payload<bool>, Error> {
+        super::provider::mutation::set_model_enabled(
+            provider_id,
+            model_id,
+            enabled,
+            authority,
+            repository,
+            routers,
+        )
+        .await
+    }
+
     async fn integrated_model_remove(
         integrated_provider_id: ID,
         integrated_model_id: ID,

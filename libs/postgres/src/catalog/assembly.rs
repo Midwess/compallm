@@ -2,8 +2,7 @@ use super::entities::{Capability, UsageMeter, capability, model, provider, rate,
 use crate::postgres_connection::PostgresConnection;
 use compallm_core::catalog::{CatalogRule, ModelCatalog, ProviderCatalog, configuration::*};
 use sea_orm::{
-    ActiveEnum, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder,
-    prelude::{BigDecimal, Decimal},
+    ActiveEnum, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder, prelude::Decimal,
 };
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::Value;
@@ -70,16 +69,12 @@ impl TryFrom<provider::Model> for ProviderCatalog {
             .transpose()?
             .unwrap_or_default();
         Ok(Self {
-            revision_id: value
-                .id
-                .0
-                .to_plain_string()
-                .parse()
-                .map_err(|error: std::num::ParseIntError| DbErr::Custom(error.to_string()))?,
+            revision_id: crate::from_bigint(value.id)
+                .map_err(|error| DbErr::Custom(error.to_string()))?,
             id: value.resource_key,
             research_id: value
                 .source_id
-                .map_or_else(String::new, |id| id.to_plain_string()),
+                .map_or_else(String::new, |id| id.to_string()),
             name: value.name,
             description: value.description,
             logo_url: value.logo_url,
@@ -105,7 +100,7 @@ impl<T: DeserializeOwned> TryFrom<rule::Model> for CatalogRule<T> {
             changes: decode(row.then_changes)?,
             price_book_id: row
                 .then_price_book_id
-                .map(|id| id.to_plain_string().parse())
+                .map(crate::from_bigint)
                 .transpose()
                 .map_err(|_| DbErr::Custom("invalid catalog rule price book ID".into()))?,
             remove_price_rates: row
@@ -236,12 +231,7 @@ impl TryFrom<Projection> for ModelRecord {
             prices,
         }: Projection,
     ) -> Result<Self, Self::Error> {
-        let row_id = row
-            .id
-            .0
-            .normalized()
-            .to_plain_string()
-            .parse()
+        let row_id = crate::from_bigint(row.id)
             .map_err(|_| DbErr::Custom("invalid catalog revision ID".into()))?;
         let limits = capabilities
             .iter()
@@ -280,10 +270,10 @@ impl TryFrom<Projection> for ModelRecord {
             } else {
                 Default::default()
             },
-            research_id: row.organization_id.is_none().then(|| {
-                row.source_id
-                    .map_or_else(String::new, |id| id.to_plain_string())
-            }),
+            research_id: row
+                .organization_id
+                .is_none()
+                .then(|| row.source_id.map_or_else(String::new, |id| id.to_string())),
             provider_catalog_id: provider_key,
             name: row.upstream_model_id,
             display_name: row.display_name,
@@ -320,7 +310,7 @@ impl TryFrom<Projection> for ModelRecord {
             route_selection: None,
             price_book_id: row
                 .price_book_id
-                .map(|id| id.to_plain_string().parse())
+                .map(crate::from_bigint)
                 .transpose()
                 .map_err(|_| DbErr::Custom("invalid catalog price book ID".into()))?,
             operation_kinds: row
@@ -424,8 +414,8 @@ impl TryFrom<Projection> for ModelRecord {
 
 pub(crate) async fn provider_rules(
     db: &PostgresConnection,
-    ids: impl Iterator<Item = BigDecimal>,
-) -> Result<HashMap<BigDecimal, Vec<rule::Model>>, DbErr> {
+    ids: impl Iterator<Item = i64>,
+) -> Result<HashMap<i64, Vec<rule::Model>>, DbErr> {
     let mut grouped = HashMap::<_, Vec<_>>::new();
     for row in rule::Entity::find()
         .filter(rule::Column::CatalogProviderId.is_in(ids))
@@ -435,7 +425,7 @@ pub(crate) async fn provider_rules(
         .await?
     {
         if let Some(id) = row.catalog_provider_id.as_ref() {
-            grouped.entry(id.clone()).or_default().push(row);
+            grouped.entry(*id).or_default().push(row);
         }
     }
     Ok(grouped)
@@ -449,50 +439,42 @@ pub(crate) async fn resolve(
         return Ok(Vec::new());
     }
     let provider_keys: HashMap<_, _> = provider::Entity::find()
-        .filter(provider::Column::Id.is_in(rows.iter().map(|row| row.provider_id.clone())))
+        .filter(provider::Column::Id.is_in(rows.iter().map(|row| row.provider_id)))
         .all(db)
         .await?
         .into_iter()
-        .map(|record| (record.id.0, record.resource_key))
+        .map(|record| (record.id, record.resource_key))
         .collect();
-    let mut capabilities: HashMap<BigDecimal, Vec<_>> = HashMap::new();
+    let mut capabilities: HashMap<i64, Vec<_>> = HashMap::new();
     for item in capability::Entity::find()
-        .filter(capability::Column::ModelId.is_in(rows.iter().map(|row| row.id.clone())))
+        .filter(capability::Column::ModelId.is_in(rows.iter().map(|row| row.id)))
         .all(db)
         .await?
     {
-        capabilities
-            .entry(item.model_id.0.clone())
-            .or_default()
-            .push(item);
+        capabilities.entry(item.model_id).or_default().push(item);
     }
-    let book_ids: std::collections::HashSet<_> = rows
-        .iter()
-        .filter_map(|row| row.price_book_id.clone())
-        .collect();
-    let mut rates: HashMap<BigDecimal, Vec<_>> = HashMap::new();
+    let book_ids: std::collections::HashSet<_> =
+        rows.iter().filter_map(|row| row.price_book_id).collect();
+    let mut rates: HashMap<i64, Vec<_>> = HashMap::new();
     if !book_ids.is_empty() {
         for item in rate::Entity::find()
             .filter(rate::Column::PriceBookId.is_in(book_ids))
             .all(db)
             .await?
         {
-            rates
-                .entry(item.price_book_id.clone())
-                .or_default()
-                .push(item);
+            rates.entry(item.price_book_id).or_default().push(item);
         }
     }
     let mut rules = HashMap::<_, Vec<_>>::new();
     for row in rule::Entity::find()
-        .filter(rule::Column::CatalogModelId.is_in(rows.iter().map(|row| row.id.0.clone())))
+        .filter(rule::Column::CatalogModelId.is_in(rows.iter().map(|row| row.id)))
         .order_by_desc(rule::Column::Priority)
         .order_by_asc(rule::Column::Name)
         .all(db)
         .await?
     {
         if let Some(id) = row.catalog_model_id.as_ref() {
-            rules.entry(id.clone()).or_default().push(row);
+            rules.entry(*id).or_default().push(row);
         }
     }
     rows.into_iter()
@@ -508,8 +490,8 @@ pub(crate) async fn resolve(
                     .cloned()
                     .unwrap_or_default(),
             );
-            let capabilities = capabilities.remove(&row.id.0).unwrap_or_default();
-            let rules = rules.remove(&row.id.0).unwrap_or_default();
+            let capabilities = capabilities.remove(&row.id).unwrap_or_default();
+            let rules = rules.remove(&row.id).unwrap_or_default();
             let mut record = ModelRecord::try_from(Projection {
                 row,
                 provider_key,

@@ -12,14 +12,14 @@ use compallm_core::{
     },
 };
 use sea_orm::{
-    ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder, QuerySelect,
-    RuntimeErr, Set, prelude::BigDecimal, sea_query::Expr,
+    ActiveModelTrait, ColumnTrait, ConnectionTrait, DbErr, EntityTrait, QueryFilter, QueryOrder,
+    QuerySelect, QueryTrait, RuntimeErr, Set, sea_query::Expr,
 };
 
 use crate::{
     catalog::{
         assembly::provider_rules,
-        entities::{provider as catalog, rule},
+        entities::{model as catalog_model, provider as catalog, rule},
         repository::load_models,
         write::install_model,
     },
@@ -67,13 +67,13 @@ pub(crate) async fn hydrate(
         return Ok(Vec::new());
     }
     let configs = catalog::Entity::find()
-        .filter(catalog::Column::Id.is_in(rows.iter().map(|row| row.provider_catalog_id.clone())))
+        .filter(catalog::Column::Id.is_in(rows.iter().map(|row| row.provider_catalog_id)))
         .all(connection)
         .await
         .map_err(write_error)?;
     let configs = configs
         .into_iter()
-        .map(|row| (row.id.0.clone(), row))
+        .map(|row| (row.id, row))
         .collect::<HashMap<_, _>>();
 
     let rules = provider_rules(connection, configs.keys().cloned())
@@ -86,7 +86,7 @@ pub(crate) async fn hydrate(
                 .context("missing installed provider configuration")?;
             let mut provider =
                 IntegratedProvider::try_from(InstalledProvider(row, config.clone()))?;
-            if let Some(rules) = rules.get(&config.id.0) {
+            if let Some(rules) = rules.get(&config.id) {
                 provider.catalog_mut().rules = rules
                     .iter()
                     .cloned()
@@ -101,8 +101,8 @@ pub(crate) async fn hydrate(
 
 async fn copy_provider_rules(
     connection: &PostgresConnection,
-    source: BigDecimal,
-    destination: BigDecimal,
+    source: i64,
+    destination: i64,
 ) -> Result<(), IntegratedProviderRepositoryError> {
     let rules = rule::Entity::find()
         .filter(rule::Column::CatalogProviderId.eq(source))
@@ -113,7 +113,7 @@ async fn copy_provider_rules(
         rule::Entity::insert_many(rules.into_iter().map(|row| {
             let mut row: rule::ActiveModel = row.into();
             row.id = sea_orm::NotSet;
-            row.catalog_provider_id = Set(Some(destination.clone()));
+            row.catalog_provider_id = Set(Some(destination));
             row
         }))
         .exec_without_returning(connection)
@@ -130,7 +130,7 @@ pub(crate) async fn hydrate_models<'a>(
 ) -> Result<Vec<IntegratedModel>, IntegratedProviderRepositoryError> {
     let model_ids = rows
         .iter()
-        .map(|row| row.model_catalog_id.clone())
+        .map(|row| row.model_catalog_id)
         .collect::<Vec<_>>();
     let definitions = load_models(connection, &model_ids)
         .await
@@ -185,28 +185,28 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
         compallm_core::transaction!(db, {
             let context = DbContext::current()?;
             let connection = PostgresConnection::from_context(&context)?;
-            let origin = provider.catalog_origin_id().map(BigDecimal::from);
-            let catalog_id = BigDecimal::from(provider.id());
+            let origin = provider.catalog_origin_id().map(database_id).transpose()?;
+            let catalog_id = id;
             let snapshot = ProviderSnapshot {
-                id: catalog_id.clone(),
-                resource_id: catalog_id.clone(),
-                revision: BigDecimal::from(1),
-                origin: origin.clone(),
+                id: catalog_id,
+                resource_id: catalog_id,
+                revision: i64::from(1),
+                origin,
                 namespace: format!("org-{organization}"),
                 resource_key: format!("provider-{id}"),
             };
-            catalog::ActiveModel::try_from((snapshot, &provider))?
+            let parent = catalog::ActiveModel::try_from((snapshot, &provider))?
                 .insert(connection)
                 .await
                 .map_err(write_error)?;
             if let Some(origin) = origin {
-                copy_provider_rules(connection, origin, catalog_id.clone()).await?;
+                copy_provider_rules(connection, origin, catalog_id).await?;
             }
             let row = installations::ActiveModel {
                 id: Set(id),
                 organization_id: Set(organization),
                 name: Set(provider.name.clone()),
-                provider_catalog_id: Set(catalog_id.clone()),
+                provider_catalog_id: Set(catalog_id),
                 credentials: Set(provider.credential().cloned().map(String::from)),
             }
             .insert(connection)
@@ -215,13 +215,14 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
 
             let mut model_rows = Vec::with_capacity(models.len());
             for model in models {
-                let base = model.catalog().revision_id.map(BigDecimal::from);
+                let base = model.catalog().revision_id.map(database_id).transpose()?;
                 let config = install_model(
                     connection,
                     model.catalog(),
-                    catalog_id.clone(),
+                    &parent,
                     organization,
                     base,
+                    false,
                 )
                 .await
                 .map_err(write_error)?;
@@ -229,6 +230,7 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
                     id: Set(database_id(model.id())?),
                     integrated_provider_id: Set(id),
                     model_catalog_id: Set(config),
+                    enabled: Set(true),
                 });
             }
             if !model_rows.is_empty() {
@@ -278,6 +280,98 @@ impl CoreIntegratedProviderRepository for IntegratedProviderRepository {
 }
 
 impl IntegratedProviderRepository {
+    pub async fn add_model(
+        &self,
+        provider: &IntegratedProvider,
+        model: IntegratedModel,
+    ) -> Result<IntegratedModel, IntegratedProviderRepositoryError> {
+        let id = database_id(provider.id())?;
+        let organization = database_id(provider.organization_id())?;
+        let db = DbContext::current()?;
+        compallm_core::transaction!(db, {
+            let context = DbContext::current()?;
+            let conn = PostgresConnection::from_context(&context)?;
+            conn.query_one(
+                &sea_orm::sea_query::Query::select()
+                    .expr(
+                        sea_orm::sea_query::Func::cust(sea_orm::sea_query::Alias::new(
+                            "pg_advisory_xact_lock",
+                        ))
+                        .arg(id),
+                    )
+                    .to_owned(),
+            )
+            .await
+            .map_err(write_error)?;
+            let parent = installations::Entity::find_by_id(id)
+                .one(conn)
+                .await
+                .map_err(write_error)?
+                .ok_or(IntegratedProviderRepositoryError::NotFound)?;
+            let keys = memberships::Entity::find()
+                .select_only()
+                .column(memberships::Column::ModelCatalogId)
+                .filter(memberships::Column::IntegratedProviderId.eq(id))
+                .into_query();
+            let duplicate = catalog_model::Entity::find()
+                .filter(catalog_model::Column::Id.in_subquery(keys))
+                .filter(
+                    sea_orm::Condition::any()
+                        .add(catalog_model::Column::ResourceKey.eq(&model.catalog().id))
+                        .add(catalog_model::Column::UpstreamModelId.eq(&model.catalog().name)),
+                )
+                .one(conn)
+                .await
+                .map_err(write_error)?
+                .is_some();
+            if duplicate {
+                return Err(IntegratedProviderRepositoryError::Stale);
+            }
+            let snapshot = catalog::Entity::find_by_id(parent.provider_catalog_id)
+                .one(conn)
+                .await
+                .map_err(write_error)?
+                .ok_or(IntegratedProviderRepositoryError::NotFound)?;
+            let configuration = install_model(
+                conn,
+                model.catalog(),
+                &snapshot,
+                organization,
+                model.catalog().revision_id.map(database_id).transpose()?,
+                true,
+            )
+            .await
+            .map_err(write_error)?;
+            memberships::ActiveModel {
+                id: Set(database_id(model.id())?),
+                integrated_provider_id: Set(id),
+                model_catalog_id: Set(configuration),
+                enabled: Set(true),
+            }
+            .insert(conn)
+            .await
+            .map_err(write_error)?;
+            Ok(model)
+        })
+    }
+
+    pub async fn set_model_enabled(
+        &self,
+        provider_id: u64,
+        model_id: u64,
+        enabled: bool,
+    ) -> Result<bool, IntegratedProviderRepositoryError> {
+        let context = DbContext::current()?;
+        let conn = PostgresConnection::from_context(&context)?;
+        let changed = memberships::Entity::update_many()
+            .col_expr(memberships::Column::Enabled, Expr::val(enabled))
+            .filter(memberships::Column::Id.eq(database_id(model_id)?))
+            .filter(memberships::Column::IntegratedProviderId.eq(database_id(provider_id)?))
+            .exec(conn)
+            .await
+            .map_err(write_error)?;
+        Ok(changed.rows_affected == 1)
+    }
     pub async fn update_model(
         &self,
         model: IntegratedModel,
@@ -285,12 +379,12 @@ impl IntegratedProviderRepository {
     ) -> Result<IntegratedModel, IntegratedProviderRepositoryError> {
         let id = database_id(model.id())?;
         let provider_id = database_id(model.provider_id())?;
-        let revision = BigDecimal::from(
+        let revision = database_id(
             model
                 .catalog()
                 .revision_id
                 .context("missing installed model revision")?,
-        );
+        )?;
         let db = DbContext::current()?;
         compallm_core::transaction!(db, {
             let context = DbContext::current()?;
@@ -314,7 +408,7 @@ impl IntegratedProviderRepository {
             .await
             .map_err(write_error)?;
             let result = memberships::Entity::update_many()
-                .col_expr(memberships::Column::ModelCatalogId, Expr::val(next.clone()))
+                .col_expr(memberships::Column::ModelCatalogId, Expr::val(next))
                 .filter(memberships::Column::Id.eq(id))
                 .exec(conn)
                 .await
@@ -323,11 +417,8 @@ impl IntegratedProviderRepository {
                 return Err(IntegratedProviderRepositoryError::NotFound);
             }
             let mut model = model;
-            model.catalog_mut().revision_id = Some(
-                next.to_plain_string()
-                    .parse()
-                    .context("model revision identity")?,
-            );
+            model.catalog_mut().revision_id =
+                Some(crate::from_bigint(next).context("model revision identity")?);
             Ok(model)
         })
     }
@@ -353,13 +444,11 @@ impl IntegratedProviderRepository {
                 .await
                 .map_err(write_error)?
                 .ok_or(IntegratedProviderRepositoryError::NotFound)?;
-            let config = catalog::Entity::find_by_id(crate::catalog::entities::CatalogId(
-                row.provider_catalog_id.clone(),
-            ))
-            .one(connection)
-            .await
-            .map_err(write_error)?
-            .context("missing installed provider configuration")?;
+            let config = catalog::Entity::find_by_id(row.provider_catalog_id)
+                .one(connection)
+                .await
+                .map_err(write_error)?
+                .context("missing installed provider configuration")?;
             let current =
                 IntegratedProvider::try_from(InstalledProvider(row.clone(), config.clone()))?;
             let mut provider = change(current.clone())?;
@@ -387,15 +476,15 @@ impl IntegratedProviderRepository {
                 &provider.catalog().logo_url,
                 &provider.catalog().config_url,
             ) {
-                let next_id = BigDecimal::from(
+                let next_id = database_id(
                     crate::next_id()
                         .await
                         .context("provider revision identity")?,
-                );
+                )?;
                 let snapshot = ProviderSnapshot {
-                    id: next_id.clone(),
+                    id: next_id,
                     resource_id: config.resource_id,
-                    revision: config.revision + BigDecimal::from(1),
+                    revision: config.revision + 1,
                     origin: config.based_on_id,
                     namespace: config.namespace,
                     resource_key: config.resource_key,
@@ -404,7 +493,7 @@ impl IntegratedProviderRepository {
                     .insert(connection)
                     .await
                     .map_err(write_error)?;
-                copy_provider_rules(connection, config.id.0, next_id.clone()).await?;
+                copy_provider_rules(connection, config.id, next_id).await?;
                 update.provider_catalog_id = Set(next_id);
             }
             update.name = Set(provider.name.clone());

@@ -391,6 +391,25 @@ async fn provider_graphql_creates_only_selected_models_and_keeps_personal_defaul
     assert_eq!(provider["models"][0]["catalog"]["name"], "private-upstream");
     let integration_id = provider["id"].as_str().unwrap();
     let model_id = provider["models"][0]["id"].as_str().unwrap();
+    for enabled in [false, true] {
+        let changed = execute(&format!(r#"mutation{{integratedModelSetEnabled(providerId:"{integration_id}",modelId:"{model_id}",enabled:{enabled}){{node}}}}"#)).await?;
+        assert_eq!(
+            changed["data"]["integratedModelSetEnabled"]["node"], true,
+            "{changed}"
+        );
+        let detail = execute(&format!(
+            r#"{{integratedProvider(id:"{integration_id}"){{node{{models{{id enabled}}}}}}}}"#
+        ))
+        .await?;
+        let row = &detail["data"]["integratedProvider"]["node"]["models"][0];
+        assert_eq!(row["id"], model_id, "{detail}");
+        assert_eq!(row["enabled"], enabled);
+    }
+    let added_model = execute(&format!(r#"mutation{{integratedModelAdd(providerId:"{integration_id}",catalogKey:"gpt-4o-mini",protocol:OPENAI_CHAT_COMPLETIONS){{node{{enabled catalog{{catalogKey}}}}}}}}"#)).await?;
+    assert_eq!(
+        added_model["data"]["integratedModelAdd"]["node"]["catalog"]["catalogKey"], "gpt-4o-mini",
+        "{added_model}"
+    );
     let second_name = format!("{test_name} second");
     let second = execute(&format!(r#"mutation{{integratedProviderCreate(input:{{name:"{second_name}",providerCatalogId:"openai",baseUrl:"https://api.openai.com/v1",apiKey:"test-only-provider-key",headers:[],models:[{{id:"gpt-4o",protocol:OPENAI_CHAT_COMPLETIONS,configuration:{{name:"draft-override"}}}}]}}){{node{{id models{{catalog{{name}}}}}}}}}}"#)).await?;
     assert!(second["errors"].is_null(), "{second}");

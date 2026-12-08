@@ -1,83 +1,100 @@
 use super::{
+    events::EventBlocks,
     executor::{Invocations, Running},
     system_schedule::SystemBits,
+    wake_set::WakeSet,
 };
 use smallvec::{Array, SmallVec};
 use std::{
     cell::{Cell, RefCell},
+    collections::VecDeque,
     mem,
     ops::{Deref, DerefMut},
 };
 
-/// Idle buffer sets an orchestrator keeps once no dispatch is using the pool.
+/// Idle values a pool keeps once no dispatch is using it.
 const IDLE_LIMIT: usize = 32;
 
-/// Buffers that emitting dispatches on one thread borrow.
+/// The pools of one orchestrator, used by dispatches on its thread.
+#[derive(Default)]
+pub(super) struct Pools {
+    pub(super) scratch: Pool<Scratch>,
+    pub(super) wake_sets: Pool<WakeSet>,
+}
+
+/// Values that dispatches on one thread borrow and return.
 ///
-/// Keeping them outside the dispatch future makes that future several hundred
-/// bytes smaller, and reusing them means wide schedules stop allocating once warm.
+/// Keeping them outside the dispatch future makes that future smaller, and reusing
+/// them means wide schedules stop allocating once warm.
 ///
-/// While any dispatch holds a lease, returned sets stay in the pool, so a worker
+/// While any dispatch holds a lease, returned values stay in the pool, so a worker
 /// with hundreds of suspended dispatches reuses its peak working set instead of
 /// allocating for each one. When the last lease returns, the pool trims itself to
-/// [`IDLE_LIMIT`] sets, which releases the memory of a burst once it has passed.
-#[derive(Default)]
-pub(super) struct ScratchPool {
-    #[expect(
-        clippy::vec_box,
-        reason = "A leased box keeps each in-flight dispatch future one pointer wide."
-    )]
-    idle: RefCell<Vec<Box<Scratch>>>,
+/// [`IDLE_LIMIT`] values, which releases the memory of a burst once it has passed.
+pub(super) struct Pool<T> {
+    /// Boxed, so a lease keeps each in-flight dispatch future one pointer wide.
+    idle: RefCell<Vec<Box<T>>>,
     leased: Cell<usize>,
 }
 
+impl<T> Default for Pool<T> {
+    fn default() -> Self {
+        Self {
+            idle: RefCell::default(),
+            leased: Cell::new(0),
+        }
+    }
+}
+
+/// Buffers of the emitting executor.
 #[derive(Default)]
 pub(super) struct Scratch {
     pub(super) invocations: Invocations,
+    pub(super) backlog: VecDeque<EventBlocks>,
     pub(super) handlers: Vec<Running<'static>>,
     pub(super) counts: Vec<usize>,
     pub(super) running: SystemBits,
     pub(super) released: SystemBits,
 }
 
-impl ScratchPool {
-    pub(super) fn lease(&self) -> Lease<'_> {
-        let scratch = self.idle.borrow_mut().pop().unwrap_or_default();
+impl<T: Default> Pool<T> {
+    pub(super) fn lease(&self) -> Lease<'_, T> {
+        let value = self.idle.borrow_mut().pop().unwrap_or_default();
         self.leased.set(self.leased.get() + 1);
         Lease {
             pool: self,
-            scratch: Some(scratch),
+            value: Some(value),
         }
     }
 }
 
-/// Returns its buffers to the pool when the dispatch finishes or is dropped.
-pub(super) struct Lease<'p> {
-    pool: &'p ScratchPool,
-    scratch: Option<Box<Scratch>>,
+/// Returns its value to the pool when the dispatch finishes or is dropped.
+pub(super) struct Lease<'p, T> {
+    pool: &'p Pool<T>,
+    value: Option<Box<T>>,
 }
 
-impl Deref for Lease<'_> {
-    type Target = Scratch;
+impl<T> Deref for Lease<'_, T> {
+    type Target = T;
 
-    fn deref(&self) -> &Scratch {
-        self.scratch.as_deref().expect("leased scratch")
+    fn deref(&self) -> &T {
+        self.value.as_deref().expect("leased value")
     }
 }
 
-impl DerefMut for Lease<'_> {
-    fn deref_mut(&mut self) -> &mut Scratch {
-        self.scratch.as_deref_mut().expect("leased scratch")
+impl<T> DerefMut for Lease<'_, T> {
+    fn deref_mut(&mut self) -> &mut T {
+        self.value.as_deref_mut().expect("leased value")
     }
 }
 
-impl Drop for Lease<'_> {
+impl<T> Drop for Lease<'_, T> {
     fn drop(&mut self) {
         let leased = self.pool.leased.get() - 1;
         self.pool.leased.set(leased);
         let mut idle = self.pool.idle.borrow_mut();
-        if let Some(scratch) = self.scratch.take() {
-            idle.push(scratch);
+        if let Some(value) = self.value.take() {
+            idle.push(value);
         }
         if leased == 0 && idle.len() > IDLE_LIMIT {
             idle.truncate(IDLE_LIMIT);

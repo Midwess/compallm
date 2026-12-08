@@ -59,8 +59,9 @@ fn conflict_sets(access: &[Vec<Access>]) -> Vec<SystemBits> {
 
 const WORD_BITS: usize = usize::BITS as usize;
 
+/// Schedules of up to 128 systems keep their bit sets inline.
 #[derive(Clone, Default)]
-pub(super) struct SystemBits(SmallVec<[usize; 1]>);
+pub(super) struct SystemBits(SmallVec<[usize; 2]>);
 
 impl SystemBits {
     pub(super) fn new(count: usize) -> Self {

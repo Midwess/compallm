@@ -9,7 +9,7 @@ use std::{
     marker::PhantomData,
     mem::ManuallyDrop,
     ops::{Deref, DerefMut},
-    ptr::NonNull,
+    ptr::{self, NonNull},
     rc::Rc,
 };
 
@@ -117,6 +117,16 @@ pub trait Bundle {
     fn insert(self, components: &mut Components);
 }
 
+/// The shared allocation behind a bundle's component entries.
+trait BundleCells {
+    /// Drops the value in one cell while the bundle's other components live on.
+    ///
+    /// # Safety
+    ///
+    /// `cell` points at a cell of this bundle, and the caller has exclusive access to it.
+    unsafe fn drop_component(&self, cell: NonNull<()>);
+}
+
 macro_rules! impl_bundle {
     ($($value:ident : $ty:ident : $index:tt),+) => {
         impl<$($ty: 'static),+> Bundle for ($($ty,)+) {
@@ -124,6 +134,18 @@ macro_rules! impl_bundle {
                 let ($($value,)+) = self;
                 let owner = Rc::new(($(PackedCell::new($value),)+));
                 $(components.values.insert(&owner, |bundle| &bundle.$index);)+
+            }
+        }
+
+        impl<$($ty: 'static),+> BundleCells for ($(PackedCell<$ty>,)+) {
+            unsafe fn drop_component(&self, cell: NonNull<()>) {
+                $(
+                    if ptr::eq(cell.as_ptr().cast_const(), ptr::from_ref(&self.$index).cast()) {
+                        // SAFETY: The caller has exclusive access to this cell.
+                        unsafe { self.$index.drop_value() };
+                        return;
+                    }
+                )+
             }
         }
     };
@@ -138,10 +160,11 @@ impl_bundle!(a: A: 0, b: B: 1, c: C: 2, d: D: 3, e: E: 4, f: F: 5);
 impl_bundle!(a: A: 0, b: B: 1, c: C: 2, d: D: 3, e: E: 4, f: F: 5, g: G: 6);
 impl_bundle!(a: A: 0, b: B: 1, c: C: 2, d: D: 3, e: E: 4, f: F: 5, g: G: 6, h: H: 7);
 
+/// One component of a bundle. The bundle's vtable drops the component, so an
+/// entry is a cell pointer and the bundle pointer.
 struct ComponentEntry {
     cell: NonNull<()>,
-    _owner: Rc<dyn Any>,
-    drop_value: unsafe fn(NonNull<()>),
+    owner: Rc<dyn BundleCells>,
 }
 
 struct PackedCell<T> {
@@ -175,22 +198,17 @@ impl<T> Drop for PackedCell<T> {
 
 impl Drop for ComponentEntry {
     fn drop(&mut self) {
-        // SAFETY: The callback was installed with this cell and the owner is still live.
-        unsafe { (self.drop_value)(self.cell) };
+        // SAFETY: The entry was created with a cell of this owner, and dropping it
+        // needs exclusive access to the collection that holds the only entry for it.
+        unsafe { self.owner.drop_component(self.cell) };
     }
-}
-
-unsafe fn drop_component<T>(cell: NonNull<()>) {
-    // SAFETY: The caller owns the original PackedCell<T> entry and has exclusive
-    // access to its collection. The retained Rc still owns the cell.
-    unsafe { cell.cast::<PackedCell<T>>().as_ref().drop_value() };
 }
 
 #[derive(Default)]
 pub(super) struct ComponentValues(SmallVec<[Option<ComponentEntry>; 4]>);
 
 impl ComponentValues {
-    fn insert<T: 'static, P: 'static>(
+    fn insert<T: 'static, P: BundleCells + 'static>(
         &mut self,
         owner: &Rc<P>,
         cell: impl FnOnce(&P) -> &PackedCell<T>,
@@ -201,8 +219,7 @@ impl ComponentValues {
         }
         self.0[index].replace(ComponentEntry {
             cell: NonNull::from(cell(owner)).cast(),
-            _owner: Rc::clone(owner) as Rc<dyn Any>,
-            drop_value: drop_component::<T>,
+            owner: Rc::clone(owner) as Rc<dyn BundleCells>,
         });
     }
 

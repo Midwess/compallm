@@ -18,6 +18,10 @@ pub(super) type Job = Box<dyn FnOnce(Option<LocalJob>) -> LocalJob + Send>;
 type TypedJob<I, T> = (I, oneshot::Sender<T>);
 
 /// Owns the worker threads and controls the lifetime of their ring runtimes.
+///
+/// Jobs on a worker share its thread cooperatively, so a job that computes for 1 ms
+/// delays every other job on that worker by 1 ms. Run CPU-heavy work on a
+/// [`ThreadPool`](crate::thread_pool::ThreadPool) and await the result.
 pub struct UringPool(pub(super) Pool<Job>);
 
 /// Owns ring workers that accept inputs of one concrete type.

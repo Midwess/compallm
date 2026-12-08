@@ -306,9 +306,9 @@ impl TryFrom<&Role> for PolicySet {
         use sha2::{Digest, Sha256};
         let mut result = PolicySet::new();
         for policy in parsed.policies() {
-            let digest = Sha256::digest(serde_json::to_vec(&policy.to_json()?)?);
+            let digest = hex::encode(Sha256::digest(serde_json::to_vec(&policy.to_json()?)?));
             let id = format!(
-                "role:{}:{}:statement:{digest:x}",
+                "role:{}:{}:statement:{digest}",
                 role.organization_id, role.id
             )
             .parse()

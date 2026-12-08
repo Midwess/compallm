@@ -30,14 +30,15 @@ base64 = { workspace = true, features = ["std"] }
 chacha20poly1305 = { workspace = true, features = ["std"] }
 compallm-utils.workspace = true
 hero = { workspace = true, features = ["distributed-id"] }
-hkdf = { workspace = true, features = ["std"] }
+hkdf.workspace = true
+hex.workspace = true
 minijinja.workspace = true
 rand = { workspace = true, features = ["std", "thread_rng"] }
 rust_decimal = { workspace = true, features = ["std", "serde-with-str"] }
 serde = { workspace = true, features = ["std", "derive"] }
 serde_json = { workspace = true, features = ["std"] }
 tokio = { workspace = true, features = ["rt"] }
-sha2 = { workspace = true, features = ["std"] }
+sha2.workspace = true
 subtle = { workspace = true, features = ["std"] }
 thiserror = { workspace = true, features = ["std"] }
 

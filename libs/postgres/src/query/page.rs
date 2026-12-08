@@ -69,7 +69,7 @@ impl<Table: EntityTrait> PagePlan<Table> {
             fields,
         ))
         .map_err(|_| compallm_query::CursorError::Invalid)?;
-        let context = format!("{:x}", Sha256::digest(binding));
+        let context = hex::encode(Sha256::digest(binding));
         let boundary = pagination
             .after
             .as_ref()

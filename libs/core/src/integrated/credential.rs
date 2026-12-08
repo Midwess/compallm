@@ -7,7 +7,7 @@ use chacha20poly1305::{
 };
 use compallm_utils::input;
 use hkdf::Hkdf;
-use rand::RngCore;
+use rand::Rng;
 use sha2::Sha256;
 
 use super::ProviderApiKeyError;

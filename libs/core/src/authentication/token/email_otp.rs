@@ -1,7 +1,7 @@
 use super::TokenValidity;
 use crate::authentication::AuthError;
 use compallm_utils::email;
-use rand::Rng;
+use rand::RngExt;
 use serde::{Deserialize, Serialize};
 use subtle::ConstantTimeEq;
 

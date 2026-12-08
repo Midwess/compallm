@@ -88,7 +88,7 @@ pub fn sign_raw(token: &AccessToken, secret: &str, lifetime: Duration) -> String
         cwt::{ClaimsSetBuilder, Timestamp},
         iana,
     };
-    use hmac::{Hmac, Mac};
+    use hmac::{Hmac, KeyInit, Mac};
     let now = compallm_utils::time::unix_timestamp() as i64;
     let mut payload = Vec::new();
     ciborium::ser::into_writer(token, &mut payload).unwrap();
@@ -107,7 +107,7 @@ pub fn sign_raw(token: &AccessToken, secret: &str, lifetime: Duration) -> String
         )
         .payload(claims)
         .create_tag(b"", |bytes| {
-            let mut mac = <Hmac<sha2::Sha256> as Mac>::new_from_slice(secret.as_bytes()).unwrap();
+            let mut mac = Hmac::<sha2::Sha256>::new_from_slice(secret.as_bytes()).unwrap();
             mac.update(bytes);
             mac.finalize().into_bytes().to_vec()
         })

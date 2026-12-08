@@ -15,11 +15,17 @@ use std::{
 
 const ADMISSIONS_PER_POLL: usize = 16;
 const WORD_BITS: usize = usize::BITS as usize;
+/// Jobs a woken chain may run back to back before the scan resumes.
+const NEXT_BUDGET: usize = 3;
+const NONE: usize = usize::MAX;
 
 pub(super) struct Worker {
     slots: Vec<Slot>,
     free: Vec<usize>,
     ready: Arc<Ready>,
+    /// The ready word each scan starts from. It rotates so that no range of slots
+    /// is always served first.
+    cursor: usize,
 }
 
 struct Slot {
@@ -31,6 +37,10 @@ struct Slot {
 struct Ready {
     words: Vec<AtomicUsize>,
     worker: AtomicWaker,
+    /// The slot being polled, or [`NONE`].
+    polling: AtomicUsize,
+    /// A slot that the polled job woke, which runs next while its data is in cache.
+    next: AtomicUsize,
 }
 
 struct SlotWake {
@@ -47,6 +57,11 @@ impl Wake for SlotWake {
         let word = self.index / WORD_BITS;
         let bit = 1 << (self.index % WORD_BITS);
         if self.ready.words[word].fetch_or(bit, Ordering::Release) & bit == 0 {
+            // A job that wakes itself waits for the next scan, so it cannot starve others.
+            let polling = self.ready.polling.load(Ordering::Relaxed);
+            if polling != NONE && polling != self.index {
+                self.ready.next.store(self.index, Ordering::Relaxed);
+            }
             self.ready.worker.wake();
         }
     }
@@ -64,6 +79,8 @@ impl Worker {
         let ready = Arc::new(Ready {
             words,
             worker: AtomicWaker::new(),
+            polling: AtomicUsize::new(NONE),
+            next: AtomicUsize::new(NONE),
         });
         let mut slots = Vec::new();
         slots
@@ -82,7 +99,12 @@ impl Worker {
                 active: false,
             });
         }
-        Ok(Self { slots, free, ready })
+        Ok(Self {
+            slots,
+            free,
+            ready,
+            cursor: 0,
+        })
     }
 
     pub(super) async fn run<J>(
@@ -131,7 +153,7 @@ impl Worker {
                     let slot = &mut self.slots[index];
                     slot.future = Some(start(job, slot.future.take()));
                     slot.active = true;
-                    self.poll_slot(index);
+                    self.poll_chain(index);
                 }
                 if !self.free.is_empty() {
                     cx.waker().wake_by_ref();
@@ -143,13 +165,38 @@ impl Worker {
     }
 
     fn poll_ready(&mut self) {
-        for word in 0..self.ready.words.len() {
+        let words = self.ready.words.len();
+        for offset in 0..words {
+            let word = (self.cursor + offset) % words;
             let mut bits = self.ready.words[word].swap(0, Ordering::Acquire);
             while bits != 0 {
                 let index = word * WORD_BITS + bits.trailing_zeros() as usize;
                 bits &= bits - 1;
-                self.poll_slot(index);
+                self.poll_chain(index);
             }
+        }
+        self.cursor = (self.cursor + 1) % words.max(1);
+    }
+
+    /// Polls a job, then up to [`NEXT_BUDGET`] jobs it woke in turn.
+    fn poll_chain(&mut self, mut index: usize) {
+        let mut budget = NEXT_BUDGET;
+        loop {
+            self.ready.polling.store(index, Ordering::Relaxed);
+            self.poll_slot(index);
+            self.ready.polling.store(NONE, Ordering::Relaxed);
+            let next = self.ready.next.swap(NONE, Ordering::Relaxed);
+            // Past the budget, the woken job keeps its ready bit and waits for the scan.
+            if next == NONE || budget == 0 {
+                return;
+            }
+            budget -= 1;
+            // Claim the woken job's ready bit so the scan does not poll it again.
+            let bit = 1 << (next % WORD_BITS);
+            if self.ready.words[next / WORD_BITS].fetch_and(!bit, Ordering::Acquire) & bit == 0 {
+                return;
+            }
+            index = next;
         }
     }
 

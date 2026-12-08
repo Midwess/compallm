@@ -2,7 +2,8 @@
 //! events, to expose throughput, latency tails, memory per connection, and limits.
 //!
 //! Environment: SEC_STORM_CONNECTIONS (default 10000), SEC_STORM_EVENTS (default 1000),
-//! SEC_STORM_WORKERS (default: available parallelism). Arguments select scenarios.
+//! SEC_STORM_WORKERS (default: available parallelism), SEC_STORM_IN_FLIGHT (jobs per
+//! worker; default: enough for every connection at once). Arguments select scenarios.
 
 use futures_lite::future::{block_on, yield_now};
 use futures_util::{StreamExt, stream::FuturesUnordered};
@@ -304,6 +305,7 @@ struct Config {
     connections: usize,
     events: usize,
     workers: usize,
+    in_flight: usize,
 }
 
 fn env_or(name: &str, default: usize) -> usize {
@@ -337,7 +339,7 @@ fn resident_kib(status: &File, buffer: &mut [u8; 4096]) -> u64 {
 fn run_scenario(scenario: Scenario, config: &Config) -> io::Result<()> {
     use sec::tasks::uring_pool::UringPoolBuilder;
 
-    let in_flight = config.connections.div_ceil(config.workers) * 2;
+    let in_flight = config.in_flight;
     let events = config.events;
     let pool = UringPoolBuilder::new()
         .num_threads(config.workers)
@@ -502,21 +504,24 @@ fn burst_limit() -> io::Result<()> {
 }
 
 fn main() -> io::Result<()> {
+    let connections = env_or("SEC_STORM_CONNECTIONS", 10_000);
+    let workers = env_or(
+        "SEC_STORM_WORKERS",
+        thread::available_parallelism().map_or(1, usize::from),
+    );
     let config = Config {
-        connections: env_or("SEC_STORM_CONNECTIONS", 10_000),
+        connections,
         events: env_or("SEC_STORM_EVENTS", 1_000),
-        workers: env_or(
-            "SEC_STORM_WORKERS",
-            thread::available_parallelism().map_or(1, usize::from),
-        ),
+        workers,
+        in_flight: env_or("SEC_STORM_IN_FLIGHT", connections.div_ceil(workers) * 2),
     };
     let selected: Vec<String> = std::env::args()
         .skip(1)
         .filter(|a| !a.starts_with('-'))
         .collect();
     println!(
-        "{} connections x {} events on {} ring workers",
-        config.connections, config.events, config.workers
+        "{} connections x {} events on {} ring workers, {} in flight per worker",
+        config.connections, config.events, config.workers, config.in_flight
     );
     println!(
         "scenario, wall (s), events (M/s), handler runs (M/s), dispatch p50 (ns), p99 (ns), \

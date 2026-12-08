@@ -5,6 +5,7 @@ mod executor;
 mod scratch;
 mod single_event;
 mod system_schedule;
+mod wake_set;
 
 use super::{Components, World, system::Observer};
 pub use buffered::HandlerPolling;
@@ -13,7 +14,7 @@ pub use config::OrderedEvents;
 pub use events::StreamEmitter;
 pub(super) use events::{EventBlocks, EventMatcher, poll_stream_item};
 use futures_lite::future::yield_now;
-use scratch::ScratchPool;
+use scratch::Pools;
 use std::{any::Any, io, marker::PhantomData, rc::Rc};
 use system_schedule::SystemSchedule;
 
@@ -22,7 +23,7 @@ const EVENTS_PER_YIELD: usize = 16;
 /// A compiled async schedule that can be shared by multiple entities.
 pub struct Orchestrator {
     schedule: SystemSchedule,
-    scratch: ScratchPool,
+    pools: Pools,
     thread: PhantomData<Rc<()>>,
 }
 
@@ -33,7 +34,7 @@ impl Orchestrator {
         schedule.compile_conflicts();
         Ok(Self {
             schedule,
-            scratch: ScratchPool::default(),
+            pools: Pools::default(),
             thread: PhantomData,
         })
     }
@@ -66,7 +67,7 @@ impl Orchestrator {
             components,
             world,
             storage,
-            &self.scratch,
+            &self.pools,
             polling,
         )
     }

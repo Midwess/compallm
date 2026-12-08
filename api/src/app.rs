@@ -93,10 +93,16 @@ impl Hooks for App {
         )
         .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
         let shutdown_context = ctx.clone();
-        compallm_api::http::uring::serve(listener.into_std()?, app, frontend, async move {
-            loco_rs::boot::shutdown_signal().await;
-            Self::on_shutdown(&shutdown_context).await;
-        })
+        compallm_api::http::uring::serve(
+            listener.into_std()?,
+            app,
+            frontend,
+            ctx.db.clone(),
+            async move {
+                loco_rs::boot::shutdown_signal().await;
+                Self::on_shutdown(&shutdown_context).await;
+            },
+        )
         .await?;
         Ok(())
     }

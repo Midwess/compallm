@@ -8,6 +8,7 @@ use futures_util::{StreamExt, stream::FuturesUnordered};
 use hero::cancellation::{CancellationToken, FutureExtension};
 use http_connections::HttpConnections;
 use router::connection::{ConnectionStorage, RingBuffers};
+use sea_orm::DatabaseConnection;
 use socket2::SockRef;
 use std::{
     cell::RefCell,
@@ -48,6 +49,7 @@ pub async fn serve(
     listener: StdListener,
     app: AxumRouter,
     frontend: Frontend,
+    database: DatabaseConnection,
     shutdown: impl Future<Output = ()>,
 ) -> io::Result<()> {
     listener.set_nonblocking(false)?;
@@ -64,10 +66,11 @@ pub async fn serve(
             let (done, result) = oneshot::channel();
             let (app, frontend, stop) =
                 (app.clone(), frontend.clone(), listener.stop.child_token());
+            let database = database.clone();
             thread::Builder::new()
                 .name(format!("HTTP ring ({index})"))
                 .spawn(move || {
-                    let result = run_worker(socket, app, frontend, stop);
+                    let result = run_worker(socket, app, frontend, database, stop);
                     let _ = done.send(result);
                 })?;
             Ok(result)
@@ -111,6 +114,7 @@ fn run_worker(
     socket: StdListener,
     app: AxumRouter,
     frontend: Frontend,
+    database: DatabaseConnection,
     stop: CancellationToken,
 ) -> io::Result<()> {
     let listener = TcpListener::from_std(socket);
@@ -132,7 +136,7 @@ fn run_worker(
         let storage = ConnectionStorage::new(buffers.clone());
         let worker = Rc::new(Worker {
             http: HttpConnections::new(app, frontend, buffers.clone(), stop.clone()),
-            router: router::Router::new()?,
+            router: router::Router::new(database),
             storage,
             buffers,
             deadline: RefCell::new(None),

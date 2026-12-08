@@ -13,6 +13,7 @@ file-temp = { path = "../libs/file-temp" }
 futures-io.workspace = true
 tokio-uring.workspace = true
 reusable-box-future = "0.2"
+sea-orm.workspace = true
 sec = { path = "../sec" }
 
 [lints]

@@ -5,12 +5,12 @@ use sec::{Mut, Read};
 use std::io;
 
 #[derive(Default)]
-pub(super) struct CredentialHeaderValid(pub(super) bool);
+pub(in crate::router) struct CredentialHeaderValid(pub(in crate::router) bool);
 
 const ANTHROPIC_API_KEY: &str = "x-api-key";
 const GEMINI_API_KEY: &str = "x-goog-api-key";
 
-pub(super) async fn authorization(
+pub(in crate::router) async fn authorization(
     connection: Read<'_, Connection>,
     protocol: Read<'_, Option<RequestProtocol>>,
     mut valid: Mut<'_, CredentialHeaderValid>,

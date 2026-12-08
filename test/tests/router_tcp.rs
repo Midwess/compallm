@@ -1,6 +1,7 @@
 use axum::http::{HeaderMap, HeaderValue, Method, header::AUTHORIZATION};
 use hero::cancellation::{CancellationToken, FutureExtension};
 use router::{Router, connection::ConnectionStorage};
+use sea_orm::DatabaseConnection;
 use sec::tasks::uring_task::UringRuntime;
 use std::{io, net::SocketAddr, time::Duration};
 use tokio::{io::AsyncReadExt, net::TcpStream};
@@ -19,7 +20,7 @@ fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<()> {
         async {
             let listener = TcpListener::bind("127.0.0.1:0".parse()?)?;
             let (mut client, stream, peer) = connect(&listener).await?;
-            let router = Router::new()?;
+            let router = Router::new(DatabaseConnection::default());
             let storage = ConnectionStorage::default();
             let mut headers = HeaderMap::new();
             headers.insert(AUTHORIZATION, HeaderValue::from_static("Bearer test-key"));
@@ -50,7 +51,7 @@ fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result<()> {
         let deadline = CancellationToken::timeout(Duration::from_secs(5));
         async {
             let listener = TcpListener::bind("127.0.0.1:0".parse()?)?;
-            let router = Router::new()?;
+            let router = Router::new(DatabaseConnection::default());
             let storage = ConnectionStorage::default();
             let bearer = ("authorization", "Bearer test-key");
             let anthropic = ("x-api-key", "test-key");

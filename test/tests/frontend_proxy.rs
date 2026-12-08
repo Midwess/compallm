@@ -111,6 +111,7 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         listener.into_std().unwrap(),
         api,
         frontend,
+        sea_orm::DatabaseConnection::default(),
         async move {
             let _ = shutdown.await;
         },

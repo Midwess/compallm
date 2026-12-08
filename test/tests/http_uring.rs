@@ -9,6 +9,7 @@ use compallm_api::http::{
     uring,
 };
 use hero::cancellation::{CancellationToken, FutureExtension};
+use sea_orm::DatabaseConnection;
 use std::{io, net::SocketAddr, time::Duration};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -40,9 +41,15 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
             .route("/api/echo", post(|body: Bytes| async { body }));
         let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
-        let server = tokio::spawn(uring::serve(listener, app, frontend, async {
-            let _ = shutdown.await;
-        }));
+        let server = tokio::spawn(uring::serve(
+            listener,
+            app,
+            frontend,
+            DatabaseConnection::default(),
+            async {
+                let _ = shutdown.await;
+            },
+        ));
 
         let mut axum = TcpStream::connect(address).await?;
         let peer = axum.local_addr()?.to_string();
@@ -150,9 +157,15 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
         );
         let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
-        let mut server = tokio::spawn(uring::serve(listener, app, frontend, async {
-            let _ = shutdown.await;
-        }));
+        let mut server = tokio::spawn(uring::serve(
+            listener,
+            app,
+            frontend,
+            DatabaseConnection::default(),
+            async {
+                let _ = shutdown.await;
+            },
+        ));
         let mut stream = TcpStream::connect(address).await?;
         stream
             .write_all(b"GET /api/wait HTTP/1.1\r\nHost: localhost\r\n\r\n")

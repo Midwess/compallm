@@ -8,6 +8,7 @@ use std::{
     cell::RefCell,
     future::Future,
     io,
+    ops::{Deref, DerefMut},
     pin::Pin,
     ptr::{self, NonNull},
     task::{Context, Poll},
@@ -42,6 +43,18 @@ impl FutureStorage {
     pub(super) fn reset(&mut self) {
         self.available.get_mut().clear();
         self.arena.reset();
+    }
+
+    /// Allocates empty handler slots that live until the next reset.
+    ///
+    /// Only the non-emitting executor uses this, because it resets the arena before
+    /// every step. Dropping the returned slots drops any handler futures still in them.
+    pub(super) fn slots<'a>(&'a self, len: usize) -> Slots<'a> {
+        debug_assert!(
+            !self.recycle_slots,
+            "the emitting executor never resets the arena, so slots would accumulate"
+        );
+        Slots(self.arena.alloc_slice_fill_with(len, |_| None))
     }
 
     pub(super) fn store<'a, F: Future<Output = HandlerResult> + 'a>(
@@ -87,6 +100,30 @@ impl FutureStorage {
             future: Some(future),
             storage: self.recycle_slots.then_some(self),
         }
+    }
+}
+
+/// Handler futures for one parallel group, stored in the arena.
+pub(super) struct Slots<'a>(&'a mut [Option<StoredFuture<'a>>]);
+
+impl<'a> Deref for Slots<'a> {
+    type Target = [Option<StoredFuture<'a>>];
+
+    fn deref(&self) -> &Self::Target {
+        self.0
+    }
+}
+
+impl DerefMut for Slots<'_> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        self.0
+    }
+}
+
+impl Drop for Slots<'_> {
+    fn drop(&mut self) {
+        // The arena does not run destructors, so release each handler's borrows here.
+        self.0.fill_with(|| None);
     }
 }
 

@@ -1,14 +1,9 @@
-use super::super::{
-    World,
-    future_storage::{FutureStorage, StoredFuture},
-    state::ComponentValues,
-};
+use super::super::{World, future_storage::FutureStorage, state::ComponentValues};
 use super::{
     EventMatcher, HandlerPolling,
     buffered::{BUFFER_THRESHOLD, StepSet},
     system_schedule::{SystemBits, SystemSchedule},
 };
-use smallvec::SmallVec;
 use std::{
     future::{Future, poll_fn},
     io,
@@ -17,40 +12,7 @@ use std::{
     task::Poll,
 };
 
-pub(super) async fn run(
-    schedule: &SystemSchedule,
-    blocks: &[usize],
-    components: &ComponentValues,
-    world: &World,
-    events: EventMatcher<'_>,
-    storage: &mut FutureStorage,
-    polling: HandlerPolling,
-) -> io::Result<()> {
-    for &block in blocks {
-        for step in &schedule.events[block].steps {
-            storage.reset();
-            if step.len() == 1 {
-                schedule.systems[step.start]
-                    .run(components, world, events, storage)
-                    .await?;
-            } else {
-                run_group(
-                    schedule,
-                    step.clone(),
-                    components,
-                    world,
-                    events,
-                    storage,
-                    polling,
-                )
-                .await?;
-            }
-        }
-    }
-    Ok(())
-}
-
-async fn run_group(
+pub(super) async fn run_group(
     schedule: &SystemSchedule,
     step: Range<usize>,
     components: &ComponentValues,
@@ -59,8 +21,9 @@ async fn run_group(
     storage: &FutureStorage,
     polling: HandlerPolling,
 ) -> io::Result<()> {
-    let mut futures: SmallVec<[Option<StoredFuture<'_>>; 8]> =
-        std::iter::repeat_with(|| None).take(step.len()).collect();
+    // The handler futures live in the entity's arena, which resets before every step,
+    // so the dispatch future holds a slice reference instead of eight inline slots.
+    let mut futures = storage.slots(step.len());
     let mut running = SystemBits::new(schedule.systems.len());
     let mut ready = SystemBits::new(schedule.systems.len());
     let mut blocked = SystemBits::new(schedule.systems.len());

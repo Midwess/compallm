@@ -59,12 +59,18 @@ fn conflict_sets(access: &[Vec<Access>]) -> Vec<SystemBits> {
 
 const WORD_BITS: usize = usize::BITS as usize;
 
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub(super) struct SystemBits(SmallVec<[usize; 1]>);
 
 impl SystemBits {
     pub(super) fn new(count: usize) -> Self {
         Self(smallvec![0; count.div_ceil(WORD_BITS)])
+    }
+
+    /// Clears every bit and sizes the set for `count` systems, keeping its allocation.
+    pub(super) fn reset(&mut self, count: usize) {
+        self.0.clear();
+        self.0.resize(count.div_ceil(WORD_BITS), 0);
     }
 
     pub(super) fn insert(&mut self, index: usize) {

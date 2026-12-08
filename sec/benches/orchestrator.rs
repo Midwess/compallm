@@ -30,6 +30,21 @@ unsafe impl GlobalAlloc for CountingAllocator {
 enum Event {
     Ready,
     FollowUp,
+    Unmatched0,
+    Unmatched1,
+    Unmatched2,
+    Unmatched3,
+    Unmatched4,
+    Unmatched5,
+    Unmatched6,
+    Unmatched7,
+    Unmatched8,
+    Unmatched9,
+    Unmatched10,
+    Unmatched11,
+    Unmatched12,
+    Unmatched13,
+    Unmatched14,
 }
 
 struct Body(usize);
@@ -99,6 +114,42 @@ fn main() -> io::Result<()> {
         on Event::Ready { async emit_burst; }
         on Event::FollowUp { async select_route; }
     })?;
+    let wide_sequence = Orchestrator::new(orchestrator! {
+        on Event::Ready { async return_event; }
+        on Event::FollowUp {
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+            async select_route;
+        }
+    })?;
+    let many_blocks = Orchestrator::new(orchestrator! {
+        on Event::Unmatched0 { async select_route; }
+        on Event::Unmatched1 { async select_route; }
+        on Event::Unmatched2 { async select_route; }
+        on Event::Unmatched3 { async select_route; }
+        on Event::Unmatched4 { async select_route; }
+        on Event::Unmatched5 { async select_route; }
+        on Event::Unmatched6 { async select_route; }
+        on Event::Unmatched7 { async select_route; }
+        on Event::Unmatched8 { async select_route; }
+        on Event::Unmatched9 { async select_route; }
+        on Event::Unmatched10 { async select_route; }
+        on Event::Unmatched11 { async select_route; }
+        on Event::Unmatched12 { async select_route; }
+        on Event::Unmatched13 { async select_route; }
+        on Event::Unmatched14 { async select_route; }
+        on Event::Ready {
+            async read_body;
+            async select_route;
+        }
+    })?;
     let world = World::default();
     let separate = make_components(false);
     let packed = make_components(true);
@@ -109,9 +160,13 @@ fn main() -> io::Result<()> {
         ("completion", completion, 1),
         ("mid-handler", mid_handler, 1),
         ("burst of eight", burst, BURST),
+        ("ten follow-up steps", wide_sequence, 10),
+        ("sixteen event blocks", many_blocks, 1),
     ] {
         let mut components = Components::default();
         components.insert_bundle((Body(0), Route(0)));
+        let future_bytes =
+            std::mem::size_of_val(&schedule.dispatch(&Event::Ready, &mut components, &world));
         let mut samples = [(0.0_f64, 0_usize); 5];
         for (time, allocations) in &mut samples {
             let old_body = components.read::<Body>()?.0;
@@ -141,7 +196,7 @@ fn main() -> io::Result<()> {
         samples.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
         let (time, allocations) = samples[2];
         println!(
-            "{name}: {time:.0} ns/event, {:.4} allocations/event",
+            "{name}: {time:.0} ns/event, {:.4} allocations/event, {future_bytes} B dispatch future",
             allocations as f64 / 100_000.0
         );
     }

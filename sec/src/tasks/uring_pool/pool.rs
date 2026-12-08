@@ -27,6 +27,8 @@ pub(super) struct Pool<J> {
     jobs: Receiver<J>,
     sender: Sender<J>,
     workers: Vec<JoinHandle<()>>,
+    /// Closes when every worker has torn down its ring runtime.
+    stopped: Receiver<()>,
 }
 
 /// Submits work to a running pool.
@@ -58,6 +60,12 @@ impl UringPool {
             jobs: self.0.sender.clone(),
         }
     }
+
+    /// Stops admission, cancels queued and running jobs, and waits for the workers
+    /// without blocking the calling thread. Dropping the pool does the same but blocks.
+    pub async fn shutdown(self) {
+        self.0.shutdown().await;
+    }
 }
 
 impl<I, T> TypedUringPool<I, T> {
@@ -65,6 +73,12 @@ impl<I, T> TypedUringPool<I, T> {
         TypedUringPoolHandle {
             jobs: self.0.sender.clone(),
         }
+    }
+
+    /// Stops admission, cancels queued and running jobs, and waits for the workers
+    /// without blocking the calling thread. Dropping the pool does the same but blocks.
+    pub async fn shutdown(self) {
+        self.0.shutdown().await;
     }
 }
 
@@ -79,43 +93,90 @@ impl<J: Send + 'static> Pool<J> {
         Start: Fn(J, Option<LocalJob>) -> LocalJob,
     {
         let (sender, jobs) = async_channel::bounded(queue_capacity);
+        let (running, stopped) = async_channel::bounded(1);
         let mut pool = Self {
             jobs,
             sender,
-            workers: Vec::new(),
+            workers: Vec::with_capacity(count),
+            stopped,
         };
+        let mut startups = Vec::with_capacity(count);
         for index in 0..count {
             let jobs = pool.jobs.clone();
             let shutdown = pool.sender.clone();
             let start_worker = start_worker.clone();
+            let running = running.clone();
             let (started, ready) = mpsc::sync_channel(1);
             let worker = thread::Builder::new()
                 .name(format!("SEC ring ({index})"))
-                .spawn(move || match UringRuntime::new(&tokio_uring::builder()) {
-                    Ok(runtime) => runtime.block_on(async move {
-                        let worker = Worker::new(max_in_flight)
-                            .and_then(|worker| Ok((worker, start_worker()?)));
-                        match worker {
-                            Ok((worker, start)) => {
-                                if started.send(Ok(())).is_ok() {
-                                    worker.run(jobs, &shutdown, start).await;
+                .spawn(move || {
+                    match UringRuntime::new(&tokio_uring::builder()) {
+                        Ok(runtime) => runtime.block_on(async move {
+                            let worker = Worker::new(max_in_flight)
+                                .and_then(|worker| Ok((worker, start_worker()?)));
+                            match worker {
+                                Ok((worker, start)) => {
+                                    if started.send(Ok(())).is_ok() {
+                                        worker.run(jobs, &shutdown, start).await;
+                                    }
+                                }
+                                Err(error) => {
+                                    let _ = started.send(Err(error));
                                 }
                             }
-                            Err(error) => {
-                                let _ = started.send(Err(error));
-                            }
+                        }),
+                        Err(error) => {
+                            let _ = started.send(Err(error));
                         }
-                    }),
-                    Err(error) => {
-                        let _ = started.send(Err(error));
                     }
+                    // The runtime has been dropped, so the worker holds no ring resources.
+                    drop(running);
                 })?;
             pool.workers.push(worker);
-            ready
-                .recv()
-                .map_err(|_| io::Error::other("ring worker exited during startup"))??;
+            startups.push(ready);
         }
-        Ok(pool)
+        drop(running);
+
+        // Workers set up their rings concurrently. Waiting for every report keeps a
+        // failed startup from returning while another worker is still initializing.
+        let mut failure = None;
+        for ready in startups {
+            let started = ready
+                .recv()
+                .map_err(|_| io::Error::other("ring worker exited during startup"))
+                .and_then(|started| started);
+            if let Err(error) = started {
+                failure.get_or_insert(error);
+            }
+        }
+        match failure {
+            Some(error) => Err(error),
+            None => Ok(pool),
+        }
+    }
+}
+
+impl<J> Pool<J> {
+    async fn shutdown(mut self) {
+        self.close();
+        if !self.on_worker() {
+            let _ = self.stopped.recv().await;
+        }
+        // Every worker has passed its last step, so its thread is only exiting.
+        self.workers.clear();
+    }
+
+    fn close(&self) {
+        self.jobs.close();
+        while self.jobs.try_recv().is_ok() {}
+    }
+
+    /// A worker cannot wait for its own thread to stop.
+    fn on_worker(&self) -> bool {
+        let current = thread::current().id();
+        self.workers
+            .iter()
+            .any(|worker| worker.thread().id() == current)
     }
 }
 
@@ -158,15 +219,8 @@ async fn submit<J>(jobs: &Sender<J>, job: J) -> io::Result<()> {
 
 impl<J> Drop for Pool<J> {
     fn drop(&mut self) {
-        self.jobs.close();
-        while self.jobs.try_recv().is_ok() {}
-
-        let current = thread::current().id();
-        if self
-            .workers
-            .iter()
-            .any(|worker| worker.thread().id() == current)
-        {
+        self.close();
+        if self.on_worker() {
             return;
         }
         for worker in self.workers.drain(..) {

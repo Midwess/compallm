@@ -6,9 +6,10 @@ use super::super::{
 use super::buffered::{BUFFER_THRESHOLD, EmittingSet, HandlerPolling, Outcome};
 use super::{
     events::{EventBlocks, EventMatcher},
+    scratch::{Scratch, ScratchPool, give_back, lend},
     system_schedule::{SystemBits, SystemSchedule},
 };
-use smallvec::{SmallVec, smallvec};
+use smallvec::SmallVec;
 use std::{
     any::Any,
     future::poll_fn,
@@ -19,6 +20,8 @@ use std::{
 
 const ROUNDS_PER_POLL: usize = 16;
 const MAX_IN_FLIGHT_EVENTS: usize = 64;
+/// Running handlers kept inline. Schedules that can exceed it lend grown storage instead.
+const RUNNING_INLINE: usize = 2;
 
 pub(super) async fn run(
     schedule: &SystemSchedule,
@@ -26,6 +29,7 @@ pub(super) async fn run(
     components: &ComponentValues,
     world: &World,
     storage: &mut FutureStorage,
+    scratch: &ScratchPool,
     polling: HandlerPolling,
 ) -> io::Result<()> {
     let events = EventMatcher::new(&schedule.events);
@@ -36,36 +40,83 @@ pub(super) async fn run(
     let can_emit = blocks.iter().any(|&index| schedule.events[index].can_emit);
     storage.prepare(can_emit);
     if !can_emit {
-        return super::single_event::run(
-            schedule, &blocks, components, world, events, storage, polling,
-        )
-        .await;
+        // Single-handler steps await their stored handler directly. Only parallel
+        // groups build a nested future, so the common path copies no extra state.
+        for &block in &blocks {
+            for step in &schedule.events[block].steps {
+                storage.reset();
+                if step.len() == 1 {
+                    schedule.systems[step.start]
+                        .run(components, world, events, storage)
+                        .await?;
+                } else {
+                    super::single_event::run_group(
+                        schedule,
+                        step.clone(),
+                        components,
+                        world,
+                        events,
+                        storage,
+                        polling,
+                    )
+                    .await?;
+                }
+            }
+        }
+        return Ok(());
     }
 
+    let mut lease = scratch.lease();
     run_emitting(
-        schedule, blocks, components, world, storage, events, polling,
+        schedule, blocks, components, world, storage, &mut lease, events, polling,
     )
     .await
 }
 
-pub(super) async fn run_emitting<'a>(
+/// Runs an event whose handlers can emit follow-up events.
+///
+/// The executor's vectors live in leased scratch rather than in this future, which
+/// keeps every dispatch future small and lets wide schedules reuse grown buffers.
+async fn run_emitting<'a>(
     schedule: &'a SystemSchedule,
     blocks: EventBlocks,
     components: &'a ComponentValues,
     world: &'a World,
     storage: &'a FutureStorage,
+    scratch: &'a mut Scratch,
     events: EventMatcher<'a>,
     polling: HandlerPolling,
 ) -> io::Result<()> {
+    let systems = schedule.systems.len();
+    let Scratch {
+        invocations,
+        handlers,
+        counts,
+        running,
+        released,
+    } = scratch;
+    invocations.clear();
+    invocations.push(Some(Invocation::new(blocks, schedule)));
+    counts.clear();
+    counts.resize(systems, 0);
+    running.reset(systems);
+    released.reset(systems);
+    // A handler that yields keeps running beside the group it triggers, so any
+    // parallel step can exceed the inline capacity.
+    let wide = schedule.widest_step >= RUNNING_INLINE;
     let mut execution = Execution {
-        invocations: smallvec![Some(Invocation::new(blocks, schedule))],
+        invocations,
         handlers: Handlers {
             schedule,
             components,
             world,
             storage,
             events,
-            running: SmallVec::new(),
+            running: if wide {
+                lend(handlers)
+            } else {
+                SmallVec::new()
+            },
             polling,
             buffered: match polling {
                 HandlerPolling::Growable | HandlerPolling::Bounded => {
@@ -73,13 +124,13 @@ pub(super) async fn run_emitting<'a>(
                 }
                 HandlerPolling::Auto | HandlerPolling::Scan => None,
             },
-            running_systems: SystemBits::new(schedule.systems.len()),
-            running_counts: smallvec![0; schedule.systems.len()],
-            released: SystemBits::new(schedule.systems.len()),
+            running_systems: running,
+            running_counts: counts,
+            released,
             has_yielded: false,
         },
     };
-    poll_fn(|cx| {
+    let result = poll_fn(|cx| {
         let result = execution.poll(cx);
         if result.is_pending()
             && let Some(buffered) = &mut execution.handlers.buffered
@@ -88,10 +139,14 @@ pub(super) async fn run_emitting<'a>(
         }
         result
     })
-    .await
+    .await;
+    if wide {
+        give_back(handlers, execution.handlers.running);
+    }
+    result
 }
 
-struct Invocation {
+pub(super) struct Invocation {
     blocks: EventBlocks,
     block: usize,
     step: usize,
@@ -135,7 +190,7 @@ pub(super) struct Running<'a> {
 }
 
 struct Execution<'a> {
-    invocations: Invocations,
+    invocations: &'a mut Invocations,
     handlers: Handlers<'a>,
 }
 
@@ -145,16 +200,16 @@ struct Handlers<'a> {
     world: &'a World,
     storage: &'a FutureStorage,
     events: EventMatcher<'a>,
-    running: SmallVec<[Running<'a>; 2]>,
+    running: SmallVec<[Running<'a>; RUNNING_INLINE]>,
     buffered: Option<Box<EmittingSet<'a>>>,
     polling: HandlerPolling,
-    running_systems: SystemBits,
-    running_counts: SmallVec<[usize; 8]>,
-    released: SystemBits,
+    running_systems: &'a mut SystemBits,
+    running_counts: &'a mut [usize],
+    released: &'a mut SystemBits,
     has_yielded: bool,
 }
 
-type Invocations = SmallVec<[Option<Invocation>; 2]>;
+pub(super) type Invocations = Vec<Option<Invocation>>;
 type FollowUps = [Option<EventBlocks>; 2];
 
 fn admit_events(
@@ -182,7 +237,7 @@ fn admit_events(
 impl Execution<'_> {
     fn poll(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         let handlers = &mut self.handlers;
-        handlers.poll_running(&mut self.invocations, cx)?;
+        handlers.poll_running(self.invocations, cx)?;
 
         for _ in 0..ROUNDS_PER_POLL {
             let mut advanced = false;
@@ -210,7 +265,7 @@ impl Execution<'_> {
                             *slot = None;
                         }
                         if has_follow_up {
-                            admit_events(&mut self.invocations, handlers.schedule, follow_ups)?;
+                            admit_events(self.invocations, handlers.schedule, follow_ups)?;
                             emitted = true;
                         }
                         break;
@@ -222,7 +277,7 @@ impl Execution<'_> {
                 handlers.released.clear();
                 if handlers.has_yielded {
                     handlers.has_yielded = false;
-                    handlers.poll_scan(&mut self.invocations, cx, true)?;
+                    handlers.poll_scan(self.invocations, cx, true)?;
                     continue;
                 }
             }
@@ -342,8 +397,7 @@ impl Handlers<'_> {
         let mut blocked = 0;
         while blocked < invocation.blocked.len() {
             let system = invocation.blocked[blocked];
-            if !self.schedule.conflicts[system].is_disjoint(&self.released)
-                && self.can_start(system)
+            if !self.schedule.conflicts[system].is_disjoint(self.released) && self.can_start(system)
             {
                 invocation.blocked.remove(blocked);
                 let (pending, follow_ups) = self.start(index, system, cx)?;
@@ -370,7 +424,7 @@ impl Handlers<'_> {
     }
 
     fn can_start(&self, system: usize) -> bool {
-        self.schedule.conflicts[system].is_disjoint(&self.running_systems)
+        self.schedule.conflicts[system].is_disjoint(self.running_systems)
     }
 
     fn start(

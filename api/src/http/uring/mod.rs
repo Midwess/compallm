@@ -50,6 +50,7 @@ pub async fn serve(
     app: AxumRouter,
     frontend: Frontend,
     database: DatabaseConnection,
+    llm_verification_key: [u8; 32],
     shutdown: impl Future<Output = ()>,
 ) -> io::Result<()> {
     listener.set_nonblocking(false)?;
@@ -70,7 +71,8 @@ pub async fn serve(
             thread::Builder::new()
                 .name(format!("HTTP ring ({index})"))
                 .spawn(move || {
-                    let result = run_worker(socket, app, frontend, database, stop);
+                    let result =
+                        run_worker(socket, app, frontend, database, llm_verification_key, stop);
                     let _ = done.send(result);
                 })?;
             Ok(result)
@@ -115,6 +117,7 @@ fn run_worker(
     app: AxumRouter,
     frontend: Frontend,
     database: DatabaseConnection,
+    llm_verification_key: [u8; 32],
     stop: CancellationToken,
 ) -> io::Result<()> {
     let listener = TcpListener::from_std(socket);
@@ -136,7 +139,7 @@ fn run_worker(
         let storage = ConnectionStorage::new(buffers.clone());
         let worker = Rc::new(Worker {
             http: HttpConnections::new(app, frontend, buffers.clone(), stop.clone()),
-            router: router::Router::new(database),
+            router: router::Router::new(database, llm_verification_key),
             storage,
             buffers,
             deadline: RefCell::new(None),

@@ -1,4 +1,4 @@
-use router::handler::protocol::get_protocol;
+use router::protocol::get_protocol;
 
 const PROVIDER_ENDPOINTS: [&str; 7] = [
     "/v1/chat/completions",

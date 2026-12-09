@@ -1,15 +1,17 @@
+mod authorization;
 pub mod events;
-pub mod handler;
+pub mod protocol;
+mod reject;
 
 use crate::connection::Connection;
-use handler::{authorization::CredentialHeaderValid, protocol::RequestProtocol};
-use http::Method;
+use authorization::{GatewayAuthentication, LlmVerificationKey};
+use protocol::RequestProtocol;
 use sea_orm::DatabaseConnection;
 use sec::{Components, Mut, Orchestrator, World};
 use std::io;
 
 pub use events::ConnectionEvent;
-pub use handler::protocol::{Protocol, is_llm_target};
+pub use protocol::{Protocol, is_llm_target};
 
 /// Runs the Router schedule on the worker that owns the TCP connection.
 pub struct Router {
@@ -18,9 +20,10 @@ pub struct Router {
 
 impl Router {
     /// Registers the database handle on the current worker.
-    pub fn new(database: DatabaseConnection) -> Self {
+    pub fn new(database: DatabaseConnection, llm_verification_key: [u8; 32]) -> Self {
         let mut world = World::default();
         world.insert_resource(database);
+        world.insert_resource(LlmVerificationKey(llm_verification_key));
         Self { world }
     }
 
@@ -30,9 +33,8 @@ impl Router {
 
         let schedule = Orchestrator::new(sec::orchestrator! {
             on HeaderReceived {
-                async handler::protocol::detect_protocol;
-                async handler::authorization::authorization;
-                // TODO: Verify the caller credential before reading the request body.
+                async protocol::detect_protocol;
+                async authorization::authorization;
             }
             on Connected { async write_placeholder_response; }
         })?;
@@ -41,26 +43,13 @@ impl Router {
         components.insert_bundle((
             connection,
             None::<RequestProtocol>,
-            CredentialHeaderValid::default(),
+            GatewayAuthentication::Ok(None),
         ));
         schedule
             .dispatch(&HeaderReceived, &mut components, &self.world)
             .await?;
-        let rejection: Option<&[u8]> = if components.read::<Option<RequestProtocol>>()?.is_none() {
-            Some(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
-        } else if components.read::<Connection>()?.method() != Method::POST {
-            Some(b"HTTP/1.1 405 Method Not Allowed\r\nAllow: POST\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
-        } else if !components.read::<CredentialHeaderValid>()?.0 {
-            Some(b"HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Bearer\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
-        } else {
-            None
-        };
-        if let Some(response) = rejection {
-            return components
-                .write::<Connection>()?
-                .write_all(response)
-                .await
-                .0;
+        if Self::reject_request(&components).await? {
+            return Ok(());
         }
 
         // TODO: Resolve and authorize the model, then stream inference and record usage.

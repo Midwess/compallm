@@ -17,6 +17,9 @@ use tokio::{
     sync::{Notify, oneshot},
 };
 
+#[path = "support/llm_key.rs"]
+mod llm_key;
+
 #[tokio::test]
 async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
@@ -45,7 +48,8 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
             listener,
             app,
             frontend,
-            DatabaseConnection::default(),
+            llm_key::database([Some(true)]),
+            llm_key::verification_key(),
             async {
                 let _ = shutdown.await;
             },
@@ -90,10 +94,11 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         let mut llm = TcpStream::connect(address).await?;
         llm.write_all(b"POST /v1beta/models/gemini:streamGenerate")
             .await?;
-        llm.write_all(
-            b"Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer test-key\r\nContent-Length: 4\r\n\r\nbody",
-        )
-        .await?;
+        let rest = format!(
+            "Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\nContent-Length: 4\r\n\r\nbody",
+            llm_key::token(),
+        );
+        llm.write_all(rest.as_bytes()).await?;
         assert_eq!(read_response(&mut llm).await?.0, 501);
         assert_eq!(llm.read(&mut [0]).await?, 0);
 
@@ -162,6 +167,7 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
             app,
             frontend,
             DatabaseConnection::default(),
+            llm_key::verification_key(),
             async {
                 let _ = shutdown.await;
             },

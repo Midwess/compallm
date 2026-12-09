@@ -112,6 +112,10 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
         api,
         frontend,
         sea_orm::DatabaseConnection::default(),
+        compallm_core::authentication::LlmToken::verification_key(
+            b"test-signing-secret-at-least-32-bytes",
+        )
+        .unwrap(),
         async move {
             let _ = shutdown.await;
         },

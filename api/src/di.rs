@@ -365,6 +365,14 @@ impl Di {
         }
     }
 
+    pub fn llm_verification_key(
+        &self,
+    ) -> Result<[u8; 32], compallm_core::authentication::AuthError> {
+        compallm_core::authentication::LlmToken::verification_key(
+            self.settings.jwt_secret.as_bytes(),
+        )
+    }
+
     pub fn authentication(&self) -> &AuthenticationMiddleware {
         self.authentication
             .get()

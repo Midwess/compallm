@@ -68,6 +68,12 @@ async fn catalog_migration_creates_rolls_back_and_reseeds() -> anyhow::Result<()
     assert!(!schema.has_table("model_router").await?);
     let original = seed_counts(&database).await?;
     assert_eq!(original, [196, 10119, 5775, 9180]);
+    let original_logos = seeded_provider_logos(&database).await?;
+    assert_eq!(original_logos.len(), usize::try_from(original[0])?);
+    assert!(original_logos.contains(&(
+        "openrouter".to_owned(),
+        "/assets/providers/openrouter.svg".to_owned(),
+    )));
 
     Migrator::down(&database, Some(1)).await?;
     assert!(!schema.has_table("catalog_models").await?);
@@ -76,6 +82,7 @@ async fn catalog_migration_creates_rolls_back_and_reseeds() -> anyhow::Result<()
 
     Migrator::up(&database, Some(1)).await?;
     assert_eq!(seed_counts(&database).await?, original);
+    assert_eq!(seeded_provider_logos(&database).await?, original_logos);
     Ok(())
 }
 
@@ -278,6 +285,12 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
     let root = DbContext::new(Arc::new(PostgresConnection::new(database)));
     root.scope(async {
         let catalog = CatalogRepository;
+        let order_by_name = || {
+            vec![compallm_query::OrderBy {
+                field: "name".into(),
+                direction: compallm_query::OrderByDirection::AscNullsLast,
+            }]
+        };
         let first = catalog
             .list(
                 Box::new(CatalogQuery::default()),
@@ -285,9 +298,8 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                     first: Some(4),
                     ..Default::default()
                 },
-                Vec::new(),
+                order_by_name(),
                 "baseline-test",
-                None,
                 None,
             )
             .await?;
@@ -303,9 +315,8 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                         .map(|edge| compallm_query::Cursor(edge.cursor.clone())),
                     ..Default::default()
                 },
-                Vec::new(),
+                order_by_name(),
                 "baseline-test",
-                None,
                 None,
             )
             .await?;
@@ -319,6 +330,8 @@ async fn baseline_imports_all_catalog_resources_and_queries_two_pages() -> anyho
                 .len(),
             8
         );
+        assert!(second.page_info.has_previous_page);
+        assert!(first.edges.last().unwrap().node.name <= second.edges.first().unwrap().node.name);
         let openai = catalog.model("openai", "gpt-4o", None).await?.unwrap();
         assert_eq!(openai.name, "gpt-4o");
         assert_eq!(openai.limits.context_tokens, Some(128_000));
@@ -380,6 +393,36 @@ async fn seed_counts(db: &sea_orm::DatabaseConnection) -> anyhow::Result<[i64; 4
             .try_get("", "count")?;
     }
     Ok(counts)
+}
+
+async fn seeded_provider_logos(
+    db: &sea_orm::DatabaseConnection,
+) -> anyhow::Result<BTreeSet<(String, String)>> {
+    let rows = db
+        .query_all(
+            &Query::select()
+                .columns([Alias::new("resource_key"), Alias::new("logo_url")])
+                .from(Alias::new("catalog_providers"))
+                .and_where(Expr::col(Alias::new("organization_id")).is_null())
+                .to_owned(),
+        )
+        .await?;
+    let portal = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../portal/static");
+    rows.into_iter()
+        .map(|row| {
+            let provider: String = row.try_get("", "resource_key")?;
+            let logo: String = row.try_get("", "logo_url")?;
+            let filename = logo
+                .strip_prefix("/assets/providers/")
+                .filter(|filename| !filename.contains('/'))
+                .ok_or_else(|| anyhow::anyhow!("expected bundled artwork for {provider}"))?;
+            anyhow::ensure!(
+                portal.join("assets/providers").join(filename).is_file(),
+                "missing artwork for {provider}: {logo}"
+            );
+            Ok((provider, logo))
+        })
+        .collect()
 }
 
 #[tokio::test]
@@ -459,6 +502,14 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         assert_eq!(router.selection_strategy, routing.selection_strategy);
         assert_eq!(router.retry, routing.retry);
         assert_eq!(router.integrated_models().next().unwrap().id(), target_id);
+        let mut edited = installations.model(&installed, target_id).await?.unwrap();
+        edited.catalog_mut().name = "revised-upstream".into();
+        let edited = installations.update_model(edited, &["name".into()]).await?;
+        assert_eq!(edited.id(), target_id);
+        let routed = RouterRepository.find_by_id(organization, next.router_id().unwrap()).await?.unwrap();
+        assert_eq!(routed.integrated_models().next().unwrap().catalog().name, "revised-upstream");
+        assert!(matches!(installations.set_model_enabled(saved.id(), target_id, false).await,
+            Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
         assert!(matches!(installations.remove_model(saved.id(), target_id).await,
             Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
         assert!(matches!(installations.delete(organization, saved.id()).await,

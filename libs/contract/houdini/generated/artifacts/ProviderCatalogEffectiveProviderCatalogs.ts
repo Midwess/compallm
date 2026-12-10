@@ -30,19 +30,19 @@ const artifact = {
     "selection": {
         "fields": {
             "effectiveProviderCatalogs": {
-                "type": "ProviderCatalogConnection",
+                "type": "ProviderCatalogSummaryConnection",
                 "keyRaw": "effectiveProviderCatalogs(first: 20, after: $effectiveProviderCatalogsAfter, search: $effectiveProviderCatalogsSearch)",
 
                 "selection": {
                     "fields": {
                         "edges": {
-                            "type": "ProviderCatalogEdge",
+                            "type": "ProviderCatalogSummaryEdge",
                             "keyRaw": "edges",
 
                             "selection": {
                                 "fields": {
                                     "node": {
-                                        "type": "ProviderCatalog",
+                                        "type": "ProviderCatalogSummary",
                                         "keyRaw": "node",
 
                                         "selection": {
@@ -190,16 +190,16 @@ export type ProviderCatalogEffectiveProviderCatalogs$unmasked = {
 				readonly name: string;
 				readonly baseUrl: string | null;
 				readonly logoUrl: string | null;
-				readonly __typename: "ProviderCatalog";
+				readonly __typename: "ProviderCatalogSummary";
 			};
-			readonly __typename: "ProviderCatalogEdge";
+			readonly __typename: "ProviderCatalogSummaryEdge";
 		})[];
 		readonly pageInfo: {
 			readonly endCursor: string | null;
 			readonly hasNextPage: boolean;
 			readonly __typename: "PageInfo";
 		};
-		readonly __typename: "ProviderCatalogConnection";
+		readonly __typename: "ProviderCatalogSummaryConnection";
 	};
 };
 

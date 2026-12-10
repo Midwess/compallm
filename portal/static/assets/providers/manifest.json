@@ -1305,5 +1305,1166 @@
     "sha256": "92994f1d09cadecf03401be76e36cfc6ec42d631cad370644dcad6573a189780",
     "attribution": "synthetic brand artwork",
     "review": "source_matched"
+  },
+  {
+    "provider": "abliteration",
+    "path": "/assets/providers/abliteration-ai.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/abliteration-ai/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "b3c16701fe9aa89608f1a7188781c4ca62ceb036dded000a7626967c2e3b935a",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "agentcore",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "ai21",
+    "path": "/assets/providers/ai21.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/ai21.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "7366697107f955bad0186ec01db4d35a752307a4d4804668f83ee743506fb321",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "aiand",
+    "path": "/assets/providers/aiand.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/aiand.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "e559c01d217e685fccf14eb54536c5384f68237c54a962fcc1d55706e0905803",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "aihubmix",
+    "path": "/assets/providers/aihubmix.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aihubmix-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "e0ba11dd4b14fce9df434604cb081749b8f3347392d263d7d6f291b81f113f7f",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "aiml",
+    "path": "/assets/providers/aiml-api.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/aiml_api.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "e235166d87ce1cef4a242ec0b6dea8cef2cc484760e0c692727f9b9221851a1b",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "amazon-nova",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "anyscale",
+    "path": "/assets/providers/anyscale.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/anyscale-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "c0d5ba61c5248bee216d12dbbecbfdb9e8ac5a8e4718d4345794d61ae5929917",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "apertis",
+    "path": "/assets/providers/apertis.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/apertis-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "9368f1adbcf3b3e18b96c35b085132232aa6c63bde9f72d5aa514739e1ae2e95",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "aws-textract",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "azure-ai",
+    "path": "/assets/providers/azure.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/azure-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "abc639d094593943c1b201270f4903c74d02d2e26acf26abf592a29c222c5181",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "azure-speech",
+    "path": "/assets/providers/azure.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/azure-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "abc639d094593943c1b201270f4903c74d02d2e26acf26abf592a29c222c5181",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "baseten",
+    "path": "/assets/providers/baseten.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/baseten.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "0bc1dc7277983821295b5ade3d5e225bc92d9d866775174c0df1a983d0f0075d",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bedrock-claude-platform",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bedrock-invoke",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bedrock-mantle",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bespoke",
+    "path": "/assets/providers/bespoke.png",
+    "source": "https://bespokelabs.ai/apple-touch-icon.png",
+    "revision": "sha256:79a14a07a4eb53e4bc7338693712b1c4f58968612e0f28f9abf0d46ed2a8d952",
+    "sha256": "d89572974902f0a9ba8bfbcec46b94efd08f8fd9dac5d9b4610ba19fbc6dc65b",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bigmodel",
+    "path": "/assets/providers/bigmodel.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/bigmodel.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "13b6c7b8072cfbbbaf6d736595a681eb69a180135ee6cdbf37b23e2d4b32eebe",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bing-grounding",
+    "path": "/assets/providers/bing.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/bing.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "f88d2c1ea42802d55ee95c62c435fabc6ec1d58351162d2c4b6b246f7f8da9a6",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "brave",
+    "path": "/assets/providers/brave.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/brave-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "76ec345aefa225be34525da172d62c7a7ae80280bc062dc9776e24187b9d110c",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "bytez",
+    "path": "/assets/providers/bytez.png",
+    "source": "https://bytez.com/favicon.png",
+    "revision": "sha256:168b0b1e3901906aec7cffc4f747ce4139aad21644282aa0db09f7ed209cbbd7",
+    "sha256": "81262dcefef7d13398f2dec4344735853bb34ae486db86096494853357965e07",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "charity-engine",
+    "path": "/assets/providers/charity-engine.png",
+    "source": "https://www.charityengine.com/sites/all/themes/custom/charityengine2/favicon.ico",
+    "revision": "sha256:3fd8903eb7e794821a935283f70216e5968112adf2c10a17c2f4a849c9b835b5",
+    "sha256": "592e165d98383c83a96bf7fe85826bcc423f406d9304be3044d9e0fd08f57b94",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "chatgpt",
+    "path": "/assets/providers/openai.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/openai.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "clarifai",
+    "path": "/assets/providers/clarifai.svg",
+    "source": "https://cdn.simpleicons.org/clarifai",
+    "revision": "sha256:86541ed6ef09720835a10bed00647a3f08e9e37f523f7714093fb775b0d622e9",
+    "sha256": "86541ed6ef09720835a10bed00647a3f08e9e37f523f7714093fb775b0d622e9",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "clf-ai-gateway",
+    "path": "/assets/providers/clf-ai-gateway.svg",
+    "source": "https://clfaigateway.dev/icon.svg?9cfb84071725c1e6",
+    "revision": "sha256:f8bca437df165a4aae3e34e4ea3f58e7a2c557d229abe093d7f493111b279768",
+    "sha256": "f8bca437df165a4aae3e34e4ea3f58e7a2c557d229abe093d7f493111b279768",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "codestral",
+    "path": "/assets/providers/mistral.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/mistral-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "cognition",
+    "path": "/assets/providers/cognition.png",
+    "source": "https://cognition.com/apple-icon.png?apple-icon.3ldv32hvdcixr.png",
+    "revision": "sha256:12bafc8aefdb3580ea671a8b93f1cd0d39a065b1843930e638e4a3ff82cb1b0f",
+    "sha256": "b752aacab2b0bffafe56cc45aa48f9e8e138ed3c5d499a737d5c7102008a13e8",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "cometapi",
+    "path": "/assets/providers/cometapi.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/cometapi.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "069903c78f5f468da16bfb82ed1de0f74030904183f764b71deb0c7e94213c23",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "compactifai",
+    "path": "/assets/providers/compactifai.png",
+    "source": "https://multiversecomputing.com/apple-icon.png?apple-icon.3y2zhthwz5ibd.png",
+    "revision": "sha256:a2b5cf1627ef1a4339df3dfb7a5fa16b69658aa9bda201238b4da0880094426d",
+    "sha256": "66c9c75d535687d0fd22030521530dc859c5714c5cb985d95b2062d52ab498c6",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "coralbricks",
+    "path": "/assets/providers/coralbricks.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/coralbricks/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "d002650244491aca5a5334b9f9ceddb6a3675784358578123cbc65ddf693c31e",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "cortecs",
+    "path": "/assets/providers/cortecs.png",
+    "source": "https://cortecs.ai/favicon.ico?favicon.3jhvj25x222qq.ico?dpl=133c3d3ecbabd5812d1958d3e3e546b1a14f1386",
+    "revision": "sha256:abd23a56debbc1113c09d4383f9551c840a3bef8fb5885300a6aadb62f543e9c",
+    "sha256": "8f4b047429f924ebda488a0c6f45480088f8e6620ce689c59c00f1d33a3242ba",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "crusoe",
+    "path": "/assets/providers/crusoe.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/crusoe-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "4aaec4fa4b003d63d03ec9f2ab14d4c1fb94bb40d919cd57d7194f0d4f6bf2e8",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "darkbloom",
+    "path": "/assets/providers/darkbloom.svg",
+    "source": "https://www.darkbloom.ai/favicon.svg",
+    "revision": "sha256:8a29f154e5446435d9ed8bfd6494e8f30300b0e2b377919046a19cdbfc5f650d",
+    "sha256": "8a29f154e5446435d9ed8bfd6494e8f30300b0e2b377919046a19cdbfc5f650d",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "dashscope",
+    "path": "/assets/providers/qwen.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/qwen.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "2ab9028cff4eb9311972c8d4330fca774bba87b4d78ff75043dd959140f77b99",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "databricks",
+    "path": "/assets/providers/databricks.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/databricks.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "94e4d31906f8d9755c627ff11b1a0ec0a586a2221563a5b7832c9f4e5f68c6f7",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "databricks-agent",
+    "path": "/assets/providers/databricks.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/databricks.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "94e4d31906f8d9755c627ff11b1a0ec0a586a2221563a5b7832c9f4e5f68c6f7",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "dataforseo",
+    "path": "/assets/providers/dataforseo.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/dataforseo.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "b2dd3160709cf03455666e938dd5131032e94102738aceca4e839319ab07e180",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "datarobot",
+    "path": "/assets/providers/datarobot.png",
+    "source": "https://www.datarobot.com/wp-content/themes/datarobot6/assets/images/favicons/favicon-16x16.png",
+    "revision": "sha256:e90ab98f9be81e96e1bc1b50ebb135b21ee9464d4ca8ffd6015acb4ce43a8c19",
+    "sha256": "03611e4ae92271ff9077e9472dab9ea5f81cfd8d5f6cf262229c5433f6d953f4",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "deepinfra",
+    "path": "/assets/providers/deepinfra.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/deepinfra.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "72d6db89995985bf7b53204b810ce101c0d07dd679909feb5333f6054fc9e4dd",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "docker-model-runner",
+    "path": "/assets/providers/docker-model-runner.png",
+    "source": "https://www.docker.com/favicon.ico",
+    "revision": "sha256:317373d72a9ca36576cd95cee85928675547eb3ca5ecdeb999881e3291cbec6b",
+    "sha256": "b284c1266706591cb39d11fcb2c7121ad6a84c20ef4dcc531a1bdb06ec24bf08",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "duckduckgo",
+    "path": "/assets/providers/duckduckgo.png",
+    "source": "https://duckduckgo.com/assets/icons/meta/DDG-iOS-icon_152x152.png",
+    "revision": "sha256:f6e52a35e8854ebf14c9b8442302f6f7d5d0063f0215b7210edf4676d7fd7369",
+    "sha256": "1f64a2cc9948560b9763c32b121d84f43c986a6d4ead26875e4a09ce4734202a",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "edenai",
+    "path": "/assets/providers/edenai.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/edenai.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "129be7bda4fa0424835e45b4c312a25f5a85975f7166caa60c08f2c84c2b27a8",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "empiriolabs",
+    "path": "/assets/providers/empiriolabs.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/empiriolabs-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "2da9806ab2e35e4fddbc554ac0e46eab1699730548717d93948193b62f717fc8",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "eu-jev",
+    "path": "/assets/providers/eu-jev.svg",
+    "source": "https://eu-jev.com/icon.svg",
+    "revision": "sha256:c3fdf16b38dac1507aba8da7cd7e8c8fe045f373d8c890a5c893c874da32899c",
+    "sha256": "c3fdf16b38dac1507aba8da7cd7e8c8fe045f373d8c890a5c893c874da32899c",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "friendliai",
+    "path": "/assets/providers/friendli.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/friendli.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "942d0795421aa7831ce1a91300b503fb42e0b8928a888439311024526139e3e9",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "galadriel",
+    "path": "/assets/providers/galadriel.png",
+    "source": "https://framerusercontent.com/images/pMMWbEnRCiOO4PM5UpLRfmtoSR0.png",
+    "revision": "sha256:983a53bbd43ce990938ed2a4b458a5be529f6d59287039394ec7e7080e62aca5",
+    "sha256": "cab56f14743ee2b4f40d8d98ad4a7cf6d921f8e733c44cc505b6f87f66ad54f8",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "gdc",
+    "path": "/assets/providers/google.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/google-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "4e6aa8892ef15a6b431f40f2c9045979bf7e2357524e7bbb89b353cf4f32a5ac",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "gigachat",
+    "path": "/assets/providers/gigachat.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/gigachat.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "021ff244212bff61d2fdb01946746a0adf3be031f9319bc8ae275f4818b4525d",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "github-models",
+    "path": "/assets/providers/github.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/github.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "1bd763b5d53ab1618e0afce72aacffc7e93d1249c395f713b3b055c087526625",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "gmi",
+    "path": "/assets/providers/gmicloud.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/gmicloud.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "22b0d7150d3d04fc8a498ab5de03c130b25127910c356660df913f2f769d4f61",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "gnani",
+    "path": "/assets/providers/gnani.png",
+    "source": "https://cdn.prod.website-files.com/6848bfb15c1067d1b767ceb1/6a34182b28e48234cf0edea0_fav%20icon.png",
+    "revision": "sha256:7919a8701bfa6975d039235129f4cb9a26774a41ff594ea01202d7bb40bc7203",
+    "sha256": "f60317d07aa42c4b890d2bc2e8e2464e7012abcd8f2cc8d230b8a05cbfbd35c4",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "gradient-ai",
+    "path": "/assets/providers/digitalocean.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/digitalocean.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "33e12e29c0cdacd1539863407d7911a82f7a5896af2d7cb9d062f1ddae5373d9",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "gradium",
+    "path": "/assets/providers/gradium.png",
+    "source": "https://gradium.ai/logos/apple-touch-icon.png",
+    "revision": "sha256:36e06b58672f6808dbea443c08507033c6216ca77f83c76afcbdd2b363ec599f",
+    "sha256": "ccdc5efb7a7a563e37b0b1e0c4bdcb0098ea4654833cc022c696aaa8e99a56b8",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "helicone",
+    "path": "/assets/providers/helicone.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/helicone/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "135eff3440255e07e3c9d873997bf6d2beae9d98dd9e43224f443a8666beea9c",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "heroku",
+    "path": "/assets/providers/heroku.png",
+    "source": "https://www.heroku.com/wp-content/uploads/2025/01/apple-touch-icon-180x180-1.png?w=180",
+    "revision": "sha256:0c41ed3cbb142bacb0bd437644519566ec3056d7eb11851316ec15d32ea3c215",
+    "sha256": "d549dab9c97fdb0488bd8a772da0762c281a66d331ad8ef01b86ee20918f0b3c",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "hosted-vllm",
+    "path": "/assets/providers/vllm.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/vllm.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "db73557a3252dad8b4dffdd5ed323a2088a7d68d319994b047d4a003c5063c70",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "hostinger-router",
+    "path": "/assets/providers/hostinger.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/hostinger.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "a9f14f22e2612c8229abfd453eaf0b5e9f0dcca9e7f63288879769a7330ac579",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "huawei-maas",
+    "path": "/assets/providers/huawei-maas.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/huawei-maas/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "879c664ffc23ecb4ff52eeadd0e8444b0ffe65484430071a32ddbbe14dd94462",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "inception",
+    "path": "/assets/providers/inception.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/inception.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "aa491f544e8b77f520e7d7d1dc2362a2212dc6cd1a9373b97bb447c3f848d213",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "inferenceapis",
+    "path": "/assets/providers/inferenceapis.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/inferenceapis/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "e92346deca381a4ab3b7ce0c8e050b1604b6bb67fea669f511d86d4eb1d826f1",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "infinity",
+    "path": "/assets/providers/infinity.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/infinity.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "d6be8b51b26048e604753baced486f73a679fc4f7f9188fb4877cb866c5fb83d",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "kyma",
+    "path": "/assets/providers/kyma.png",
+    "source": "https://kymaapi.com/apple-icon.png",
+    "revision": "sha256:cf2faa12010edad888d02365118526139c6bb31b1bef8277e22a92e56ddda2db",
+    "sha256": "b8eb8f50a92a0d45445be7ed62b7dbcc9eb3abf9fc067784f9a715098f761d82",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "lambda-ai",
+    "path": "/assets/providers/lambda.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/lambda.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "33b54b204321d87c546b45d63e03ce3f94caf43e7134234b009588ceb7b15dff",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "langflow",
+    "path": "/assets/providers/langflow.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/langflow.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "24d57d2b8e158974f32d26423296561d96c25595ab46c45f0a12880af31e11fe",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "langgraph",
+    "path": "/assets/providers/langgraph.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/langgraph.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "ac45f715d52817ed3b3ec84439ab83344d8fa5c1a3316c82c15e9eaa26f5ed1c",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "laya",
+    "path": "/assets/providers/laya.svg",
+    "source": "https://raw.githubusercontent.com/NandhaKishorM/laya/a105ae3e720666d8b75907ce2e77576344829718/assets/logo-mark.svg",
+    "revision": "a105ae3e720666d8b75907ce2e77576344829718",
+    "sha256": "50716ac783d5204c6d9e9955d5767484159ed808edca9c950f57d37a393625f4",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "lemonade",
+    "path": "/assets/providers/lemonade.png",
+    "source": "https://lemonade-server.ai/favicon.ico",
+    "revision": "sha256:84c98ff6a18935e6749854bce8922a3db66cb573199f467bebf1df1d0a511005",
+    "sha256": "11c993e13e58a4018b6c544e85cb978fe97ec9f9df6c502a0dd97989c86de680",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "libertai",
+    "path": "/assets/providers/libertai.png",
+    "source": "https://libertai.io/favicon.ico",
+    "revision": "sha256:5ccbf63d4c60a91501acda150836de71dfa5cc3e0b73d104ff503567cfacb037",
+    "sha256": "61e4ff8444934c6362211f39012f4a84e245c7fdf33d5dd4b62f167519aeaf10",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "llamafile",
+    "path": "/assets/providers/llamafile.png",
+    "source": "https://raw.githubusercontent.com/Mozilla-Ocho/llamafile/3c6f7c53133f2da6c4341ab0432730c0ee6c9d0e/docs/images/mozilla-logo-bw-rgb.png",
+    "revision": "3c6f7c53133f2da6c4341ab0432730c0ee6c9d0e",
+    "sha256": "fa7e92645a175d0dd607af6648059bd87688ee2bbadeeeb7957734a69e4cdb27",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "lm-studio",
+    "path": "/assets/providers/lmstudio.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/lmstudio.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "4d9af573850de079212909adbecae7ba2721b60049c88b3d4c59686dff1c98da",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "manus",
+    "path": "/assets/providers/manus.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/manus.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "8f70464df09b5b9e1643dcb7c0f2c6a2cfe3322b965b35d8e78b041f858b81b0",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "maritalk",
+    "path": "/assets/providers/maritalk.png",
+    "source": "https://www.maritaca.ai/favicon.png",
+    "revision": "sha256:127c80543167f708a9b9544a7ab34bfc8bd8b985b891b8412d938397a5110eaf",
+    "sha256": "6257e5a112d0ba7de95f295582e1be690f5b79ce12c320ec40c9b949f53b516c",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "meta",
+    "path": "/assets/providers/meta.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/meta-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "adf9f2c1a646ccd3a37ca8c2e7e5985d64630cd633f4b95fba393d1d44e0578c",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "meta-llama",
+    "path": "/assets/providers/meta-llama.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/meta_llama.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "ecda28c1e6f6f89c2ee9dc96009fb0ffa92cc15ba31835873250b7d3e1dac30f",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "microsoft-365-copilot",
+    "path": "/assets/providers/microsoft-365-copilot.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/microsoft_365_copilot.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "c7525bb43370b940c67805321b91fe00c83cb5330e0baf83f766e491a555a9b7",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "modelscope",
+    "path": "/assets/providers/modelscope.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/modelscope-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "21841ddba0c560ad44c4def00a66f2a9b31703438ba390ea0b8e01cfbf39b5e4",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "moonshot",
+    "path": "/assets/providers/moonshot.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/moonshot.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "5e75a11128e4ff00bd3b74d3fa269d17247ab05581620ae0770704c4cc640f03",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "nanogpt",
+    "path": "/assets/providers/nano-gpt.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/nano-gpt/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "caba65fad36ec927388715ab27bcd92e3a486190e6868baaa772411af0e3ee3b",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "neosantara",
+    "path": "/assets/providers/neosantara.png",
+    "source": "https://www.neosantara.xyz/apple-touch-icon.png",
+    "revision": "sha256:d7d05d9b945c30c4b401a21c9886ca9a70275b61f81b73252436807f984a4415",
+    "sha256": "7a5e29628b81d70ec50de89f7a10b3e655b431b98645d333f9390c601c9ba450",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "nimble",
+    "path": "/assets/providers/nimble.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/nimble.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "272e56b30465e290a9d739d39eff540ae3ad441539f6783e1dbf596d558fb411",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "novita",
+    "path": "/assets/providers/novita.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/novita.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "e41321ff6a421b958c7f402f11ffcf44dbcef9c703c952736bcc92c0fd6624c4",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "nscale",
+    "path": "/assets/providers/nscale.png",
+    "source": "https://cdn.prod.website-files.com/6a82f7ca23e97c6371bbf5cf/6a82f7ca23e97c6371bbf788_66851aef2492ff79aa3bd859_favicon-32.png",
+    "revision": "sha256:103153beac8917fabd4a000695352e060ef643bab4dee70762546c22fceae65e",
+    "sha256": "7e21ace5896b216928d57b70ec3040741b06fc55d7365df41d24485eb711729c",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "nvidia-riva",
+    "path": "/assets/providers/nvidia.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/nvidia-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "8c941e4eb8b782eccaaea1240c059d20be33ab8eda28d7c9ed9b53ac802fe683",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "oci",
+    "path": "/assets/providers/oracle.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/oracle.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "305d310fda8165fb38e24273c643f2c61107e2440e12abc3c209bd49c2deff15",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "openinfer",
+    "path": "/assets/providers/openinfer.png",
+    "source": "https://openinfer.ai/favicon.ico",
+    "revision": "sha256:942799df01030833f85645eb1c299e33648e0389ac973c7923c94ca07e69b919",
+    "sha256": "e66f968c2e33092b4c90bf1779fcf06db04e3d993a7ffa912a1899cfa03cc5be",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "ovhcloud",
+    "path": "/assets/providers/ovhcloud.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/ovhcloud/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "d96983d0ed42a95455e9ff68a728b7f4c3ea7d491242b2105d8f797c9542d977",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "parallel-ai",
+    "path": "/assets/providers/parallel-ai.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/parallel_ai.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "d336d9b356bd9daf45481765437b6fe111139045a262aae6eb4cce2b341824d7",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "parasail",
+    "path": "/assets/providers/parasail.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/parasail.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "0083857f48835c3c4f83bc4263331cfdbebdb6e4768e200e0279c1d152972231",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "perplexity-orchestrator",
+    "path": "/assets/providers/perplexity.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/perplexity-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "8353f3ab20822f1a933224b0ea32cc39f0c32d5740f4af8c254b0f418e0a3a70",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "pinstripes",
+    "path": "/assets/providers/pinstripes.png",
+    "source": "https://pinstripes.io/apple-icon.png",
+    "revision": "sha256:0273326080a7352652e98c9563583e1a3d31e788ae7047a735d44bd11c7dd03a",
+    "sha256": "ffc9be581c528aa635793dd7c2e4f5613da6a4ab3b4ca2f4172d1ebbd19a66b6",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "poe",
+    "path": "/assets/providers/poe.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/poe-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "8a4b64f95c4c8d05eb90fbdd489acab747de6dfa2cf7b9c6f0ab28ea531939ac",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "prism",
+    "path": "/assets/providers/prism.png",
+    "source": "https://prisminference.com/favicon.ico",
+    "revision": "sha256:0bf1402b4335025e546d98653a95ee852a0244e80c778061722a3161bef638a7",
+    "sha256": "be0f970fdf4c96625bb48a776ac72a914b2937fd4007149f54dbc4b862f9e660",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "publicai",
+    "path": "/assets/providers/publicai.png",
+    "source": "https://platform.publicai.co/favicon.ico",
+    "revision": "sha256:ccd45bbb3079647f45e2122373f9165f8649eb42413aa8b57a630cf9b2a68f09",
+    "sha256": "66f1d21e434b089fd848c546e65f18aafaf679698bf9c9437a63ef1c24a6ec04",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "qwen-ai-platform",
+    "path": "/assets/providers/qwen.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/qwen.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "2ab9028cff4eb9311972c8d4330fca774bba87b4d78ff75043dd959140f77b99",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "qwencloud",
+    "path": "/assets/providers/qwen.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/qwen.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "2ab9028cff4eb9311972c8d4330fca774bba87b4d78ff75043dd959140f77b99",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "ragflow",
+    "path": "/assets/providers/ragflow.svg",
+    "source": "https://ragflow.io/img/logo.svg",
+    "revision": "sha256:dbfc34d9c799ac37171594bdd4d11196e9392c131c478a6ab46536f6e738fe2e",
+    "sha256": "dbfc34d9c799ac37171594bdd4d11196e9392c131c478a6ab46536f6e738fe2e",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "reducto",
+    "path": "/assets/providers/reducto.png",
+    "source": "https://reducto.ai/apple-touch-icon.png",
+    "revision": "sha256:254f6dfe0fb53e0be0bcbd0eccf225a72aeeec039866a8608e110ba2f349742c",
+    "sha256": "553cd0ace3796501509223e24518694ec2c434fa4545dead1060a9128333101a",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "refuseless",
+    "path": "/assets/providers/refuseless.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/refuseless/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "7c726b94113019e4af9c411372f1c4d9f399128df803ade65a0fc9e0a53be2c7",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "reka",
+    "path": "/assets/providers/reka.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/reka.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "533ae212f32db47ffc179c272fb6c7fb0cc71e516a68ad3b58c435b0e8f20063",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "replicate",
+    "path": "/assets/providers/replicate.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/replicate.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "528f7aec80ece703f11315a6d606139abb86d59e130ab8be74f562fa5443b6ab",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "resetdata",
+    "path": "/assets/providers/resetdata.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/resetdata.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "33e82c2dbdb6e38dbce793389ea7e23f6bdf09ef4d92bf553ae842e3a0cca9cd",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "sagemaker",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "sagemaker-nova",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "sail",
+    "path": "/assets/providers/sail.png",
+    "source": "https://docs.sailresearch.com/mintlify-assets/_mintlify/favicons/sailresearch/BWUDTf48u3tNnszQ/_generated/favicon-dark/favicon.ico",
+    "revision": "sha256:7dcf2a3793b973c59ca95200fba60a57aaf0e3c53ca75e0befde36d1177f41d0",
+    "sha256": "b1a9771b3969ac736620087f12ecd3edd04180969927c720c28160848d19e933",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "sap",
+    "path": "/assets/providers/sap.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/sap.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "59da69658539862ff1d52674cd0f19e6d1e205eeaf4d59ad74e0e5d03132651a",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "sarvam",
+    "path": "/assets/providers/sarvam.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/sarvam/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "bbb94d7080ac0893437275e27a3fc1e03f85d150f580ae2701f8a41bf50d6449",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "scaledown",
+    "path": "/assets/providers/scaledown.png",
+    "source": "https://scaledown.ai/logo_actual.png",
+    "revision": "sha256:788ef8e17963028e8c2abb4424be90236f41de958e9c498417d293528338ab8f",
+    "sha256": "7e9abc5618978e4ce737a23f7e2af76ebdd948780ff721e1d2145395f5b2f87f",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "scaleway",
+    "path": "/assets/providers/scaleway.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/scaleway/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "6773ed399ec8f9ef420a44008a181d1378ae0e80becded9896eedd1087d3a91f",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "scx-ai",
+    "path": "/assets/providers/scx-ai.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/scx_ai.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "90b1ff7bc3f010f567e0c35b21156e775e2346285ceb9f3c5b9329e77d3a286c",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "snowflake",
+    "path": "/assets/providers/snowflake.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/snowflake.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "64d406433cc6454a57e1fbb945b310dbe7ed1bc795123729e029c38b072854ed",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "soniox",
+    "path": "/assets/providers/soniox.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/soniox.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "71a4d57c2b966fe9756e30ea7b710d43f300a349667caa1f7828ae92e3640313",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "strands-decider",
+    "path": "/assets/providers/strands.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/strands.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "7cd4f60074d26d030153591d6f38946fffd17cfbb9dc7599895311f94c407c94",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "streamlake",
+    "path": "/assets/providers/streamlake.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/streamlake-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "29d922732dd3e5c1ebdc83829e03f6502ecf00d341bdc96f9ba066c9b3e65e03",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "tensormesh",
+    "path": "/assets/providers/tensormesh.png",
+    "source": "https://tensormesh.ai/wp-content/uploads/2026/10/cropped-tensormesh-favicon-180x180.png",
+    "revision": "sha256:75b7d73d16b052e9ac8994159a5cc3f84f2d01f6b70c261a29691b4d49b8759d",
+    "sha256": "864b307a420f772c0658196cd8c030535039a7dce540492ec819024ebbbe6e2e",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "transcribe",
+    "path": "/assets/providers/aws.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/aws-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "b23f044479fe5c80f7df0a9515f969e5ea710c5f40d26dffa08969a0151731f3",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "triton",
+    "path": "/assets/providers/nvidia-triton.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/nvidia_triton.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "1c4a67b226d7196cb7ac3479ba4415c563ed5ec264a0feafb57202ca230cffe9",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "typesafe",
+    "path": "/assets/providers/typesafe.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/typesafe.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "fcb8f554778c45ff62b97ca05df643588b39c8c66913736b7fe3485cedd96180",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "v0",
+    "path": "/assets/providers/v0.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/v0.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "54025f0dd9cd5d2e8cd6e07fdedfcc33fd778be890cf468a206b301ff3f1f04f",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "vertex-ai",
+    "path": "/assets/providers/vertexai.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/vertexai-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "40f8bb6f7aca8d80ce2b0bd0d976e8e3ddeada3719758d262ea20075c11ad764",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "vispark",
+    "path": "/assets/providers/vispark.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/vispark/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "d9ef47112941ba169e372dce2c49e875837213a63f40295bf595cab209e16ae7",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "vllm",
+    "path": "/assets/providers/vllm.png",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/vllm.png",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "db73557a3252dad8b4dffdd5ed323a2088a7d68d319994b047d4a003c5063c70",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "volcengine",
+    "path": "/assets/providers/volcengine.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/volcengine-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "84f9e2cd1da7e73dc6c9a0f2521745d39cae96c008752cdb1baf57a8c94393a1",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "wally",
+    "path": "/assets/providers/wally.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/wally/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "f337ce336562497d012391da38d6ab53249c69fd7fcc15f9b292f21b0d896929",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "wandb",
+    "path": "/assets/providers/wandb.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/wandb-color.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "4da001d982e61c4bd49b1f7e86d218defa1b01231b9e0762fb7359a3b7bc691b",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "watsonx",
+    "path": "/assets/providers/watsonx.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/watsonx.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "f0f81318823c826a200532ce08dc243fe07b185daecf88788d4072141ee0b8f4",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "webiq",
+    "path": "/assets/providers/webiq.png",
+    "source": "https://learn.microsoft.com/favicon.ico",
+    "revision": "sha256:90cdaf487716184e4034000935c605d1633926d348116d198f355a98b8c6cd21",
+    "sha256": "6002cc3d86dffd229dd4995352d55c66a58619762ce438f027644e895744e00e",
+    "attribution": "Provider artwork; trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "xinference",
+    "path": "/assets/providers/xinference.svg",
+    "source": "https://raw.githubusercontent.com/BerriAI/litellm/c3c59c308fd115a531c435322692b6df4a37e996/litellm/ui/litellm-dashboard/public/assets/logos/xinference.svg",
+    "revision": "c3c59c308fd115a531c435322692b6df4a37e996",
+    "sha256": "1fdd08b24aa7f0b864ba3904d56e64bcd9ca704eecb27759d3d49c397cfc3f59",
+    "attribution": "LiteLLM icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "zai",
+    "path": "/assets/providers/zai.svg",
+    "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/34270bc208d7122778dc00b30bd460f97ea03216/packages/static-svg/icons/zai.svg",
+    "revision": "34270bc208d7122778dc00b30bd460f97ea03216",
+    "sha256": "e748cb5108ce37b116d7a5ba97d37e0ae97eadf6849b0de11afb248e244a01e1",
+    "attribution": "LobeHub icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
+  },
+  {
+    "provider": "zerogpu",
+    "path": "/assets/providers/zerogpu.svg",
+    "source": "https://raw.githubusercontent.com/anomalyco/models.dev/96e6812f5219280f1f2b70b982a2af4bfda631c7/providers/zerogpu/logo.svg",
+    "revision": "96e6812f5219280f1f2b70b982a2af4bfda631c7",
+    "sha256": "298489e5324b2f3aa23d925bf0b00c70c25f782b4d824dd84a400cd5df194920",
+    "attribution": "models.dev icon collection; provider trademarks belong to their owners",
+    "review": "source_matched"
   }
 ]

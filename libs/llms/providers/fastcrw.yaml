@@ -12,5 +12,6 @@ metadata:
   namespace: fastcrw
   revision: '1'
 set:
+  logoUrl: /assets/providers/fallback.svg
   config_url: unknown
   models: {}

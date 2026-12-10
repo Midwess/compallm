@@ -1,0 +1,5 @@
+mutation IntegratedProviderDelete($id: ID!) {
+  integratedProviderDelete(id: $id) {
+    node
+  }
+}

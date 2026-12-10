@@ -30,7 +30,7 @@ BEGIN
     END IF;
 
     resource := compallm_rls.entity(
-        'Model', candidate.resource_id::bigint, candidate.organization_id, previous.enabled
+        'Model', candidate.resource_id, candidate.organization_id, previous.enabled
     );
     configuration_changed :=
         (to_jsonb(previous) - ARRAY['id', 'revision', 'router_id', 'price_book_id', 'set_fields'])
@@ -62,13 +62,13 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
             AND current_model.organization_id = compallm_rls.organization_id()
             AND (
                 compallm_rls.allowed('model.configuration.update', compallm_rls.entity(
-                    'Model', previous_model.resource_id::bigint, previous_model.organization_id, previous_model.enabled
+                    'Model', previous_model.resource_id, previous_model.organization_id, previous_model.enabled
                 ))
                 OR compallm_rls.allowed('model.pricing.update', compallm_rls.entity(
-                    'Model', previous_model.resource_id::bigint, previous_model.organization_id, previous_model.enabled
+                    'Model', previous_model.resource_id, previous_model.organization_id, previous_model.enabled
                 ))
                 OR (NOT current_model.enabled AND compallm_rls.allowed('model.delete', compallm_rls.entity(
-                    'Model', previous_model.resource_id::bigint, previous_model.organization_id, previous_model.enabled
+                    'Model', previous_model.resource_id, previous_model.organization_id, previous_model.enabled
                 )))
             )
     );
@@ -148,7 +148,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $$
                 OR (to_jsonb(prior) - ARRAY['id', 'facing_model_revision_id'])
                     = (to_jsonb(candidate) - ARRAY['id', 'facing_model_revision_id'])
                 OR compallm_rls.allowed('model.configuration.update', compallm_rls.entity(
-                    'Model', previous.resource_id::bigint, previous.organization_id, previous.enabled
+                    'Model', previous.resource_id, previous.organization_id, previous.enabled
                 )))
     );
 $$;

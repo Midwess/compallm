@@ -24,7 +24,11 @@ impl ModelCatalogPriceInput {
 }
 
 impl ModelCatalogCustomizeInput {
-    fn apply_to(self, model: &mut Domain, default: Option<&Domain>) -> Result<Vec<String>, Error> {
+    pub(in crate::graphql::provider) fn apply_to(
+        self,
+        model: &mut Domain,
+        default: Option<&Domain>,
+    ) -> Result<Vec<String>, Error> {
         let input_price = self
             .input_price
             .map(ModelCatalogPriceInput::amount)

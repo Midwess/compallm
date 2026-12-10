@@ -67,6 +67,7 @@ export type ConnectionTest = { status: 'idle' | 'testing' } | { status: 'passed'
 export interface ProviderSnapshot {
   id?: string
   name: string
+  providerName?: string
   baseUrl: string
   protocol: ApiProtocol
   mode: EndpointMode
@@ -85,6 +86,7 @@ export interface CreateProviderState {
   providersHasMore?: boolean
   providersLoadError?: string | null
   providerLoading?: boolean
+  availableModelsLoading?: boolean
   modelLoading?: boolean
   catalogError?: string | null
   navigationRequest: NavigationRequest | null
@@ -96,6 +98,7 @@ export interface CreateProviderState {
   providerQuery: string
   selectedProviderId: string | null
   name: string
+  providerName: string
   baseUrl: string
   apiKey: string
   protocol: ApiProtocol
@@ -105,7 +108,6 @@ export interface CreateProviderState {
   modelQuery: string
   headers: HeaderEntry[]
   avatarUrl: string | null
-  avatarFile: File | null
   modelCapabilityFilter: ModelCapability[]
   modelStatusFilter: ModelStatusFilter
   modelProtocolFilter: TextModelProtocol | 'all'
@@ -139,7 +141,6 @@ export interface CreateProviderController {
   onModelsChanged(models: ProviderModel[]): void
   onAddModel(protocol?: TextModelProtocol): void
   onHeadersChanged?(headers: HeaderEntry[]): void
-  onAvatarChanged?(file: File | null): void
   onModelFiltersChanged?(filters: {
     status?: ModelStatusFilter
     protocol?: TextModelProtocol | 'all'
@@ -152,7 +153,7 @@ export interface CreateProviderController {
   validateModel?(draft: ModelDraft, fields?: string[]): { path: PropertyKey[]; message: string }[] | undefined
   onResetModel?(): Promise<void>
   onDeleteModel?(): Promise<void>
-  onDisableIntegratedModel?(id: string): Promise<void>
+  onToggleIntegratedModel?(model: ProviderModel, enabled: boolean): Promise<boolean>
   onSaveModel(draft: ModelDraft, fields?: string[]): ModelDraft | false | Promise<ModelDraft | false>
   onCancelModel(): void
   onTestConnection(): void | Promise<void>
@@ -161,7 +162,10 @@ export interface CreateProviderController {
   ): void | false | Partial<CreateProviderState> | Promise<void | false | Partial<CreateProviderState>>
   onSaveProvider(
     values: Partial<CreateProviderState>,
+    patch?: Partial<CreateProviderState>,
   ): void | false | Partial<CreateProviderState> | Promise<void | false | Partial<CreateProviderState>>
+  onReplaceKey?(apiKey: string): Promise<boolean>
+  onDeleteProvider?(): Promise<boolean>
   onCancelProvider(): void
   onCloneProvider(): void
 }

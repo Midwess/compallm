@@ -436,23 +436,92 @@ async fn verify(mut request: Mut<'_, Request>) -> io::Result<()> {
 }
 
 #[tokio::test]
-async fn yielded_events_are_bounded_by_the_number_of_live_events() -> anyhow::Result<()> {
+async fn yielded_events_wait_once_the_live_event_limit_is_reached() -> anyhow::Result<()> {
     #[sec::stream_events]
-    async fn emit_and_suspend() -> io::Result<()> {
+    async fn emit_and_suspend(started: Res<'_, Cell<usize>>) -> io::Result<()> {
+        started.set(started.get() + 1);
         yield_event!(Event::Ready);
         std::future::pending().await
     }
 
-    let deadline = CancellationToken::timeout(Duration::from_secs(5));
     let schedule = Orchestrator::new(orchestrator! {
         on Event::Ready { async emit_and_suspend; }
     })?;
-    let result = schedule
-        .dispatch(&Event::Ready, &mut Components::default(), &World::default())
+    let mut world = World::default();
+    world.insert_resource(Cell::new(0_usize));
+    let mut components = Components::default();
+    let mut dispatch = pin!(schedule.dispatch(&Event::Ready, &mut components, &world));
+    for _ in 0..16 {
+        assert!(futures_util::poll!(dispatch.as_mut()).is_pending());
+    }
+    assert_eq!(world.resource::<Cell<usize>>()?.get(), 64);
+    Ok(())
+}
+
+#[tokio::test]
+async fn follow_ups_beyond_the_live_event_limit_wait_for_free_slots() -> anyhow::Result<()> {
+    struct Forwarded(usize);
+
+    #[sec::stream_events]
+    async fn burst() -> io::Result<()> {
+        for _ in 0..200 {
+            yield_event!(Event::Other);
+        }
+        Ok(())
+    }
+
+    async fn forward(mut forwarded: Mut<'_, Forwarded>) -> io::Result<()> {
+        tokio::task::yield_now().await;
+        forwarded.0 += 1;
+        Ok(())
+    }
+
+    let deadline = CancellationToken::timeout(Duration::from_secs(5));
+    let schedule = Orchestrator::new(orchestrator! {
+        on Event::Ready { async burst; }
+        on Event::Other { async forward; }
+    })?;
+    let mut components = Components::default();
+    components.insert(Forwarded(0));
+    schedule
+        .dispatch(&Event::Ready, &mut components, &World::default())
         .with_cancel(&deadline)
         .await
-        .expect("live event limit deadline");
-    assert_eq!(result.unwrap_err().kind(), io::ErrorKind::WouldBlock);
+        .expect("follow-up backlog deadline")?;
+    assert_eq!(components.read::<Forwarded>()?.0, 200);
+    Ok(())
+}
+
+#[tokio::test]
+async fn follow_ups_waiting_on_their_emitter_report_a_deadlock() -> anyhow::Result<()> {
+    struct Held(usize);
+
+    #[sec::stream_events]
+    async fn hold_and_emit(mut held: Mut<'_, Held>) -> io::Result<()> {
+        loop {
+            held.0 += 1;
+            yield_event!(Event::Other);
+        }
+    }
+
+    async fn use_held(mut held: Mut<'_, Held>) -> io::Result<()> {
+        held.0 += 1;
+        Ok(())
+    }
+
+    let deadline = CancellationToken::timeout(Duration::from_secs(5));
+    let schedule = Orchestrator::new(orchestrator! {
+        on Event::Ready { async hold_and_emit; }
+        on Event::Other { async use_held; }
+    })?;
+    let mut components = Components::default();
+    components.insert(Held(0));
+    let result = schedule
+        .dispatch(&Event::Ready, &mut components, &World::default())
+        .with_cancel(&deadline)
+        .await
+        .expect("deadlock detection deadline");
+    assert_eq!(result.unwrap_err().kind(), io::ErrorKind::Deadlock);
     Ok(())
 }
 

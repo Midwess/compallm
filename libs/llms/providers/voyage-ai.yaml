@@ -13,6 +13,7 @@ metadata:
   namespace: voyage-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/voyage.svg
   config_url: unknown
   models:
     rerank-1: voyage-ai/rerank-1@1

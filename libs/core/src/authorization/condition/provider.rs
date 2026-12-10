@@ -34,7 +34,10 @@ impl TryFrom<&IntegratedModel> for Resource {
             model.organization_id(),
             model.id(),
             HashMap::from([
-                ("enabled".into(), RestrictedExpression::new_bool(true)),
+                (
+                    "enabled".into(),
+                    RestrictedExpression::new_bool(model.enabled()),
+                ),
                 (
                     "provider".into(),
                     RestrictedExpression::new_entity_uid(provider.uid.clone()),

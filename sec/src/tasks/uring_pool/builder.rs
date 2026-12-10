@@ -34,6 +34,12 @@ impl UringPoolBuilder {
         self
     }
 
+    /// Limits the jobs each worker runs at once. Further jobs wait in the queue.
+    ///
+    /// A job that waits on I/O resumes after its worker has polled the other ready
+    /// jobs, so this limit also bounds that delay to roughly the limit times the
+    /// average poll, for example 256 × 0.2 µs ≈ 50 µs. Lower it for tail latency;
+    /// raise it to hold more idle connections per worker.
     pub fn max_in_flight_per_worker(mut self, limit: usize) -> Self {
         self.max_in_flight_per_worker = limit;
         self

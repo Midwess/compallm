@@ -10,6 +10,7 @@ metadata:
   namespace: tensormesh
   revision: '1'
 set:
+  logoUrl: /assets/providers/tensormesh.png
   config_url: unknown
   connection:
     protocol: openai

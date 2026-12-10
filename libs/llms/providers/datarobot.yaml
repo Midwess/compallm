@@ -12,5 +12,6 @@ metadata:
   namespace: datarobot
   revision: '1'
 set:
+  logoUrl: /assets/providers/datarobot.png
   config_url: unknown
   models: {}

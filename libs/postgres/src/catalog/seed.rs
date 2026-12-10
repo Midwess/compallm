@@ -19,8 +19,8 @@ use sea_orm::{
 use serde_json::{Value, json};
 
 use super::entities::{
-    Capability, CatalogId, FallbackSourceKind, capability, default_source, model, price_book,
-    provider, rate, rule, source,
+    Capability, FallbackSourceKind, capability, default_source, model, price_book, provider, rate,
+    rule, source,
 };
 
 pub(crate) struct CatalogSeed {
@@ -32,8 +32,8 @@ pub(crate) struct CatalogSeed {
     rates: Vec<rate::ActiveModel>,
     rules: Vec<rule::ActiveModel>,
     defaults: Vec<default_source::ActiveModel>,
-    next: u64,
-    source_urls: BTreeMap<String, u64>,
+    next: i64,
+    source_urls: BTreeMap<String, i64>,
 }
 
 impl CatalogSeed {
@@ -134,15 +134,16 @@ impl CatalogSeed {
                 }
             }
             rows.providers.push(provider::ActiveModel {
-                id: Set(id(provider_id)),
-                resource_id: Set(BigDecimal::from(provider.metadata.id())),
+                id: Set(provider_id),
+                resource_id: Set(provider.metadata.id().cast_signed()),
                 namespace: Set(provider.metadata.namespace().to_owned()),
                 resource_key: Set(name.to_owned()),
-                revision: Set(BigDecimal::from(provider.metadata.revision())),
+                revision: Set(crate::to_bigint(provider.metadata.revision())?),
                 set_fields: Set(set_fields(&provider.set)?),
-                use_id: Set(use_id.map(BigDecimal::from)),
+                use_id: Set(use_id),
                 definition: Set(definition),
                 name: Set(name.to_owned()),
+                logo_url: Set(provider.set.logo_url.clone()),
                 connection: Set(stored_connection),
                 config_url: Set(provider
                     .set
@@ -154,7 +155,7 @@ impl CatalogSeed {
                     provider.set.headers.as_ref().cloned().unwrap_or_default()
                 )),
                 authentication_options: Set(json!(auth.into_iter().collect::<Vec<_>>())),
-                source_id: Set(Some(BigDecimal::from(source))),
+                source_id: Set(Some(source)),
                 ..Default::default()
             });
             for (name, rule) in &provider.rules {
@@ -202,14 +203,14 @@ impl CatalogSeed {
             explicit_limit_states(&limits, &mut fields);
             let request = patch.request.as_ref();
             rows.models.push(model::ActiveModel {
-                id: Set(id(model_id)),
-                provider_id: Set(BigDecimal::from(provider_id)),
-                resource_id: Set(BigDecimal::from(model.metadata.id())),
+                id: Set(model_id),
+                provider_id: Set(provider_id),
+                resource_id: Set(model.metadata.id().cast_signed()),
                 namespace: Set(model.metadata.namespace().to_owned()),
                 resource_key: Set(model.metadata.name().to_owned()),
-                revision: Set(BigDecimal::from(model.metadata.revision())),
+                revision: Set(crate::to_bigint(model.metadata.revision())?),
                 set_fields: Set(fields),
-                use_id: Set(use_id.map(BigDecimal::from)),
+                use_id: Set(use_id),
                 definition: Set(definition),
                 upstream_model_id: Set(patch
                     .model
@@ -250,8 +251,8 @@ impl CatalogSeed {
                     .map(serde_json::to_value)
                     .transpose()?
                     .unwrap_or_else(|| json!({}))),
-                price_book_id: Set(book.map(BigDecimal::from)),
-                source_id: Set(Some(BigDecimal::from(source))),
+                price_book_id: Set(book),
+                source_id: Set(Some(source)),
                 ..Default::default()
             });
             rows.capabilities
@@ -277,10 +278,6 @@ impl CatalogSeed {
     }
 }
 
-fn id(id: u64) -> CatalogId {
-    CatalogId(BigDecimal::from(id))
-}
-
 fn enum_value<E: ActiveEnum<Value = String>>(value: &str) -> Result<E, DbErr> {
     E::try_from_value(&value.to_owned())
 }
@@ -290,7 +287,7 @@ fn decimal(value: compallm_core::catalog::ExactDecimal) -> Result<BigDecimal> {
 }
 
 fn capability_rows(
-    model_id: u64,
+    model_id: i64,
     patch: &compallm_core::catalog::ModelPatch,
     limits: &compallm_core::catalog::LimitsPatch,
 ) -> Result<Vec<capability::ActiveModel>> {
@@ -306,7 +303,7 @@ fn capability_rows(
                 .remove("maxThinkingTokenBudget")
                 .and_then(|value| value.as_i64());
             rows.push(capability::ActiveModel {
-                model_id: Set(id(model_id)),
+                model_id: Set(model_id),
                 capability: Set(capability),
                 configuration: Set(json!(configuration)),
                 min_thinking_tokens: Set(min_thinking_tokens),
@@ -317,7 +314,7 @@ fn capability_rows(
     }
     super::write::set_capability_limits(
         &mut rows,
-        id(model_id),
+        model_id,
         &compallm_core::catalog::configuration::ModelLimits {
             context_tokens: limits.context.and_then(Limit::numeric),
             max_input_tokens: limits.input.and_then(Limit::numeric),
@@ -343,12 +340,12 @@ fn explicit_limit_states(limits: &compallm_core::catalog::LimitsPatch, fields: &
 
 #[derive(Clone, Copy)]
 enum Owner {
-    Provider(u64),
-    Model(u64),
+    Provider(i64),
+    Model(i64),
 }
 
 impl Owner {
-    fn ids(self) -> [Option<u64>; 2] {
+    fn ids(self) -> [Option<i64>; 2] {
         match self {
             Self::Provider(id) => [Some(id), None],
             Self::Model(id) => [None, Some(id)],
@@ -357,13 +354,13 @@ impl Owner {
 }
 
 impl CatalogSeed {
-    fn next_id(&mut self) -> u64 {
+    fn next_id(&mut self) -> i64 {
         let next = self.next;
         self.next += 1;
         next
     }
 
-    fn ensure_source(&mut self, url: &str) -> u64 {
+    fn ensure_source(&mut self, url: &str) -> i64 {
         if let Some(&source) = self.source_urls.get(url) {
             return source;
         }
@@ -373,11 +370,11 @@ impl CatalogSeed {
         )
     }
 
-    fn add_source(&mut self, name: &str, details: Value) -> u64 {
+    fn add_source(&mut self, name: &str, details: Value) -> i64 {
         let source = self.next_id();
         self.source_urls.insert(name.to_owned(), source);
         self.sources.push(source::ActiveModel {
-            id: Set(id(source)),
+            id: Set(source),
             name: Set(name.to_owned()),
             details: Set(details),
             ..Default::default()
@@ -385,27 +382,27 @@ impl CatalogSeed {
         source
     }
 
-    fn price_book(&mut self, name: &str, price: &Price, source: u64) -> Result<u64> {
+    fn price_book(&mut self, name: &str, price: &Price, source: i64) -> Result<i64> {
         let book = self.next_id();
         self.books.push(price_book::ActiveModel {
-            id: Set(id(book)),
+            id: Set(book),
             name: Set(name.to_owned()),
             explicit_unknown: Set(matches!(price, Price::Unknown(_))),
-            source_id: Set(Some(BigDecimal::from(source))),
+            source_id: Set(Some(source)),
             ..Default::default()
         });
         if let Price::Rates(rates) = price {
             for (&meter, rate) in rates {
                 let mut row = rate::Model {
-                    id: id(self.next_id()),
-                    price_book_id: BigDecimal::from(book),
+                    id: self.next_id(),
+                    price_book_id: book,
                     meter: enum_value(meter.as_str())?,
                     amount: None,
                     per_quantity: None,
                     unit: enum_value(meter.unit().as_str())?,
                     currency: None,
                     estimate: false,
-                    source_id: Some(BigDecimal::from(source)),
+                    source_id: Some(source),
                     note: None,
                 };
                 if let Rate::Metered(rate) = rate {
@@ -414,7 +411,7 @@ impl CatalogSeed {
                     row.currency = Some(enum_value(rate.currency.as_str())?);
                     row.estimate = rate.estimate;
                     if let Some(url) = &rate.source {
-                        row.source_id = Some(BigDecimal::from(self.ensure_source(url)));
+                        row.source_id = Some(self.ensure_source(url));
                     }
                     row.note = rate.note.clone();
                 }
@@ -430,7 +427,7 @@ impl CatalogSeed {
         name: &str,
         definition: &ActiveRule<T>,
         changes: Value,
-        book: Option<u64>,
+        book: Option<i64>,
     ) -> Result<()> {
         let rule = self.next_id();
         let [provider, model] = owner.ids();
@@ -440,14 +437,14 @@ impl CatalogSeed {
             .map(|meter| enum_value(meter.as_str()))
             .collect::<Result<Vec<_>, _>>()?;
         self.rules.push(rule::ActiveModel {
-            id: Set(id(rule)),
-            catalog_provider_id: Set(provider.map(BigDecimal::from)),
-            catalog_model_id: Set(model.map(BigDecimal::from)),
+            id: Set(rule),
+            catalog_provider_id: Set(provider),
+            catalog_model_id: Set(model),
             name: Set(name.to_owned()),
             priority: Set(definition.priority),
             when_cel: Set(definition.when.clone()),
             then_changes: Set(changes),
-            then_price_book_id: Set(book.map(BigDecimal::from)),
+            then_price_book_id: Set(book),
             remove_price_rates: Set(remove_price_rates),
             ..Default::default()
         });
@@ -458,7 +455,7 @@ impl CatalogSeed {
         &mut self,
         owner: Owner,
         sections: &BTreeMap<Section, Vec<DefaultSource>>,
-        references: &BTreeMap<&Reference, u64>,
+        references: &BTreeMap<&Reference, i64>,
     ) -> Result<()> {
         let [provider, model] = owner.ids();
         for (&section, sources) in sections {
@@ -491,14 +488,14 @@ impl CatalogSeed {
                 };
                 let default_id = self.next_id();
                 self.defaults.push(default_source::ActiveModel {
-                    id: Set(id(default_id)),
-                    catalog_provider_id: Set(provider.map(BigDecimal::from)),
-                    catalog_model_id: Set(model.map(BigDecimal::from)),
+                    id: Set(default_id),
+                    catalog_provider_id: Set(provider),
+                    catalog_model_id: Set(model),
                     section: Set(enum_value(section.as_str())?),
                     position: Set(i32::try_from(position)?),
                     kind: Set(kind),
-                    source_catalog_provider_id: Set(provider_source.map(BigDecimal::from)),
-                    source_catalog_model_id: Set(model_source.map(BigDecimal::from)),
+                    source_catalog_provider_id: Set(provider_source),
+                    source_catalog_model_id: Set(model_source),
                     fields: Set(Some(fields)),
                     source_fields: Set(source_fields),
                     adapter: Set(source.adapter.clone()),

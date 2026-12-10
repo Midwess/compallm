@@ -12,6 +12,7 @@ metadata:
   namespace: agentcore
   revision: '1'
 set:
+  logoUrl: /assets/providers/aws.svg
   config_url: unknown
   models:
     search: agentcore/search@1

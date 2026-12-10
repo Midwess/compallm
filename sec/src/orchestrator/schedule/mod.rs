@@ -2,8 +2,10 @@ mod buffered;
 mod config;
 mod events;
 mod executor;
+mod scratch;
 mod single_event;
 mod system_schedule;
+mod wake_set;
 
 use super::{Components, World, system::Observer};
 pub use buffered::HandlerPolling;
@@ -12,6 +14,7 @@ pub use config::OrderedEvents;
 pub use events::StreamEmitter;
 pub(super) use events::{EventBlocks, EventMatcher, poll_stream_item};
 use futures_lite::future::yield_now;
+use scratch::Pools;
 use std::{any::Any, io, marker::PhantomData, rc::Rc};
 use system_schedule::SystemSchedule;
 
@@ -20,6 +23,7 @@ const EVENTS_PER_YIELD: usize = 16;
 /// A compiled async schedule that can be shared by multiple entities.
 pub struct Orchestrator {
     schedule: SystemSchedule,
+    pools: Pools,
     thread: PhantomData<Rc<()>>,
 }
 
@@ -30,17 +34,32 @@ impl Orchestrator {
         schedule.compile_conflicts();
         Ok(Self {
             schedule,
+            pools: Pools::default(),
             thread: PhantomData,
         })
     }
 
     /// Runs matching event blocks in declaration order and stops on error.
-    pub async fn dispatch(
+    ///
+    /// Returns the executor's future directly rather than wrapping it in another
+    /// async layer, which would copy the whole state machine on every dispatch.
+    pub fn dispatch(
         &self,
         event: &impl Any,
         components: &mut Components,
         world: &World,
-    ) -> io::Result<()> {
+    ) -> impl Future<Output = io::Result<()>> {
+        self.dispatch_with_polling(event, components, world, HandlerPolling::Auto)
+    }
+
+    /// Dispatches with an explicit strategy for polling running handlers.
+    pub fn dispatch_with_polling(
+        &self,
+        event: &impl Any,
+        components: &mut Components,
+        world: &World,
+        polling: HandlerPolling,
+    ) -> impl Future<Output = io::Result<()>> {
         let (components, storage) = components.dispatch_parts();
         executor::run(
             &self.schedule,
@@ -48,21 +67,9 @@ impl Orchestrator {
             components,
             world,
             storage,
-            HandlerPolling::Auto,
+            &self.pools,
+            polling,
         )
-        .await
-    }
-
-    /// Dispatches with an explicit strategy for polling running handlers.
-    pub async fn dispatch_with_polling(
-        &self,
-        event: &impl Any,
-        components: &mut Components,
-        world: &World,
-        polling: HandlerPolling,
-    ) -> io::Result<()> {
-        let (components, storage) = components.dispatch_parts();
-        executor::run(&self.schedule, event, components, world, storage, polling).await
     }
 
     /// Observes and dispatches events until the observer returns `None`.

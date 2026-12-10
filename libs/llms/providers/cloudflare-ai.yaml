@@ -12,6 +12,7 @@ metadata:
   namespace: cloudflare-ai
   revision: '1'
 set:
+  logoUrl: /assets/providers/cloudflare.svg
   config_url: unknown
   models:
     cf-aisingapore-gemma-sea-lion-v4-27b-it: cloudflare-ai/cf-aisingapore-gemma-sea-lion-v4-27b-it@1

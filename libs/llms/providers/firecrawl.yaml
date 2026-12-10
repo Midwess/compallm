@@ -12,6 +12,7 @@ metadata:
   namespace: firecrawl
   revision: '1'
 set:
+  logoUrl: /assets/providers/firecrawl.svg
   config_url: unknown
   models:
     search: firecrawl/search@1

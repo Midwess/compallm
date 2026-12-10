@@ -12,5 +12,6 @@ metadata:
   namespace: gdc
   revision: '1'
 set:
+  logoUrl: /assets/providers/google.svg
   config_url: unknown
   models: {}

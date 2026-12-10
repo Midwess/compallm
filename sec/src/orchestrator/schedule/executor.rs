@@ -6,66 +6,138 @@ use super::super::{
 use super::buffered::{BUFFER_THRESHOLD, EmittingSet, HandlerPolling, Outcome};
 use super::{
     events::{EventBlocks, EventMatcher},
+    scratch::{Pools, Scratch, give_back, lend},
     system_schedule::{SystemBits, SystemSchedule},
 };
-use smallvec::{SmallVec, smallvec};
+use smallvec::SmallVec;
 use std::{
     any::Any,
-    future::poll_fn,
-    io,
+    collections::VecDeque,
+    future::{Future, poll_fn},
+    io, mem,
     ops::Range,
     task::{Context, Poll},
 };
 
 const ROUNDS_PER_POLL: usize = 16;
+/// Events one dispatch runs at once. Further follow-ups wait in a backlog, and the
+/// handlers that emitted them stay suspended until a slot frees.
 const MAX_IN_FLIGHT_EVENTS: usize = 64;
+/// Running handlers kept inline. Schedules that can exceed it lend grown storage instead.
+const RUNNING_INLINE: usize = 2;
 
-pub(super) async fn run(
+/// Dispatches one event.
+///
+/// The body is an `async move` block rather than an `async fn`, which would store
+/// each argument twice in the state machine every connection holds.
+#[expect(
+    clippy::manual_async_fn,
+    reason = "An async fn keeps a second copy of each argument in the dispatch future."
+)]
+pub(super) fn run(
     schedule: &SystemSchedule,
     event: &dyn Any,
     components: &ComponentValues,
     world: &World,
     storage: &mut FutureStorage,
+    pools: &Pools,
     polling: HandlerPolling,
-) -> io::Result<()> {
-    let events = EventMatcher::new(&schedule.events);
-    let Some(blocks) = events.matching_blocks(event) else {
-        return Ok(());
-    };
+) -> impl Future<Output = io::Result<()>> {
+    async move {
+        let events = EventMatcher::new(&schedule.events);
+        let Some(blocks) = events.matching_blocks(event) else {
+            return Ok(());
+        };
 
-    let can_emit = blocks.iter().any(|&index| schedule.events[index].can_emit);
-    storage.prepare(can_emit);
-    if !can_emit {
-        return super::single_event::run(
-            schedule, &blocks, components, world, events, storage, polling,
+        let can_emit = blocks.iter().any(|&index| schedule.events[index].can_emit);
+        storage.prepare(can_emit);
+        if !can_emit {
+            // Single-handler steps await their stored handler directly. Only parallel
+            // groups build a nested future, so the common path copies no extra state.
+            for &block in &blocks {
+                for step in &schedule.events[block].steps {
+                    storage.reset();
+                    if step.len() == 1 {
+                        schedule.systems[step.start]
+                            .run(components, world, events, storage)
+                            .await?;
+                    } else {
+                        super::single_event::run_group(
+                            schedule,
+                            step.clone(),
+                            components,
+                            world,
+                            events,
+                            storage,
+                            &pools.wake_sets,
+                            polling,
+                        )
+                        .await?;
+                    }
+                }
+            }
+            return Ok(());
+        }
+
+        let mut lease = pools.scratch.lease();
+        run_emitting(
+            schedule, blocks, components, world, storage, &mut lease, events, polling,
         )
-        .await;
+        .await
     }
-
-    run_emitting(
-        schedule, blocks, components, world, storage, events, polling,
-    )
-    .await
 }
 
-pub(super) async fn run_emitting<'a>(
+/// Runs an event whose handlers can emit follow-up events.
+///
+/// The executor's vectors live in leased scratch rather than in this future, which
+/// keeps every dispatch future small and lets wide schedules reuse grown buffers.
+/// The returned future owns the execution state directly instead of an `async fn`
+/// frame that would also hold copies of the arguments.
+fn run_emitting<'a>(
     schedule: &'a SystemSchedule,
     blocks: EventBlocks,
     components: &'a ComponentValues,
     world: &'a World,
     storage: &'a FutureStorage,
+    scratch: &'a mut Scratch,
     events: EventMatcher<'a>,
     polling: HandlerPolling,
-) -> io::Result<()> {
+) -> impl Future<Output = io::Result<()>> + 'a {
+    let systems = schedule.systems.len();
+    let Scratch {
+        invocations,
+        backlog,
+        handlers,
+        counts,
+        running,
+        released,
+    } = scratch;
+    invocations.clear();
+    invocations.push(Some(Invocation::new(blocks, schedule)));
+    backlog.clear();
+    counts.clear();
+    counts.resize(systems, 0);
+    running.reset(systems);
+    released.reset(systems);
+    // A handler that yields keeps running beside the group it triggers, so any
+    // parallel step can exceed the inline capacity.
+    let wide = schedule.widest_step >= RUNNING_INLINE;
     let mut execution = Execution {
-        invocations: smallvec![Some(Invocation::new(blocks, schedule))],
+        queue: Queue {
+            slots: invocations,
+            backlog,
+        },
         handlers: Handlers {
             schedule,
             components,
             world,
             storage,
             events,
-            running: SmallVec::new(),
+            running: if wide {
+                lend(handlers)
+            } else {
+                SmallVec::new()
+            },
             polling,
             buffered: match polling {
                 HandlerPolling::Growable | HandlerPolling::Bounded => {
@@ -73,25 +145,31 @@ pub(super) async fn run_emitting<'a>(
                 }
                 HandlerPolling::Auto | HandlerPolling::Scan => None,
             },
-            running_systems: SystemBits::new(schedule.systems.len()),
-            running_counts: smallvec![0; schedule.systems.len()],
-            released: SystemBits::new(schedule.systems.len()),
+            running_systems: running,
+            running_counts: counts,
+            released,
             has_yielded: false,
         },
     };
-    poll_fn(|cx| {
+    let mut lent_home = wide.then_some(handlers);
+    poll_fn(move |cx| {
         let result = execution.poll(cx);
-        if result.is_pending()
-            && let Some(buffered) = &mut execution.handlers.buffered
-        {
-            buffered.resume(cx);
+        if result.is_pending() {
+            if execution.queue.backlog.is_empty()
+                && let Some(buffered) = &mut execution.handlers.buffered
+            {
+                buffered.resume(cx);
+            }
+            return Poll::Pending;
+        }
+        if let Some(home) = lent_home.take() {
+            give_back(home, mem::take(&mut execution.handlers.running));
         }
         result
     })
-    .await
 }
 
-struct Invocation {
+pub(super) struct Invocation {
     blocks: EventBlocks,
     block: usize,
     step: usize,
@@ -135,8 +213,14 @@ pub(super) struct Running<'a> {
 }
 
 struct Execution<'a> {
-    invocations: Invocations,
+    queue: Queue<'a>,
     handlers: Handlers<'a>,
+}
+
+/// The events of one dispatch: up to [`MAX_IN_FLIGHT_EVENTS`] running, the rest waiting.
+struct Queue<'a> {
+    slots: &'a mut Invocations,
+    backlog: &'a mut VecDeque<EventBlocks>,
 }
 
 struct Handlers<'a> {
@@ -145,51 +229,74 @@ struct Handlers<'a> {
     world: &'a World,
     storage: &'a FutureStorage,
     events: EventMatcher<'a>,
-    running: SmallVec<[Running<'a>; 2]>,
+    running: SmallVec<[Running<'a>; RUNNING_INLINE]>,
     buffered: Option<Box<EmittingSet<'a>>>,
     polling: HandlerPolling,
-    running_systems: SystemBits,
-    running_counts: SmallVec<[usize; 8]>,
-    released: SystemBits,
+    running_systems: &'a mut SystemBits,
+    running_counts: &'a mut [usize],
+    released: &'a mut SystemBits,
     has_yielded: bool,
 }
 
-type Invocations = SmallVec<[Option<Invocation>; 2]>;
+pub(super) type Invocations = Vec<Option<Invocation>>;
 type FollowUps = [Option<EventBlocks>; 2];
 
-fn admit_events(
-    invocations: &mut Invocations,
-    schedule: &SystemSchedule,
-    follow_ups: FollowUps,
-) -> io::Result<()> {
-    for blocks in follow_ups.into_iter().flatten() {
-        let invocation = Invocation::new(blocks, schedule);
-        if let Some(free) = invocations.iter_mut().find(|slot| slot.is_none()) {
-            *free = Some(invocation);
-        } else {
-            if invocations.len() == MAX_IN_FLIGHT_EVENTS {
-                return Err(io::Error::new(
-                    io::ErrorKind::WouldBlock,
-                    "too many in-flight entity events",
-                ));
+impl Queue<'_> {
+    /// Runs follow-ups in emission order, queueing those that find no free slot.
+    fn admit(&mut self, schedule: &SystemSchedule, follow_ups: FollowUps) {
+        for blocks in follow_ups.into_iter().flatten() {
+            if !self.backlog.is_empty() {
+                self.backlog.push_back(blocks);
+            } else if let Err(blocks) = self.insert(schedule, blocks) {
+                self.backlog.push_back(blocks);
             }
-            invocations.push(Some(invocation));
         }
     }
-    Ok(())
+
+    /// Moves waiting follow-ups into slots that finished events freed.
+    fn drain(&mut self, schedule: &SystemSchedule) -> bool {
+        let mut moved = false;
+        while let Some(blocks) = self.backlog.pop_front() {
+            if let Err(blocks) = self.insert(schedule, blocks) {
+                self.backlog.push_front(blocks);
+                break;
+            }
+            moved = true;
+        }
+        moved
+    }
+
+    fn insert(
+        &mut self,
+        schedule: &SystemSchedule,
+        blocks: EventBlocks,
+    ) -> Result<(), EventBlocks> {
+        if let Some(free) = self.slots.iter_mut().find(|slot| slot.is_none()) {
+            *free = Some(Invocation::new(blocks, schedule));
+        } else if self.slots.len() < MAX_IN_FLIGHT_EVENTS {
+            self.slots.push(Some(Invocation::new(blocks, schedule)));
+        } else {
+            return Err(blocks);
+        }
+        Ok(())
+    }
+
+    fn is_finished(&self) -> bool {
+        self.backlog.is_empty() && self.slots.iter().all(Option::is_none)
+    }
 }
 
 impl Execution<'_> {
     fn poll(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
         let handlers = &mut self.handlers;
-        handlers.poll_running(&mut self.invocations, cx)?;
+        handlers.poll_running(&mut self.queue, cx)?;
 
         for _ in 0..ROUNDS_PER_POLL {
             let mut advanced = false;
             let mut emitted = false;
             let mut index = 0;
-            while index < self.invocations.len() {
-                let slot = &mut self.invocations[index];
+            while index < self.queue.slots.len() {
+                let slot = &mut self.queue.slots[index];
                 let Some(invocation) = slot.as_mut() else {
                     index += 1;
                     continue;
@@ -210,7 +317,7 @@ impl Execution<'_> {
                             *slot = None;
                         }
                         if has_follow_up {
-                            admit_events(&mut self.invocations, handlers.schedule, follow_ups)?;
+                            self.queue.admit(handlers.schedule, follow_ups);
                             emitted = true;
                         }
                         break;
@@ -218,19 +325,39 @@ impl Execution<'_> {
                 }
                 index += 1;
             }
+            if !self.queue.backlog.is_empty() && self.queue.drain(handlers.schedule) {
+                emitted = true;
+            }
             if !emitted {
                 handlers.released.clear();
-                if handlers.has_yielded {
+                // Handlers that emitted stay suspended until the backlog drains.
+                if handlers.has_yielded && self.queue.backlog.is_empty() {
                     handlers.has_yielded = false;
-                    handlers.poll_scan(&mut self.invocations, cx, true)?;
+                    handlers.poll_scan(&mut self.queue, cx, true)?;
                     continue;
                 }
             }
-            if self.invocations.iter().all(Option::is_none) {
+            if self.queue.is_finished() {
                 return Poll::Ready(Ok(()));
             }
             if !advanced && !emitted {
-                return Poll::Pending;
+                if self.queue.backlog.is_empty() || handlers.has_active() {
+                    return Poll::Pending;
+                }
+                // Only suspended emitters remain, so nothing else can free a slot.
+                // Resuming them lets an emitter finish and release the components its
+                // follow-ups wait for; one that keeps emitting fills the backlog instead.
+                if self.queue.backlog.len() >= MAX_IN_FLIGHT_EVENTS
+                    || !handlers.resume_suspended(&mut self.queue, cx)?
+                {
+                    return Poll::Ready(Err(io::Error::new(
+                        io::ErrorKind::Deadlock,
+                        "follow-up events wait on components held by the handlers emitting them",
+                    )));
+                }
+                if handlers.buffered.is_some() {
+                    return Poll::Pending;
+                }
             }
         }
         cx.waker().wake_by_ref();
@@ -239,21 +366,43 @@ impl Execution<'_> {
 }
 
 impl Handlers<'_> {
-    fn poll_running(
-        &mut self,
-        invocations: &mut Invocations,
-        cx: &mut Context<'_>,
-    ) -> io::Result<()> {
+    fn poll_running(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> io::Result<()> {
         if self.buffered.is_some() {
-            return self.poll_buffered(invocations, cx);
+            return self.poll_buffered(queue, cx);
         }
 
-        self.poll_scan(invocations, cx, false)
+        self.poll_scan(queue, cx, false)
+    }
+
+    /// Whether a handler other than a suspended emitter is running.
+    fn has_active(&self) -> bool {
+        match &self.buffered {
+            Some(buffered) => buffered.has_running(),
+            None => self.running.iter().any(|handler| !handler.yielded),
+        }
+    }
+
+    /// Resumes suspended emitters even though the backlog has not drained, and
+    /// reports whether there were any.
+    fn resume_suspended(
+        &mut self,
+        queue: &mut Queue<'_>,
+        cx: &mut Context<'_>,
+    ) -> io::Result<bool> {
+        if let Some(buffered) = &mut self.buffered {
+            return Ok(buffered.resume(cx));
+        }
+        if !self.has_yielded {
+            return Ok(false);
+        }
+        self.has_yielded = false;
+        self.poll_scan(queue, cx, true)?;
+        Ok(true)
     }
 
     fn poll_scan(
         &mut self,
-        invocations: &mut Invocations,
+        queue: &mut Queue<'_>,
         cx: &mut Context<'_>,
         yielded_only: bool,
     ) -> io::Result<()> {
@@ -273,11 +422,11 @@ impl Handlers<'_> {
                         ..
                     } = self.running.swap_remove(index);
                     drop(future);
-                    self.complete(invocations, invocation, system);
-                    admit_events(invocations, self.schedule, [yielded, result?])?;
+                    self.complete(queue.slots, invocation, system);
+                    queue.admit(self.schedule, [yielded, result?]);
                 }
                 Poll::Ready(HandlerUpdate::Yielded(event)) => {
-                    admit_events(invocations, self.schedule, [Some(event), None])?;
+                    queue.admit(self.schedule, [Some(event), None]);
                     self.running[index].yielded = true;
                     self.has_yielded = true;
                     index += 1;
@@ -300,11 +449,7 @@ impl Handlers<'_> {
         }
     }
 
-    fn poll_buffered(
-        &mut self,
-        invocations: &mut Invocations,
-        cx: &mut Context<'_>,
-    ) -> io::Result<()> {
+    fn poll_buffered(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> io::Result<()> {
         while let Poll::Ready(Some(outcome)) = self
             .buffered
             .as_mut()
@@ -318,15 +463,15 @@ impl Handlers<'_> {
                     yielded,
                     result,
                 } => {
-                    self.complete(invocations, invocation, system);
-                    admit_events(invocations, self.schedule, [yielded, result?])?;
+                    self.complete(queue.slots, invocation, system);
+                    queue.admit(self.schedule, [yielded, result?]);
                 }
                 Outcome::Yielded(active, event) => {
                     self.buffered
                         .as_mut()
                         .expect("buffered polling")
                         .defer(active);
-                    admit_events(invocations, self.schedule, [Some(event), None])?;
+                    queue.admit(self.schedule, [Some(event), None]);
                 }
             }
         }
@@ -342,8 +487,7 @@ impl Handlers<'_> {
         let mut blocked = 0;
         while blocked < invocation.blocked.len() {
             let system = invocation.blocked[blocked];
-            if !self.schedule.conflicts[system].is_disjoint(&self.released)
-                && self.can_start(system)
+            if !self.schedule.conflicts[system].is_disjoint(self.released) && self.can_start(system)
             {
                 invocation.blocked.remove(blocked);
                 let (pending, follow_ups) = self.start(index, system, cx)?;
@@ -370,7 +514,7 @@ impl Handlers<'_> {
     }
 
     fn can_start(&self, system: usize) -> bool {
-        self.schedule.conflicts[system].is_disjoint(&self.running_systems)
+        self.schedule.conflicts[system].is_disjoint(self.running_systems)
     }
 
     fn start(

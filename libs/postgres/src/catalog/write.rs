@@ -1,8 +1,8 @@
 use super::{
     assembly::{self, CUSTOM_FIELDS},
     entities::{
-        BillingUnit, Capability, CatalogId, CurrencyCode, Operation, ServiceKind, UsageMeter,
-        capability, default_source, model, price_book, provider, rate, rule,
+        BillingUnit, Capability, CurrencyCode, Operation, ServiceKind, UsageMeter, capability,
+        default_source, model, price_book, provider, rate, rule,
     },
     repository::{CatalogScope, personal_revision, public_revision},
 };
@@ -14,7 +14,7 @@ use compallm_core::{
 };
 use sea_orm::{
     ActiveEnum, ActiveModelTrait, ColumnTrait, ConnectionTrait, DbErr, EntityTrait, ExprTrait,
-    QueryFilter, Set,
+    QueryFilter, QueryOrder, Set,
     prelude::BigDecimal,
     sea_query::{Alias, Func, Query},
 };
@@ -49,7 +49,7 @@ async fn lock(
     Ok(())
 }
 
-pub(crate) async fn new_id(db: &PostgresConnection) -> Result<BigDecimal, DbErr> {
+pub(crate) async fn new_id(db: &PostgresConnection) -> Result<i64, DbErr> {
     db.query_one(
         &Query::select()
             .expr(
@@ -63,7 +63,6 @@ pub(crate) async fn new_id(db: &PostgresConnection) -> Result<BigDecimal, DbErr>
     .await?
     .ok_or_else(|| DbErr::Custom("catalog ID unavailable".into()))?
     .try_get_by_index::<i64>(0)
-    .map(BigDecimal::from)
 }
 
 #[db_context::current]
@@ -80,10 +79,14 @@ pub(crate) async fn save(
         lock(connection, provider, &value.id, scope).await?;
         let existing = personal_revision(connection, provider, &value.id, scope).await?;
         let current = existing.as_ref().filter(|row| row.listed);
+        let base_id = base
+            .map(crate::to_bigint)
+            .transpose()
+            .map_err(|error| DbErr::Custom(error.to_string()))?;
         let source = existing
             .as_ref()
-            .and_then(|row| row.based_on_id.clone())
-            .or_else(|| base.map(BigDecimal::from));
+            .and_then(|row| row.based_on_id)
+            .or(base_id);
         let base = match source {
             Some(id) => Some(
                 model::Entity::find_by_id(id)
@@ -98,13 +101,12 @@ pub(crate) async fn save(
         };
         let base_snapshot = current.or(base.as_ref());
         let parent_id = match base_snapshot {
-            Some(row) => row.provider_id.clone(),
+            Some(row) => row.provider_id,
             None => {
                 public_revision(connection, provider)
                     .await?
                     .ok_or_else(|| DbErr::RecordNotFound("catalog provider".into()))?
                     .id
-                    .0
             }
         };
         let value = if let Some(row) = current {
@@ -127,10 +129,11 @@ pub(crate) async fn save(
         let snapshot = Snapshot {
             owner: (Some(organization), Some(actor)),
             provider: parent_id,
+            namespace: None,
             value: &value,
             previous: existing.as_ref(),
             base: base_snapshot,
-            origin: base.as_ref().map(|row| row.id.0.clone()),
+            origin: base.as_ref().map(|row| row.id),
             rule_source: base.as_ref(),
             changed,
         };
@@ -162,9 +165,9 @@ pub(crate) async fn remove(
         if !row.listed || row.based_on_id.is_none() != custom {
             return Ok(false);
         }
-        let revision = &row.revision + 1;
+        let revision = row.revision + 1;
         let mut removed: model::ActiveModel = row.into();
-        removed.id = Set(new_id(connection).await?.into());
+        removed.id = Set(new_id(connection).await?);
         removed.revision = Set(revision);
         removed.listed = Set(false);
         removed.insert(connection).await?;
@@ -175,10 +178,11 @@ pub(crate) async fn remove(
 pub(crate) async fn install_model(
     db: &PostgresConnection,
     value: &ModelCatalog,
-    provider_catalog_id: BigDecimal,
+    parent: &provider::Model,
     organization_id: i64,
-    base_catalog_model_id: Option<BigDecimal>,
-) -> Result<BigDecimal, DbErr> {
+    base_catalog_model_id: Option<i64>,
+    reuse_lineage: bool,
+) -> Result<i64, DbErr> {
     let base = match base_catalog_model_id {
         Some(id) => Some(
             model::Entity::find_by_id(id)
@@ -188,12 +192,11 @@ pub(crate) async fn install_model(
         ),
         None => None,
     };
-    let parent = provider::Entity::find_by_id(provider_catalog_id.clone())
-        .filter(provider::Column::OrganizationId.eq(organization_id))
-        .filter(provider::Column::UserId.is_null())
-        .one(db)
-        .await?
-        .ok_or_else(|| DbErr::RecordNotFound("installed catalog provider revision".into()))?;
+    if parent.organization_id != Some(organization_id) || parent.user_id.is_some() {
+        return Err(DbErr::RecordNotFound(
+            "installed catalog provider revision".into(),
+        ));
+    }
     if let Some(base) = &base {
         if base
             .organization_id
@@ -206,7 +209,7 @@ pub(crate) async fn install_model(
             .as_ref()
             .ok_or_else(|| DbErr::RecordNotFound("provider catalog lineage".into()))?;
         if origin != &base.provider_id {
-            let ids = [origin.clone(), base.provider_id.clone()];
+            let ids = [*origin, base.provider_id];
             let providers = provider::Entity::find()
                 .filter(provider::Column::Id.is_in(ids))
                 .all(db)
@@ -222,23 +225,70 @@ pub(crate) async fn install_model(
     if value.id.is_empty() {
         value.id.clone_from(&value.name);
     }
+    let namespace = format!("installed-{}", parent.resource_id);
+    let previous = if reuse_lineage {
+        model::Entity::find()
+            .filter(model::Column::Namespace.eq(&namespace))
+            .filter(model::Column::OrganizationId.eq(organization_id))
+            .filter(model::Column::UserId.is_null())
+            .filter(model::Column::ResourceKey.eq(&value.id))
+            .order_by_desc(model::Column::Revision)
+            .one(db)
+            .await?
+    } else {
+        None
+    };
+    let changed = [
+        ("inputPriceEnabled", "input_price"),
+        ("outputPriceEnabled", "output_price"),
+        ("cachedPriceEnabled", "cached_price"),
+    ]
+    .into_iter()
+    .filter(|(flag, _)| value.custom_fields.contains(*flag))
+    .map(|(_, field)| field.to_owned())
+    .collect::<Vec<_>>();
     let snapshot = Snapshot {
         owner: (Some(organization_id), None),
-        provider: provider_catalog_id,
+        provider: parent.id,
+        namespace: Some(namespace),
         value: &value,
-        previous: None,
+        previous: previous.as_ref(),
         base: base.as_ref(),
         origin: base.as_ref().and_then(|row| {
             if row.user_id.is_some() {
-                row.based_on_id.clone()
+                row.based_on_id
             } else {
-                Some(row.id.0.clone())
+                Some(row.id)
             }
         }),
         rule_source: base.as_ref(),
-        changed: &[],
+        changed: &changed,
     };
-    Ok(insert_snapshot(db, snapshot).await?.id.0)
+    Ok(insert_snapshot(db, snapshot).await?.id)
+}
+
+pub(crate) async fn revise_installed_model(
+    db: &PostgresConnection,
+    id: i64,
+    value: &ModelCatalog,
+    changed: &[String],
+) -> Result<i64, DbErr> {
+    let previous = model::Entity::find_by_id(id)
+        .one(db)
+        .await?
+        .ok_or_else(|| DbErr::RecordNotFound("installed model definition".into()))?;
+    let snapshot = Snapshot {
+        owner: (previous.organization_id, None),
+        provider: previous.provider_id,
+        namespace: Some(previous.namespace.clone()),
+        value,
+        previous: Some(&previous),
+        base: Some(&previous),
+        origin: previous.based_on_id,
+        rule_source: Some(&previous),
+        changed,
+    };
+    Ok(insert_snapshot(db, snapshot).await?.id)
 }
 
 fn apply_changed(current: &mut ModelCatalog, submitted: ModelCatalog, changed: &[String]) {
@@ -337,11 +387,12 @@ fn apply_changed(current: &mut ModelCatalog, submitted: ModelCatalog, changed: &
 
 struct Snapshot<'a> {
     owner: (Option<i64>, Option<i64>),
-    provider: BigDecimal,
+    provider: i64,
+    namespace: Option<String>,
     value: &'a ModelCatalog,
     previous: Option<&'a model::Model>,
     base: Option<&'a model::Model>,
-    origin: Option<BigDecimal>,
+    origin: Option<i64>,
     rule_source: Option<&'a model::Model>,
     changed: &'a [String],
 }
@@ -353,6 +404,7 @@ async fn insert_snapshot(
     let Snapshot {
         owner,
         provider,
+        namespace,
         value,
         previous,
         base,
@@ -361,19 +413,20 @@ async fn insert_snapshot(
         changed,
     } = snapshot;
     let id = new_id(db).await?;
-    let parent = provider::Entity::find_by_id(provider.clone())
-        .one(db)
-        .await?
-        .ok_or_else(|| DbErr::RecordNotFound("catalog provider revision".into()))?;
     let mut row: model::ActiveModel = base.cloned().map(Into::into).unwrap_or_default();
-    let namespace = if owner.0.is_some() && owner.1.is_none() {
-        format!("installed-{}", parent.resource_id.to_plain_string())
-    } else {
-        parent.namespace
+    let namespace = match namespace {
+        Some(namespace) => namespace,
+        None => {
+            provider::Entity::find_by_id(provider)
+                .one(db)
+                .await?
+                .ok_or_else(|| DbErr::RecordNotFound("catalog provider revision".into()))?
+                .namespace
+        }
     };
-    row.id = Set(id.clone().into());
-    row.resource_id = Set(previous.map_or_else(|| id.clone(), |row| row.resource_id.clone()));
-    row.revision = Set(previous.map_or_else(|| BigDecimal::from(1), |v| &v.revision + 1));
+    row.id = Set(id);
+    row.resource_id = Set(previous.map_or(id, |row| row.resource_id));
+    row.revision = Set(previous.map_or(1, |v| v.revision + 1));
     row.provider_id = Set(provider);
     row.namespace = Set(namespace);
     row.resource_key = Set(value.id.clone());
@@ -464,15 +517,15 @@ async fn insert_snapshot(
     row.set_fields = Set(fields);
     row.price_book_id = Set(write_base_price(db, base, owner, value, changed).await?);
     let row = row.insert(db).await?;
-    write_capabilities(db, value, base, row.id.0.clone(), changed).await?;
+    write_capabilities(db, value, base, row.id, changed).await?;
     if let Some(base) = rule_source {
-        copy_rules(db, base, &row.id.0, owner, value).await?;
+        copy_rules(db, base, row.id, owner, value).await?;
     }
     if let Some(base) = base {
         copy_default_sources(
             db,
-            (default_source::Column::CatalogModelId, &base.id.0),
-            &row.id.0,
+            (default_source::Column::CatalogModelId, base.id),
+            row.id,
         )
         .await?;
     }
@@ -494,15 +547,15 @@ async fn write_base_price(
     owner: (Option<i64>, Option<i64>),
     model: &ModelCatalog,
     changed: &[String],
-) -> Result<Option<BigDecimal>, DbErr> {
-    let parent = match base.and_then(|row| row.price_book_id.clone()) {
+) -> Result<Option<i64>, DbErr> {
+    let parent = match base.and_then(|row| row.price_book_id) {
         Some(id) => price_book::Entity::find_by_id(id).one(db).await?,
         None => None,
     };
     let mut rows = match &parent {
         Some(row) => {
             rate::Entity::find()
-                .filter(rate::Column::PriceBookId.eq(row.id.clone()))
+                .filter(rate::Column::PriceBookId.eq(row.id))
                 .all(db)
                 .await?
         }
@@ -546,13 +599,13 @@ async fn write_base_price(
         explicit_unknown: Set(
             replacements.is_empty() && parent.as_ref().is_some_and(|row| row.explicit_unknown)
         ),
-        source_id: Set(parent.as_ref().and_then(|row| row.source_id.clone())),
+        source_id: Set(parent.as_ref().and_then(|row| row.source_id)),
         ..Default::default()
     }
     .insert(db)
     .await?;
 
-    let mut values = active_rates(rows, &book.id.0);
+    let mut values = active_rates(rows, book.id);
     for (meter, rate) in replacements {
         let currency = rate
             .currency
@@ -566,7 +619,7 @@ async fn write_base_price(
             .map_err(|error| DbErr::Custom(error.to_string()))?;
         if let (Some(amount), Some(quantity), Some(currency)) = (amount, rate.quantity, currency) {
             values.push(rate::ActiveModel {
-                price_book_id: Set(book.id.0.clone()),
+                price_book_id: Set(book.id),
                 meter: Set(meter),
                 amount: Set(Some(amount)),
                 per_quantity: Set(Some(BigDecimal::from(quantity))),
@@ -587,20 +640,20 @@ async fn write_base_price(
     if let Some(parent) = parent {
         copy_default_sources(
             db,
-            (default_source::Column::PriceBookId, &parent.id.0),
-            &book.id.0,
+            (default_source::Column::PriceBookId, parent.id),
+            book.id,
         )
         .await?;
     }
-    Ok(Some(book.id.0))
+    Ok(Some(book.id))
 }
 
-fn active_rates(rows: Vec<rate::Model>, book: &BigDecimal) -> Vec<rate::ActiveModel> {
+fn active_rates(rows: Vec<rate::Model>, book: i64) -> Vec<rate::ActiveModel> {
     rows.into_iter()
         .map(|row| {
             let mut value: rate::ActiveModel = row.into();
             value.id = sea_orm::NotSet;
-            value.price_book_id = Set(book.clone());
+            value.price_book_id = Set(book);
             value
         })
         .collect()
@@ -609,7 +662,7 @@ fn active_rates(rows: Vec<rate::Model>, book: &BigDecimal) -> Vec<rate::ActiveMo
 async fn copy_rules(
     db: &PostgresConnection,
     parent: &model::Model,
-    model_id: &BigDecimal,
+    model_id: i64,
     owner: (Option<i64>, Option<i64>),
     value: &ModelCatalog,
 ) -> Result<(), DbErr> {
@@ -628,12 +681,12 @@ async fn copy_rules(
     };
     let mut copied = Vec::new();
     for mut item in rule::Entity::find()
-        .filter(rule::Column::CatalogModelId.eq(parent.id.clone()))
+        .filter(rule::Column::CatalogModelId.eq(parent.id))
         .all(db)
         .await?
     {
         let book = match &item.then_price_book_id {
-            Some(id) => copy_rule_price(db, id, owner, &overridden_meters).await?,
+            Some(id) => copy_rule_price(db, *id, owner, &overridden_meters).await?,
             None => None,
         };
         let had_price_changes =
@@ -649,7 +702,7 @@ async fn copy_rules(
         }
         let mut active: rule::ActiveModel = item.into();
         active.id = sea_orm::NotSet;
-        active.catalog_model_id = Set(Some(model_id.clone()));
+        active.catalog_model_id = Set(Some(model_id));
         active.then_price_book_id = Set(book);
         copied.push(active);
     }
@@ -663,19 +716,19 @@ async fn copy_rules(
 
 async fn copy_rule_price(
     db: &PostgresConnection,
-    id: &BigDecimal,
+    id: i64,
     owner: (Option<i64>, Option<i64>),
     excluded: &[UsageMeter],
-) -> Result<Option<BigDecimal>, DbErr> {
-    let parent = price_book::Entity::find_by_id(id.clone())
+) -> Result<Option<i64>, DbErr> {
+    let parent = price_book::Entity::find_by_id(id)
         .one(db)
         .await?
         .ok_or_else(|| DbErr::RecordNotFound("catalog rule price book".into()))?;
     if excluded.is_empty() && parent.user_id.is_none() {
-        return Ok(Some(parent.id.0));
+        return Ok(Some(parent.id));
     }
     let rows = rate::Entity::find()
-        .filter(rate::Column::PriceBookId.eq(id.clone()))
+        .filter(rate::Column::PriceBookId.eq(id))
         .all(db)
         .await?;
     let old_len = rows.len();
@@ -687,7 +740,7 @@ async fn copy_rule_price(
         return Ok(None);
     }
     if old_len == rows.len() && parent.user_id.is_none() {
-        return Ok(Some(parent.id.0));
+        return Ok(Some(parent.id));
     }
     let mut book: price_book::ActiveModel = parent.into();
     book.id = sea_orm::NotSet;
@@ -695,30 +748,30 @@ async fn copy_rule_price(
     book.user_id = Set(owner.1);
     let book = book.insert(db).await?;
     if !rows.is_empty() {
-        rate::Entity::insert_many(active_rates(rows, &book.id.0))
+        rate::Entity::insert_many(active_rates(rows, book.id))
             .exec_without_returning(db)
             .await?;
     }
-    copy_default_sources(db, (default_source::Column::PriceBookId, id), &book.id.0).await?;
-    Ok(Some(book.id.0))
+    copy_default_sources(db, (default_source::Column::PriceBookId, id), book.id).await?;
+    Ok(Some(book.id))
 }
 
 async fn copy_default_sources(
     db: &PostgresConnection,
-    (owner, parent_id): (default_source::Column, &BigDecimal),
-    id: &BigDecimal,
+    (owner, parent_id): (default_source::Column, i64),
+    id: i64,
 ) -> Result<(), DbErr> {
     let mut copied = Vec::new();
     for item in default_source::Entity::find()
-        .filter(owner.eq(parent_id.clone()))
+        .filter(owner.eq(parent_id))
         .all(db)
         .await?
     {
         let mut active: default_source::ActiveModel = item.into();
         active.id = sea_orm::NotSet;
         match owner {
-            default_source::Column::PriceBookId => active.price_book_id = Set(Some(id.clone())),
-            _ => active.catalog_model_id = Set(Some(id.clone())),
+            default_source::Column::PriceBookId => active.price_book_id = Set(Some(id)),
+            _ => active.catalog_model_id = Set(Some(id)),
         }
         copied.push(active);
     }
@@ -734,19 +787,19 @@ async fn write_capabilities(
     db: &PostgresConnection,
     value: &ModelCatalog,
     base: Option<&model::Model>,
-    model_id: BigDecimal,
+    model_id: i64,
     changed: &[String],
 ) -> Result<(), DbErr> {
     let mut values = match base {
         Some(row) => capability::Entity::find()
-            .filter(capability::Column::ModelId.eq(row.id.clone()))
+            .filter(capability::Column::ModelId.eq(row.id))
             .all(db)
             .await?
             .into_iter()
             .map(|row| {
                 let capability = row.capability;
                 let mut active: capability::ActiveModel = row.into();
-                active.model_id = Set(model_id.clone().into());
+                active.model_id = Set(model_id);
                 (capability, active)
             })
             .collect::<Vec<_>>(),
@@ -809,7 +862,7 @@ async fn write_capabilities(
                 values.push((
                     db,
                     capability::ActiveModel {
-                        model_id: Set(model_id.clone().into()),
+                        model_id: Set(model_id),
                         capability: Set(db),
                         configuration: Set(json!({})),
                         ..Default::default()
@@ -855,7 +908,7 @@ async fn write_capabilities(
         reasoning.configuration = Set(configuration);
     }
     let mut values: Vec<_> = values.into_iter().map(|(_, value)| value).collect();
-    set_capability_limits(&mut values, model_id.into(), &value.token_limits());
+    set_capability_limits(&mut values, model_id, &value.token_limits());
     if !values.is_empty() {
         capability::Entity::insert_many(values)
             .exec_without_returning(db)
@@ -866,7 +919,7 @@ async fn write_capabilities(
 
 pub(crate) fn set_capability_limits(
     rows: &mut Vec<capability::ActiveModel>,
-    model_id: CatalogId,
+    model_id: i64,
     limits: &ModelLimits,
 ) {
     rows.retain(|row| *row.capability.as_ref() != Capability::TokenLimits);

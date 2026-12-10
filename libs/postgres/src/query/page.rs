@@ -69,7 +69,7 @@ impl<Table: EntityTrait> PagePlan<Table> {
             fields,
         ))
         .map_err(|_| compallm_query::CursorError::Invalid)?;
-        let context = format!("{:x}", Sha256::digest(binding));
+        let context = hex::encode(Sha256::digest(binding));
         let boundary = pagination
             .after
             .as_ref()
@@ -131,6 +131,41 @@ impl<Table: EntityTrait> PagePlan<Table> {
     }
 
     fn seek(&self, values: &[Option<String>], after: bool) -> Result<Condition, QueryCompileError> {
+        let (ascending, _) = direction_flags(self.order[0].1);
+        if self.order.len() > 1
+            && self
+                .order
+                .iter()
+                .zip(values)
+                .all(|(&(col, direction), value)| {
+                    !col.def().is_null()
+                        && direction_flags(direction).0 == ascending
+                        && value.is_some()
+                })
+        {
+            let keys = Expr::tuple(
+                self.order
+                    .iter()
+                    .map(|&(col, _)| Expr::col((Table::default(), col))),
+            );
+            let bounds = self
+                .order
+                .iter()
+                .zip(values)
+                .map(|(&(col, _), value)| {
+                    operation::cast(
+                        value.clone().ok_or(compallm_query::CursorError::Invalid)?,
+                        col.def().get_column_type(),
+                    )
+                })
+                .collect::<Result<Vec<_>, QueryCompileError>>()?;
+            let bounds = Expr::tuple(bounds);
+            return Ok(Condition::all().add(if ascending == after {
+                keys.gt(bounds)
+            } else {
+                keys.lt(bounds)
+            }));
+        }
         let mut branches = Condition::any();
         let mut prefix = Condition::all();
         for (&(col, direction), value) in self.order.iter().zip(values) {

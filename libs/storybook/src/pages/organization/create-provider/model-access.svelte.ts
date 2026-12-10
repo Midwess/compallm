@@ -17,7 +17,8 @@ export function useModelEditAccess() {
           ? { type: 'ProviderModel', id: state.editingModelId }
           : { type: 'Provider', id: state.savedProvider?.id }
         : undefined,
-    enabled: !state.templatePreview && (state.intent !== 'edit' || !!state.savedProvider?.id),
+    enabled: state.intent === 'edit' ? !!state.savedProvider?.id : !state.templatePreview,
   }))
-  return () => (state.templatePreview ? !!state.modelLoaded : permission.allowed)
+  return () =>
+    state.templatePreview ? !!state.modelLoaded && (state.intent !== 'edit' || permission.allowed) : permission.allowed
 }

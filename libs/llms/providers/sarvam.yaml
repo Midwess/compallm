@@ -12,6 +12,7 @@ metadata:
   namespace: sarvam
   revision: '1'
 set:
+  logoUrl: /assets/providers/sarvam.svg
   config_url: https://api.sarvam.ai/v2/models
   connection:
     protocol: openai

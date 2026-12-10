@@ -11,6 +11,7 @@ metadata:
   namespace: cortecs
   revision: '1'
 set:
+  logoUrl: /assets/providers/cortecs.png
   config_url: unknown
   connection:
     protocol: openai

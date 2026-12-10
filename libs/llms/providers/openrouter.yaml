@@ -11,6 +11,7 @@ metadata:
   namespace: openrouter
   revision: '1'
 set:
+  logoUrl: /assets/providers/openrouter.svg
   config_url: https://openrouter.ai/api/v1/models
   connection:
     protocol: openrouter

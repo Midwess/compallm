@@ -3,13 +3,23 @@ query ProviderProvider($providerId: ID!) {
     node {
       id
       name
+      providerCatalogId
       catalog {
+        name
+        headerNames
         logoUrl
         baseUrl
       }
       models {
+        enabled
         id
         catalog {
+          catalogKey
+          headerNames
+          bodyDefaults {
+            key
+            value
+          }
           name
           capabilities
           inputPrice
@@ -27,6 +37,14 @@ query ProviderProvider($providerId: ID!) {
             output {
               configuration {
                 maxTokens
+                thinking {
+                  configuration {
+                    effortMapping {
+                      level
+                      value
+                    }
+                  }
+                }
               }
             }
           }

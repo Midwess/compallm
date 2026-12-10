@@ -11,7 +11,7 @@ use coset::{
     cwt::{ClaimName, ClaimsSet, ClaimsSetBuilder, Timestamp},
     iana,
 };
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use std::time::Duration;
@@ -149,7 +149,7 @@ impl AccessToken {
             .protected(protected)
             .payload(claims)
             .try_create_tag(b"", |message| -> Result<Vec<u8>, AuthError> {
-                let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(secret.as_bytes())
+                let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes())
                     .map_err(|_| AuthError::InvalidConfiguration)?;
                 mac.update(message);
                 Ok(mac.finalize().into_bytes().to_vec())
@@ -182,7 +182,7 @@ impl AccessToken {
             b"",
             || AuthError::InvalidToken,
             |tag, message| {
-                let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(secret.as_bytes())
+                let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes())
                     .map_err(|_| AuthError::InvalidConfiguration)?;
                 mac.update(message);
                 mac.verify_slice(tag).map_err(|_| AuthError::InvalidToken)

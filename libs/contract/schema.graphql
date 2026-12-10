@@ -608,8 +608,9 @@ input ProviderCatalogMatchInput {
 }
 
 input ProviderCatalogModelInput {
-  id: String!
+  id: String
   protocol: TextModelProtocol!
+  configuration: ModelCatalogCustomizeInput
 }
 
 input ProviderCatalogOrderInput {
@@ -1058,12 +1059,16 @@ type ImageGenerationSupport {
 }
 
 type IntegratedModel {
+  enabled: Boolean!
   catalog: IntegratedModelCatalog!
   id: ID!
   integratedProviderId: ID!
 }
 
 type IntegratedModelCatalog {
+  catalogKey: String!
+  headerNames: [String!]!
+  bodyDefaults: [ConfigurationEntry!]!
   name: String!
   protocol: UpstreamProtocol
   path: String
@@ -1075,7 +1080,12 @@ type IntegratedModelCatalog {
   cachedPrice: String
 }
 
+type IntegratedModelPayload {
+  node: IntegratedModel!
+}
+
 type IntegratedProvider {
+  providerCatalogId: ID
   catalog: IntegratedProviderCatalog!
   models: [IntegratedModel!]!
   id: ID!
@@ -1084,6 +1094,8 @@ type IntegratedProvider {
 }
 
 type IntegratedProviderCatalog {
+  name: String!
+  headerNames: [String!]!
   baseUrl: String
   logoUrl: String
   description: String
@@ -1287,6 +1299,12 @@ type Mutation {
   facingModelRouteRemove(facingModelId: ID!, routerId: ID!, routeId: ID!): FacingModelPayload!
   providerLogoUpload(input: ImageUploadInput!): ProviderLogoUploadPayload!
   integratedProviderCreate(input: ProviderCreateFromCatalogInput!): IntegratedProviderPayload!
+  integratedProviderUpdate(id: ID!, input: ProviderPatchInput!): IntegratedProviderPayload!
+  integratedProviderReplaceKey(id: ID!, apiKey: String!): BooleanPayload!
+  integratedProviderDelete(id: ID!): BooleanPayload!
+  integratedModelUpdate(providerId: ID!, id: ID!, input: ModelCatalogCustomizeInput!): IntegratedModelPayload!
+  integratedModelAdd(providerId: ID!, catalogKey: ID!, protocol: TextModelProtocol!): IntegratedModelPayload!
+  integratedModelSetEnabled(providerId: ID!, modelId: ID!, enabled: Boolean!): BooleanPayload!
   integratedModelRemove(integratedProviderId: ID!, integratedModelId: ID!): BooleanPayload!
   modelCatalogCustomize(providerCatalogId: ID!, id: ID!, input: ModelCatalogCustomizeInput!): ModelCatalogPayload!
   modelCatalogCreate(providerCatalogId: ID!, input: ModelCatalogCreateInput!): ModelCatalogPayload!
@@ -1507,18 +1525,26 @@ type ProviderCatalog {
   models(filter: ModelCatalogFilterInput): ModelCatalogConnection!
 }
 
-type ProviderCatalogConnection {
-  edges: [ProviderCatalogEdge!]!
+type ProviderCatalogPayload {
+  node: ProviderCatalog!
+}
+
+type ProviderCatalogSummary {
+  id: ID!
+  name: String!
+  description: String
+  logoUrl: String
+  baseUrl: String
+}
+
+type ProviderCatalogSummaryConnection {
+  edges: [ProviderCatalogSummaryEdge!]!
   pageInfo: PageInfo!
 }
 
-type ProviderCatalogEdge {
+type ProviderCatalogSummaryEdge {
   cursor: String!
-  node: ProviderCatalog!
-}
-
-type ProviderCatalogPayload {
-  node: ProviderCatalog!
+  node: ProviderCatalogSummary!
 }
 
 type ProviderLogoUpload {
@@ -1533,14 +1559,14 @@ type ProviderLogoUploadPayload {
 type Query {
   facingModel(id: ID!): FacingModelPayload
   "Public global provider catalog; defaults to 20 providers and caps pages at 100."
-  providerCatalogs(search: String, filter: ProviderCatalogFilterInput, orderBy: [ProviderCatalogOrderInput!], first: Int, last: Int, before: String, after: String, offset: Int): ProviderCatalogConnection!
+  providerCatalogs(search: String, filter: ProviderCatalogFilterInput, orderBy: [ProviderCatalogOrderInput!], first: Int, last: Int, before: String, after: String, offset: Int): ProviderCatalogSummaryConnection!
   "Public provider defaults with a complete, unpaginated collection of database-ready models."
   providerCatalog(id: ID!): ProviderCatalogPayload
   "Public configuration defaults for one database-ready model, identified within its provider."
   modelCatalog(providerCatalogId: ID!, id: ID!): ModelCatalogPayload
   integratedProviders(first: Int, after: String): IntegratedProviderConnection!
   integratedProvider(id: ID!): IntegratedProviderPayload
-  effectiveProviderCatalogs(search: String, first: Int, after: String): ProviderCatalogConnection!
+  effectiveProviderCatalogs(search: String, first: Int, after: String): ProviderCatalogSummaryConnection!
   effectiveProviderCatalog(id: ID!): ProviderCatalogPayload
   effectiveModelCatalog(providerCatalogId: ID!, id: ID!): ModelCatalogPayload
   passkeys: PasskeySummaryConnection!

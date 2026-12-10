@@ -1704,7 +1704,7 @@ async fn issued_tokens_use_signed_versioned_compression() {
             cwt::{ClaimName, ClaimsSet, Timestamp},
             iana,
         };
-        use hmac::Mac;
+        use hmac::{KeyInit, Mac};
         let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD
             .decode(encoded)
             .unwrap();
@@ -1718,7 +1718,7 @@ async fn issued_tokens_use_signed_versioned_compression() {
             || (),
             |tag, message| {
                 let mut mac =
-                    <hmac::Hmac<sha2::Sha256> as Mac>::new_from_slice(SECRET.as_bytes()).unwrap();
+                    hmac::Hmac::<sha2::Sha256>::new_from_slice(SECRET.as_bytes()).unwrap();
                 mac.update(message);
                 mac.verify_slice(tag).map_err(|_| ())
             },
@@ -1921,7 +1921,7 @@ async fn invalid_signature_is_rejected_before_dictionary_lookup() {
         cwt::{ClaimsSetBuilder, Timestamp},
         iana,
     };
-    use hmac::Mac;
+    use hmac::{KeyInit, Mac};
     use std::sync::atomic::{AtomicUsize, Ordering};
     let fixture = Fixture::new(Some(Fixture::user(UserStatus::Active)));
     let challenge = test_challenge("james@midwess.com", SECRET).unwrap();
@@ -1961,8 +1961,7 @@ async fn invalid_signature_is_rejected_before_dictionary_lookup() {
         )
         .payload(claims)
         .create_tag(b"", |message| {
-            let mut mac =
-                <hmac::Hmac<sha2::Sha256> as Mac>::new_from_slice(SECRET.as_bytes()).unwrap();
+            let mut mac = hmac::Hmac::<sha2::Sha256>::new_from_slice(SECRET.as_bytes()).unwrap();
             mac.update(message);
             mac.finalize().into_bytes().to_vec()
         })

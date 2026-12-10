@@ -10,6 +10,7 @@ metadata:
   namespace: tavily
   revision: '1'
 set:
+  logoUrl: /assets/providers/tavily.svg
   config_url: unknown
   connection:
     baseUrl: https://api.tavily.com

@@ -12,6 +12,7 @@ metadata:
   namespace: vllm
   revision: '1'
 set:
+  logoUrl: /assets/providers/vllm.png
   config_url: unknown
   connection:
     protocol: openai

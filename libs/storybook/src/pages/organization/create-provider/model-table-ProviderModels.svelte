@@ -8,8 +8,6 @@
   import { SectionSurface } from '../../../components/surfaces'
   import { Searchbox } from '../../../components/fields'
   import { Switch } from '../../../components/selection'
-  import { Button } from '../../../components/buttons'
-  import { AlertDialog } from '../../../components/dialog'
   import { Popup } from '../../../components/popup'
   import { ProviderIcon } from '../../../components/provider-icons'
   import { CapabilityIndicator } from '../../../components/capability-icon'
@@ -25,6 +23,8 @@
   const __provider = getCreateProviderController()
   const region = optionalContext(getLoadingContext)
   let initial = $derived(region?.initial ?? false)
+  let availableModelsLoading = $derived(readStore(__provider.store, (state) => state.availableModelsLoading))
+  let catalogError = $derived(readStore(__provider.store, (state) => state.catalogError))
   let readOnly = $derived(readStore(__provider.store, (state) => state.readOnly))
   const controller = untrack(() => getCreateProviderController())
   let templatePreview = $derived(readStore(__provider.store, (state) => state.templatePreview))
@@ -58,23 +58,7 @@
           }))
         : [],
   )
-  const disablePermissions = usePermissionChecks(() =>
-    controller.onDisableIntegratedModel && providerId
-      ? models.map((model) => ({ action: 'provider.model.delete', resourceType: 'ProviderModel', resourceId: model.id }))
-      : [],
-  )
-  let modelToDisable = $state<(typeof models)[number] | undefined>()
-  let disabling = $state(false)
-  async function disableModel() {
-    if (!modelToDisable || disabling) return
-    disabling = true
-    try {
-      await controller.onDisableIntegratedModel?.(modelToDisable.id)
-    } finally {
-      disabling = false
-      modelToDisable = undefined
-    }
-  }
+  let toggling = $state<{ id: string; enabled: boolean } | null>(null)
   let permissionStates = $derived(permissionStatesState.current)
   const editable = (id: string) =>
     templatePreview || permissionStates[intent === 'edit' ? models.findIndex((model) => model.id === id) : 0] === 'allowed'
@@ -85,7 +69,7 @@
     models.filter(
       (model) =>
         `${model.id} ${model.name} ${model.description ?? ''}`.toLowerCase().includes(query.toLowerCase()) &&
-        (templatePreview || status === 'all' || (status === 'enabled') === model.enabled) &&
+        (status === 'all' || (status === 'enabled') === model.enabled) &&
         (protocol === 'all' ||
           (supported(model) &&
             (model.protocol
@@ -107,6 +91,29 @@
   )
   let limit = $derived(page.key === filterKey ? page.limit : pageSize)
   let visible = $derived(filtered.slice(0, limit))
+  const togglePermissions = usePermissionChecks(
+    () =>
+      providerId && controller.onToggleIntegratedModel
+        ? visible.map((model) =>
+            model.persistedId
+              ? {
+                  action: 'provider.model.configuration.update',
+                  resourceType: 'ProviderModel',
+                  resourceId: model.persistedId,
+                }
+              : { action: 'provider.model.create', resourceType: 'Provider', resourceId: providerId },
+          )
+        : [],
+    () =>
+      providerId
+        ? visible.flatMap((model) =>
+            model.persistedId
+              ? [{ resourceType: 'ProviderModel' as const, id: model.persistedId, enabled: model.enabled, providerId }]
+              : [],
+          )
+        : [],
+  )
+  let toggleStatuses = $derived(togglePermissions.current)
   function loadMore() {
     page = { key: filterKey, limit: Math.min(filtered.length, limit + pageSize) }
   }
@@ -155,7 +162,7 @@
         </Table.Row>
       </Table.Header><Table.Body
         items={visible}
-        getKey={(model) => model.id}
+        getKey={(model) => model.catalogRef?.model ?? model.id}
         paging={{ hasMore: visible.length < filtered.length, loading: false, onLoadMore: loadMore }}
       >
         {#snippet children(model)}<Table.Row class="h-12 border-b border-divider last:border-b-0">
@@ -181,7 +188,7 @@
               >
                 {price(value, templatePreview ? model.catalogPriceLabels?.[index] : undefined)}
               </Table.Cell>{/each}<Table.Cell class="p-0 text-left">
-              {#if supported(model) || templatePreview}<Preload
+              {#if (!providerId || model.persistedId) && (supported(model) || templatePreview)}<Preload
                   href={controller.modelHref?.(model.id) ?? '#'}
                   enabled={!!controller.modelHref && !model.id.startsWith('draft:')}
                   aria-label={`Edit ${model.name}`}
@@ -206,10 +213,28 @@ aria-disabled:opacity-50"
                   Edit
                 </Preload>{:else}{/if}
             </Table.Cell><Table.Cell column="enabled" class="p-0 text-right">
-              {#if controller.onDisableIntegratedModel && providerId && disablePermissions.current[models.indexOf(model)] === 'allowed'}
-                <Button type="button" variant="ghost" disabled={disabling} onclick={() => (modelToDisable = model)}>
-                  Disable
-                </Button>
+              {#if controller.onToggleIntegratedModel && providerId}
+                <Switch
+                  aria-label={`Enable ${model.name}`}
+                  checked={toggling?.id === model.id ? toggling.enabled : model.enabled}
+                  disabled={busy ||
+                    toggling !== null ||
+                    toggleStatuses[visible.indexOf(model)] !== 'allowed' ||
+                    (!model.persistedId && !model.protocol)}
+                  onchange={async (event) => {
+                    const target = event.currentTarget
+                    if (toggling) {
+                      target.checked = model.enabled
+                      return
+                    }
+                    toggling = { id: model.id, enabled: target.checked }
+                    try {
+                      await controller.onToggleIntegratedModel?.(model, toggling.enabled)
+                    } finally {
+                      toggling = null
+                    }
+                  }}
+                />
               {:else}<Switch
                   aria-label={`Enable ${model.name}`}
                   name={`models[${models.indexOf(model)}].enabled`}
@@ -219,7 +244,9 @@ aria-disabled:opacity-50"
             </Table.Cell>
           </Table.Row>{/snippet}
       </Table.Body>
-    </Table.Content>{#if !initial && !visible.length}<Table.Empty>
+    </Table.Content>{#if availableModelsLoading}<p class="px-1 py-2 text-xs text-muted-foreground" role="status">
+        Loading catalog models...
+      </p>{:else if !initial && !catalogError && !visible.length}<Table.Empty>
         <p>
           {#if query || status !== 'all' || protocol !== 'all' || capabilities.length > 0}No matching models.{:else}No known
             models for a custom provider.{/if}
@@ -254,21 +281,3 @@ aria-disabled:opacity-50"
       </PermissionRequest>{:else}{/if}
   </div>
 </SectionSurface>
-
-<AlertDialog.Root
-  open={!!modelToDisable}
-  onOpenChange={(open) => {
-    if (!open && !disabling) modelToDisable = undefined
-  }}
->
-  <AlertDialog.Content>
-    <AlertDialog.Header><AlertDialog.Title>Disable {modelToDisable?.name}?</AlertDialog.Title></AlertDialog.Header>
-    <AlertDialog.Body>
-      <AlertDialog.Description>Remove or replace any routes using this model before disabling it.</AlertDialog.Description>
-    </AlertDialog.Body>
-    <AlertDialog.Footer>
-      <Button autofocus type="button" disabled={disabling} onclick={() => (modelToDisable = undefined)}>Cancel</Button>
-      <Button type="button" variant="destructive" disabled={disabling} onclick={disableModel}>Disable model</Button>
-    </AlertDialog.Footer>
-  </AlertDialog.Content>
-</AlertDialog.Root>

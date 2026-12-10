@@ -1,66 +1,36 @@
-use super::super::{
-    World,
-    future_storage::{FutureStorage, StoredFuture},
-    state::ComponentValues,
-};
+use super::super::{World, future_storage::FutureStorage, state::ComponentValues};
 use super::{
     EventMatcher, HandlerPolling,
     buffered::{BUFFER_THRESHOLD, StepSet},
+    scratch::{Lease, Pool},
     system_schedule::{SystemBits, SystemSchedule},
+    wake_set::WakeSet,
 };
-use smallvec::SmallVec;
 use std::{
     future::{Future, poll_fn},
     io,
     ops::Range,
     pin::Pin,
-    task::Poll,
+    task::{Context, Poll},
 };
 
-pub(super) async fn run(
-    schedule: &SystemSchedule,
-    blocks: &[usize],
-    components: &ComponentValues,
-    world: &World,
-    events: EventMatcher<'_>,
-    storage: &mut FutureStorage,
-    polling: HandlerPolling,
-) -> io::Result<()> {
-    for &block in blocks {
-        for step in &schedule.events[block].steps {
-            storage.reset();
-            if step.len() == 1 {
-                schedule.systems[step.start]
-                    .run(components, world, events, storage)
-                    .await?;
-            } else {
-                run_group(
-                    schedule,
-                    step.clone(),
-                    components,
-                    world,
-                    events,
-                    storage,
-                    polling,
-                )
-                .await?;
-            }
-        }
-    }
-    Ok(())
-}
-
-async fn run_group(
-    schedule: &SystemSchedule,
+/// Runs one parallel group to completion.
+///
+/// The returned future owns the group's state directly. An `async fn` would also
+/// keep a second copy of its arguments and pointers from the poll closure to them.
+pub(super) fn run_group<'a>(
+    schedule: &'a SystemSchedule,
     step: Range<usize>,
-    components: &ComponentValues,
-    world: &World,
-    events: EventMatcher<'_>,
-    storage: &FutureStorage,
+    components: &'a ComponentValues,
+    world: &'a World,
+    events: EventMatcher<'a>,
+    storage: &'a FutureStorage,
+    wake_sets: &'a Pool<WakeSet>,
     polling: HandlerPolling,
-) -> io::Result<()> {
-    let mut futures: SmallVec<[Option<StoredFuture<'_>>; 8]> =
-        std::iter::repeat_with(|| None).take(step.len()).collect();
+) -> impl Future<Output = io::Result<()>> + 'a {
+    // The handler futures live in the entity's arena, which resets before every step,
+    // so the dispatch future holds a slice reference instead of eight inline slots.
+    let mut futures = storage.slots(step.len());
     let mut running = SystemBits::new(schedule.systems.len());
     let mut ready = SystemBits::new(schedule.systems.len());
     let mut blocked = SystemBits::new(schedule.systems.len());
@@ -73,17 +43,36 @@ async fn run_group(
         HandlerPolling::Auto | HandlerPolling::Scan => None,
     };
     let can_promote = polling == HandlerPolling::Auto && remaining >= BUFFER_THRESHOLD;
+    // A wide group under Auto polling borrows per-handler wakers and then polls only
+    // the handlers they report, without allocating a set for every step.
+    let mut selective: Option<Lease<'a, WakeSet>> = None;
     for system in step.clone() {
         ready.insert(system);
     }
 
-    poll_fn(|cx| {
+    poll_fn(move |cx| {
         if let Some(set) = &mut buffered {
             while let Poll::Ready(Some((system, result))) = set.poll_next(cx) {
                 result?;
                 running.remove(system);
                 ready.insert_intersection(&schedule.conflicts[system], &blocked);
                 remaining -= 1;
+            }
+        } else if let Some(wakes) = &selective {
+            wakes.register(cx.waker());
+            for offset in wakes.woken() {
+                let Some(future) = futures.get_mut(offset).and_then(Option::as_mut) else {
+                    continue;
+                };
+                let mut handler_cx = Context::from_waker(wakes.waker(offset));
+                if let Poll::Ready(result) = Pin::new(future).poll(&mut handler_cx) {
+                    futures[offset] = None;
+                    let system = step.start + offset;
+                    running.remove(system);
+                    ready.insert_intersection(&schedule.conflicts[system], &blocked);
+                    remaining -= 1;
+                    result?;
+                }
             }
         } else {
             for word in 0..running.words() {
@@ -110,25 +99,34 @@ async fn run_group(
                     continue;
                 }
                 blocked.remove(system);
+                let offset = system - step.start;
                 let mut future = schedule.systems[system].run(components, world, events, storage);
-                match Pin::new(&mut future).poll(cx) {
+                let polled = match &selective {
+                    Some(wakes) => {
+                        Pin::new(&mut future).poll(&mut Context::from_waker(wakes.waker(offset)))
+                    }
+                    None => Pin::new(&mut future).poll(cx),
+                };
+                match polled {
                     Poll::Pending => {
                         running.insert(system);
                         if let Some(set) = &mut buffered {
                             set.push(system, future);
                             registered = true;
                         } else {
-                            futures[system - step.start] = Some(future);
+                            futures[offset] = Some(future);
                             pending += 1;
-                            if can_promote && pending == BUFFER_THRESHOLD {
-                                let mut set =
-                                    Box::new(StepSet::new(HandlerPolling::Bounded, step.len()));
-                                for (offset, slot) in futures.iter_mut().enumerate() {
-                                    if let Some(future) = slot.take() {
-                                        set.push(step.start + offset, future);
+                            if can_promote && selective.is_none() && pending == BUFFER_THRESHOLD {
+                                let mut wakes = wake_sets.lease();
+                                wakes.prepare(step.len());
+                                // The handlers so far registered the group's waker, so each
+                                // is polled once more with its own.
+                                for (offset, slot) in futures.iter().enumerate() {
+                                    if slot.is_some() {
+                                        wakes.mark(offset);
                                     }
                                 }
-                                buffered = Some(set);
+                                selective = Some(wakes);
                                 registered = true;
                             }
                         }
@@ -149,5 +147,4 @@ async fn run_group(
             Poll::Pending
         }
     })
-    .await
 }

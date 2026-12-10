@@ -12,6 +12,7 @@ metadata:
   namespace: nlp-cloud
   revision: '1'
 set:
+  logoUrl: /assets/providers/fallback.svg
   config_url: unknown
   models:
     chatdolphin: nlp-cloud/chatdolphin@1

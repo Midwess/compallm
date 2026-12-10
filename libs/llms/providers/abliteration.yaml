@@ -11,6 +11,7 @@ metadata:
   namespace: abliteration
   revision: '1'
 set:
+  logoUrl: /assets/providers/abliteration-ai.svg
   config_url: unknown
   connection:
     protocol: openai

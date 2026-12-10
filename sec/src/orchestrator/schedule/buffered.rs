@@ -38,6 +38,13 @@ enum BufferedSet<F> {
 }
 
 impl<F: Future> BufferedSet<F> {
+    fn is_empty(&self) -> bool {
+        match self {
+            Self::Growable(futures) => futures.is_empty(),
+            Self::Bounded { primary, overflow } => primary.is_empty() && overflow.is_empty(),
+        }
+    }
+
     fn new(polling: HandlerPolling, capacity: usize) -> Self {
         match polling {
             HandlerPolling::Growable => Self::Growable(FuturesUnordered::with_capacity(capacity)),
@@ -132,18 +139,25 @@ impl<'a> EmittingSet<'a> {
         self.running.poll_next(cx)
     }
 
+    /// Whether a handler is running rather than waiting to resume after emitting.
+    pub(super) fn has_running(&self) -> bool {
+        !self.running.is_empty()
+    }
+
     pub(super) fn defer(&mut self, active: Active<'a>) {
         self.deferred.push(active);
     }
 
-    pub(super) fn resume(&mut self, cx: &Context<'_>) {
+    /// Puts deferred handlers back into the set and reports whether there were any.
+    pub(super) fn resume(&mut self, cx: &Context<'_>) -> bool {
         if self.deferred.is_empty() {
-            return;
+            return false;
         }
         while let Some(active) = self.deferred.pop() {
             self.push(active);
         }
         cx.waker().wake_by_ref();
+        true
     }
 }
 

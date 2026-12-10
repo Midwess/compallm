@@ -374,20 +374,44 @@ export function graphql(str: `mutation IntegratedModelSetEnabled($providerId: ID
 `): IntegratedModelSetEnabledStore;
 export function graphql(str: `mutation IntegratedModelUpdate($providerId: ID!, $id: ID!, $input: ModelCatalogCustomizeInput!) {
   integratedModelUpdate(providerId: $providerId, id: $id, input: $input) {
-    node { id catalog { name path contextTokens inputPrice outputPrice cachedPrice headerNames } }
+    node {
+      id
+      catalog {
+        name
+        path
+        contextTokens
+        inputPrice
+        outputPrice
+        cachedPrice
+        headerNames
+      }
+    }
   }
 }
 `): IntegratedModelUpdateStore;
 export function graphql(str: `mutation IntegratedProviderDelete($id: ID!) {
-  integratedProviderDelete(id: $id) { node }
+  integratedProviderDelete(id: $id) {
+    node
+  }
 }
 `): IntegratedProviderDeleteStore;
 export function graphql(str: `mutation IntegratedProviderReplaceKey($id: ID!, $apiKey: String!) {
-  integratedProviderReplaceKey(id: $id, apiKey: $apiKey) { node }
+  integratedProviderReplaceKey(id: $id, apiKey: $apiKey) {
+    node
+  }
 }
 `): IntegratedProviderReplaceKeyStore;
 export function graphql(str: `mutation IntegratedProviderUpdate($id: ID!, $input: ProviderPatchInput!) {
-  integratedProviderUpdate(id: $id, input: $input) { node { id name catalog { baseUrl headerNames } } }
+  integratedProviderUpdate(id: $id, input: $input) {
+    node {
+      id
+      name
+      catalog {
+        baseUrl
+        headerNames
+      }
+    }
+  }
 }
 `): IntegratedProviderUpdateStore;
 export function graphql(str: `mutation OnboardingAnalyticUserProfilePut($analyticUserProfilePutInput: AnalyticUserProfilePutInput!) {

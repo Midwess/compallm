@@ -6,12 +6,16 @@ license.workspace = true
 publish = false
 
 [dependencies]
+codec = { path = "../libs/codec" }
+compallm-core.workspace = true
+compallm-postgres.workspace = true
 futures-util = { workspace = true, features = ["io", "std"] }
 http = "1"
 file-temp = { path = "../libs/file-temp" }
 futures-io.workspace = true
 tokio-uring.workspace = true
 reusable-box-future = "0.2"
+sea-orm.workspace = true
 sec = { path = "../sec" }
 
 [lints]

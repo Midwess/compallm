@@ -9,7 +9,7 @@ pub use error::AuthError;
 pub use service::{AuthService, TokenLifetimes};
 pub use session::{Session, SessionMetadata};
 pub use token::{
-    AccessToken, EmailOtpAccessToken, EncryptedAccessToken, EncryptedToken, RefreshToken,
+    AccessToken, EmailOtpAccessToken, EncryptedAccessToken, EncryptedToken, LlmToken, RefreshToken,
     TokenValidity, UserAccessToken,
 };
 pub use token::{EmailOtpChallenge, IssuedEmailOtp, UserTokens};

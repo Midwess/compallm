@@ -9,12 +9,16 @@ use compallm_api::http::{
     uring,
 };
 use hero::cancellation::{CancellationToken, FutureExtension};
+use sea_orm::DatabaseConnection;
 use std::{io, net::SocketAddr, time::Duration};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpStream,
     sync::{Notify, oneshot},
 };
+
+#[path = "support/llm_key.rs"]
+mod llm_key;
 
 #[tokio::test]
 async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> anyhow::Result<()> {
@@ -40,9 +44,16 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
             .route("/api/echo", post(|body: Bytes| async { body }));
         let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
-        let server = tokio::spawn(uring::serve(listener, app, frontend, async {
-            let _ = shutdown.await;
-        }));
+        let server = tokio::spawn(uring::serve(
+            listener,
+            app,
+            frontend,
+            llm_key::database([Some(true)]),
+            llm_key::verification_key(),
+            async {
+                let _ = shutdown.await;
+            },
+        ));
 
         let mut axum = TcpStream::connect(address).await?;
         let peer = axum.local_addr()?.to_string();
@@ -69,29 +80,41 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         }
         assert_eq!(read_response(&mut axum).await?, (200, payload));
 
-        axum.write_all(b"POST /llm HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
+        axum.write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
             .await?;
         assert_eq!(read_response(&mut axum).await?.0, 421);
         assert_eq!(axum.read(&mut [0]).await?, 0);
 
-        let mut llm = TcpStream::connect(address).await?;
-        llm.write_all(b"POST /l").await?;
-        llm.write_all(b"lm?stream=1 HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\nbody")
+        let mut ollama = TcpStream::connect(address).await?;
+        ollama
+            .write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\n")
             .await?;
+        assert_eq!(read_response(&mut ollama).await?.0, 401);
+
+        let mut llm = TcpStream::connect(address).await?;
+        llm.write_all(b"POST /v1beta/models/gemini:streamGenerate")
+            .await?;
+        let rest = format!(
+            "Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\nContent-Length: 4\r\n\r\nbody",
+            llm_key::token(),
+        );
+        llm.write_all(rest.as_bytes()).await?;
         assert_eq!(read_response(&mut llm).await?.0, 501);
         assert_eq!(llm.read(&mut [0]).await?, 0);
 
         let mut partial = TcpStream::connect(address).await?;
-        partial.write_all(b"GET /llm HTTP/1.1\r\nHost:").await?;
+        partial
+            .write_all(b"GET /v1/messages HTTP/1.1\r\nHost:")
+            .await?;
 
         let mut llm = TcpStream::connect(address).await?;
-        llm.write_all(b"GET /llm/v1/models HTTP/1.1\r\nHost: localhost\r\n\r\n")
+        llm.write_all(b"GET /api/chat/unknown HTTP/1.1\r\nHost: localhost\r\n\r\n")
             .await?;
-        assert_eq!(read_response(&mut llm).await?.0, 405);
+        assert_eq!(read_response(&mut llm).await?.0, 404);
 
         let mut malformed = TcpStream::connect(address).await?;
         malformed
-            .write_all(b"GET /llm HTTP/1.1\r\nBroken header\r\n\r\n")
+            .write_all(b"GET /v1/messages HTTP/1.1\r\nBroken header\r\n\r\n")
             .await?;
         assert_eq!(malformed.read(&mut [0]).await?, 0);
 
@@ -99,7 +122,8 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         assert_eq!(read_response(&mut partial).await?.0, 405);
 
         let mut idle = TcpStream::connect(address).await?;
-        idle.write_all(b"GET /llm HTTP/1.1\r\nHost:").await?;
+        idle.write_all(b"GET /v1/messages HTTP/1.1\r\nHost:")
+            .await?;
         stop.send(()).expect("server awaiting shutdown");
         server.await??;
         match idle.read(&mut [0]).await {
@@ -138,9 +162,16 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
         );
         let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
-        let mut server = tokio::spawn(uring::serve(listener, app, frontend, async {
-            let _ = shutdown.await;
-        }));
+        let mut server = tokio::spawn(uring::serve(
+            listener,
+            app,
+            frontend,
+            DatabaseConnection::default(),
+            llm_key::verification_key(),
+            async {
+                let _ = shutdown.await;
+            },
+        ));
         let mut stream = TcpStream::connect(address).await?;
         stream
             .write_all(b"GET /api/wait HTTP/1.1\r\nHost: localhost\r\n\r\n")

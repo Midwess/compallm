@@ -94,11 +94,13 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         let mut llm = TcpStream::connect(address).await?;
         llm.write_all(b"POST /v1beta/models/gemini:streamGenerate")
             .await?;
+        let body = format!(r#"{{"contents":[{{"parts":[{{"text":"{}"}}]}}]}}"#, "x".repeat(5000));
         let rest = format!(
-            "Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\nContent-Length: 4\r\n\r\nbody",
-            llm_key::token(),
+            "Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\nContent-Length: {}\r\n\r\n",
+            llm_key::token(), body.len(),
         );
-        llm.write_all(rest.as_bytes()).await?;
+        llm.write_all(&[rest.as_bytes(), &body.as_bytes()[..17]].concat()).await?;
+        llm.write_all(&body.as_bytes()[17..]).await?;
         assert_eq!(read_response(&mut llm).await?.0, 501);
         assert_eq!(llm.read(&mut [0]).await?, 0);
 

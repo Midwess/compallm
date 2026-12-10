@@ -38,7 +38,7 @@ pub(in crate::router) async fn authorization(
         }
         Some(RequestProtocol::Responses) => authorize_openai_responses(headers),
         Some(RequestProtocol::Messages) => authorize_anthropic_messages(headers),
-        Some(RequestProtocol::Gemini) => authorize_google_gemini(headers),
+        Some(RequestProtocol::Gemini(_)) => authorize_google_gemini(headers),
         Some(RequestProtocol::OllamaChat) => authorize_ollama_chat(headers),
         None => None,
     };

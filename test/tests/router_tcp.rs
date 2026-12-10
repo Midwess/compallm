@@ -1,4 +1,7 @@
-use axum::http::{HeaderMap, HeaderValue, Method, header::AUTHORIZATION};
+use axum::http::{
+    HeaderMap, HeaderValue, Method,
+    header::{AUTHORIZATION, CONTENT_LENGTH},
+};
 use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use hmac::{Hmac, KeyInit, Mac};
@@ -48,6 +51,8 @@ fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<()> {
                 AUTHORIZATION,
                 HeaderValue::from_str(&format!("Bearer {}", llm_key::token()))?,
             );
+            let body = br#"{"model":"test","input":"hello"}"#;
+            headers.insert(CONTENT_LENGTH, body.len().into());
 
             let connection = storage.open(
                 stream,
@@ -55,7 +60,7 @@ fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<()> {
                 Method::POST,
                 "/v1/responses".into(),
                 headers,
-                &[],
+                body,
             );
             router.on_connection(connection).await?;
             let mut response = Vec::new();
@@ -96,6 +101,7 @@ fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result<()> {
                     Some(true),
                     Some(true),
                     Some(true),
+                    Some(true),
                     None,
                     Some(false),
                 ]),
@@ -113,6 +119,7 @@ fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result<()> {
                 ("/api/chat", &[bearer], 501),
                 ("/v1/messages", &[anthropic], 501),
                 ("/v1beta/models/gemini:generateContent", &[gemini], 501),
+                ("/api/chat", &[bearer], 400),
                 ("/v1/responses", &[bearer], 401),
                 ("/v1/responses", &[bearer], 401),
                 ("/v1/responses", &[anthropic], 401),
@@ -133,8 +140,16 @@ fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result<()> {
                 for &(name, value) in credentials {
                     headers.append(name.parse::<axum::http::HeaderName>()?, value.parse()?);
                 }
+                let body: &[u8] = match (path, expected) {
+                    (_, 400) => b"{",
+                    ("/v1/messages", 501) => br#"{"model":"test","max_tokens":10,"messages":[{"role":"user","content":"hello"}]}"#,
+                    ("/v1beta/models/gemini:generateContent", 501) => br#"{"contents":[{"parts":[{"text":"hello"}]}]}"#,
+                    (_, 501) => br#"{"model":"test","messages":[{"role":"user","content":"hello"}]}"#,
+                    _ => b"",
+                };
+                headers.insert(CONTENT_LENGTH, body.len().into());
                 let connection =
-                    storage.open(stream, peer, Method::POST, path.into(), headers, &[]);
+                    storage.open(stream, peer, Method::POST, path.into(), headers, body);
                 router.on_connection(connection).await?;
                 let mut response = Vec::new();
                 client.read_to_end(&mut response).await?;

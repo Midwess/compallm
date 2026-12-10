@@ -11,6 +11,7 @@ pub(super) enum Target {
     Llm {
         socket: TcpStream,
         prefix: Prefix,
+        body_start: usize,
         method: Method,
         url: String,
         headers: HeaderMap,
@@ -67,6 +68,7 @@ pub(super) async fn inspect(socket: TcpStream, buffers: &RingBuffers) -> io::Res
                     return Ok(Target::Llm {
                         socket: pending.0.take().expect("inspected request socket"),
                         prefix,
+                        body_start: line_end,
                         method,
                         url,
                         headers,

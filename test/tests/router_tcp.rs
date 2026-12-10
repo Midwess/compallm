@@ -1,7 +1,7 @@
 use axum::http::{HeaderMap, HeaderValue, Method, header::AUTHORIZATION};
 use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use router::{Router, connection::ConnectionStorage};
 use sec::tasks::uring_task::UringRuntime;
 use sha2::Sha256;
@@ -19,7 +19,7 @@ fn llm_key_decodes_identity_and_matches_the_stored_verifier() -> anyhow::Result<
     assert_eq!(token.organization_id(), 7000000000000000000);
     assert_eq!(token.user_id(), 7000000000000000101);
     assert_eq!(token.api_key_id(), 7000000000000090001);
-    let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(&key)?;
+    let mut mac = Hmac::<Sha256>::new_from_slice(&key)?;
     mac.update(b"1");
     let stored = mac.finalize().into_bytes();
     assert!(token.matches_digest(&stored));

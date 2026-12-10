@@ -1,7 +1,7 @@
 use crate::authentication::AuthError;
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use hkdf::Hkdf;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use serde::Deserialize;
 use sha2::Sha256;
 use std::borrow::Cow;
@@ -87,7 +87,7 @@ impl LlmToken {
             return Err(AuthError::InvalidToken);
         }
 
-        let mut mac = <Hmac<Sha256> as Mac>::new_from_slice(verification_key)
+        let mut mac = Hmac::<Sha256>::new_from_slice(verification_key)
             .map_err(|_| AuthError::InvalidConfiguration)?;
         mac.update(secret.as_bytes());
         Ok(Self {

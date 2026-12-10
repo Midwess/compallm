@@ -226,13 +226,19 @@ impl Worker {
             request_target::Target::Llm {
                 socket,
                 prefix,
+                body_start,
                 method,
                 url,
                 headers,
             } => {
-                let connection =
-                    self.storage
-                        .open(socket, peer, method, url, headers, prefix.as_ref());
+                let connection = self.storage.open(
+                    socket,
+                    peer,
+                    method,
+                    url,
+                    headers,
+                    &prefix.as_ref()[body_start..],
+                );
                 drop(prefix);
                 if let Ok(Err(error)) = self
                     .router

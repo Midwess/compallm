@@ -4,6 +4,8 @@ mod reject;
 
 use crate::connection::Connection;
 use handler::authorization::{self, GatewayAuthentication, LlmVerificationKey};
+use handler::decode::{self, RequestDecode};
+use handler::response_preset::ResponsePreset;
 use protocol::RequestProtocol;
 use sea_orm::DatabaseConnection;
 use sec::{Components, Mut, Orchestrator, World};
@@ -29,13 +31,14 @@ impl Router {
 
     /// Drives the connection on the current worker.
     pub async fn on_connection(&self, connection: Connection) -> io::Result<()> {
-        use ConnectionEvent::{Connected, HeaderReceived};
+        use ConnectionEvent::{Connected, Decode, HeaderReceived};
 
         let schedule = Orchestrator::new(sec::orchestrator! {
             on HeaderReceived {
                 async protocol::detect_protocol;
                 async authorization::authorization;
             }
+            on Decode { async decode::decode_request; }
             on Connected { async write_placeholder_response; }
         })?;
 
@@ -44,12 +47,30 @@ impl Router {
             connection,
             None::<RequestProtocol>,
             GatewayAuthentication::Ok(None),
+            RequestDecode::default(),
         ));
         schedule
             .dispatch(&HeaderReceived, &mut components, &self.world)
             .await?;
         if Self::reject_request(&components).await? {
             return Ok(());
+        }
+
+        schedule
+            .dispatch(&Decode, &mut components, &self.world)
+            .await?;
+        let rejection = match *components.read::<RequestDecode>()? {
+            RequestDecode::Rejected(response) => Some(response),
+            RequestDecode::Decoded { model: Some(_) } => None,
+            RequestDecode::Decoded { model: None } => Some(ResponsePreset::BadRequest),
+            RequestDecode::Pending => return Err(io::Error::other("request decoding did not run")),
+        };
+        if let Some(response) = rejection {
+            return components
+                .write::<Connection>()?
+                .write_all(response.as_bytes())
+                .await
+                .0;
         }
 
         // TODO: Resolve and authorize the model, then stream inference and record usage.
@@ -60,7 +81,6 @@ impl Router {
 }
 
 async fn write_placeholder_response(mut connection: Mut<'_, Connection>) -> io::Result<()> {
-    let response: &[u8] =
-        b"HTTP/1.1 501 Not Implemented\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-    connection.write_all(response).await.0
+    let response = ResponsePreset::NotImplemented;
+    connection.write_all(response.as_bytes()).await.0
 }

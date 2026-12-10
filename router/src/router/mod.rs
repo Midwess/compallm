@@ -1,16 +1,16 @@
-mod authorization;
 pub mod events;
-pub mod protocol;
+pub mod handler;
 mod reject;
 
 use crate::connection::Connection;
-use authorization::{GatewayAuthentication, LlmVerificationKey};
+use handler::authorization::{self, GatewayAuthentication, LlmVerificationKey};
 use protocol::RequestProtocol;
 use sea_orm::DatabaseConnection;
 use sec::{Components, Mut, Orchestrator, World};
 use std::io;
 
 pub use events::ConnectionEvent;
+pub use handler::protocol;
 pub use protocol::{Protocol, is_llm_target};
 
 /// Runs the Router schedule on the worker that owns the TCP connection.

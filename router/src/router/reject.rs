@@ -1,4 +1,4 @@
-use super::{Router, authorization::GatewayAuthentication, protocol::RequestProtocol};
+use super::{Router, handler::authorization::GatewayAuthentication, protocol::RequestProtocol};
 use crate::connection::Connection;
 use http::Method;
 use sec::Components;

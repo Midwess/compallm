@@ -33,7 +33,7 @@ settings:
     max_fields: 512
     max_tokens: 15000
   auth:
-    jwt_secret: "<%= get_env(name="AUTH_JWT_SECRET") %>"
+    jwt_secret: "<%= get_env(name="SECRET_KEY") %>"
     user_token_ttl_seconds: 1800
     refresh_token_ttl_seconds: 2592000
 

@@ -12,7 +12,7 @@ use http::Uri;
 use sec::{Mut, Read};
 use std::io;
 
-pub(super) async fn detect_protocol(
+pub(in crate::router) async fn detect_protocol(
     connection: Read<'_, Connection>,
     mut protocol: Mut<'_, Option<RequestProtocol>>,
 ) -> io::Result<()> {
@@ -29,7 +29,7 @@ pub enum Protocol<'path> {
     OllamaChat,
 }
 
-pub(super) enum RequestProtocol {
+pub(in crate::router) enum RequestProtocol {
     ChatCompletions,
     Responses,
     Messages,

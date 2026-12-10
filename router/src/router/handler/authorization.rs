@@ -14,13 +14,13 @@ use sea_orm::{
 use sec::{Mut, Read, Res};
 use std::io;
 
-pub(super) struct LlmVerificationKey(pub(super) [u8; 32]);
-pub(super) type GatewayAuthentication = Result<Option<LlmToken>, DbErr>;
+pub(in crate::router) struct LlmVerificationKey(pub(in crate::router) [u8; 32]);
+pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, DbErr>;
 
 const ANTHROPIC_API_KEY: &str = "x-api-key";
 const GEMINI_API_KEY: &str = "x-goog-api-key";
 
-pub(super) async fn authorization(
+pub(in crate::router) async fn authorization(
     connection: Read<'_, Connection>,
     protocol: Read<'_, Option<RequestProtocol>>,
     key: Res<'_, LlmVerificationKey>,

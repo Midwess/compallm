@@ -2,7 +2,7 @@ pub mod sse;
 pub mod text;
 
 pub use sse::{CitationDelta, SSETextResponseComponent, StreamChoices, TextDelta, ToolCallDelta};
-pub use text::{ResponseMessage, TextResponseComponent};
+pub use text::{GeminiGrounding, ResponseMessage, TextResponseComponent};
 
 use crate::json::JsonView;
 
@@ -10,6 +10,19 @@ use crate::json::JsonView;
 pub enum CitationFormat {
     Anthropic,
     OpenAIResponses,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResponseScope {
+    Response,
+    Choice(u32),
+    OutputItem(u32),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CompletionStatus {
+    Completed,
+    Incomplete,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -21,12 +34,26 @@ pub enum IncompleteReason<S = String> {
 }
 
 impl<S> IncompleteReason<S> {
-    fn map_text<T>(self, convert: impl FnOnce(S) -> T) -> IncompleteReason<T> {
+    pub(super) fn map_text<T>(self, convert: impl FnOnce(S) -> T) -> IncompleteReason<T> {
         match self {
             Self::OutputLimit => IncompleteReason::OutputLimit,
             Self::ContentFilter => IncompleteReason::ContentFilter,
             Self::Other(value) => IncompleteReason::Other(convert(value)),
             Self::Unspecified => IncompleteReason::Unspecified,
+        }
+    }
+}
+
+impl IncompleteReason {
+    pub(crate) fn from_finish_reason(reason: &str) -> Option<Self> {
+        match reason {
+            "length"
+            | "max_tokens"
+            | "max_output_tokens"
+            | "MAX_TOKENS"
+            | "model_context_window_exceeded" => Some(Self::OutputLimit),
+            "content_filter" | "SAFETY" => Some(Self::ContentFilter),
+            _ => None,
         }
     }
 }
@@ -60,7 +87,23 @@ pub struct ResponseUsage<S = String> {
     pub is_byok: Option<bool>,
     pub prompt_tokens_details: Option<JsonView<S>>,
     pub completion_tokens_details: Option<JsonView<S>>,
+    pub timing: ResponseTiming,
     pub cost_details: Option<JsonView<S>>,
+}
+
+/// Durations measured by the provider, in nanoseconds.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ResponseTiming {
+    pub total_duration: Option<u64>,
+    pub load_duration: Option<u64>,
+    pub prompt_eval_duration: Option<u64>,
+    pub eval_duration: Option<u64>,
+}
+
+impl ResponseTiming {
+    pub(crate) fn is_empty(self) -> bool {
+        self == Self::default()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -71,7 +114,10 @@ pub struct ResponseError<S = String> {
 }
 
 impl<S> ResponseMetadata<S> {
-    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ResponseMetadata<T> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ResponseMetadata<T> {
         ResponseMetadata {
             id: convert(self.id),
             created: self.created,
@@ -117,6 +163,7 @@ impl<S> ResponseUsage<S> {
             completion_tokens_details: self
                 .completion_tokens_details
                 .map(|value| value.map_text(&mut convert)),
+            timing: self.timing,
             cost_details: self.cost_details.map(|value| value.map_text(convert)),
         }
     }
@@ -132,5 +179,13 @@ impl<S> ResponseError<S> {
             message: convert(self.message),
             metadata: self.metadata.map(|value| value.map_text(convert)),
         }
+    }
+}
+
+impl ResponseMetadata<()> {
+    pub(in crate::llm::text) fn response_timestamp() -> u64 {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |duration| duration.as_secs())
     }
 }

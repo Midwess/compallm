@@ -100,11 +100,12 @@ impl Capture {
         )
     }
 
-    pub(super) fn deserialize<'de, T: Deserialize<'de>>(
+    pub(super) fn deserialize_seed<'de, S: DeserializeSeed<'de>>(
         &'de self,
         source: &'de str,
         inner: &mut super::decoder::JsonParser,
-    ) -> Result<T, serde_json::Error> {
+        seed: S,
+    ) -> Result<S::Value, serde_json::Error> {
         let mut decoder = TokenDeserializer {
             capture: self,
             source,
@@ -112,7 +113,7 @@ impl Capture {
             borrowed_text: Some(&self.text),
             inner: Some(inner),
         };
-        let value = T::deserialize(&mut decoder)?;
+        let value = seed.deserialize(&mut decoder)?;
         if decoder.position != self.entries.len() {
             return Err(serde::de::Error::custom("unconsumed JSON tokens"));
         }
@@ -306,7 +307,22 @@ impl<'de> Deserializer<'de> for &mut TokenDeserializer<'_, 'de> {
         name: &'static str,
         visitor: V,
     ) -> Result<V::Value, Self::Error> {
-        if name == "codec::json::collection" {
+        if name == "codec::json::collection_or_text"
+            && matches!(self.peek()?.token, Token::String(_))
+        {
+            return self.deserialize_str(visitor);
+        }
+        if name == "codec::json::collection_or_value"
+            && !matches!(self.peek()?.token, Token::ArrayStart)
+        {
+            return self.deserialize_any(visitor);
+        }
+        if matches!(
+            name,
+            "codec::json::collection"
+                | "codec::json::collection_or_text"
+                | "codec::json::collection_or_value"
+        ) {
             if !matches!(self.peek()?.token, Token::ArrayStart) {
                 return Err(serde::de::Error::custom("expected collection array"));
             }

@@ -208,23 +208,34 @@ impl Decoder for AnthropicTextResponseDecoder {
                     .deserialize_current::<ErrorWire<'_>>(source)?
                     .into(),
             ),
-            Ready::Value(Pending::Content) => self
-                .json
-                .deserialize_current::<Block<'_>>(source)?
-                .try_into()
-                .map_err(Self::Error::InvalidResponse)?,
+            Ready::Value(Pending::Content) => {
+                let view = self
+                    .json
+                    .deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
+                    .0;
+                if super::component::Block::is_hosted_tool_block(view) {
+                    C::HostedToolBlock(view)
+                } else {
+                    self.json
+                        .deserialize_current::<Block<'_>>(source)?
+                        .try_into()
+                        .map_err(Self::Error::InvalidResponse)?
+                }
+            }
             Ready::Metadata => C::Metadata(self.metadata()?),
             Ready::Stop => {
                 let native = match self.json.current(source)? {
                     T::ValueString(_, value) => Some(value),
                     _ => None,
                 };
-                C::StopReason {
+                C::FinishReason {
+                    scope: crate::llm::text::component::ResponseScope::Response,
                     normalized: native.map(StopReason::normalize),
                     native,
                 }
             }
-            Ready::MissingStop => C::StopReason {
+            Ready::MissingStop => C::FinishReason {
+                scope: crate::llm::text::component::ResponseScope::Response,
                 normalized: None,
                 native: None,
             },

@@ -22,6 +22,8 @@ pub struct OpenAIResponseRequestEncoder<'model> {
     has_messages: bool,
     reasoning_effort: Option<crate::llm::text::component::ReasoningEffort>,
     reasoning_written: bool,
+    instructions_written: bool,
+    continuation_written: Option<Field>,
 }
 
 impl<'model> OpenAIResponseRequestEncoder<'model> {
@@ -37,6 +39,8 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
             has_messages: false,
             reasoning_effort: configuration.reasoning_effort,
             reasoning_written: false,
+            instructions_written: false,
+            continuation_written: None,
         }
     }
 
@@ -45,24 +49,36 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         component: &TextRequestComponent<S>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, RequestEncodeError> {
+        let TextRequestComponent::Message(message) = component else {
+            return Err(RequestEncodeError::InvalidState);
+        };
+        if message.reasoning.is_some() || message.reasoning_content.is_some() {
+            return Err(RequestEncodeError::InvalidState);
+        }
+        let reasoning = MessageOutput::reasoning_output(message)
+            .map_err(|_| RequestEncodeError::InvalidState)?;
+        let prefix = usize::from(reasoning.is_some());
+        let count = MessageOutput::item_count(message) + prefix;
+        if count == 0 {
+            return Err(RequestEncodeError::InvalidState);
+        }
         let mut written = match self.request.prepare_messages(output)? {
             EncoderStatus::ComponentFinished { written } => written,
             status => return Ok(status),
         };
-        let TextRequestComponent::Message(message) = component else {
-            return Err(RequestEncodeError::InvalidState);
-        };
-        let count = super::component::message::item_count(message);
-        if count == 0 {
-            return Err(RequestEncodeError::InvalidState);
-        }
         loop {
-            let value = MessageOutput::try_from((message, self.message_index))
-                .map_err(|_| RequestEncodeError::InvalidState)?;
-            match self
-                .request
-                .encode_value(None, &value, &mut output[written..])?
+            let status = if self.message_index == 0
+                && let Some(value) = &reasoning
             {
+                self.request
+                    .encode_value(None, value, &mut output[written..])?
+            } else {
+                let value = MessageOutput::try_from((message, self.message_index - prefix))
+                    .map_err(|_| RequestEncodeError::InvalidState)?;
+                self.request
+                    .encode_value(None, &value, &mut output[written..])?
+            };
+            match status {
                 EncoderStatus::NeedOutput { written: count } => {
                     return Ok(EncoderStatus::NeedOutput {
                         written: written + count,
@@ -87,6 +103,11 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         result: Result<EncoderStatus, RequestEncodeError>,
     ) -> Result<EncoderStatus, RequestEncodeError> {
         if matches!(&result, Ok(EncoderStatus::ComponentFinished { .. })) {
+            if let field @ Some(Field::PreviousResponseId | Field::Conversation) =
+                self.request.field()
+            {
+                self.continuation_written = field;
+            }
             self.has_model |= self.request.field() == Some(Field::Model);
             self.reasoning_written |= self.request.field() == Some(Field::Reasoning);
         }
@@ -95,7 +116,10 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
     }
 
     fn finalize(&mut self, output: &mut [u8]) -> Result<EncoderStatus, RequestEncodeError> {
-        if self.request.field().is_some() || !self.has_model || !self.has_messages {
+        if self.request.field().is_some()
+            || !self.has_model
+            || (!self.has_messages && self.continuation_written != Some(Field::Conversation))
+        {
             return Err(RequestEncodeError::Incomplete);
         }
         self.request.start_finalizing();
@@ -160,7 +184,14 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             return Ok(EncoderStatus::Finished { written: 0 });
         }
         if let Some(component) = component.as_deref() {
-            let field = Field::from(component);
+            let field = if matches!(component, C::Message(message) if message.role == crate::llm::text::component::Role::System)
+                && !self.instructions_written
+                && !self.request.messages_started()
+            {
+                Field::Instructions
+            } else {
+                Field::from(component)
+            };
             if self.request.field().is_none() {
                 match component {
                     C::Model(value)
@@ -171,7 +202,19 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                         self.request.poison();
                         return Err(RequestEncodeError::InvalidState);
                     }
+                    C::PreviousResponseId(id) | C::ConversationId(id)
+                        if id.as_ref().is_empty() || self.continuation_written.is_some() =>
+                    {
+                        self.request.poison();
+                        return Err(RequestEncodeError::InvalidState);
+                    }
                     C::MaxTokens(0) => {
+                        self.request.poison();
+                        return Err(RequestEncodeError::InvalidState);
+                    }
+                    C::Include(value)
+                        if !super::component::IncludeInput::is_include_array(value.borrowed()) =>
+                    {
                         self.request.poison();
                         return Err(RequestEncodeError::InvalidState);
                     }
@@ -186,8 +229,41 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
         }
 
         let mut token = match component.as_deref() {
+            Some(C::PreviousResponseId(id)) => {
+                JsonToken::ValueString(Some("previous_response_id"), id.as_ref())
+            }
+            Some(C::ConversationId(id)) => {
+                JsonToken::ValueString(Some("conversation"), id.as_ref())
+            }
+            Some(C::Store(value)) => JsonToken::ValueBoolean(Some("store"), *value),
+            Some(C::Include(value)) => {
+                let result = self.request.encode_value(Some("include"), value, output);
+                return self.complete_component(result);
+            }
             Some(C::Model(value)) => {
                 JsonToken::ValueString(Some("model"), self.model.unwrap_or_else(|| value.as_ref()))
+            }
+            Some(C::Message(message)) if self.request.field() == Some(Field::Instructions) => {
+                use crate::llm::text::component::Content;
+                let result = match &message.content {
+                    Some(Content::Text(text))
+                        if message.tool_calls.is_none()
+                            && message.tool_call_id.is_none()
+                            && message.reasoning.is_none()
+                            && message.reasoning_content.is_none()
+                            && message.reasoning_details.is_none() =>
+                    {
+                        self.request.encode_token(
+                            &mut JsonToken::ValueString(Some("instructions"), text.as_ref()),
+                            output,
+                        )
+                    }
+                    _ => Err(RequestEncodeError::InvalidState),
+                };
+                if matches!(result, Ok(EncoderStatus::ComponentFinished { .. })) {
+                    self.instructions_written = true;
+                }
+                return self.complete_component(result);
             }
             Some(component @ C::Message(_)) => {
                 let result = self.encode_message(component, output);
@@ -226,6 +302,10 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             Some(C::MaxTokens(value)) => {
                 JsonToken::ValueNumber(Some("max_output_tokens"), (*value).into())
             }
+            Some(C::Reasoning(value)) if value.between_tools => {
+                self.request.clear_field();
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            }
             Some(C::Reasoning(value)) => {
                 self.reasoning_effort = self.reasoning_effort.or(value.effort);
                 if let Some(effort) = self.reasoning_effort {
@@ -244,11 +324,14 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 Some("top_p"),
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
-            Some(C::TopK(_) | C::Provider(_)) => {
-                self.request.poison();
-                return Err(RequestEncodeError::InvalidState);
-            }
-            Some(C::Stop(_) | C::StreamOptions(_)) => {
+            Some(
+                C::TopK(_)
+                | C::Provider(_)
+                | C::Stop(_)
+                | C::StreamOptions(_)
+                | C::PreviousCompletionId(_)
+                | C::CacheControl(_),
+            ) => {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
@@ -279,6 +362,12 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
     Model,
+    Instructions,
+    PreviousResponseId,
+    PreviousCompletionId,
+    Conversation,
+    Store,
+    Include,
     Messages,
     Tools,
     ToolChoice,
@@ -299,6 +388,11 @@ impl<S> From<&TextRequestComponent<S>> for Field {
         use TextRequestComponent as C;
         match component {
             C::Model(_) => Self::Model,
+            C::PreviousResponseId(_) => Self::PreviousResponseId,
+            C::PreviousCompletionId(_) | C::CacheControl(_) => Self::PreviousCompletionId,
+            C::ConversationId(_) => Self::Conversation,
+            C::Store(_) => Self::Store,
+            C::Include(_) => Self::Include,
             C::Message(_) => Self::Messages,
             C::Tools(_) => Self::Tools,
             C::ToolChoice(_) => Self::ToolChoice,

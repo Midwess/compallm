@@ -12,6 +12,7 @@ impl<T, S: AsRef<str>> Collection<T, S> {
         match self {
             Self::Owned(values) => values.is_empty(),
             Self::Single(_) => false,
+
             Self::View(view) => view
                 .borrowed()
                 .items()

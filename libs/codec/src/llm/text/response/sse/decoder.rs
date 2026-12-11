@@ -56,6 +56,10 @@ impl Default for SseFramer {
 }
 
 impl SseFramer {
+    pub(in crate::llm::text) fn has_pending_data(&self) -> bool {
+        self.has_data
+    }
+
     const MAX_HEADER_BYTES: usize = 8 * 1024 * 1024;
     const MAX_BORROWED_PAYLOAD_BYTES: usize = 1024 * 1024;
 

@@ -7,6 +7,8 @@ use serde_with::{SerializeAs, serde_as};
 
 pub(in crate::llm::text::protocol::copenai::response::sse) struct Chunk<'a, S>(
     pub &'a SSETextResponseComponent<S>,
+    pub bool,
+    pub u64,
 );
 
 impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
@@ -19,9 +21,6 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
                 "unsupported response-level incomplete status",
             ));
         }
-        let created = metadata
-            .created
-            .ok_or_else(|| serde::ser::Error::custom("missing created"))?;
         let mut wire = serializer.serialize_struct(
             "ChatCompletionChunk",
             5 + usize::from(metadata.provider.is_some())
@@ -32,7 +31,7 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
         )?;
         wire.serialize_field("id", &metadata.id)?;
         wire.serialize_field("object", "chat.completion.chunk")?;
-        wire.serialize_field("created", &created)?;
+        wire.serialize_field("created", &self.2)?;
         wire.serialize_field("model", &metadata.model)?;
         if let Some(value) = &metadata.provider {
             wire.serialize_field("provider", value)?;
@@ -44,7 +43,11 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
             wire.serialize_field("service_tier", value)?;
         }
         if let Some(choices) = chunk.choices() {
-            wire.serialize_field("choices", &Choices(choices))?;
+            if self.1 && Self::has_grounding(choices) {
+                wire.serialize_field("choices", &GroundedChoices(choices))?;
+            } else {
+                wire.serialize_field("choices", &Choices(choices))?;
+            }
         } else {
             wire.serialize_field("choices", &[(); 0])?;
         }
@@ -59,6 +62,89 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
 }
 
 type DeltaChoice<S> = ResponseChoice<TextDelta<S>, S>;
+
+impl<S> Chunk<'_, S> {
+    fn has_grounding(choices: &StreamChoices<S>) -> bool {
+        let grounded =
+            |choice: &DeltaChoice<S>| choice.output.gemini_grounding.grounding_metadata.is_some();
+        match choices {
+            Collection::Single(choice) => grounded(choice),
+            Collection::Owned(choices) => choices.iter().any(grounded),
+            Collection::View(_) => false,
+        }
+    }
+}
+
+struct GroundedChoices<'a, S>(&'a StreamChoices<S>);
+
+impl<S: Serialize + AsRef<str>> Serialize for GroundedChoices<'_, S> {
+    fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
+        use serde::ser::SerializeSeq;
+        let choices = match self.0 {
+            Collection::Single(choice) => std::slice::from_ref(choice),
+            Collection::Owned(choices) => choices,
+            Collection::View(_) => return Err(serde::ser::Error::custom("expected typed choices")),
+        };
+        let mut seq = serializer.serialize_seq(Some(choices.len()))?;
+        for choice in choices {
+            seq.serialize_element(&GroundedChoice(choice))?;
+        }
+        seq.end()
+    }
+}
+
+struct GroundedChoice<'a, S>(&'a DeltaChoice<S>);
+
+impl<S: Serialize + AsRef<str>> Serialize for GroundedChoice<'_, S> {
+    fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
+        use super::super::super::grounding::{Annotation, Grounding};
+        use serde::ser::SerializeMap;
+        let choice = self.0;
+        let delta = &choice.output;
+        if delta.citation.is_some() {
+            return Err(serde::ser::Error::custom("unsupported citation delta"));
+        }
+        let raw = &delta.gemini_grounding;
+        let grounding = raw
+            .grounding_metadata
+            .as_ref()
+            .filter(|_| delta.annotations.is_none())
+            .and_then(|view| serde_json::from_str::<Grounding<'_>>(view.as_ref()).ok());
+        let Some(grounding) = grounding else {
+            return ChoiceWire::serialize(choice, serializer);
+        };
+        let annotations: Vec<_> = grounding
+            .annotations(&delta.content, &raw.text_part_indices, true)
+            .collect();
+        if annotations.is_empty() {
+            return ChoiceWire::serialize(choice, serializer);
+        }
+        #[derive(Serialize)]
+        #[serde(bound(serialize = "S: Serialize + AsRef<str>"))]
+        struct AnnotatedDelta<'a, S> {
+            #[serde(flatten, with = "DeltaWire")]
+            delta: &'a TextDelta<S>,
+            annotations: &'a [Annotation<'a>],
+        }
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("index", &choice.index)?;
+        map.serialize_entry(
+            "delta",
+            &AnnotatedDelta {
+                delta,
+                annotations: &annotations,
+            },
+        )?;
+        map.serialize_entry("finish_reason", &choice.finish_reason)?;
+        if let Some(reason) = &choice.native_finish_reason {
+            map.serialize_entry("native_finish_reason", reason)?;
+        }
+        if let Some(logprobs) = &choice.logprobs {
+            map.serialize_entry("logprobs", logprobs)?;
+        }
+        map.end()
+    }
+}
 
 #[serde_as]
 #[derive(Serialize)]
@@ -107,6 +193,10 @@ struct DeltaWire<S: Serialize + AsRef<str>> {
     content: Option<Content<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     refusal: Option<S>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    audio: Option<JsonView<S>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    annotations: Option<JsonView<S>>,
     #[serde_as(as = "Option<CollectionWire<ToolWire<S>>>")]
     #[serde(skip_serializing_if = "Option::is_none")]
     tool_calls: Option<Collection<ToolCallDelta<S>, S>>,
@@ -136,11 +226,8 @@ impl<S: Serialize + AsRef<str>> DeltaWire<S> {
         serializer: T,
     ) -> Result<T::Ok, T::Error> {
         match content {
-            None | Some(Content::Null) => serializer.serialize_none(),
-            Some(Content::Text(value)) => value.serialize(serializer),
-            _ => Err(serde::ser::Error::custom(
-                "chat delta content must be text or null",
-            )),
+            Some(content) => super::super::super::content::ChatText(content).serialize(serializer),
+            None => serializer.serialize_none(),
         }
     }
 }

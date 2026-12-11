@@ -1661,6 +1661,7 @@ dependencies = [
  "router",
  "rust_decimal",
  "schemars 1.2.1",
+ "sea-orm",
  "serde",
  "serde_json",
  "socket2 0.6.5",
@@ -5816,11 +5817,15 @@ dependencies = [
 name = "router"
 version = "0.1.0"
 dependencies = [
+ "codec",
+ "compallm-core",
+ "compallm-postgres",
  "file-temp",
  "futures-io",
  "futures-util",
  "http 1.6.0",
  "reusable-box-future",
+ "sea-orm",
  "sec",
  "tokio-uring",
 ]

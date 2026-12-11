@@ -1,5 +1,7 @@
 use super::super::request::{Collection, Content, ReasoningDetail, Role, ToolType};
-use super::{CitationFormat, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage};
+use super::{
+    CitationFormat, GeminiGrounding, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage,
+};
 use crate::json::JsonView;
 
 pub type StreamChoices<S> = Collection<ResponseChoice<TextDelta<S>, S>, S>;
@@ -35,6 +37,11 @@ pub struct TextDelta<S = String> {
     pub content: Option<Content<S>>,
     pub content_index: Option<u32>,
     pub citation: Option<CitationDelta<S>>,
+    pub audio: Option<JsonView<S>>,
+    pub hosted_tool_block: Option<JsonView<S>>,
+    pub annotations: Option<JsonView<S>>,
+    /// Gemini candidate metadata, which can arrive on a delta without content.
+    pub gemini_grounding: GeminiGrounding<S>,
     pub refusal: Option<S>,
     pub tool_calls: Option<Collection<ToolCallDelta<S>, S>>,
     pub reasoning: Option<S>,
@@ -185,6 +192,12 @@ impl<S> TextDelta<S> {
                 index: citation.index,
                 value: citation.value.map_text(&mut *convert),
             }),
+            hosted_tool_block: self
+                .hosted_tool_block
+                .map(|view| view.map_text(&mut *convert)),
+            audio: self.audio.map(|view| view.map_text(&mut *convert)),
+            annotations: self.annotations.map(|view| view.map_text(&mut *convert)),
+            gemini_grounding: self.gemini_grounding.map_text(&mut *convert),
             refusal: self.refusal.map(&mut *convert),
             tool_calls: self.tool_calls.map(|values| {
                 values.map_with_text(|value, convert| value.map_text(convert), &mut *convert)

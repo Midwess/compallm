@@ -52,6 +52,7 @@ impl<'a> From<UsageWire<'a>> for ResponseUsage<&'a str> {
             is_byok: wire.is_byok,
             prompt_tokens_details: wire.prompt_tokens_details,
             completion_tokens_details: wire.completion_tokens_details,
+            timing: Default::default(),
             cost_details: wire.cost_details,
         }
     }

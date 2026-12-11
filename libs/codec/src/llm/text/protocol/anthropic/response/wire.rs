@@ -55,6 +55,7 @@ impl TryFrom<Usage> for ResponseUsage<&str> {
             is_byok: None,
             prompt_tokens_details: None,
             completion_tokens_details: None,
+            timing: Default::default(),
             cost_details: None,
         })
     }
@@ -140,27 +141,23 @@ impl StopReason {
         }
     }
 
-    pub(super) fn encode<'a>(
-        native: Option<&'a str>,
-        normalized: Option<&'a str>,
-    ) -> Option<&'a str> {
+    pub(super) fn encode(native: Option<&str>, normalized: Option<&str>) -> Option<&'static str> {
         match (native, normalized) {
-            (
-                Some(
-                    reason @ ("end_turn"
-                    | "max_tokens"
-                    | "refusal"
-                    | "pause_turn"
-                    | "tool_use"
-                    | "model_context_window_exceeded"),
-                ),
-                _,
-            ) => Some(reason),
+            (Some("end_turn"), _) => Some("end_turn"),
+            (Some("max_tokens"), _) => Some("max_tokens"),
+            (Some("refusal"), _) => Some("refusal"),
+            (Some("pause_turn"), _) => Some("pause_turn"),
+            (Some("tool_use"), _) => Some("tool_use"),
+            (Some("model_context_window_exceeded"), _) => Some("model_context_window_exceeded"),
             (_, Some("stop")) => Some("end_turn"),
             (_, Some("length")) => Some("max_tokens"),
             (_, Some("content_filter")) => Some("refusal"),
             (_, Some("tool_calls")) => Some("tool_use"),
             _ => None,
         }
+    }
+
+    pub(super) fn is_hosted_tool_kind(kind: &str) -> bool {
+        kind == "server_tool_use" || (kind != "tool_result" && kind.ends_with("_tool_result"))
     }
 }

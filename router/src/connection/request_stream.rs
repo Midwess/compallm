@@ -62,8 +62,8 @@ impl<R> RequestStream<R> {
         Ok(self.reader)
     }
 
-    pub(super) fn reader(&self) -> &R {
-        &self.reader
+    pub(super) fn reader_mut(&mut self) -> &mut R {
+        &mut self.reader
     }
 
     pub(super) async fn flush_retention(&mut self) -> io::Result<()> {
@@ -103,7 +103,8 @@ impl<R: AsyncRead + Unpin> AsyncRead for RequestStream<R> {
         } else if stream.eof {
             0
         } else {
-            ready!(Pin::new(&mut stream.reader).poll_read(cx, buffer))?
+            let limit = buffer.len().min(BUFFER_BYTES);
+            ready!(Pin::new(&mut stream.reader).poll_read(cx, &mut buffer[..limit]))?
         };
 
         if count == 0 {

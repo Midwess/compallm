@@ -62,5 +62,5 @@ impl Router {
 async fn write_placeholder_response(mut connection: Mut<'_, Connection>) -> io::Result<()> {
     let response: &[u8] =
         b"HTTP/1.1 501 Not Implemented\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
-    connection.write_all(response).await.0
+    connection.write_all(response).await
 }

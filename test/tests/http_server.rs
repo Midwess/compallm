@@ -6,7 +6,7 @@ use axum::{
 };
 use compallm_api::http::{
     frontend::{Frontend, FrontendSettings},
-    uring,
+    server,
 };
 use hero::cancellation::{CancellationToken, FutureExtension};
 use sea_orm::DatabaseConnection;
@@ -24,14 +24,14 @@ mod llm_key;
 async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let listener = std::net::TcpListener::bind("127.0.0.1:0")?;
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
         let address = listener.local_addr()?;
         let app = Router::new()
             .route(
                 "/api/peer",
                 get(|ConnectInfo(peer): ConnectInfo<SocketAddr>| async move {
                     let worker = std::thread::current().id();
-                    let local_worker = tokio_uring::spawn(async {
+                    let local_worker = tokio::task::spawn_local(async {
                         tokio::time::sleep(Duration::from_millis(1)).await;
                         std::thread::current().id()
                     })
@@ -44,7 +44,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
             .route("/api/echo", post(|body: Bytes| async { body }));
         let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
-        let server = tokio::spawn(uring::serve(
+        let server = tokio::spawn(server::serve(
             listener,
             app,
             frontend,
@@ -83,7 +83,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         axum.write_all(b"POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
             .await?;
         assert_eq!(read_response(&mut axum).await?.0, 421);
-        assert_eq!(axum.read(&mut [0]).await?, 0);
+        assert_eq!(axum.read(&mut [0; 1]).await?, 0);
 
         let mut ollama = TcpStream::connect(address).await?;
         ollama
@@ -100,7 +100,11 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         );
         llm.write_all(rest.as_bytes()).await?;
         assert_eq!(read_response(&mut llm).await?.0, 501);
-        assert_eq!(llm.read(&mut [0]).await?, 0);
+        match llm.read(&mut [0; 1]).await {
+            Ok(0) => {}
+            Err(error) if error.kind() == io::ErrorKind::ConnectionReset => {}
+            result => panic!("LLM connection stayed open: {result:?}"),
+        }
 
         let mut partial = TcpStream::connect(address).await?;
         partial
@@ -116,7 +120,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         malformed
             .write_all(b"GET /v1/messages HTTP/1.1\r\nBroken header\r\n\r\n")
             .await?;
-        assert_eq!(malformed.read(&mut [0]).await?, 0);
+        assert_eq!(malformed.read(&mut [0; 1]).await?, 0);
 
         partial.write_all(b" localhost\r\n\r\n").await?;
         assert_eq!(read_response(&mut partial).await?.0, 405);
@@ -126,7 +130,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
             .await?;
         stop.send(()).expect("server awaiting shutdown");
         server.await??;
-        match idle.read(&mut [0]).await {
+        match idle.read(&mut [0; 1]).await {
             Ok(0) => {}
             Err(error) if error.kind() == io::ErrorKind::ConnectionReset => {}
             result => panic!("shut down connection stayed open: {result:?}"),
@@ -142,7 +146,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
 async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let listener = std::net::TcpListener::bind("127.0.0.1:0")?;
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
         let address = listener.local_addr()?;
         let (started, finish) = (
             std::sync::Arc::new(Notify::new()),
@@ -162,7 +166,7 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
         );
         let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
-        let mut server = tokio::spawn(uring::serve(
+        let mut server = tokio::spawn(server::serve(
             listener,
             app,
             frontend,

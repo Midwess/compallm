@@ -21,8 +21,7 @@ impl Router {
         components
             .write::<Connection>()?
             .write_all(response)
-            .await
-            .0?;
+            .await?;
         Ok(true)
     }
 }

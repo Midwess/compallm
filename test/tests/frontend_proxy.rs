@@ -8,7 +8,7 @@ use axum::{
 };
 use compallm_api::http::{
     frontend::{Frontend, FrontendSettings},
-    uring,
+    server,
 };
 use futures_util::StreamExt;
 use std::{
@@ -107,8 +107,8 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
     let api = Router::new()
         .route("/api/peer", get(|| async { "api route" }))
         .fallback(|| async { (StatusCode::NOT_FOUND, "api fallback") });
-    let proxy = tokio::spawn(uring::serve(
-        listener.into_std().unwrap(),
+    let proxy = tokio::spawn(server::serve(
+        listener,
         api,
         frontend,
         sea_orm::DatabaseConnection::default(),

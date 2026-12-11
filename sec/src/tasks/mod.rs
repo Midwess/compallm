@@ -1,8 +1,7 @@
-//! Task handles and executors for CPU work, async work, and local ring I/O.
+//! Task handles and executors for CPU work, async work, and thread-local tasks.
 
+pub mod local_pool;
 pub mod task_pool;
 pub mod thread_pool;
-pub mod uring_pool;
-pub mod uring_task;
 
 pub use async_executor::Task;

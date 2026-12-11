@@ -1,4 +1,4 @@
-//! Drives many concurrent connections through ring workers, each dispatching many
+//! Drives many concurrent connections through local workers, each dispatching many
 //! events, to expose throughput, latency tails, memory per connection, and limits.
 //!
 //! Environment: SEC_STORM_CONNECTIONS (default 10000), SEC_STORM_EVENTS (default 1000),
@@ -337,11 +337,11 @@ fn resident_kib(status: &File, buffer: &mut [u8; 4096]) -> u64 {
 }
 
 fn run_scenario(scenario: Scenario, config: &Config) -> io::Result<()> {
-    use sec::tasks::uring_pool::UringPoolBuilder;
+    use sec::tasks::local_pool::LocalPoolBuilder;
 
     let in_flight = config.in_flight;
     let events = config.events;
-    let pool = UringPoolBuilder::new()
+    let pool = LocalPoolBuilder::new()
         .num_threads(config.workers)
         .queue_capacity(1024)
         .max_in_flight_per_worker(in_flight)
@@ -520,7 +520,7 @@ fn main() -> io::Result<()> {
         .filter(|a| !a.starts_with('-'))
         .collect();
     println!(
-        "{} connections x {} events on {} ring workers, {} in flight per worker",
+        "{} connections x {} events on {} local workers, {} in flight per worker",
         config.connections, config.events, config.workers, config.in_flight
     );
     println!(

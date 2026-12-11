@@ -1,8 +1,9 @@
-use super::{Connection, RingBuffers, request_stream::RequestStream, tcp_reader::TcpReader};
+use super::{Connection, request_stream::RequestStream};
 use file_temp::Pool;
 use http::{HeaderMap, Method};
 use std::{cell::RefCell, mem, net::SocketAddr, rc::Rc};
-use tokio_uring::net::TcpStream;
+use tokio::net::TcpStream;
+use tokio_util::compat::TokioAsyncReadCompatExt;
 
 pub(super) const BUFFER_BYTES: usize = 128 * 1024;
 const MAX_IDLE_BUFFERS: usize = 16;
@@ -11,19 +12,10 @@ const MAX_IDLE_BUFFERS: usize = 16;
 #[derive(Default)]
 pub struct ConnectionStorage {
     buffers: BufferPool,
-    ring_buffers: RingBuffers,
     files: Pool,
 }
 
 impl ConnectionStorage {
-    pub fn new(ring_buffers: RingBuffers) -> Self {
-        Self {
-            buffers: BufferPool::default(),
-            ring_buffers,
-            files: Pool::default(),
-        }
-    }
-
     /// Builds a connection from parsed metadata and bytes already read from its TCP stream.
     pub fn open(
         &self,
@@ -34,9 +26,8 @@ impl ConnectionStorage {
         headers: HeaderMap,
         prefix: &[u8],
     ) -> Connection {
-        let reader = TcpReader::new(socket, self.ring_buffers.clone());
         let stream = RequestStream::new(
-            reader,
+            socket.compat(),
             url,
             headers,
             prefix,
@@ -78,16 +69,6 @@ impl Buffer {
             self.take_idle();
             self.bytes.extend_from_slice(bytes);
         }
-    }
-
-    pub(super) fn reserve(&mut self, len: usize) {
-        self.take_idle();
-        self.bytes.reserve(len);
-    }
-
-    pub(super) fn take_for_read(&mut self, len: usize) -> Vec<u8> {
-        self.reserve(len);
-        mem::take(&mut self.bytes)
     }
 
     fn take_idle(&mut self) {

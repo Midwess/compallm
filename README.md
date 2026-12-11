@@ -4,29 +4,33 @@ Compallm gives teams one workspace for multiple LLM providers, with governed API
 
 ## Development
 
-The Rust backend is built and run on Linux. On Apple Silicon macOS, use Lima. Start the backing services and Portal on the Mac before running the backend.
+Run the Rust API and SvelteKit Portal directly on macOS or Linux. You'll need stable Rust, a C toolchain and OpenSSL development libraries, Node.js 24.13 or newer, pnpm, and Docker Compose.
 
 Run these commands from the repository root.
 
-1. Install Lima.
+1. Start PostgreSQL, MailDev, and RustFS.
 
    ```sh
-   brew install lima
+   docker compose up -d --wait postgres maildev s3
+   cargo run --locked -p compallm-api -- storage setup
    ```
 
-2. Create the Debian VM.
+2. Install the frontend dependencies, build the shared packages, and start Portal on port `4186`.
 
    ```sh
-   limactl start --tty=false --name=compallm-dev --mount-only="$PWD" ./lima.yaml
+   pnpm install --frozen-lockfile
+   pnpm --dir libs/contract run build
+   pnpm --dir libs/storybook run build
+   pnpm --dir portal run dev
    ```
 
-3. Run the backend.
+3. In a separate terminal, start the API.
 
    ```sh
-   limactl shell --start --workdir "$PWD" compallm-dev cargo run --locked -p compallm-api -- start
+   cargo run --locked -p compallm-api -- start
    ```
 
-Repeat step 3 for an existing VM. Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). The API proxies Portal on the same origin. If the API uses another port, restart Portal with `RUST_API_ORIGIN` set to the API's actual URL.
 
 ## Documentation
 

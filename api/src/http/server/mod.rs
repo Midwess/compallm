@@ -1,29 +1,28 @@
 mod http_connections;
 mod request_target;
-pub(super) mod tcp_stream;
 
 use super::frontend::Frontend;
 use axum::Router as AxumRouter;
 use futures_util::{StreamExt, stream::FuturesUnordered};
 use hero::cancellation::{CancellationToken, FutureExtension};
 use http_connections::HttpConnections;
-use router::connection::{ConnectionStorage, RingBuffers};
+use router::connection::ConnectionStorage;
 use sea_orm::DatabaseConnection;
-use socket2::SockRef;
 use std::{
     cell::RefCell,
     future::Future,
     io,
-    net::{Shutdown, SocketAddr, TcpListener as StdListener},
+    net::{SocketAddr, TcpListener as StdListener},
     pin::pin,
     rc::Rc,
     thread,
     time::{Duration, Instant},
 };
-use tokio::{sync::oneshot, task::JoinSet};
-use tokio_uring::{
-    Runtime,
+use tokio::{
     net::{TcpListener, TcpStream},
+    runtime,
+    sync::oneshot,
+    task::{JoinSet, LocalSet},
 };
 
 struct Listener {
@@ -34,7 +33,6 @@ struct Listener {
 impl Listener {
     fn stop(&self) {
         self.stop.cancel();
-        let _ = SockRef::from(&self.socket).shutdown(Shutdown::Both);
     }
 }
 
@@ -46,17 +44,15 @@ impl Drop for Listener {
 
 /// Serves the API, SEC Router, and Portal from one public listening socket.
 pub async fn serve(
-    listener: StdListener,
+    listener: TcpListener,
     app: AxumRouter,
     frontend: Frontend,
     database: DatabaseConnection,
     llm_verification_key: [u8; 32],
     shutdown: impl Future<Output = ()>,
 ) -> io::Result<()> {
-    listener.set_nonblocking(false)?;
-    SockRef::from(&listener).set_tcp_nodelay(true)?;
     let listener = Listener {
-        socket: listener,
+        socket: listener.into_std()?,
         stop: CancellationToken::current_or_new().child_token(),
     };
     let mut workers = FuturesUnordered::new();
@@ -69,7 +65,7 @@ pub async fn serve(
                 (app.clone(), frontend.clone(), listener.stop.child_token());
             let database = database.clone();
             thread::Builder::new()
-                .name(format!("HTTP ring ({index})"))
+                .name(format!("HTTP worker ({index})"))
                 .spawn(move || {
                     let result =
                         run_worker(socket, app, frontend, database, llm_verification_key, stop);
@@ -94,14 +90,14 @@ pub async fn serve(
             result = workers.next() => {
                 failure = Some(match result.transpose() {
                     Ok(Some(Err(error))) => error,
-                    _ => io::Error::other("HTTP ring worker stopped unexpectedly"),
+                    _ => io::Error::other("HTTP worker stopped unexpectedly"),
                 });
             }
         }
     }
     listener.stop();
     while let Some(result) = workers.next().await {
-        let result = result.unwrap_or_else(|_| Err(io::Error::other("HTTP ring worker panicked")));
+        let result = result.unwrap_or_else(|_| Err(io::Error::other("HTTP worker panicked")));
         if let Err(error) = result {
             failure.get_or_insert(error);
         }
@@ -120,28 +116,15 @@ fn run_worker(
     llm_verification_key: [u8; 32],
     stop: CancellationToken,
 ) -> io::Result<()> {
-    let listener = TcpListener::from_std(socket);
-
-    Runtime::new(&tokio_uring::builder())?.block_on(async {
-        let buffers = match RingBuffers::register() {
-            Ok(buffers) => buffers,
-            Err(error)
-                if matches!(
-                    error.kind(),
-                    io::ErrorKind::OutOfMemory | io::ErrorKind::PermissionDenied
-                ) =>
-            {
-                tracing::warn!(%error, "Could not register HTTP ring buffers, using worker-local buffers");
-                RingBuffers::default()
-            }
-            Err(error) => return Err(error),
-        };
-        let storage = ConnectionStorage::new(buffers.clone());
+    let runtime = runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()?;
+    LocalSet::new().block_on(&runtime, async {
+        let listener = TcpListener::from_std(socket)?;
         let worker = Rc::new(Worker {
-            http: HttpConnections::new(app, frontend, buffers.clone(), stop.clone()),
+            http: HttpConnections::new(app, frontend, stop.clone()),
             router: router::Router::new(database, llm_verification_key),
-            storage,
-            buffers,
+            storage: ConnectionStorage::default(),
             deadline: RefCell::new(None),
             stop,
         });
@@ -150,11 +133,7 @@ fn run_worker(
         loop {
             tokio::select! {
                 biased;
-                _ = worker.stop.cancelled() => {
-                    // Finish the accept so a socket returned at shutdown is closed.
-                    let _ = pending.await;
-                    break;
-                }
+                _ = worker.stop.cancelled() => break,
                 finished = connections.join_next(), if !connections.is_empty() => {
                     log_connection(finished);
                 }
@@ -186,7 +165,6 @@ struct Worker {
     http: HttpConnections,
     router: router::Router,
     storage: ConnectionStorage,
-    buffers: RingBuffers,
     deadline: RefCell<Option<HeaderDeadline>>,
     stop: CancellationToken,
 }
@@ -216,9 +194,10 @@ impl Worker {
 
     async fn serve(self: Rc<Self>, socket: TcpStream, peer: SocketAddr) {
         let deadline = self.header_deadline();
-        let inspected = request_target::inspect(socket, &self.buffers)
-            .with_cancel(&deadline)
-            .await;
+        if let Err(error) = socket.set_nodelay(true) {
+            tracing::debug!(%error, "Could not set TCP_NODELAY");
+        }
+        let inspected = request_target::inspect(socket).with_cancel(&deadline).await;
         let Ok(Ok(inspected)) = inspected else {
             return;
         };
@@ -230,9 +209,9 @@ impl Worker {
                 url,
                 headers,
             } => {
-                let connection =
-                    self.storage
-                        .open(socket, peer, method, url, headers, prefix.as_ref());
+                let connection = self
+                    .storage
+                    .open(socket, peer, method, url, headers, &prefix);
                 drop(prefix);
                 if let Ok(Err(error)) = self
                     .router
@@ -245,11 +224,7 @@ impl Worker {
             }
             request_target::Target::Http(socket, prefix) => {
                 drop(deadline);
-                if let Err(error) = self
-                    .http
-                    .serve(socket, peer, prefix, self.buffers.clone())
-                    .await
-                {
+                if let Err(error) = self.http.serve(socket, peer, prefix).await {
                     tracing::debug!(%error, "HTTP connection ended");
                 }
             }

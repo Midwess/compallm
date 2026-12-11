@@ -96,8 +96,8 @@ impl Hooks for App {
             .llm_verification_key()
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
         let shutdown_context = ctx.clone();
-        compallm_api::http::uring::serve(
-            listener.into_std()?,
+        compallm_api::http::server::serve(
+            listener,
             app,
             frontend,
             ctx.db.clone(),

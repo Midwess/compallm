@@ -46,10 +46,7 @@ httparse = "1"
 hyper = { version = "1", features = ["client", "http1", "server"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 memchr = "2"
-reusable-box-future = "0.2"
 router = { path = "../router" }
 sea-orm.workspace = true
-socket2 = "0.6"
-tokio-uring.workspace = true
 tower = { workspace = true, features = ["util"] }
 url.workspace = true

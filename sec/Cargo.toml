@@ -14,7 +14,7 @@ futures-buffered = "0.2.14"
 futures-channel = "0.3"
 futures-lite = "2"
 futures-util = { workspace = true, features = ["std"] }
-tokio-uring.workspace = true
+tokio = { workspace = true, features = ["net", "rt", "time"] }
 pin-project-lite = "0.2"
 rayon.workspace = true
 reusable-box-future = "0.2"
@@ -25,8 +25,11 @@ smallvec = { version = "1", features = ["union"] }
 [lints]
 workspace = true
 
+[dev-dependencies]
+tokio = { workspace = true, features = ["io-util"] }
+
 [[bench]]
-name = "uring_admission"
+name = "local_admission"
 harness = false
 
 [[bench]]

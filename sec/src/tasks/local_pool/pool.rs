@@ -1,9 +1,8 @@
 use super::{
-    UringPoolBuilder,
+    LocalPoolBuilder,
     job::{LocalJob, start_job},
     worker::Worker,
 };
-use crate::tasks::uring_task::UringRuntime;
 use async_channel::{Receiver, Sender};
 use futures_channel::oneshot;
 use futures_util::{FutureExt, future::lazy};
@@ -13,40 +12,41 @@ use std::{
     sync::mpsc,
     thread::{self, JoinHandle},
 };
+use tokio::{runtime, task::LocalSet};
 
 pub(super) type Job = Box<dyn FnOnce(Option<LocalJob>) -> LocalJob + Send>;
 type TypedJob<I, T> = (I, oneshot::Sender<T>);
 
-/// Owns the worker threads and controls the lifetime of their ring runtimes.
+/// Owns the worker threads and controls the lifetime of their Tokio runtimes.
 ///
 /// Jobs on a worker share its thread cooperatively, so a job that computes for 1 ms
 /// delays every other job on that worker by 1 ms. Run CPU-heavy work on a
 /// [`ThreadPool`](crate::thread_pool::ThreadPool) and await the result.
-pub struct UringPool(pub(super) Pool<Job>);
+pub struct LocalPool(pub(super) Pool<Job>);
 
-/// Owns ring workers that accept inputs of one concrete type.
-pub struct TypedUringPool<I, T>(pub(super) Pool<TypedJob<I, T>>);
+/// Owns local workers that accept inputs of one concrete type.
+pub struct TypedLocalPool<I, T>(pub(super) Pool<TypedJob<I, T>>);
 
 pub(super) struct Pool<J> {
     jobs: Receiver<J>,
     sender: Sender<J>,
     workers: Vec<JoinHandle<()>>,
-    /// Closes when every worker has torn down its ring runtime.
+    /// Closes when every worker has torn down its Tokio runtime.
     stopped: Receiver<()>,
 }
 
 /// Submits work to a running pool.
 #[derive(Clone)]
-pub struct UringPoolHandle {
+pub struct LocalPoolHandle {
     jobs: Sender<Job>,
 }
 
 /// Submits typed inputs to the shared admission queue.
-pub struct TypedUringPoolHandle<I, T> {
+pub struct TypedLocalPoolHandle<I, T> {
     jobs: Sender<TypedJob<I, T>>,
 }
 
-impl<I, T> Clone for TypedUringPoolHandle<I, T> {
+impl<I, T> Clone for TypedLocalPoolHandle<I, T> {
     fn clone(&self) -> Self {
         Self {
             jobs: self.jobs.clone(),
@@ -54,13 +54,13 @@ impl<I, T> Clone for TypedUringPoolHandle<I, T> {
     }
 }
 
-impl UringPool {
+impl LocalPool {
     pub fn new() -> io::Result<Self> {
-        UringPoolBuilder::new().build()
+        LocalPoolBuilder::new().build()
     }
 
-    pub fn handle(&self) -> UringPoolHandle {
-        UringPoolHandle {
+    pub fn handle(&self) -> LocalPoolHandle {
+        LocalPoolHandle {
             jobs: self.0.sender.clone(),
         }
     }
@@ -72,9 +72,9 @@ impl UringPool {
     }
 }
 
-impl<I, T> TypedUringPool<I, T> {
-    pub fn handle(&self) -> TypedUringPoolHandle<I, T> {
-        TypedUringPoolHandle {
+impl<I, T> TypedLocalPool<I, T> {
+    pub fn handle(&self) -> TypedLocalPoolHandle<I, T> {
+        TypedLocalPoolHandle {
             jobs: self.0.sender.clone(),
         }
     }
@@ -112,10 +112,10 @@ impl<J: Send + 'static> Pool<J> {
             let running = running.clone();
             let (started, ready) = mpsc::sync_channel(1);
             let worker = thread::Builder::new()
-                .name(format!("SEC ring ({index})"))
+                .name(format!("SEC local worker ({index})"))
                 .spawn(move || {
-                    match UringRuntime::new(&tokio_uring::builder()) {
-                        Ok(runtime) => runtime.block_on(async move {
+                    match runtime::Builder::new_current_thread().enable_all().build() {
+                        Ok(runtime) => LocalSet::new().block_on(&runtime, async move {
                             let worker = Worker::new(max_in_flight)
                                 .and_then(|worker| Ok((worker, start_worker()?)));
                             match worker {
@@ -133,7 +133,7 @@ impl<J: Send + 'static> Pool<J> {
                             let _ = started.send(Err(error));
                         }
                     }
-                    // The runtime has been dropped, so the worker holds no ring resources.
+                    // The runtime has been dropped, so the worker holds no runtime resources.
                     drop(running);
                 })?;
             pool.workers.push(worker);
@@ -141,13 +141,13 @@ impl<J: Send + 'static> Pool<J> {
         }
         drop(running);
 
-        // Workers set up their rings concurrently. Waiting for every report keeps a
+        // Workers start their runtimes concurrently. Waiting for every report keeps a
         // failed startup from returning while another worker is still initializing.
         let mut failure = None;
         for ready in startups {
             let started = ready
                 .recv()
-                .map_err(|_| io::Error::other("ring worker exited during startup"))
+                .map_err(|_| io::Error::other("local worker exited during startup"))
                 .and_then(|started| started);
             if let Err(error) = started {
                 failure.get_or_insert(error);
@@ -184,8 +184,8 @@ impl<J> Pool<J> {
     }
 }
 
-impl UringPoolHandle {
-    /// Waits for a queue slot and submits a factory to a ring worker.
+impl LocalPoolHandle {
+    /// Waits for a queue slot and submits a factory to a local worker.
     ///
     /// The factory constructs and runs its future on the selected worker. The
     /// future may hold thread-local state and its result crosses back to the caller.
@@ -204,7 +204,7 @@ impl UringPoolHandle {
     }
 }
 
-impl<I, T> TypedUringPoolHandle<I, T> {
+impl<I, T> TypedLocalPoolHandle<I, T> {
     /// Waits for a queue slot and returns a receiver for the handler's result.
     ///
     /// Dropping the receiver requests cancellation.
@@ -218,7 +218,7 @@ impl<I, T> TypedUringPoolHandle<I, T> {
 async fn submit<J>(jobs: &Sender<J>, job: J) -> io::Result<()> {
     jobs.send(job)
         .await
-        .map_err(|_| io::Error::new(io::ErrorKind::BrokenPipe, "ring pool closed"))
+        .map_err(|_| io::Error::new(io::ErrorKind::BrokenPipe, "local pool closed"))
 }
 
 impl<J> Drop for Pool<J> {

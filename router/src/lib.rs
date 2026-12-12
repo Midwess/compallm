@@ -1,4 +1,4 @@
-//! A TCP router backed by SEC and io_uring.
+//! A TCP router backed by SEC and Tokio.
 pub mod connection;
 pub mod router;
 

@@ -1,4 +1,3 @@
-use super::uring::tcp_stream::UringStream;
 use http::uri::PathAndQuery;
 use hyper::{
     Request, Response, StatusCode, Uri, Version,
@@ -10,13 +9,12 @@ use hyper::{
     },
 };
 use hyper_util::rt::TokioIo;
-use router::connection::RingBuffers;
 use std::{
     cell::RefCell,
     io,
     net::{IpAddr, SocketAddr},
 };
-use tokio_uring::net::TcpStream;
+use tokio::{net::TcpStream, task::spawn_local};
 use url::{Host, Url};
 
 const MAX_CACHED_CONNECTIONS: usize = 32;
@@ -100,15 +98,13 @@ impl Frontend {
 
 pub(super) struct FrontendProxy {
     frontend: Frontend,
-    buffers: RingBuffers,
     connections: RefCell<Vec<SendRequest<Incoming>>>,
 }
 
 impl FrontendProxy {
-    pub(super) fn new(frontend: Frontend, buffers: RingBuffers) -> Self {
+    pub(super) fn new(frontend: Frontend) -> Self {
         Self {
             frontend,
-            buffers,
             connections: RefCell::new(Vec::new()),
         }
     }
@@ -155,9 +151,9 @@ impl FrontendProxy {
 
         let stream = self.connect().await.map_err(upstream_error)?;
         stream.set_nodelay(true).map_err(upstream_error)?;
-        let io = TokioIo::new(UringStream::new(stream, self.buffers.clone()));
+        let io = TokioIo::new(stream);
         let (mut sender, connection) = http1::handshake(io).await.map_err(upstream_error)?;
-        tokio_uring::spawn(async move {
+        spawn_local(async move {
             if let Err(error) = connection.await {
                 tracing::debug!(%error, "Portal upstream connection closed");
             }

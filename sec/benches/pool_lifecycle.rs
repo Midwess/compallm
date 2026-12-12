@@ -1,5 +1,5 @@
 use futures_lite::future::block_on;
-use sec::tasks::uring_pool::UringPoolBuilder;
+use sec::tasks::local_pool::LocalPoolBuilder;
 use std::{
     io,
     time::{Duration, Instant},
@@ -16,13 +16,13 @@ fn main() -> io::Result<()> {
         let mut shutdown = Vec::with_capacity(SAMPLES);
         for _ in 0..SAMPLES {
             let began = Instant::now();
-            let pool = UringPoolBuilder::new().num_threads(workers).build()?;
+            let pool = LocalPoolBuilder::new().num_threads(workers).build()?;
             start.push(began.elapsed());
             let began = Instant::now();
             drop(pool);
             stop.push(began.elapsed());
 
-            let pool = UringPoolBuilder::new().num_threads(workers).build()?;
+            let pool = LocalPoolBuilder::new().num_threads(workers).build()?;
             let began = Instant::now();
             block_on(pool.shutdown());
             shutdown.push(began.elapsed());

@@ -1,4 +1,3 @@
-use super::{request_target::Prefix, tcp_stream::UringStream};
 use crate::http::frontend::{Frontend, FrontendProxy};
 use axum::{Router, body::Body, extract::ConnectInfo};
 use hero::cancellation::CancellationToken;
@@ -7,9 +6,16 @@ use hyper::{
     Request, Response, StatusCode, body::Incoming, header, server::conn::http1, service::service_fn,
 };
 use hyper_util::rt::{TokioIo, TokioTimer};
-use router::connection::RingBuffers;
-use std::{net::SocketAddr, pin::pin};
-use tokio_uring::net::TcpStream;
+use std::{
+    io::Cursor,
+    net::SocketAddr,
+    pin::{Pin, pin},
+    task::{Context, Poll, ready},
+};
+use tokio::{
+    io::{self, AsyncRead, AsyncReadExt, ReadBuf},
+    net::TcpStream,
+};
 use tower::ServiceExt;
 
 pub(super) struct HttpConnections {
@@ -20,17 +26,12 @@ pub(super) struct HttpConnections {
 }
 
 impl HttpConnections {
-    pub(super) fn new(
-        app: Router,
-        frontend: Frontend,
-        buffers: RingBuffers,
-        stop: CancellationToken,
-    ) -> Self {
+    pub(super) fn new(app: Router, frontend: Frontend, stop: CancellationToken) -> Self {
         let mut http = http1::Builder::new();
         http.timer(TokioTimer::new());
         Self {
             app,
-            frontend: FrontendProxy::new(frontend, buffers),
+            frontend: FrontendProxy::new(frontend),
             http,
             stop,
         }
@@ -38,12 +39,12 @@ impl HttpConnections {
 
     pub(super) async fn serve(
         &self,
-        socket: TcpStream,
+        mut socket: TcpStream,
         peer: SocketAddr,
-        prefix: Prefix,
-        buffers: RingBuffers,
+        prefix: Vec<u8>,
     ) -> hyper::Result<()> {
-        let io = TokioIo::new(UringStream::new(socket, buffers).with_prefix(prefix));
+        let (reader, writer) = socket.split();
+        let io = TokioIo::new(io::join(Prefix(Cursor::new(prefix)).chain(reader), writer));
         let service = service_fn(|mut request: Request<Incoming>| async move {
             let path = request.uri().path();
             if router::is_llm_target(path) {
@@ -82,5 +83,21 @@ impl HttpConnections {
             }
         }
         Ok(())
+    }
+}
+
+struct Prefix(Cursor<Vec<u8>>);
+
+impl AsyncRead for Prefix {
+    fn poll_read(
+        mut self: Pin<&mut Self>,
+        cx: &mut Context<'_>,
+        buffer: &mut ReadBuf<'_>,
+    ) -> Poll<io::Result<()>> {
+        ready!(Pin::new(&mut self.0).poll_read(cx, buffer))?;
+        if self.0.position() as usize == self.0.get_ref().len() {
+            self.0 = Cursor::default();
+        }
+        Poll::Ready(Ok(()))
     }
 }

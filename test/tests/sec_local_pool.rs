@@ -1,9 +1,8 @@
 use hero::cancellation::{CancellationToken, FutureExtension};
-use sec::tasks::uring_pool::UringPoolBuilder;
+use sec::tasks::local_pool::LocalPoolBuilder;
 use std::{
     future::{Future, poll_fn},
     io,
-    os::unix::net,
     pin::pin,
     rc::Rc,
     sync::{
@@ -13,11 +12,14 @@ use std::{
     thread,
     time::Duration,
 };
-use tokio::sync::oneshot;
-use tokio_uring::net::UnixStream;
+use tokio::{
+    io::{AsyncReadExt, AsyncWriteExt},
+    net::UnixStream,
+    sync::oneshot,
+};
 
 #[test]
-fn initialization_failure_shuts_down_started_ring_workers() {
+fn initialization_failure_shuts_down_started_local_workers() {
     struct WorkerState(Arc<AtomicUsize>);
 
     impl Drop for WorkerState {
@@ -28,7 +30,7 @@ fn initialization_failure_shuts_down_started_ring_workers() {
 
     let initializations = Arc::new(AtomicUsize::new(0));
     let dropped = Arc::new(AtomicUsize::new(0));
-    let pool = UringPoolBuilder::new().num_threads(2).build_typed_with({
+    let pool = LocalPoolBuilder::new().num_threads(2).build_typed_with({
         let initializations = Arc::clone(&initializations);
         let dropped = Arc::clone(&dropped);
         move || {
@@ -36,7 +38,7 @@ fn initialization_failure_shuts_down_started_ring_workers() {
                 return Err(io::Error::from(io::ErrorKind::InvalidInput));
             }
 
-            drop(sec::uring_task::spawn_uring(async {}));
+            drop(tokio::task::spawn_local(async {}));
             let worker = Rc::new(WorkerState(dropped));
             Ok(async move |()| Rc::strong_count(&worker))
         }
@@ -48,17 +50,17 @@ fn initialization_failure_shuts_down_started_ring_workers() {
 }
 
 #[tokio::test]
-async fn a_panicking_ring_job_releases_its_slot() -> anyhow::Result<()> {
+async fn a_panicking_local_job_releases_its_slot() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let pool = UringPoolBuilder::new()
+        let pool = LocalPoolBuilder::new()
             .num_threads(1)
             .max_in_flight_per_worker(1)
             .build()?;
         let handle = pool.handle();
         let result = handle
             .dispatch(|| async {
-                panic!("test ring job panic");
+                panic!("test local job panic");
             })
             .await?;
         let result: Result<(), _> = result.await;
@@ -68,32 +70,32 @@ async fn a_panicking_ring_job_releases_its_slot() -> anyhow::Result<()> {
     }
     .with_cancel(&deadline)
     .await
-    .expect("ring worker recovery deadline")
+    .expect("local worker recovery deadline")
 }
 
 #[tokio::test]
-async fn a_ring_worker_runs_other_jobs_during_pending_io() -> anyhow::Result<()> {
+async fn a_local_worker_runs_other_jobs_during_pending_io() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let pool = UringPoolBuilder::new()
+        let pool = LocalPoolBuilder::new()
             .num_threads(1)
             .max_in_flight_per_worker(2)
             .build()?;
         let handle = pool.handle();
         let caller = thread::current().id();
-        let (reader, writer) = net::UnixStream::pair()?;
+        let (reader, writer) = std::os::unix::net::UnixStream::pair()?;
+        reader.set_nonblocking(true)?;
+        writer.set_nonblocking(true)?;
         let (waiting, ready) = oneshot::channel();
         let read = handle
             .dispatch(move || {
                 let local = Rc::new(thread::current().id());
                 async move {
-                    let reader = UnixStream::from_std(reader);
-                    let mut read = pin!(reader.read(vec![0; 1]));
+                    let mut reader = UnixStream::from_std(reader)?;
+                    let mut read = pin!(reader.read_u8());
                     assert!(futures_util::poll!(read.as_mut()).is_pending());
                     waiting.send(()).unwrap();
-                    let (size, bytes) = read.await;
-                    assert_eq!(size?, 1);
-                    assert_eq!(bytes, [42]);
+                    assert_eq!(read.await?, 42);
                     assert_eq!(*local, thread::current().id());
                     Ok::<_, io::Error>(*local)
                 }
@@ -102,7 +104,7 @@ async fn a_ring_worker_runs_other_jobs_during_pending_io() -> anyhow::Result<()>
         ready.await?;
         let write = handle
             .dispatch(move || async move {
-                UnixStream::from_std(writer).write_all(vec![42]).await.0?;
+                UnixStream::from_std(writer)?.write_all(&[42]).await?;
                 Ok::<_, io::Error>(thread::current().id())
             })
             .await?;
@@ -113,14 +115,14 @@ async fn a_ring_worker_runs_other_jobs_during_pending_io() -> anyhow::Result<()>
     }
     .with_cancel(&deadline)
     .await
-    .expect("ring pool I/O deadline")
+    .expect("local pool I/O deadline")
 }
 
 #[tokio::test]
-async fn ring_workers_admit_at_capacity_and_apply_backpressure() -> anyhow::Result<()> {
+async fn local_workers_admit_at_capacity_and_apply_backpressure() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let pool = UringPoolBuilder::new()
+        let pool = LocalPoolBuilder::new()
             .num_threads(2)
             .max_in_flight_per_worker(1)
             .queue_capacity(1)
@@ -158,7 +160,7 @@ async fn ring_workers_admit_at_capacity_and_apply_backpressure() -> anyhow::Resu
     }
     .with_cancel(&deadline)
     .await
-    .expect("ring pool admission deadline")
+    .expect("local pool admission deadline")
 }
 
 #[tokio::test]
@@ -167,7 +169,7 @@ async fn one_worker_drains_queued_jobs_across_admission_batches() -> anyhow::Res
     async {
         const ACTIVE: usize = 70;
         const QUEUED: usize = 48;
-        let pool = UringPoolBuilder::new()
+        let pool = LocalPoolBuilder::new()
             .num_threads(1)
             .max_in_flight_per_worker(ACTIVE)
             .queue_capacity(QUEUED)
@@ -204,14 +206,14 @@ async fn one_worker_drains_queued_jobs_across_admission_batches() -> anyhow::Res
     }
     .with_cancel(&deadline)
     .await
-    .expect("ring pool batch deadline")
+    .expect("local pool batch deadline")
 }
 
 #[tokio::test]
 async fn an_admission_does_not_repoll_an_unrelated_pending_job() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let pool = UringPoolBuilder::new().num_threads(1).build()?;
+        let pool = LocalPoolBuilder::new().num_threads(1).build()?;
         let handle = pool.handle();
         let polls = Arc::new(AtomicUsize::new(0));
         let job_polls = Arc::clone(&polls);
@@ -242,14 +244,14 @@ async fn an_admission_does_not_repoll_an_unrelated_pending_job() -> anyhow::Resu
     }
     .with_cancel(&deadline)
     .await
-    .expect("selective ring polling deadline")
+    .expect("selective polling deadline")
 }
 
 #[tokio::test]
 async fn cancellation_reclaims_capacity_and_shutdown_cancels_all_jobs() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
-        let pool = UringPoolBuilder::new()
+        let pool = LocalPoolBuilder::new()
             .num_threads(1)
             .max_in_flight_per_worker(1)
             .queue_capacity(1)
@@ -265,15 +267,16 @@ async fn cancellation_reclaims_capacity_and_shutdown_cancels_all_jobs() -> anyho
         ready.await?;
         drop(first);
 
-        let (reader, _peer) = net::UnixStream::pair()?;
+        let (reader, _peer) = std::os::unix::net::UnixStream::pair()?;
+        reader.set_nonblocking(true)?;
         let (started, ready) = oneshot::channel();
         let active = handle
             .dispatch(move || async move {
-                let reader = UnixStream::from_std(reader);
-                let mut read = pin!(reader.read(vec![0; 1]));
+                let mut reader = UnixStream::from_std(reader)?;
+                let mut read = pin!(reader.read_u8());
                 assert!(futures_util::poll!(read.as_mut()).is_pending());
                 started.send(()).unwrap();
-                read.await.0
+                read.await
             })
             .await?;
         ready.await?;
@@ -289,7 +292,7 @@ async fn cancellation_reclaims_capacity_and_shutdown_cancels_all_jobs() -> anyho
     }
     .with_cancel(&deadline)
     .await
-    .expect("ring pool shutdown deadline")
+    .expect("local pool shutdown deadline")
 }
 
 #[tokio::test]
@@ -299,7 +302,7 @@ async fn typed_admission_skips_a_cancelled_input_before_calling_its_handler() ->
     async {
         let calls = Arc::new(AtomicUsize::new(0));
         let worker_calls = Arc::clone(&calls);
-        let pool = UringPoolBuilder::new()
+        let pool = LocalPoolBuilder::new()
             .num_threads(1)
             .max_in_flight_per_worker(1)
             .build_typed(move |wait: Option<oneshot::Receiver<()>>| {

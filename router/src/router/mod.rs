@@ -69,8 +69,7 @@ impl Router {
             return components
                 .write::<Connection>()?
                 .write_all(response.as_bytes())
-                .await
-                .0;
+                .await;
         }
 
         // TODO: Resolve and authorize the model, then stream inference and record usage.
@@ -82,5 +81,5 @@ impl Router {
 
 async fn write_placeholder_response(mut connection: Mut<'_, Connection>) -> io::Result<()> {
     let response = ResponsePreset::NotImplemented;
-    connection.write_all(response.as_bytes()).await.0
+    connection.write_all(response.as_bytes()).await
 }

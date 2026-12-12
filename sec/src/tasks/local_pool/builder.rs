@@ -1,15 +1,15 @@
-use super::{TypedUringPool, UringPool, pool::Pool};
+use super::{LocalPool, TypedLocalPool, pool::Pool};
 use std::{future::Future, io, ops::AsyncFn, rc::Rc, thread};
 
-/// Configures the ring workers and the limits on queued and active jobs.
+/// Configures the local workers and the limits on queued and active jobs.
 #[must_use]
-pub struct UringPoolBuilder {
+pub struct LocalPoolBuilder {
     num_threads: usize,
     queue_capacity: usize,
     max_in_flight_per_worker: usize,
 }
 
-impl Default for UringPoolBuilder {
+impl Default for LocalPoolBuilder {
     fn default() -> Self {
         Self {
             num_threads: thread::available_parallelism().map_or(1, usize::from),
@@ -19,7 +19,7 @@ impl Default for UringPoolBuilder {
     }
 }
 
-impl UringPoolBuilder {
+impl LocalPoolBuilder {
     pub fn new() -> Self {
         Self::default()
     }
@@ -45,13 +45,13 @@ impl UringPoolBuilder {
         self
     }
 
-    pub fn build(self) -> io::Result<UringPool> {
+    pub fn build(self) -> io::Result<LocalPool> {
         self.start(|| Ok(|job: super::pool::Job, slot| job(slot)))
-            .map(UringPool)
+            .map(LocalPool)
     }
 
     /// Registers a handler once and queues each input inline with its reply sender.
-    pub fn build_typed<I, F, Fut, T>(self, handler: F) -> io::Result<TypedUringPool<I, T>>
+    pub fn build_typed<I, F, Fut, T>(self, handler: F) -> io::Result<TypedLocalPool<I, T>>
     where
         I: Send + 'static,
         F: Fn(I) -> Fut + Clone + Send + 'static,
@@ -61,14 +61,14 @@ impl UringPoolBuilder {
         self.build_typed_with(move || Ok(async move |input| handler(input).await))
     }
 
-    /// Initializes one local async handler per ring worker before admitting jobs.
+    /// Initializes one local async handler per local worker before admitting jobs.
     ///
-    /// The initializer runs inside the worker's ring runtime. If it returns an
+    /// The initializer runs inside the worker's Tokio runtime. If it returns an
     /// error, startup shuts down the workers that have already started.
     pub fn build_typed_with<I, H, T>(
         self,
         initialize: impl FnOnce() -> io::Result<H> + Clone + Send + 'static,
-    ) -> io::Result<TypedUringPool<I, T>>
+    ) -> io::Result<TypedLocalPool<I, T>>
     where
         I: Send + 'static,
         H: AsyncFn(I) -> T + 'static,
@@ -81,7 +81,7 @@ impl UringPoolBuilder {
                 super::job::start_job(slot, reply, async move { handler(input).await })
             })
         })
-        .map(TypedUringPool)
+        .map(TypedLocalPool)
     }
 
     fn start<J, Start>(
@@ -95,7 +95,7 @@ impl UringPoolBuilder {
         if self.num_threads == 0 || self.queue_capacity == 0 || self.max_in_flight_per_worker == 0 {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
-                "ring pool worker count and capacities must be positive",
+                "local pool worker count and capacities must be positive",
             ));
         }
         Pool::start(

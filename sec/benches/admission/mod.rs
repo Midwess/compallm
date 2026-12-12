@@ -5,7 +5,6 @@ use super::{
 use async_channel::{Sender, TrySendError};
 use futures_channel::oneshot;
 use futures_lite::future::block_on;
-use sec::tasks::uring_task::UringRuntime;
 use std::{
     collections::VecDeque,
     io::{self, Write},
@@ -14,7 +13,7 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
-use tokio_uring::net::UnixStream;
+use tokio::{io::AsyncReadExt, net::UnixStream, runtime};
 
 const WINDOW: usize = 32;
 const CAPACITY_PER_WORKER: usize = 64;
@@ -35,10 +34,8 @@ impl ConnectionJob {
         start_job(slot, self.reply, async move {
             let admission = self.submitted.elapsed();
             if let Some(socket) = self.socket {
-                let (read, byte) = UnixStream::from_std(socket)
-                    .read(Vec::with_capacity(1))
-                    .await;
-                if read? != 1 || byte != [42] {
+                let byte = UnixStream::from_std(socket)?.read_u8().await?;
+                if byte != 42 {
                     return Err(io::Error::other("unexpected socket payload"));
                 }
             }
@@ -122,7 +119,7 @@ pub(super) fn run() -> io::Result<()> {
                 runs.sort_unstable_by_key(|run| run.p99);
                 let p99 = runs[REPEATS / 2].p99.as_secs_f64() * 1_000_000.0;
                 let workload = if socket_io {
-                    "socket pair + ring read"
+                    "socket pair + read"
                 } else {
                     "admission only"
                 };
@@ -156,7 +153,9 @@ fn measure<J: Send + 'static>(
             let (sender, receiver) = (sender.clone(), receiver.clone());
             let (ready, started) = mpsc::sync_channel(1);
             let worker = thread::spawn(move || {
-                let setup = UringRuntime::new(&tokio_uring::builder())
+                let setup = runtime::Builder::new_current_thread()
+                    .enable_all()
+                    .build()
                     .and_then(|rt| Ok((rt, Worker::new(64)?)));
                 match setup {
                     Ok((runtime, worker)) => {
@@ -192,6 +191,7 @@ fn measure<J: Send + 'static>(
                             for sequence in 0..JOBS_PER_PRODUCER {
                                 let socket = if socket_io {
                                     let (reader, mut writer) = net::UnixStream::pair()?;
+                                    reader.set_nonblocking(true)?;
                                     writer.write_all(&[42])?;
                                     Some(reader)
                                 } else {

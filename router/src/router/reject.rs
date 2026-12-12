@@ -22,8 +22,7 @@ impl Router {
         components
             .write::<Connection>()?
             .write_all(response.as_bytes())
-            .await
-            .0?;
+            .await?;
         Ok(true)
     }
 }

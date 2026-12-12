@@ -13,10 +13,15 @@ futures-util = { workspace = true, features = ["io", "std"] }
 http = "1"
 file-temp = { path = "../libs/file-temp" }
 futures-io.workspace = true
-tokio-uring.workspace = true
+tokio = { workspace = true, features = ["io-util", "net"] }
+tokio-util = { workspace = true, features = ["compat"] }
+socket2 = "0.6"
 reusable-box-future = "0.2"
 sea-orm.workspace = true
 sec = { path = "../sec" }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
 
 [lints]
 workspace = true

@@ -43,8 +43,7 @@ pub(in crate::router) async fn decode_request(
     if connection.headers().contains_key(EXPECT) {
         connection
             .write_all(ResponsePreset::Continue.as_bytes())
-            .await
-            .0?;
+            .await?;
     }
 
     let mut model = None;

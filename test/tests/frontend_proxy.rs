@@ -107,15 +107,16 @@ async fn portal_proxy_streams_both_directions_and_keeps_cookie_delivery() {
     let api = Router::new()
         .route("/api/peer", get(|| async { "api route" }))
         .fallback(|| async { (StatusCode::NOT_FOUND, "api fallback") });
+    let router_upstream = router::router::handler::forward_request::Upstream::new(None).unwrap();
+    let key = compallm_core::authentication::LlmToken::verification_key(
+        b"test-signing-secret-at-least-32-bytes",
+    )
+    .unwrap();
     let proxy = tokio::spawn(server::serve(
         listener,
         api,
         frontend,
-        sea_orm::DatabaseConnection::default(),
-        compallm_core::authentication::LlmToken::verification_key(
-            b"test-signing-secret-at-least-32-bytes",
-        )
-        .unwrap(),
+        router::RouterConfig::new(sea_orm::DatabaseConnection::default(), key, router_upstream),
         async move {
             let _ = shutdown.await;
         },

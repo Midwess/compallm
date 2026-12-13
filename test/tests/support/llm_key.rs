@@ -17,14 +17,23 @@ pub fn encode(payload: &str) -> String {
     format!("{}{}", LlmToken::PREFIX, URL_SAFE_NO_PAD.encode(payload))
 }
 
-pub fn database(matches: impl IntoIterator<Item = Option<bool>>) -> DatabaseConnection {
+pub fn database_with_missing_models(
+    matches: impl IntoIterator<Item = Option<bool>>,
+    valid_bodies: usize,
+) -> DatabaseConnection {
     let token = LlmToken::decode(&token(), &verification_key()).unwrap();
+    let mut valid_bodies = valid_bodies;
     MockDatabase::new(DbBackend::Postgres)
-        .append_query_results(matches.into_iter().map(|matches| {
-            matches.map(|matches| {
+        .append_query_results(matches.into_iter().flat_map(|matches| {
+            let include_model = matches == Some(true) && valid_bodies > 0;
+            if include_model {
+                valid_bodies -= 1;
+            }
+            let verifier = matches.map(|matches| {
                 let verifier = if matches { *token.digest() } else { [0; 32] };
                 BTreeMap::from([("value", Value::from(verifier.to_vec()))])
-            })
+            });
+            std::iter::once(verifier).chain(include_model.then_some(None))
         }))
         .into_connection()
 }

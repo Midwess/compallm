@@ -26,6 +26,14 @@ fn positive(value: u64) -> Result<NonZeroU64, anyhow::Error> {
 
 pub(crate) struct StoredFacingModel(pub facing_models::Model, pub Vec<rule::Model>);
 
+impl TryFrom<facing_models::Model> for FacingModel {
+    type Error = FacingModelRepositoryError;
+
+    fn try_from(row: facing_models::Model) -> Result<Self, Self::Error> {
+        Self::try_from(StoredFacingModel(row, Vec::new()))
+    }
+}
+
 impl TryFrom<StoredFacingModel> for FacingModel {
     type Error = FacingModelRepositoryError;
 

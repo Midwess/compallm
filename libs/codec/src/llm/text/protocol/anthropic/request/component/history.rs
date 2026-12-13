@@ -47,6 +47,19 @@ pub(super) enum Native<'a> {
 }
 
 impl Native<'_> {
+    pub(super) fn valid_reasoning_metadata(
+        format: Option<&str>,
+        has_id: bool,
+        index: Option<u32>,
+    ) -> bool {
+        !has_id
+            && match format {
+                Some("anthropic-claude-v1") => true,
+                None => index.is_none(),
+                Some(_) => false,
+            }
+    }
+
     pub(super) fn write_calls<S: SerializeSeq>(
         seq: &mut S,
         view: JsonView<&str>,
@@ -103,12 +116,7 @@ impl Native<'_> {
             }
             let detail: DetailInput<'_> =
                 serde_json::from_str(item.as_str()).map_err(S::Error::custom)?;
-            if detail.id.is_some()
-                || detail.index.is_some()
-                || detail
-                    .format
-                    .is_some_and(|format| format != "anthropic-claude-v1")
-            {
+            if !Self::valid_reasoning_metadata(detail.format, detail.id.is_some(), detail.index) {
                 return Err(S::Error::custom("unsupported thinking metadata"));
             }
             let block = match (

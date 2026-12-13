@@ -1,3 +1,4 @@
+use super::cache_control::CacheControl;
 use crate::json::{JsonView, TextOrArray};
 use crate::llm::text::component::{Content, ObjectMessage};
 use compallm_serde_rules::borrowed::Text;
@@ -20,8 +21,8 @@ struct TextBlockInput<'a> {
     _kind: Kind,
     #[serde(rename = "text", borrow)]
     _text: Text<'a>,
-    #[serde(rename = "cache_control", borrow)]
-    _cache_control: Option<crate::json::JsonObjectView<'a>>,
+    #[serde(rename = "cache_control")]
+    _cache_control: Option<CacheControl>,
 }
 
 struct Validate;
@@ -83,8 +84,8 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Content<S>> for ResultOutput<'a, S> {
     }
 }
 
-impl<S: AsRef<str>> Serialize for ResultOutput<'_, S> {
-    fn serialize<W: Serializer>(&self, serializer: W) -> Result<W::Ok, W::Error> {
+impl<S: AsRef<str>> ResultOutput<'_, S> {
+    pub(super) fn write_text_blocks<W: SerializeSeq>(&self, seq: &mut W) -> Result<(), W::Error> {
         #[derive(Serialize)]
         struct TextBlock<'a> {
             #[serde(rename = "type")]
@@ -92,10 +93,19 @@ impl<S: AsRef<str>> Serialize for ResultOutput<'_, S> {
             text: &'a str,
         }
         match self {
-            Self::Text(text) => serializer.serialize_str(text),
-            Self::View(view) => view.serialize(serializer),
+            Self::Text(text) => seq.serialize_element(&TextBlock {
+                kind: Kind::Text,
+                text,
+            })?,
+            Self::View(view) => {
+                let items = view
+                    .items()
+                    .ok_or_else(|| serde::ser::Error::custom("expected text blocks"))?;
+                for block in items {
+                    seq.serialize_element(&block)?;
+                }
+            }
             Self::Blocks(blocks) => {
-                let mut seq = serializer.serialize_seq(Some(blocks.len()))?;
                 for block in *blocks {
                     let ObjectMessage::Text { text } = block else {
                         return Err(serde::ser::Error::custom("expected a text block"));
@@ -105,6 +115,20 @@ impl<S: AsRef<str>> Serialize for ResultOutput<'_, S> {
                         text: text.as_ref(),
                     })?;
                 }
+            }
+        }
+        Ok(())
+    }
+}
+
+impl<S: AsRef<str>> Serialize for ResultOutput<'_, S> {
+    fn serialize<W: Serializer>(&self, serializer: W) -> Result<W::Ok, W::Error> {
+        match self {
+            Self::Text(text) => serializer.serialize_str(text),
+            Self::View(view) => view.serialize(serializer),
+            Self::Blocks(blocks) => {
+                let mut seq = serializer.serialize_seq(Some(blocks.len()))?;
+                self.write_text_blocks(&mut seq)?;
                 seq.end()
             }
         }

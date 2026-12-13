@@ -8,3 +8,4 @@ mod tests;
 
 pub use buffer::ConnectionStorage;
 pub use entry::Connection;
+pub(crate) use request_stream::RetentionWriteError;

@@ -5,7 +5,10 @@ use codec::{
     llm::text::component::TextRequestComponent,
     llm::text::protocol::{
         anthropic::request::AnthropicRequestDecoder,
-        copenai::request::CompatibleOpenAIRequestDecoder, gemini::request::GeminiRequestDecoder,
+        copenai::request::{
+            CompatibleOpenAIRequestDecoder, CompatibleOpenAIRequestDecoderConfiguration,
+        },
+        gemini::request::GeminiRequestDecoder,
         ollama::request::OllamaRequestDecoder,
         openai_response::request::OpenAIResponseRequestDecoder,
     },
@@ -35,32 +38,27 @@ pub(in crate::router) enum RequestProtocol {
     ChatCompletions,
     Responses,
     Messages,
-    Gemini(Box<str>),
+    Gemini { model: Box<str>, stream: bool },
     OllamaChat,
 }
 
-impl From<Protocol<'_>> for RequestProtocol {
-    fn from(protocol: Protocol<'_>) -> Self {
-        match protocol {
-            Protocol::ChatCompletions => Self::ChatCompletions,
-            Protocol::Responses => Self::Responses,
-            Protocol::Messages => Self::Messages,
-            Protocol::Gemini(model) => Self::Gemini(model.into()),
-            Protocol::OllamaChat => Self::OllamaChat,
-        }
-    }
-}
-
 impl RequestProtocol {
+    pub(super) fn stream_action(&self) -> bool {
+        matches!(self, Self::Gemini { stream: true, .. })
+    }
+
     pub(in crate::router) fn request_decoder(&self) -> RequestDecoder<'_> {
+        self.as_protocol().request_decoder()
+    }
+
+    pub(super) fn as_protocol(&self) -> Protocol<'_> {
         match self {
             Self::ChatCompletions => Protocol::ChatCompletions,
             Self::Responses => Protocol::Responses,
             Self::Messages => Protocol::Messages,
-            Self::Gemini(model) => Protocol::Gemini(model),
+            Self::Gemini { model, .. } => Protocol::Gemini(model),
             Self::OllamaChat => Protocol::OllamaChat,
         }
-        .request_decoder()
     }
 }
 
@@ -109,7 +107,12 @@ impl<'path> Protocol<'path> {
         let json = JsonDecoder::new();
         match self {
             Self::ChatCompletions => {
-                RequestDecoder::ChatCompletions(CompatibleOpenAIRequestDecoder::new(json))
+                RequestDecoder::ChatCompletions(CompatibleOpenAIRequestDecoder::with_configuration(
+                    json,
+                    CompatibleOpenAIRequestDecoderConfiguration {
+                        allow_matching_token_limit_aliases: true,
+                    },
+                ))
             }
             Self::Responses => RequestDecoder::Responses(OpenAIResponseRequestDecoder::new(json)),
             Self::Messages => RequestDecoder::Messages(AnthropicRequestDecoder::new(json)),
@@ -143,12 +146,23 @@ pub fn get_protocol(path: &str) -> Option<Protocol<'_>> {
 }
 
 fn request_protocol(target: &str) -> Option<RequestProtocol> {
-    if target.starts_with('/') {
-        get_protocol(target).map(RequestProtocol::from)
+    let uri;
+    let path = if target.starts_with('/') {
+        target.split_once('?').map_or(target, |(path, _)| path)
     } else {
-        let uri = target.parse::<Uri>().ok()?;
-        get_protocol(uri.path()).map(RequestProtocol::from)
-    }
+        uri = target.parse::<Uri>().ok()?;
+        uri.path()
+    };
+    Some(match get_protocol(path)? {
+        Protocol::ChatCompletions => RequestProtocol::ChatCompletions,
+        Protocol::Responses => RequestProtocol::Responses,
+        Protocol::Messages => RequestProtocol::Messages,
+        Protocol::Gemini(model) => RequestProtocol::Gemini {
+            model: model.into(),
+            stream: path.ends_with(":streamGenerateContent"),
+        },
+        Protocol::OllamaChat => RequestProtocol::OllamaChat,
+    })
 }
 
 pub fn is_llm_target(target: &str) -> bool {

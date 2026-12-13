@@ -85,10 +85,35 @@ pub struct ResponseUsage<S = String> {
     pub total_tokens: u64,
     pub cost: Option<f64>,
     pub is_byok: Option<bool>,
-    pub prompt_tokens_details: Option<JsonView<S>>,
+    pub prompt_tokens_details: Option<PromptTokensDetails<S>>,
     pub completion_tokens_details: Option<JsonView<S>>,
     pub timing: ResponseTiming,
     pub cost_details: Option<JsonView<S>>,
+}
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+#[serde(untagged, bound(serialize = "S: AsRef<str>"))]
+pub enum PromptTokensDetails<S = String> {
+    Reported(JsonView<S>),
+    Cache {
+        cached_tokens: u64,
+        cache_creation_tokens: u64,
+    },
+}
+
+impl<S> PromptTokensDetails<S> {
+    fn map_text<T>(self, convert: impl FnMut(S) -> T) -> PromptTokensDetails<T> {
+        match self {
+            Self::Reported(view) => PromptTokensDetails::Reported(view.map_text(convert)),
+            Self::Cache {
+                cached_tokens,
+                cache_creation_tokens,
+            } => PromptTokensDetails::Cache {
+                cached_tokens,
+                cache_creation_tokens,
+            },
+        }
+    }
 }
 
 /// Durations measured by the provider, in nanoseconds.
@@ -165,6 +190,38 @@ impl<S> ResponseUsage<S> {
                 .map(|value| value.map_text(&mut convert)),
             timing: self.timing,
             cost_details: self.cost_details.map(|value| value.map_text(convert)),
+        }
+    }
+}
+
+impl<S: AsRef<str>> ResponseUsage<S> {
+    pub(in crate::llm::text) fn borrowed(&self) -> ResponseUsage<&str> {
+        ResponseUsage {
+            prompt_tokens: self.prompt_tokens,
+            completion_tokens: self.completion_tokens,
+            total_tokens: self.total_tokens,
+            cost: self.cost,
+            is_byok: self.is_byok,
+            prompt_tokens_details: self.prompt_tokens_details.as_ref().map(
+                |details| match details {
+                    PromptTokensDetails::Reported(view) => {
+                        PromptTokensDetails::Reported(view.borrowed())
+                    }
+                    PromptTokensDetails::Cache {
+                        cached_tokens,
+                        cache_creation_tokens,
+                    } => PromptTokensDetails::Cache {
+                        cached_tokens: *cached_tokens,
+                        cache_creation_tokens: *cache_creation_tokens,
+                    },
+                },
+            ),
+            completion_tokens_details: self
+                .completion_tokens_details
+                .as_ref()
+                .map(JsonView::borrowed),
+            timing: self.timing,
+            cost_details: self.cost_details.as_ref().map(JsonView::borrowed),
         }
     }
 }

@@ -5,7 +5,7 @@ use axum::http::{
 use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use hmac::{Hmac, KeyInit, Mac};
-use router::{Router, connection::ConnectionStorage};
+use router::{Router, connection::ConnectionStorage, router::handler::forward_request::Upstream};
 use sha2::Sha256;
 use std::{io, net::SocketAddr, time::Duration};
 use tokio::{
@@ -43,8 +43,12 @@ async fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<
     async {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, stream, peer) = connect(&listener).await?;
-        let database = llm_key::database([Some(true)]);
-        let router = Router::new(database.clone(), llm_key::verification_key());
+        let database = llm_key::database_with_missing_models([Some(true)], 1);
+        let router = Router::new(router::RouterConfig::new(
+            database.clone(),
+            llm_key::verification_key(),
+            Upstream::new(None)?,
+        ));
         let storage = ConnectionStorage::default();
         let mut headers = HeaderMap::new();
         headers.insert(
@@ -60,14 +64,14 @@ async fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<
             Method::POST,
             "/v1/responses".into(),
             headers,
-            body,
+            axum::body::Bytes::from_static(body),
         );
         router.on_connection(connection).await?;
         let mut response = Vec::new();
         client.read_to_end(&mut response).await?;
-        assert!(response.starts_with(b"HTTP/1.1 501 "));
+        assert!(response.starts_with(b"HTTP/1.1 404 "));
         let queries = database.into_transaction_log();
-        assert_eq!(queries.len(), 1);
+        assert_eq!(queries.len(), 2);
         let query = &queries[0].statements()[0];
         assert!(query.sql.contains(concat!(
             r#"WHERE "api_keys"."organization_id" = $1"#,
@@ -93,8 +97,9 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
-        let router = Router::new(
-            llm_key::database([
+        let router = Router::new(router::RouterConfig::new(
+            llm_key::database_with_missing_models([
+                Some(true),
                 Some(true),
                 Some(true),
                 Some(true),
@@ -102,9 +107,10 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
                 Some(true),
                 None,
                 Some(false),
-            ]),
+            ], 4),
             llm_key::verification_key(),
-        );
+            Upstream::new(None)?,
+        ));
         let storage = ConnectionStorage::default();
         let token = llm_key::token();
         let bearer_value = format!("Bearer {token}");
@@ -113,11 +119,12 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
         let gemini = ("x-goog-api-key", token.as_str());
         let missing_id = llm_key::encode(r#"{"org_id":"1","user_id":"2","secret":"1"}"#);
         let cases: &[(_, &[_], _)] = &[
-            ("/v1/chat/completions", &[bearer], 501),
-            ("/api/chat", &[bearer], 501),
-            ("/v1/messages", &[anthropic], 501),
-            ("/v1beta/models/gemini:generateContent", &[gemini], 501),
+            ("/v1/chat/completions", &[bearer], 404),
+            ("/api/chat", &[bearer], 404),
+            ("/v1/messages", &[anthropic], 404),
+            ("/v1beta/models/gemini:generateContent", &[gemini], 404),
             ("/api/chat", &[bearer], 400),
+            ("/v1/chat/completions", &[bearer], 400),
             ("/v1/responses", &[bearer], 401),
             ("/v1/responses", &[bearer], 401),
             ("/v1/responses", &[anthropic], 401),
@@ -127,7 +134,7 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
             ("/v1/messages", &[("x-api-key", &missing_id)], 401),
             (
                 "/v1/responses",
-                &[("authorization", "Bearer sk-compallm-v1.!invalid")],
+                &[("authorization", "Bearer sk-!invalid")],
                 401,
             ),
             ("/v1/responses", &[bearer], 503),
@@ -139,21 +146,29 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
                 headers.append(name.parse::<axum::http::HeaderName>()?, value.parse()?);
             }
             let body: &[u8] = match (path, expected) {
+                ("/v1/chat/completions", 400) => {
+                    br#"{"model":"test","messages":[{"role":"user","content":"hello"}],"reasoning_effort":"invalid"}"#
+                }
                 (_, 400) => b"{",
-                ("/v1/messages", 501) => {
+                ("/v1/messages", 404) => {
                     br#"{"model":"test","max_tokens":10,"messages":[{"role":"user","content":"hello"}]}"#
                 }
-                ("/v1beta/models/gemini:generateContent", 501) => {
+                ("/v1beta/models/gemini:generateContent", 404) => {
                     br#"{"contents":[{"parts":[{"text":"hello"}]}]}"#
                 }
-                (_, 501) => br#"{"model":"test","messages":[{"role":"user","content":"hello"}]}"#,
+                (_, 404) => br#"{"model":"test","messages":[{"role":"user","content":"hello"}]}"#,
                 _ => b"",
             };
             headers.insert(CONTENT_LENGTH, body.len().into());
-            let connection = storage.open(stream, peer, Method::POST, path.into(), headers, body);
+            let connection = storage.open(stream, peer, Method::POST, path.into(), headers, axum::body::Bytes::from_static(body));
             router.on_connection(connection).await?;
             let mut response = Vec::new();
             client.read_to_end(&mut response).await?;
+            if expected == 400 {
+                let body_start = response.windows(4).position(|bytes| bytes == b"\r\n\r\n").unwrap() + 4;
+                let body: serde_json::Value = serde_json::from_slice(&response[body_start..])?;
+                assert!(body["error"]["message"].as_str().is_some_and(|message| !message.is_empty()));
+            }
             let expected = format!("HTTP/1.1 {expected} ");
             assert!(
                 response.starts_with(expected.as_bytes()),

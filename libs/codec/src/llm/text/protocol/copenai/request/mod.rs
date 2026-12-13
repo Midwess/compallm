@@ -7,7 +7,7 @@ pub(super) use component::{
 pub mod decoder;
 pub mod encoder;
 
-pub use decoder::CompatibleOpenAIRequestDecoder;
+pub use decoder::{CompatibleOpenAIRequestDecoder, CompatibleOpenAIRequestDecoderConfiguration};
 pub use encoder::{
     CompatibleOpenAIRequestEncoder, CompatibleOpenAIRequestEncoderConfiguration, RequestEncodeError,
 };

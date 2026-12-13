@@ -71,6 +71,15 @@ impl<'de> DeserializeAs<'de, Reasoning> for ReasoningWire {
 }
 
 impl ReasoningWire {
+    pub(in crate::llm::text::protocol::copenai::request) fn parse_effort(
+        value: &str,
+    ) -> Result<ReasoningEffort, &'static str> {
+        EffortWire::deserialize(
+            serde::de::value::StrDeserializer::<serde::de::value::Error>::new(value),
+        )
+        .map_err(|_| "invalid reasoning_effort")
+    }
+
     pub(in crate::llm::text::protocol::copenai::request) fn validate(
         value: &Reasoning,
     ) -> Result<(), &'static str> {

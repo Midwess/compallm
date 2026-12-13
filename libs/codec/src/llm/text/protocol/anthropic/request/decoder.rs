@@ -1,5 +1,5 @@
 use super::component::{
-    Choice, MessageInput, OutputConfig, Stops, Thinking, ToolsInput, TurnComponent,
+    CacheControl, Choice, MessageInput, OutputConfig, Stops, Thinking, ToolsInput, TurnComponent,
 };
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::json::{JsonDecoder, JsonToken};
@@ -133,6 +133,7 @@ impl Decoder for AnthropicRequestDecoder {
                         JsonToken::ObjectStart(Some("tool_choice")) => Field::ToolChoice,
                         JsonToken::ObjectStart(Some("thinking")) => Field::Thinking,
                         JsonToken::ObjectStart(Some("cache_control")) => Field::CacheControl,
+                        JsonToken::ValueNull(Some("cache_control")) => continue,
                         JsonToken::ObjectStart(Some("output_config")) => Field::OutputConfig,
                         _ => {
                             break (Ready::Scalar, source);
@@ -229,9 +230,8 @@ impl Decoder for AnthropicRequestDecoder {
                         return Err(DecoderError::InvalidInput("empty Anthropic output config"));
                     }
                 }
-                Field::CacheControl => C::CacheControl(
-                    json.deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
-                        .0,
+                Field::CacheControl => C::AnthropicCacheControl(
+                    json.deserialize_current::<CacheControl>(source)?.into(),
                 ),
                 Field::Thinking => C::Reasoning(
                     json.deserialize_current::<Thinking>(source)?

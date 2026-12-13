@@ -20,6 +20,12 @@ use tokio::{
 #[path = "support/llm_key.rs"]
 mod llm_key;
 
+fn router_config(database: DatabaseConnection) -> io::Result<router::RouterConfig> {
+    let upstream = router::router::handler::forward_request::Upstream::new(None)?;
+    let key = llm_key::verification_key();
+    Ok(router::RouterConfig::new(database, key, upstream))
+}
+
 #[tokio::test]
 async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
@@ -48,8 +54,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
             listener,
             app,
             frontend,
-            llm_key::database([Some(true)]),
-            llm_key::verification_key(),
+            router_config(llm_key::database_with_missing_models([Some(true)], 1))?,
             async {
                 let _ = shutdown.await;
             },
@@ -101,7 +106,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         );
         llm.write_all(&[rest.as_bytes(), &body.as_bytes()[..17]].concat()).await?;
         llm.write_all(&body.as_bytes()[17..]).await?;
-        assert_eq!(read_response(&mut llm).await?.0, 501);
+        assert_eq!(read_response(&mut llm).await?.0, 404);
         match llm.read(&mut [0; 1]).await {
             Ok(0) => {}
             Err(error) if error.kind() == io::ErrorKind::ConnectionReset => {}
@@ -172,8 +177,7 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
             listener,
             app,
             frontend,
-            DatabaseConnection::default(),
-            llm_key::verification_key(),
+            router_config(DatabaseConnection::default())?,
             async {
                 let _ = shutdown.await;
             },

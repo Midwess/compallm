@@ -1,0 +1,131 @@
+use super::forward_request::UpstreamSocket;
+use super::select_provider::RequestEncoder;
+use super::{
+    decode_request::{BodySource, RetentionReadError, decode_components},
+    protocol::RequestProtocol,
+};
+use super::{response_string::ResponseString, select_provider::SelectedProvider};
+use crate::{Connection, router::ChunkBuffer};
+use codec::{
+    encoder::{Encoder, EncoderStatus},
+    llm::text::component::TextRequestComponent,
+};
+use embedded_io_async::Write;
+use std::io;
+
+async fn encode_from(
+    connection: &mut Connection,
+    length: usize,
+    source_protocol: &RequestProtocol,
+    mut encoder: RequestEncoder<'_>,
+    upstream_model: &str,
+    buffer: &mut ChunkBuffer,
+    target: &mut UpstreamSocket,
+) -> io::Result<()> {
+    let mut remaining_output = 64 * 1024 * 1024;
+    decode_components(
+        connection,
+        BodySource::Retained,
+        source_protocol.request_decoder(),
+        length,
+        async |mut component| {
+            if let TextRequestComponent::Model(model) = &mut component {
+                *model = upstream_model;
+            }
+            write_component(
+                &mut encoder,
+                Some(&mut component),
+                &mut remaining_output,
+                buffer,
+                target,
+            )
+            .await
+        },
+    )
+    .await?;
+    if source_protocol.stream_action() {
+        let mut stream = TextRequestComponent::Stream(true);
+        write_component(
+            &mut encoder,
+            Some(&mut stream),
+            &mut remaining_output,
+            buffer,
+            target,
+        )
+        .await?;
+    }
+    write_component(&mut encoder, None, &mut remaining_output, buffer, target).await?;
+    encoder.finish().map_err(io::Error::other)
+}
+
+async fn write_component(
+    encoder: &mut RequestEncoder<'_>,
+    mut component: Option<&mut TextRequestComponent<&str>>,
+    remaining_output: &mut usize,
+    buffer: &mut ChunkBuffer,
+    target: &mut UpstreamSocket,
+) -> io::Result<()> {
+    loop {
+        let status = encoder
+            .next(component.as_deref_mut(), buffer.payload())
+            .map_err(io::Error::other)?;
+        let (written, done) = match status {
+            EncoderStatus::NeedOutput { written } if written != 0 => (written, false),
+            EncoderStatus::ComponentFinished { written } if component.is_some() => (written, true),
+            EncoderStatus::Finished { written } if component.is_none() => (written, true),
+            _ => return Err(io::Error::other("request encoder did not make progress")),
+        };
+        *remaining_output = remaining_output
+            .checked_sub(written)
+            .ok_or(io::ErrorKind::FileTooLarge)?;
+        if written != 0 {
+            target
+                .write_all(buffer.frame(written))
+                .await
+                .map_err(|_| io::Error::from(io::ErrorKind::BrokenPipe))?;
+        }
+        if done {
+            return Ok(());
+        }
+    }
+}
+
+pub(super) async fn encode_selected_request(
+    connection: &mut Connection,
+    length: usize,
+    protocol: &RequestProtocol,
+    selected: &mut SelectedProvider,
+    buffer: &mut ChunkBuffer,
+    target: &mut UpstreamSocket,
+) -> Result<(), ResponseString> {
+    connection
+        .flush_retention()
+        .await
+        .map_err(|_| ResponseString::ServiceUnavailable)?;
+    let encoder = selected
+        .encoder
+        .take()
+        .ok_or(ResponseString::ServiceUnavailable)?;
+    let upstream_model = &selected.target.model;
+    let result = encode_from(
+        connection,
+        length,
+        protocol,
+        encoder,
+        upstream_model,
+        buffer,
+        target,
+    )
+    .await;
+    result.map_err(|error| match error.kind() {
+        _ if error
+            .get_ref()
+            .is_some_and(|source| source.is::<RetentionReadError>()) =>
+        {
+            ResponseString::ServiceUnavailable
+        }
+        io::ErrorKind::FileTooLarge => ResponseString::PayloadTooLarge,
+        io::ErrorKind::BrokenPipe => ResponseString::BadGateway,
+        _ => ResponseString::BadRequest,
+    })
+}

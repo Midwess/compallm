@@ -1,5 +1,6 @@
 use super::ConnectionStorage;
-use futures_util::{future, io::AsyncReadExt};
+use bytes::Bytes;
+use futures_util::future;
 use http::{HeaderMap, HeaderValue, Method};
 use std::{future::Future, io, net::SocketAddr, pin::pin, task::Poll, thread};
 use tokio::{
@@ -19,15 +20,35 @@ async fn socket_pair() -> io::Result<(TcpStream, SocketAddr, TcpStream)> {
 async fn large_payloads_can_be_read_flushed_and_answered() -> io::Result<()> {
     let storage = ConnectionStorage::default();
     let (socket, peer, mut client) = socket_pair().await?;
-    let mut connection = storage.open(socket, peer, Method::GET, "/".into(), HeaderMap::new(), &[]);
+    let mut connection = storage.open(
+        socket,
+        peer,
+        Method::GET,
+        "/".into(),
+        HeaderMap::new(),
+        Bytes::new(),
+    );
     let payload: Vec<_> = (0..400 * 1024).map(|index| (index % 251) as u8).collect();
     let expected = payload.clone();
     let worker = thread::current().id();
     let receive = async move {
-        let mut received = vec![0; expected.len()];
-        connection.read_exact(&mut received).await?;
-        assert_eq!(received, expected);
+        let mut offset = 0;
+        while offset < expected.len() {
+            let chunk = connection.read_body_chunk(expected.len() - offset).await?;
+            assert!(!chunk.is_empty());
+            assert_eq!(chunk, &expected[offset..offset + chunk.len()]);
+            offset += chunk.len();
+        }
         connection.flush_retention().await?;
+        offset = 0;
+        while offset < expected.len() {
+            let chunk = connection
+                .read_retained(offset, expected.len() - offset)
+                .await?;
+            assert!(!chunk.is_empty());
+            assert_eq!(chunk, &expected[offset..offset + chunk.len()]);
+            offset += chunk.len();
+        }
         assert_eq!(thread::current().id(), worker);
         connection.write_all(b"r").await
     };
@@ -59,7 +80,7 @@ async fn reading_metadata_preserves_the_original_request_bytes() -> io::Result<(
         Method::POST,
         URL.into(),
         headers.clone(),
-        prefix,
+        Bytes::from_static(prefix),
     );
 
     assert_eq!(connection.peer_addr(), peer);
@@ -68,9 +89,21 @@ async fn reading_metadata_preserves_the_original_request_bytes() -> io::Result<(
     assert_eq!(connection.headers(), &headers);
     client.write_all(remaining).await?;
 
-    let mut received = [0; REQUEST.len()];
-    connection.read_exact(&mut received).await?;
-    assert_eq!(received, REQUEST);
+    let first = connection.read_body_chunk(REQUEST.len()).await?;
+    assert_eq!(first, prefix);
+    assert_eq!(first.as_ptr(), prefix.as_ptr());
+    assert_eq!(
+        connection.read_body_chunk(remaining.len()).await?,
+        remaining
+    );
+    connection.flush_retention().await?;
+    assert_eq!(connection.read_retained(0, REQUEST.len()).await?, prefix);
+    assert_eq!(
+        connection
+            .read_retained(prefix.len(), remaining.len())
+            .await?,
+        remaining
+    );
     assert_eq!(connection.url(), URL);
     assert_eq!(connection.headers(), &headers);
     Ok(())
@@ -80,10 +113,16 @@ async fn reading_metadata_preserves_the_original_request_bytes() -> io::Result<(
 async fn a_pending_read_can_resume_with_a_smaller_buffer() -> io::Result<()> {
     let storage = ConnectionStorage::default();
     let (socket, peer, mut client) = socket_pair().await?;
-    let mut connection = storage.open(socket, peer, Method::GET, "/".into(), HeaderMap::new(), &[]);
+    let mut connection = storage.open(
+        socket,
+        peer,
+        Method::GET,
+        "/".into(),
+        HeaderMap::new(),
+        Bytes::new(),
+    );
     {
-        let mut buffer = [0; 16];
-        let mut read = pin!(connection.read(&mut buffer));
+        let mut read = pin!(connection.read_body_chunk(16));
         std::future::poll_fn(|cx| {
             assert!(read.as_mut().poll(cx).is_pending());
             Poll::Ready(())
@@ -94,9 +133,7 @@ async fn a_pending_read_can_resume_with_a_smaller_buffer() -> io::Result<()> {
     assert_eq!(client.read_u8().await?, b'e');
     client.write_all(b"hello").await?;
     for expected in b"hello" {
-        let mut byte = [0];
-        connection.read_exact(&mut byte).await?;
-        assert_eq!(byte, [*expected]);
+        assert_eq!(connection.read_body_chunk(1).await?, &[*expected]);
     }
     connection.into_stream()?.write_all(b"r").await?;
     assert_eq!(client.read_u8().await?, b'r');

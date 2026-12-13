@@ -1,28 +1,20 @@
 use super::request_stream::RequestStream;
-use futures_io::AsyncRead;
 use http::{HeaderMap, Method};
 use socket2::SockRef;
 use std::{
     io,
     net::{Shutdown, SocketAddr},
-    pin::Pin,
-    task::{Context, Poll},
 };
 use tokio::{io::AsyncWriteExt, net::TcpStream};
-use tokio_util::compat::Compat;
 
 pub struct Connection {
     peer_addr: SocketAddr,
     method: Method,
-    stream: RequestStream<Compat<TcpStream>>,
+    stream: RequestStream,
 }
 
 impl Connection {
-    pub(super) fn new(
-        peer_addr: SocketAddr,
-        method: Method,
-        stream: RequestStream<Compat<TcpStream>>,
-    ) -> Self {
+    pub(super) fn new(peer_addr: SocketAddr, method: Method, stream: RequestStream) -> Self {
         Self {
             peer_addr,
             method,
@@ -48,7 +40,7 @@ impl Connection {
 
     /// Writes a complete buffer. Canceling a pending write shuts down the socket.
     pub async fn write_all(&mut self, buffer: &[u8]) -> io::Result<()> {
-        let socket = self.stream.reader_mut().get_mut();
+        let socket = self.stream.socket_mut();
         let mut pending = PendingWrite(Some(socket));
         let result = pending
             .0
@@ -65,9 +57,17 @@ impl Connection {
         self.stream.flush_retention().await
     }
 
+    pub(crate) async fn read_body_chunk(&mut self, limit: usize) -> io::Result<&[u8]> {
+        self.stream.read_body_chunk(limit).await
+    }
+
+    pub(crate) async fn read_retained(&mut self, offset: usize, limit: usize) -> io::Result<&[u8]> {
+        self.stream.read_retained(offset, limit).await
+    }
+
     /// Takes the native stream once the prefetched bytes have been consumed.
     pub fn into_stream(self) -> io::Result<TcpStream> {
-        Ok(self.stream.into_inner()?.into_inner())
+        self.stream.into_inner()
     }
 }
 
@@ -78,15 +78,5 @@ impl Drop for PendingWrite<'_> {
         if let Some(socket) = self.0.as_deref() {
             let _ = SockRef::from(socket).shutdown(Shutdown::Both);
         }
-    }
-}
-
-impl AsyncRead for Connection {
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buffer: &mut [u8],
-    ) -> Poll<io::Result<usize>> {
-        Pin::new(&mut self.get_mut().stream).poll_read(cx, buffer)
     }
 }

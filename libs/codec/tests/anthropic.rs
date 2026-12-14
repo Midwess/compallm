@@ -108,6 +108,67 @@ fn between_tools_and_cache_directives_round_trip() {
     );
 }
 
+#[test]
+fn system_index_can_replay_late_or_early_values_across_input_windows() {
+    use codec::decoder::{Decoder, DecoderStatus};
+    use codec::llm::text::component::{Role, TextRequestComponent};
+    use codec::llm::text::protocol::anthropic::request::AnthropicSystemDecoder;
+
+    let messages =
+        r#"[ {"role":"user","content":"Boston weather; the string \"system\" is not a field."} ]"#;
+    let text = r#""Answer in \u0043elsius.""#;
+    let blocks = r#"[ {"type":"text","text":"Be brief.","cache_control":{"type":"ephemeral"}} ]"#;
+    for (body, raw_system) in [
+        (
+            format!(
+                r#"{{"syst\u0065m": {text}, "model":"demo","max_tokens":32,"messages": {messages}}}"#
+            ),
+            text,
+        ),
+        (
+            format!(
+                r#"{{"messages": {messages}, "max_tokens":32, "system" : {blocks}, "model":"demo"}}"#
+            ),
+            blocks,
+        ),
+    ] {
+        for window in [1, 17, 4096] {
+            let mut decoder = AnthropicRequestDecoder::new(JsonDecoder::new()).with_system_index();
+            let mut original = None;
+            let mut chunks = body.as_bytes().chunks(window).peekable();
+            'read: while let Some(mut input) = chunks.next() {
+                let eof = chunks.peek().is_none();
+                loop {
+                    match decoder.next(&mut input, eof).unwrap() {
+                        DecoderStatus::Component(component) => {
+                            if matches!(&component, TextRequestComponent::Message(message) if message.role == Role::System)
+                            {
+                                assert!(original.replace(component.into_owned()).is_none());
+                            }
+                        }
+                        DecoderStatus::NeedInput => break,
+                        DecoderStatus::Finished => break 'read,
+                    }
+                }
+            }
+            let system = decoder.system_location().unwrap();
+            decoder.finish().unwrap();
+            assert_eq!(&body[system.value_range()], raw_system);
+            assert!(body[system.messages_start()..].starts_with(messages));
+            let original = original.unwrap();
+            response::decode(
+                AnthropicSystemDecoder::default(),
+                raw_system.as_bytes(),
+                window,
+                |component| {
+                    assert_eq!(component.into_owned(), original);
+                },
+            )
+            .unwrap();
+        }
+    }
+}
+
 fn expected_request() -> serde_json::Value {
     let mut request: serde_json::Value = serde_json::from_slice(REQUEST).unwrap();
     let messages = request["messages"].as_array_mut().unwrap();
@@ -560,6 +621,94 @@ fn chat_stream_usage_is_opt_in_and_preserves_anthropic_cache_counts() {
                 assert!(last.get("usage").is_none());
             }
             assert!(previous.iter().all(|chunk| chunk.get("usage").is_none()));
+        }
+    }
+}
+
+#[test]
+fn nonstreaming_chat_and_anthropic_translate_text_and_tools() {
+    use codec::llm::text::protocol::copenai::response::text::{
+        CompatibleOpenAITextResponseDecoder, CompatibleOpenAITextResponseEncoder,
+    };
+    use serde_json::{Value, json};
+
+    let signed = json!({"type":"thinking","thinking":"Check Boston.","signature":"sig_weather"});
+    let redacted = json!({"type":"redacted_thinking","data":"opaque"});
+    let weather = json!({"type":"tool_use","id":"call_weather","name":"get_weather","input":{"city":"Boston"}});
+    let forecast = json!({"type":"tool_use","id":"call_forecast","name":"get_forecast","input":{"city":"Boston"}});
+    let text = "Sunny in Boston.\nBring a \"hat\".";
+    for (with_tools, finish_reason, stop_reason) in [
+        (false, "stop", "end_turn"),
+        (true, "tool_calls", "tool_use"),
+    ] {
+        let mut content = vec![
+            json!({"type":"text","text":"Sunny in Boston.\n"}),
+            json!({"type":"text","text":"Bring a \"hat\"."}),
+        ];
+        if with_tools {
+            content.splice(0..0, [signed.clone(), redacted.clone()]);
+            content.extend([weather.clone(), forecast.clone()]);
+        }
+        let source = json!({
+            "id":"msg_weather","type":"message","role":"assistant","model":"weather",
+            "content":content,"stop_reason":stop_reason,
+            "usage":{"input_tokens":9,"output_tokens":3,"cache_read_input_tokens":12}
+        });
+        let body = serde_json::to_vec(&source).unwrap();
+        for window in response::WINDOWS {
+            let chat = response::transcode_with(
+                AnthropicTextResponseDecoder::new(),
+                CompatibleOpenAITextResponseEncoder::new().with_anthropic_blocks(),
+                &body,
+                window,
+            );
+            let decoded: Value = serde_json::from_slice(&chat).unwrap();
+            let choice = &decoded["choices"][0];
+            assert_eq!(decoded["object"], "chat.completion");
+            assert_eq!(choice["index"], 0);
+            assert_eq!(choice["message"]["content"], text);
+            assert_eq!(choice["finish_reason"], finish_reason);
+            assert_eq!(decoded["usage"]["prompt_tokens"], 21);
+            assert_eq!(
+                decoded["usage"]["prompt_tokens_details"]["cached_tokens"],
+                12
+            );
+            if with_tools {
+                assert_eq!(
+                    choice["message"]["reasoning_details"][0]["signature"],
+                    "sig_weather"
+                );
+                assert_eq!(
+                    choice["message"]["tool_calls"][0]["function"]["arguments"],
+                    r#"{"city":"Boston"}"#
+                );
+            }
+
+            let translated = response::transcode_with(
+                CompatibleOpenAITextResponseDecoder::new(),
+                AnthropicTextResponseEncoder::new(),
+                &chat,
+                window,
+            );
+            let decoded: Value = serde_json::from_slice(&translated).unwrap();
+            let content = decoded["content"].as_array().unwrap();
+            assert_eq!(decoded["id"], "msg_weather");
+            assert_eq!(decoded["stop_reason"], stop_reason);
+            assert_eq!(decoded["usage"]["output_tokens"], 3);
+            if with_tools {
+                assert_eq!(
+                    content,
+                    &[
+                        signed.clone(),
+                        redacted.clone(),
+                        json!({"type":"text","text":text}),
+                        weather.clone(),
+                        forecast.clone()
+                    ]
+                );
+            } else {
+                assert_eq!(content, &[json!({"type":"text","text":text})]);
+            }
         }
     }
 }

@@ -2,7 +2,7 @@ pub mod events;
 pub mod handler;
 mod reject;
 
-use crate::connection::Connection;
+use crate::{IO_BUFFER_BYTES, connection::Connection};
 use handler::authorization::{self, GatewayAuthentication, LlmVerificationKey};
 use handler::decode_request::{self, RequestDecode, RequestRejection};
 use handler::forward_request::{self, Upstream, UpstreamResponse};
@@ -19,20 +19,19 @@ pub use events::ConnectionEvent;
 pub use handler::protocol;
 pub use protocol::{Protocol, is_llm_target};
 
-const CODEC_BUFFER_BYTES: usize = 4096;
-const CHUNK_PREFIX: usize = 6;
+const CHUNK_PREFIX: usize = IO_BUFFER_BYTES.ilog(16) as usize + 3;
 
-struct ChunkBuffer([u8; CHUNK_PREFIX + CODEC_BUFFER_BYTES + 2]);
+struct ChunkBuffer(Box<[u8]>);
 
 impl Default for ChunkBuffer {
     fn default() -> Self {
-        Self([0; CHUNK_PREFIX + CODEC_BUFFER_BYTES + 2])
+        Self(vec![0; CHUNK_PREFIX + IO_BUFFER_BYTES + 2].into_boxed_slice())
     }
 }
 
 impl ChunkBuffer {
     fn payload(&mut self) -> &mut [u8] {
-        &mut self.0[CHUNK_PREFIX..CHUNK_PREFIX + CODEC_BUFFER_BYTES]
+        &mut self.0[CHUNK_PREFIX..CHUNK_PREFIX + IO_BUFFER_BYTES]
     }
 
     fn frame(&mut self, written: usize) -> &[u8] {

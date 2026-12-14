@@ -118,7 +118,12 @@ pub(in crate::router) async fn select_response_codec(
     };
     let client_encoder = match (client_protocol, client_stream) {
         (RequestProtocol::ChatCompletions, false) => {
-            ResponseEncoder::ChatJson(CompatibleOpenAITextResponseEncoder::new())
+            let encoder = CompatibleOpenAITextResponseEncoder::new();
+            ResponseEncoder::ChatJson(if selected.target.protocol == Protocol::Anthropic {
+                encoder.with_anthropic_blocks()
+            } else {
+                encoder
+            })
         }
         (RequestProtocol::ChatCompletions, true) => ResponseEncoder::ChatSse(
             CompatibleOpenAISseResponseEncoder::new().with_stream_usage(*include_usage),

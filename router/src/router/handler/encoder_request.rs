@@ -1,7 +1,7 @@
 use super::forward_request::UpstreamSocket;
 use super::select_provider::RequestEncoder;
 use super::{
-    decode_request::{BodySource, RetentionReadError, decode_components},
+    decode_request::{BodySource, RetainedRequest, RetentionReadError, decode_components},
     protocol::RequestProtocol,
 };
 use super::{response_string::ResponseString, select_provider::SelectedProvider};
@@ -15,7 +15,7 @@ use std::io;
 
 async fn encode_from(
     connection: &mut Connection,
-    length: usize,
+    body: RetainedRequest,
     source_protocol: &RequestProtocol,
     mut encoder: RequestEncoder<'_>,
     upstream_model: &str,
@@ -23,13 +23,26 @@ async fn encode_from(
     target: &mut UpstreamSocket,
 ) -> io::Result<()> {
     let mut remaining_output = 64 * 1024 * 1024;
+    if body.has_system() {
+        let mut model = TextRequestComponent::Model(upstream_model);
+        write_component(
+            &mut encoder,
+            Some(&mut model),
+            &mut remaining_output,
+            buffer,
+            target,
+        )
+        .await?;
+    }
     decode_components(
         connection,
-        BodySource::Retained,
+        BodySource::Retained(body),
         source_protocol.request_decoder(),
-        length,
         async |mut component| {
             if let TextRequestComponent::Model(model) = &mut component {
+                if body.has_system() {
+                    return Ok(());
+                }
                 *model = upstream_model;
             }
             write_component(
@@ -92,7 +105,7 @@ async fn write_component(
 
 pub(super) async fn encode_selected_request(
     connection: &mut Connection,
-    length: usize,
+    body: RetainedRequest,
     protocol: &RequestProtocol,
     selected: &mut SelectedProvider,
     buffer: &mut ChunkBuffer,
@@ -109,7 +122,7 @@ pub(super) async fn encode_selected_request(
     let upstream_model = &selected.target.model;
     let result = encode_from(
         connection,
-        length,
+        body,
         protocol,
         encoder,
         upstream_model,
@@ -129,3 +142,7 @@ pub(super) async fn encode_selected_request(
         _ => ResponseString::BadRequest,
     })
 }
+
+#[cfg(test)]
+#[path = "../../../tests/anthropic_request/mod.rs"]
+mod tests;

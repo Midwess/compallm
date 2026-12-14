@@ -1,5 +1,6 @@
 mod cache_control;
 mod history;
+pub(in crate::llm::text::protocol::anthropic) use history::Native;
 mod image;
 mod message;
 mod output_config;
@@ -7,7 +8,7 @@ mod reasoning;
 mod stop;
 mod tool_choice;
 mod tool_result;
-pub(super) use tool_result::{ResultOutput, SystemText};
+pub(super) use tool_result::{ResultInput, ResultOutput, SystemText};
 mod tools;
 
 pub(super) use cache_control::CacheControl;

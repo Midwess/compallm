@@ -1,4 +1,5 @@
-use super::buffer::{BUFFER_BYTES, Buffer, BufferPool};
+use super::buffer::{Buffer, BufferPool};
+use crate::IO_BUFFER_BYTES;
 use bytes::{BufMut, Bytes};
 use file_temp::{Pool, VirTemp};
 use http::HeaderMap;
@@ -62,13 +63,13 @@ impl RequestStream {
             self.prefix_read += limit.min(self.prefix.len() - start);
             return Ok(&self.prefix[start..self.prefix_read]);
         }
-        if self.buffer.bytes.len() == BUFFER_BYTES && limit != 0 {
+        if self.buffer.bytes.len() == IO_BUFFER_BYTES && limit != 0 {
             self.flush_batch()
                 .await
                 .map_err(|error| io::Error::other(RetentionWriteError(error)))?;
         }
         let start = self.buffer.bytes.len();
-        let count = limit.min(BUFFER_BYTES - start);
+        let count = limit.min(IO_BUFFER_BYTES - start);
         if count == 0 {
             return Ok(&[]);
         }

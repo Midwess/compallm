@@ -6,25 +6,22 @@ use super::{
     response_string::ResponseString,
     select_response_codec::{ResponseDecoder, ResponseEncoder},
 };
-use crate::{
-    Connection,
-    router::{CODEC_BUFFER_BYTES, ChunkBuffer},
-};
+use crate::{Connection, IO_BUFFER_BYTES, router::ChunkBuffer};
 use hero::cancellation::FutureExtension;
 use reqwless::{request::Method, response::Response};
 use sec::{Mut, Read};
 use std::io;
 
 pub(in crate::router) struct ResponseBuffers {
-    headers: Vec<u8>,
-    input: [u8; CODEC_BUFFER_BYTES],
+    headers: Box<[u8]>,
+    input: Box<[u8]>,
 }
 
 impl Default for ResponseBuffers {
     fn default() -> Self {
         Self {
-            headers: vec![0; 32 * 1024],
-            input: [0; CODEC_BUFFER_BYTES],
+            headers: vec![0; IO_BUFFER_BYTES].into_boxed_slice(),
+            input: vec![0; IO_BUFFER_BYTES].into_boxed_slice(),
         }
     }
 }

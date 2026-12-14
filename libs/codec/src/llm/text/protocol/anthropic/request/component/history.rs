@@ -31,7 +31,7 @@ struct DetailInput<'a> {
 
 #[derive(Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
-pub(super) enum Native<'a> {
+pub(in crate::llm::text::protocol::anthropic) enum Native<'a> {
     ToolUse {
         id: &'a RawValue,
         name: &'a RawValue,
@@ -60,7 +60,7 @@ impl Native<'_> {
             }
     }
 
-    pub(super) fn write_calls<S: SerializeSeq>(
+    pub(in crate::llm::text::protocol::anthropic) fn write_calls<S: SerializeSeq>(
         seq: &mut S,
         view: JsonView<&str>,
     ) -> Result<(), S::Error> {
@@ -102,7 +102,7 @@ impl Native<'_> {
         Ok(())
     }
 
-    pub(super) fn write_reasoning<S: SerializeSeq>(
+    pub(in crate::llm::text::protocol::anthropic) fn write_reasoning<S: SerializeSeq>(
         seq: &mut S,
         view: JsonView<&str>,
     ) -> Result<(), S::Error> {

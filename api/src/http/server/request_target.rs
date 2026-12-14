@@ -1,8 +1,8 @@
 use http::{HeaderMap, HeaderName, HeaderValue, Method};
+use router::IO_BUFFER_BYTES;
 use std::io;
 use tokio::{io::AsyncReadExt, net::TcpStream};
 
-const READ_BYTES: usize = 8 * 1024;
 const MAX_HEAD_BYTES: usize = 128 * 1024;
 const MAX_FIELDS: usize = 64;
 
@@ -19,7 +19,7 @@ pub(super) enum Target {
 }
 
 pub(super) async fn inspect(mut socket: TcpStream) -> io::Result<Target> {
-    let mut prefix = Vec::with_capacity(READ_BYTES);
+    let mut prefix = Vec::with_capacity(IO_BUFFER_BYTES);
 
     let mut start = 0;
     while let Some(end) = read_line(&mut socket, &mut prefix, start).await? {
@@ -70,7 +70,7 @@ async fn read_line(
             return Ok(Some(scan + offset + 1));
         }
         scan = prefix.len();
-        let limit = (MAX_HEAD_BYTES - scan).min(READ_BYTES);
+        let limit = (MAX_HEAD_BYTES - scan).min(IO_BUFFER_BYTES);
         if limit == 0 {
             return Ok(None);
         }

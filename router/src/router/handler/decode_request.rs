@@ -1,9 +1,12 @@
 use super::protocol::{RequestDecoder, RequestProtocol};
 use super::response_string::ResponseString;
-use crate::{Connection, connection::RetentionWriteError, router::CODEC_BUFFER_BYTES};
+use crate::{Connection, IO_BUFFER_BYTES, connection::RetentionWriteError};
 use codec::{
     decoder::{Decoder, DecoderError, DecoderStatus},
-    llm::text::component::TextRequestComponent,
+    llm::text::{
+        component::TextRequestComponent,
+        protocol::anthropic::request::{AnthropicSystemDecoder, AnthropicSystemLocation},
+    },
 };
 use http::{
     HeaderMap,
@@ -20,11 +23,23 @@ pub(in crate::router) enum RequestDecode {
     Pending,
     Decoded {
         model: Option<String>,
-        length: usize,
+        body: RetainedRequest,
         stream: bool,
         include_usage: bool,
     },
     Rejected(RequestRejection),
+}
+
+#[derive(Clone, Copy)]
+pub(in crate::router) struct RetainedRequest {
+    length: usize,
+    system: Option<AnthropicSystemLocation>,
+}
+
+impl RetainedRequest {
+    pub(super) fn has_system(self) -> bool {
+        self.system.is_some()
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -59,9 +74,8 @@ pub(in crate::router) async fn decode_request(
     let mut include_usage = false;
     match decode_components(
         &mut connection,
-        BodySource::Live,
+        BodySource::Live(length),
         protocol.request_decoder(),
-        length,
         async |component| {
             match component {
                 TextRequestComponent::Model(value) => model = Some(value.to_owned()),
@@ -76,10 +90,10 @@ pub(in crate::router) async fn decode_request(
     )
     .await
     {
-        Ok(()) => {
+        Ok(body) => {
             *result = RequestDecode::Decoded {
                 model,
-                length,
+                body,
                 stream,
                 include_usage,
             }
@@ -155,32 +169,53 @@ fn body_length(headers: &HeaderMap) -> Result<usize, RequestRejection> {
         .ok_or(RequestRejection::Response(ResponseString::PayloadTooLarge))
 }
 
+#[derive(Clone, Copy)]
 pub(super) enum BodySource {
-    Live,
-    Retained,
+    Live(usize),
+    Retained(RetainedRequest),
 }
 
 pub(super) async fn decode_components(
     connection: &mut Connection,
     source: BodySource,
-    mut decoder: RequestDecoder<'_>,
-    length: usize,
+    decoder: RequestDecoder<'_>,
     mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> io::Result<()>,
-) -> io::Result<()> {
+) -> io::Result<RetainedRequest> {
     let mut offset = 0;
     let invalid = |error| io::Error::new(io::ErrorKind::InvalidData, error);
+    let (length, mut pending_system) = match source {
+        BodySource::Live(length) => (length, None),
+        BodySource::Retained(body) => (body.length, body.system),
+    };
+    let mut decoder = match (source, decoder) {
+        (BodySource::Live(_), RequestDecoder::Messages(decoder)) => {
+            RequestDecoder::Messages(decoder.with_system_index())
+        }
+        (BodySource::Retained(body), RequestDecoder::Messages(decoder)) if body.has_system() => {
+            RequestDecoder::Messages(decoder.with_replayed_system())
+        }
+        (_, decoder) => decoder,
+    };
     loop {
-        let remaining = length - offset;
+        // Only seek once the decoder has released the previous input slice.
+        if let Some(system) = pending_system
+            && system.messages_start() == offset
+        {
+            decode_system(connection, system, &mut consume).await?;
+            pending_system = None;
+        }
+        let end = pending_system.map_or(length, AnthropicSystemLocation::messages_start);
+        let remaining = end - offset;
         let mut input = if remaining == 0 {
             &[][..]
         } else {
             let input = match source {
-                BodySource::Live => {
+                BodySource::Live(_) => {
                     connection
-                        .read_body_chunk(remaining.min(CODEC_BUFFER_BYTES))
+                        .read_body_chunk(remaining.min(IO_BUFFER_BYTES))
                         .await?
                 }
-                BodySource::Retained => connection
+                BodySource::Retained(_) => connection
                     .read_retained(offset, remaining)
                     .await
                     .map_err(|error| io::Error::other(RetentionReadError(error)))?,
@@ -197,12 +232,51 @@ pub(super) async fn decode_components(
                 DecoderStatus::Component(component) => consume(component).await?,
                 DecoderStatus::NeedInput if input.is_empty() && !eof => break,
                 DecoderStatus::Finished if input.is_empty() && eof => {
-                    return decoder.finish().map_err(invalid);
+                    let system = match &decoder {
+                        RequestDecoder::Messages(decoder) => decoder.system_location(),
+                        _ => None,
+                    };
+                    decoder.finish().map_err(invalid)?;
+                    return Ok(match source {
+                        BodySource::Live(_) => RetainedRequest { length, system },
+                        BodySource::Retained(body) => body,
+                    });
                 }
                 _ => return Err(invalid(DecoderError::IncompleteInput)),
             }
         }
     }
+}
+
+async fn decode_system(
+    connection: &mut Connection,
+    system: AnthropicSystemLocation,
+    mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> io::Result<()>,
+) -> io::Result<()> {
+    let range = system.value_range();
+    let mut decoder = AnthropicSystemDecoder::default();
+    let mut offset = range.start;
+    let invalid = |error| io::Error::new(io::ErrorKind::InvalidData, error);
+    while offset < range.end {
+        let mut input = connection
+            .read_retained(offset, range.end - offset)
+            .await
+            .map_err(|error| io::Error::other(RetentionReadError(error)))?;
+        if input.is_empty() {
+            return Err(invalid(DecoderError::IncompleteInput));
+        }
+        offset += input.len();
+        let eof = offset == range.end;
+        match decoder.next(&mut input, eof).map_err(invalid)? {
+            DecoderStatus::Component(component) if input.is_empty() && eof => {
+                consume(component).await?;
+                return decoder.finish().map_err(invalid);
+            }
+            DecoderStatus::NeedInput if input.is_empty() && !eof => {}
+            _ => break,
+        }
+    }
+    Err(invalid(DecoderError::IncompleteInput))
 }
 
 #[derive(Debug, thiserror::Error)]

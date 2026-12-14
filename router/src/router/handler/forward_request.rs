@@ -85,7 +85,7 @@ pub(in crate::router) async fn forward_request(
             return Ok(());
         }
     };
-    let RequestDecode::Decoded { length, .. } = *decoded else {
+    let RequestDecode::Decoded { body, .. } = *decoded else {
         return Err(io::Error::other("request body missing"));
     };
     let protocol = protocol
@@ -103,7 +103,7 @@ pub(in crate::router) async fn forward_request(
         let mut socket = connect(&upstream, &request).await?;
         encode_selected_request(
             &mut connection,
-            length,
+            body,
             protocol,
             selected,
             &mut output,

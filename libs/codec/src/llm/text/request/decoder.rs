@@ -179,6 +179,32 @@ impl<F: Copy> TextRequestDecoder<F> {
         self.json.current(source).map_err(Into::into)
     }
 
+    pub(in crate::llm::text) fn current_string_bytes(&self) -> Result<usize, DecoderError> {
+        self.json
+            .current_string_bytes()
+            .ok_or(DecoderError::InvalidState)
+    }
+
+    pub(in crate::llm::text) fn skip_container(
+        &mut self,
+        input: &mut &[u8],
+        eof: bool,
+        depth: &mut usize,
+    ) -> Result<bool, DecoderError> {
+        while *depth != 0 {
+            match self.json.next(input, eof)? {
+                DecoderStatus::Component(JsonToken::ObjectStart(_) | JsonToken::ArrayStart(_)) => {
+                    *depth += 1
+                }
+                DecoderStatus::Component(JsonToken::ObjectEnd | JsonToken::ArrayEnd) => *depth -= 1,
+                DecoderStatus::Component(_) => {}
+                DecoderStatus::NeedInput => return Ok(false),
+                DecoderStatus::Finished => return Err(DecoderError::IncompleteInput),
+            }
+        }
+        Ok(true)
+    }
+
     pub(in crate::llm::text) fn deserialize_current<'a, T: Deserialize<'a>>(
         &'a self,
         source: &'a [u8],

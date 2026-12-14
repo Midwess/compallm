@@ -6,7 +6,7 @@ use serde::de::DeserializeSeed;
 use serde::ser::SerializeSeq;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-pub(super) struct ResultInput<'a>(pub Content<&'a str>);
+pub(in crate::llm::text::protocol::anthropic::request) struct ResultInput<'a>(pub Content<&'a str>);
 
 #[derive(Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]

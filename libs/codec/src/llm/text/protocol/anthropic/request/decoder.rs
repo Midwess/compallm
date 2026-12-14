@@ -1,10 +1,12 @@
 use super::component::{
     CacheControl, Choice, MessageInput, OutputConfig, Stops, Thinking, ToolsInput, TurnComponent,
 };
+use super::system::{AnthropicSystemLocation, system_message};
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::json::{JsonDecoder, JsonToken};
-use crate::llm::text::component::{Collection, Content, Message, Role, TextRequestComponent};
+use crate::llm::text::component::{Collection, Content, TextRequestComponent};
 use crate::llm::text::request::decoder::{CaptureMode, Ready, RequestStep, TextRequestDecoder};
+use std::ops::Range;
 
 #[derive(Clone, Copy, Debug)]
 enum Field {
@@ -18,9 +20,24 @@ enum Field {
     OutputConfig,
 }
 
+#[derive(Debug, Default)]
+struct SystemIndex {
+    offset: usize,
+    value: Option<Range<usize>>,
+    messages_start: Option<usize>,
+}
+
+#[derive(Debug)]
+enum SystemMode {
+    Inline,
+    Index(SystemIndex),
+    Replayed { skip_depth: usize },
+}
+
 #[derive(Debug)]
 pub struct AnthropicRequestDecoder {
     request: TextRequestDecoder<Field>,
+    system: SystemMode,
     have_token_limit: bool,
     have_model: bool,
     have_messages: bool,
@@ -34,6 +51,7 @@ impl AnthropicRequestDecoder {
     pub fn new(json: JsonDecoder) -> Self {
         Self {
             request: TextRequestDecoder::new(json),
+            system: SystemMode::Inline,
             have_token_limit: false,
             have_model: false,
             have_messages: false,
@@ -42,6 +60,31 @@ impl AnthropicRequestDecoder {
             pending_messages: None,
             pending_projection: None,
         }
+    }
+
+    /// Accept `system` in any field order and record where the caller can replay it.
+    /// Components are still decoded in input order; replay controls emission order.
+    pub fn with_system_index(mut self) -> Self {
+        self.system = SystemMode::Index(SystemIndex::default());
+        self
+    }
+
+    /// Consume the original system field without emitting it during retained replay.
+    pub fn with_replayed_system(mut self) -> Self {
+        self.system = SystemMode::Replayed { skip_depth: 0 };
+        self
+    }
+
+    pub fn system_location(&self) -> Option<AnthropicSystemLocation> {
+        let SystemMode::Index(index) = &self.system else {
+            return None;
+        };
+        let value = index.value.as_ref()?;
+        Some(AnthropicSystemLocation {
+            start: value.start,
+            end: value.end,
+            messages_start: index.messages_start?,
+        })
     }
 }
 
@@ -57,6 +100,22 @@ impl Decoder for AnthropicRequestDecoder {
         use TextRequestComponent as C;
 
         self.request.begin()?;
+        let input_end = match &self.system {
+            SystemMode::Index(index) => {
+                index
+                    .offset
+                    .checked_add(input.len())
+                    .ok_or(DecoderError::LimitExceeded(
+                        "request exceeds addressable length",
+                    ))?
+            }
+            _ => 0,
+        };
+        let update_offset = |system: &mut SystemMode, remaining: &[u8]| {
+            if let SystemMode::Index(index) = system {
+                index.offset = input_end - remaining.len();
+            }
+        };
         if let Some((index, count, consumed)) = self.pending_messages.take() {
             let source = *input;
             if index + 1 < count {
@@ -74,6 +133,7 @@ impl Decoder for AnthropicRequestDecoder {
                 value
             };
             let message = value.into_message().map_err(DecoderError::InvalidInput)?;
+            update_offset(&mut self.system, input);
             self.request.complete();
             return Ok(DecoderStatus::Component(C::Message(message)));
         }
@@ -97,17 +157,27 @@ impl Decoder for AnthropicRequestDecoder {
                 ),
                 _ => return Err(DecoderError::InvalidState),
             };
+            update_offset(&mut self.system, input);
             self.request.complete();
             return Ok(DecoderStatus::Component(component));
         }
         let (ready, source) = loop {
+            if let SystemMode::Replayed { skip_depth } = &mut self.system
+                && *skip_depth != 0
+                && !self.request.skip_container(input, eof, skip_depth)?
+            {
+                self.request.complete();
+                return Ok(DecoderStatus::NeedInput);
+            }
             let (step, source) = self.request.advance(input, eof)?;
             match step {
                 RequestStep::NeedInput => {
+                    update_offset(&mut self.system, input);
                     self.request.complete();
                     return Ok(DecoderStatus::NeedInput);
                 }
                 RequestStep::Finished => {
+                    update_offset(&mut self.system, input);
                     self.request.complete();
                     return Ok(DecoderStatus::Finished);
                 }
@@ -122,7 +192,16 @@ impl Decoder for AnthropicRequestDecoder {
                 RequestStep::Token => {
                     let field = match self.request.current(source)? {
                         JsonToken::ArrayStart(Some(key)) => match key {
-                            "system" if !self.messages_started && !self.have_system => {
+                            "system"
+                                if !self.have_system
+                                    && (!self.messages_started
+                                        || !matches!(self.system, SystemMode::Inline)) =>
+                            {
+                                if let SystemMode::Replayed { skip_depth } = &mut self.system {
+                                    self.have_system = true;
+                                    *skip_depth = 1;
+                                    continue;
+                                }
                                 Field::System
                             }
                             "messages" => Field::Messages,
@@ -134,6 +213,13 @@ impl Decoder for AnthropicRequestDecoder {
                         JsonToken::ObjectStart(Some("thinking")) => Field::Thinking,
                         JsonToken::ObjectStart(Some("cache_control")) => Field::CacheControl,
                         JsonToken::ValueNull(Some("cache_control")) => continue,
+                        JsonToken::ValueString(Some("system"), _)
+                            if matches!(self.system, SystemMode::Replayed { .. })
+                                && !self.have_system =>
+                        {
+                            self.have_system = true;
+                            continue;
+                        }
                         JsonToken::ObjectStart(Some("output_config")) => Field::OutputConfig,
                         _ => {
                             break (Ready::Scalar, source);
@@ -141,6 +227,11 @@ impl Decoder for AnthropicRequestDecoder {
                     };
                     let mode = if matches!(field, Field::Messages) {
                         self.messages_started = true;
+                        if let SystemMode::Index(index) = &mut self.system {
+                            index
+                                .messages_start
+                                .get_or_insert(input_end - input.len() - 1);
+                        }
                         CaptureMode::Items
                     } else {
                         CaptureMode::Value
@@ -153,6 +244,7 @@ impl Decoder for AnthropicRequestDecoder {
                         {
                             break (Ready::Value(field), source);
                         }
+                        update_offset(&mut self.system, input);
                         self.request.complete();
                         return Ok(DecoderStatus::NeedInput);
                     }
@@ -164,13 +256,25 @@ impl Decoder for AnthropicRequestDecoder {
             Ready::Scalar => {
                 let component = match json.current(source)? {
                     JsonToken::ValueString(Some("model"), value) if !value.is_empty() => {
+                        if self.have_model {
+                            return Err(DecoderError::InvalidInput("duplicate model"));
+                        }
                         C::Model(value)
                     }
                     JsonToken::ValueString(Some("system"), text)
-                        if !self.messages_started && !self.have_system =>
+                        if !self.have_system
+                            && (!self.messages_started
+                                || matches!(self.system, SystemMode::Index(_))) =>
                     {
                         self.have_system = true;
-                        AnthropicRequestDecoder::system_message(Content::Text(text))
+                        if let SystemMode::Index(index) = &mut self.system {
+                            let end = input_end - input.len();
+                            let start = end
+                                .checked_sub(json.current_string_bytes()?)
+                                .ok_or(DecoderError::InvalidState)?;
+                            index.value = Some(start..end);
+                        }
+                        system_message(Content::Text(text))
                     }
                     JsonToken::ValueBoolean(Some("stream"), value) => C::Stream(value),
                     JsonToken::ValueNumber(Some("top_p"), value) => C::TopP(
@@ -210,7 +314,14 @@ impl Decoder for AnthropicRequestDecoder {
                     let view = json
                         .deserialize_current::<super::component::SystemText<'_>>(source)?
                         .0;
-                    AnthropicRequestDecoder::system_message(Content::TextBlocksView(view))
+                    if let SystemMode::Index(index) = &mut self.system {
+                        let end = input_end - input.len();
+                        let start = end
+                            .checked_sub(view.as_ref().len())
+                            .ok_or(DecoderError::InvalidState)?;
+                        index.value = Some(start..end);
+                    }
+                    system_message(Content::TextBlocksView(view))
                 }
                 Field::OutputConfig => {
                     let config = json.deserialize_current::<OutputConfig<'_>>(source)?;
@@ -274,28 +385,18 @@ impl Decoder for AnthropicRequestDecoder {
                 }
             },
         };
+        update_offset(&mut self.system, input);
         self.request.complete();
         Ok(DecoderStatus::Component(component))
     }
 
     fn finish(self) -> Result<(), Self::Error> {
-        if self.pending_projection.is_some() || self.pending_messages.is_some() {
+        if self.pending_projection.is_some()
+            || self.pending_messages.is_some()
+            || matches!(self.system, SystemMode::Replayed { skip_depth: 1.. })
+        {
             return Err(DecoderError::IncompleteInput);
         }
         self.request.finish()
-    }
-}
-
-impl AnthropicRequestDecoder {
-    fn system_message(content: Content<&str>) -> TextRequestComponent<&str> {
-        TextRequestComponent::Message(Message {
-            role: Role::System,
-            content: Some(content),
-            tool_calls: None,
-            tool_call_id: None,
-            reasoning: None,
-            reasoning_content: None,
-            reasoning_details: None,
-        })
     }
 }

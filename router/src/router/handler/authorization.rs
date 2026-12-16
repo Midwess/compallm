@@ -1,6 +1,16 @@
-use super::protocol::RequestProtocol;
+use super::celar_cache::DecisionCache;
+use super::{protocol::RequestProtocol, response_string::ResponseString};
 use crate::Connection;
-use compallm_core::authentication::LlmToken;
+use compallm_core::{
+    authentication::LlmToken,
+    authorization::{
+        MemberPermission, MemberPermissionError,
+        condition::{CheckPermission, ForAction},
+        policy::Action,
+    },
+    facing_models::FacingModel,
+    organization::OrganizationMember,
+};
 use compallm_postgres::schema::{
     ApiKeySchema, OrganizationMemberSchema, OrganizationSchema, OrganizationStatusSchema,
     UserSchema, UserStatusSchema,
@@ -12,18 +22,57 @@ use sea_orm::{
     sea_query::{Condition, Expr},
 };
 use sec::{Mut, Read, Res};
-use std::io;
+use std::{io, path::Path, sync::Arc};
 
-pub(in crate::router) struct LlmVerificationKey(pub(in crate::router) [u8; 32]);
 pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, DbErr>;
 
 const ANTHROPIC_API_KEY: &str = "x-api-key";
 const GEMINI_API_KEY: &str = "x-goog-api-key";
 
+#[derive(Clone)]
+pub(in crate::router) struct GatewayAuthorization {
+    verification_key: [u8; 32],
+    cache: Option<Arc<DecisionCache>>,
+}
+
+impl GatewayAuthorization {
+    pub(in crate::router) fn new(verification_key: [u8; 32]) -> Self {
+        Self {
+            verification_key,
+            cache: None,
+        }
+    }
+
+    pub(in crate::router) fn enable_cache(&mut self, directory: &Path) -> io::Result<()> {
+        self.cache = Some(Arc::new(DecisionCache::open(
+            directory,
+            &self.verification_key,
+        )?));
+        Ok(())
+    }
+
+    pub(super) async fn check_model_use(
+        &self,
+        token: &LlmToken,
+        model: FacingModel,
+        member: OrganizationMember,
+    ) -> Result<(), ResponseString> {
+        let allowed = match &self.cache {
+            Some(cache) => cache.check(token, model, member).await?,
+            None => check_cedar(&model, &member)?,
+        };
+        if allowed {
+            Ok(())
+        } else {
+            Err(ResponseString::NotFound)
+        }
+    }
+}
+
 pub(in crate::router) async fn authorization(
     connection: Read<'_, Connection>,
     protocol: Read<'_, Option<RequestProtocol>>,
-    key: Res<'_, LlmVerificationKey>,
+    authority: Res<'_, GatewayAuthorization>,
     database: Res<'_, DatabaseConnection>,
     mut authentication: Mut<'_, GatewayAuthentication>,
 ) -> io::Result<()> {
@@ -42,7 +91,9 @@ pub(in crate::router) async fn authorization(
         Some(RequestProtocol::OllamaChat) => authorize_ollama_chat(headers),
         None => None,
     };
-    let Some(candidate) = credential.and_then(|value| LlmToken::decode(value, &key.0).ok()) else {
+    let Some(candidate) =
+        credential.and_then(|value| LlmToken::decode(value, &authority.verification_key).ok())
+    else {
         return Ok(());
     };
     *authentication = find_active_verifier(
@@ -148,4 +199,20 @@ async fn find_active_verifier(
         .into_tuple::<Vec<u8>>()
         .one(database)
         .await
+}
+
+pub(super) fn check_cedar(
+    model: &FacingModel,
+    member: &OrganizationMember,
+) -> Result<bool, ResponseString> {
+    let permission =
+        MemberPermission::try_from(member).map_err(|_| ResponseString::ServiceUnavailable)?;
+    match model
+        .for_action(Action::FacingModelUse)
+        .check_permission(&permission)
+    {
+        Ok(()) => Ok(true),
+        Err(MemberPermissionError::Denied) => Ok(false),
+        Err(_) => Err(ResponseString::NotFound),
+    }
 }

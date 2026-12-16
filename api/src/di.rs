@@ -414,7 +414,13 @@ impl Di {
         .map_err(std::io::Error::other)?;
         let upstream =
             router::router::handler::forward_request::Upstream::new(self.provider_cipher.as_ref())?;
-        Ok(router::RouterConfig::new(database, key, upstream))
+        let mut config = router::RouterConfig::new(database, key, upstream);
+        if let Err(error) =
+            config.enable_model_use_cache(std::path::Path::new("/var/tmp/compallm-router"))
+        {
+            tracing::warn!(%error, "LLM model-use cache is unavailable");
+        }
+        Ok(config)
     }
 
     pub fn authentication(&self) -> &AuthenticationMiddleware {

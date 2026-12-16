@@ -1,6 +1,6 @@
 use super::protocol::Protocol;
 use super::{
-    authorization::GatewayAuthentication,
+    authorization::{GatewayAuthentication, GatewayAuthorization},
     decode_request::RequestDecode,
     provider_database::{ProviderTarget, resolve_provider},
     response_string::ResponseString,
@@ -38,6 +38,7 @@ pub(in crate::router) async fn select_provider(
     request: Read<'_, RequestDecode>,
     authentication: Read<'_, GatewayAuthentication>,
     database: Res<'_, DatabaseConnection>,
+    authority: Res<'_, GatewayAuthorization>,
     mut selected: Mut<'_, Result<SelectedProvider, ResponseString>>,
 ) -> io::Result<()> {
     let RequestDecode::Decoded {
@@ -49,7 +50,7 @@ pub(in crate::router) async fn select_provider(
     let Ok(Some(token)) = &*authentication else {
         return Err(io::Error::other("request authority missing"));
     };
-    *selected = match resolve_provider(&database, token, model).await {
+    *selected = match resolve_provider(&database, token, model, &authority).await {
         Ok(target) => SelectedProvider::try_from(target),
         Err(rejection) => Err(rejection),
     };

@@ -1,11 +1,6 @@
-use super::response_string::ResponseString;
+use super::{authorization::GatewayAuthorization, response_string::ResponseString};
 use compallm_core::{
     authentication::LlmToken,
-    authorization::{
-        MemberPermission,
-        condition::{CheckPermission, ForAction},
-        policy::Action,
-    },
     catalog::configuration::{Connection, Headers, Protocol},
     facing_models::FacingModel,
     integrated::ProviderApiKey,
@@ -138,6 +133,7 @@ pub(super) async fn resolve_provider(
     db: &DatabaseConnection,
     token: &LlmToken,
     name: &str,
+    authority: &GatewayAuthorization,
 ) -> Result<ProviderTarget, ResponseString> {
     let unavailable = ResponseString::ServiceUnavailable;
     let organization = i64::try_from(token.organization_id()).map_err(|_| unavailable)?;
@@ -154,11 +150,7 @@ pub(super) async fn resolve_provider(
     }
     let model = FacingModel::try_from(model).map_err(|_| unavailable)?;
     let member = OrganizationMember::try_from(member)?;
-    let permission = MemberPermission::try_from(&member).map_err(|_| unavailable)?;
-    (&model)
-        .for_action(Action::FacingModelUse)
-        .check_permission(&permission)
-        .map_err(|_| ResponseString::NotFound)?;
+    authority.check_model_use(token, model, member).await?;
 
     ProviderTarget::try_from(UpstreamRow::from_query_result(row, "").map_err(|_| unavailable)?)
 }

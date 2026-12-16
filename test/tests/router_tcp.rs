@@ -6,8 +6,16 @@ use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use hmac::{Hmac, KeyInit, Mac};
 use router::{Router, connection::ConnectionStorage, router::handler::forward_request::Upstream};
+use sea_orm::{DbBackend, MockDatabase, Value};
+use serde_json::json;
 use sha2::Sha256;
-use std::{io, net::SocketAddr, time::Duration};
+use std::{
+    collections::BTreeMap,
+    fs, io,
+    net::SocketAddr,
+    path::Path,
+    time::{Duration, SystemTime},
+};
 use tokio::{
     io::AsyncReadExt,
     net::{TcpListener, TcpStream},
@@ -35,6 +43,139 @@ async fn connect(listener: &TcpListener) -> io::Result<(TcpStream, TcpStream, So
     let client = TcpStream::connect(listener.local_addr()?).await?;
     let (stream, peer) = listener.accept().await?;
     Ok((client, stream, peer))
+}
+
+async fn request_with_cached_authority(
+    directory: &Path,
+    role_policy: &str,
+    valid_key: bool,
+) -> anyhow::Result<Vec<u8>> {
+    let key = llm_key::verification_key();
+    let token = LlmToken::decode(&llm_key::token(), &key)?;
+    let organization = token.organization_id() as i64;
+    let roles = json!([{
+        "id": 1, "organization_id": organization, "name": "Member", "description": "",
+        "cedar_source": role_policy, "org_owner": false, "default_member": true,
+    }]);
+    let verifier = if valid_key { *token.digest() } else { [0; 32] };
+    let model_row: BTreeMap<_, Value> = BTreeMap::from([
+        ("model_id", 10_i64.into()),
+        ("model_resource_id", 11_i64.into()),
+        ("model_namespace", "test".into()),
+        ("model_resource_key", "test".into()),
+        ("model_revision", 1_i64.into()),
+        ("model_set_fields", Vec::<String>::new().into()),
+        ("model_organization_id", organization.into()),
+        ("model_router_id", 12_i64.into()),
+        ("model_name", "test".into()),
+        ("model_model_catalog_id", Option::<i64>::None.into()),
+        ("model_price_book_id", Option::<i64>::None.into()),
+        ("model_enabled", true.into()),
+        ("model_unknown_cost_policy", Option::<String>::None.into()),
+        ("model_estimated_cost_policy", Option::<String>::None.into()),
+        ("member_organization_id", organization.into()),
+        ("member_user_id", (token.user_id() as i64).into()),
+        ("member_status", "active".into()),
+        ("member_role_id", 1_i64.into()),
+        ("groups", Option::<serde_json::Value>::None.into()),
+        ("assignments", Option::<serde_json::Value>::None.into()),
+        ("roles", roles.into()),
+    ]);
+    let database = MockDatabase::new(DbBackend::Postgres)
+        .append_query_results([
+            vec![BTreeMap::from([("value", Value::from(verifier.to_vec()))])],
+            vec![model_row],
+        ])
+        .into_connection();
+    let mut config = router::RouterConfig::new(database.clone(), key, Upstream::new(None)?);
+    config.enable_model_use_cache(directory)?;
+    let router = Router::new(config);
+    let listener = TcpListener::bind("127.0.0.1:0").await?;
+    let (mut client, stream, peer) = connect(&listener).await?;
+    let body = br#"{"model":"test","messages":[{"role":"user","content":"hello"}]}"#;
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        AUTHORIZATION,
+        HeaderValue::from_str(&format!("Bearer {}", llm_key::token()))?,
+    );
+    headers.insert(CONTENT_LENGTH, body.len().into());
+    let storage = ConnectionStorage::default();
+    let connection = storage.open(
+        stream,
+        peer,
+        Method::POST,
+        "/v1/chat/completions".into(),
+        headers,
+        axum::body::Bytes::from_static(body),
+    );
+    router.on_connection(connection).await?;
+    let mut response = Vec::new();
+    client.read_to_end(&mut response).await?;
+    assert_eq!(
+        database.into_transaction_log().len(),
+        if valid_key { 2 } else { 1 }
+    );
+    Ok(response)
+}
+
+#[tokio::test]
+async fn disk_decision_cache_tracks_current_policy_and_key() -> anyhow::Result<()> {
+    let parent = tempfile::tempdir()?;
+    let directory = parent.path().join("permissions");
+    let permit = r#"permit(principal in ?principal, action == Compallm::Action::"model.use", resource is Compallm::Model in ?resource);"#;
+    let deadline = CancellationToken::timeout(Duration::from_secs(5));
+    async {
+        // The mock has no upstream route data, so a granted request reaches a 503 after authorization.
+        assert!(
+            request_with_cached_authority(&directory, permit, true)
+                .await?
+                .starts_with(b"HTTP/1.1 503 ")
+        );
+        let path = directory.join("model-use-v2.cache");
+        let original = fs::read(&path)?;
+        assert!(original.iter().any(|byte| *byte != 0));
+        fs::File::options()
+            .write(true)
+            .open(&path)?
+            .set_modified(SystemTime::UNIX_EPOCH)?;
+        assert!(
+            request_with_cached_authority(&directory, permit, true)
+                .await?
+                .starts_with(b"HTTP/1.1 503 ")
+        );
+        assert_eq!(fs::metadata(&path)?.modified()?, SystemTime::UNIX_EPOCH);
+        assert!(
+            request_with_cached_authority(&directory, permit, false)
+                .await?
+                .starts_with(b"HTTP/1.1 401 ")
+        );
+        assert!(
+            request_with_cached_authority(&directory, "", true)
+                .await?
+                .starts_with(b"HTTP/1.1 404 ")
+        );
+
+        let denied = fs::read(&path)?;
+        let mut damaged = denied.clone();
+        let denied_slot = damaged
+            .as_chunks_mut::<33>()
+            .0
+            .iter_mut()
+            .find(|record| record[0] == 2)
+            .expect("cached deny record");
+        denied_slot[0] = 1;
+        fs::write(&path, damaged)?;
+        assert!(
+            request_with_cached_authority(&directory, "", true)
+                .await?
+                .starts_with(b"HTTP/1.1 404 ")
+        );
+        assert_eq!(fs::read(&path)?, denied);
+        anyhow::Ok(())
+    }
+    .with_cancel(&deadline)
+    .await
+    .expect("connection deadline")
 }
 
 #[tokio::test]

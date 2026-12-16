@@ -5918,19 +5918,23 @@ dependencies = [
  "embedded-io-async",
  "file-temp",
  "futures-util",
+ "hmac 0.13.0",
  "http 1.6.0",
  "midwess-hero",
  "reqwless",
+ "rustix",
  "sea-orm",
  "sec",
  "serde",
  "serde_json",
+ "sha2 0.11.3",
  "socket2 0.6.5",
  "thiserror 2.0.21",
  "tokio",
  "tokio-rustls 0.26.6",
  "url",
  "webpki-roots",
+ "zerocopy",
 ]
 
 [[package]]

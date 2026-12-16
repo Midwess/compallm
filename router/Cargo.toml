@@ -12,6 +12,8 @@ compallm-core.workspace = true
 compallm-postgres.workspace = true
 http = "1"
 hero = { workspace = true, features = ["cancellation"] }
+hmac.workspace = true
+rustix = { version = "1", features = ["fs", "process"] }
 reqwless = { version = "0.14", default-features = false }
 embedded-io-adapters = { version = "0.7", features = ["tokio-1"] }
 embedded-io-async = "0.7"
@@ -25,6 +27,8 @@ sea-orm.workspace = true
 sec = { path = "../sec" }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true, features = ["std"] }
+sha2.workspace = true
+zerocopy = { version = "0.8", features = ["derive"] }
 thiserror.workspace = true
 
 [dev-dependencies]

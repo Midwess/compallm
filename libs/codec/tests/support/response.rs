@@ -70,9 +70,21 @@ where
     D::Error: Debug,
     for<'a> E: Encoder<D::Component<'a>, Error = EncoderError> + Default,
 {
+    transcode_with(D::default(), E::default(), source, (read_size, write_size))
+}
+
+pub fn transcode_with<D, E>(
+    decoder: D,
+    mut encoder: E,
+    source: &[u8],
+    (read_size, write_size): (usize, usize),
+) -> Vec<u8>
+where
+    D: Decoder + 'static,
+    D::Error: Debug,
+    for<'a> E: Encoder<D::Component<'a>, Error = EncoderError>,
+{
     let mut wire = Vec::with_capacity(write_size);
-    let mut encoder = E::default();
-    let decoder = D::default();
     decode(decoder, source, read_size, |mut component| {
         write_component(&mut encoder, Some(&mut component), write_size, &mut wire);
     })

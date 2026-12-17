@@ -92,21 +92,12 @@ impl Hooks for App {
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?,
         )
         .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
-        let llm_verification_key = Di::instance()
-            .llm_verification_key()
-            .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
+        let router_config = Di::instance().router_config(ctx.db.clone())?;
         let shutdown_context = ctx.clone();
-        compallm_api::http::server::serve(
-            listener,
-            app,
-            frontend,
-            ctx.db.clone(),
-            llm_verification_key,
-            async move {
-                loco_rs::boot::shutdown_signal().await;
-                Self::on_shutdown(&shutdown_context).await;
-            },
-        )
+        compallm_api::http::server::serve(listener, app, frontend, router_config, async move {
+            loco_rs::boot::shutdown_signal().await;
+            Self::on_shutdown(&shutdown_context).await;
+        })
         .await?;
         Ok(())
     }

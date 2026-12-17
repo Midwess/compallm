@@ -1,5 +1,7 @@
 use crate::json::JsonView;
-use crate::llm::text::component::{Collection, ResponseError, ResponseUsage, Role};
+use crate::llm::text::component::{
+    Collection, PromptTokensDetails, ResponseError, ResponseUsage, Role,
+};
 use serde::de::{DeserializeSeed, Error, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_with::DeserializeAs;
@@ -50,7 +52,9 @@ impl<'a> From<UsageWire<'a>> for ResponseUsage<&'a str> {
             total_tokens: wire.total_tokens,
             cost: wire.cost,
             is_byok: wire.is_byok,
-            prompt_tokens_details: wire.prompt_tokens_details,
+            prompt_tokens_details: wire
+                .prompt_tokens_details
+                .map(PromptTokensDetails::Reported),
             completion_tokens_details: wire.completion_tokens_details,
             timing: Default::default(),
             cost_details: wire.cost_details,
@@ -157,7 +161,7 @@ struct SerializeUsage<S: AsRef<str>> {
     #[serde(skip_serializing_if = "Option::is_none")]
     is_byok: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    prompt_tokens_details: Option<JsonView<S>>,
+    prompt_tokens_details: Option<PromptTokensDetails<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     completion_tokens_details: Option<JsonView<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -1,11 +1,11 @@
 use super::{Connection, request_stream::RequestStream};
+use crate::IO_BUFFER_BYTES;
+use bytes::Bytes;
 use file_temp::Pool;
 use http::{HeaderMap, Method};
 use std::{cell::RefCell, mem, net::SocketAddr, rc::Rc};
 use tokio::net::TcpStream;
-use tokio_util::compat::TokioAsyncReadCompatExt;
 
-pub(super) const BUFFER_BYTES: usize = 128 * 1024;
 const MAX_IDLE_BUFFERS: usize = 16;
 
 /// Reusable storage for connections accepted on one worker.
@@ -24,10 +24,10 @@ impl ConnectionStorage {
         method: Method,
         url: String,
         headers: HeaderMap,
-        prefix: &[u8],
+        prefix: Bytes,
     ) -> Connection {
         let stream = RequestStream::new(
-            socket.compat(),
+            socket,
             url,
             headers,
             prefix,
@@ -56,18 +56,10 @@ pub(super) struct Buffer {
 }
 
 impl Buffer {
-    pub(super) fn extend(&mut self, bytes: &[u8]) {
+    pub(super) fn prepare(&mut self) {
         self.take_idle();
-        if self.bytes.capacity() == 0 {
-            self.bytes.reserve_exact(BUFFER_BYTES.max(bytes.len()));
-        }
-        self.bytes.extend_from_slice(bytes);
-    }
-
-    pub(super) fn append(&mut self, bytes: &[u8]) {
-        if !bytes.is_empty() {
-            self.take_idle();
-            self.bytes.extend_from_slice(bytes);
+        if self.bytes.capacity() < IO_BUFFER_BYTES {
+            self.bytes.reserve_exact(IO_BUFFER_BYTES - self.bytes.len());
         }
     }
 
@@ -82,7 +74,7 @@ impl Buffer {
 
 impl Drop for Buffer {
     fn drop(&mut self) {
-        if (1..=2 * BUFFER_BYTES).contains(&self.bytes.capacity()) {
+        if self.bytes.capacity() == IO_BUFFER_BYTES {
             let mut idle = self.pool.0.borrow_mut();
             if idle.len() < MAX_IDLE_BUFFERS {
                 self.bytes.clear();

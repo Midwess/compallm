@@ -6,8 +6,7 @@ use axum::Router as AxumRouter;
 use futures_util::{StreamExt, stream::FuturesUnordered};
 use hero::cancellation::{CancellationToken, FutureExtension};
 use http_connections::HttpConnections;
-use router::connection::ConnectionStorage;
-use sea_orm::DatabaseConnection;
+use router::{RouterConfig, connection::ConnectionStorage};
 use std::{
     cell::RefCell,
     future::Future,
@@ -47,8 +46,7 @@ pub async fn serve(
     listener: TcpListener,
     app: AxumRouter,
     frontend: Frontend,
-    database: DatabaseConnection,
-    llm_verification_key: [u8; 32],
+    router_config: RouterConfig,
     shutdown: impl Future<Output = ()>,
 ) -> io::Result<()> {
     let listener = Listener {
@@ -63,12 +61,11 @@ pub async fn serve(
             let (done, result) = oneshot::channel();
             let (app, frontend, stop) =
                 (app.clone(), frontend.clone(), listener.stop.child_token());
-            let database = database.clone();
+            let router_config = router_config.clone();
             thread::Builder::new()
                 .name(format!("HTTP worker ({index})"))
                 .spawn(move || {
-                    let result =
-                        run_worker(socket, app, frontend, database, llm_verification_key, stop);
+                    let result = run_worker(socket, app, frontend, router_config, stop);
                     let _ = done.send(result);
                 })?;
             Ok(result)
@@ -112,8 +109,7 @@ fn run_worker(
     socket: StdListener,
     app: AxumRouter,
     frontend: Frontend,
-    database: DatabaseConnection,
-    llm_verification_key: [u8; 32],
+    router_config: RouterConfig,
     stop: CancellationToken,
 ) -> io::Result<()> {
     let runtime = runtime::Builder::new_current_thread()
@@ -123,7 +119,7 @@ fn run_worker(
         let listener = TcpListener::from_std(socket)?;
         let worker = Rc::new(Worker {
             http: HttpConnections::new(app, frontend, stop.clone()),
-            router: router::Router::new(database, llm_verification_key),
+            router: router::Router::new(router_config),
             storage: ConnectionStorage::default(),
             deadline: RefCell::new(None),
             stop,
@@ -205,14 +201,19 @@ impl Worker {
             request_target::Target::Llm {
                 socket,
                 prefix,
+                body_start,
                 method,
                 url,
                 headers,
             } => {
-                let connection = self
-                    .storage
-                    .open(socket, peer, method, url, headers, &prefix);
-                drop(prefix);
+                let connection = self.storage.open(
+                    socket,
+                    peer,
+                    method,
+                    url,
+                    headers,
+                    axum::body::Bytes::from(prefix).slice(body_start..),
+                );
                 if let Ok(Err(error)) = self
                     .router
                     .on_connection(connection)

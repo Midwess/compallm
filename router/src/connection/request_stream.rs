@@ -1,234 +1,138 @@
-use super::buffer::{BUFFER_BYTES, Buffer, BufferPool};
+use super::buffer::{Buffer, BufferPool};
+use crate::IO_BUFFER_BYTES;
+use bytes::{BufMut, Bytes};
 use file_temp::{Pool, VirTemp};
-use futures_io::AsyncRead;
 use http::HeaderMap;
-use reusable_box_future::ReusableLocalBoxFuture;
-use std::{
-    future::poll_fn,
-    io, mem,
-    pin::Pin,
-    task::{Context, Poll, ready},
-};
+use std::{io, mem};
+use tokio::{io::AsyncReadExt, net::TcpStream};
 
-const RETENTION_LIMIT: usize = 64 * 1024 * 1024;
-
-/// Streams the original request bytes with the URL and headers supplied at construction.
-pub(super) struct RequestStream<R> {
-    reader: R,
-    retention: Retention,
+pub(super) struct RequestStream {
+    socket: TcpStream,
     url: String,
     headers: HeaderMap,
-    prefix: Option<(Buffer, usize)>,
-    eof: bool,
+    prefix: Bytes,
+    prefix_read: usize,
+    buffer: Buffer,
+    files: Pool,
+    spill: Option<VirTemp>,
+    replaying: bool,
 }
 
-impl<R> RequestStream<R> {
+impl RequestStream {
     pub(super) fn new(
-        reader: R,
+        socket: TcpStream,
         url: String,
         headers: HeaderMap,
-        prefix: &[u8],
+        prefix: Bytes,
         buffers: &BufferPool,
         files: Pool,
     ) -> Self {
-        let prefix = (!prefix.is_empty()).then(|| {
-            let mut buffer = buffers.acquire();
-            buffer.append(prefix);
-            (buffer, 0)
-        });
         Self {
-            reader,
-            retention: Retention {
-                state: RetentionState::Memory {
-                    buffer: buffers.acquire(),
-                    files: Some(files),
-                },
-                write: None,
-            },
+            socket,
             url,
             headers,
             prefix,
-            eof: false,
+            prefix_read: 0,
+            buffer: buffers.acquire(),
+            files,
+            spill: None,
+            replaying: false,
         }
     }
 
-    pub(super) fn into_inner(self) -> io::Result<R> {
-        if self.prefix.is_some() {
+    pub(super) fn into_inner(self) -> io::Result<TcpStream> {
+        if self.prefix_read != self.prefix.len() {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
                 "consume buffered request bytes before taking the socket",
             ));
         }
-        Ok(self.reader)
+        Ok(self.socket)
     }
 
-    pub(super) fn reader_mut(&mut self) -> &mut R {
-        &mut self.reader
+    pub(super) fn socket_mut(&mut self) -> &mut TcpStream {
+        &mut self.socket
+    }
+
+    pub(super) async fn read_body_chunk(&mut self, limit: usize) -> io::Result<&[u8]> {
+        if self.replaying {
+            return Err(io::Error::other("cannot read live body during replay"));
+        }
+        if self.prefix_read < self.prefix.len() {
+            let start = self.prefix_read;
+            self.prefix_read += limit.min(self.prefix.len() - start);
+            return Ok(&self.prefix[start..self.prefix_read]);
+        }
+        if self.buffer.bytes.len() == IO_BUFFER_BYTES && limit != 0 {
+            self.flush_batch()
+                .await
+                .map_err(|error| io::Error::other(RetentionWriteError(error)))?;
+        }
+        let start = self.buffer.bytes.len();
+        let count = limit.min(IO_BUFFER_BYTES - start);
+        if count == 0 {
+            return Ok(&[]);
+        }
+        self.buffer.prepare();
+        self.socket
+            .read_buf(&mut (&mut self.buffer.bytes).limit(count))
+            .await?;
+        Ok(&self.buffer.bytes[start..])
     }
 
     pub(super) async fn flush_retention(&mut self) -> io::Result<()> {
-        poll_fn(|cx| self.retention.poll_flush(cx)).await
+        if !self.replaying && self.spill.is_some() && !self.buffer.bytes.is_empty() {
+            self.flush_batch().await?;
+        }
+        Ok(())
+    }
+
+    async fn flush_batch(&mut self) -> io::Result<()> {
+        let file = match &mut self.spill {
+            Some(file) => file,
+            None => self.spill.insert(self.files.retrieve().await?),
+        };
+        let (result, bytes) = file.write_all(mem::take(&mut self.buffer.bytes)).await;
+        self.buffer.bytes = bytes;
+        result?;
+        self.buffer.bytes.clear();
+        Ok(())
+    }
+
+    pub(super) async fn read_retained(&mut self, offset: usize, limit: usize) -> io::Result<&[u8]> {
+        if !self.replaying {
+            self.flush_retention().await?;
+            self.replaying = true;
+        }
+        if offset < self.prefix_read {
+            let end = offset + limit.min(self.prefix_read - offset);
+            return Ok(&self.prefix[offset..end]);
+        }
+        let offset = offset - self.prefix_read;
+        let bytes = if let Some(file) = &mut self.spill {
+            let (result, bytes) = file
+                .read_at(mem::take(&mut self.buffer.bytes), offset as u64)
+                .await;
+            self.buffer.bytes = bytes;
+            result?;
+            self.buffer.bytes.as_slice()
+        } else {
+            self.buffer
+                .bytes
+                .get(offset..)
+                .ok_or(io::ErrorKind::UnexpectedEof)?
+        };
+        Ok(&bytes[..bytes.len().min(limit)])
     }
 
     pub(super) fn url(&self) -> &str {
         &self.url
     }
-
     pub(super) fn headers(&self) -> &HeaderMap {
         &self.headers
     }
 }
 
-impl<R: AsyncRead + Unpin> AsyncRead for RequestStream<R> {
-    fn poll_read(
-        self: Pin<&mut Self>,
-        cx: &mut Context<'_>,
-        buffer: &mut [u8],
-    ) -> Poll<io::Result<usize>> {
-        let stream = self.get_mut();
-        if buffer.is_empty() {
-            return Poll::Ready(Ok(0));
-        }
-        ready!(stream.retention.poll_write(cx));
-
-        let count = if let Some((prefix, offset)) = &mut stream.prefix {
-            let remaining = &prefix.bytes[*offset..];
-            let count = buffer.len().min(remaining.len());
-            buffer[..count].copy_from_slice(&remaining[..count]);
-            *offset += count;
-            if *offset == prefix.bytes.len() {
-                stream.prefix = None;
-            }
-            count
-        } else if stream.eof {
-            0
-        } else {
-            let limit = buffer.len().min(BUFFER_BYTES);
-            ready!(Pin::new(&mut stream.reader).poll_read(cx, &mut buffer[..limit]))?
-        };
-
-        if count == 0 {
-            stream.eof = true;
-            let _ = ready!(stream.retention.poll_flush(cx));
-        } else {
-            stream.retention.record(&buffer[..count], cx);
-        }
-        Poll::Ready(Ok(count))
-    }
-}
-
-struct Retention {
-    state: RetentionState,
-    write: Option<ReusableLocalBoxFuture<io::Result<SpillFile>>>,
-}
-
-enum RetentionState {
-    Memory { buffer: Buffer, files: Option<Pool> },
-    Disk(SpillFile),
-    Writing,
-    Disabled(io::ErrorKind),
-}
-
-impl Retention {
-    fn poll_write(&mut self, cx: &mut Context<'_>) -> Poll<()> {
-        if matches!(self.state, RetentionState::Writing) {
-            let write = self.write.as_mut().expect("scheduled spill write");
-            self.state = match ready!(write.poll(cx)) {
-                Ok(spill) => RetentionState::Disk(spill),
-                Err(error) => RetentionState::Disabled(error.kind()),
-            };
-        }
-        Poll::Ready(())
-    }
-
-    fn poll_flush(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
-        ready!(self.poll_write(cx));
-        if matches!(&self.state, RetentionState::Disk(spill) if !spill.buffer.bytes.is_empty())
-            && let RetentionState::Disk(spill) =
-                mem::replace(&mut self.state, RetentionState::Writing)
-        {
-            self.start_write(SpillTarget::Existing(spill.file), spill.buffer);
-            ready!(self.poll_write(cx));
-        }
-        match self.state {
-            RetentionState::Disabled(kind) => Poll::Ready(Err(kind.into())),
-            _ => Poll::Ready(Ok(())),
-        }
-    }
-
-    fn record(&mut self, data: &[u8], cx: &mut Context<'_>) {
-        match &mut self.state {
-            RetentionState::Memory { buffer, .. }
-                if data.len() <= BUFFER_BYTES - buffer.bytes.len() =>
-            {
-                buffer.extend(data);
-                return;
-            }
-            RetentionState::Disk(spill) => {
-                let retained = spill.file.logical_len() as usize + spill.buffer.bytes.len();
-                if data.len() > RETENTION_LIMIT - retained {
-                    self.state = RetentionState::Disabled(io::ErrorKind::InvalidData);
-                    return;
-                }
-                spill.buffer.extend(data);
-                if spill.buffer.bytes.len() < BUFFER_BYTES {
-                    return;
-                }
-            }
-            RetentionState::Disabled(_) | RetentionState::Writing => return,
-            RetentionState::Memory { .. } => {}
-        }
-
-        match mem::replace(&mut self.state, RetentionState::Writing) {
-            RetentionState::Memory {
-                mut buffer,
-                files: Some(files),
-            } if data.len() <= RETENTION_LIMIT - buffer.bytes.len() => {
-                buffer.extend(data);
-                self.start_write(SpillTarget::New(files), buffer);
-            }
-            RetentionState::Disk(spill) => {
-                self.start_write(SpillTarget::Existing(spill.file), spill.buffer)
-            }
-            RetentionState::Memory { files: None, .. } => {
-                self.state = RetentionState::Disabled(io::ErrorKind::Unsupported);
-                return;
-            }
-            _ => {
-                self.state = RetentionState::Disabled(io::ErrorKind::InvalidData);
-                return;
-            }
-        }
-        let _ = self.poll_write(cx);
-    }
-
-    fn start_write(&mut self, target: SpillTarget, buffer: Buffer) {
-        let pending = write_batch(target, buffer);
-        match &mut self.write {
-            Some(write) => write.set(pending),
-            None => self.write = Some(ReusableLocalBoxFuture::new(pending)),
-        }
-    }
-}
-
-struct SpillFile {
-    file: VirTemp,
-    buffer: Buffer,
-}
-
-enum SpillTarget {
-    New(Pool),
-    Existing(VirTemp),
-}
-
-async fn write_batch(target: SpillTarget, mut buffer: Buffer) -> io::Result<SpillFile> {
-    let mut file = match target {
-        SpillTarget::New(files) => files.retrieve().await?,
-        SpillTarget::Existing(file) => file,
-    };
-    let (result, bytes) = file.write_all(mem::take(&mut buffer.bytes)).await;
-    buffer.bytes = bytes;
-    result?;
-    buffer.bytes.clear();
-    Ok(SpillFile { file, buffer })
-}
+#[derive(Debug, thiserror::Error)]
+#[error("request retention write failed")]
+pub(crate) struct RetentionWriteError(#[source] io::Error);

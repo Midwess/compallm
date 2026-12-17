@@ -14,6 +14,21 @@ pub struct Reasoning {
     pub display: Option<ReasoningDisplay>,
 }
 
+impl Reasoning {
+    pub(crate) fn disabled(&self) -> bool {
+        self.enabled == Some(false) || self.effort == Some(ReasoningEffort::None)
+    }
+
+    pub(crate) fn openai_effort(&self) -> Option<ReasoningEffort> {
+        if self.disabled() {
+            Some(ReasoningEffort::None)
+        } else {
+            self.effort
+                .or((self.enabled == Some(true)).then_some(ReasoningEffort::Medium))
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ReasoningEffort {
     None,

@@ -2,5 +2,9 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ConnectionEvent {
     HeaderReceived,
-    Connected,
+    DecodeRequest,
+    SelectProvider,
+    ForwardRequest,
+    SelectResponseCodec,
+    ForwardResponse,
 }

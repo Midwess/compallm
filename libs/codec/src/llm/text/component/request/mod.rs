@@ -1,3 +1,4 @@
+mod anthropic_cache_control;
 mod collection;
 pub use collection::Collection;
 mod message;
@@ -9,6 +10,7 @@ mod stream_options;
 mod tool_choice;
 mod tools;
 
+pub use anthropic_cache_control::{AnthropicCacheControl, AnthropicCacheTtl};
 pub use message::*;
 pub use provider::Provider;
 pub use reasoning::{Reasoning, ReasoningDisplay, ReasoningEffort};
@@ -59,8 +61,8 @@ pub enum TextRequestComponent<S = String> {
     Include(crate::json::JsonView<S>),
     /// Selects an existing native Responses conversation.
     ConversationId(S),
-    /// Configures automatic prompt caching for a target that supports it.
-    CacheControl(crate::json::JsonView<S>),
+    /// Configures automatic prompt caching on Anthropic Messages requests.
+    AnthropicCacheControl(AnthropicCacheControl),
 }
 
 impl<S> TextRequestComponent<S> {
@@ -95,8 +97,8 @@ impl<S> TextRequestComponent<S> {
             Self::StreamOptions(value) => TextRequestComponent::StreamOptions(value),
             Self::Store(value) => TextRequestComponent::Store(value),
             Self::Include(value) => TextRequestComponent::Include(value.map_text(&mut convert)),
-            Self::CacheControl(value) => {
-                TextRequestComponent::CacheControl(value.map_text(&mut convert))
+            Self::AnthropicCacheControl(value) => {
+                TextRequestComponent::AnthropicCacheControl(value)
             }
             Self::ConversationId(value) => TextRequestComponent::ConversationId(convert(value)),
             Self::PreviousCompletionId(value) => {

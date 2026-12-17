@@ -150,7 +150,7 @@ impl<T: AsRef<str>> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {
 
 #[derive(Serialize)]
 #[serde(remote = "ToolCall", deny_unknown_fields)]
-struct ToolCallWire<T: Serialize + AsRef<str>> {
+pub(in crate::llm::text::protocol::copenai) struct ToolCallWire<T: Serialize + AsRef<str>> {
     id: T,
     #[serde(rename = "type", with = "ToolTypeWire")]
     kind: ToolType,

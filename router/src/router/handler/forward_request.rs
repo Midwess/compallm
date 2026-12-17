@@ -2,9 +2,8 @@ use super::{
     decode_request::{RequestDecode, RequestRejection},
     encoder_request::encode_selected_request,
     protocol::RequestProtocol,
-    provider_database::ProviderTarget,
     response_string::ResponseString,
-    select_provider::SelectedProvider,
+    select_provider::{ProviderTarget, SelectedProvider},
 };
 use crate::{Connection, router::ChunkBuffer};
 use compallm_core::{

@@ -3,7 +3,7 @@ pub mod handler;
 mod reject;
 
 use crate::{IO_BUFFER_BYTES, connection::Connection};
-use handler::authorization::{self, GatewayAuthentication, GatewayAuthorization};
+use handler::authorization::{self, GatewayAuthentication, LlmVerificationKey};
 use handler::decode_request::{self, RequestDecode, RequestRejection};
 use handler::forward_request::{self, Upstream, UpstreamResponse};
 use handler::forward_response::{self, ResponseBuffers};
@@ -13,7 +13,7 @@ use handler::select_response_codec::{self, ResponseDecoder, ResponseEncoder};
 use protocol::RequestProtocol;
 use sea_orm::DatabaseConnection;
 use sec::{Components, Orchestrator, World};
-use std::{io, path::Path};
+use std::io;
 
 pub use events::ConnectionEvent;
 pub use handler::protocol;
@@ -53,7 +53,7 @@ impl ChunkBuffer {
 #[derive(Clone)]
 pub struct RouterConfig {
     database: DatabaseConnection,
-    authorization: GatewayAuthorization,
+    llm_verification_key: [u8; 32],
     upstream: Upstream,
 }
 
@@ -65,13 +65,9 @@ impl RouterConfig {
     ) -> Self {
         Self {
             database,
-            authorization: GatewayAuthorization::new(llm_verification_key),
+            llm_verification_key,
             upstream,
         }
-    }
-
-    pub fn enable_model_use_cache(&mut self, directory: &Path) -> io::Result<()> {
-        self.authorization.enable_cache(directory)
     }
 }
 
@@ -84,7 +80,7 @@ impl Router {
     pub fn new(config: RouterConfig) -> Self {
         let mut world = World::default();
         world.insert_resource(config.database);
-        world.insert_resource(config.authorization);
+        world.insert_resource(LlmVerificationKey(config.llm_verification_key));
         world.insert_resource(config.upstream);
         Self { world }
     }

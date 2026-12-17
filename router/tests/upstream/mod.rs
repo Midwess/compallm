@@ -48,9 +48,8 @@ async fn cross_protocol_responses_follow_the_request_stream_flag() -> io::Result
         decode_request::{RequestDecode, decode_request},
         forward_request::{Socket, UpstreamResponse},
         protocol::RequestProtocol,
-        provider_database::ProviderTarget,
         response_string::ResponseString,
-        select_provider::SelectedProvider,
+        select_provider::{ProviderTarget, SelectedProvider},
         select_response_codec::{ResponseDecoder, ResponseEncoder, select_response_codec},
     };
     use super::{ResponseBuffers, forward_response};

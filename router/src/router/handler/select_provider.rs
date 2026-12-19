@@ -33,16 +33,13 @@ use compallm_postgres::{
         assembly::{decode_connection, decode_model_connections},
     },
     schema::{
-        FacingModelSchema, IntegratedModelSchema, IntegratedProviderSchema,
-        OrganizationMemberSchema, OrganizationSchema, OrganizationStatusSchema, RouterRouteSchema,
-        RouterSchema, UserSchema, UserStatusSchema,
+        FacingModelSchema, IntegratedModelSchema, IntegratedProviderSchema, RouterRouteSchema,
     },
 };
 use sea_orm::{
     ColumnTrait, Condition, ConnectionTrait, DatabaseConnection, EntityName, EntityTrait,
-    ExprTrait, FromQueryResult, JoinType, ModelTrait, QueryFilter, QueryOrder, QuerySelect,
-    QueryTrait, RelationTrait,
-    sea_query::{Alias, Expr, Query, SelectStatement},
+    ExprTrait, FromQueryResult, JoinType, ModelTrait, QueryFilter, QuerySelect, QueryTrait,
+    sea_query::{Alias, Expr, Order, Query, SelectStatement, WindowStatement},
 };
 use sec::{Mut, Read, Res};
 use serde_json::Value;
@@ -180,8 +177,6 @@ impl<'a> Encoder<TextRequestComponent<&'a str>> for RequestEncoder<'_> {
 
 type FacingModels = <FacingModelSchema as ModelTrait>::Entity;
 type FacingColumn = <FacingModels as EntityTrait>::Column;
-type Routers = <RouterSchema as ModelTrait>::Entity;
-type RouterColumn = <Routers as EntityTrait>::Column;
 type Routes = <RouterRouteSchema as ModelTrait>::Entity;
 type RouteColumn = <Routes as EntityTrait>::Column;
 type IntegratedModels = <IntegratedModelSchema as ModelTrait>::Entity;
@@ -192,13 +187,6 @@ type CatalogModels = <CatalogModelSchema as ModelTrait>::Entity;
 type CatalogModelColumn = <CatalogModels as EntityTrait>::Column;
 type CatalogProviders = <CatalogProviderSchema as ModelTrait>::Entity;
 type CatalogProviderColumn = <CatalogProviders as EntityTrait>::Column;
-
-type Members = <OrganizationMemberSchema as ModelTrait>::Entity;
-type MemberColumn = <Members as EntityTrait>::Column;
-type Organizations = <OrganizationSchema as ModelTrait>::Entity;
-type OrganizationColumn = <Organizations as EntityTrait>::Column;
-type Users = <UserSchema as ModelTrait>::Entity;
-type UserColumn = <Users as EntityTrait>::Column;
 
 pub(super) struct ProviderTarget {
     pub(super) model: String,
@@ -227,15 +215,15 @@ async fn resolve_provider(
 ) -> Result<ProviderTarget, ResponseString> {
     let unavailable = ResponseString::ServiceUnavailable;
     let organization = i64::try_from(token.organization_id()).map_err(|_| unavailable)?;
-    let user = i64::try_from(token.user_id()).map_err(|_| unavailable)?;
-    let query = routing_query(organization, user, name);
+    let query = routing_query(organization, name);
     let rows = db.query_all(&query).await.map_err(|_| unavailable)?;
-    let [row] = rows.as_slice() else {
+    let Some(row) = rows.first() else {
         return Err(ResponseString::NotFound);
     };
-    if !row
-        .try_get::<bool>("", "model_enabled")
+    if row
+        .try_get::<i64>("", "model_matches")
         .map_err(|_| unavailable)?
+        != 1
     {
         return Err(ResponseString::NotFound);
     }
@@ -259,6 +247,13 @@ fn matching_models(organization: i64, name: &str) -> SelectStatement {
         )
         .to_owned();
     FacingModels::find()
+        .select_only()
+        .columns([
+            FacingColumn::Id,
+            FacingColumn::OrganizationId,
+            FacingColumn::RouterId,
+            FacingColumn::Enabled,
+        ])
         .filter(FacingColumn::OrganizationId.eq(organization))
         .filter(Expr::exists(newer_revision).not())
         .filter(
@@ -266,39 +261,37 @@ fn matching_models(organization: i64, name: &str) -> SelectStatement {
                 .add(FacingColumn::ResourceKey.eq(name))
                 .add(FacingColumn::Name.eq(name)),
         )
-        .limit(2)
         .into_query()
+        .expr_window_as(
+            FacingColumn::Id.into_expr().count(),
+            WindowStatement::new(),
+            "model_matches",
+        )
+        .to_owned()
 }
 
-fn routing_query(organization: i64, user: i64, name: &str) -> SelectStatement {
+fn routing_query(organization: i64, name: &str) -> SelectStatement {
     let model = "matched_model";
-    let member = "active_member";
-    let route = "first_route";
     let mut query = Query::select();
     query
         .from_subquery(matching_models(organization, name), model)
-        .join_subquery(
+        .join(
             JoinType::InnerJoin,
-            active_member(organization, user),
-            member,
-            Expr::val(true),
-        )
-        .join_lateral(
-            JoinType::LeftJoin,
-            first_route(model),
-            route,
-            Expr::val(true),
+            Routes::default().table_ref(),
+            RouteColumn::RouterId
+                .into_expr()
+                .eq(Expr::col((model, FacingColumn::RouterId))),
         )
         .join(
-            JoinType::LeftJoin,
+            JoinType::InnerJoin,
             IntegratedModels::default().table_ref(),
             IntegratedModelColumn::Id
                 .into_expr()
-                .eq(Expr::col((route, RouteColumn::IntegratedModelId)))
+                .eq(RouteColumn::IntegratedModelId.into_expr())
                 .and(IntegratedModelColumn::Enabled.eq(true)),
         )
         .join(
-            JoinType::LeftJoin,
+            JoinType::InnerJoin,
             IntegratedProviders::default().table_ref(),
             IntegratedProviderColumn::Id
                 .into_expr()
@@ -306,14 +299,14 @@ fn routing_query(organization: i64, user: i64, name: &str) -> SelectStatement {
                 .and(IntegratedProviderColumn::OrganizationId.eq(organization)),
         )
         .join(
-            JoinType::LeftJoin,
+            JoinType::InnerJoin,
             CatalogModels::default().table_ref(),
             CatalogModelColumn::Id
                 .into_expr()
                 .eq(IntegratedModelColumn::ModelCatalogId.into_expr()),
         )
         .join(
-            JoinType::LeftJoin,
+            JoinType::InnerJoin,
             CatalogProviders::default().table_ref(),
             CatalogProviderColumn::Id
                 .into_expr()
@@ -340,59 +333,17 @@ fn routing_query(organization: i64, user: i64, name: &str) -> SelectStatement {
             IntegratedProviderColumn::Credentials.into_expr(),
             "credentials",
         );
-    query.expr_as(Expr::col((model, FacingColumn::Enabled)), "model_enabled");
     query
-}
-
-fn first_route(model: &'static str) -> SelectStatement {
-    let mut route = Routes::find()
-        .select_only()
-        .column(RouteColumn::IntegratedModelId)
-        .filter(
-            RouterColumn::Id
-                .into_expr()
-                .eq(Expr::col((model, FacingColumn::RouterId))),
-        )
-        .filter(
-            RouterColumn::OrganizationId
-                .into_expr()
-                .eq(Expr::col((model, FacingColumn::OrganizationId))),
-        )
-        .filter(
-            RouterColumn::FacingModelRevisionId
-                .into_expr()
-                .eq(Expr::col((model, FacingColumn::Id))),
-        )
-        .order_by_asc(RouteColumn::Priority)
-        .order_by_asc(RouteColumn::Id)
-        .limit(1)
-        .into_query();
-    route.join(
-        JoinType::InnerJoin,
-        Routers::default().table_ref(),
-        RouterColumn::Id
-            .into_expr()
-            .eq(RouteColumn::RouterId.into_expr()),
-    );
-    route
-}
-
-fn active_member(organization: i64, user: i64) -> SelectStatement {
-    Members::find_by_id((organization, user))
-        .select_only()
-        .column(MemberColumn::UserId)
-        .join(
-            JoinType::InnerJoin,
-            <Members as EntityTrait>::Relation::Organizations.def(),
-        )
-        .join(
-            JoinType::InnerJoin,
-            <Members as EntityTrait>::Relation::Users.def(),
-        )
-        .filter(MemberColumn::Status.eq(UserStatusSchema::Active))
-        .filter(OrganizationColumn::Status.eq(OrganizationStatusSchema::Active))
-        .filter(UserColumn::Status.eq(UserStatusSchema::Active))
-        .into_query()
+        .and_where(Expr::col((model, FacingColumn::Enabled)).eq(true))
+        .expr_as(Expr::col((model, "model_matches")), "model_matches")
+        .expr_as(Expr::col((model, FacingColumn::Id)), "model_revision_id")
+        .expr_as(RouteColumn::Id.into_expr(), "route_id")
+        .expr_as(RouteColumn::Priority.into_expr(), "priority")
+        .expr_as(RouteColumn::Weight.into_expr(), "weight")
+        .order_by((model, FacingColumn::Id), Order::Asc)
+        .order_by_expr(RouteColumn::Priority.into_expr(), Order::Asc)
+        .order_by_expr(RouteColumn::Id.into_expr(), Order::Asc);
+    query
 }
 
 impl TryFrom<UpstreamRow> for ProviderTarget {

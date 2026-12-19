@@ -192,7 +192,7 @@ export class PortalRequest {
     )
     const agent = event.request.headers.get('user-agent')
     if (agent) headers.set('User-Agent', agent)
-    const origin = process.env.RUST_API_ORIGIN || 'http://127.0.0.1:3000'
+    const origin = process.env.RUST_API_ORIGIN || 'http://127.0.0.1:8080'
     const response = await requestGraphql(
       new URL('/api/graphql', origin),
       headers,

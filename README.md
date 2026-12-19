@@ -4,20 +4,22 @@ Compallm gives teams one workspace for multiple LLM providers, with governed API
 
 ## Development
 
-Run the Rust API and SvelteKit Portal directly on macOS or Linux. You'll need stable Rust, a C toolchain and OpenSSL development libraries, Node.js 24.13 or newer, pnpm, and Docker Compose.
+Run the Rust API and SvelteKit Portal directly on macOS or Linux. You'll need stable Rust, a C toolchain and OpenSSL development libraries, Node.js 24.13 or newer, pnpm, and Mocker.
 
 Run these commands from the repository root.
 
-1. Start PostgreSQL, MailDev, and RustFS.
+1. Start Vanguard, PostgreSQL, MailDev, RustFS, and Defuse. The local broker build uses the sibling checkout at `../defuse`.
 
    ```sh
-   docker compose up -d --wait postgres maildev s3
+   mocker compose up -d --wait
    cargo run --locked -p compallm-api -- storage setup
    ```
 
-2. Install the frontend dependencies, build the shared packages, and start Portal on port `4186`.
+2. Build the Vanguard SDK from the sibling checkout at `../vanguard-proxy`, install the frontend dependencies, build the shared packages, and start Portal on port `4186`.
 
    ```sh
+   npm ci --prefix ../vanguard-proxy/sdk-ts
+   npm --prefix ../vanguard-proxy/sdk-ts run build
    pnpm install --frozen-lockfile
    pnpm --dir libs/contract run build
    pnpm --dir libs/storybook run build
@@ -30,7 +32,9 @@ Run these commands from the repository root.
    cargo run --locked -p compallm-api -- start
    ```
 
-Open [http://localhost:3000](http://localhost:3000). The API proxies Portal on the same origin. If the API uses another port, restart Portal with `RUST_API_ORIGIN` set to the API's actual URL.
+Open [http://localhost:8080](http://localhost:8080). Vanguard serves Portal at `/`, Compallm API routes at `/api`, and LLM routes at their existing `/v1`, `/v1beta/models`, and `/api/chat` paths.
+
+Vanguard admin listens on `8081`. Defuse Web uses `http://localhost:8090`.
 
 ## Documentation
 

@@ -1632,7 +1632,7 @@ dependencies = [
 
 [[package]]
 name = "compallm-api"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1665,12 +1665,13 @@ dependencies = [
  "serde_json",
  "tokio",
  "tower",
- "tower-http 0.7.1",
+ "tower-http 0.6.11",
  "tracing",
  "tracing-subscriber",
  "url",
  "uuid",
  "validify",
+ "vanguard-sdk",
 ]
 
 [[package]]
@@ -7410,6 +7411,7 @@ version = "0.6.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840"
 dependencies = [
+ "async-compression",
  "bitflags 2.13.2",
  "bytes",
  "futures-core",
@@ -7438,17 +7440,11 @@ version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "08a05a66a4fdd61cbbe0a1d755ffe0ca6aba159dd4820936a0ff8a8278245b9c"
 dependencies = [
- "async-compression",
  "bitflags 2.13.2",
  "bytes",
- "futures-core",
  "http 1.6.0",
- "http-body 1.1.0",
- "http-body-util",
  "percent-encoding",
  "pin-project-lite",
- "tokio",
- "tokio-util",
  "tower-layer",
  "tower-service",
 ]
@@ -7833,6 +7829,28 @@ name = "valuable"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
+
+[[package]]
+name = "vanguard-sdk"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e37dc34b8e2c8099d0659f6a681528884af7dee9f46ed8fc68e8f71f790a216"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "fastrand",
+ "http-body-util",
+ "hyper 1.13.0",
+ "hyper-util",
+ "log",
+ "ring",
+ "semver",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tower",
+]
 
 [[package]]
 name = "vcpkg"

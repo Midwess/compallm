@@ -1,4 +1,18 @@
 services:
+  vanguard:
+    image: docker.io/midwesshub/vanguard:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgres://root:shh@${VANGUARD_POSTGRES_HOST:-192.168.67.1}:7887/vanguard"
+      VANGUARD_PROXY_ADDR: "0.0.0.0:8080"
+      VANGUARD_ADMIN_ADDR: "0.0.0.0:8081"
+      VANGUARD_DEVELOPMENT_MODE: "true"
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+
   postgres:
     image: docker.io/library/postgres:18-alpine
     ports:
@@ -7,8 +21,14 @@ services:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: shh
       POSTGRES_DB: compallm
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U root -d compallm"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
     volumes:
       - postgres-data:/var/lib/postgresql
+      - ./config/postgres-init.sql:/docker-entrypoint-initdb.d/10-vanguard.sql:ro
 
   maildev:
     image: docker.io/maildev/maildev:latest
@@ -42,27 +62,28 @@ services:
       retries: 12
 
   defuse:
-    image: cosin-defuse-runtime:latest
+    image: cosin-defuse-vanguard:local
     build:
-      context: ./config
-      dockerfile: compose-runtime.Dockerfile
-      target: defuse
+      context: ../defuse
+      dockerfile: ../cosin/config/defuse.Dockerfile
     depends_on:
       s3:
         condition: service_healthy
+      vanguard:
+        condition: service_started
     environment:
       DEFUSE_S3_ENDPOINT: "${DEFUSE_S3_ENDPOINT:-}"
       DEFUSE_ENCRYPTION_PASSWORD: "${DEFUSE_ENCRYPTION_PASSWORD:-compallm-local-defuse}"
       AWS_ACCESS_KEY_ID: "${S3_ACCESS_KEY:-admin}"
       AWS_SECRET_ACCESS_KEY: "${S3_SECRET_KEY:-shhshhshh}"
-    ports:
-      - "127.0.0.1:7200:7200"
+      VANGUARD_ADMIN_URL: "${DEFUSE_VANGUARD_ADMIN_URL:-http://192.168.67.1:8081}"
     volumes:
+      - ./config/defuse-entrypoint.sh:/defuse-entrypoint.sh:ro
       - ./config/defuse.toml:/etc/defuse/compallm.toml:ro
       - ./scripts/setup-defuse-storage.sh:/setup-defuse-storage.sh:ro
       - defuse-data:/home/nonroot
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7200/health"]
+      test: ["CMD-SHELL", "curl -fsS $$VANGUARD_ADMIN_URL/services/defuse-defuse/replicas/defuse-development >/dev/null"]
       interval: 5s
       timeout: 2s
       retries: 12
@@ -72,10 +93,12 @@ services:
     depends_on:
       defuse:
         condition: service_healthy
+      vanguard:
+        condition: service_started
     environment:
-      BROKER_URL: "${DEFUSE_BROKER_URL:-ws://localhost:7200}"
+      BROKER_URL: "${DEFUSE_BROKER_URL:-ws://localhost:8080/defuse/defuse/local}"
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8090:8080"
 
 volumes:
   postgres-data:

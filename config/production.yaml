@@ -1,10 +1,11 @@
 settings:
+  vanguard:
+    admin_url: "<%= get_env(name="VANGUARD_ADMIN_URL", default="http://127.0.0.1:8081") %>"
+    replica_id: "<%= get_env(name="VANGUARD_REPLICA_ID", default="compallm-api") %>"
+    service: "<%= get_env(name="VANGUARD_SERVICE", default="compallm-api") %>"
+    replica_url: "<%= get_env(name="VANGUARD_REPLICA_URL", default="") %>"
   provider_credential_secret: |-
     <%= get_env(name="PROVIDER_CREDENTIAL_SECRET", default="") | indent(width=4) %>
-  frontend:
-    port: <%= get_env(name="FRONTEND_PORT", default="4186") %>
-    host: "<%= get_env(name="FRONTEND_HOST", default="127.0.0.1") %>"
-    public_origin: "<%= get_env(name="AUTH_PUBLIC_ORIGIN", default="") %>"
   smtp:
     concurrency: <%= get_env(name="SMTP_CONCURRENCY", default="10") %>
     queue_capacity: <%= get_env(name="SMTP_QUEUE_CAPACITY", default="1024") %>

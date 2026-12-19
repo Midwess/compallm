@@ -4,10 +4,7 @@ use axum::{
     extract::ConnectInfo,
     routing::{get, post},
 };
-use compallm_api::http::{
-    frontend::{Frontend, FrontendSettings},
-    server,
-};
+use compallm_api::http::server;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use sea_orm::DatabaseConnection;
 use std::{io, net::SocketAddr, time::Duration};
@@ -42,12 +39,10 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
                 }),
             )
             .route("/api/echo", post(|body: Bytes| async { body }));
-        let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
         let server = tokio::spawn(server::serve(
             listener,
             app,
-            frontend,
             llm_key::database([Some(true)]),
             llm_key::verification_key(),
             async {
@@ -164,12 +159,10 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
                 }
             }),
         );
-        let frontend = Frontend::new(FrontendSettings::default())?;
         let (stop, shutdown) = oneshot::channel();
         let mut server = tokio::spawn(server::serve(
             listener,
             app,
-            frontend,
             DatabaseConnection::default(),
             llm_key::verification_key(),
             async {

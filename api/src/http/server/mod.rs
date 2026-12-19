@@ -1,7 +1,6 @@
 mod http_connections;
 mod request_target;
 
-use super::frontend::Frontend;
 use axum::Router as AxumRouter;
 use futures_util::{StreamExt, stream::FuturesUnordered};
 use hero::cancellation::{CancellationToken, FutureExtension};
@@ -24,6 +23,7 @@ use tokio::{
     sync::oneshot,
     task::{JoinSet, LocalSet},
 };
+use vanguard_sdk::VanguardListener;
 
 struct Listener {
     socket: StdListener,
@@ -42,11 +42,10 @@ impl Drop for Listener {
     }
 }
 
-/// Serves the API, SEC Router, and Portal from one public listening socket.
+/// Serves the API and LLM router from one public listening socket.
 pub async fn serve(
     listener: TcpListener,
     app: AxumRouter,
-    frontend: Frontend,
     database: DatabaseConnection,
     llm_verification_key: [u8; 32],
     shutdown: impl Future<Output = ()>,
@@ -61,14 +60,12 @@ pub async fn serve(
     for index in 0..count {
         let worker = listener.socket.try_clone().and_then(|socket| {
             let (done, result) = oneshot::channel();
-            let (app, frontend, stop) =
-                (app.clone(), frontend.clone(), listener.stop.child_token());
+            let (app, stop) = (app.clone(), listener.stop.child_token());
             let database = database.clone();
             thread::Builder::new()
                 .name(format!("HTTP worker ({index})"))
                 .spawn(move || {
-                    let result =
-                        run_worker(socket, app, frontend, database, llm_verification_key, stop);
+                    let result = run_worker(socket, app, database, llm_verification_key, stop);
                     let _ = done.send(result);
                 })?;
             Ok(result)
@@ -108,10 +105,82 @@ pub async fn serve(
     }
 }
 
+/// Serves API and LLM traffic from connections authenticated by Vanguard.
+pub async fn serve_vanguard(
+    listener: VanguardListener,
+    app: AxumRouter,
+    database: DatabaseConnection,
+    llm_verification_key: [u8; 32],
+    shutdown: impl Future<Output = ()>,
+) -> io::Result<()> {
+    let stop = CancellationToken::current_or_new().child_token();
+    let worker_stop = stop.clone();
+    let worker = tokio::task::spawn_blocking(move || {
+        let runtime = runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()?;
+        runtime.block_on(run_vanguard_worker(
+            listener,
+            app,
+            database,
+            llm_verification_key,
+            worker_stop,
+        ))
+    });
+    tokio::pin!(worker);
+    tokio::select! {
+        _ = shutdown => {
+            stop.cancel();
+            (&mut worker).await.map_err(|error| io::Error::other(error.to_string()))?
+        }
+        result = &mut worker => result.map_err(|error| io::Error::other(error.to_string()))?,
+    }
+}
+
+fn run_vanguard_worker(
+    mut listener: VanguardListener,
+    app: AxumRouter,
+    database: DatabaseConnection,
+    llm_verification_key: [u8; 32],
+    stop: CancellationToken,
+) -> impl Future<Output = io::Result<()>> {
+    async move {
+        let worker = Rc::new(Worker {
+            http: HttpConnections::api_only(app, stop.clone()),
+            router: router::Router::new(database, llm_verification_key),
+            storage: ConnectionStorage::default(),
+            deadline: RefCell::new(None),
+            stop: stop.clone(),
+        });
+        let local = LocalSet::new();
+        local
+            .run_until(async move {
+                let mut connections = JoinSet::new();
+                loop {
+                    tokio::select! {
+                        biased;
+                        _ = stop.cancelled() => break,
+                        finished = connections.join_next(), if !connections.is_empty() => log_connection(finished),
+                        accepted = listener.accept() => {
+                            let (stream, _) = accepted?;
+                            let (socket, _) = stream.into_inner();
+                            let peer = socket.peer_addr()?;
+                            connections.spawn_local(Rc::clone(&worker).serve(socket, peer));
+                        }
+                    }
+                }
+                while let Some(result) = connections.join_next().await {
+                    log_connection(Some(result));
+                }
+                Ok(())
+            })
+            .await
+    }
+}
+
 fn run_worker(
     socket: StdListener,
     app: AxumRouter,
-    frontend: Frontend,
     database: DatabaseConnection,
     llm_verification_key: [u8; 32],
     stop: CancellationToken,
@@ -122,7 +191,7 @@ fn run_worker(
     LocalSet::new().block_on(&runtime, async {
         let listener = TcpListener::from_std(socket)?;
         let worker = Rc::new(Worker {
-            http: HttpConnections::new(app, frontend, stop.clone()),
+            http: HttpConnections::api_only(app, stop.clone()),
             router: router::Router::new(database, llm_verification_key),
             storage: ConnectionStorage::default(),
             deadline: RefCell::new(None),

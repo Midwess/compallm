@@ -5,7 +5,8 @@ listen = "0.0.0.0:7200"
 data_dir = "/home/nonroot/defuse"
 
 [broker.storage]
-url = "s3://defuse/mnt"
+url = "s3://defuse"
+public_endpoint = "http://127.0.0.1:9000"
 encryption_password = "$DEFUSE_ENCRYPTION_PASSWORD"
 
 [broker.aws]
@@ -15,3 +16,15 @@ access_key_id = "$AWS_ACCESS_KEY_ID"
 secret_access_key = "$AWS_SECRET_ACCESS_KEY"
 allow_http = "true"
 virtual_hosted_style_request = "false"
+
+[broker.vanguard]
+admin_url = "$VANGUARD_ADMIN_URL"
+replica_id = "defuse-development"
+replica_url = "$DEFUSE_REPLICA_URL"
+provision_host = "defuse-admin.localhost"
+mount_middleware = "defuse-stuff-mount"
+provision_middleware = "defuse-stuff-provision"
+
+[broker.vanguard.stuff_browser]
+volume_id = "local"
+origins = ["http://localhost:8090", "http://127.0.0.1:8090", "http://localhost:8080", "http://127.0.0.1:8080"]

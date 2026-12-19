@@ -12,11 +12,36 @@ use loco_rs::{
     environment::Environment,
     task::Tasks,
 };
+use serde::Deserialize;
 use std::path::Path;
+use vanguard_sdk::{
+    AdminClient, HelloVerifier, Protocol, ReplicaDefinition, ReplicaDestination,
+    ReplicaGroupDefinition, ReplicaStatus, RouteDefinition, ServiceRules, VanguardListener,
+};
 
 use compallm_api::di::Di;
 
 pub struct App;
+
+#[derive(Deserialize)]
+#[serde(default)]
+struct VanguardSettings {
+    admin_url: String,
+    replica_id: String,
+    service: String,
+    replica_url: String,
+}
+
+impl Default for VanguardSettings {
+    fn default() -> Self {
+        Self {
+            admin_url: "http://127.0.0.1:8081".into(),
+            replica_id: "compallm-api-development".into(),
+            service: "compallm-api".into(),
+            replica_url: String::new(),
+        }
+    }
+}
 
 impl App {
     pub(crate) fn with_api_fallback(router: AxumRouter) -> AxumRouter {
@@ -80,30 +105,106 @@ impl Hooks for App {
 
     async fn serve(app: AxumRouter, ctx: &AppContext, serve_params: &ServeParams) -> Result<()> {
         let listener = Self::tcp_listener(serve_params.port).await?;
-        let frontend = compallm_api::http::frontend::Frontend::new(
-            serde_json::from_value(
-                ctx.config
-                    .settings
-                    .as_ref()
-                    .and_then(|settings| settings.get("frontend"))
-                    .cloned()
-                    .unwrap_or_else(|| serde_json::json!({})),
-            )
-            .map_err(|error| loco_rs::Error::Message(error.to_string()))?,
-        )
-        .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
         let llm_verification_key = Di::instance()
             .llm_verification_key()
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
         let shutdown_context = ctx.clone();
-        compallm_api::http::server::serve(
+        let settings: VanguardSettings = serde_json::from_value(
+            ctx.config
+                .settings
+                .as_ref()
+                .and_then(|settings| settings.get("vanguard"))
+                .cloned()
+                .unwrap_or_default(),
+        )
+        .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
+        let address = listener.local_addr()?;
+        let admin = AdminClient::new(&settings.admin_url, &settings.replica_id)
+            .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
+        let group = ReplicaGroupDefinition {
+            name: "default".into(),
+            priority: 0,
+        };
+        let rules = ServiceRules {
+            read_timeout_ms: Some(150_000),
+            routes: vec![
+                RouteDefinition {
+                    name: "api".into(),
+                    path_prefix: Some("/api".into()),
+                    preserve_host: true,
+                    methods: vec![],
+                    listeners: vec![vanguard_sdk::Listener::Proxy],
+                    replica_groups: vec![group.clone()],
+                    ..Default::default()
+                },
+                RouteDefinition {
+                    name: "llm-openai".into(),
+                    path_prefix: Some("/v1".into()),
+                    methods: vec![],
+                    listeners: vec![vanguard_sdk::Listener::Proxy],
+                    replica_groups: vec![group.clone()],
+                    ..Default::default()
+                },
+                RouteDefinition {
+                    name: "llm-gemini".into(),
+                    path_prefix: Some("/v1beta/models".into()),
+                    methods: vec![],
+                    listeners: vec![vanguard_sdk::Listener::Proxy],
+                    replica_groups: vec![group.clone()],
+                    ..Default::default()
+                },
+                RouteDefinition {
+                    name: "llm-ollama".into(),
+                    path_prefix: Some("/api/chat".into()),
+                    methods: vec![],
+                    listeners: vec![vanguard_sdk::Listener::Proxy],
+                    replica_groups: vec![group],
+                    ..Default::default()
+                },
+            ],
+            ..Default::default()
+        };
+        let destination = if settings.replica_url.is_empty() {
+            ReplicaDestination::DetectIp {
+                port: address.port(),
+                protocol: Protocol::Http,
+            }
+        } else {
+            ReplicaDestination::url(settings.replica_url)
+        };
+        let replica = ReplicaDefinition {
+            destination,
+            weight: 1,
+            groups: vec!["default".into()],
+            readiness_path: None,
+        };
+        let registration = admin
+            .register(
+                &settings.service,
+                env!("CARGO_PKG_VERSION"),
+                &rules,
+                &replica,
+            )
+            .await
+            .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
+        if registration.status != ReplicaStatus::Current {
+            return Err(loco_rs::Error::Message(format!(
+                "Vanguard did not activate {}: {:?}",
+                settings.service, registration.reason
+            )));
+        }
+        let verifier = HelloVerifier::new(&admin, &registration)
+            .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
+        let listener = VanguardListener::from_tokio(listener, verifier)
+            .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
+        compallm_api::http::server::serve_vanguard(
             listener,
             app,
-            frontend,
             ctx.db.clone(),
             llm_verification_key,
             async move {
                 loco_rs::boot::shutdown_signal().await;
+                let _ = admin.deregister().await;
                 Self::on_shutdown(&shutdown_context).await;
             },
         )

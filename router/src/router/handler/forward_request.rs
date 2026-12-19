@@ -1,6 +1,6 @@
 use super::{
     decode_request::{RequestDecode, RequestRejection},
-    encoder_request::encode_selected_request,
+    encode_request::encode_selected_request,
     protocol::RequestProtocol,
     response_string::ResponseString,
     select_provider::{ProviderTarget, SelectedProvider},

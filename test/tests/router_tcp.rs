@@ -6,10 +6,11 @@ use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use hmac::{Hmac, KeyInit, Mac};
 use router::{Router, connection::ConnectionStorage, router::handler::forward_request::Upstream};
+use sea_orm::{DbBackend, DbErr, MockDatabase};
 use sha2::Sha256;
 use std::{io, net::SocketAddr, time::Duration};
 use tokio::{
-    io::AsyncReadExt,
+    io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
 };
 
@@ -35,6 +36,50 @@ async fn connect(listener: &TcpListener) -> io::Result<(TcpStream, TcpStream, So
     let client = TcpStream::connect(listener.local_addr()?).await?;
     let (stream, peer) = listener.accept().await?;
     Ok((client, stream, peer))
+}
+
+#[tokio::test]
+async fn router_delivers_early_error_with_unread_upload() -> anyhow::Result<()> {
+    let deadline = CancellationToken::timeout(Duration::from_secs(5));
+    async {
+        let database = MockDatabase::new(DbBackend::Postgres)
+            .append_query_errors([DbErr::ConnectionAcquire(sea_orm::ConnAcquireErr::Timeout)])
+            .into_connection();
+        let router = Router::new(router::RouterConfig::new(
+            database,
+            llm_key::verification_key(),
+            Upstream::new(None)?,
+        ));
+        let listener = TcpListener::bind("127.0.0.1:0").await?;
+        let (mut client, stream, peer) = connect(&listener).await?;
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            AUTHORIZATION,
+            HeaderValue::from_str(&format!("Bearer {}", llm_key::token()))?,
+        );
+        headers.insert(CONTENT_LENGTH, HeaderValue::from_static("228591"));
+        client.write_all(&[b'x'; 8192]).await?;
+        let connection = ConnectionStorage::default().open(
+            stream,
+            peer,
+            Method::POST,
+            "/v1/responses".into(),
+            headers,
+            axum::body::Bytes::new(),
+        );
+        let (_, response) = tokio::try_join!(router.on_connection(connection), async move {
+            let mut response = Vec::new();
+            client.read_to_end(&mut response).await?;
+            client.shutdown().await?;
+            io::Result::Ok(response)
+        })?;
+        assert!(response.starts_with(b"HTTP/1.1 503 "));
+        assert!(response.ends_with(b"\r\n\r\n"));
+        Ok(())
+    }
+    .with_cancel(&deadline)
+    .await
+    .expect("connection deadline")
 }
 
 #[tokio::test]

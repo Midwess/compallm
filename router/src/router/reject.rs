@@ -14,7 +14,8 @@ impl Router {
         let mut connection = components.write::<Connection>()?;
         let message = match rejection {
             RequestRejection::Response(response) => {
-                return connection.write_all(response.as_bytes()).await;
+                connection.write_all(response.as_bytes()).await?;
+                return connection.finish_rejection().await;
             }
             RequestRejection::BadRequest(message) => message,
         };
@@ -34,7 +35,8 @@ impl Router {
             body.len()
         );
         connection.write_all(headers.as_bytes()).await?;
-        connection.write_all(&body).await
+        connection.write_all(&body).await?;
+        connection.finish_rejection().await
     }
 
     pub(super) async fn reject_request(components: &Components) -> io::Result<bool> {
@@ -50,10 +52,9 @@ impl Router {
             }
         };
 
-        components
-            .write::<Connection>()?
-            .write_all(response.as_bytes())
-            .await?;
+        let mut connection = components.write::<Connection>()?;
+        connection.write_all(response.as_bytes()).await?;
+        connection.finish_rejection().await?;
         Ok(true)
     }
 }

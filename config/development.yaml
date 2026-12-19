@@ -78,7 +78,8 @@ workers:
 database:
   uri: <%= get_env(name="DATABASE_URL", default="postgres://root:shh@127.0.0.1:7887/compallm") %>
   enable_logging: false
-  connect_timeout: 2000
+  connect_timeout: 500
+  acquire_timeout: 10000
   idle_timeout: 500
   min_connections: 1
   max_connections: 100

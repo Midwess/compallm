@@ -1,8 +1,8 @@
 pub(super) mod authorization;
 pub(super) mod decode_request;
 pub(super) mod decode_response;
+pub mod encode_request;
 pub(super) mod encode_response;
-pub mod encoder_request;
 pub mod forward_request;
 pub(super) mod forward_response;
 pub mod protocol;

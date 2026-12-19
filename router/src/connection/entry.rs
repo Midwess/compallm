@@ -1,11 +1,19 @@
 use super::request_stream::RequestStream;
+use hero::cancellation::{CancellationToken, FutureExtension};
 use http::{HeaderMap, Method};
 use socket2::SockRef;
 use std::{
     io,
     net::{Shutdown, SocketAddr},
+    time::Duration,
 };
-use tokio::{io::AsyncWriteExt, net::TcpStream};
+use tokio::{
+    io::{AsyncReadExt, AsyncWriteExt},
+    net::TcpStream,
+};
+
+const REJECTION_DRAIN_BYTES: u64 = 1024 * 1024;
+const REJECTION_DRAIN_TIMEOUT: Duration = Duration::from_millis(250);
 
 pub struct Connection {
     peer_addr: SocketAddr,
@@ -50,6 +58,19 @@ impl Connection {
             .await;
         pending.0 = None;
         result
+    }
+
+    pub(crate) async fn finish_rejection(&mut self) -> io::Result<()> {
+        let socket = self.stream.socket_mut();
+        socket.shutdown().await?;
+        let deadline = CancellationToken::current_or_new().child_timeout(REJECTION_DRAIN_TIMEOUT);
+        let mut unread = socket.take(REJECTION_DRAIN_BYTES);
+        let mut discard = tokio::io::sink();
+        // Closing with unread upload data can reset the socket after the HTTP error was sent.
+        let _ = tokio::io::copy(&mut unread, &mut discard)
+            .with_cancel(&deadline)
+            .await;
+        Ok(())
     }
 
     /// Flushes a partial spill batch after a caller-defined body boundary.

@@ -133,44 +133,42 @@ pub async fn serve_vanguard(
     }
 }
 
-fn run_vanguard_worker(
+async fn run_vanguard_worker(
     mut listener: VanguardListener,
     app: AxumRouter,
     router_config: RouterConfig,
     stop: CancellationToken,
-) -> impl Future<Output = io::Result<()>> {
-    async move {
-        let worker = Rc::new(Worker {
-            http: HttpConnections::api_only(app, stop.clone()),
-            router: router::Router::new(router_config),
-            storage: ConnectionStorage::default(),
-            deadline: RefCell::new(None),
-            stop: stop.clone(),
-        });
-        let local = LocalSet::new();
-        local
-            .run_until(async move {
-                let mut connections = JoinSet::new();
-                loop {
-                    tokio::select! {
-                        biased;
-                        _ = stop.cancelled() => break,
-                        finished = connections.join_next(), if !connections.is_empty() => log_connection(finished),
-                        accepted = listener.accept() => {
-                            let (stream, _) = accepted?;
-                            let (socket, _) = stream.into_inner();
-                            let peer = socket.peer_addr()?;
-                            connections.spawn_local(Rc::clone(&worker).serve(socket, peer));
-                        }
+) -> io::Result<()> {
+    let worker = Rc::new(Worker {
+        http: HttpConnections::api_only(app, stop.clone()),
+        router: router::Router::new(router_config),
+        storage: ConnectionStorage::default(),
+        deadline: RefCell::new(None),
+        stop: stop.clone(),
+    });
+    let local = LocalSet::new();
+    local
+        .run_until(async move {
+            let mut connections = JoinSet::new();
+            loop {
+                tokio::select! {
+                    biased;
+                    _ = stop.cancelled() => break,
+                    finished = connections.join_next(), if !connections.is_empty() => log_connection(finished),
+                    accepted = listener.accept() => {
+                        let (stream, _) = accepted?;
+                        let (socket, _) = stream.into_inner();
+                        let peer = socket.peer_addr()?;
+                        connections.spawn_local(Rc::clone(&worker).serve(socket, peer));
                     }
                 }
-                while let Some(result) = connections.join_next().await {
-                    log_connection(Some(result));
-                }
-                Ok(())
-            })
-            .await
-    }
+            }
+            while let Some(result) = connections.join_next().await {
+                log_connection(Some(result));
+            }
+            Ok(())
+        })
+        .await
 }
 
 fn run_worker(

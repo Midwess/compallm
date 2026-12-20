@@ -28,6 +28,8 @@ cors=$(cat <<'XML'
   <CORSRule>
     <AllowedOrigin>http://localhost:8080</AllowedOrigin>
     <AllowedOrigin>http://127.0.0.1:8080</AllowedOrigin>
+    <AllowedOrigin>http://localhost:8090</AllowedOrigin>
+    <AllowedOrigin>http://127.0.0.1:8090</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
     <AllowedMethod>HEAD</AllowedMethod>
     <AllowedMethod>PUT</AllowedMethod>

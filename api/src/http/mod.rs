@@ -9,5 +9,3 @@ pub mod middleware;
 pub mod server;
 
 pub mod invitation;
-
-pub mod frontend;

@@ -46,7 +46,6 @@ export default defineConfig(({ mode }) => {
       port: Number(env.FRONTEND_PORT || 4186),
       strictPort: true,
       allowedHosts: ['host.lima.internal'],
-      proxy: { '/api': { target: env.RUST_API_ORIGIN || 'http://127.0.0.1:3000' } },
       fs: { allow: ['..'] },
     },
     cacheDir: 'node_modules/.vite-svelte-portal',

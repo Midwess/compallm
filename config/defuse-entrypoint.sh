@@ -13,10 +13,12 @@ if [ -z "${DEFUSE_S3_ENDPOINT:-}" ]; then
   fi
 fi
 export DEFUSE_S3_ENDPOINT
+address=$(ip -4 route get 1.1.1.1 | awk '{for (i=1; i<NF; i++) if ($i=="src") print $(i+1)}')
+test -n "$address"
+export DEFUSE_REPLICA_URL="http://$address:7200"
 curl -fsS --max-time 2 --retry 15 --retry-all-errors --retry-max-time 45 \
   "$DEFUSE_S3_ENDPOINT/health" >/dev/null
-S3_ENDPOINT="$DEFUSE_S3_ENDPOINT" S3_ACCESS_KEY="$AWS_ACCESS_KEY_ID" \
-  S3_SECRET_KEY="$AWS_SECRET_ACCESS_KEY" sh /setup-defuse-storage.sh
+S3_ENDPOINT="$DEFUSE_S3_ENDPOINT" S3_ACCESS_KEY="${AWS_ACCESS_KEY_ID:-admin}" \
+  S3_SECRET_KEY="${AWS_SECRET_ACCESS_KEY:-shhshhshh}" sh /setup-defuse-storage.sh
 exec setpriv --reuid=65532 --regid=65532 --clear-groups \
-  env LD_PRELOAD=/usr/local/lib/libjemalloc.so.2 \
   /usr/local/bin/defuse-broker --config /etc/defuse/compallm.toml

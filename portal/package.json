@@ -1,10 +1,10 @@
 {
   "name": "compallm-portal",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "node server.mjs --dev",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p src/service-worker/tsconfig.json",
     "lint:check": "npm run lint && npm run format:check",
     "build": "vite build",
@@ -17,12 +17,13 @@
     "dev:api": "cargo run -p compallm-api -- start",
     "dev:vite": "vite --host 127.0.0.1",
     "start": "cargo run --release -p compallm-api -- --environment production start",
-    "serve": "HOST=${HOST:-127.0.0.1} PORT=${FRONTEND_PORT:-4186} HOST_HEADER=x-forwarded-host PROTOCOL_HEADER=x-forwarded-proto node build/index.js"
+    "serve": "node server.mjs"
   },
   "dependencies": {
     "@cedar-policy/cedar-wasm": "4.14.0",
     "@compallm/contract": "file:../libs/contract",
     "@compallm/storybook": "file:../libs/storybook",
+    "@midwess/vanguard-sdk": "file:../../vanguard-proxy/sdk-ts",
     "lodash-es": "4.18.1",
     "set-cookie-parser": "4.0.0"
   },

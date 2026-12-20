@@ -170,6 +170,9 @@ importers:
       '@compallm/storybook':
         specifier: link:../libs/storybook
         version: link:../libs/storybook
+      '@midwess/vanguard-sdk':
+        specifier: file:../../vanguard-proxy/sdk-ts
+        version: file:../vanguard-proxy/sdk-ts
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
@@ -897,6 +900,10 @@ packages:
     peerDependencies:
       '@types/react': '>=16'
       react: '>=16'
+
+  '@midwess/vanguard-sdk@file:../vanguard-proxy/sdk-ts':
+    resolution: {directory: ../vanguard-proxy/sdk-ts, type: directory}
+    engines: {node: '>=20'}
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -3999,6 +4006,8 @@ snapshots:
       '@types/mdx': 2.0.14
       '@types/react': 19.3.0
       react: 19.3.1
+
+  '@midwess/vanguard-sdk@file:../vanguard-proxy/sdk-ts': {}
 
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:

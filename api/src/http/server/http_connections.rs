@@ -1,7 +1,5 @@
-use crate::http::frontend::{Frontend, FrontendProxy};
 use axum::{Router, body::Body, extract::ConnectInfo};
 use hero::cancellation::CancellationToken;
-use http_body_util::Either;
 use hyper::{
     Request, Response, StatusCode, body::Incoming, header, server::conn::http1, service::service_fn,
 };
@@ -20,21 +18,15 @@ use tower::ServiceExt;
 
 pub(super) struct HttpConnections {
     app: Router,
-    frontend: FrontendProxy,
     http: http1::Builder,
     stop: CancellationToken,
 }
 
 impl HttpConnections {
-    pub(super) fn new(app: Router, frontend: Frontend, stop: CancellationToken) -> Self {
+    pub(super) fn api_only(app: Router, stop: CancellationToken) -> Self {
         let mut http = http1::Builder::new();
         http.timer(TokioTimer::new());
-        Self {
-            app,
-            frontend: FrontendProxy::new(frontend),
-            http,
-            stop,
-        }
+        Self { app, http, stop }
     }
 
     pub(super) async fn serve(
@@ -48,7 +40,7 @@ impl HttpConnections {
         let service = service_fn(|mut request: Request<Incoming>| async move {
             let path = request.uri().path();
             if router::is_llm_target(path) {
-                let mut response = Response::new(Either::Left(Body::empty()));
+                let mut response = Response::new(Body::empty());
                 *response.status_mut() = StatusCode::MISDIRECTED_REQUEST;
                 response.headers_mut().insert(
                     header::CONNECTION,
@@ -63,16 +55,12 @@ impl HttpConnections {
                     .clone()
                     .oneshot(request.map(Body::new))
                     .await
-                    .map(|response| response.map(Either::Left));
+                    .map(|response| response.map(Body::new));
             }
-            Ok(match self.frontend.forward(request).await {
-                Ok(response) => response.map(Either::Right),
-                Err(status) => {
-                    let mut response = Response::new(Either::Left(Body::empty()));
-                    *response.status_mut() = status;
-                    response
-                }
-            })
+            Ok(Response::builder()
+                .status(StatusCode::NOT_FOUND)
+                .body(Body::empty())
+                .expect("static response is valid"))
         });
         let mut connection = pin!(self.http.serve_connection(io, service));
         tokio::select! {

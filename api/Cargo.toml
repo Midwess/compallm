@@ -1,6 +1,6 @@
 [package]
 name = "compallm-api"
-version.workspace = true
+version = "0.1.2"
 edition.workspace = true
 license.workspace = true
 description = "Loco and Axum application with a SvelteKit frontend"
@@ -36,6 +36,7 @@ tracing = { workspace = true, features = ["std"] }
 tracing-subscriber = { workspace = true, features = ["env-filter", "fmt", "ansi", "tracing-log"] }
 
 hero = { workspace = true, features = ["allocator", "cancellation", "tcp"] }
+vanguard-sdk = "0.2.1"
 
 base64.workspace = true
 

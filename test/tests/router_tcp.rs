@@ -100,7 +100,7 @@ async fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<
             AUTHORIZATION,
             HeaderValue::from_str(&format!("Bearer {}", llm_key::token()))?,
         );
-        let body = br#"{"model":"test","input":"hello"}"#;
+        let body = br#"{"input":[{"role":"user","content":"hello"}],"model":"test"}"#;
         headers.insert(CONTENT_LENGTH, body.len().into());
 
         let connection = storage.open(
@@ -192,7 +192,7 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
             }
             let body: &[u8] = match (path, expected) {
                 ("/v1/chat/completions", 400) => {
-                    br#"{"model":"test","messages":[{"role":"user","content":"hello"}],"reasoning_effort":"invalid"}"#
+                    br#"{"model":"test","messages":[{"role":"user","content":"hello"}],"model":"other"}"#
                 }
                 (_, 400) => b"{",
                 ("/v1/messages", 404) => {

@@ -6,7 +6,7 @@ use super::{
     response_string::ResponseString,
     select_response_codec::{ResponseDecoder, ResponseEncoder},
 };
-use crate::{Connection, IO_BUFFER_BYTES, router::ChunkBuffer};
+use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer};
 use hero::cancellation::FutureExtension;
 use reqwless::{request::Method, response::Response};
 use sec::{Mut, Read};

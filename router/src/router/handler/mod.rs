@@ -6,6 +6,7 @@ pub(super) mod encode_response;
 pub mod forward_request;
 pub(super) mod forward_response;
 pub mod protocol;
+mod request_scan;
 pub(super) mod response_string;
 pub mod select_provider;
 pub(super) mod select_response_codec;

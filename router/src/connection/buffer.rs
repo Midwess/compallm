@@ -83,3 +83,34 @@ impl Drop for Buffer {
         }
     }
 }
+
+const CHUNK_PREFIX: usize = IO_BUFFER_BYTES.ilog(16) as usize + 3;
+
+pub(crate) struct ChunkBuffer(Box<[u8]>);
+
+impl Default for ChunkBuffer {
+    fn default() -> Self {
+        Self(vec![0; CHUNK_PREFIX + IO_BUFFER_BYTES + 2].into_boxed_slice())
+    }
+}
+
+impl ChunkBuffer {
+    pub(crate) fn payload(&mut self) -> &mut [u8] {
+        &mut self.0[CHUNK_PREFIX..CHUNK_PREFIX + IO_BUFFER_BYTES]
+    }
+
+    pub(crate) fn frame(&mut self, written: usize) -> &[u8] {
+        let mut size = written;
+        let mut start = CHUNK_PREFIX - 2;
+        while size != 0 {
+            start -= 1;
+            self.0[start] = b"0123456789abcdef"[size & 15];
+            size >>= 4;
+        }
+        self.0[CHUNK_PREFIX - 2] = b'\r';
+        self.0[CHUNK_PREFIX - 1] = b'\n';
+        self.0[CHUNK_PREFIX + written] = b'\r';
+        self.0[CHUNK_PREFIX + written + 1] = b'\n';
+        &self.0[start..CHUNK_PREFIX + written + 2]
+    }
+}

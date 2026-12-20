@@ -4,7 +4,7 @@ use compallm_core::{
     catalog::configuration::Protocol,
     catalog::{RetryAfterResponseStarted, RetryError, SelectionStrategy},
     facing_models::{
-        FacingModel, FacingModelConfiguration, FacingModelRevision,
+        FacingModel, FacingModelConfiguration,
         router::{Route, Router},
     },
     integrated::{IntegratedModel, IntegratedProvider, ProviderApiKey, ProviderCredentialCipher},
@@ -427,7 +427,7 @@ async fn seeded_provider_logos(
 
 #[tokio::test]
 #[ignore = "requires CATALOG_BASELINE_TEST_URL with migrations and the development workspace fixture"]
-async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyhow::Result<()> {
+async fn logical_model_edits_keep_the_same_identity_and_update_routes() -> anyhow::Result<()> {
     compallm_postgres::init_id_generator("catalog-baseline")?;
     let database = Arc::new(Database::connect(std::env::var("CATALOG_BASELINE_TEST_URL")?).await?);
     let organization = database
@@ -464,10 +464,12 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         let target_id = target.id();
         let config = FacingModelConfiguration::new(names);
         let route = Route::new(std::num::NonZeroU64::MIN, "primary".into(), Some(0), None,
+            Arc::clone(&installed), Arc::clone(&target)).unwrap();
+        let backup = Route::new(2_u64.try_into()?, "backup".into(), Some(1), None,
             Arc::clone(&installed), target).unwrap();
         let mut model = FacingModel::new(organization, config.clone());
         model.initialize_id().await?;
-        let mut routing = Router::new(model.router_id().unwrap(), organization, vec![route]).unwrap();
+        let mut routing = Router::new(model.router_id().unwrap(), organization, vec![route, backup]).unwrap();
         routing.selection_strategy = Some(SelectionStrategy::Ordered);
         routing.retry.errors = vec![RetryError::RateLimited];
         routing.retry.max_attempts = Some(3);
@@ -476,31 +478,26 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         routing.retry.after_response_started = Some(RetryAfterResponseStarted::Never);
         let repository = FacingModelRepository;
         let first = repository.insert(model, &routing).await?;
-        let FacingModelRevision {
-            resource_id,
-            row_id,
-            ..
-        } = first.revision().unwrap();
+        let first_router_id = first.router_id().unwrap();
+        let first_route_id = RouterRepository
+            .find_by_id(organization, first_router_id)
+            .await?
+            .unwrap()
+            .routes()[0]
+            .id();
+        let resource_id = first.id().unwrap();
         let mut revised = config;
         revised.name.push_str("-revised");
         let next = repository
-            .update(FacingModel::from_revision(
-                organization,
-                first.revision().unwrap(),
-                revised,
-            ))
+            .update(FacingModel::from_id(organization, resource_id, revised.clone()))
             .await?;
-        let identity = next.revision().unwrap();
-        assert_eq!(identity.resource_id, resource_id);
-        assert_ne!(identity.row_id, row_id);
-        assert_eq!(identity.revision.get(), 2);
-        assert!(matches!(
-            repository.update(first).await,
-            Err(compallm_core::persistent::facing_model::FacingModelRepositoryError::RevisionConflict)
-        ));
+        assert_eq!(next.id(), Some(resource_id));
+        assert_eq!(next.router_id(), first.router_id());
+        assert_eq!(next.configuration(), &revised);
         let router = RouterRepository.find_by_id(organization, next.router_id().unwrap()).await?.unwrap();
         assert_eq!(router.selection_strategy, routing.selection_strategy);
         assert_eq!(router.retry, routing.retry);
+        assert_eq!(router.routes()[0].id(), first_route_id);
         assert_eq!(router.integrated_models().next().unwrap().id(), target_id);
         let mut edited = installations.model(&installed, target_id).await?.unwrap();
         edited.catalog_mut().name = "revised-upstream".into();
@@ -515,14 +512,22 @@ async fn logical_model_edits_publish_revisions_and_reject_stale_writes() -> anyh
         assert!(matches!(installations.delete(organization, saved.id()).await,
             Err(compallm_core::persistent::integrated_provider::IntegratedProviderRepositoryError::RoutesInUse)));
         let router_id = next.router_id().unwrap();
-        let unrouted = repository.replace_routes(next, router_id, &[]).await?;
-        assert!(RouterRepository.find_by_id(organization, router_id).await?.is_none());
-        assert_eq!(RouterRepository.find_by_id(organization, unrouted.router_id().unwrap()).await?.unwrap().routes().len(), 0);
+        let updated = repository
+            .remove_route(organization, resource_id.get(), router_id, first_route_id)
+            .await?;
+        assert_eq!(updated.router_id(), Some(router_id));
+        assert_eq!(updated.id(), Some(resource_id));
+        assert_eq!(updated.configuration(), &revised);
+        let remaining = RouterRepository.find_by_id(organization, router_id).await?.unwrap();
+        assert_eq!(remaining.routes().len(), 1);
+        assert_eq!(remaining.routes()[0].id(), router.routes()[1].id());
+        repository.remove_route(organization, resource_id.get(), router_id, remaining.routes()[0].id()).await?;
         assert!(installations.remove_model(saved.id(), target_id).await?);
         installations.delete(organization, saved.id()).await?;
         let disabled = repository.delete(organization, resource_id.get()).await?;
         assert!(!disabled.configuration().enabled);
-        assert_eq!(disabled.revision().unwrap().revision.get(), 4);
+        assert_eq!(disabled.id(), Some(resource_id));
+        assert_eq!(disabled.router_id(), Some(router_id));
         Ok::<_, anyhow::Error>(())
     })
     .await

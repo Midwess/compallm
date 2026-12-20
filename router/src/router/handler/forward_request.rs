@@ -5,7 +5,7 @@ use super::{
     response_string::ResponseString,
     select_provider::{ProviderTarget, SelectedProvider},
 };
-use crate::{Connection, router::ChunkBuffer};
+use crate::{Connection, connection::ChunkBuffer};
 use compallm_core::{
     catalog::configuration::{ApiKeyAuthentication, Authentication, EndpointMode, Protocol},
     integrated::ProviderCredentialCipher,

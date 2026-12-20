@@ -54,7 +54,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag() -> io::Result
     };
     use super::{ResponseBuffers, forward_response};
     use crate::connection::ConnectionStorage;
-    use crate::router::{ChunkBuffer, ConnectionEvent::*};
+    use crate::{connection::ChunkBuffer, router::ConnectionEvent::*};
     use bytes::Bytes;
     use compallm_core::catalog::configuration::{
         Connection, EndpointMode, EndpointRequirements, Protocol,

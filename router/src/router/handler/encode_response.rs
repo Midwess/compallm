@@ -4,7 +4,7 @@ use super::{
     response_string::ResponseString,
     select_response_codec::{ResponseDecoder, ResponseEncoder},
 };
-use crate::router::ChunkBuffer;
+use crate::connection::ChunkBuffer;
 use codec::{
     decoder::Decoder,
     encoder::{Encoder, EncoderError, EncoderStatus},

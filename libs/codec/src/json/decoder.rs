@@ -117,7 +117,7 @@ impl JsonDecoder {
         self.container_start.ok_or(JsonDecodeError::InvalidState)
     }
 
-    pub(super) fn current_string_bytes(&self) -> Option<usize> {
+    pub fn current_string_bytes(&self) -> Option<usize> {
         matches!(self.current, Some(super::component::ReadyToken::String(..)))
             .then(|| self.reader.tokens.string_bytes())
     }

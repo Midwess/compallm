@@ -1,11 +1,11 @@
 use super::forward_request::UpstreamSocket;
 use super::select_provider::RequestEncoder;
 use super::{
-    decode_request::{BodySource, RetainedRequest, RetentionReadError, decode_components},
+    decode_request::{RetainedRequest, RetentionReadError, decode_components},
     protocol::RequestProtocol,
 };
 use super::{response_string::ResponseString, select_provider::SelectedProvider};
-use crate::{Connection, router::ChunkBuffer};
+use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer};
 use codec::{
     encoder::{Encoder, EncoderStatus},
     llm::text::component::TextRequestComponent,
@@ -23,12 +23,14 @@ async fn encode_from(
     target: &mut UpstreamSocket,
 ) -> io::Result<()> {
     let mut remaining_output = 64 * 1024 * 1024;
+    let mut pending = 0;
     if body.has_system() {
         let mut model = TextRequestComponent::Model(upstream_model);
         write_component(
             &mut encoder,
             Some(&mut model),
             &mut remaining_output,
+            &mut pending,
             buffer,
             target,
         )
@@ -36,7 +38,7 @@ async fn encode_from(
     }
     decode_components(
         connection,
-        BodySource::Retained(body),
+        body,
         source_protocol.request_decoder(),
         async |mut component| {
             if let TextRequestComponent::Model(model) = &mut component {
@@ -49,6 +51,7 @@ async fn encode_from(
                 &mut encoder,
                 Some(&mut component),
                 &mut remaining_output,
+                &mut pending,
                 buffer,
                 target,
             )
@@ -62,28 +65,44 @@ async fn encode_from(
             &mut encoder,
             Some(&mut stream),
             &mut remaining_output,
+            &mut pending,
             buffer,
             target,
         )
         .await?;
     }
-    write_component(&mut encoder, None, &mut remaining_output, buffer, target).await?;
-    encoder.finish().map_err(io::Error::other)
+    write_component(
+        &mut encoder,
+        None,
+        &mut remaining_output,
+        &mut pending,
+        buffer,
+        target,
+    )
+    .await?;
+    encoder.finish().map_err(io::Error::other)?;
+    if pending != 0 {
+        write_chunk(buffer, pending, target).await?;
+    }
+    Ok(())
 }
 
 async fn write_component(
     encoder: &mut RequestEncoder<'_>,
     mut component: Option<&mut TextRequestComponent<&str>>,
     remaining_output: &mut usize,
+    pending: &mut usize,
     buffer: &mut ChunkBuffer,
     target: &mut UpstreamSocket,
 ) -> io::Result<()> {
     loop {
         let status = encoder
-            .next(component.as_deref_mut(), buffer.payload())
+            .next(component.as_deref_mut(), &mut buffer.payload()[*pending..])
             .map_err(io::Error::other)?;
         let (written, done) = match status {
-            EncoderStatus::NeedOutput { written } if written != 0 => (written, false),
+            EncoderStatus::NeedOutput { written } if written != 0 || *pending != 0 => {
+                (written, false)
+            }
             EncoderStatus::ComponentFinished { written } if component.is_some() => (written, true),
             EncoderStatus::Finished { written } if component.is_none() => (written, true),
             _ => return Err(io::Error::other("request encoder did not make progress")),
@@ -91,16 +110,26 @@ async fn write_component(
         *remaining_output = remaining_output
             .checked_sub(written)
             .ok_or(io::ErrorKind::FileTooLarge)?;
-        if written != 0 {
-            target
-                .write_all(buffer.frame(written))
-                .await
-                .map_err(|_| io::Error::from(io::ErrorKind::BrokenPipe))?;
+        *pending += written;
+        if !done || *pending == IO_BUFFER_BYTES {
+            write_chunk(buffer, *pending, target).await?;
+            *pending = 0;
         }
         if done {
             return Ok(());
         }
     }
+}
+
+async fn write_chunk(
+    buffer: &mut ChunkBuffer,
+    length: usize,
+    target: &mut UpstreamSocket,
+) -> io::Result<()> {
+    target
+        .write_all(buffer.frame(length))
+        .await
+        .map_err(|_| io::ErrorKind::BrokenPipe.into())
 }
 
 pub(super) async fn encode_selected_request(

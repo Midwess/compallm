@@ -9,7 +9,7 @@ use compallm_core::{
         condition::{CheckPermission, ForAction},
         policy::Action,
     },
-    facing_models::{FacingModel, FacingModelConfiguration, FacingModelRevision},
+    facing_models::{FacingModel, FacingModelConfiguration},
     organization::OrganizationMember,
 };
 
@@ -17,15 +17,7 @@ fn model(organization_id: u64, id: u64, enabled: bool) -> FacingModel {
     let id = std::num::NonZeroU64::new(id).unwrap();
     let mut configuration = FacingModelConfiguration::new("chat");
     configuration.enabled = enabled;
-    FacingModel::from_revision(
-        organization_id,
-        FacingModelRevision {
-            resource_id: id,
-            row_id: id,
-            revision: std::num::NonZeroU64::MIN,
-        },
-        configuration,
-    )
+    FacingModel::from_id(organization_id, id, configuration)
 }
 
 #[test]

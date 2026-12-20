@@ -37,9 +37,9 @@ use compallm_postgres::{
     },
 };
 use sea_orm::{
-    ColumnTrait, Condition, ConnectionTrait, DatabaseConnection, EntityName, EntityTrait,
-    ExprTrait, FromQueryResult, JoinType, ModelTrait, QueryFilter, QuerySelect, QueryTrait,
-    sea_query::{Alias, Expr, Order, Query, SelectStatement, WindowStatement},
+    ColumnTrait, ConnectionTrait, DatabaseConnection, EntityName, EntityTrait, ExprTrait,
+    FromQueryResult, JoinType, ModelTrait,
+    sea_query::{Order, Query, SelectStatement},
 };
 use sec::{Mut, Read, Res};
 use serde_json::Value;
@@ -220,67 +220,19 @@ async fn resolve_provider(
     let Some(row) = rows.first() else {
         return Err(ResponseString::NotFound);
     };
-    if row
-        .try_get::<i64>("", "model_matches")
-        .map_err(|_| unavailable)?
-        != 1
-    {
-        return Err(ResponseString::NotFound);
-    }
     ProviderTarget::try_from(UpstreamRow::from_query_result(row, "").map_err(|_| unavailable)?)
 }
 
-fn matching_models(organization: i64, name: &str) -> SelectStatement {
-    let newer = Alias::new("newer");
-    let current = Alias::new("facing_models");
-    let newer_revision = Query::select()
-        .expr(Expr::val(1))
-        .from_as(FacingModels::default().table_ref(), newer.clone())
-        .and_where(Expr::col((newer.clone(), FacingColumn::OrganizationId)).eq(organization))
-        .and_where(
-            Expr::col((newer.clone(), FacingColumn::ResourceId))
-                .eq(Expr::col((current.clone(), FacingColumn::ResourceId))),
-        )
-        .and_where(
-            Expr::col((newer, FacingColumn::Revision))
-                .gt(Expr::col((current, FacingColumn::Revision))),
-        )
-        .to_owned();
-    FacingModels::find()
-        .select_only()
-        .columns([
-            FacingColumn::Id,
-            FacingColumn::OrganizationId,
-            FacingColumn::RouterId,
-            FacingColumn::Enabled,
-        ])
-        .filter(FacingColumn::OrganizationId.eq(organization))
-        .filter(Expr::exists(newer_revision).not())
-        .filter(
-            Condition::any()
-                .add(FacingColumn::ResourceKey.eq(name))
-                .add(FacingColumn::Name.eq(name)),
-        )
-        .into_query()
-        .expr_window_as(
-            FacingColumn::Id.into_expr().count(),
-            WindowStatement::new(),
-            "model_matches",
-        )
-        .to_owned()
-}
-
 fn routing_query(organization: i64, name: &str) -> SelectStatement {
-    let model = "matched_model";
     let mut query = Query::select();
     query
-        .from_subquery(matching_models(organization, name), model)
+        .from(FacingModels::default().table_ref())
         .join(
             JoinType::InnerJoin,
             Routes::default().table_ref(),
             RouteColumn::RouterId
                 .into_expr()
-                .eq(Expr::col((model, FacingColumn::RouterId))),
+                .eq(FacingColumn::RouterId.into_expr()),
         )
         .join(
             JoinType::InnerJoin,
@@ -334,13 +286,9 @@ fn routing_query(organization: i64, name: &str) -> SelectStatement {
             "credentials",
         );
     query
-        .and_where(Expr::col((model, FacingColumn::Enabled)).eq(true))
-        .expr_as(Expr::col((model, "model_matches")), "model_matches")
-        .expr_as(Expr::col((model, FacingColumn::Id)), "model_revision_id")
-        .expr_as(RouteColumn::Id.into_expr(), "route_id")
-        .expr_as(RouteColumn::Priority.into_expr(), "priority")
-        .expr_as(RouteColumn::Weight.into_expr(), "weight")
-        .order_by((model, FacingColumn::Id), Order::Asc)
+        .and_where(FacingColumn::OrganizationId.eq(organization))
+        .and_where(FacingColumn::Name.eq(name))
+        .and_where(FacingColumn::Enabled.eq(true))
         .order_by_expr(RouteColumn::Priority.into_expr(), Order::Asc)
         .order_by_expr(RouteColumn::Id.into_expr(), Order::Asc);
     query

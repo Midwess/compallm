@@ -1,10 +1,7 @@
 use async_trait::async_trait;
 
 use super::ConnectionError;
-use crate::facing_models::{
-    FacingModel,
-    router::{Route, Router},
-};
+use crate::facing_models::{FacingModel, router::Router};
 use std::num::NonZeroU64;
 
 #[derive(Debug, thiserror::Error)]
@@ -13,8 +10,6 @@ pub enum FacingModelRepositoryError {
     NotFound,
     #[error("model name is already in use")]
     NameAlreadyExists,
-    #[error("model revision changed")]
-    RevisionConflict,
     #[error("database operation failed")]
     Database(#[from] anyhow::Error),
 }
@@ -49,11 +44,12 @@ pub trait FacingModelRepository: Send + Sync {
 
     async fn update(&self, model: FacingModel) -> Result<FacingModel, FacingModelRepositoryError>;
 
-    async fn replace_routes(
+    async fn remove_route(
         &self,
-        model: FacingModel,
+        organization_id: u64,
+        facing_model_id: u64,
         router_id: NonZeroU64,
-        routes: &[Route],
+        route_id: NonZeroU64,
     ) -> Result<FacingModel, FacingModelRepositoryError>;
 
     async fn delete(

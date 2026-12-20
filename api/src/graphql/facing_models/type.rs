@@ -20,9 +20,7 @@ pub struct FacingModelRoute {
 #[graphql_object(context = crate::graphql::GraphqlContext)]
 impl FacingModel {
     fn id(&self) -> Option<ID> {
-        self.0
-            .revision()
-            .map(|revision| ID::new(revision.resource_id.to_string()))
+        self.0.id().map(|id| ID::new(id.to_string()))
     }
 
     fn name(&self) -> &str {

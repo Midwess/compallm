@@ -2,7 +2,7 @@ use std::num::NonZeroU64;
 
 use anyhow::Context;
 use compallm_core::{
-    facing_models::{FacingModel, FacingModelConfiguration, FacingModelRevision, FacingModelRule},
+    facing_models::{FacingModel, FacingModelConfiguration, FacingModelRule},
     persistent::facing_model::FacingModelRepositoryError,
 };
 use sea_orm::{ActiveEnum, Set};
@@ -21,7 +21,7 @@ fn number(value: i64) -> Result<u64, anyhow::Error> {
 }
 
 fn positive(value: u64) -> Result<NonZeroU64, anyhow::Error> {
-    NonZeroU64::new(value).context("zero identity or revision")
+    NonZeroU64::new(value).context("zero identity")
 }
 
 pub(crate) struct StoredFacingModel(pub facing_models::Model, pub Vec<rule::Model>);
@@ -38,11 +38,6 @@ impl TryFrom<StoredFacingModel> for FacingModel {
     type Error = FacingModelRepositoryError;
 
     fn try_from(StoredFacingModel(row, rules): StoredFacingModel) -> Result<Self, Self::Error> {
-        let identity = FacingModelRevision {
-            resource_id: positive(number(row.resource_id)?)?,
-            row_id: positive(crate::from_bigint(row.id).context("model revision identity")?)?,
-            revision: positive(number(row.revision)?)?,
-        };
         let configuration = FacingModelConfiguration {
             name: row.name,
             enabled: row.enabled,
@@ -56,9 +51,9 @@ impl TryFrom<StoredFacingModel> for FacingModel {
             .into_iter()
             .map(TryInto::try_into)
             .collect::<Result<_, _>>()?;
-        Ok(Self::from_revision(
+        Ok(Self::from_id(
             crate::from_bigint(row.organization_id).context("organization identity")?,
-            identity,
+            positive(number(row.resource_id)?)?,
             configuration,
         )
         .with_routing(router_id, rules))
@@ -88,23 +83,28 @@ impl TryFrom<&FacingModel> for facing_models::ActiveModel {
     type Error = FacingModelRepositoryError;
 
     fn try_from(model: &FacingModel) -> Result<Self, Self::Error> {
-        let identity = model
-            .revision()
-            .context("missing model revision identity")?;
+        let resource_id = model.id().context("missing model identity")?.get();
         let organization =
             crate::to_bigint(model.organization_id()).context("organization identity")?;
         let router_id = model.router_id().context("missing router identity")?;
-        let resource_id = identity.resource_id.get();
-        let value = model.configuration();
         Ok(Self {
-            id: Set(crate::to_bigint(identity.row_id.get()).context("model revision identity")?),
+            id: Set(crate::to_bigint(resource_id).context("model identity")?),
             router_id: Set(crate::to_bigint(router_id.get()).context("router identity")?),
             resource_id: Set(crate::to_bigint(resource_id).context("model identity")?),
             namespace: Set(format!("org-{organization}")),
             resource_key: Set(format!("model-{resource_id}")),
-            revision: Set(crate::to_bigint(identity.revision.get()).context("model revision")?),
             set_fields: Set(vec!["match.model".into()]),
             organization_id: Set(organization),
+            ..Self::try_from(model.configuration())?
+        })
+    }
+}
+
+impl TryFrom<&FacingModelConfiguration> for facing_models::ActiveModel {
+    type Error = FacingModelRepositoryError;
+
+    fn try_from(value: &FacingModelConfiguration) -> Result<Self, Self::Error> {
+        Ok(Self {
             name: Set(value.name.clone()),
             model_catalog_id: Set(value
                 .catalog_id
@@ -127,6 +127,7 @@ impl TryFrom<&FacingModel> for facing_models::ActiveModel {
                 .map(|v| facing_models::EstimatedCostPolicy::try_from_value(&v.as_str().to_owned()))
                 .transpose()
                 .context("estimated cost policy")?),
+            ..Default::default()
         })
     }
 }

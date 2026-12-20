@@ -1,11 +1,8 @@
-use super::{BodySource, encode_from};
-use crate::connection::ConnectionStorage;
-use crate::router::{
-    ChunkBuffer,
-    handler::{
-        decode_request::decode_components, forward_request::Socket, protocol::RequestProtocol,
-        select_provider::RequestEncoder,
-    },
+use super::encode_from;
+use crate::connection::{ChunkBuffer, ConnectionStorage};
+use crate::router::handler::{
+    decode_request::RetainedRequest, forward_request::Socket, protocol::RequestProtocol,
+    request_scan::scan_request, select_provider::RequestEncoder,
 };
 use bytes::Bytes;
 use codec::json::JsonEncoder;
@@ -60,13 +57,8 @@ async fn anthropic_system_replays_before_messages_from_memory_and_disk() -> io::
         let mut upload = FromTokio::new(Box::new(upload) as Box<dyn Socket>);
         let protocol = RequestProtocol::Messages;
         let translate = async {
-            let retained = decode_components(
-                &mut connection,
-                BodySource::Live(body.len()),
-                protocol.request_decoder(),
-                async |_| Ok(()),
-            )
-            .await?;
+            let metadata = scan_request(&mut connection, &protocol, body.len()).await?;
+            let retained = RetainedRequest::new(body.len(), metadata.system);
             assert!(retained.has_system());
             upload
                 .write_all(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n")

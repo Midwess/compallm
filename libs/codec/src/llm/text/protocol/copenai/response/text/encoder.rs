@@ -1,13 +1,17 @@
 use super::super::wire::{ErrorOutput, UsageOutput};
+use super::blocks::BlockChoice;
 use super::component::ChoiceOutput;
 use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::{Content, ResponseMetadata, TextResponseComponent};
+use crate::llm::text::component::{
+    Content, ResponseMetadata, ResponseScope, TextResponseComponent,
+};
 use crate::llm::text::response::text::encoder::{ChoiceFinish, Field, TextResponseWriter};
 use serde::Serialize;
 
 #[derive(Default)]
 pub struct CompatibleOpenAITextResponseEncoder {
     writer: TextResponseWriter,
+    blocks: Option<Box<BlockChoice>>,
     pending: Option<Field>,
     created: Option<u64>,
     metadata_index: usize,
@@ -20,6 +24,11 @@ pub struct CompatibleOpenAITextResponseEncoder {
 impl CompatibleOpenAITextResponseEncoder {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    pub fn with_anthropic_blocks(mut self) -> Self {
+        self.blocks = Some(Box::default());
+        self
     }
 
     fn begin<S>(&mut self, component: &TextResponseComponent<S>) -> Result<(), EncoderError> {
@@ -41,6 +50,9 @@ impl CompatibleOpenAITextResponseEncoder {
                     !self.metadata
                 }
                 TextResponseComponent::Choice(choice) => {
+                    if self.blocks.is_some() {
+                        return Err(EncoderError::InvalidState);
+                    }
                     if choice.output.incomplete {
                         return Err(EncoderError::Unsupported("output item incomplete status"));
                     }
@@ -57,6 +69,13 @@ impl CompatibleOpenAITextResponseEncoder {
                         return Err(EncoderError::Unsupported("non-text chat response message"));
                     }
                     self.writer.can_append()
+                }
+                TextResponseComponent::TextBlock(_)
+                | TextResponseComponent::ToolCall(_)
+                | TextResponseComponent::ReasoningBlock(_)
+                    if self.blocks.is_some() =>
+                {
+                    !self.metadata
                 }
                 TextResponseComponent::TextBlock(_)
                 | TextResponseComponent::AnnotatedTextBlock { .. }
@@ -136,6 +155,30 @@ impl CompatibleOpenAITextResponseEncoder {
     ) -> Result<EncoderStatus, EncoderError> {
         self.begin(component)?;
         let mut written = 0;
+        if let Some(blocks) = &mut self.blocks {
+            if matches!(
+                component,
+                TextResponseComponent::TextBlock(_)
+                    | TextResponseComponent::ToolCall(_)
+                    | TextResponseComponent::ReasoningBlock(_)
+            ) {
+                if blocks.block(component, &mut self.writer, output, &mut written)? {
+                    self.pending = None;
+                    return Ok(EncoderStatus::ComponentFinished { written });
+                }
+                return Ok(EncoderStatus::NeedOutput { written });
+            }
+            if matches!(component, TextResponseComponent::Metadata(_))
+                && !blocks.close(
+                    &mut self.writer,
+                    self.finish.reasons(0)?,
+                    output,
+                    &mut written,
+                )?
+            {
+                return Ok(EncoderStatus::NeedOutput { written });
+            }
+        }
         let choice = matches!(component, TextResponseComponent::Choice(_));
         if !self
             .writer
@@ -181,7 +224,12 @@ impl CompatibleOpenAITextResponseEncoder {
         }
         match self.pending.take() {
             Some(Field::Choice) => self.finish.clear(),
-            Some(Field::Metadata) => self.metadata = true,
+            Some(Field::Metadata) => {
+                self.metadata = true;
+                if self.blocks.is_some() {
+                    self.finish.clear();
+                }
+            }
             Some(Field::Usage) => self.usage = true,
             Some(Field::Error) => self.error = true,
             _ => {}
@@ -196,8 +244,31 @@ impl CompatibleOpenAITextResponseEncoder {
         if !self.error && !self.metadata {
             return Err(EncoderError::IncompleteInput);
         }
-        self.writer
-            .finalize((!self.error).then_some("choices"), output)
+        let mut written = 0;
+        if !self.error
+            && let Some(blocks) = &mut self.blocks
+            && let Some(usage) = &blocks.usage
+        {
+            if !self
+                .writer
+                .value(Some("usage"), &UsageOutput(usage), output, &mut written)?
+            {
+                return Ok(EncoderStatus::NeedOutput { written });
+            }
+            blocks.usage = None;
+        }
+        match self
+            .writer
+            .finalize((!self.error).then_some("choices"), &mut output[written..])?
+        {
+            EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
+                written: written + count,
+            }),
+            EncoderStatus::Finished { written: count } => Ok(EncoderStatus::Finished {
+                written: written + count,
+            }),
+            _ => Err(EncoderError::InvalidState),
+        }
     }
 }
 
@@ -215,19 +286,37 @@ impl<S: Serialize + AsRef<str>> Encoder<TextResponseComponent<S>>
             return Err(EncoderError::InvalidState);
         }
         if let Some(TextResponseComponent::FinishReason {
-            scope: crate::llm::text::component::ResponseScope::Choice(index),
+            scope,
             normalized,
             native,
         }) = component.as_deref()
         {
+            let index = match scope {
+                ResponseScope::Choice(index) if self.blocks.is_none() => *index,
+                ResponseScope::Response if self.blocks.is_some() && !self.metadata => 0,
+                _ => return Err(EncoderError::Unsupported("Chat finish reason scope")),
+            };
             if self.pending.is_some() || self.error || self.writer.finalizing() {
                 return Err(EncoderError::InvalidState);
             }
             return self.finish.store(
-                *index,
+                index,
                 normalized.as_ref().map(AsRef::as_ref),
                 native.as_ref().map(AsRef::as_ref),
             );
+        }
+        if let Some(TextResponseComponent::Usage(usage)) = component.as_deref()
+            && let Some(blocks) = &mut self.blocks
+        {
+            if self.pending.is_some()
+                || self.error
+                || self.writer.finalizing()
+                || blocks.usage.is_some()
+            {
+                return Err(EncoderError::InvalidState);
+            }
+            blocks.usage = Some(usage.borrowed().map_text(str::to_owned));
+            return Ok(EncoderStatus::ComponentFinished { written: 0 });
         }
         match component {
             Some(component) => self.encode(component, output),

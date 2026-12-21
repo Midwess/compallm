@@ -146,7 +146,7 @@ impl<'model> GeminiRequestEncoder<'model> {
                 | C::Store(_)
                 | C::Include(_)
                 | C::ConversationId(_)
-                | C::CacheControl(_),
+                | C::AnthropicCacheControl(_),
             ) if self.request.field().is_none() => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }

@@ -203,7 +203,7 @@ impl<S: ScalarValue> IntoFieldError<S> for Error {
 }
 
 impl Error {
-    pub(super) fn facing_model_revision_conflict() -> Self {
+    pub(super) fn facing_model_route_conflict() -> Self {
         Self {
             issues: vec![],
             code: "CONFLICT",

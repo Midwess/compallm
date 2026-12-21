@@ -3,27 +3,27 @@ use super::system_schedule::{EventSchedule, SystemSchedule};
 use std::{any::Any, io, ops::Range};
 
 /// Event declarations that can be compiled into a schedule.
-pub trait OrderedEvents: EventDeclarations + BuildSchedule {}
+pub trait OrderedEvents<Error = io::Error>: EventDeclarations + BuildSchedule<Error> {}
 
-impl<T: EventDeclarations + BuildSchedule> OrderedEvents for T {}
+impl<T: EventDeclarations + BuildSchedule<Error>, Error> OrderedEvents<Error> for T {}
 
-pub trait BuildSchedule {
-    fn build(self, schedule: &mut SystemSchedule) -> io::Result<()>;
+pub trait BuildSchedule<Error> {
+    fn build(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()>;
 }
 
-impl BuildSchedule for () {
-    fn build(self, _: &mut SystemSchedule) -> io::Result<()> {
+impl<Error> BuildSchedule<Error> for () {
+    fn build(self, _: &mut SystemSchedule<Error>) -> io::Result<()> {
         Ok(())
     }
 }
 
-impl<E, H, Rest> BuildSchedule for (EventHandlers<E, H>, Rest)
+impl<E, H, Rest, Error> BuildSchedule<Error> for (EventHandlers<E, H>, Rest)
 where
     E: Any + PartialEq,
-    H: HandlerList,
-    Rest: BuildSchedule,
+    H: HandlerList<Error>,
+    Rest: BuildSchedule<Error>,
 {
-    fn build(self, schedule: &mut SystemSchedule) -> io::Result<()> {
+    fn build(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()> {
         let (event, handlers) = self.0.into_parts();
         let mut steps = Vec::new();
         let start = schedule.systems.len();
@@ -39,29 +39,33 @@ where
     }
 }
 
-trait HandlerList {
+trait HandlerList<Error> {
     fn build_steps(
         self,
-        schedule: &mut SystemSchedule,
+        schedule: &mut SystemSchedule<Error>,
         steps: &mut Vec<Range<usize>>,
     ) -> io::Result<()>;
-    fn build_group(self, schedule: &mut SystemSchedule) -> io::Result<()>;
+    fn build_group(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()>;
 }
 
-impl HandlerList for () {
-    fn build_steps(self, _: &mut SystemSchedule, _: &mut Vec<Range<usize>>) -> io::Result<()> {
-        Ok(())
-    }
-
-    fn build_group(self, _: &mut SystemSchedule) -> io::Result<()> {
-        Ok(())
-    }
-}
-
-impl<H: HandlerConfig, Rest: HandlerList> HandlerList for (H, Rest) {
+impl<Error> HandlerList<Error> for () {
     fn build_steps(
         self,
-        schedule: &mut SystemSchedule,
+        _: &mut SystemSchedule<Error>,
+        _: &mut Vec<Range<usize>>,
+    ) -> io::Result<()> {
+        Ok(())
+    }
+
+    fn build_group(self, _: &mut SystemSchedule<Error>) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+impl<Error, H: HandlerConfig<Error>, Rest: HandlerList<Error>> HandlerList<Error> for (H, Rest) {
+    fn build_steps(
+        self,
+        schedule: &mut SystemSchedule<Error>,
         steps: &mut Vec<Range<usize>>,
     ) -> io::Result<()> {
         let start = schedule.systems.len();
@@ -70,26 +74,28 @@ impl<H: HandlerConfig, Rest: HandlerList> HandlerList for (H, Rest) {
         self.1.build_steps(schedule, steps)
     }
 
-    fn build_group(self, schedule: &mut SystemSchedule) -> io::Result<()> {
+    fn build_group(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()> {
         self.0.build(schedule)?;
         self.1.build_group(schedule)
     }
 }
 
-trait HandlerConfig {
-    fn build(self, schedule: &mut SystemSchedule) -> io::Result<()>;
+trait HandlerConfig<Error> {
+    fn build(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()>;
 }
 
-impl<F: Handler<P> + 'static, P: 'static> HandlerConfig for AsyncComponent<F, P> {
-    fn build(self, schedule: &mut SystemSchedule) -> io::Result<()> {
+impl<F: Handler<P, Error> + 'static, P: 'static, Error: 'static> HandlerConfig<Error>
+    for AsyncComponent<F, P, Error>
+{
+    fn build(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()> {
         let (system, declared) = self.compile()?;
         schedule.push(system, declared);
         Ok(())
     }
 }
 
-impl<H: HandlerList> HandlerConfig for Parallel<H> {
-    fn build(self, schedule: &mut SystemSchedule) -> io::Result<()> {
+impl<Error, H: HandlerList<Error>> HandlerConfig<Error> for Parallel<H> {
+    fn build(self, schedule: &mut SystemSchedule<Error>) -> io::Result<()> {
         self.0.build_group(schedule)
     }
 }

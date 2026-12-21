@@ -67,26 +67,31 @@ impl TryFrom<Reasoning> for ThinkingSettings {
     type Error = RequestEncodeError;
 
     fn try_from(reasoning: Reasoning) -> Result<Self, Self::Error> {
-        let thinking_level = match reasoning.effort {
-            None => None,
-            Some(ReasoningEffort::Minimal) => Some(Level::Minimal),
-            Some(ReasoningEffort::Low) => Some(Level::Low),
-            Some(ReasoningEffort::Medium) => Some(Level::Medium),
-            Some(ReasoningEffort::High) => Some(Level::High),
+        let thinking_level = match (reasoning.disabled(), reasoning.effort) {
+            (true, _) => None,
+            (false, None) => None,
+            (false, Some(ReasoningEffort::Minimal)) => Some(Level::Minimal),
+            (false, Some(ReasoningEffort::Low)) => Some(Level::Low),
+            (false, Some(ReasoningEffort::Medium)) => Some(Level::Medium),
+            (false, Some(ReasoningEffort::High)) => Some(Level::High),
             _ => return Err(Self::Error::InvalidState),
         };
-        let thinking_budget = match (
-            thinking_level.is_some(),
-            reasoning.enabled,
-            reasoning.max_tokens,
-        ) {
-            (true, None, None) | (false, None, None) => None,
-            (false, Some(false), None) => Some(0),
-            (false, Some(true), None) => Some(-1),
-            (false, None | Some(true), Some(budget)) if budget != 0 => {
-                Some(i32::try_from(budget).map_err(|_| Self::Error::InvalidState)?)
+        let thinking_budget = if reasoning.disabled() {
+            Some(0)
+        } else {
+            match (
+                thinking_level.is_some(),
+                reasoning.enabled,
+                reasoning.max_tokens,
+            ) {
+                (true, None | Some(true), None) | (false, None, None) => None,
+                (false, Some(false), None) => Some(0),
+                (false, Some(true), None) => Some(-1),
+                (false, None | Some(true), Some(budget)) if budget != 0 => {
+                    Some(i32::try_from(budget).map_err(|_| Self::Error::InvalidState)?)
+                }
+                _ => return Err(Self::Error::InvalidState),
             }
-            _ => return Err(Self::Error::InvalidState),
         };
         Ok(Self {
             thinking_config: ThinkingConfig {

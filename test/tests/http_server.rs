@@ -17,6 +17,12 @@ use tokio::{
 #[path = "support/llm_key.rs"]
 mod llm_key;
 
+fn router_config(
+    database: DatabaseConnection,
+) -> Result<router::RouterConfig, router::RouterError> {
+    router::RouterConfig::new(database, llm_key::verification_key(), None)
+}
+
 #[tokio::test]
 async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
@@ -43,8 +49,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         let server = tokio::spawn(server::serve(
             listener,
             app,
-            llm_key::database([Some(true)]),
-            llm_key::verification_key(),
+            router_config(llm_key::database_with_missing_models([Some(true)], 1))?,
             async {
                 let _ = shutdown.await;
             },
@@ -89,12 +94,14 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         let mut llm = TcpStream::connect(address).await?;
         llm.write_all(b"POST /v1beta/models/gemini:streamGenerate")
             .await?;
+        let body = format!(r#"{{"contents":[{{"parts":[{{"text":"{}"}}]}}]}}"#, "x".repeat(5000));
         let rest = format!(
-            "Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\nContent-Length: 4\r\n\r\nbody",
-            llm_key::token(),
+            "Content?alt=sse HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer {}\r\nContent-Length: {}\r\n\r\n",
+            llm_key::token(), body.len(),
         );
-        llm.write_all(rest.as_bytes()).await?;
-        assert_eq!(read_response(&mut llm).await?.0, 501);
+        llm.write_all(&[rest.as_bytes(), &body.as_bytes()[..17]].concat()).await?;
+        llm.write_all(&body.as_bytes()[17..]).await?;
+        assert_eq!(read_response(&mut llm).await?.0, 404);
         match llm.read(&mut [0; 1]).await {
             Ok(0) => {}
             Err(error) if error.kind() == io::ErrorKind::ConnectionReset => {}
@@ -163,8 +170,7 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
         let mut server = tokio::spawn(server::serve(
             listener,
             app,
-            DatabaseConnection::default(),
-            llm_key::verification_key(),
+            router_config(DatabaseConnection::default())?,
             async {
                 let _ = shutdown.await;
             },

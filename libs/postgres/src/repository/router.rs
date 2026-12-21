@@ -17,7 +17,7 @@ use crate::{
 };
 
 use super::{
-    facing_model::latest,
+    facing_model::organization_models,
     integrated_provider::{hydrate, hydrate_models},
 };
 
@@ -45,7 +45,7 @@ impl RouterRepository {
             .filter(routers::Column::OrganizationId.eq(organization))
             .filter(routers::Column::Id.in_subquery(routes))
             .into_query();
-        latest(organization)
+        organization_models(organization)
             .filter(facing_models::Column::Id.in_subquery(owners))
             .select_only()
             .column(facing_models::Column::Name)
@@ -66,31 +66,24 @@ impl CoreRouterRepository for RouterRepository {
         router_id: NonZeroU64,
     ) -> Result<Option<Router>, FacingModelRepositoryError> {
         let organization = crate::to_bigint(organization_id).context("organization identity")?;
-        let current = || {
-            latest(organization)
-                .select_only()
-                .column(facing_models::Column::Id)
-                .into_query()
-        };
         let context = DbContext::current()?;
         let connection = PostgresConnection::from_context(&context)?;
         let id = crate::to_bigint(router_id.get()).context("router identity")?;
-        let live_router = || {
-            routers::Entity::find_by_id(id)
-                .filter(routers::Column::OrganizationId.eq(organization))
-                .filter(routers::Column::FacingModelRevisionId.in_subquery(current()))
-        };
-        let Some(row) = live_router()
+        let Some(row) = routers::Entity::find_by_id(id)
+            .filter(routers::Column::OrganizationId.eq(organization))
             .one(connection)
             .await
             .map_err(FacingModelRepositoryError::database)?
         else {
             return Ok(None);
         };
-        let routes = router_routes::Entity::find()
-            .filter(router_routes::Column::RouterId.eq(row.id))
-            .order_by_asc(router_routes::Column::Priority)
-            .order_by_asc(router_routes::Column::Id)
+        let stored_routes = || {
+            router_routes::Entity::find()
+                .filter(router_routes::Column::RouterId.eq(row.id))
+                .order_by_asc(router_routes::Column::Priority)
+                .order_by_asc(router_routes::Column::Id)
+        };
+        let routes = stored_routes()
             .all(connection)
             .await
             .map_err(FacingModelRepositoryError::database)?;
@@ -128,11 +121,11 @@ impl CoreRouterRepository for RouterRepository {
         .into_iter()
         .map(|model| (model.id(), Arc::new(model)))
         .collect::<HashMap<_, _>>();
-        if live_router()
-            .one(connection)
+        if stored_routes()
+            .all(connection)
             .await
             .map_err(FacingModelRepositoryError::database)?
-            .is_none()
+            != routes
         {
             return Ok(None);
         }

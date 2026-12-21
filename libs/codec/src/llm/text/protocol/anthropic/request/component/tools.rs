@@ -1,3 +1,4 @@
+use super::cache_control::CacheControl;
 use crate::json::JsonView;
 use crate::llm::text::component::{Collection, FunctionDefinition, ToolDefinition, ToolType};
 use compallm_serde_rules::borrowed::{Text, nonempty};
@@ -84,7 +85,7 @@ impl ToolFields<'_> {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-pub(in crate::llm::text::protocol::anthropic::request) struct ToolInput<'a> {
+struct ToolInput<'a> {
     #[serde(borrow, deserialize_with = "nonempty")]
     name: &'a str,
     #[serde(borrow)]
@@ -92,6 +93,8 @@ pub(in crate::llm::text::protocol::anthropic::request) struct ToolInput<'a> {
     #[serde(borrow)]
     input_schema: crate::json::JsonObjectView<'a>,
     strict: Option<bool>,
+    #[serde(rename = "cache_control")]
+    _cache_control: Option<CacheControl>,
 }
 
 impl<'a> From<ToolInput<'a>> for ToolDefinition<&'a str> {

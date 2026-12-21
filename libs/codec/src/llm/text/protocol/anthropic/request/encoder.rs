@@ -1,6 +1,6 @@
 use super::component::{
-    BlockOutput, Choice, Effort, Format, MessageOutput, OutputConfig, ReasoningOutput, StopOutput,
-    Thinking, ToolsOutput,
+    BlockOutput, CacheControl, Choice, Effort, Format, MessageOutput, OutputConfig,
+    ReasoningOutput, StopOutput, Thinking, ToolsOutput,
 };
 use crate::encoder::{Encoder, EncoderStatus};
 use crate::json::{JsonEncoder, JsonToken};
@@ -24,6 +24,8 @@ pub struct AnthropicRequestEncoder<'model> {
     has_token_limit: bool,
     has_system: bool,
     reasoning_effort: Option<ReasoningEffort>,
+    implicit_thinking: Option<bool>,
+    thinking_written: bool,
     output_config_written: bool,
     parallel: Option<bool>,
     tool_choice_written: bool,
@@ -43,6 +45,10 @@ impl<'model> AnthropicRequestEncoder<'model> {
             has_token_limit: false,
             has_system: false,
             reasoning_effort: configuration.reasoning_effort,
+            implicit_thinking: configuration
+                .reasoning_effort
+                .map(|effort| effort != ReasoningEffort::None),
+            thinking_written: false,
             output_config_written: false,
             parallel: None,
             tool_choice_written: false,
@@ -88,18 +94,47 @@ impl<'model> AnthropicRequestEncoder<'model> {
         }
         self.request.start_finalizing();
         let mut written = 0;
-        if let Some(effort) = self.reasoning_effort {
-            let value =
-                ReasoningOutput::try_from(effort).map_err(|_| RequestEncodeError::InvalidState)?;
+        if !self.thinking_written
+            && let Some(enabled) = self.implicit_thinking
+        {
+            let thinking = Thinking::from(&crate::llm::text::component::Reasoning {
+                enabled: Some(enabled),
+                ..Default::default()
+            });
             match self
                 .request
-                .encode_value(Some("output_config"), &value, output)?
+                .encode_value(Some("thinking"), &thinking, &mut output[written..])?
             {
-                EncoderStatus::NeedOutput { written } => {
-                    return Ok(EncoderStatus::NeedOutput { written });
+                EncoderStatus::NeedOutput { written: count } => {
+                    return Ok(EncoderStatus::NeedOutput {
+                        written: written + count,
+                    });
                 }
                 EncoderStatus::ComponentFinished { written: count } => {
-                    written = count;
+                    written += count;
+                    self.thinking_written = true;
+                }
+                EncoderStatus::Finished { .. } => return Err(RequestEncodeError::InvalidState),
+            }
+        }
+        if let Some(effort) = self
+            .reasoning_effort
+            .filter(|_| self.implicit_thinking != Some(false))
+        {
+            let value =
+                ReasoningOutput::try_from(effort).map_err(|_| RequestEncodeError::InvalidState)?;
+            match self.request.encode_value(
+                Some("output_config"),
+                &value,
+                &mut output[written..],
+            )? {
+                EncoderStatus::NeedOutput { written: count } => {
+                    return Ok(EncoderStatus::NeedOutput {
+                        written: written + count,
+                    });
+                }
+                EncoderStatus::ComponentFinished { written: count } => {
+                    written += count;
                     self.reasoning_effort = None;
                 }
                 _ => return Err(RequestEncodeError::InvalidState),
@@ -324,13 +359,12 @@ impl AnthropicRequestEncoder<'_> {
                 self.request.clear_field();
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
-            Some(C::CacheControl(value)) => {
-                let result = if value.borrowed().members().is_some() {
-                    self.request
-                        .encode_value(Some("cache_control"), value, output)
-                } else {
-                    Err(RequestEncodeError::InvalidState)
-                };
+            Some(C::AnthropicCacheControl(value)) => {
+                let result = self.request.encode_value(
+                    Some("cache_control"),
+                    &CacheControl::from(*value),
+                    output,
+                );
                 return self.complete_component(result);
             }
             Some(C::Reasoning(value)) => {
@@ -339,12 +373,20 @@ impl AnthropicRequestEncoder<'_> {
                     return Err(RequestEncodeError::InvalidState);
                 }
                 self.reasoning_effort = self.reasoning_effort.or(value.effort);
+                if value.disabled() {
+                    self.implicit_thinking = Some(false);
+                } else if self.implicit_thinking.is_none() && self.reasoning_effort.is_some() {
+                    self.implicit_thinking = Some(true);
+                }
                 if value.enabled.is_some()
                     || value.max_tokens.is_some()
                     || value.between_tools
                     || value.display.is_some()
                 {
                     let mut settings = *value;
+                    if settings.disabled() {
+                        settings.enabled = Some(false);
+                    }
                     if self.reasoning_effort.is_some() {
                         settings.max_tokens = None;
                     }
@@ -353,6 +395,8 @@ impl AnthropicRequestEncoder<'_> {
                         &Thinking::from(&settings),
                         output,
                     );
+                    self.thinking_written |=
+                        matches!(result, Ok(EncoderStatus::ComponentFinished { .. }));
                     return self.complete_component(result);
                 }
                 self.request.clear_field();
@@ -364,6 +408,7 @@ impl AnthropicRequestEncoder<'_> {
                         Format::try_from(value).map_err(|()| RequestEncodeError::InvalidState)?;
                     let effort = self
                         .reasoning_effort
+                        .filter(|_| self.implicit_thinking != Some(false))
                         .map(Effort::try_from)
                         .transpose()
                         .map_err(|()| RequestEncodeError::InvalidState)?;
@@ -435,7 +480,7 @@ impl<S> TryFrom<&TextRequestComponent<S>> for Field {
             C::ParallelToolCalls(_) => Self::ParallelToolCalls,
             C::Stream(_) => Self::Stream,
             C::Reasoning(_) => Self::Reasoning,
-            C::CacheControl(_) => Self::CacheControl,
+            C::AnthropicCacheControl(_) => Self::CacheControl,
             C::ResponseFormat(_) => Self::ResponseFormat,
             C::TopP(_) => Self::TopP,
             C::TopK(_) => Self::TopK,

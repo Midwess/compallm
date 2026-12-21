@@ -43,6 +43,24 @@ fn request_round_trip() {
 }
 
 #[test]
+fn chat_reasoning_budget_and_visibility_translate_to_gemini() {
+    use codec::llm::text::protocol::copenai::request::CompatibleOpenAIRequestDecoder;
+
+    let body = br#"{"model":"test","messages":[{"role":"user","content":"What's the weather in Boston?"}],"reasoning":{"enabled":true,"max_tokens":256,"exclude":true}}"#;
+    request_profile::round_trip_with_expected(
+        "Chat reasoning budget and visibility to Gemini",
+        body,
+        CompatibleOpenAIRequestDecoder::new(JsonDecoder::new()),
+        GeminiRequestEncoder::new(JsonEncoder::new(), Default::default()),
+        3,
+        &serde_json::json!({
+            "contents":[{"role":"user","parts":[{"text":"What's the weather in Boston?"}]}],
+            "generationConfig":{"thinkingConfig":{"thinkingBudget":256,"includeThoughts":false}},
+        }),
+    );
+}
+
+#[test]
 fn request_encoder_writes_leading_instruction_and_configured_effort() {
     use codec::encoder::{Encoder, EncoderStatus};
     use codec::llm::text::component::{

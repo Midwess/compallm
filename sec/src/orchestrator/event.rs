@@ -40,7 +40,7 @@ impl<Handlers> Parallel<Handlers> {
 /// A component or parallel group declared for a context.
 pub trait ComponentDeclaration {}
 
-impl<F, Params> ComponentDeclaration for AsyncComponent<F, Params> {}
+impl<F, Params, E> ComponentDeclaration for AsyncComponent<F, Params, E> {}
 impl<Handlers: ComponentSet> ComponentDeclaration for Parallel<Handlers> {}
 
 /// A list of component declarations for a context.

@@ -50,7 +50,7 @@ subtle = { version = "2", default-features = false }
 thiserror = { version = "2", default-features = false }
 axum = { version = "0.8", default-features = false }
 clap = { version = "4", default-features = false }
-hero = { package = "midwess-hero", version = "1", default-features = false }
+hero = { package = "midwess-hero", version = "1.7.0", default-features = false }
 loco-rs = { version = "1", default-features = false }
 sea-orm = { version = "2", default-features = false }
 sea-orm-migration = { version = "2", default-features = false }

@@ -1,6 +1,6 @@
-use super::history::Native;
 use super::image::{AnthropicImage, AnthropicSource};
 use super::tool_result::{ResultInput, ResultOutput};
+use super::{cache_control::CacheControl, history::Native};
 use crate::json::{ArrayProjection, JsonArgument, JsonView, TextOrArray};
 use crate::llm::text::component::ObjectMessage;
 use crate::llm::text::component::{
@@ -60,8 +60,7 @@ struct Block<'a> {
     source: Option<AnthropicSource<'a>>,
     #[serde(rename = "type")]
     kind: Kind,
-    #[serde(borrow)]
-    cache_control: Option<crate::json::JsonObjectView<'a>>,
+    cache_control: Option<CacheControl>,
     #[serde(borrow)]
     text: Option<&'a str>,
     #[serde(borrow)]
@@ -500,9 +499,6 @@ impl<'a> MessageInput<'a> {
 #[serde(tag = "type", rename_all = "snake_case")]
 #[serde(bound(serialize = "S: AsRef<str>"))]
 pub(in crate::llm::text::protocol::anthropic::request) enum BlockOutput<'a, S> {
-    Text {
-        text: &'a str,
-    },
     Thinking {
         thinking: &'a str,
         signature: &'a str,
@@ -526,7 +522,7 @@ enum ContentOutput<'a, S> {
     TextBlocks(ResultOutput<'a, S>),
     Media(&'a [ObjectMessage<S>]),
     Assistant {
-        text: Option<&'a str>,
+        text: Option<ResultOutput<'a, S>>,
         calls: &'a [ToolCall<S>],
         reasoning: &'a [ReasoningDetail<S>],
         call_view: Option<JsonView<&'a str>>,
@@ -586,7 +582,7 @@ impl<T: AsRef<str>> Serialize for ContentOutput<'_, T> {
                     )?;
                 }
                 if let Some(text) = text {
-                    seq.serialize_element(&BlockOutput::<T>::Text { text })?;
+                    text.write_text_blocks(&mut seq)?;
                 }
                 if let Some(view) = call_view {
                     Native::write_calls(&mut seq, *view)?;
@@ -624,13 +620,11 @@ impl BlockOutput<'_, ()> {
     fn reasoning_block<S: AsRef<str>>(
         detail: &ReasoningDetail<S>,
     ) -> Result<BlockOutput<'_, S>, &'static str> {
-        if detail.id.is_some()
-            || detail.index.is_some()
-            || detail
-                .format
-                .as_ref()
-                .is_some_and(|format| format.as_ref() != "anthropic-claude-v1")
-        {
+        if !Native::valid_reasoning_metadata(
+            detail.format.as_ref().map(AsRef::as_ref),
+            detail.id.is_some(),
+            detail.index,
+        ) {
             return Err("unsupported thinking metadata");
         }
         match &detail.content {
@@ -742,16 +736,16 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for MessageOutput<'a, S> {
                 content: ContentOutput::TextBlocks(ResultOutput::try_from(content)?),
             });
         }
-        let text = match &value.content {
-            Some(Content::Text(text)) => Some(text.as_ref()),
-            None => None,
-            _ => return Err("expected text content"),
-        };
         if value.tool_call_id.is_some() {
             return Err("unexpected tool result ID");
         }
         let (role, content) = match value.role {
             Role::Assistant if value.tool_calls.is_some() || value.reasoning_details.is_some() => {
+                let text = match &value.content {
+                    None | Some(Content::Null) => None,
+                    Some(Content::Text(text)) if text.as_ref().is_empty() => None,
+                    Some(content) => Some(ResultOutput::try_from(content)?),
+                };
                 let (calls, call_view) = BlockOutput::blocks(value.tool_calls.as_ref())?;
                 let (reasoning, reasoning_view) =
                     BlockOutput::blocks(value.reasoning_details.as_ref())?;
@@ -769,13 +763,16 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for MessageOutput<'a, S> {
             Role::User | Role::System | Role::Assistant
                 if value.tool_calls.is_none() && value.reasoning_details.is_none() =>
             {
+                let Some(Content::Text(text)) = &value.content else {
+                    return Err("expected text content");
+                };
                 (
                     match value.role {
                         Role::System => "system",
                         Role::User => "user",
                         _ => "assistant",
                     },
-                    ContentOutput::Text(text.ok_or("expected text content")?),
+                    ContentOutput::Text(text.as_ref()),
                 )
             }
             _ => return Err("unsupported Anthropic message"),

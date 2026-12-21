@@ -404,12 +404,16 @@ impl Di {
         }
     }
 
-    pub fn llm_verification_key(
-        &self,
-    ) -> Result<[u8; 32], compallm_core::authentication::AuthError> {
-        compallm_core::authentication::LlmToken::verification_key(
+    pub fn router_config(
+        &'static self,
+        database: sea_orm::DatabaseConnection,
+    ) -> std::io::Result<router::RouterConfig> {
+        let key = compallm_core::authentication::LlmToken::verification_key(
             self.settings.jwt_secret.as_bytes(),
         )
+        .map_err(std::io::Error::other)?;
+        router::RouterConfig::new(database, key, self.provider_cipher.as_ref())
+            .map_err(std::io::Error::other)
     }
 
     pub fn authentication(&self) -> &AuthenticationMiddleware {

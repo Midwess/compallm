@@ -87,9 +87,30 @@ impl TryFrom<UserAccessToken> for MemberPermission {
     type Error = MemberPermissionError;
 
     fn try_from(access: UserAccessToken) -> Result<Self, Self::Error> {
-        let user_id = access.session.user_id;
-        let organization_id = access.session.organization_id;
-        let snapshot = access.policy_snapshot;
+        Self::try_from((
+            access.session.user_id,
+            access.session.organization_id,
+            &access.policy_snapshot,
+        ))
+    }
+}
+
+impl TryFrom<&crate::organization::OrganizationMember> for MemberPermission {
+    type Error = MemberPermissionError;
+
+    fn try_from(member: &crate::organization::OrganizationMember) -> Result<Self, Self::Error> {
+        let snapshot = crate::authorization::PolicySnapshot::new(member)
+            .map_err(|_| MemberPermissionError::InvalidAuthority)?;
+        Self::try_from((member.user_id, member.organization_id, &snapshot))
+    }
+}
+
+impl TryFrom<(u64, u64, &PolicySnapshot)> for MemberPermission {
+    type Error = MemberPermissionError;
+
+    fn try_from(
+        (user_id, organization_id, snapshot): (u64, u64, &PolicySnapshot),
+    ) -> Result<Self, Self::Error> {
         let valid_id = |id: u64| id > 0 && id <= i64::MAX as u64;
         if !valid_id(user_id)
             || !valid_id(organization_id)
@@ -101,7 +122,7 @@ impl TryFrom<UserAccessToken> for MemberPermission {
             return Err(MemberPermissionError::InvalidAuthority);
         }
         let policies =
-            PolicySet::try_from(&snapshot).map_err(|_| MemberPermissionError::InvalidAuthority)?;
+            PolicySet::try_from(snapshot).map_err(|_| MemberPermissionError::InvalidAuthority)?;
         if policies.templates().next().is_some()
             || !Validator::new(all_policies().clone())
                 .validate(&policies, ValidationMode::Strict)
@@ -112,7 +133,7 @@ impl TryFrom<UserAccessToken> for MemberPermission {
         let principal = format!("Compallm::User::\"{user_id}\"")
             .parse()
             .map_err(|_| MemberPermissionError::InvalidAuthority)?;
-        let entities = MemberEntities::try_from((user_id, organization_id, &snapshot))?.0;
+        let entities = MemberEntities::try_from((user_id, organization_id, snapshot))?.0;
         Ok(Self {
             user_id,
             organization_id,

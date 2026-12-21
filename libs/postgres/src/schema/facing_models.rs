@@ -34,7 +34,6 @@ pub struct Model {
     pub resource_id: i64,
     pub namespace: String,
     pub resource_key: String,
-    pub revision: i64,
     pub set_fields: Vec<String>,
     pub organization_id: i64,
     pub router_id: i64,

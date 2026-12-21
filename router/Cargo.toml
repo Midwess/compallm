@@ -6,21 +6,29 @@ license.workspace = true
 publish = false
 
 [dependencies]
+bytes.workspace = true
 codec = { path = "../libs/codec" }
 compallm-core.workspace = true
 compallm-postgres.workspace = true
-futures-util = { workspace = true, features = ["io", "std"] }
 http = "1"
+hero = { workspace = true, features = ["cancellation"] }
+reqwless = { version = "0.14", default-features = false }
+embedded-io-adapters = { version = "0.7", features = ["tokio-1"] }
+embedded-io-async = "0.7"
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12"] }
+url = "2"
+webpki-roots = "1"
 file-temp = { path = "../libs/file-temp" }
-futures-io.workspace = true
-tokio = { workspace = true, features = ["io-util", "net"] }
-tokio-util = { workspace = true, features = ["compat"] }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "sync"] }
 socket2 = "0.6"
-reusable-box-future = "0.2"
 sea-orm.workspace = true
 sec = { path = "../sec" }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true, features = ["std"] }
+thiserror.workspace = true
 
 [dev-dependencies]
+futures-util = { workspace = true, features = ["std"] }
 tokio = { workspace = true, features = ["macros", "rt"] }
 
 [lints]

@@ -9,12 +9,10 @@ use std::{error::Error, io};
 pub enum RouterError {
     #[error("could not build the router schedule")]
     Schedule(#[source] io::Error),
-    #[error("router stage {stage} failed")]
-    Stage {
-        stage: &'static str,
-        #[source]
-        source: io::Error,
-    },
+    #[error("router orchestration failed")]
+    Orchestration(#[from] io::Error),
+    #[error("API key identity is outside the supported range")]
+    InvalidKeyIdentity(#[source] std::num::TryFromIntError),
     #[error("invalid router state: {0}")]
     State(&'static str),
     #[error("could not read the client request")]
@@ -45,6 +43,8 @@ pub enum RouterError {
     Unsupported(&'static str),
     #[error("could not connect to the upstream provider")]
     UpstreamConnect(#[source] io::Error),
+    #[error("could not configure upstream TLS")]
+    UpstreamTlsConfig(#[source] tokio_rustls::rustls::Error),
     #[error("upstream TLS handshake failed")]
     UpstreamTls(#[source] io::Error),
     #[error("could not write the upstream HTTP headers")]
@@ -68,13 +68,6 @@ pub enum RouterError {
 }
 
 impl RouterError {
-    pub(super) fn from_stage(stage: &'static str, source: io::Error) -> Self {
-        match source.downcast::<Self>() {
-            Ok(error) => error,
-            Err(source) => Self::Stage { stage, source },
-        }
-    }
-
     pub(super) fn response(&self) -> ResponseString {
         match self {
             Self::RequestDecode(_) | Self::RequestEncode(_) => ResponseString::BadRequest,
@@ -90,15 +83,6 @@ impl RouterError {
             }
             Self::UpstreamTimeout => ResponseString::GatewayTimeout,
             _ => ResponseString::BadGateway,
-        }
-    }
-}
-
-impl From<io::Error> for RouterError {
-    fn from(source: io::Error) -> Self {
-        Self::Stage {
-            stage: "router",
-            source,
         }
     }
 }

@@ -41,7 +41,6 @@ use sea_orm::{
 };
 use sec::{Mut, Read, Res};
 use serde_json::Value;
-use std::io;
 
 pub(in crate::router) struct SelectedProvider {
     pub(super) target: ProviderTarget,
@@ -53,19 +52,15 @@ pub(in crate::router) async fn select_provider(
     authentication: Read<'_, GatewayAuthentication>,
     database: Res<'_, DatabaseConnection>,
     mut selected: Mut<'_, Result<SelectedProvider, RouterError>>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     let RequestDecode::Decoded {
         model: Some(model), ..
     } = &*request
     else {
-        return Err(io::Error::other(RouterError::State(
-            "request model missing",
-        )));
+        return Err(RouterError::State("request model missing"));
     };
     let Ok(Some(token)) = &*authentication else {
-        return Err(io::Error::other(RouterError::State(
-            "request authority missing",
-        )));
+        return Err(RouterError::State("request authority missing"));
     };
     *selected = match resolve_provider(&database, token, model).await {
         Ok(target) => SelectedProvider::try_from(target),

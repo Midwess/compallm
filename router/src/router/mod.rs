@@ -4,6 +4,7 @@ pub mod handler;
 mod reject;
 
 use crate::connection::{ChunkBuffer, Connection};
+use compallm_core::integrated::ProviderCredentialCipher;
 use handler::authorization::{self, GatewayAuthentication, LlmVerificationKey};
 use handler::decode_request::{self, RequestDecode, RequestRejection};
 use handler::forward_request::{self, Upstream, UpstreamResponse};
@@ -30,13 +31,13 @@ impl RouterConfig {
     pub fn new(
         database: DatabaseConnection,
         llm_verification_key: [u8; 32],
-        upstream: Upstream,
-    ) -> Self {
-        Self {
+        cipher: Option<&'static ProviderCredentialCipher>,
+    ) -> Result<Self, RouterError> {
+        Ok(Self {
             database,
             llm_verification_key,
-            upstream,
-        }
+            upstream: Upstream::new(cipher)?,
+        })
     }
 }
 
@@ -61,7 +62,7 @@ impl Router {
             SelectResponseCodec,
         };
 
-        let schedule = Orchestrator::new(sec::orchestrator! {
+        let schedule = Orchestrator::with_error(sec::orchestrator! {
             on HeaderReceived {
                 async protocol::detect_protocol;
                 async authorization::authorization;
@@ -87,8 +88,7 @@ impl Router {
         ));
         schedule
             .dispatch(&HeaderReceived, &mut components, &self.world)
-            .await
-            .map_err(|error| RouterError::from_stage("HeaderReceived", error))?;
+            .await?;
         if Self::reject_request(&components).await? {
             return Ok(());
         }
@@ -96,8 +96,7 @@ impl Router {
         components.insert_bundle((None::<ResponseEncoder>, ChunkBuffer::default()));
         schedule
             .dispatch(&DecodeRequest, &mut components, &self.world)
-            .await
-            .map_err(|error| RouterError::from_stage("DecodeRequest", error))?;
+            .await?;
         let rejection = match *components.read::<RequestDecode>()? {
             RequestDecode::Rejected(response) => Some(response),
             RequestDecode::Decoded { model: Some(_), .. } => None,
@@ -114,23 +113,19 @@ impl Router {
 
         schedule
             .dispatch(&SelectProvider, &mut components, &self.world)
-            .await
-            .map_err(|error| RouterError::from_stage("SelectProvider", error))?;
+            .await?;
         schedule
             .dispatch(&ForwardRequest, &mut components, &self.world)
-            .await
-            .map_err(|error| RouterError::from_stage("ForwardRequest", error))?;
+            .await?;
         if let Some(rejection) = *components.read::<Option<RequestRejection>>()? {
             return Self::write_request_rejection(&components, rejection).await;
         }
         schedule
             .dispatch(&SelectResponseCodec, &mut components, &self.world)
-            .await
-            .map_err(|error| RouterError::from_stage("SelectResponseCodec", error))?;
+            .await?;
         components.insert(ResponseBuffers::default());
         schedule
             .dispatch(&ForwardResponse, &mut components, &self.world)
             .await
-            .map_err(|error| RouterError::from_stage("ForwardResponse", error))
     }
 }

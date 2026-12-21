@@ -1,4 +1,4 @@
-use crate::Connection;
+use crate::{Connection, router::RouterError};
 use codec::{
     decoder::{Decoder, DecoderError, DecoderStatus},
     json::JsonDecoder,
@@ -15,12 +15,11 @@ use codec::{
 };
 use http::Uri;
 use sec::{Mut, Read};
-use std::io;
 
 pub(in crate::router) async fn detect_protocol(
     connection: Read<'_, Connection>,
     mut protocol: Mut<'_, Option<RequestProtocol>>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     *protocol = request_protocol(connection.url());
     Ok(())
 }

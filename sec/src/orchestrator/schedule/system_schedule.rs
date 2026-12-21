@@ -2,9 +2,8 @@ use super::super::system::{Access, System};
 use smallvec::{SmallVec, smallvec};
 use std::{any::Any, ops::Range};
 
-#[derive(Default)]
-pub struct SystemSchedule {
-    pub(super) systems: Vec<Box<dyn System>>,
+pub struct SystemSchedule<E> {
+    pub(super) systems: Vec<Box<dyn System<E>>>,
     pub(super) events: Vec<EventSchedule>,
     access: Vec<Vec<Access>>,
     pub(super) conflicts: Vec<SystemBits>,
@@ -19,8 +18,20 @@ pub(super) struct EventSchedule {
     pub(super) can_emit: bool,
 }
 
-impl SystemSchedule {
-    pub(super) fn push(&mut self, system: Box<dyn System>, access: Vec<Access>) {
+impl<E> Default for SystemSchedule<E> {
+    fn default() -> Self {
+        Self {
+            systems: Vec::new(),
+            events: Vec::new(),
+            access: Vec::new(),
+            conflicts: Vec::new(),
+            widest_step: 0,
+        }
+    }
+}
+
+impl<E> SystemSchedule<E> {
+    pub(super) fn push(&mut self, system: Box<dyn System<E>>, access: Vec<Access>) {
         self.systems.push(system);
         self.access.push(access);
     }

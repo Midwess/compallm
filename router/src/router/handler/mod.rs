@@ -3,7 +3,7 @@ pub(super) mod decode_request;
 pub(super) mod decode_response;
 pub mod encode_request;
 pub(super) mod encode_response;
-pub mod forward_request;
+pub(super) mod forward_request;
 pub(super) mod forward_response;
 pub mod protocol;
 mod request_scan;

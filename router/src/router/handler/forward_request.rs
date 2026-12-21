@@ -15,7 +15,7 @@ use hero::cancellation::{CancellationToken, FutureExtension};
 use http::header::{self, HeaderMap, HeaderName, HeaderValue};
 use reqwless::request::{Request, RequestBuilder};
 use sec::{Mut, Read, Res};
-use std::{io, sync::Arc, time::Duration};
+use std::{sync::Arc, time::Duration};
 use tokio::{
     io::{AsyncRead, AsyncWrite},
     net::TcpStream,
@@ -27,19 +27,21 @@ use tokio_rustls::{
 use url::{Position, Url};
 
 #[derive(Clone)]
-pub struct Upstream {
+pub(in crate::router) struct Upstream {
     tls: TlsConnector,
     cipher: Option<&'static ProviderCredentialCipher>,
 }
 
 impl Upstream {
-    pub fn new(cipher: Option<&'static ProviderCredentialCipher>) -> io::Result<Self> {
+    pub(in crate::router) fn new(
+        cipher: Option<&'static ProviderCredentialCipher>,
+    ) -> Result<Self, RouterError> {
         let roots = RootCertStore::from_iter(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
         let config = ClientConfig::builder_with_provider(Arc::new(
             rustls::crypto::aws_lc_rs::default_provider(),
         ))
         .with_safe_default_protocol_versions()
-        .map_err(io::Error::other)?
+        .map_err(RouterError::UpstreamTlsConfig)?
         .with_root_certificates(roots)
         .with_no_client_auth();
         Ok(Self {
@@ -75,7 +77,7 @@ pub(in crate::router) async fn forward_request(
     mut output: Mut<'_, ChunkBuffer>,
     mut upstream_response: Mut<'_, Option<UpstreamResponse>>,
     mut rejection: Mut<'_, Option<RequestRejection>>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     let selected = match &mut *selected {
         Ok(selected) => selected,
         Err(error) => {
@@ -84,11 +86,11 @@ pub(in crate::router) async fn forward_request(
         }
     };
     let RequestDecode::Decoded { body, .. } = *decoded else {
-        return Err(io::Error::other(RouterError::State("request body missing")));
+        return Err(RouterError::State("request body missing"));
     };
     let protocol = protocol
         .as_ref()
-        .ok_or_else(|| io::Error::other(RouterError::State("request protocol missing")))?;
+        .ok_or(RouterError::State("request protocol missing"))?;
     let request = match provider_request(&upstream, &selected.target) {
         Ok(request) => request,
         Err(error) => {

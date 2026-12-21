@@ -13,7 +13,6 @@ use http::{
     header::{CONTENT_ENCODING, CONTENT_LENGTH, EXPECT, TRANSFER_ENCODING},
 };
 use sec::{Mut, Read};
-use std::io;
 
 const MAX_BODY_BYTES: usize = 64 * 1024 * 1024;
 
@@ -56,10 +55,10 @@ pub(in crate::router) async fn decode_request(
     mut connection: Mut<'_, Connection>,
     protocol: Read<'_, Option<RequestProtocol>>,
     mut result: Mut<'_, RequestDecode>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     let protocol = protocol
         .as_ref()
-        .ok_or_else(|| io::Error::other(RouterError::State("request protocol missing")))?;
+        .ok_or(RouterError::State("request protocol missing"))?;
     let length = match body_length(connection.headers()) {
         Ok(length) => length,
         Err(response) => {
@@ -71,7 +70,7 @@ pub(in crate::router) async fn decode_request(
         connection
             .write_all(ResponseString::Continue.as_bytes())
             .await
-            .map_err(|error| io::Error::other(RouterError::ClientWrite(error)))?;
+            .map_err(RouterError::ClientWrite)?;
     }
 
     match scan_request(&mut connection, protocol, length).await {
@@ -98,7 +97,7 @@ pub(in crate::router) async fn decode_request(
             };
             *result = RequestDecode::Rejected(RequestRejection::BadRequest(message));
         }
-        Err(error) => return Err(io::Error::other(error)),
+        Err(error) => return Err(error),
     }
     Ok(())
 }

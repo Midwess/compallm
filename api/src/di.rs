@@ -412,9 +412,8 @@ impl Di {
             self.settings.jwt_secret.as_bytes(),
         )
         .map_err(std::io::Error::other)?;
-        let upstream =
-            router::router::handler::forward_request::Upstream::new(self.provider_cipher.as_ref())?;
-        Ok(router::RouterConfig::new(database, key, upstream))
+        router::RouterConfig::new(database, key, self.provider_cipher.as_ref())
+            .map_err(std::io::Error::other)
     }
 
     pub fn authentication(&self) -> &AuthenticationMiddleware {

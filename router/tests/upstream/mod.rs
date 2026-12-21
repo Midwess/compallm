@@ -43,7 +43,8 @@ async fn response_reader_checks_body_boundaries() -> io::Result<()> {
 }
 
 #[tokio::test]
-async fn cross_protocol_responses_follow_the_request_stream_flag() -> io::Result<()> {
+async fn cross_protocol_responses_follow_the_request_stream_flag()
+-> Result<(), Box<dyn std::error::Error>> {
     use super::super::{
         decode_request::{RequestDecode, decode_request},
         forward_request::{Socket, UpstreamResponse},
@@ -64,7 +65,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag() -> io::Result
     use serde_json::{Value, json};
     use tokio::net::{TcpListener, TcpStream};
 
-    let schedule = Orchestrator::new(sec::orchestrator! {
+    let schedule = Orchestrator::with_error(sec::orchestrator! {
         on DecodeRequest { async decode_request; }
         on SelectResponseCodec { async select_response_codec; }
         on ForwardResponse { async forward_response; }

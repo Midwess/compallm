@@ -17,10 +17,10 @@ use tokio::{
 #[path = "support/llm_key.rs"]
 mod llm_key;
 
-fn router_config(database: DatabaseConnection) -> io::Result<router::RouterConfig> {
-    let upstream = router::router::handler::forward_request::Upstream::new(None)?;
-    let key = llm_key::verification_key();
-    Ok(router::RouterConfig::new(database, key, upstream))
+fn router_config(
+    database: DatabaseConnection,
+) -> Result<router::RouterConfig, router::RouterError> {
+    router::RouterConfig::new(database, llm_key::verification_key(), None)
 }
 
 #[tokio::test]

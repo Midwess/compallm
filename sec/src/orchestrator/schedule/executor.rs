@@ -34,15 +34,15 @@ const RUNNING_INLINE: usize = 2;
     clippy::manual_async_fn,
     reason = "An async fn keeps a second copy of each argument in the dispatch future."
 )]
-pub(super) fn run(
-    schedule: &SystemSchedule,
+pub(super) fn run<E: From<io::Error> + 'static>(
+    schedule: &SystemSchedule<E>,
     event: &dyn Any,
     components: &ComponentValues,
     world: &World,
     storage: &mut FutureStorage,
-    pools: &Pools,
+    pools: &Pools<E>,
     polling: HandlerPolling,
-) -> impl Future<Output = io::Result<()>> {
+) -> impl Future<Output = Result<(), E>> {
     async move {
         let events = EventMatcher::new(&schedule.events);
         let Some(blocks) = events.matching_blocks(event) else {
@@ -93,16 +93,16 @@ pub(super) fn run(
 /// keeps every dispatch future small and lets wide schedules reuse grown buffers.
 /// The returned future owns the execution state directly instead of an `async fn`
 /// frame that would also hold copies of the arguments.
-fn run_emitting<'a>(
-    schedule: &'a SystemSchedule,
+fn run_emitting<'a, E: From<io::Error> + 'static>(
+    schedule: &'a SystemSchedule<E>,
     blocks: EventBlocks,
     components: &'a ComponentValues,
     world: &'a World,
     storage: &'a FutureStorage,
-    scratch: &'a mut Scratch,
+    scratch: &'a mut Scratch<E>,
     events: EventMatcher<'a>,
     polling: HandlerPolling,
-) -> impl Future<Output = io::Result<()>> + 'a {
+) -> impl Future<Output = Result<(), E>> + 'a {
     let systems = schedule.systems.len();
     let Scratch {
         invocations,
@@ -179,7 +179,7 @@ pub(super) struct Invocation {
 }
 
 impl Invocation {
-    fn new(blocks: EventBlocks, schedule: &SystemSchedule) -> Self {
+    fn new<E>(blocks: EventBlocks, schedule: &SystemSchedule<E>) -> Self {
         let next = schedule.events[blocks[0]].steps[0].clone();
         Self {
             blocks,
@@ -191,7 +191,7 @@ impl Invocation {
         }
     }
 
-    fn advance(&mut self, schedule: &SystemSchedule) -> bool {
+    fn advance<E>(&mut self, schedule: &SystemSchedule<E>) -> bool {
         self.step += 1;
         if self.step == schedule.events[self.blocks[self.block]].steps.len() {
             self.block += 1;
@@ -205,16 +205,16 @@ impl Invocation {
     }
 }
 
-pub(super) struct Running<'a> {
-    pub(super) future: StoredFuture<'a>,
+pub(super) struct Running<'a, E> {
+    pub(super) future: StoredFuture<'a, E>,
     pub(super) invocation: usize,
     pub(super) system: usize,
     yielded: bool,
 }
 
-struct Execution<'a> {
+struct Execution<'a, E> {
     queue: Queue<'a>,
-    handlers: Handlers<'a>,
+    handlers: Handlers<'a, E>,
 }
 
 /// The events of one dispatch: up to [`MAX_IN_FLIGHT_EVENTS`] running, the rest waiting.
@@ -223,14 +223,14 @@ struct Queue<'a> {
     backlog: &'a mut VecDeque<EventBlocks>,
 }
 
-struct Handlers<'a> {
-    schedule: &'a SystemSchedule,
+struct Handlers<'a, E> {
+    schedule: &'a SystemSchedule<E>,
     components: &'a ComponentValues,
     world: &'a World,
     storage: &'a FutureStorage,
     events: EventMatcher<'a>,
-    running: SmallVec<[Running<'a>; RUNNING_INLINE]>,
-    buffered: Option<Box<EmittingSet<'a>>>,
+    running: SmallVec<[Running<'a, E>; RUNNING_INLINE]>,
+    buffered: Option<Box<EmittingSet<'a, E>>>,
     polling: HandlerPolling,
     running_systems: &'a mut SystemBits,
     running_counts: &'a mut [usize],
@@ -243,7 +243,7 @@ type FollowUps = [Option<EventBlocks>; 2];
 
 impl Queue<'_> {
     /// Runs follow-ups in emission order, queueing those that find no free slot.
-    fn admit(&mut self, schedule: &SystemSchedule, follow_ups: FollowUps) {
+    fn admit<E>(&mut self, schedule: &SystemSchedule<E>, follow_ups: FollowUps) {
         for blocks in follow_ups.into_iter().flatten() {
             if !self.backlog.is_empty() {
                 self.backlog.push_back(blocks);
@@ -254,7 +254,7 @@ impl Queue<'_> {
     }
 
     /// Moves waiting follow-ups into slots that finished events freed.
-    fn drain(&mut self, schedule: &SystemSchedule) -> bool {
+    fn drain<E>(&mut self, schedule: &SystemSchedule<E>) -> bool {
         let mut moved = false;
         while let Some(blocks) = self.backlog.pop_front() {
             if let Err(blocks) = self.insert(schedule, blocks) {
@@ -266,9 +266,9 @@ impl Queue<'_> {
         moved
     }
 
-    fn insert(
+    fn insert<E>(
         &mut self,
-        schedule: &SystemSchedule,
+        schedule: &SystemSchedule<E>,
         blocks: EventBlocks,
     ) -> Result<(), EventBlocks> {
         if let Some(free) = self.slots.iter_mut().find(|slot| slot.is_none()) {
@@ -286,8 +286,8 @@ impl Queue<'_> {
     }
 }
 
-impl Execution<'_> {
-    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+impl<E: From<io::Error> + 'static> Execution<'_, E> {
+    fn poll(&mut self, cx: &mut Context<'_>) -> Poll<Result<(), E>> {
         let handlers = &mut self.handlers;
         handlers.poll_running(&mut self.queue, cx)?;
 
@@ -353,7 +353,8 @@ impl Execution<'_> {
                     return Poll::Ready(Err(io::Error::new(
                         io::ErrorKind::Deadlock,
                         "follow-up events wait on components held by the handlers emitting them",
-                    )));
+                    )
+                    .into()));
                 }
                 if handlers.buffered.is_some() {
                     return Poll::Pending;
@@ -365,8 +366,8 @@ impl Execution<'_> {
     }
 }
 
-impl Handlers<'_> {
-    fn poll_running(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> io::Result<()> {
+impl<E: 'static> Handlers<'_, E> {
+    fn poll_running(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> Result<(), E> {
         if self.buffered.is_some() {
             return self.poll_buffered(queue, cx);
         }
@@ -384,11 +385,7 @@ impl Handlers<'_> {
 
     /// Resumes suspended emitters even though the backlog has not drained, and
     /// reports whether there were any.
-    fn resume_suspended(
-        &mut self,
-        queue: &mut Queue<'_>,
-        cx: &mut Context<'_>,
-    ) -> io::Result<bool> {
+    fn resume_suspended(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> Result<bool, E> {
         if let Some(buffered) = &mut self.buffered {
             return Ok(buffered.resume(cx));
         }
@@ -405,7 +402,7 @@ impl Handlers<'_> {
         queue: &mut Queue<'_>,
         cx: &mut Context<'_>,
         yielded_only: bool,
-    ) -> io::Result<()> {
+    ) -> Result<(), E> {
         let mut index = 0;
         while index < self.running.len() {
             if self.running[index].yielded != yielded_only {
@@ -449,7 +446,7 @@ impl Handlers<'_> {
         }
     }
 
-    fn poll_buffered(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> io::Result<()> {
+    fn poll_buffered(&mut self, queue: &mut Queue<'_>, cx: &mut Context<'_>) -> Result<(), E> {
         while let Poll::Ready(Some(outcome)) = self
             .buffered
             .as_mut()
@@ -483,7 +480,7 @@ impl Handlers<'_> {
         index: usize,
         invocation: &mut Invocation,
         cx: &mut Context<'_>,
-    ) -> io::Result<FollowUps> {
+    ) -> Result<FollowUps, E> {
         let mut blocked = 0;
         while blocked < invocation.blocked.len() {
             let system = invocation.blocked[blocked];
@@ -522,7 +519,7 @@ impl Handlers<'_> {
         invocation: usize,
         system: usize,
         cx: &mut Context<'_>,
-    ) -> io::Result<(usize, FollowUps)> {
+    ) -> Result<(usize, FollowUps), E> {
         let mut future = self.schedule.systems[system].run(
             self.components,
             self.world,

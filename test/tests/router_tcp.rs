@@ -5,7 +5,7 @@ use axum::http::{
 use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use hmac::{Hmac, KeyInit, Mac};
-use router::{Router, connection::ConnectionStorage, router::handler::forward_request::Upstream};
+use router::{Router, connection::ConnectionStorage};
 use sea_orm::{DbBackend, DbErr, MockDatabase};
 use sha2::Sha256;
 use std::{io, net::SocketAddr, time::Duration};
@@ -48,8 +48,8 @@ async fn router_delivers_early_error_with_unread_upload() -> anyhow::Result<()> 
         let router = Router::new(router::RouterConfig::new(
             database,
             llm_key::verification_key(),
-            Upstream::new(None)?,
-        ));
+            None,
+        )?);
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, stream, peer) = connect(&listener).await?;
         let mut headers = HeaderMap::new();
@@ -92,8 +92,8 @@ async fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<
         let router = Router::new(router::RouterConfig::new(
             database.clone(),
             llm_key::verification_key(),
-            Upstream::new(None)?,
-        ));
+            None,
+        )?);
         let storage = ConnectionStorage::default();
         let mut headers = HeaderMap::new();
         headers.insert(
@@ -154,8 +154,8 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
                 Some(false),
             ], 4),
             llm_key::verification_key(),
-            Upstream::new(None)?,
-        ));
+            None,
+        )?);
         let storage = ConnectionStorage::default();
         let token = llm_key::token();
         let bearer_value = format!("Bearer {token}");

@@ -24,7 +24,6 @@ use codec::llm::text::protocol::{
 };
 use compallm_core::catalog::configuration::Protocol;
 use sec::{Mut, Read};
-use std::io;
 
 /// The decoder of the provider response.
 ///
@@ -62,7 +61,7 @@ pub(in crate::router) async fn select_response_codec(
     client_protocol: Read<'_, Option<RequestProtocol>>,
     mut encoder: Mut<'_, Option<ResponseEncoder>>,
     mut decoder: Mut<'_, Option<ResponseDecoder>>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     let Some(upstream) = &*upstream else {
         return Ok(());
     };
@@ -75,13 +74,13 @@ pub(in crate::router) async fn select_response_codec(
         },
     ) = (&*selected, &*request)
     else {
-        return Err(io::Error::other(RouterError::State(
+        return Err(RouterError::State(
             "upstream response has no request configuration",
-        )));
+        ));
     };
     let client_protocol = client_protocol
         .as_ref()
-        .ok_or_else(|| io::Error::other(RouterError::State("client protocol missing")))?;
+        .ok_or(RouterError::State("client protocol missing"))?;
     let client_stream = *stream;
     let upstream_stream = if selected.target.protocol == Protocol::Gemini {
         upstream.gemini_stream
@@ -114,9 +113,7 @@ pub(in crate::router) async fn select_response_codec(
             ResponseDecoder::GeminiSse(Box::new(GeminiSseResponseDecoder::new()))
         }
         (Protocol::Minimax, _) => {
-            return Err(io::Error::other(RouterError::Unsupported(
-                "upstream response protocol",
-            )));
+            return Err(RouterError::Unsupported("upstream response protocol"));
         }
     };
     let client_encoder = match (client_protocol, client_stream) {

@@ -10,7 +10,6 @@ use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer, router::Router
 use hero::cancellation::FutureExtension;
 use reqwless::{request::Method, response::Response};
 use sec::{Mut, Read};
-use std::io;
 
 pub(in crate::router) struct ResponseBuffers {
     headers: Box<[u8]>,
@@ -58,31 +57,27 @@ pub(in crate::router) async fn forward_response(
     protocol: Read<'_, Option<RequestProtocol>>,
     mut buffers: Mut<'_, ResponseBuffers>,
     mut output: Mut<'_, ChunkBuffer>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     let Some(UpstreamResponse {
         mut socket,
         deadline,
         ..
     }) = upstream.take()
     else {
-        return Err(io::Error::other(RouterError::State(
-            "upstream response missing",
-        )));
+        return Err(RouterError::State("upstream response missing"));
     };
     let decoder = decoder
         .take()
-        .ok_or_else(|| io::Error::other(RouterError::State("response decoder missing")))?;
+        .ok_or(RouterError::State("response decoder missing"))?;
     let encoder = encoder
         .take()
-        .ok_or_else(|| io::Error::other(RouterError::State("response encoder missing")))?;
+        .ok_or(RouterError::State("response encoder missing"))?;
     let RequestDecode::Decoded { stream, .. } = *request else {
-        return Err(io::Error::other(RouterError::State(
-            "response request mode missing",
-        )));
+        return Err(RouterError::State("response request mode missing"));
     };
     let protocol = protocol
         .as_ref()
-        .ok_or_else(|| io::Error::other(RouterError::State("response protocol missing")))?;
+        .ok_or(RouterError::State("response protocol missing"))?;
     let headers = match (protocol, stream) {
         (_, false) => ResponseString::Json,
         (RequestProtocol::OllamaChat, true) => ResponseString::Ndjson,
@@ -126,9 +121,9 @@ pub(in crate::router) async fn forward_response(
                 .write_all(error.response().as_bytes())
                 .await
         }
-        (Err(error), true) => return Err(io::Error::other(error)),
+        (Err(error), true) => return Err(error),
     };
-    write_result.map_err(|error| io::Error::other(RouterError::ClientWrite(error)))
+    write_result.map_err(RouterError::ClientWrite)
 }
 
 fn validate_headers<C: embedded_io_async::Read>(

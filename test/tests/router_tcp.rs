@@ -71,7 +71,7 @@ async fn router_delivers_early_error_with_unread_upload() -> anyhow::Result<()> 
             let mut response = Vec::new();
             client.read_to_end(&mut response).await?;
             client.shutdown().await?;
-            io::Result::Ok(response)
+            Ok::<_, router::RouterError>(response)
         })?;
         assert!(response.starts_with(b"HTTP/1.1 503 "));
         assert!(response.ends_with(b"\r\n\r\n"));

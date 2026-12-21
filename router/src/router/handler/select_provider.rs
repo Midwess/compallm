@@ -1,8 +1,6 @@
 use super::protocol::Protocol;
-use super::{
-    authorization::GatewayAuthentication, decode_request::RequestDecode,
-    response_string::ResponseString,
-};
+use super::{authorization::GatewayAuthentication, decode_request::RequestDecode};
+use crate::router::RouterError;
 use codec::{
     encoder::{Encoder, EncoderStatus},
     json::JsonEncoder,
@@ -54,16 +52,20 @@ pub(in crate::router) async fn select_provider(
     request: Read<'_, RequestDecode>,
     authentication: Read<'_, GatewayAuthentication>,
     database: Res<'_, DatabaseConnection>,
-    mut selected: Mut<'_, Result<SelectedProvider, ResponseString>>,
+    mut selected: Mut<'_, Result<SelectedProvider, RouterError>>,
 ) -> io::Result<()> {
     let RequestDecode::Decoded {
         model: Some(model), ..
     } = &*request
     else {
-        return Err(io::Error::other("request model missing"));
+        return Err(io::Error::other(RouterError::State(
+            "request model missing",
+        )));
     };
     let Ok(Some(token)) = &*authentication else {
-        return Err(io::Error::other("request authority missing"));
+        return Err(io::Error::other(RouterError::State(
+            "request authority missing",
+        )));
     };
     *selected = match resolve_provider(&database, token, model).await {
         Ok(target) => SelectedProvider::try_from(target),
@@ -73,7 +75,7 @@ pub(in crate::router) async fn select_provider(
 }
 
 impl TryFrom<ProviderTarget> for SelectedProvider {
-    type Error = ResponseString;
+    type Error = RouterError;
 
     fn try_from(target: ProviderTarget) -> Result<Self, Self::Error> {
         let encoder_protocol = match target.protocol {
@@ -83,7 +85,9 @@ impl TryFrom<ProviderTarget> for SelectedProvider {
             CatalogProtocol::OpenaiResponses => Protocol::Responses,
             CatalogProtocol::Anthropic => Protocol::Messages,
             CatalogProtocol::Gemini => Protocol::Gemini(&target.model),
-            CatalogProtocol::Minimax => return Err(ResponseString::NotImplemented),
+            CatalogProtocol::Minimax => {
+                return Err(RouterError::Unsupported("upstream request protocol"));
+            }
         };
         let encoder = select_encoder(encoder_protocol, None);
         Ok(Self {
@@ -212,15 +216,17 @@ async fn resolve_provider(
     db: &DatabaseConnection,
     token: &LlmToken,
     name: &str,
-) -> Result<ProviderTarget, ResponseString> {
-    let unavailable = ResponseString::ServiceUnavailable;
-    let organization = i64::try_from(token.organization_id()).map_err(|_| unavailable)?;
+) -> Result<ProviderTarget, RouterError> {
+    let unavailable = || RouterError::ProviderConfiguration("invalid route configuration");
+    let organization = i64::try_from(token.organization_id()).map_err(|_| unavailable())?;
     let query = routing_query(organization, name);
-    let rows = db.query_all(&query).await.map_err(|_| unavailable)?;
+    let rows = db.query_all(&query).await.map_err(RouterError::Database)?;
     let Some(row) = rows.first() else {
-        return Err(ResponseString::NotFound);
+        return Err(RouterError::RouteNotFound);
     };
-    ProviderTarget::try_from(UpstreamRow::from_query_result(row, "").map_err(|_| unavailable)?)
+    ProviderTarget::try_from(
+        UpstreamRow::from_query_result(row, "").map_err(RouterError::Database)?,
+    )
 }
 
 fn routing_query(organization: i64, name: &str) -> SelectStatement {
@@ -295,7 +301,7 @@ fn routing_query(organization: i64, name: &str) -> SelectStatement {
 }
 
 impl TryFrom<UpstreamRow> for ProviderTarget {
-    type Error = ResponseString;
+    type Error = RouterError;
 
     fn try_from(row: UpstreamRow) -> Result<Self, Self::Error> {
         let UpstreamRow {
@@ -306,28 +312,29 @@ impl TryFrom<UpstreamRow> for ProviderTarget {
             provider_headers,
             credentials,
         } = row;
-        let unavailable = ResponseString::ServiceUnavailable;
-        let connections = decode_model_connections(model_connections).map_err(|_| unavailable)?;
+        let unavailable = || RouterError::ProviderConfiguration("invalid route configuration");
+        let connections = decode_model_connections(model_connections).map_err(|_| unavailable())?;
         if connections.len() != 1 {
-            return Err(unavailable);
+            return Err(unavailable());
         }
-        let (protocol, mut connection) = connections.into_iter().next().ok_or(unavailable)?;
+        let (protocol, mut connection) = connections.into_iter().next().ok_or_else(unavailable)?;
         let provider_connection =
-            decode_connection(provider_connection).map_err(|_| unavailable)?;
+            decode_connection(provider_connection).map_err(|_| unavailable())?;
         connection
             .base_url
             .clone_from(&provider_connection.base_url);
         let credential = credentials
             .map(ProviderApiKey::try_from)
             .transpose()
-            .map_err(|_| unavailable)?;
+            .map_err(|_| unavailable())?;
         Ok(Self {
             model: upstream_model,
             protocol,
             connection,
             provider_connection,
-            model_headers: serde_json::from_value(model_headers).map_err(|_| unavailable)?,
-            provider_headers: serde_json::from_value(provider_headers).map_err(|_| unavailable)?,
+            model_headers: serde_json::from_value(model_headers).map_err(|_| unavailable())?,
+            provider_headers: serde_json::from_value(provider_headers)
+                .map_err(|_| unavailable())?,
             credential,
         })
     }

@@ -1,0 +1,104 @@
+use super::handler::response_string::ResponseString;
+use codec::{
+    decoder::DecoderError, encoder::EncoderError,
+    llm::text::protocol::copenai::request::RequestEncodeError,
+};
+use std::{error::Error, io};
+
+#[derive(Debug, thiserror::Error)]
+pub enum RouterError {
+    #[error("could not build the router schedule")]
+    Schedule(#[source] io::Error),
+    #[error("router stage {stage} failed")]
+    Stage {
+        stage: &'static str,
+        #[source]
+        source: io::Error,
+    },
+    #[error("invalid router state: {0}")]
+    State(&'static str),
+    #[error("could not read the client request")]
+    ClientRead(#[source] io::Error),
+    #[error("could not write to the client")]
+    ClientWrite(#[source] io::Error),
+    #[error("could not encode the request rejection")]
+    RejectionEncode(#[source] serde_json::Error),
+    #[error("could not deliver the request rejection")]
+    RejectionWrite(#[source] io::Error),
+    #[error("could not retain the client request")]
+    RetentionWrite(#[source] io::Error),
+    #[error("could not read the retained client request")]
+    RetentionRead(#[source] io::Error),
+    #[error("could not decode the client request")]
+    RequestDecode(#[source] DecoderError),
+    #[error("could not encode the upstream request")]
+    RequestEncode(#[source] RequestEncodeError),
+    #[error("encoded request exceeds the output limit")]
+    RequestTooLarge,
+    #[error("router database lookup failed")]
+    Database(#[source] sea_orm::DbErr),
+    #[error("no eligible route for the requested model")]
+    RouteNotFound,
+    #[error("invalid upstream configuration: {0}")]
+    ProviderConfiguration(&'static str),
+    #[error("unsupported router operation: {0}")]
+    Unsupported(&'static str),
+    #[error("could not connect to the upstream provider")]
+    UpstreamConnect(#[source] io::Error),
+    #[error("upstream TLS handshake failed")]
+    UpstreamTls(#[source] io::Error),
+    #[error("could not write the upstream HTTP headers")]
+    UpstreamRequestHeaders(#[source] reqwless::Error),
+    #[error("could not write the upstream request body")]
+    UpstreamWrite(#[source] io::Error),
+    #[error("upstream request deadline expired")]
+    UpstreamTimeout,
+    #[error("could not read the upstream HTTP headers")]
+    UpstreamResponseHeaders(#[source] reqwless::Error),
+    #[error("could not read the upstream response body")]
+    UpstreamBody(#[source] reqwless::Error),
+    #[error("upstream provider returned HTTP {0}")]
+    UpstreamStatus(u16),
+    #[error("invalid upstream response: {0}")]
+    InvalidUpstreamResponse(&'static str),
+    #[error("could not decode the upstream response")]
+    ResponseDecode(#[source] Box<dyn Error + Send + Sync>),
+    #[error("could not encode the client response")]
+    ResponseEncode(#[source] EncoderError),
+}
+
+impl RouterError {
+    pub(super) fn from_stage(stage: &'static str, source: io::Error) -> Self {
+        match source.downcast::<Self>() {
+            Ok(error) => error,
+            Err(source) => Self::Stage { stage, source },
+        }
+    }
+
+    pub(super) fn response(&self) -> ResponseString {
+        match self {
+            Self::RequestDecode(_) | Self::RequestEncode(_) => ResponseString::BadRequest,
+            Self::RequestTooLarge => ResponseString::PayloadTooLarge,
+            Self::RouteNotFound => ResponseString::NotFound,
+            Self::Database(_)
+            | Self::ProviderConfiguration(_)
+            | Self::RetentionRead(_)
+            | Self::RetentionWrite(_)
+            | Self::State(_) => ResponseString::ServiceUnavailable,
+            Self::Unsupported(_) | Self::ResponseEncode(EncoderError::Unsupported(_)) => {
+                ResponseString::NotImplemented
+            }
+            Self::UpstreamTimeout => ResponseString::GatewayTimeout,
+            _ => ResponseString::BadGateway,
+        }
+    }
+}
+
+impl From<io::Error> for RouterError {
+    fn from(source: io::Error) -> Self {
+        Self::Stage {
+            stage: "router",
+            source,
+        }
+    }
+}

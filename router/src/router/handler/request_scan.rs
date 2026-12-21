@@ -1,10 +1,10 @@
 use super::protocol::RequestProtocol;
-use crate::{Connection, IO_BUFFER_BYTES};
+use crate::{Connection, IO_BUFFER_BYTES, connection::RetentionWriteError, router::RouterError};
 use codec::{
     decoder::{Decoder, DecoderError, DecoderStatus},
     json::{JsonDecoder, JsonToken},
 };
-use std::{io, ops::Range};
+use std::ops::Range;
 
 pub(super) struct RequestMetadata {
     pub model: Option<String>,
@@ -30,28 +30,29 @@ pub(super) async fn scan_request(
     connection: &mut Connection,
     protocol: &RequestProtocol,
     length: usize,
-) -> io::Result<RequestMetadata> {
+) -> Result<RequestMetadata, RouterError> {
     let mut scanner = RequestScanner::new(protocol);
     let mut json = JsonDecoder::new();
     let mut offset = 0;
     while offset < length {
         let chunk = connection
             .read_body_chunk((length - offset).min(IO_BUFFER_BYTES))
-            .await?;
+            .await
+            .map_err(|error| match error.downcast::<RetentionWriteError>() {
+                Ok(error) => RouterError::RetentionWrite(error.0),
+                Err(error) => RouterError::ClientRead(error),
+            })?;
         if chunk.is_empty() {
-            return Err(invalid(DecoderError::IncompleteInput));
+            return Err(RouterError::RequestDecode(DecoderError::IncompleteInput));
         }
         offset += chunk.len();
         scanner
             .scan(&mut json, chunk, offset, offset == length)
-            .map_err(invalid)?;
+            .map_err(RouterError::RequestDecode)?;
     }
-    json.finish().map_err(|error| invalid(error.into()))?;
+    json.finish()
+        .map_err(|error| RouterError::RequestDecode(error.into()))?;
     Ok(scanner.finish())
-}
-
-fn invalid(error: DecoderError) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidData, error)
 }
 
 struct RequestScanner<'a> {

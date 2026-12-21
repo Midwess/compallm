@@ -1,7 +1,8 @@
 use super::{
     decode_request::RequestDecode, forward_request::UpstreamResponse, protocol::RequestProtocol,
-    response_string::ResponseString, select_provider::SelectedProvider,
+    select_provider::SelectedProvider,
 };
+use crate::router::RouterError;
 use codec::llm::text::protocol::{
     anthropic::response::{
         sse::{AnthropicSseResponseDecoder, AnthropicSseResponseEncoder},
@@ -56,7 +57,7 @@ pub(in crate::router) enum ResponseEncoder {
 
 pub(in crate::router) async fn select_response_codec(
     upstream: Read<'_, Option<UpstreamResponse>>,
-    selected: Read<'_, Result<SelectedProvider, ResponseString>>,
+    selected: Read<'_, Result<SelectedProvider, RouterError>>,
     request: Read<'_, RequestDecode>,
     client_protocol: Read<'_, Option<RequestProtocol>>,
     mut encoder: Mut<'_, Option<ResponseEncoder>>,
@@ -74,13 +75,13 @@ pub(in crate::router) async fn select_response_codec(
         },
     ) = (&*selected, &*request)
     else {
-        return Err(io::Error::other(
+        return Err(io::Error::other(RouterError::State(
             "upstream response has no request configuration",
-        ));
+        )));
     };
     let client_protocol = client_protocol
         .as_ref()
-        .ok_or_else(|| io::Error::other("client protocol missing"))?;
+        .ok_or_else(|| io::Error::other(RouterError::State("client protocol missing")))?;
     let client_stream = *stream;
     let upstream_stream = if selected.target.protocol == Protocol::Gemini {
         upstream.gemini_stream
@@ -113,7 +114,9 @@ pub(in crate::router) async fn select_response_codec(
             ResponseDecoder::GeminiSse(Box::new(GeminiSseResponseDecoder::new()))
         }
         (Protocol::Minimax, _) => {
-            return Err(io::Error::other("unsupported upstream response protocol"));
+            return Err(io::Error::other(RouterError::Unsupported(
+                "upstream response protocol",
+            )));
         }
     };
     let client_encoder = match (client_protocol, client_stream) {

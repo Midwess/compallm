@@ -48,7 +48,6 @@ async fn cross_protocol_responses_follow_the_request_stream_flag() -> io::Result
         decode_request::{RequestDecode, decode_request},
         forward_request::{Socket, UpstreamResponse},
         protocol::RequestProtocol,
-        response_string::ResponseString,
         select_provider::{ProviderTarget, SelectedProvider},
         select_response_codec::{ResponseDecoder, ResponseEncoder, select_response_codec},
     };
@@ -132,7 +131,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag() -> io::Result
                 required_inputs: Vec::new(),
             },
         };
-        let selected = Ok::<_, ResponseString>(SelectedProvider {
+        let selected = Ok::<_, crate::RouterError>(SelectedProvider {
             target: ProviderTarget {
                 model: "demo".into(),
                 protocol: provider_protocol,

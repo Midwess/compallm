@@ -57,7 +57,9 @@ async fn anthropic_system_replays_before_messages_from_memory_and_disk() -> io::
         let mut upload = FromTokio::new(Box::new(upload) as Box<dyn Socket>);
         let protocol = RequestProtocol::Messages;
         let translate = async {
-            let metadata = scan_request(&mut connection, &protocol, body.len()).await?;
+            let metadata = scan_request(&mut connection, &protocol, body.len())
+                .await
+                .map_err(io::Error::other)?;
             let retained = RetainedRequest::new(body.len(), metadata.system);
             assert!(retained.has_system());
             upload
@@ -75,7 +77,8 @@ async fn anthropic_system_replays_before_messages_from_memory_and_disk() -> io::
                 &mut ChunkBuffer::default(),
                 &mut upload,
             )
-            .await?;
+            .await
+            .map_err(io::Error::other)?;
             upload.write_all(b"0\r\n\r\n").await?;
             Ok::<_, io::Error>(())
         };

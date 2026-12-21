@@ -1,10 +1,9 @@
 use super::forward_response::ClientResponse;
 use super::{
     decode_response::decode,
-    response_string::ResponseString,
     select_response_codec::{ResponseDecoder, ResponseEncoder},
 };
-use crate::connection::ChunkBuffer;
+use crate::{connection::ChunkBuffer, router::RouterError};
 use codec::{
     decoder::Decoder,
     encoder::{Encoder, EncoderError, EncoderStatus},
@@ -20,9 +19,11 @@ pub(super) async fn transcode<B: Read>(
     encoder: ResponseEncoder,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
-) -> Result<(), ResponseString> {
+) -> Result<(), RouterError> {
     let mut encoder = match encoder {
-        ResponseEncoder::ResponsesSse(_) => return Err(ResponseString::NotImplemented),
+        ResponseEncoder::ResponsesSse(_) => {
+            return Err(RouterError::Unsupported("Responses SSE event adaptation"));
+        }
         encoder => encoder,
     };
     match decoder {
@@ -51,7 +52,7 @@ pub(super) async fn transcode<B: Read>(
             transcode_sse(upstream, input, *decoder, &mut encoder, buffer, target).await?
         }
     }
-    finish(encoder).map_err(encode_error)
+    finish(encoder).map_err(RouterError::ResponseEncode)
 }
 
 /// Transcodes a completed provider response into the client protocol.
@@ -62,9 +63,10 @@ async fn transcode_json<B: Read, D>(
     encoder: &mut ResponseEncoder,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
-) -> Result<(), ResponseString>
+) -> Result<(), RouterError>
 where
     D: for<'a> Decoder<Component<'a> = TextResponseComponent<&'a str>> + 'static,
+    D::Error: std::error::Error + Send + Sync + 'static,
 {
     decode(
         upstream,
@@ -86,9 +88,10 @@ async fn transcode_sse<B: Read, D>(
     encoder: &mut ResponseEncoder,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
-) -> Result<(), ResponseString>
+) -> Result<(), RouterError>
 where
     D: for<'a> Decoder<Component<'a> = SSETextResponseComponent<&'a str>> + 'static,
+    D::Error: std::error::Error + Send + Sync + 'static,
 {
     decode(
         upstream,
@@ -130,17 +133,20 @@ async fn write_component<C: ResponseComponent>(
     next: NextComponent<C>,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
-) -> Result<(), ResponseString> {
+) -> Result<(), RouterError> {
     if component.as_ref().is_some_and(ResponseComponent::is_error) {
-        return Err(ResponseString::BadGateway);
+        return Err(RouterError::InvalidUpstreamResponse(
+            "provider returned an error event",
+        ));
     }
     loop {
-        let status = next(encoder, component.as_mut(), buffer.payload()).map_err(encode_error)?;
+        let status = next(encoder, component.as_mut(), buffer.payload())
+            .map_err(RouterError::ResponseEncode)?;
         let (written, done) = match status {
             EncoderStatus::NeedOutput { written } if written != 0 => (written, false),
             EncoderStatus::ComponentFinished { written } if component.is_some() => (written, true),
             EncoderStatus::Finished { written } if component.is_none() => (written, true),
-            _ => return Err(ResponseString::BadGateway),
+            _ => return Err(RouterError::ResponseEncode(EncoderError::InvalidState)),
         };
         if written != 0 {
             target.write_chunk(buffer.frame(written)).await?;
@@ -148,13 +154,6 @@ async fn write_component<C: ResponseComponent>(
         if done {
             return Ok(());
         }
-    }
-}
-
-fn encode_error(error: EncoderError) -> ResponseString {
-    match error {
-        EncoderError::Unsupported(_) => ResponseString::NotImplemented,
-        _ => ResponseString::BadGateway,
     }
 }
 

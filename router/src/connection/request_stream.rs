@@ -135,4 +135,4 @@ impl RequestStream {
 
 #[derive(Debug, thiserror::Error)]
 #[error("request retention write failed")]
-pub(crate) struct RetentionWriteError(#[source] io::Error);
+pub(crate) struct RetentionWriteError(#[source] pub(crate) io::Error);

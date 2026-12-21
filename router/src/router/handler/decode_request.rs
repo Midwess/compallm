@@ -1,7 +1,7 @@
 use super::protocol::{RequestDecoder, RequestProtocol};
 use super::request_scan::{SystemReplay, scan_request};
 use super::response_string::ResponseString;
-use crate::{Connection, connection::RetentionWriteError};
+use crate::{Connection, router::RouterError};
 use codec::{
     decoder::{Decoder, DecoderError, DecoderStatus},
     llm::text::{
@@ -59,7 +59,7 @@ pub(in crate::router) async fn decode_request(
 ) -> io::Result<()> {
     let protocol = protocol
         .as_ref()
-        .ok_or_else(|| io::Error::other("request protocol missing"))?;
+        .ok_or_else(|| io::Error::other(RouterError::State("request protocol missing")))?;
     let length = match body_length(connection.headers()) {
         Ok(length) => length,
         Err(response) => {
@@ -70,7 +70,8 @@ pub(in crate::router) async fn decode_request(
     if connection.headers().contains_key(EXPECT) {
         connection
             .write_all(ResponseString::Continue.as_bytes())
-            .await?;
+            .await
+            .map_err(|error| io::Error::other(RouterError::ClientWrite(error)))?;
     }
 
     match scan_request(&mut connection, protocol, length).await {
@@ -82,36 +83,22 @@ pub(in crate::router) async fn decode_request(
                 include_usage: metadata.include_usage,
             }
         }
-        Err(error)
-            if error
-                .get_ref()
-                .is_some_and(|source| source.is::<RetentionWriteError>()) =>
-        {
+        Err(RouterError::RetentionWrite(_)) => {
             *result = RequestDecode::Rejected(RequestRejection::Response(
                 ResponseString::ServiceUnavailable,
             ));
         }
-        Err(error)
-            if matches!(
-                error.kind(),
-                io::ErrorKind::InvalidData | io::ErrorKind::UnexpectedEof
-            ) =>
-        {
-            let message = match error
-                .get_ref()
-                .and_then(|source| source.downcast_ref::<DecoderError>())
-            {
-                Some(
-                    DecoderError::InvalidInput(message)
-                    | DecoderError::Unsupported(message)
-                    | DecoderError::LimitExceeded(message),
-                ) => message,
-                Some(DecoderError::IncompleteInput) => "The request body is incomplete.",
-                _ => "The request body could not be decoded.",
+        Err(RouterError::RequestDecode(error)) => {
+            let message = match error {
+                DecoderError::InvalidInput(message)
+                | DecoderError::Unsupported(message)
+                | DecoderError::LimitExceeded(message) => message,
+                DecoderError::IncompleteInput => "The request body is incomplete.",
+                DecoderError::InvalidState => "The request body could not be decoded.",
             };
             *result = RequestDecode::Rejected(RequestRejection::BadRequest(message));
         }
-        Err(error) => return Err(error),
+        Err(error) => return Err(io::Error::other(error)),
     }
     Ok(())
 }
@@ -157,10 +144,9 @@ pub(super) async fn decode_components(
     connection: &mut Connection,
     body: RetainedRequest,
     decoder: RequestDecoder<'_>,
-    mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> io::Result<()>,
-) -> io::Result<()> {
+    mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> Result<(), RouterError>,
+) -> Result<(), RouterError> {
     let mut offset = 0;
-    let invalid = |error| io::Error::new(io::ErrorKind::InvalidData, error);
     let RetainedRequest {
         length,
         system: mut pending_system,
@@ -187,22 +173,25 @@ pub(super) async fn decode_components(
             let input = connection
                 .read_retained(offset, remaining)
                 .await
-                .map_err(|error| io::Error::other(RetentionReadError(error)))?;
+                .map_err(RouterError::RetentionRead)?;
             if input.is_empty() {
-                return Err(invalid(DecoderError::IncompleteInput));
+                return Err(RouterError::RequestDecode(DecoderError::IncompleteInput));
             }
             input
         };
         offset += input.len();
         let eof = offset == length;
         loop {
-            match decoder.next(&mut input, eof).map_err(invalid)? {
+            match decoder
+                .next(&mut input, eof)
+                .map_err(RouterError::RequestDecode)?
+            {
                 DecoderStatus::Component(component) => consume(component).await?,
                 DecoderStatus::NeedInput if input.is_empty() && !eof => break,
                 DecoderStatus::Finished if input.is_empty() && eof => {
-                    return decoder.finish().map_err(invalid);
+                    return decoder.finish().map_err(RouterError::RequestDecode);
                 }
-                _ => return Err(invalid(DecoderError::IncompleteInput)),
+                _ => return Err(RouterError::RequestDecode(DecoderError::IncompleteInput)),
             }
         }
     }
@@ -211,34 +200,32 @@ pub(super) async fn decode_components(
 async fn decode_system(
     connection: &mut Connection,
     system: SystemReplay,
-    mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> io::Result<()>,
-) -> io::Result<()> {
+    mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> Result<(), RouterError>,
+) -> Result<(), RouterError> {
     let range = system.value_range();
     let mut decoder = AnthropicSystemDecoder::default();
     let mut offset = range.start;
-    let invalid = |error| io::Error::new(io::ErrorKind::InvalidData, error);
     while offset < range.end {
         let mut input = connection
             .read_retained(offset, range.end - offset)
             .await
-            .map_err(|error| io::Error::other(RetentionReadError(error)))?;
+            .map_err(RouterError::RetentionRead)?;
         if input.is_empty() {
-            return Err(invalid(DecoderError::IncompleteInput));
+            return Err(RouterError::RequestDecode(DecoderError::IncompleteInput));
         }
         offset += input.len();
         let eof = offset == range.end;
-        match decoder.next(&mut input, eof).map_err(invalid)? {
+        match decoder
+            .next(&mut input, eof)
+            .map_err(RouterError::RequestDecode)?
+        {
             DecoderStatus::Component(component) if input.is_empty() && eof => {
                 consume(component).await?;
-                return decoder.finish().map_err(invalid);
+                return decoder.finish().map_err(RouterError::RequestDecode);
             }
             DecoderStatus::NeedInput if input.is_empty() && !eof => {}
             _ => break,
         }
     }
-    Err(invalid(DecoderError::IncompleteInput))
+    Err(RouterError::RequestDecode(DecoderError::IncompleteInput))
 }
-
-#[derive(Debug, thiserror::Error)]
-#[error("request replay read failed")]
-pub(super) struct RetentionReadError(#[source] io::Error);

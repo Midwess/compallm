@@ -1,5 +1,5 @@
 use super::protocol::RequestProtocol;
-use crate::Connection;
+use crate::{Connection, router::RouterError};
 use compallm_core::authentication::LlmToken;
 use compallm_postgres::schema::{
     ApiKeySchema, OrganizationMemberSchema, OrganizationSchema, OrganizationStatusSchema,
@@ -15,7 +15,7 @@ use sec::{Mut, Read, Res};
 use std::io;
 
 pub(in crate::router) struct LlmVerificationKey(pub(in crate::router) [u8; 32]);
-pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, DbErr>;
+pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, RouterError>;
 
 const ANTHROPIC_API_KEY: &str = "x-api-key";
 const GEMINI_API_KEY: &str = "x-goog-api-key";
@@ -52,6 +52,7 @@ pub(in crate::router) async fn authorization(
         i64::try_from(candidate.api_key_id()).map_err(io::Error::other)?,
     )
     .await
+    .map_err(RouterError::Database)
     .map(|verifier| {
         verifier
             .filter(|value| candidate.matches_digest(value))

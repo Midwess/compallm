@@ -10,6 +10,7 @@ pub struct Model {
     pub name: String,
     pub priority: Option<i32>,
     pub weight: Option<BigDecimal>,
+    pub unavailable: Option<DateTimeWithTimeZone>,
 }
 
 #[derive(Clone, Copy, Debug, EnumIter, DeriveRelation)]

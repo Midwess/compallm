@@ -146,16 +146,7 @@ impl Router {
             if !error.is_retryable_request() {
                 return Err(error);
             }
-            let health = components
-                .read::<Result<SelectedProvider, RouterError>>()?
-                .as_ref()
-                .map_err(|_| RouterError::State("selected route missing for retry"))?
-                .health();
-            if retries_left == 0 || health.is_probe() {
-                let database = self.world.resource::<DatabaseConnection>()?;
-                if health.record_failure(&database).await.is_err() {
-                    tracing::warn!("Could not record upstream route cooldown");
-                }
+            if retries_left == 0 {
                 return Self::write_request_rejection(
                     &components,
                     RequestRejection::Response(error.response()),

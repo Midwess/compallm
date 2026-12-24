@@ -25,7 +25,6 @@ use compallm_core::{
     catalog::configuration::{Connection, Headers, Protocol as CatalogProtocol},
     integrated::ProviderApiKey,
 };
-use compallm_postgres::repository::route_health::RouteHealth;
 use compallm_postgres::{
     catalog::{
         CatalogModelSchema, CatalogProviderSchema,
@@ -38,7 +37,7 @@ use compallm_postgres::{
 use sea_orm::{
     ColumnTrait, ConnectionTrait, DatabaseConnection, EntityName, EntityTrait, ExprTrait,
     FromQueryResult, JoinType, ModelTrait,
-    sea_query::{Expr, Order, Query, SelectStatement},
+    sea_query::{Order, Query, SelectStatement},
 };
 use sec::{Mut, Read, Res};
 use serde_json::Value;
@@ -69,10 +68,6 @@ pub(in crate::router) async fn select_provider(
 }
 
 impl SelectedProvider {
-    pub(in crate::router) fn health(&self) -> RouteHealth {
-        self.target.health
-    }
-
     pub(super) fn request_encoder(&self) -> Result<RequestEncoder<'static>, RouterError> {
         let encoder_protocol = match self.target.protocol {
             CatalogProtocol::Openai | CatalogProtocol::Openrouter | CatalogProtocol::Xai => {
@@ -192,7 +187,6 @@ pub(super) struct ProviderTarget {
     pub(super) model_headers: Headers,
     pub(super) provider_headers: Headers,
     pub(super) credential: Option<ProviderApiKey>,
-    pub(super) health: RouteHealth,
 }
 
 #[derive(FromQueryResult)]
@@ -214,33 +208,12 @@ async fn resolve_provider(
     let organization = i64::try_from(token.organization_id()).map_err(|_| unavailable())?;
     let query = routing_query(organization, name);
     let rows = db.query_all(&query).await.map_err(RouterError::Database)?;
-    if rows.is_empty() {
+    let Some(row) = rows.first() else {
         return Err(RouterError::RouteNotFound);
-    }
-    for row in &rows {
-        let healthy: bool = row.try_get("", "healthy").map_err(RouterError::Database)?;
-        let probe_ready: Option<bool> = row
-            .try_get("", "probe_ready")
-            .map_err(RouterError::Database)?;
-        if !healthy && probe_ready != Some(true) {
-            continue;
-        }
-        let health = RouteHealth::new(
-            row.try_get("", "route_id").map_err(RouterError::Database)?,
-            row.try_get("", "router_id")
-                .map_err(RouterError::Database)?,
-        );
-        let data = UpstreamRow::from_query_result(row, "").map_err(RouterError::Database)?;
-        let mut target = ProviderTarget::try_from((data, health))?;
-        if !healthy {
-            let Some(claim) = health.claim(db).await.map_err(RouterError::Database)? else {
-                continue;
-            };
-            target.health = claim;
-        }
-        return Ok(target);
-    }
-    Err(RouterError::RoutesCoolingDown)
+    };
+    ProviderTarget::try_from(
+        UpstreamRow::from_query_result(row, "").map_err(RouterError::Database)?,
+    )
 }
 
 fn routing_query(organization: i64, name: &str) -> SelectStatement {
@@ -309,28 +282,14 @@ fn routing_query(organization: i64, name: &str) -> SelectStatement {
         .and_where(FacingColumn::OrganizationId.eq(organization))
         .and_where(FacingColumn::Name.eq(name))
         .and_where(FacingColumn::Enabled.eq(true))
-        .expr_as(RouteColumn::Id.into_expr(), "route_id")
-        .expr_as(RouteColumn::RouterId.into_expr(), "router_id")
-        .expr_as(RouteColumn::Unavailable.is_null(), "healthy")
-        .expr_as(
-            RouteColumn::Unavailable
-                .into_expr()
-                .lte(Expr::current_timestamp())
-                .and(
-                    RouteColumn::ProbeUntil.is_null().or(RouteColumn::ProbeUntil
-                        .into_expr()
-                        .lte(Expr::current_timestamp())),
-                ),
-            "probe_ready",
-        )
         .order_by_expr(RouteColumn::Priority.into_expr(), Order::Asc);
     query
 }
 
-impl TryFrom<(UpstreamRow, RouteHealth)> for ProviderTarget {
+impl TryFrom<UpstreamRow> for ProviderTarget {
     type Error = RouterError;
 
-    fn try_from((row, health): (UpstreamRow, RouteHealth)) -> Result<Self, Self::Error> {
+    fn try_from(row: UpstreamRow) -> Result<Self, Self::Error> {
         let UpstreamRow {
             upstream_model,
             model_connections,
@@ -363,7 +322,6 @@ impl TryFrom<(UpstreamRow, RouteHealth)> for ProviderTarget {
             provider_headers: serde_json::from_value(provider_headers)
                 .map_err(|_| unavailable())?,
             credential,
-            health,
         })
     }
 }

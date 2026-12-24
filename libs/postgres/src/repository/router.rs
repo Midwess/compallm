@@ -81,6 +81,7 @@ impl CoreRouterRepository for RouterRepository {
             router_routes::Entity::find()
                 .filter(router_routes::Column::RouterId.eq(row.id))
                 .order_by_asc(router_routes::Column::Priority)
+                .order_by_asc(router_routes::Column::Id)
         };
         let routes = stored_routes()
             .all(connection)

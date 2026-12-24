@@ -9,13 +9,11 @@ use compallm_core::{
     catalog::configuration::{ApiKeyAuthentication, Authentication, EndpointMode, Protocol},
     integrated::ProviderCredentialCipher,
 };
-use compallm_postgres::repository::route_health::RouteHealth;
 use embedded_io_adapters::tokio_1::FromTokio;
 use embedded_io_async::Write;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use http::header::{self, HeaderMap, HeaderName, HeaderValue};
 use reqwless::request::{Request, RequestBuilder};
-use sea_orm::DatabaseConnection;
 use sec::{Mut, Read, Res};
 use std::{sync::Arc, time::Duration};
 use tokio::{
@@ -57,7 +55,6 @@ pub(in crate::router) struct UpstreamResponse {
     pub(super) gemini_stream: bool,
     pub(super) socket: UpstreamSocket,
     pub(super) deadline: CancellationToken,
-    pub(super) health: RouteHealth,
 }
 
 pub(super) type UpstreamSocket = FromTokio<Box<dyn Socket>>;
@@ -73,7 +70,6 @@ struct ProviderRequest {
 
 pub(in crate::router) async fn forward_request(
     upstream: Res<'_, Upstream>,
-    database: Res<'_, DatabaseConnection>,
     mut connection: Mut<'_, Connection>,
     selected: Read<'_, Result<SelectedProvider, RouterError>>,
     decoded: Read<'_, RequestDecode>,
@@ -102,13 +98,7 @@ pub(in crate::router) async fn forward_request(
             return Ok(());
         }
     };
-    let health = selected.target.health;
-    let timeout = if health.is_probe() {
-        request.timeout.min(Duration::from_secs(30))
-    } else {
-        request.timeout
-    };
-    let deadline = CancellationToken::current_or_new().child_timeout(timeout);
+    let deadline = CancellationToken::current_or_new().child_timeout(request.timeout);
     let result = async {
         let encoder = selected.request_encoder()?;
         let mut socket = connect(&upstream, &request).await?;
@@ -138,7 +128,6 @@ pub(in crate::router) async fn forward_request(
                 gemini_stream: request.url.path().ends_with(":streamGenerateContent"),
                 socket,
                 deadline,
-                health,
             })
         }
         Err(RouterError::RequestDecode(_) | RouterError::RequestEncode(_)) => {
@@ -147,17 +136,6 @@ pub(in crate::router) async fn forward_request(
             ))
         }
         Err(error @ RouterError::UpstreamConnect(_)) => return Err(error),
-        Err(
-            error @ (RouterError::UpstreamTls(_)
-            | RouterError::UpstreamRequestHeaders(_)
-            | RouterError::UpstreamWrite(_)
-            | RouterError::UpstreamTimeout),
-        ) => {
-            if health.is_probe() && health.record_failure(&database).await.is_err() {
-                tracing::warn!("Could not record upstream probe failure");
-            }
-            *rejection = Some(RequestRejection::Response(error.response()));
-        }
         Err(error) => *rejection = Some(RequestRejection::Response(error.response())),
     }
     Ok(())

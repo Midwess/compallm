@@ -41,13 +41,8 @@ async fn router_replays_the_body_after_upstream_rate_limit_and_unavailability() 
                 ("provider_connection", serde_json::json!({"baseUrl": format!("http://{address}"), "endpoint":endpoint, "authentication":{"type":"none"}}).into()),
                 ("provider_headers", serde_json::json!({}).into()),
                 ("credentials", Option::<String>::None.into()),
-                ("route_id", 1_i64.into()),
-                ("router_id", 1_i64.into()),
-                ("healthy", true.into()),
-                ("probe_ready", Option::<bool>::None.into()),
             ])]])
-            .append_exec_results([sea_orm::MockExecResult { last_insert_id: 0, rows_affected: 1 }])
-            .into_connection();
+                        .into_connection();
         let router = Router::new(router::RouterConfig::new(database, llm_key::verification_key(), None)?);
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, socket, peer) = connect(&listener).await?;

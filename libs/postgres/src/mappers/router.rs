@@ -164,7 +164,7 @@ impl TryFrom<(&Route, i64, i64)> for router_routes::ActiveModel {
                 .map(|weight| BigDecimal::from_str(&weight.to_string()))
                 .transpose()
                 .context("route weight")?),
-            unavailable: sea_orm::NotSet,
+            ..Default::default()
         })
     }
 }

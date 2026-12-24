@@ -37,6 +37,8 @@ pub enum RouterError {
     Database(#[source] sea_orm::DbErr),
     #[error("no eligible route for the requested model")]
     RouteNotFound,
+    #[error("all eligible routes are cooling down or being probed")]
+    RoutesCoolingDown,
     #[error("invalid upstream configuration: {0}")]
     ProviderConfiguration(&'static str),
     #[error("unsupported router operation: {0}")]
@@ -68,12 +70,20 @@ pub enum RouterError {
 }
 
 impl RouterError {
+    pub(super) fn is_retryable_request(&self) -> bool {
+        matches!(
+            self,
+            Self::UpstreamConnect(_) | Self::UpstreamStatus(429 | 503)
+        )
+    }
+
     pub(super) fn response(&self) -> ResponseString {
         match self {
             Self::RequestDecode(_) | Self::RequestEncode(_) => ResponseString::BadRequest,
             Self::RequestTooLarge => ResponseString::PayloadTooLarge,
             Self::RouteNotFound => ResponseString::NotFound,
             Self::Database(_)
+            | Self::RoutesCoolingDown
             | Self::ProviderConfiguration(_)
             | Self::RetentionRead(_)
             | Self::RetentionWrite(_)

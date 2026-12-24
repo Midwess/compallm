@@ -26,6 +26,7 @@ sec = { path = "../sec" }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true, features = ["std"] }
 thiserror.workspace = true
+tracing.workspace = true
 
 [dev-dependencies]
 futures-util = { workspace = true, features = ["std"] }

@@ -11,9 +11,11 @@ use handler::forward_request::{self, Upstream, UpstreamResponse};
 use handler::forward_response::{self, ResponseBuffers};
 use handler::select_provider::SelectedProvider;
 use handler::select_response_codec::{self, ResponseDecoder, ResponseEncoder};
+use hero::cancellation::CancellationToken;
 use protocol::RequestProtocol;
 use sea_orm::DatabaseConnection;
 use sec::{Components, Orchestrator, World};
+use std::time::Duration;
 
 pub use error::RouterError;
 pub use events::ConnectionEvent;
@@ -114,18 +116,58 @@ impl Router {
         schedule
             .dispatch(&SelectProvider, &mut components, &self.world)
             .await?;
-        schedule
-            .dispatch(&ForwardRequest, &mut components, &self.world)
-            .await?;
-        if let Some(rejection) = *components.read::<Option<RequestRejection>>()? {
-            return Self::write_request_rejection(&components, rejection).await;
+        let request_scope = CancellationToken::current_or_new();
+        let mut retries_left = 3;
+        let mut response_buffers_ready = false;
+        loop {
+            let result = async {
+                schedule
+                    .dispatch(&ForwardRequest, &mut components, &self.world)
+                    .await?;
+                let rejection = *components.read::<Option<RequestRejection>>()?;
+                if let Some(rejection) = rejection {
+                    return Self::write_request_rejection(&components, rejection).await;
+                }
+                schedule
+                    .dispatch(&SelectResponseCodec, &mut components, &self.world)
+                    .await?;
+                if !response_buffers_ready {
+                    components.insert(ResponseBuffers::default());
+                    response_buffers_ready = true;
+                }
+                schedule
+                    .dispatch(&ForwardResponse, &mut components, &self.world)
+                    .await
+            }
+            .await;
+            let Err(error) = result else {
+                return Ok(());
+            };
+            if !error.is_retryable_request() {
+                return Err(error);
+            }
+            let health = components
+                .read::<Result<SelectedProvider, RouterError>>()?
+                .as_ref()
+                .map_err(|_| RouterError::State("selected route missing for retry"))?
+                .health();
+            if retries_left == 0 || health.is_probe() {
+                let database = self.world.resource::<DatabaseConnection>()?;
+                if health.record_failure(&database).await.is_err() {
+                    tracing::warn!("Could not record upstream route cooldown");
+                }
+                return Self::write_request_rejection(
+                    &components,
+                    RequestRejection::Response(error.response()),
+                )
+                .await;
+            }
+            retries_left -= 1;
+            let delay = request_scope.child_timeout(Duration::from_secs(2));
+            delay.cancelled().await;
+            if request_scope.is_cancelled() {
+                return Err(RouterError::UpstreamTimeout);
+            }
         }
-        schedule
-            .dispatch(&SelectResponseCodec, &mut components, &self.world)
-            .await?;
-        components.insert(ResponseBuffers::default());
-        schedule
-            .dispatch(&ForwardResponse, &mut components, &self.world)
-            .await
     }
 }

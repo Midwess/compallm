@@ -9,7 +9,8 @@ use super::{
 use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer, router::RouterError};
 use hero::cancellation::FutureExtension;
 use reqwless::{request::Method, response::Response};
-use sec::{Mut, Read};
+use sea_orm::DatabaseConnection;
+use sec::{Mut, Read, Res};
 
 pub(in crate::router) struct ResponseBuffers {
     headers: Box<[u8]>,
@@ -49,6 +50,7 @@ impl ClientResponse<'_> {
 
 #[allow(clippy::too_many_arguments)]
 pub(in crate::router) async fn forward_response(
+    database: Res<'_, DatabaseConnection>,
     mut connection: Mut<'_, Connection>,
     mut upstream: Mut<'_, Option<UpstreamResponse>>,
     mut decoder: Mut<'_, Option<ResponseDecoder>>,
@@ -61,11 +63,13 @@ pub(in crate::router) async fn forward_response(
     let Some(UpstreamResponse {
         mut socket,
         deadline,
+        health,
         ..
     }) = upstream.take()
     else {
         return Err(RouterError::State("upstream response missing"));
     };
+    let mut probe_pending = health.is_probe();
     let decoder = decoder
         .take()
         .ok_or(RouterError::State("response decoder missing"))?;
@@ -93,6 +97,12 @@ pub(in crate::router) async fn forward_response(
         let response = Response::read(&mut socket, Method::POST, headers)
             .await
             .map_err(RouterError::UpstreamResponseHeaders)?;
+        if probe_pending && (200..300).contains(&response.status.0) {
+            probe_pending = false;
+            if health.record_success(&database).await.is_err() {
+                tracing::warn!("Could not clear upstream probe lease");
+            }
+        }
         validate_headers(&response)?;
         transcode(
             &mut response.body().reader(),
@@ -107,6 +117,13 @@ pub(in crate::router) async fn forward_response(
     .with_cancel(&deadline)
     .await
     .unwrap_or(Err(RouterError::UpstreamTimeout));
+    if probe_pending
+        && let Err(error) = &result
+        && !error.is_retryable_request()
+        && health.record_failure(&database).await.is_err()
+    {
+        tracing::warn!("Could not record upstream probe failure");
+    }
     let write_result = match (result, client.started) {
         (Ok(()), true) => client.connection.write_all(b"0\r\n\r\n").await,
         (Ok(()), false) => {
@@ -115,6 +132,7 @@ pub(in crate::router) async fn forward_response(
                 .write_all(ResponseString::BadGateway.as_bytes())
                 .await
         }
+        (Err(error), false) if error.is_retryable_request() => return Err(error),
         (Err(error), false) => {
             client
                 .connection

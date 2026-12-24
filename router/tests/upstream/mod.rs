@@ -59,6 +59,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
     use compallm_core::catalog::configuration::{
         Connection, EndpointMode, EndpointRequirements, Protocol,
     };
+    use compallm_postgres::repository::route_health::RouteHealth;
     use hero::cancellation::CancellationToken;
     use http::HeaderMap;
     use sec::{Components, Orchestrator, World};
@@ -70,7 +71,8 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
         on SelectResponseCodec { async select_response_codec; }
         on ForwardResponse { async forward_response; }
     })?;
-    let world = World::default();
+    let mut world = World::default();
+    world.insert_resource(sea_orm::DatabaseConnection::default());
     let storage = ConnectionStorage::default();
     let messages = r#"{"id":"weather","type":"message","role":"assistant","model":"demo","content":[{"type":"text","text":"Sunny in Boston."}],"stop_reason":"end_turn","usage":{"input_tokens":9,"output_tokens":3}}"#;
     let chat = r#"{"id":"weather","object":"chat.completion","created":1,"model":"demo","choices":[{"index":0,"message":{"role":"assistant","content":"Sunny in Boston."},"finish_reason":"stop"}],"usage":{"prompt_tokens":9,"completion_tokens":3,"total_tokens":12}}"#;
@@ -141,8 +143,8 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
                 model_headers: Default::default(),
                 provider_headers: Default::default(),
                 credential: None,
+                health: RouteHealth::new(1, 1),
             },
-            encoder: None,
         });
         let mut components = Components::default();
         components.insert_bundle((
@@ -153,6 +155,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
                 gemini_stream: false,
                 socket: FromTokio::new(Box::new(upstream) as Box<dyn Socket>),
                 deadline: CancellationToken::current_or_new().child_token(),
+                health: RouteHealth::new(1, 1),
             }),
             selected,
             None::<ResponseDecoder>,

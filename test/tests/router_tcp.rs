@@ -8,14 +8,100 @@ use hmac::{Hmac, KeyInit, Mac};
 use router::{Router, connection::ConnectionStorage};
 use sea_orm::{DbBackend, DbErr, MockDatabase};
 use sha2::Sha256;
-use std::{io, net::SocketAddr, time::Duration};
+use std::{
+    collections::BTreeMap,
+    io,
+    net::SocketAddr,
+    time::{Duration, Instant},
+};
 use tokio::{
-    io::{AsyncReadExt, AsyncWriteExt},
+    io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
     net::{TcpListener, TcpStream},
 };
 
 #[path = "support/llm_key.rs"]
 mod llm_key;
+
+#[tokio::test]
+async fn router_replays_the_body_after_upstream_rate_limit_and_unavailability() -> anyhow::Result<()>
+{
+    let deadline = CancellationToken::timeout(Duration::from_secs(15));
+    async {
+        let provider = TcpListener::bind("127.0.0.1:0").await?;
+        let address = provider.local_addr()?;
+        let endpoint = serde_json::json!({"mode":"fixed", "requiredInputs":[]});
+        let database = MockDatabase::new(DbBackend::Postgres)
+            .append_query_results([[BTreeMap::from([("value", sea_orm::Value::from(
+                LlmToken::decode(&llm_key::token(), &llm_key::verification_key())?.digest().to_vec(),
+            ))])]])
+            .append_query_results([[BTreeMap::from([
+                ("upstream_model", "upstream".to_owned().into()),
+                ("model_connections", serde_json::json!({"openai": {"path":"/v1/chat/completions", "endpoint": endpoint}}).into()),
+                ("model_headers", serde_json::json!({}).into()),
+                ("provider_connection", serde_json::json!({"baseUrl": format!("http://{address}"), "endpoint":endpoint, "authentication":{"type":"none"}}).into()),
+                ("provider_headers", serde_json::json!({}).into()),
+                ("credentials", Option::<String>::None.into()),
+                ("route_id", 1_i64.into()),
+                ("router_id", 1_i64.into()),
+                ("healthy", true.into()),
+                ("probe_ready", Option::<bool>::None.into()),
+            ])]])
+            .append_exec_results([sea_orm::MockExecResult { last_insert_id: 0, rows_affected: 1 }])
+            .into_connection();
+        let router = Router::new(router::RouterConfig::new(database, llm_key::verification_key(), None)?);
+        let listener = TcpListener::bind("127.0.0.1:0").await?;
+        let (mut client, socket, peer) = connect(&listener).await?;
+        let body = serde_json::json!({"model":"logical", "messages":[{"role":"user","content":"x".repeat(70_000)}]}).to_string();
+        let mut headers = HeaderMap::new();
+        headers.insert(AUTHORIZATION, HeaderValue::from_str(&format!("Bearer {}", llm_key::token()))?);
+        headers.insert(CONTENT_LENGTH, body.len().into());
+        let connection = ConnectionStorage::default().open(socket, peer, Method::POST,
+            "/v1/chat/completions".into(), headers, axum::body::Bytes::new());
+
+        let mock = async {
+            let mut previous_attempt: Option<(Instant, Vec<u8>)> = None;
+            for status in [429, 503, 503, 503] {
+                let (socket, _) = provider.accept().await?;
+                let accepted = Instant::now();
+                let mut socket = BufReader::new(socket);
+                let mut line = String::new();
+                loop {
+                    anyhow::ensure!(socket.read_line(&mut line).await? != 0, "incomplete request headers");
+                    if line == "\r\n" { break; }
+                    line.clear();
+                }
+                let mut received = Vec::new();
+                loop {
+                    line.clear();
+                    socket.read_line(&mut line).await?;
+                    let count = usize::from_str_radix(line.trim(), 16)?;
+                    if count == 0 { break; }
+                    let offset = received.len();
+                    received.resize(offset + count, 0);
+                    socket.read_exact(&mut received[offset..]).await?;
+                    socket.read_exact(&mut [0; 2]).await?;
+                }
+                socket.read_exact(&mut [0; 2]).await?;
+                if let Some((time, previous_body)) = &previous_attempt {
+                    assert!(accepted.duration_since(*time) >= Duration::from_secs(2));
+                    assert_eq!(&received, previous_body);
+                }
+                socket.get_mut().write_all(format!("HTTP/1.1 {status} Retry\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()).await?;
+                previous_attempt = Some((accepted, received));
+            }
+            Ok::<_, anyhow::Error>(())
+        };
+        let exchange = async {
+            client.write_all(body.as_bytes()).await?;
+            let mut response = Vec::new();
+            client.read_to_end(&mut response).await?;
+            assert!(response.starts_with(b"HTTP/1.1 502 "));
+            Ok::<_, anyhow::Error>(())
+        };
+        tokio::try_join!(async { router.on_connection(connection).await.map_err(anyhow::Error::from) }, mock, exchange)?;
+        Ok(())
+    }.with_cancel(&deadline).await.expect("provider retry deadline")
+}
 
 #[test]
 fn llm_key_decodes_identity_and_matches_the_stored_verifier() -> anyhow::Result<()> {

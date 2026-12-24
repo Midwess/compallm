@@ -135,7 +135,8 @@ pub(super) async fn encode_selected_request(
     connection: &mut Connection,
     body: RetainedRequest,
     protocol: &RequestProtocol,
-    selected: &mut SelectedProvider,
+    selected: &SelectedProvider,
+    encoder: RequestEncoder<'_>,
     buffer: &mut ChunkBuffer,
     target: &mut UpstreamSocket,
 ) -> Result<(), RouterError> {
@@ -143,10 +144,6 @@ pub(super) async fn encode_selected_request(
         .flush_retention()
         .await
         .map_err(RouterError::RetentionWrite)?;
-    let encoder = selected
-        .encoder
-        .take()
-        .ok_or(RouterError::State("request encoder missing"))?;
     let upstream_model = &selected.target.model;
     encode_from(
         connection,

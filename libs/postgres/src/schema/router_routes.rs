@@ -11,6 +11,8 @@ pub struct Model {
     pub priority: Option<i32>,
     pub weight: Option<BigDecimal>,
     pub unavailable: Option<DateTimeWithTimeZone>,
+    pub probe_until: Option<DateTimeWithTimeZone>,
+    pub probe_token: Option<Uuid>,
 }
 
 #[derive(Clone, Copy, Debug, EnumIter, DeriveRelation)]

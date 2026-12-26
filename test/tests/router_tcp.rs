@@ -6,7 +6,7 @@ use compallm_core::authentication::LlmToken;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use hmac::{Hmac, KeyInit, Mac};
 use router::{Router, connection::ConnectionStorage};
-use sea_orm::{DbBackend, DbErr, MockDatabase};
+use sea_orm::{DbBackend, DbErr, MockDatabase, MockExecResult};
 use sha2::Sha256;
 use std::{
     collections::BTreeMap,
@@ -23,26 +23,29 @@ use tokio::{
 mod llm_key;
 
 #[tokio::test]
-async fn router_replays_the_body_after_upstream_rate_limit_and_unavailability() -> anyhow::Result<()>
-{
+async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(15));
     async {
         let provider = TcpListener::bind("127.0.0.1:0").await?;
-        let address = provider.local_addr()?;
+        let backup = TcpListener::bind("127.0.0.1:0").await?;
         let endpoint = serde_json::json!({"mode":"fixed", "requiredInputs":[]});
+        let route = |id: i64, address: SocketAddr| BTreeMap::from([
+            ("route_id", id.into()),
+            ("needs_probe", false.into()),
+            ("upstream_model", "upstream".to_owned().into()),
+            ("model_connections", serde_json::json!({"openai": {"path":"/v1/chat/completions", "endpoint": endpoint}}).into()),
+            ("model_headers", serde_json::json!({}).into()),
+            ("provider_connection", serde_json::json!({"baseUrl": format!("http://{address}"), "endpoint":endpoint, "authentication":{"type":"none"}}).into()),
+            ("provider_headers", serde_json::json!({}).into()),
+            ("credentials", Option::<String>::None.into()),
+        ]);
         let database = MockDatabase::new(DbBackend::Postgres)
             .append_query_results([[BTreeMap::from([("value", sea_orm::Value::from(
                 LlmToken::decode(&llm_key::token(), &llm_key::verification_key())?.digest().to_vec(),
             ))])]])
-            .append_query_results([[BTreeMap::from([
-                ("upstream_model", "upstream".to_owned().into()),
-                ("model_connections", serde_json::json!({"openai": {"path":"/v1/chat/completions", "endpoint": endpoint}}).into()),
-                ("model_headers", serde_json::json!({}).into()),
-                ("provider_connection", serde_json::json!({"baseUrl": format!("http://{address}"), "endpoint":endpoint, "authentication":{"type":"none"}}).into()),
-                ("provider_headers", serde_json::json!({}).into()),
-                ("credentials", Option::<String>::None.into()),
-            ])]])
-                        .into_connection();
+            .append_query_results([[route(1, provider.local_addr()?)], [route(2, backup.local_addr()?)]])
+            .append_exec_results([MockExecResult { last_insert_id: 0, rows_affected: 1 }])
+            .into_connection();
         let router = Router::new(router::RouterConfig::new(database, llm_key::verification_key(), None)?);
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, socket, peer) = connect(&listener).await?;
@@ -55,8 +58,8 @@ async fn router_replays_the_body_after_upstream_rate_limit_and_unavailability() 
 
         let mock = async {
             let mut previous_attempt: Option<(Instant, Vec<u8>)> = None;
-            for status in [429, 503, 503, 503] {
-                let (socket, _) = provider.accept().await?;
+            for (listener, status) in [(&provider, 429), (&provider, 503), (&provider, 503), (&backup, 200)] {
+                let (socket, _) = listener.accept().await?;
                 let accepted = Instant::now();
                 let mut socket = BufReader::new(socket);
                 let mut line = String::new();
@@ -78,10 +81,15 @@ async fn router_replays_the_body_after_upstream_rate_limit_and_unavailability() 
                 }
                 socket.read_exact(&mut [0; 2]).await?;
                 if let Some((time, previous_body)) = &previous_attempt {
-                    assert!(accepted.duration_since(*time) >= Duration::from_secs(2));
+                    if status != 200 {
+                        assert!(accepted.duration_since(*time) >= Duration::from_secs(2));
+                    }
                     assert_eq!(&received, previous_body);
                 }
-                socket.get_mut().write_all(format!("HTTP/1.1 {status} Retry\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes()).await?;
+                let body = if status == 200 {
+                    r#"{"id":"result","object":"chat.completion","created":1,"model":"upstream","choices":[{"index":0,"message":{"role":"assistant","content":"fallback succeeded"},"finish_reason":"stop"}]}"#
+                } else { "" };
+                socket.get_mut().write_all(format!("HTTP/1.1 {status} Provider\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).as_bytes()).await?;
                 previous_attempt = Some((accepted, received));
             }
             Ok::<_, anyhow::Error>(())
@@ -90,7 +98,8 @@ async fn router_replays_the_body_after_upstream_rate_limit_and_unavailability() 
             client.write_all(body.as_bytes()).await?;
             let mut response = Vec::new();
             client.read_to_end(&mut response).await?;
-            assert!(response.starts_with(b"HTTP/1.1 502 "));
+            assert!(response.starts_with(b"HTTP/1.1 200 "));
+            assert!(String::from_utf8(response)?.contains("fallback succeeded"));
             Ok::<_, anyhow::Error>(())
         };
         tokio::try_join!(async { router.on_connection(connection).await.map_err(anyhow::Error::from) }, mock, exchange)?;
@@ -197,7 +206,7 @@ async fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<
         client.read_to_end(&mut response).await?;
         assert!(response.starts_with(b"HTTP/1.1 404 "));
         let queries = database.into_transaction_log();
-        assert_eq!(queries.len(), 2);
+        assert_eq!(queries.len(), 3);
         let query = &queries[0].statements()[0];
         assert!(query.sql.contains(concat!(
             r#"WHERE "api_keys"."organization_id" = $1"#,

@@ -1,5 +1,5 @@
 use super::{
-    decode_request::{RequestDecode, RequestRejection},
+    decode_request::RequestDecode,
     encode_request::encode_selected_request,
     protocol::RequestProtocol,
     select_provider::{ProviderTarget, SelectedProvider},
@@ -25,6 +25,8 @@ use tokio_rustls::{
     rustls::{self, ClientConfig, RootCertStore, pki_types::ServerName},
 };
 use url::{Position, Url};
+
+const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 
 #[derive(Clone)]
 pub(in crate::router) struct Upstream {
@@ -76,32 +78,39 @@ pub(in crate::router) async fn forward_request(
     protocol: Read<'_, Option<RequestProtocol>>,
     mut output: Mut<'_, ChunkBuffer>,
     mut upstream_response: Mut<'_, Option<UpstreamResponse>>,
-    mut rejection: Mut<'_, Option<RequestRejection>>,
 ) -> Result<(), RouterError> {
-    let selected = match &*selected {
-        Ok(selected) => selected,
-        Err(error) => {
-            *rejection = Some(RequestRejection::Response(error.response()));
-            return Ok(());
-        }
-    };
+    let selected = selected
+        .as_ref()
+        .map_err(|_| RouterError::State("provider not selected"))?;
     let RequestDecode::Decoded { body, .. } = *decoded else {
         return Err(RouterError::State("request body missing"));
     };
     let protocol = protocol
         .as_ref()
         .ok_or(RouterError::State("request protocol missing"))?;
-    let request = match provider_request(&upstream, &selected.target) {
-        Ok(request) => request,
-        Err(error) => {
-            *rejection = Some(RequestRejection::Response(error.response()));
-            return Ok(());
-        }
-    };
-    let deadline = CancellationToken::current_or_new().child_timeout(request.timeout);
-    let result = async {
-        let encoder = selected.request_encoder()?;
-        let mut socket = connect(&upstream, &request).await?;
+    let request = provider_request(&upstream, &selected.target)?;
+    let encoder = selected.request_encoder()?;
+    let scope = CancellationToken::current_or_new();
+    let connect_timeout = selected.probe.as_ref().map_or(CONNECT_TIMEOUT, |probe| {
+        CONNECT_TIMEOUT.min(probe.remaining())
+    });
+    if connect_timeout.is_zero() {
+        return Err(RouterError::UpstreamConnectTimeout);
+    }
+    let connect_deadline = scope.child_timeout(connect_timeout);
+    let mut socket = connect(&upstream, &request)
+        .with_cancel(&connect_deadline)
+        .await
+        .unwrap_or(Err(RouterError::UpstreamConnectTimeout))?;
+    drop(connect_deadline);
+    let deadline = scope.child_timeout(request.timeout);
+    let probe_deadline = selected
+        .probe
+        .as_ref()
+        .map(|probe| deadline.child_timeout(probe.remaining()));
+    let upload_deadline = probe_deadline.as_ref().unwrap_or(&deadline);
+    async {
+        write_request_headers(&mut socket, &request).await?;
         encode_selected_request(
             &mut connection,
             body,
@@ -117,27 +126,16 @@ pub(in crate::router) async fn forward_request(
             .await
             .map_err(RouterError::UpstreamWrite)?;
         socket.flush().await.map_err(RouterError::UpstreamWrite)?;
-        Ok(socket)
+        Ok(())
     }
-    .with_cancel(&deadline)
+    .with_cancel(upload_deadline)
     .await
-    .unwrap_or(Err(RouterError::UpstreamTimeout));
-    match result {
-        Ok(socket) => {
-            *upstream_response = Some(UpstreamResponse {
-                gemini_stream: request.url.path().ends_with(":streamGenerateContent"),
-                socket,
-                deadline,
-            })
-        }
-        Err(RouterError::RequestDecode(_) | RouterError::RequestEncode(_)) => {
-            *rejection = Some(RequestRejection::BadRequest(
-                "The request could not be encoded for the selected provider.",
-            ))
-        }
-        Err(error @ RouterError::UpstreamConnect(_)) => return Err(error),
-        Err(error) => *rejection = Some(RequestRejection::Response(error.response())),
-    }
+    .unwrap_or(Err(RouterError::UpstreamTimeout))?;
+    *upstream_response = Some(UpstreamResponse {
+        gemini_stream: request.url.path().ends_with(":streamGenerateContent"),
+        socket,
+        deadline,
+    });
     Ok(())
 }
 
@@ -180,7 +178,13 @@ async fn connect(
     } else {
         Box::new(socket)
     };
-    let mut socket = FromTokio::new(socket);
+    Ok(FromTokio::new(socket))
+}
+
+async fn write_request_headers(
+    socket: &mut UpstreamSocket,
+    config: &ProviderRequest,
+) -> Result<(), RouterError> {
     let mut headers = Vec::with_capacity(config.headers.len() + 1);
     for (name, value) in &config.headers {
         let value = std::str::from_utf8(value.as_bytes())
@@ -193,10 +197,9 @@ async fn connect(
         .headers(&headers)
         .body(())
         .build()
-        .write_header(&mut socket)
+        .write_header(socket)
         .await
-        .map_err(RouterError::UpstreamRequestHeaders)?;
-    Ok(socket)
+        .map_err(RouterError::UpstreamRequestHeaders)
 }
 
 fn provider_request(

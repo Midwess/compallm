@@ -50,7 +50,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
         forward_request::{Socket, UpstreamResponse},
         protocol::RequestProtocol,
         select_provider::{ProviderTarget, SelectedProvider},
-        select_response_codec::{ResponseDecoder, ResponseEncoder, select_response_codec},
+        select_response_codec::{ResponseCodecs, select_response_codec},
     };
     use super::{ResponseBuffers, forward_response};
     use crate::connection::ConnectionStorage;
@@ -70,7 +70,8 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
         on SelectResponseCodec { async select_response_codec; }
         on ForwardResponse { async forward_response; }
     })?;
-    let world = World::default();
+    let mut world = World::default();
+    world.insert_resource(sea_orm::DatabaseConnection::default());
     let storage = ConnectionStorage::default();
     let messages = r#"{"id":"weather","type":"message","role":"assistant","model":"demo","content":[{"type":"text","text":"Sunny in Boston."}],"stop_reason":"end_turn","usage":{"input_tokens":9,"output_tokens":3}}"#;
     let chat = r#"{"id":"weather","object":"chat.completion","created":1,"model":"demo","choices":[{"index":0,"message":{"role":"assistant","content":"Sunny in Boston."},"finish_reason":"stop"}],"usage":{"prompt_tokens":9,"completion_tokens":3,"total_tokens":12}}"#;
@@ -133,6 +134,8 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
             },
         };
         let selected = Ok::<_, crate::RouterError>(SelectedProvider {
+            route_id: 1,
+            probe: None,
             target: ProviderTarget {
                 model: "demo".into(),
                 protocol: provider_protocol,
@@ -154,8 +157,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
                 deadline: CancellationToken::current_or_new().child_token(),
             }),
             selected,
-            None::<ResponseDecoder>,
-            None::<ResponseEncoder>,
+            None::<ResponseCodecs>,
             ResponseBuffers::default(),
         ));
         components.insert(ChunkBuffer::default());

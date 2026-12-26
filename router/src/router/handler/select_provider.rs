@@ -1,6 +1,9 @@
 use super::protocol::Protocol;
 use super::{authorization::GatewayAuthentication, decode_request::RequestDecode};
-use crate::router::RouterError;
+use crate::router::{
+    RouterError,
+    route_health::{Probe, ROUTE_TABLE, RouteColumn, Routes, statement_timestamp},
+};
 use codec::{
     encoder::{Encoder, EncoderStatus},
     json::JsonEncoder,
@@ -30,27 +33,32 @@ use compallm_postgres::{
         CatalogModelSchema, CatalogProviderSchema,
         assembly::{decode_connection, decode_model_connections},
     },
-    schema::{
-        FacingModelSchema, IntegratedModelSchema, IntegratedProviderSchema, RouterRouteSchema,
-    },
+    schema::{FacingModelSchema, IntegratedModelSchema, IntegratedProviderSchema},
 };
+use db_lock::LeaseQueryExt;
 use sea_orm::{
     ColumnTrait, ConnectionTrait, DatabaseConnection, EntityName, EntityTrait, ExprTrait,
     FromQueryResult, JoinType, ModelTrait,
-    sea_query::{Order, Query, SelectStatement},
+    sea_query::{Condition, Order, Query, SelectStatement},
 };
 use sec::{Mut, Read, Res};
 use serde_json::Value;
 
 pub(in crate::router) struct SelectedProvider {
     pub(super) target: ProviderTarget,
+    pub(in crate::router) route_id: i64,
+    pub(in crate::router) probe: Option<Probe>,
 }
+
+#[derive(Default)]
+pub(in crate::router) struct ExcludedRoutes(pub(in crate::router) Vec<i64>);
 
 pub(in crate::router) async fn select_provider(
     request: Read<'_, RequestDecode>,
     authentication: Read<'_, GatewayAuthentication>,
     database: Res<'_, DatabaseConnection>,
     mut selected: Mut<'_, Result<SelectedProvider, RouterError>>,
+    mut excluded: Mut<'_, ExcludedRoutes>,
 ) -> Result<(), RouterError> {
     let RequestDecode::Decoded {
         model: Some(model), ..
@@ -61,9 +69,7 @@ pub(in crate::router) async fn select_provider(
     let Ok(Some(token)) = &*authentication else {
         return Err(RouterError::State("request authority missing"));
     };
-    *selected = resolve_provider(&database, token, model)
-        .await
-        .map(|target| SelectedProvider { target });
+    *selected = resolve_provider(&database, token, model, &mut excluded.0).await;
     Ok(())
 }
 
@@ -168,8 +174,6 @@ impl<'a> Encoder<TextRequestComponent<&'a str>> for RequestEncoder<'_> {
 
 type FacingModels = <FacingModelSchema as ModelTrait>::Entity;
 type FacingColumn = <FacingModels as EntityTrait>::Column;
-type Routes = <RouterRouteSchema as ModelTrait>::Entity;
-type RouteColumn = <Routes as EntityTrait>::Column;
 type IntegratedModels = <IntegratedModelSchema as ModelTrait>::Entity;
 type IntegratedModelColumn = <IntegratedModels as EntityTrait>::Column;
 type IntegratedProviders = <IntegratedProviderSchema as ModelTrait>::Entity;
@@ -191,6 +195,8 @@ pub(super) struct ProviderTarget {
 
 #[derive(FromQueryResult)]
 struct UpstreamRow {
+    route_id: i64,
+    needs_probe: bool,
     upstream_model: String,
     model_connections: Value,
     model_headers: Value,
@@ -203,17 +209,60 @@ async fn resolve_provider(
     db: &DatabaseConnection,
     token: &LlmToken,
     name: &str,
-) -> Result<ProviderTarget, RouterError> {
-    let unavailable = || RouterError::ProviderConfiguration("invalid route configuration");
-    let organization = i64::try_from(token.organization_id()).map_err(|_| unavailable())?;
-    let query = routing_query(organization, name);
-    let rows = db.query_all(&query).await.map_err(RouterError::Database)?;
-    let Some(row) = rows.first() else {
-        return Err(RouterError::RouteNotFound);
-    };
-    ProviderTarget::try_from(
-        UpstreamRow::from_query_result(row, "").map_err(RouterError::Database)?,
-    )
+    excluded: &mut Vec<i64>,
+) -> Result<SelectedProvider, RouterError> {
+    let organization =
+        i64::try_from(token.organization_id()).map_err(RouterError::InvalidKeyIdentity)?;
+    loop {
+        let mut query =
+            routing_query(organization, name).skip_leased(ROUTE_TABLE, RouteColumn::Id.into_expr());
+        query.cond_where(
+            Condition::any()
+                .add(RouteColumn::UnavailableUntil.is_null())
+                .add(
+                    RouteColumn::UnavailableUntil
+                        .into_expr()
+                        .lte(statement_timestamp()),
+                ),
+        );
+        if !excluded.is_empty() {
+            query.and_where(RouteColumn::Id.is_not_in(excluded.iter().copied()));
+        }
+        let Some(row) = db.query_one(&query).await.map_err(RouterError::Database)? else {
+            if !excluded.is_empty()
+                || db
+                    .query_one(
+                        routing_query(organization, name)
+                            .clear_selects()
+                            .expr(RouteColumn::Id.into_expr()),
+                    )
+                    .await
+                    .map_err(RouterError::Database)?
+                    .is_some()
+            {
+                return Err(RouterError::RoutesUnavailable);
+            }
+            return Err(RouterError::RouteNotFound);
+        };
+        let row = UpstreamRow::from_query_result(&row, "").map_err(RouterError::Database)?;
+        let route_id = row.route_id;
+        let needs_probe = row.needs_probe;
+        let target = ProviderTarget::try_from(row)?;
+        let probe = if needs_probe {
+            let Some(probe) = Probe::try_claim(db, route_id).await? else {
+                excluded.push(route_id);
+                continue;
+            };
+            Some(probe)
+        } else {
+            None
+        };
+        return Ok(SelectedProvider {
+            target,
+            route_id,
+            probe,
+        });
+    }
 }
 
 fn routing_query(organization: i64, name: &str) -> SelectStatement {
@@ -257,6 +306,8 @@ fn routing_query(organization: i64, name: &str) -> SelectStatement {
                 .into_expr()
                 .eq(IntegratedProviderColumn::ProviderCatalogId.into_expr()),
         )
+        .expr_as(RouteColumn::Id.into_expr(), "route_id")
+        .expr_as(RouteColumn::UnavailableUntil.is_not_null(), "needs_probe")
         .expr_as(
             CatalogModelColumn::UpstreamModelId.into_expr(),
             "upstream_model",
@@ -282,7 +333,9 @@ fn routing_query(organization: i64, name: &str) -> SelectStatement {
         .and_where(FacingColumn::OrganizationId.eq(organization))
         .and_where(FacingColumn::Name.eq(name))
         .and_where(FacingColumn::Enabled.eq(true))
-        .order_by_expr(RouteColumn::Priority.into_expr(), Order::Asc);
+        .order_by_expr(RouteColumn::Priority.into_expr(), Order::Asc)
+        .order_by_expr(RouteColumn::Id.into_expr(), Order::Asc)
+        .limit(1);
     query
 }
 
@@ -297,6 +350,7 @@ impl TryFrom<UpstreamRow> for ProviderTarget {
             provider_connection,
             provider_headers,
             credentials,
+            ..
         } = row;
         let unavailable = || RouterError::ProviderConfiguration("invalid route configuration");
         let connections = decode_model_connections(model_connections).map_err(|_| unavailable())?;

@@ -20,7 +20,12 @@ mod llm_key;
 fn router_config(
     database: DatabaseConnection,
 ) -> Result<router::RouterConfig, router::RouterError> {
-    router::RouterConfig::new(database, llm_key::verification_key(), None)
+    router::RouterConfig::new(
+        database,
+        llm_key::verification_key(),
+        None,
+        Duration::from_secs(300),
+    )
 }
 
 #[tokio::test]

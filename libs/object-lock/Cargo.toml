@@ -1,13 +1,13 @@
 [package]
-name = "db-lock"
+name = "object-lock"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [dependencies]
+compallm-core.workspace = true
 compallm-postgres.workspace = true
-sea-orm-migration = { workspace = true, features = ["sqlx-postgres", "runtime-tokio-rustls"] }
 
 [lints]
 workspace = true

@@ -1,14 +1,18 @@
 use std::num::NonZeroU32;
 
-use compallm_postgres::sea_orm::{
-    ConnectionTrait, DbErr, EntityTrait, QueryFilter, Select,
-    sea_query::{Alias, Expr, ExprTrait, Func, OnConflict, Query, SelectStatement},
+use compallm_core::persistent::DbContext;
+use compallm_postgres::{
+    postgres_connection::PostgresConnection,
+    sea_orm::{
+        ConnectionTrait, DbErr, EntityTrait, QueryFilter, Select,
+        sea_query::{Alias, Expr, ExprTrait, Func, OnConflict, Query, SelectStatement},
+    },
 };
 
 /// Filters a query using the leases visible at the start of the statement.
 pub trait LeaseQueryExt {
     /// Excludes active leases for `table`. Pass a qualified outer record ID expression.
-    /// Use the same table key for filtering and acquiring. Reserve `db_lock_lease` for the subquery.
+    /// Use the same table key for filtering and acquiring. Reserve `object_lock_lease` for the subquery.
     fn skip_leased(self, table: &str, record_id: Expr) -> Self;
 }
 
@@ -26,7 +30,7 @@ impl LeaseQueryExt for SelectStatement {
 }
 
 fn no_active_lease(table: &str, record_id: Expr) -> Expr {
-    let lease = Alias::new("db_lock_lease");
+    let lease = Alias::new("object_lock_lease");
     let mut query = Query::select();
     query
         .expr(Expr::val(1))
@@ -52,12 +56,13 @@ impl Lease {
     /// Returns `None` if a live lease already exists.
     /// If called in a transaction, commit it before starting work under the lease.
     pub async fn try_acquire(
-        db: &impl ConnectionTrait,
         table: &str,
         record_id: i64,
         id: i64,
         ttl_seconds: NonZeroU32,
     ) -> Result<Option<Self>, DbErr> {
+        let context = DbContext::current().map_err(context_error)?;
+        let db = PostgresConnection::from_context(&context).map_err(context_error)?;
         let table_col = Alias::new("table");
         let record_col = Alias::new("record_id");
         let id_col = Alias::new("id");
@@ -93,7 +98,9 @@ impl Lease {
     }
 
     /// Deletes the lease only if this acquisition still owns it and it has not expired.
-    pub async fn release(&self, db: &impl ConnectionTrait) -> Result<bool, DbErr> {
+    pub async fn release(&self) -> Result<bool, DbErr> {
+        let context = DbContext::current().map_err(context_error)?;
+        let db = PostgresConnection::from_context(&context).map_err(context_error)?;
         let mut delete = Query::delete();
         delete
             .from_table(lock_table())
@@ -103,6 +110,10 @@ impl Lease {
             .and_where(Expr::col(Alias::new("released_at")).gt(clock_timestamp()));
         Ok(db.execute(&delete).await?.rows_affected() == 1)
     }
+}
+
+fn context_error(error: impl std::fmt::Display) -> DbErr {
+    DbErr::Custom(format!("could not get current PostgreSQL context: {error}"))
 }
 
 fn lock_table() -> (Alias, Alias) {

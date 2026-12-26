@@ -9,6 +9,7 @@ impl MigrationTrait for Migration {
         manager
             .create_table(
                 Table::create()
+                    .if_not_exists()
                     .table(ObjectLocks::Table)
                     .col(ColumnDef::new(ObjectLocks::Id).big_integer().not_null())
                     .col(ColumnDef::new(ObjectLocks::TableName).text().not_null())

@@ -28,6 +28,7 @@ pub struct RouterConfig {
     database: DatabaseConnection,
     llm_verification_key: [u8; 32],
     upstream: Upstream,
+    route_unavailable_duration: Duration,
 }
 
 impl RouterConfig {
@@ -35,11 +36,13 @@ impl RouterConfig {
         database: DatabaseConnection,
         llm_verification_key: [u8; 32],
         cipher: Option<&'static ProviderCredentialCipher>,
+        route_unavailable_duration: Duration,
     ) -> Result<Self, RouterError> {
         Ok(Self {
             database,
             llm_verification_key,
             upstream: Upstream::new(cipher)?,
+            route_unavailable_duration,
         })
     }
 }
@@ -47,6 +50,7 @@ impl RouterConfig {
 /// Runs the Router schedule on the worker that owns the TCP connection.
 pub struct Router {
     world: World,
+    route_unavailable_duration: Duration,
 }
 
 impl Router {
@@ -55,7 +59,13 @@ impl Router {
         world.insert_resource(config.database);
         world.insert_resource(LlmVerificationKey(config.llm_verification_key));
         world.insert_resource(config.upstream);
-        Self { world }
+        world.insert_resource(route_health::CooldownDuration(
+            config.route_unavailable_duration,
+        ));
+        Self {
+            world,
+            route_unavailable_duration: config.route_unavailable_duration,
+        }
     }
 
     /// Drives the connection on the current worker.
@@ -168,7 +178,12 @@ impl Router {
                 }
                 if retries_left == 0 {
                     if !is_probe
-                        && let Err(error) = route_health::start_cooldown(&database, route_id).await
+                        && let Err(error) = route_health::start_cooldown(
+                            &database,
+                            route_id,
+                            self.route_unavailable_duration,
+                        )
+                        .await
                     {
                         return Self::write_request_rejection(
                             &components,
@@ -227,7 +242,7 @@ impl Router {
             if error.failed_before_upstream_status() {
                 probe.finish(&database, false).await?;
             } else {
-                probe.release(&database).await?;
+                probe.release().await?;
             }
         }
         if error.is_retryable_request() {

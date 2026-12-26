@@ -46,7 +46,12 @@ async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Resu
             .append_query_results([[route(1, provider.local_addr()?)], [route(2, backup.local_addr()?)]])
             .append_exec_results([MockExecResult { last_insert_id: 0, rows_affected: 1 }])
             .into_connection();
-        let router = Router::new(router::RouterConfig::new(database, llm_key::verification_key(), None)?);
+        let router = Router::new(router::RouterConfig::new(
+            database,
+            llm_key::verification_key(),
+            None,
+            Duration::from_secs(300),
+        )?);
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, socket, peer) = connect(&listener).await?;
         let body = serde_json::json!({"model":"logical", "messages":[{"role":"user","content":"x".repeat(70_000)}]}).to_string();
@@ -139,6 +144,7 @@ async fn router_delivers_early_error_with_unread_upload() -> anyhow::Result<()> 
             database,
             llm_key::verification_key(),
             None,
+            Duration::from_secs(300),
         )?);
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, stream, peer) = connect(&listener).await?;
@@ -183,6 +189,7 @@ async fn router_responds_with_the_supplied_request_metadata() -> anyhow::Result<
             database.clone(),
             llm_key::verification_key(),
             None,
+            Duration::from_secs(300),
         )?);
         let storage = ConnectionStorage::default();
         let mut headers = HeaderMap::new();
@@ -245,6 +252,7 @@ async fn router_checks_credentials_for_the_detected_protocol() -> anyhow::Result
             ], 4),
             llm_key::verification_key(),
             None,
+            Duration::from_secs(300),
         )?);
         let storage = ConnectionStorage::default();
         let token = llm_key::token();

@@ -61,6 +61,8 @@ pub struct AuthSettings {
 struct Settings {
     auth: AuthSettings,
     #[serde(default)]
+    router: RouterSettings,
+    #[serde(default)]
     provider_credential_secret: Option<String>,
     #[serde(default)]
     graphql: GraphqlSettings,
@@ -68,6 +70,18 @@ struct Settings {
     smtp: Option<compallm_mailing::SmtpSettings>,
     #[serde(default)]
     s3: Option<compallm_storage::S3Settings>,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct RouterSettings {
+    route_unavailable_duration_seconds: Option<u64>,
+}
+
+impl RouterSettings {
+    fn route_unavailable_duration(&self) -> Duration {
+        Duration::from_secs(self.route_unavailable_duration_seconds.unwrap_or(300))
+    }
 }
 
 /// Own all application dependencies in one permanent container.
@@ -105,6 +119,7 @@ pub struct Di {
     mailing_worker: OnceLock<Box<crate::workers::mailing::MailingWorker>>,
     settings: AuthSettings,
     graphql_settings: GraphqlSettings,
+    route_unavailable_duration: Duration,
     graphql: OnceLock<ApplicationSchema>,
     authentication: OnceLock<AuthenticationMiddleware>,
     // Filled after Di reaches its permanent address so services can borrow it.
@@ -133,6 +148,7 @@ impl Di {
                     serde_json::from_value(ctx.config.settings.clone().ok_or_else(|| {
                         loco_rs::Error::Message("auth settings are missing".into())
                     })?)?;
+                let route_unavailable_duration = settings.router.route_unavailable_duration();
                 let db = PostgresConnection::context(ctx.db.clone());
                 let mailing = settings
                     .smtp
@@ -165,6 +181,7 @@ impl Di {
                     settings.graphql,
                     None,
                     provider_cipher,
+                    route_unavailable_duration,
                 );
                 di.mailing = mailing.map(Box::new);
                 if let Some(settings) = settings.s3.filter(|settings| settings.enabled) {
@@ -193,7 +210,14 @@ impl Di {
         let cipher = std::env::var("PROVIDER_CREDENTIAL_SECRET")
             .ok()
             .and_then(|secret| ProviderCredentialCipher::new(&secret).ok());
-        Self::with_provider_cipher(db, settings, graphql_settings, email, cipher)
+        Self::with_provider_cipher(
+            db,
+            settings,
+            graphql_settings,
+            email,
+            cipher,
+            Duration::from_secs(300),
+        )
     }
 
     fn with_provider_cipher(
@@ -202,6 +226,7 @@ impl Di {
         graphql_settings: GraphqlSettings,
         email: Option<Box<dyn EmailService>>,
         provider_cipher: Option<ProviderCredentialCipher>,
+        route_unavailable_duration: Duration,
     ) -> Self {
         let dictionaries =
             compallm_postgres::repository::dictionary::DictionaryRepository::new(db.clone())
@@ -243,6 +268,7 @@ impl Di {
             mailing_worker: OnceLock::new(),
             settings,
             graphql_settings,
+            route_unavailable_duration,
             graphql: OnceLock::new(),
             authentication: OnceLock::new(),
             auth: OnceLock::new(),
@@ -412,8 +438,13 @@ impl Di {
             self.settings.jwt_secret.as_bytes(),
         )
         .map_err(std::io::Error::other)?;
-        router::RouterConfig::new(database, key, self.provider_cipher.as_ref())
-            .map_err(std::io::Error::other)
+        router::RouterConfig::new(
+            database,
+            key,
+            self.provider_cipher.as_ref(),
+            self.route_unavailable_duration,
+        )
+        .map_err(std::io::Error::other)
     }
 
     pub fn authentication(&self) -> &AuthenticationMiddleware {

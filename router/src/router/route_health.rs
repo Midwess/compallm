@@ -4,7 +4,7 @@ use std::{
 };
 
 use compallm_postgres::{next_id, schema::RouterRouteSchema, to_bigint};
-use db_lock::Lease;
+use object_lock::Lease;
 use sea_orm::{
     ColumnTrait, DatabaseConnection, EntityTrait, ExprTrait, ModelTrait, QueryFilter, QuerySelect,
     TransactionTrait,
@@ -20,16 +20,21 @@ pub(super) const ROUTE_TABLE: &str = "router_routes";
 const LEASE_SECONDS: NonZeroU32 = NonZeroU32::new(30).unwrap();
 const PROBE_WINDOW: Duration = Duration::from_secs(25);
 
+#[derive(Clone, Copy)]
+pub(super) struct CooldownDuration(pub Duration);
+
 pub(super) struct Probe {
     lease: Lease,
     route_id: i64,
     expires: Instant,
+    cooldown: Duration,
 }
 
 impl Probe {
     pub(super) async fn try_claim(
         db: &DatabaseConnection,
         route_id: i64,
+        cooldown: Duration,
     ) -> Result<Option<Self>, RouterError> {
         let id = next_id()
             .await
@@ -51,13 +56,14 @@ impl Probe {
             .map_err(RouterError::Database)?;
         let probe = if expired.is_some() {
             let expires = Instant::now() + PROBE_WINDOW;
-            Lease::try_acquire(&transaction, ROUTE_TABLE, route_id, id, LEASE_SECONDS)
+            Lease::try_acquire(ROUTE_TABLE, route_id, id, LEASE_SECONDS)
                 .await
                 .map_err(RouterError::Database)?
                 .map(|lease| Self {
                     lease,
                     route_id,
                     expires,
+                    cooldown,
                 })
         } else {
             None
@@ -79,7 +85,7 @@ impl Probe {
         let until = if healthy {
             Expr::val(Option::<sea_orm::prelude::DateTimeWithTimeZone>::None)
         } else {
-            cooldown_deadline()
+            cooldown_deadline(self.cooldown)
         };
         // Claim and finish both lock the route before touching its lease.
         Routes::update_many()
@@ -88,23 +94,15 @@ impl Probe {
             .exec(&transaction)
             .await
             .map_err(RouterError::Database)?;
-        if self
-            .lease
-            .release(&transaction)
-            .await
-            .map_err(RouterError::Database)?
-        {
+        if self.lease.release().await.map_err(RouterError::Database)? {
             transaction.commit().await.map_err(RouterError::Database)
         } else {
             transaction.rollback().await.map_err(RouterError::Database)
         }
     }
 
-    pub(super) async fn release(self, db: &DatabaseConnection) -> Result<(), RouterError> {
-        self.lease
-            .release(db)
-            .await
-            .map_err(RouterError::Database)?;
+    pub(super) async fn release(self) -> Result<(), RouterError> {
+        self.lease.release().await.map_err(RouterError::Database)?;
         Ok(())
     }
 }
@@ -112,9 +110,10 @@ impl Probe {
 pub(super) async fn start_cooldown(
     db: &DatabaseConnection,
     route_id: i64,
+    cooldown: Duration,
 ) -> Result<(), RouterError> {
     Routes::update_many()
-        .col_expr(RouteColumn::UnavailableUntil, cooldown_deadline())
+        .col_expr(RouteColumn::UnavailableUntil, cooldown_deadline(cooldown))
         .filter(RouteColumn::Id.eq(route_id))
         .filter(RouteColumn::UnavailableUntil.is_null())
         .exec(db)
@@ -127,7 +126,7 @@ pub(super) fn statement_timestamp() -> Expr {
     Func::cust(Alias::new("statement_timestamp")).into()
 }
 
-fn cooldown_deadline() -> Expr {
+fn cooldown_deadline(cooldown: Duration) -> Expr {
     Expr::from(Func::cust(Alias::new("clock_timestamp")))
-        .add(Expr::val("5 minutes").cast_as("interval"))
+        .add(Expr::val(format!("{} seconds", cooldown.as_secs())).cast_as("interval"))
 }

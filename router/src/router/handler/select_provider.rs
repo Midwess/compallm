@@ -2,7 +2,9 @@ use super::protocol::Protocol;
 use super::{authorization::GatewayAuthentication, decode_request::RequestDecode};
 use crate::router::{
     RouterError,
-    route_health::{Probe, ROUTE_TABLE, RouteColumn, Routes, statement_timestamp},
+    route_health::{
+        CooldownDuration, Probe, ROUTE_TABLE, RouteColumn, Routes, statement_timestamp,
+    },
 };
 use codec::{
     encoder::{Encoder, EncoderStatus},
@@ -35,7 +37,7 @@ use compallm_postgres::{
     },
     schema::{FacingModelSchema, IntegratedModelSchema, IntegratedProviderSchema},
 };
-use db_lock::LeaseQueryExt;
+use object_lock::LeaseQueryExt;
 use sea_orm::{
     ColumnTrait, ConnectionTrait, DatabaseConnection, EntityName, EntityTrait, ExprTrait,
     FromQueryResult, JoinType, ModelTrait,
@@ -57,6 +59,7 @@ pub(in crate::router) async fn select_provider(
     request: Read<'_, RequestDecode>,
     authentication: Read<'_, GatewayAuthentication>,
     database: Res<'_, DatabaseConnection>,
+    cooldown: Res<'_, CooldownDuration>,
     mut selected: Mut<'_, Result<SelectedProvider, RouterError>>,
     mut excluded: Mut<'_, ExcludedRoutes>,
 ) -> Result<(), RouterError> {
@@ -69,7 +72,7 @@ pub(in crate::router) async fn select_provider(
     let Ok(Some(token)) = &*authentication else {
         return Err(RouterError::State("request authority missing"));
     };
-    *selected = resolve_provider(&database, token, model, &mut excluded.0).await;
+    *selected = resolve_provider(&database, token, model, &mut excluded.0, cooldown.0).await;
     Ok(())
 }
 
@@ -210,6 +213,7 @@ async fn resolve_provider(
     token: &LlmToken,
     name: &str,
     excluded: &mut Vec<i64>,
+    cooldown: std::time::Duration,
 ) -> Result<SelectedProvider, RouterError> {
     let organization =
         i64::try_from(token.organization_id()).map_err(RouterError::InvalidKeyIdentity)?;
@@ -249,7 +253,7 @@ async fn resolve_provider(
         let needs_probe = row.needs_probe;
         let target = ProviderTarget::try_from(row)?;
         let probe = if needs_probe {
-            let Some(probe) = Probe::try_claim(db, route_id).await? else {
+            let Some(probe) = Probe::try_claim(db, route_id, cooldown).await? else {
                 excluded.push(route_id);
                 continue;
             };

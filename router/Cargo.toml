@@ -10,6 +10,7 @@ bytes.workspace = true
 codec = { path = "../libs/codec" }
 compallm-core.workspace = true
 compallm-postgres.workspace = true
+db-lock.workspace = true
 http = "1"
 hero = { workspace = true, features = ["cancellation"] }
 reqwless = { version = "0.14", default-features = false }

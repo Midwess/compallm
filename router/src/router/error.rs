@@ -33,8 +33,10 @@ pub enum RouterError {
     RequestEncode(#[source] RequestEncodeError),
     #[error("encoded request exceeds the output limit")]
     RequestTooLarge,
-    #[error("router database lookup failed")]
+    #[error("router database operation failed")]
     Database(#[source] sea_orm::DbErr),
+    #[error("all eligible routes for the requested model are temporarily unavailable")]
+    RoutesUnavailable,
     #[error("no eligible route for the requested model")]
     RouteNotFound,
     #[error("invalid upstream configuration: {0}")]
@@ -43,6 +45,8 @@ pub enum RouterError {
     Unsupported(&'static str),
     #[error("could not connect to the upstream provider")]
     UpstreamConnect(#[source] io::Error),
+    #[error("upstream connection deadline expired")]
+    UpstreamConnectTimeout,
     #[error("could not configure upstream TLS")]
     UpstreamTlsConfig(#[source] tokio_rustls::rustls::Error),
     #[error("upstream TLS handshake failed")]
@@ -68,12 +72,35 @@ pub enum RouterError {
 }
 
 impl RouterError {
+    pub(super) fn failed_before_upstream_status(&self) -> bool {
+        matches!(
+            self,
+            Self::UpstreamConnect(_)
+                | Self::UpstreamConnectTimeout
+                | Self::UpstreamTls(_)
+                | Self::UpstreamRequestHeaders(_)
+                | Self::UpstreamWrite(_)
+                | Self::UpstreamTimeout
+        )
+    }
+
+    pub(super) fn is_retryable_request(&self) -> bool {
+        matches!(
+            self,
+            Self::UpstreamConnect(_)
+                | Self::UpstreamConnectTimeout
+                | Self::UpstreamTls(_)
+                | Self::UpstreamStatus(429 | 503)
+        )
+    }
+
     pub(super) fn response(&self) -> ResponseString {
         match self {
             Self::RequestDecode(_) | Self::RequestEncode(_) => ResponseString::BadRequest,
             Self::RequestTooLarge => ResponseString::PayloadTooLarge,
             Self::RouteNotFound => ResponseString::NotFound,
             Self::Database(_)
+            | Self::RoutesUnavailable
             | Self::ProviderConfiguration(_)
             | Self::RetentionRead(_)
             | Self::RetentionWrite(_)
@@ -81,7 +108,7 @@ impl RouterError {
             Self::Unsupported(_) | Self::ResponseEncode(EncoderError::Unsupported(_)) => {
                 ResponseString::NotImplemented
             }
-            Self::UpstreamTimeout => ResponseString::GatewayTimeout,
+            Self::UpstreamTimeout | Self::UpstreamConnectTimeout => ResponseString::GatewayTimeout,
             _ => ResponseString::BadGateway,
         }
     }

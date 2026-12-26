@@ -1,5 +1,5 @@
 [workspace]
-members = ["geolocation", "libs/db-context", "libs/query-derive", "libs/query", "libs/validation-derive", "api", "libs/core", "libs/postgres", "libs/utils", "libs/mailing", "libs/codec", "libs/serde-rules", "libs/storage", "libs/file-temp", "test", "router", "sec", "sec/stream-events"]
+members = ["geolocation", "libs/db-context", "libs/query-derive", "libs/query", "libs/validation-derive", "api", "libs/core", "libs/postgres", "libs/utils", "libs/mailing", "libs/codec", "libs/serde-rules", "libs/storage", "libs/file-temp", "test", "router", "sec", "sec/stream-events", "libs/db-lock"]
 resolver = "3"
 
 [workspace.package]
@@ -29,6 +29,7 @@ validify = { version = "2", default-features = false }
 futures-util = { version = "0.3", default-features = false }
 compallm-core = { path = "libs/core", default-features = false }
 compallm-postgres = { path = "libs/postgres", default-features = false }
+db-lock = { path = "libs/db-lock" }
 compallm-utils = { path = "libs/utils", default-features = false }
 compallm-mailing = { path = "libs/mailing", default-features = false }
 compallm-storage = { path = "libs/storage", default-features = false }

@@ -7,6 +7,8 @@ mod m20261205_000003_integrated_model_availability;
 mod m20261206_000001_plan_catalog_child_reads;
 mod m20261206_000002_cost_catalog_parent_checks;
 mod m20261206_000003_update_facing_models_in_place;
+mod m20261224_000001_enforce_router_route_priority;
+mod m20261226_000002_add_router_route_cooldown;
 
 mod m20261104_000001_create_users;
 mod m20261104_000002_create_organizations;
@@ -123,6 +125,8 @@ impl MigratorTrait for Migrator {
             Box::new(m20261206_000001_plan_catalog_child_reads::Migration),
             Box::new(m20261206_000002_cost_catalog_parent_checks::Migration),
             Box::new(m20261206_000003_update_facing_models_in_place::Migration),
+            Box::new(m20261224_000001_enforce_router_route_priority::Migration),
+            Box::new(m20261226_000002_add_router_route_cooldown::Migration),
             // inject-above (do not remove this comment)
         ]
     }

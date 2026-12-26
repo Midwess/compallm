@@ -1,6 +1,6 @@
 use super::{
     decode_request::RequestDecode, forward_request::UpstreamResponse, protocol::RequestProtocol,
-    select_provider::SelectedProvider,
+    response_string::ResponseString, select_provider::SelectedProvider,
 };
 use crate::router::RouterError;
 use codec::llm::text::protocol::{
@@ -54,13 +54,18 @@ pub(in crate::router) enum ResponseEncoder {
     OllamaNdjson(OllamaNdjsonResponseEncoder),
 }
 
+pub(in crate::router) struct ResponseCodecs {
+    pub(super) decoder: ResponseDecoder,
+    pub(super) encoder: ResponseEncoder,
+    pub(super) headers: ResponseString,
+}
+
 pub(in crate::router) async fn select_response_codec(
     upstream: Read<'_, Option<UpstreamResponse>>,
     selected: Read<'_, Result<SelectedProvider, RouterError>>,
     request: Read<'_, RequestDecode>,
     client_protocol: Read<'_, Option<RequestProtocol>>,
-    mut encoder: Mut<'_, Option<ResponseEncoder>>,
-    mut decoder: Mut<'_, Option<ResponseDecoder>>,
+    mut codecs: Mut<'_, Option<ResponseCodecs>>,
 ) -> Result<(), RouterError> {
     let Some(upstream) = &*upstream else {
         return Ok(());
@@ -153,7 +158,15 @@ pub(in crate::router) async fn select_response_codec(
             ResponseEncoder::OllamaNdjson(OllamaNdjsonResponseEncoder::new())
         }
     };
-    *decoder = Some(upstream_decoder);
-    *encoder = Some(client_encoder);
+    let headers = match (client_protocol, client_stream) {
+        (_, false) => ResponseString::Json,
+        (RequestProtocol::OllamaChat, true) => ResponseString::Ndjson,
+        (_, true) => ResponseString::Sse,
+    };
+    *codecs = Some(ResponseCodecs {
+        decoder: upstream_decoder,
+        encoder: client_encoder,
+        headers,
+    });
     Ok(())
 }

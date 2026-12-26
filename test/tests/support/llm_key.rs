@@ -33,7 +33,8 @@ pub fn database_with_missing_models(
                 let verifier = if matches { *token.digest() } else { [0; 32] };
                 BTreeMap::from([("value", Value::from(verifier.to_vec()))])
             });
-            std::iter::once(verifier).chain(include_model.then_some(None))
+            let missing_model = include_model.then_some([None, None]);
+            std::iter::once(verifier).chain(missing_model.into_iter().flatten())
         }))
         .into_connection()
 }

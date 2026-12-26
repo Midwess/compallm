@@ -208,6 +208,13 @@ impl Hooks for App {
         Ok(vec![])
     }
 
+    async fn before_run(ctx: &AppContext) -> Result<()> {
+        if ctx.config.database.auto_migrate || ctx.config.database.dangerously_recreate {
+            loco_rs::db::migrate::<db_lock::Migrator>(&ctx.db).await?;
+        }
+        Ok(())
+    }
+
     async fn after_context(ctx: AppContext) -> Result<AppContext> {
         init_id_generator(Self::app_name())
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?;

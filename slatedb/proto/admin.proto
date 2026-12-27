@@ -1,0 +1,82 @@
+syntax = "proto2";
+
+package slatedb.v1;
+
+import "google/protobuf/empty.proto";
+
+service SlateDbAdmin {
+  // Check that the database opened at startup is still available.
+  rpc Open(google.protobuf.Empty) returns (google.protobuf.Empty);
+  // Close the database and invalidate its handles. Restart the server to reopen it.
+  rpc Close(CloseRequest) returns (google.protobuf.Empty);
+  rpc Flush(FlushRequest) returns (google.protobuf.Empty);
+  rpc RefreshManifest(google.protobuf.Empty) returns (google.protobuf.Empty);
+  rpc BeginCheckpoint(CreateCheckpointRequest) returns (CheckpointRef);
+  rpc WaitForCheckpoint(CheckpointRef) returns (Checkpoint);
+  rpc CreateCheckpoint(CreateCheckpointRequest) returns (Checkpoint);
+  // Read the latest persisted manifest from object storage.
+  rpc GetManifest(google.protobuf.Empty) returns (Manifest);
+  rpc GetStatus(google.protobuf.Empty) returns (DbStatus);
+  // Send the current status and later changes until this database instance closes.
+  rpc SubscribeStatus(google.protobuf.Empty) returns (stream DbStatus);
+}
+
+enum FlushType {
+  FLUSH_TYPE_UNSPECIFIED = 0;
+  FLUSH_TYPE_WAL = 1;
+  FLUSH_TYPE_MEMTABLE = 2;
+}
+
+message FlushRequest {
+  optional FlushType flush_type = 1;
+}
+
+message CloseRequest {
+  // Omit the policy to use SlateDB's default close behavior.
+  oneof flush_policy {
+    FlushType flush_type = 1;
+    google.protobuf.Empty skip_flush = 2;
+  }
+}
+
+enum CheckpointScope {
+  CHECKPOINT_SCOPE_UNSPECIFIED = 0;
+  CHECKPOINT_SCOPE_ALL = 1;
+  CHECKPOINT_SCOPE_DURABLE = 2;
+}
+
+message CreateCheckpointRequest {
+  optional CheckpointScope scope = 1;
+  optional uint64 lifetime_millis = 2;
+  optional CheckpointRef source = 3;
+  optional string name = 4;
+}
+
+message CheckpointRef {
+  optional string id = 1;
+}
+
+message Checkpoint {
+  optional CheckpointRef checkpoint = 1;
+  optional uint64 manifest_id = 2;
+}
+
+message Manifest {
+  optional uint64 id = 1;
+  // JSON serialization of the library's VersionedManifest.
+  optional bytes json = 2;
+}
+
+enum CloseReason {
+  CLOSE_REASON_UNSPECIFIED = 0;
+  CLOSE_REASON_CLEAN = 1;
+  CLOSE_REASON_FENCED = 2;
+  CLOSE_REASON_PANIC = 3;
+}
+
+message DbStatus {
+  optional uint64 durable_sequence_number = 1;
+  optional Manifest current_manifest = 2;
+  repeated bytes segment_prefixes = 3;
+  optional CloseReason close_reason = 4;
+}

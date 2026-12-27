@@ -1,0 +1,29 @@
+[package]
+name = "slatedb-grpc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+bytes.workspace = true
+futures-util = { workspace = true, features = ["std"] }
+http = "1"
+prost = "0.14"
+serde_json = { workspace = true, features = ["std"] }
+slatedb = { workspace = true, features = ["aws"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync"] }
+tonic = { version = "0.14", default-features = false, features = ["codegen", "router", "server"] }
+tonic-prost = "0.14"
+uuid.workspace = true
+
+[build-dependencies]
+protox = "0.9"
+tonic-prost-build = "0.14"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["net", "time"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = { version = "0.14", default-features = false, features = ["channel"] }
+
+[lints]
+workspace = true

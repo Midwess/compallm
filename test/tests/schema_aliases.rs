@@ -71,6 +71,7 @@ fn codegen_preserves_manual_models_and_skips_catalog_entities() {
         "users",
         "integrated_models",
         "integrated_providers",
+        "object_locks",
         "router_routes",
         "facing_models",
     ] {
@@ -82,6 +83,7 @@ fn codegen_preserves_manual_models_and_skips_catalog_entities() {
     for (module, alias) in [
         ("integrated_models", "IntegratedModelSchema"),
         ("integrated_providers", "IntegratedProviderSchema"),
+        ("object_locks", "ObjectLockSchema"),
         ("router_routes", "RouterRouteSchema"),
         ("facing_models", "FacingModelSchema"),
     ] {

@@ -39,6 +39,8 @@ settings:
     jwt_secret: "test-signing-secret-at-least-32-bytes"
     user_token_ttl_seconds: 1800
     refresh_token_ttl_seconds: 2592000
+  router:
+    route_unavailable_duration_seconds: <%= get_env(name="ROUTE_UNAVAILBLE_DURATION", default="300") %>
 
 logger:
   enable: false

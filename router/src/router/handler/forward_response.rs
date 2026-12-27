@@ -1,15 +1,12 @@
 use super::{
-    decode_request::RequestDecode,
-    encode_response::transcode,
-    forward_request::UpstreamResponse,
-    protocol::RequestProtocol,
-    response_string::ResponseString,
-    select_response_codec::{ResponseDecoder, ResponseEncoder},
+    encode_response::transcode, forward_request::UpstreamResponse, response_string::ResponseString,
+    select_provider::SelectedProvider, select_response_codec::ResponseCodecs,
 };
 use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer, router::RouterError};
-use hero::cancellation::FutureExtension;
+use hero::cancellation::{CancellationToken, FutureExtension};
 use reqwless::{request::Method, response::Response};
-use sec::{Mut, Read};
+use sea_orm::DatabaseConnection;
+use sec::{Mut, Res};
 
 pub(in crate::router) struct ResponseBuffers {
     headers: Box<[u8]>,
@@ -47,16 +44,14 @@ impl ClientResponse<'_> {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
 pub(in crate::router) async fn forward_response(
     mut connection: Mut<'_, Connection>,
     mut upstream: Mut<'_, Option<UpstreamResponse>>,
-    mut decoder: Mut<'_, Option<ResponseDecoder>>,
-    mut encoder: Mut<'_, Option<ResponseEncoder>>,
-    request: Read<'_, RequestDecode>,
-    protocol: Read<'_, Option<RequestProtocol>>,
+    mut codecs: Mut<'_, Option<ResponseCodecs>>,
     mut buffers: Mut<'_, ResponseBuffers>,
     mut output: Mut<'_, ChunkBuffer>,
+    mut selected: Mut<'_, Result<SelectedProvider, RouterError>>,
+    database: Res<'_, DatabaseConnection>,
 ) -> Result<(), RouterError> {
     let Some(UpstreamResponse {
         mut socket,
@@ -66,33 +61,41 @@ pub(in crate::router) async fn forward_response(
     else {
         return Err(RouterError::State("upstream response missing"));
     };
-    let decoder = decoder
+    let ResponseCodecs {
+        decoder,
+        encoder,
+        headers,
+    } = codecs
         .take()
-        .ok_or(RouterError::State("response decoder missing"))?;
-    let encoder = encoder
-        .take()
-        .ok_or(RouterError::State("response encoder missing"))?;
-    let RequestDecode::Decoded { stream, .. } = *request else {
-        return Err(RouterError::State("response request mode missing"));
-    };
-    let protocol = protocol
-        .as_ref()
-        .ok_or(RouterError::State("response protocol missing"))?;
-    let headers = match (protocol, stream) {
-        (_, false) => ResponseString::Json,
-        (RequestProtocol::OllamaChat, true) => ResponseString::Ndjson,
-        (_, true) => ResponseString::Sse,
-    };
+        .ok_or(RouterError::State("response codecs missing"))?;
     let mut client = ClientResponse {
         connection: &mut connection,
         headers,
         started: false,
     };
     let ResponseBuffers { headers, input } = &mut *buffers;
+    let selected = selected
+        .as_mut()
+        .map_err(|_| RouterError::State("provider not selected"))?;
     let result = async {
+        let probe_deadline = selected
+            .probe
+            .as_ref()
+            .map(|probe| deadline.child_timeout(probe.remaining()));
         let response = Response::read(&mut socket, Method::POST, headers)
+            .with_cancel(probe_deadline.as_ref().unwrap_or(&deadline))
             .await
-            .map_err(RouterError::UpstreamResponseHeaders)?;
+            .map_err(|_| RouterError::UpstreamTimeout)
+            .and_then(|response| response.map_err(RouterError::UpstreamResponseHeaders));
+        if !CancellationToken::is_current_cancelled()
+            && let Some(probe) = selected.probe.take()
+        {
+            let healthy = response
+                .as_ref()
+                .is_ok_and(|response| (200..300).contains(&response.status.0));
+            probe.finish(&database, healthy).await?;
+        }
+        let response = response?;
         validate_headers(&response)?;
         transcode(
             &mut response.body().reader(),
@@ -102,11 +105,11 @@ pub(in crate::router) async fn forward_response(
             &mut output,
             &mut client,
         )
+        .with_cancel(&deadline)
         .await
+        .unwrap_or(Err(RouterError::UpstreamTimeout))
     }
-    .with_cancel(&deadline)
-    .await
-    .unwrap_or(Err(RouterError::UpstreamTimeout));
+    .await;
     let write_result = match (result, client.started) {
         (Ok(()), true) => client.connection.write_all(b"0\r\n\r\n").await,
         (Ok(()), false) => {
@@ -115,6 +118,7 @@ pub(in crate::router) async fn forward_response(
                 .write_all(ResponseString::BadGateway.as_bytes())
                 .await
         }
+        (Err(error), false) if error.is_retryable_request() => return Err(error),
         (Err(error), false) => {
             client
                 .connection

@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use serde::{Deserialize, Serialize};
 
 use super::configuration::{Authentication, Connection, Headers};
@@ -48,9 +50,11 @@ impl ProviderCatalog {
 pub struct CatalogSearch {
     pub terms: Vec<String>,
 }
-impl TryFrom<&str> for CatalogSearch {
-    type Error = &'static str;
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+
+impl FromStr for CatalogSearch {
+    type Err = &'static str;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         if value.chars().count() > 256 || value.split_whitespace().count() > 8 {
             return Err("Search supports up to 256 characters and 8 terms.");
         }
@@ -61,5 +65,13 @@ impl TryFrom<&str> for CatalogSearch {
         terms.sort_unstable();
         terms.dedup();
         Ok(Self { terms })
+    }
+}
+
+impl TryFrom<&str> for CatalogSearch {
+    type Error = <Self as FromStr>::Err;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        value.parse()
     }
 }

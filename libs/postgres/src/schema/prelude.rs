@@ -6,6 +6,7 @@ pub use super::facing_model_usage::Entity as FacingModelUsage;
 pub use super::facing_models::Entity as FacingModels;
 pub use super::lz4_dictionary::Entity as Lz4Dictionary;
 pub use super::model_usage_limit::Entity as ModelUsageLimit;
+pub use super::object_locks::Entity as ObjectLocks;
 pub use super::organization_group_members::Entity as OrganizationGroupMembers;
 pub use super::organization_group_roles::Entity as OrganizationGroupRoles;
 pub use super::organization_groups::Entity as OrganizationGroups;

@@ -9,6 +9,7 @@ pub(super) async fn execute(service: &AdminService, request: CloseRequest) -> Re
         return result.clone();
     }
     let data = service.data.clone();
+    let cache = service.cache.clone();
     // Cancelling the RPC must not interrupt the final flush and close.
     tokio::spawn(async move {
         let close = data
@@ -16,7 +17,11 @@ pub(super) async fn execute(service: &AdminService, request: CloseRequest) -> Re
             .close_with_options(options)
             .await
             .map_err(storage_error);
-        let result = close.and(data.clear_handles());
+        let cache_close = match cache {
+            Some(cache) => cache.close().await.map_err(storage_error),
+            None => Ok(()),
+        };
+        let result = close.and(data.clear_handles()).and(cache_close);
         *previous = Some(result.clone());
         result
     })

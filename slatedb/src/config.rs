@@ -1,21 +1,31 @@
+use crate::PasswordAuth;
 use http::Uri;
 use std::env::{self, VarError};
 use std::num::NonZeroU16;
+use std::path::PathBuf;
 
 pub struct SlateDbConfig {
-    pub disk_storage_threshold: u64,
+    pub disk_storage_threshold: usize,
+    pub disk_cache_dir: PathBuf,
     pub s3_endpoint: Uri,
     pub s3_bucket: String,
     pub grpc_port: NonZeroU16,
+    pub auth: PasswordAuth,
 }
 
 impl SlateDbConfig {
     pub fn from_env() -> Result<Self, Box<dyn std::error::Error>> {
+        let password =
+            env::var("SLATEDB_PASSWORD").map_err(|error| format!("SLATEDB_PASSWORD: {error}"))?;
+        let auth = PasswordAuth::new(&password)?;
         let value = env::var("DISK_STORAGE_THREESOLD")
             .map_err(|error| format!("DISK_STORAGE_THREESOLD: {error}"))?;
         let disk_storage_threshold = value
             .parse()
             .map_err(|error| format!("DISK_STORAGE_THREESOLD: {error}"))?;
+        let disk_cache_dir = env::var_os("DISK_CACHE_DIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from(".dev/slatedb-cache"));
         let s3_endpoint = match env::var("S3_ENDPOINT") {
             Ok(value) => value
                 .parse::<Uri>()
@@ -45,9 +55,11 @@ impl SlateDbConfig {
         .map_err(|_| "PORT must be an integer from 1 to 65535")?;
         Ok(Self {
             disk_storage_threshold,
+            disk_cache_dir,
             s3_endpoint,
             s3_bucket,
             grpc_port,
+            auth,
         })
     }
 }

@@ -1,6 +1,7 @@
 use super::db::DbService;
 use crate::proto::{self, slate_db_admin_server::SlateDbAdmin};
 use futures_util::stream::BoxStream;
+use slatedb::db_cache::DbCache;
 use slatedb::{VersionedManifest, admin::Admin};
 use std::sync::Arc;
 use tokio::sync::Mutex;
@@ -25,6 +26,7 @@ pub struct AdminService {
     admin: Arc<Admin>,
     checkpoints: Arc<checkpoint::PendingCheckpoints>,
     close_result: Arc<Mutex<Option<Result<(), Status>>>>,
+    pub(crate) cache: Option<Arc<dyn DbCache>>,
 }
 
 impl AdminService {
@@ -34,6 +36,7 @@ impl AdminService {
             admin: Arc::new(admin),
             checkpoints: Arc::default(),
             close_result: Arc::default(),
+            cache: None,
         }
     }
 

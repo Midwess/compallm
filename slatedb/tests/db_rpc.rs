@@ -1,14 +1,16 @@
 use bytes::{Bytes, BytesMut};
 use slatedb::object_store::memory::InMemory;
 use slatedb::{Db, MergeOperator, MergeOperatorError, admin::Admin};
-use slatedb_grpc::{AdminService, DbService, proto};
+use slatedb_grpc::{AdminService, DbService, PasswordAuth, proto};
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::net::TcpListener;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
 use tokio_stream::wrappers::TcpListenerStream;
+use tonic::service::{Interceptor, InterceptorLayer};
 use tonic::transport::{Channel, Endpoint, Server};
+use tonic::{Code, Request};
 
 use proto::slate_db_admin_client::SlateDbAdminClient;
 use proto::slate_db_admin_server::SlateDbAdminServer;
@@ -46,6 +48,10 @@ impl TestServer {
     }
 
     async fn with_store(store: Arc<InMemory>) -> (Self, Client) {
+        Self::with_auth(store, None).await
+    }
+
+    async fn with_auth(store: Arc<InMemory>, mut auth: Option<PasswordAuth>) -> (Self, Client) {
         let db = Db::builder("grpc-test", store.clone())
             .with_merge_operator(Arc::new(Append))
             .build()
@@ -58,6 +64,10 @@ impl TestServer {
         let (stop, stopped) = oneshot::channel();
         let task = tokio::spawn(
             Server::builder()
+                .layer(InterceptorLayer::new(move |request| match &mut auth {
+                    Some(auth) => auth.call(request),
+                    None => Ok(request),
+                }))
                 .add_service(SlateDbServer::new(data.clone()))
                 .add_service(SlateDbAdminServer::new(AdminService::new(data, admin)))
                 .serve_with_incoming_shutdown(TcpListenerStream::new(listener), async {
@@ -89,6 +99,59 @@ impl TestServer {
         self.stop.send(()).unwrap();
         self.task.await.unwrap().unwrap();
     }
+}
+
+#[tokio::test]
+async fn password_protects_database_and_admin_rpcs() {
+    const CREDENTIAL: &str = "Bearer test-password_42";
+    let auth = PasswordAuth::new("test-password_42").unwrap();
+    let (mut server, mut client) =
+        TestServer::with_auth(Arc::new(InMemory::new()), Some(auth)).await;
+    assert_eq!(
+        client.get(get(b"key", None)).await.unwrap_err().code(),
+        Code::Unauthenticated
+    );
+
+    for credentials in [
+        vec!["Bearer wrong"],
+        vec!["Basic test-password_42"],
+        vec![CREDENTIAL, CREDENTIAL],
+    ] {
+        let mut request = Request::new(proto::CloseRequest::default());
+        for credential in credentials {
+            request
+                .metadata_mut()
+                .append("authorization", credential.parse().unwrap());
+        }
+        assert_eq!(
+            server.admin.close(request).await.unwrap_err().code(),
+            Code::Unauthenticated
+        );
+    }
+
+    let mut request = Request::new(get(b"key", None));
+    request
+        .metadata_mut()
+        .insert("authorization", CREDENTIAL.parse().unwrap());
+    assert!(
+        client
+            .get(request)
+            .await
+            .unwrap()
+            .into_inner()
+            .value
+            .is_none()
+    );
+
+    let mut request = Request::new(proto::CloseRequest::default());
+    request
+        .metadata_mut()
+        .insert("authorization", CREDENTIAL.parse().unwrap());
+    server.admin.close(request).await.unwrap();
+    drop(client);
+    drop(server.admin);
+    server.stop.send(()).unwrap();
+    server.task.await.unwrap().unwrap();
 }
 
 fn get(key: &'static [u8], view: Option<proto::read_view::Target>) -> proto::GetRequest {

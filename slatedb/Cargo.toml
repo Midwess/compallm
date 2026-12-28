@@ -6,11 +6,14 @@ publish = false
 
 [dependencies]
 bytes.workspace = true
+foyer = "0.22.6"
 futures-util = { workspace = true, features = ["std"] }
 http = "1"
 prost = "0.14"
 serde_json = { workspace = true, features = ["std"] }
-slatedb = { workspace = true, features = ["aws"] }
+sha2.workspace = true
+slatedb = { workspace = true, features = ["aws", "foyer"] }
+subtle.workspace = true
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync"] }
 tonic = { version = "0.14", default-features = false, features = ["codegen", "router", "server"] }
 tonic-prost = "0.14"

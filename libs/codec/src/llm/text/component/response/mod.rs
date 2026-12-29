@@ -117,7 +117,7 @@ impl<S> PromptTokensDetails<S> {
 }
 
 /// Durations measured by the provider, in nanoseconds.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize)]
 pub struct ResponseTiming {
     pub total_duration: Option<u64>,
     pub load_duration: Option<u64>,
@@ -191,6 +191,12 @@ impl<S> ResponseUsage<S> {
             timing: self.timing,
             cost_details: self.cost_details.map(|value| value.map_text(convert)),
         }
+    }
+}
+
+impl<S: Into<String>> ResponseUsage<S> {
+    pub fn into_owned(self) -> ResponseUsage {
+        self.map_text(Into::into)
     }
 }
 

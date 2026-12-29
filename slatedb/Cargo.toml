@@ -4,20 +4,27 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+[features]
+default = ["server"]
+server = ["dep:foyer", "dep:futures-util", "dep:http", "dep:serde_json", "dep:slatedb", "dep:tokio", "dep:uuid", "dep:vanguard-sdk", "tonic/router", "tonic/server"]
+
+[[bin]]
+name = "slatedb-grpc"
+required-features = ["server"]
+
 [dependencies]
 bytes.workspace = true
-foyer = "0.22.6"
-futures-util = { workspace = true, features = ["std"] }
-http = "1"
+foyer = { version = "0.22.6", optional = true }
+futures-util = { workspace = true, features = ["std"], optional = true }
+http = { version = "1", optional = true }
 prost = "0.14"
-serde_json = { workspace = true, features = ["std"] }
-sha2.workspace = true
-slatedb = { workspace = true, features = ["aws", "foyer"] }
-subtle.workspace = true
-tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync"] }
-tonic = { version = "0.14", default-features = false, features = ["codegen", "router", "server"] }
+serde_json = { workspace = true, features = ["std"], optional = true }
+slatedb = { workspace = true, features = ["aws", "foyer"], optional = true }
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread", "signal", "sync"], optional = true }
+tonic = { version = "0.14", default-features = false, features = ["codegen"] }
 tonic-prost = "0.14"
-uuid.workspace = true
+uuid = { workspace = true, optional = true }
+vanguard-sdk = { version = "0.2.1", optional = true }
 
 [build-dependencies]
 protox = "0.9"

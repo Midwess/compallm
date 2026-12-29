@@ -23,14 +23,26 @@ use tokio::{
 mod llm_key;
 
 #[tokio::test]
-async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Result<()> {
+async fn router_replays_on_failover_and_records_usage_for_the_selected_route() -> anyhow::Result<()>
+{
     let deadline = CancellationToken::timeout(Duration::from_secs(15));
     async {
         let provider = TcpListener::bind("127.0.0.1:0").await?;
         let backup = TcpListener::bind("127.0.0.1:0").await?;
+        let usage_listener = TcpListener::bind("127.0.0.1:0").await?;
+        let usage_endpoint = format!("http://{}", usage_listener.local_addr()?);
+        let usage_store = std::sync::Arc::new(slatedb::object_store::memory::InMemory::new());
+        let usage_db = std::sync::Arc::new(slatedb::Db::open("usage", usage_store).await?);
+        let usage_server = tokio::spawn(tonic::transport::Server::builder()
+            .add_service(slatedb_grpc::proto::slate_db_server::SlateDbServer::new(slatedb_grpc::DbService::new(usage_db.clone())))
+            .serve_with_incoming(tokio_stream::wrappers::TcpListenerStream::new(usage_listener)));
         let endpoint = serde_json::json!({"mode":"fixed", "requiredInputs":[]});
         let route = |id: i64, address: SocketAddr| BTreeMap::from([
             ("route_id", id.into()),
+            ("facing_model_id", 10_i64.into()),
+            ("provider_model_id", (20 + id).into()),
+            ("provider_id", (30 + id).into()),
+            ("price_book_id", (id == 2).then_some(40_i64).into()),
             ("needs_probe", false.into()),
             ("upstream_model", "upstream".to_owned().into()),
             ("model_connections", serde_json::json!({"openai": {"path":"/v1/chat/completions", "endpoint": endpoint}}).into()),
@@ -39,11 +51,24 @@ async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Resu
             ("provider_headers", serde_json::json!({}).into()),
             ("credentials", Option::<String>::None.into()),
         ]);
+        let price_rate = |id: i64, meter: &str, amount: i64| BTreeMap::from([
+            ("id", id.into()),
+            ("price_book_id", 40_i64.into()),
+            ("meter", meter.to_owned().into()),
+            ("amount", sea_orm::prelude::BigDecimal::from(amount).into()),
+            ("per_quantity", sea_orm::prelude::BigDecimal::from(1_000_000_i64).into()),
+            ("unit", "token".to_owned().into()),
+            ("currency", "USD".to_owned().into()),
+            ("estimate", false.into()),
+            ("source_id", Option::<i64>::None.into()),
+            ("note", Option::<String>::None.into()),
+        ]);
         let database = MockDatabase::new(DbBackend::Postgres)
             .append_query_results([[BTreeMap::from([("value", sea_orm::Value::from(
                 LlmToken::decode(&llm_key::token(), &llm_key::verification_key())?.digest().to_vec(),
             ))])]])
             .append_query_results([[route(1, provider.local_addr()?)], [route(2, backup.local_addr()?)]])
+            .append_query_results([[price_rate(1, "input_tokens", 2), price_rate(2, "output_tokens", 4)]])
             .append_exec_results([MockExecResult { last_insert_id: 0, rows_affected: 1 }])
             .into_connection();
         let router = Router::new(router::RouterConfig::new(
@@ -51,7 +76,7 @@ async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Resu
             llm_key::verification_key(),
             None,
             Duration::from_secs(300),
-        )?);
+        )?.with_usage_store(&usage_endpoint)?);
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let (mut client, socket, peer) = connect(&listener).await?;
         let body = serde_json::json!({"model":"logical", "messages":[{"role":"user","content":"x".repeat(70_000)}]}).to_string();
@@ -92,7 +117,7 @@ async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Resu
                     assert_eq!(&received, previous_body);
                 }
                 let body = if status == 200 {
-                    r#"{"id":"result","object":"chat.completion","created":1,"model":"upstream","choices":[{"index":0,"message":{"role":"assistant","content":"fallback succeeded"},"finish_reason":"stop"}]}"#
+                    r#"{"id":"result","object":"chat.completion","created":1,"model":"upstream","choices":[{"index":0,"message":{"role":"assistant","content":"fallback succeeded"},"finish_reason":"stop"}],"usage":{"prompt_tokens":9,"completion_tokens":3,"total_tokens":12}}"#
                 } else { "" };
                 socket.get_mut().write_all(format!("HTTP/1.1 {status} Provider\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).as_bytes()).await?;
                 previous_attempt = Some((accepted, received));
@@ -108,6 +133,26 @@ async fn router_replays_the_body_on_retries_and_the_next_route() -> anyhow::Resu
             Ok::<_, anyhow::Error>(())
         };
         tokio::try_join!(async { router.on_connection(connection).await.map_err(anyhow::Error::from) }, mock, exchange)?;
+        let mut usage = usage_db.scan(..).await?;
+        let facing = usage.next().await?.expect("facing usage");
+        let provider = usage.next().await?.expect("provider usage");
+        assert!(usage.next().await?.is_none());
+        let token = LlmToken::decode(&llm_key::token(), &llm_key::verification_key())?;
+        for (entry, kind, model) in [(&facing, b'f', 10_i64), (&provider, b'p', 22_i64)] {
+            assert_eq!(&entry.key[..2], &[1, kind]);
+            assert_eq!(&entry.key[2..10], &token.organization_id().to_be_bytes());
+            assert_eq!(&entry.key[10..18], &token.user_id().to_be_bytes());
+            assert_eq!(&entry.key[18..26], &model.to_be_bytes());
+        }
+        let facing: serde_json::Value = serde_json::from_slice(&facing.value)?;
+        let provider: serde_json::Value = serde_json::from_slice(&provider.value)?;
+        assert_eq!(facing["request_id"], provider["request_id"]);
+        assert_eq!(facing["amount_usd"], "0.00003");
+        assert_eq!(provider["route_id"], 2);
+        assert_eq!(provider["usage"]["total_tokens"], 12);
+        usage_server.abort();
+        let _ = usage_server.await;
+        usage_db.close().await?;
         Ok(())
     }.with_cancel(&deadline).await.expect("provider retry deadline")
 }

@@ -50,6 +50,14 @@ pub(in crate::router) struct SelectedProvider {
     pub(super) target: ProviderTarget,
     pub(in crate::router) route_id: i64,
     pub(in crate::router) probe: Option<Probe>,
+    pub(in crate::router) usage: UsageRoute,
+}
+
+pub(in crate::router) struct UsageRoute {
+    pub(in crate::router) facing_model_id: i64,
+    pub(super) provider_model_id: i64,
+    pub(super) provider_id: i64,
+    pub(in crate::router) price_book_id: Option<i64>,
 }
 
 #[derive(Default)]
@@ -199,6 +207,10 @@ pub(super) struct ProviderTarget {
 #[derive(FromQueryResult)]
 struct UpstreamRow {
     route_id: i64,
+    facing_model_id: i64,
+    provider_model_id: i64,
+    provider_id: i64,
+    price_book_id: Option<i64>,
     needs_probe: bool,
     upstream_model: String,
     model_connections: Value,
@@ -250,6 +262,12 @@ async fn resolve_provider(
         };
         let row = UpstreamRow::from_query_result(&row, "").map_err(RouterError::Database)?;
         let route_id = row.route_id;
+        let usage = UsageRoute {
+            facing_model_id: row.facing_model_id,
+            provider_model_id: row.provider_model_id,
+            provider_id: row.provider_id,
+            price_book_id: row.price_book_id,
+        };
         let needs_probe = row.needs_probe;
         let target = ProviderTarget::try_from(row)?;
         let probe = if needs_probe {
@@ -265,6 +283,7 @@ async fn resolve_provider(
             target,
             route_id,
             probe,
+            usage,
         });
     }
 }
@@ -311,6 +330,10 @@ fn routing_query(organization: i64, name: &str) -> SelectStatement {
                 .eq(IntegratedProviderColumn::ProviderCatalogId.into_expr()),
         )
         .expr_as(RouteColumn::Id.into_expr(), "route_id")
+        .expr_as(FacingColumn::ResourceId.into_expr(), "facing_model_id")
+        .expr_as(IntegratedModelColumn::Id.into_expr(), "provider_model_id")
+        .expr_as(IntegratedProviderColumn::Id.into_expr(), "provider_id")
+        .expr_as(FacingColumn::PriceBookId.into_expr(), "price_book_id")
         .expr_as(RouteColumn::UnavailableUntil.is_not_null(), "needs_probe")
         .expr_as(
             CatalogModelColumn::UpstreamModelId.into_expr(),

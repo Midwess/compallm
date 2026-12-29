@@ -10,9 +10,11 @@ use handler::authorization::{self, GatewayAuthentication, LlmVerificationKey};
 use handler::decode_request::{self, RequestDecode, RequestRejection};
 use handler::forward_request::{self, Upstream, UpstreamResponse};
 use handler::forward_response::{self, ResponseBuffers};
+use handler::handle_usage::{self, AttemptUsage, ReceivedUsage};
+use handler::record_usage::{self, UsageRequest, UsageStore};
 use handler::select_provider::{ExcludedRoutes, SelectedProvider};
 use handler::select_response_codec::{self, ResponseCodecs};
-use hero::cancellation::CancellationToken;
+use hero::cancellation::{CancellationToken, FutureExtension};
 use protocol::RequestProtocol;
 use sea_orm::DatabaseConnection;
 use sec::{Components, Orchestrator, World};
@@ -29,6 +31,7 @@ pub struct RouterConfig {
     llm_verification_key: [u8; 32],
     upstream: Upstream,
     route_unavailable_duration: Duration,
+    usage_store: Option<UsageStore>,
 }
 
 impl RouterConfig {
@@ -43,7 +46,13 @@ impl RouterConfig {
             llm_verification_key,
             upstream: Upstream::new(cipher)?,
             route_unavailable_duration,
+            usage_store: None,
         })
+    }
+
+    pub fn with_usage_store(mut self, endpoint: &str) -> std::io::Result<Self> {
+        self.usage_store = Some(UsageStore::connect(endpoint)?);
+        Ok(self)
     }
 }
 
@@ -51,6 +60,7 @@ impl RouterConfig {
 pub struct Router {
     world: World,
     route_unavailable_duration: Duration,
+    records_usage: bool,
 }
 
 impl Router {
@@ -59,20 +69,23 @@ impl Router {
         world.insert_resource(config.database);
         world.insert_resource(LlmVerificationKey(config.llm_verification_key));
         world.insert_resource(config.upstream);
+        let records_usage = config.usage_store.is_some();
+        world.insert_resource(config.usage_store);
         world.insert_resource(route_health::CooldownDuration(
             config.route_unavailable_duration,
         ));
         Self {
             world,
             route_unavailable_duration: config.route_unavailable_duration,
+            records_usage,
         }
     }
 
     /// Drives the connection on the current worker.
     pub async fn on_connection(&self, connection: Connection) -> Result<(), RouterError> {
         use ConnectionEvent::{
-            DecodeRequest, ForwardRequest, ForwardResponse, HeaderReceived, SelectProvider,
-            SelectResponseCodec,
+            DecodeRequest, ForwardRequest, ForwardResponse, HeaderReceived, RecordUsage,
+            SelectProvider, SelectResponseCodec, UsageReceived,
         };
 
         let schedule = Orchestrator::with_error(sec::orchestrator! {
@@ -85,6 +98,8 @@ impl Router {
             on ForwardRequest { async forward_request::forward_request; }
             on SelectResponseCodec { async select_response_codec::select_response_codec; }
             on ForwardResponse { async forward_response::forward_response; }
+            on UsageReceived { async handle_usage::handle_usage; }
+            on RecordUsage { async record_usage::record_usage; }
         })
         .map_err(RouterError::Schedule)?;
 
@@ -107,6 +122,9 @@ impl Router {
         }
 
         components.insert(ChunkBuffer::default());
+        if self.records_usage {
+            components.insert(UsageRequest::default());
+        }
         schedule
             .dispatch(&DecodeRequest, &mut components, &self.world)
             .await?;
@@ -135,10 +153,14 @@ impl Router {
             schedule
                 .dispatch(&SelectProvider, &mut components, &self.world)
                 .await?;
-            let (route_id, is_probe) = {
+            let (route_id, is_probe, price_book_id) = {
                 let selected = components.read::<Result<SelectedProvider, RouterError>>()?;
                 match &*selected {
-                    Ok(route) => (route.route_id, route.probe.is_some()),
+                    Ok(route) => (
+                        route.route_id,
+                        route.probe.is_some(),
+                        route.usage.price_book_id,
+                    ),
                     Err(error) => {
                         let response = match error {
                             RouterError::RoutesUnavailable | RouterError::RouteNotFound => {
@@ -154,6 +176,36 @@ impl Router {
                     }
                 }
             };
+            if self.records_usage {
+                let price = if let Some(book) = price_book_id {
+                    let organization = {
+                        let authentication = components.read::<GatewayAuthentication>()?;
+                        let Ok(Some(token)) = &*authentication else {
+                            return Err(RouterError::State("pricing has no request authority"));
+                        };
+                        i64::try_from(token.organization_id())
+                            .map_err(RouterError::InvalidKeyIdentity)?
+                    };
+                    let deadline = request_scope.child_timeout(Duration::from_secs(2));
+                    match compallm_postgres::catalog::usage_pricing::load_facing_price(
+                        &*database,
+                        organization,
+                        book,
+                    )
+                    .with_cancel(&deadline)
+                    .await
+                    {
+                        Ok(Ok(price)) => price,
+                        _ => {
+                            tracing::warn!(book, "could not snapshot facing-model pricing");
+                            None
+                        }
+                    }
+                } else {
+                    None
+                };
+                components.write::<UsageRequest>()?.price = price;
+            }
             let mut retries_left = if is_probe { 0 } else { 2 };
             loop {
                 if request_scope.is_cancelled() {
@@ -209,7 +261,7 @@ impl Router {
         request_scope: &CancellationToken,
         response_buffers_ready: &mut bool,
     ) -> Result<(), RouterError> {
-        use ConnectionEvent::{ForwardRequest, ForwardResponse, SelectResponseCodec};
+        use ConnectionEvent::{ForwardRequest, ForwardResponse, RecordUsage, SelectResponseCodec};
 
         let result = async {
             schedule
@@ -222,12 +274,26 @@ impl Router {
         .await;
         let Err(error) = result else {
             if !*response_buffers_ready {
-                components.insert(ResponseBuffers::default());
+                components.insert_bundle((
+                    ResponseBuffers::default(),
+                    ReceivedUsage::default(),
+                    AttemptUsage::default(),
+                ));
                 *response_buffers_ready = true;
+            } else {
+                *components.write::<AttemptUsage>()? = AttemptUsage::default();
             }
-            return schedule
+            let result = schedule
                 .dispatch(&ForwardResponse, components, &self.world)
                 .await;
+            if self.records_usage
+                && let Err(error) = schedule
+                    .dispatch(&RecordUsage, components, &self.world)
+                    .await
+            {
+                tracing::warn!(%error, "could not persist router usage");
+            }
+            return result;
         };
         if request_scope.is_cancelled() {
             return Err(RouterError::UpstreamTimeout);

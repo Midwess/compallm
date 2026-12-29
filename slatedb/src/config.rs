@@ -1,4 +1,3 @@
-use crate::PasswordAuth;
 use http::Uri;
 use std::env::{self, VarError};
 use std::num::NonZeroU16;
@@ -10,14 +9,13 @@ pub struct SlateDbConfig {
     pub s3_endpoint: Uri,
     pub s3_bucket: String,
     pub grpc_port: NonZeroU16,
-    pub auth: PasswordAuth,
+    pub vanguard_admin_url: String,
+    pub vanguard_replica_id: String,
+    pub vanguard_replica_url: Option<String>,
 }
 
 impl SlateDbConfig {
     pub fn from_env() -> Result<Self, Box<dyn std::error::Error>> {
-        let password =
-            env::var("SLATEDB_PASSWORD").map_err(|error| format!("SLATEDB_PASSWORD: {error}"))?;
-        let auth = PasswordAuth::new(&password)?;
         let value = env::var("DISK_STORAGE_THREESOLD")
             .map_err(|error| format!("DISK_STORAGE_THREESOLD: {error}"))?;
         let disk_storage_threshold = value
@@ -59,7 +57,20 @@ impl SlateDbConfig {
             s3_endpoint,
             s3_bucket,
             grpc_port,
-            auth,
+            vanguard_admin_url: env_or("VANGUARD_ADMIN_URL", "http://127.0.0.1:8081")?,
+            vanguard_replica_id: env_or("SLATEDB_VANGUARD_REPLICA_ID", "compallm-slatedb")?,
+            vanguard_replica_url: match env_or("SLATEDB_VANGUARD_REPLICA_URL", "")? {
+                url if url.is_empty() => None,
+                url => Some(url),
+            },
         })
+    }
+}
+
+fn env_or(name: &str, default: &str) -> Result<String, String> {
+    match env::var(name) {
+        Ok(value) => Ok(value),
+        Err(VarError::NotPresent) => Ok(default.into()),
+        Err(error) => Err(format!("{name}: {error}")),
     }
 }

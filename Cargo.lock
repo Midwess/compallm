@@ -1924,9 +1924,13 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.11.3",
+ "slatedb",
+ "slatedb-grpc",
  "tempfile",
  "thiserror 2.0.21",
  "tokio",
+ "tokio-stream",
+ "tonic",
  "tower",
  "tracing",
  "url",
@@ -6726,11 +6730,15 @@ dependencies = [
  "sec",
  "serde",
  "serde_json",
+ "slatedb-grpc",
  "socket2 0.6.5",
  "thiserror 2.0.21",
  "tokio",
  "tokio-rustls 0.26.6",
+ "tonic",
+ "tracing",
  "url",
+ "uuid",
  "webpki-roots",
 ]
 
@@ -7753,15 +7761,14 @@ dependencies = [
  "prost",
  "protox",
  "serde_json",
- "sha2 0.11.3",
  "slatedb",
- "subtle",
  "tokio",
  "tokio-stream",
  "tonic",
  "tonic-prost",
  "tonic-prost-build",
  "uuid",
+ "vanguard-sdk",
 ]
 
 [[package]]
@@ -8601,12 +8608,14 @@ dependencies = [
  "socket2 0.6.5",
  "sync_wrapper",
  "tokio",
+ "tokio-rustls 0.26.6",
  "tokio-stream",
  "tokio-util",
  "tower",
  "tower-layer",
  "tower-service",
  "tracing",
+ "webpki-roots",
 ]
 
 [[package]]

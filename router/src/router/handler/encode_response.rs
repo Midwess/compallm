@@ -7,7 +7,7 @@ use crate::{connection::ChunkBuffer, router::RouterError};
 use codec::{
     decoder::Decoder,
     encoder::{Encoder, EncoderError, EncoderStatus},
-    llm::text::component::{SSETextResponseComponent, TextResponseComponent},
+    llm::text::component::{ResponseUsage, SSETextResponseComponent, TextResponseComponent},
 };
 use embedded_io_async::Read;
 use reqwless::response::BodyReader;
@@ -19,6 +19,7 @@ pub(super) async fn transcode<B: Read>(
     encoder: ResponseEncoder,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
+    mut on_usage: impl AsyncFnMut(ResponseUsage),
 ) -> Result<(), RouterError> {
     let mut encoder = match encoder {
         ResponseEncoder::ResponsesSse(_) => {
@@ -28,28 +29,100 @@ pub(super) async fn transcode<B: Read>(
     };
     match decoder {
         ResponseDecoder::ChatJson(decoder) => {
-            transcode_json(upstream, input, decoder, &mut encoder, buffer, target).await?
+            transcode_json(
+                upstream,
+                input,
+                decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::ResponsesJson(decoder) => {
-            transcode_json(upstream, input, decoder, &mut encoder, buffer, target).await?
+            transcode_json(
+                upstream,
+                input,
+                decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::MessagesJson(decoder) => {
-            transcode_json(upstream, input, decoder, &mut encoder, buffer, target).await?
+            transcode_json(
+                upstream,
+                input,
+                decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::GeminiJson(decoder) => {
-            transcode_json(upstream, input, decoder, &mut encoder, buffer, target).await?
+            transcode_json(
+                upstream,
+                input,
+                decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::ChatSse(decoder) => {
-            transcode_sse(upstream, input, *decoder, &mut encoder, buffer, target).await?
+            transcode_sse(
+                upstream,
+                input,
+                *decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::ResponsesSse(decoder) => {
-            transcode_sse(upstream, input, *decoder, &mut encoder, buffer, target).await?
+            transcode_sse(
+                upstream,
+                input,
+                *decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::MessagesSse(decoder) => {
-            transcode_sse(upstream, input, *decoder, &mut encoder, buffer, target).await?
+            transcode_sse(
+                upstream,
+                input,
+                *decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
         ResponseDecoder::GeminiSse(decoder) => {
-            transcode_sse(upstream, input, *decoder, &mut encoder, buffer, target).await?
+            transcode_sse(
+                upstream,
+                input,
+                *decoder,
+                &mut encoder,
+                buffer,
+                target,
+                &mut on_usage,
+            )
+            .await?
         }
     }
     finish(encoder).map_err(RouterError::ResponseEncode)
@@ -63,6 +136,7 @@ async fn transcode_json<B: Read, D>(
     encoder: &mut ResponseEncoder,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
+    on_usage: &mut impl AsyncFnMut(ResponseUsage),
 ) -> Result<(), RouterError>
 where
     D: for<'a> Decoder<Component<'a> = TextResponseComponent<&'a str>> + 'static,
@@ -73,6 +147,9 @@ where
         input,
         decoder,
         async |component: TextResponseComponent<&str>| {
+            if let TextResponseComponent::Usage(usage) = &component {
+                on_usage(usage.clone().into_owned()).await;
+            }
             write_component(encoder, Some(component), next_json, buffer, target).await
         },
     )
@@ -88,6 +165,7 @@ async fn transcode_sse<B: Read, D>(
     encoder: &mut ResponseEncoder,
     buffer: &mut ChunkBuffer,
     target: &mut ClientResponse<'_>,
+    on_usage: &mut impl AsyncFnMut(ResponseUsage),
 ) -> Result<(), RouterError>
 where
     D: for<'a> Decoder<Component<'a> = SSETextResponseComponent<&'a str>> + 'static,
@@ -98,6 +176,9 @@ where
         input,
         decoder,
         async |component: SSETextResponseComponent<&str>| {
+            if let Some(usage) = component.usage() {
+                on_usage(usage.clone().into_owned()).await;
+            }
             write_component(encoder, Some(component), next_sse, buffer, target).await
         },
     )

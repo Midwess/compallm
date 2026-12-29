@@ -26,6 +26,10 @@ sea-orm.workspace = true
 sec = { path = "../sec" }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true, features = ["std"] }
+slatedb-grpc = { path = "../slatedb", default-features = false }
+tonic = { version = "0.14", default-features = false, features = ["channel", "tls-aws-lc", "tls-webpki-roots"] }
+tracing.workspace = true
+uuid.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]

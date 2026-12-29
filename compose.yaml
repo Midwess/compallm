@@ -7,11 +7,13 @@ services:
     environment:
       DATABASE_URL: "postgres://root:shh@${VANGUARD_POSTGRES_HOST:-192.168.67.1}:7887/vanguard"
       VANGUARD_PROXY_ADDR: "0.0.0.0:8080"
+      PORTS: "8080 proxy cleartext; 8082 slatedb cleartext"
       VANGUARD_ADMIN_ADDR: "0.0.0.0:8081"
       VANGUARD_DEVELOPMENT_MODE: "true"
     ports:
       - "8080:8080"
       - "8081:8081"
+      - "127.0.0.1:8082:8082"
 
   postgres:
     image: docker.io/library/postgres:18-alpine

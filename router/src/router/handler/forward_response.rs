@@ -1,12 +1,17 @@
 use super::{
-    encode_response::transcode, forward_request::UpstreamResponse, response_string::ResponseString,
-    select_provider::SelectedProvider, select_response_codec::ResponseCodecs,
+    encode_response::transcode, forward_request::UpstreamResponse, handle_usage::ReceivedUsage,
+    response_string::ResponseString, select_provider::SelectedProvider,
+    select_response_codec::ResponseCodecs,
 };
-use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer, router::RouterError};
+use crate::{
+    Connection, IO_BUFFER_BYTES,
+    connection::ChunkBuffer,
+    router::{ConnectionEvent, RouterError},
+};
 use hero::cancellation::{CancellationToken, FutureExtension};
 use reqwless::{request::Method, response::Response};
 use sea_orm::DatabaseConnection;
-use sec::{Mut, Res};
+use sec::{Mut, Read, Res};
 
 pub(in crate::router) struct ResponseBuffers {
     headers: Box<[u8]>,
@@ -44,6 +49,7 @@ impl ClientResponse<'_> {
     }
 }
 
+#[sec::stream_events]
 pub(in crate::router) async fn forward_response(
     mut connection: Mut<'_, Connection>,
     mut upstream: Mut<'_, Option<UpstreamResponse>>,
@@ -52,7 +58,9 @@ pub(in crate::router) async fn forward_response(
     mut output: Mut<'_, ChunkBuffer>,
     mut selected: Mut<'_, Result<SelectedProvider, RouterError>>,
     database: Res<'_, DatabaseConnection>,
+    usage: Read<'_, ReceivedUsage>,
 ) -> Result<(), RouterError> {
+    usage.delivered.set(false);
     let Some(UpstreamResponse {
         mut socket,
         deadline,
@@ -104,6 +112,10 @@ pub(in crate::router) async fn forward_response(
             encoder,
             &mut output,
             &mut client,
+            async |report| {
+                usage.report.set(Some(report));
+                yield_event!(ConnectionEvent::UsageReceived);
+            },
         )
         .with_cancel(&deadline)
         .await
@@ -111,7 +123,11 @@ pub(in crate::router) async fn forward_response(
     }
     .await;
     let write_result = match (result, client.started) {
-        (Ok(()), true) => client.connection.write_all(b"0\r\n\r\n").await,
+        (Ok(()), true) => {
+            let result = client.connection.write_all(b"0\r\n\r\n").await;
+            usage.delivered.set(result.is_ok());
+            result
+        }
         (Ok(()), false) => {
             client
                 .connection

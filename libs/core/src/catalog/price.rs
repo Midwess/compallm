@@ -235,3 +235,67 @@ pub struct Quantity {
     pub quantity: ExactDecimal,
     pub unit: Unit,
 }
+
+#[derive(Clone, Copy, Debug, Default, Serialize)]
+pub struct TokenUsage {
+    pub input_tokens: u64,
+    pub output_tokens: u64,
+    pub total_tokens: u64,
+    pub cached_input_tokens: Option<u64>,
+    pub cache_creation_input_tokens: Option<u64>,
+    pub reasoning_output_tokens: Option<u64>,
+}
+
+impl Price {
+    pub fn quote_text_usage_usd(&self, usage: TokenUsage) -> Option<(Decimal, bool)> {
+        let Self::Rates(rates) = self else {
+            return None;
+        };
+        let tokens = |meter| match meter {
+            Meter::InputTokens
+                if !rates.contains_key(&Meter::CacheReadTokens)
+                    && !rates.contains_key(&Meter::CacheWriteTokens) =>
+            {
+                Some(usage.input_tokens)
+            }
+            Meter::UncachedInputTokens if !rates.contains_key(&Meter::InputTokens) => {
+                let cached = usage.cached_input_tokens?;
+                let created = usage.cache_creation_input_tokens.unwrap_or_default();
+                if (cached != 0 && !rates.contains_key(&Meter::CacheReadTokens))
+                    || (created != 0 && !rates.contains_key(&Meter::CacheWriteTokens))
+                {
+                    return None;
+                }
+                usage.input_tokens.checked_sub(cached)?.checked_sub(created)
+            }
+            Meter::CacheReadTokens => usage.cached_input_tokens,
+            Meter::CacheWriteTokens => usage.cache_creation_input_tokens,
+            Meter::OutputTokens => Some(usage.output_tokens),
+            _ => None,
+        };
+        if !rates.contains_key(&Meter::OutputTokens)
+            || !(rates.contains_key(&Meter::InputTokens)
+                || rates.contains_key(&Meter::UncachedInputTokens))
+        {
+            return None;
+        }
+        let mut amount = Decimal::ZERO;
+        let mut estimated = false;
+        for (&meter, rate) in rates {
+            let Rate::Metered(rate) = rate else {
+                return None;
+            };
+            if rate.currency != Currency::Usd || rate.per.unit != Unit::Token {
+                return None;
+            }
+            let subtotal = rate
+                .amount
+                .value()
+                .checked_mul(Decimal::from(tokens(meter)?))?
+                .checked_div(rate.per.quantity.value())?;
+            amount = amount.checked_add(subtotal)?;
+            estimated |= rate.estimate;
+        }
+        Some((amount, estimated))
+    }
+}

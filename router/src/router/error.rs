@@ -35,6 +35,12 @@ pub enum RouterError {
     RequestTooLarge,
     #[error("router database operation failed")]
     Database(#[source] sea_orm::DbErr),
+    #[error("could not encode usage")]
+    UsageEncode(#[source] serde_json::Error),
+    #[error("could not write usage to SlateDB")]
+    UsageStorage(#[source] Box<tonic::Status>),
+    #[error("usage storage timed out")]
+    UsageTimeout,
     #[error("all eligible routes for the requested model are temporarily unavailable")]
     RoutesUnavailable,
     #[error("no eligible route for the requested model")]

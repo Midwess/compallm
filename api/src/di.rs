@@ -438,13 +438,19 @@ impl Di {
             self.settings.jwt_secret.as_bytes(),
         )
         .map_err(std::io::Error::other)?;
-        router::RouterConfig::new(
+        let config = router::RouterConfig::new(
             database,
             key,
             self.provider_cipher.as_ref(),
             self.route_unavailable_duration,
         )
-        .map_err(std::io::Error::other)
+        .map_err(std::io::Error::other)?;
+        match std::env::var("SLATEDB_ENDPOINT") {
+            Ok(endpoint) if endpoint.is_empty() => Ok(config),
+            Ok(endpoint) => config.with_usage_store(&endpoint),
+            Err(std::env::VarError::NotPresent) => config.with_usage_store("http://127.0.0.1:8082"),
+            Err(error) => Err(std::io::Error::other(error)),
+        }
     }
 
     pub fn authentication(&self) -> &AuthenticationMiddleware {

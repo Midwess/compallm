@@ -214,7 +214,14 @@ impl OpenAICompletionRequestEncoder<'_> {
             return Ok(EncoderStatus::Finished { written: 0 });
         }
         if let Some(component) = component.as_deref() {
-            let field = Field::from(component);
+            let field = Field::for_component(component);
+            let Some(field) = field else {
+                if self.request.field().is_some() {
+                    self.request.poison();
+                    return Err(RequestEncodeError::InvalidState);
+                }
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            };
             if self.request.field().is_none() {
                 match component {
                     C::Model(value)
@@ -290,7 +297,7 @@ impl OpenAICompletionRequestEncoder<'_> {
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
             Some(C::Reasoning(value)) => {
-                self.reasoning_effort = self.reasoning_effort.or(value.effort);
+                self.reasoning_effort = self.reasoning_effort.or(value.openai_effort());
                 if let Some(effort) = self.reasoning_effort {
                     let name = EffortWire::name(effort).ok_or_else(|| {
                         self.request.poison();
@@ -307,10 +314,6 @@ impl OpenAICompletionRequestEncoder<'_> {
                 Some("top_p"),
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
-            Some(C::TopK(_) | C::Provider(_)) => {
-                self.request.clear_field();
-                return Ok(EncoderStatus::ComponentFinished { written: 0 });
-            }
             Some(C::Stop(Stop::Text(value))) => {
                 JsonToken::ValueString(Some("stop"), value.as_ref())
             }
@@ -330,16 +333,9 @@ impl OpenAICompletionRequestEncoder<'_> {
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(C::StreamOptions(None)) => JsonToken::ValueNull(Some("stream_options")),
-            Some(
-                C::PreviousResponseId(_)
-                | C::PreviousCompletionId(_)
-                | C::Store(_)
-                | C::Include(_)
-                | C::ConversationId(_)
-                | C::CacheControl(_),
-            ) => {
-                self.request.clear_field();
-                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            Some(_) => {
+                self.request.poison();
+                return Err(RequestEncodeError::InvalidState);
             }
             None => {
                 let result = self.finalize(output);
@@ -357,7 +353,6 @@ impl OpenAICompletionRequestEncoder<'_> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
     Model,
-    PreviousResponseId,
     Messages,
     Tools,
     ToolChoice,
@@ -365,25 +360,17 @@ enum Field {
     MaxTokens,
     Reasoning,
     TopP,
-    TopK,
     Stop,
     ResponseFormat,
-    Provider,
     Stream,
     StreamOptions,
 }
 
-impl<S> From<&TextRequestComponent<S>> for Field {
-    fn from(component: &TextRequestComponent<S>) -> Self {
+impl Field {
+    fn for_component<S>(component: &TextRequestComponent<S>) -> Option<Self> {
         use TextRequestComponent as C;
-        match component {
+        Some(match component {
             C::Model(_) => Self::Model,
-            C::PreviousResponseId(_)
-            | C::PreviousCompletionId(_)
-            | C::Store(_)
-            | C::Include(_)
-            | C::ConversationId(_)
-            | C::CacheControl(_) => Self::PreviousResponseId,
             C::Message(_) => Self::Messages,
             C::Tools(_) => Self::Tools,
             C::ToolChoice(_) => Self::ToolChoice,
@@ -391,32 +378,26 @@ impl<S> From<&TextRequestComponent<S>> for Field {
             C::MaxTokens(_) => Self::MaxTokens,
             C::Reasoning(_) => Self::Reasoning,
             C::TopP(_) => Self::TopP,
-            C::TopK(_) => Self::TopK,
             C::Stop(_) => Self::Stop,
             C::ResponseFormat(_) => Self::ResponseFormat,
-            C::Provider(_) => Self::Provider,
             C::Stream(_) => Self::Stream,
             C::StreamOptions(_) => Self::StreamOptions,
-        }
+            _ => return None,
+        })
     }
-}
 
-impl Field {
     fn key(self) -> Option<&'static str> {
         Some(match self {
             Self::Messages => return None,
             Self::Model => "model",
-            Self::PreviousResponseId => return None,
             Self::Tools => "tools",
             Self::ToolChoice => "tool_choice",
             Self::ParallelToolCalls => "parallel_tool_calls",
             Self::MaxTokens => "max_tokens",
             Self::Reasoning => "reasoning",
             Self::TopP => "top_p",
-            Self::TopK => "top_k",
             Self::Stop => "stop",
             Self::ResponseFormat => "response_format",
-            Self::Provider => "provider",
             Self::Stream => "stream",
             Self::StreamOptions => "stream_options",
         })

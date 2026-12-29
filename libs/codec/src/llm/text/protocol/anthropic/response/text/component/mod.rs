@@ -1,7 +1,7 @@
 use crate::json::{JsonArgument, JsonArrayView, JsonObjectView, JsonView};
 use crate::llm::text::component::{
-    CitationFormat, Content, FunctionCall, ReasoningDetail, ReasoningDetailContent,
-    TextResponseComponent, ToolCall, ToolType,
+    CitationFormat, Collection, Content, FunctionCall, Message, ReasoningDetail,
+    ReasoningDetailContent, TextResponseComponent, ToolCall, ToolType,
 };
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
@@ -184,7 +184,7 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ToolCall<S>> for ToolOutput<'a> {
     }
 }
 
-pub(super) struct ContentOutput<'a, S>(pub Option<&'a Content<S>>);
+pub(super) struct ContentOutput<'a, S>(pub &'a Message<S>);
 
 #[derive(Serialize)]
 pub(super) struct BlockOutput<'a> {
@@ -229,18 +229,25 @@ impl<'a> BlockOutput<'a> {
 impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {
     fn serialize<T: serde::Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
         use crate::llm::text::component::ObjectMessage;
+        use crate::llm::text::protocol::anthropic::request::Native;
+        use serde::ser::Error;
         use serde::ser::SerializeSeq;
-        let len = match self.0 {
-            None | Some(Content::Null) => 0,
-            Some(Content::TextBlocksView(_)) => {
-                return Err(serde::ser::Error::custom(
-                    "tool-result blocks are not response content",
-                ));
+        let mut seq = serializer.serialize_seq(None)?;
+        if let Some(reasoning) = &self.0.reasoning_details {
+            let details = match reasoning {
+                Collection::Single(detail) => std::slice::from_ref(detail),
+                Collection::Owned(details) => details.as_slice(),
+                Collection::View(view) => {
+                    Native::write_reasoning(&mut seq, view.borrowed())?;
+                    &[]
+                }
+            };
+            for detail in details {
+                seq.serialize_element(
+                    &ThinkingOutput::try_from(detail).map_err(T::Error::custom)?,
+                )?;
             }
-            Some(Content::Text(_) | Content::Object(_)) => 1,
-            Some(Content::Array(parts)) => parts.len(),
-        };
-        let mut seq = serializer.serialize_seq(Some(len))?;
+        }
         let mut write = |part: &ObjectMessage<S>| match part {
             ObjectMessage::Text { text } => {
                 seq.serialize_element(&BlockOutput::from(text.as_ref()))
@@ -256,7 +263,7 @@ impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {
             }
             _ => Err(serde::ser::Error::custom("unsupported citation format")),
         };
-        match self.0 {
+        match &self.0.content {
             None | Some(Content::Null) => {}
             Some(Content::TextBlocksView(_)) => {
                 return Err(serde::ser::Error::custom(
@@ -271,6 +278,19 @@ impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {
                 for part in parts {
                     write(part)?;
                 }
+            }
+        }
+        if let Some(calls) = &self.0.tool_calls {
+            let calls = match calls {
+                Collection::Single(call) => std::slice::from_ref(call),
+                Collection::Owned(calls) => calls.as_slice(),
+                Collection::View(view) => {
+                    Native::write_calls(&mut seq, view.borrowed())?;
+                    &[]
+                }
+            };
+            for call in calls {
+                seq.serialize_element(&ToolOutput::try_from(call).map_err(T::Error::custom)?)?;
             }
         }
         seq.end()

@@ -22,6 +22,7 @@ pub(super) struct TokenDecoder {
     bytes: Vec<u8>,
     decoded: Vec<u8>,
     escaped_string: bool,
+    string_bytes: usize,
 }
 
 impl Default for TokenDecoder {
@@ -32,6 +33,7 @@ impl Default for TokenDecoder {
             bytes: Vec::with_capacity(bytes),
             decoded: Vec::with_capacity(bytes),
             escaped_string: false,
+            string_bytes: 0,
         }
     }
 }
@@ -157,6 +159,9 @@ impl Decoder for TokenDecoder {
             &self.bytes
         };
         self.escaped_string = string && bytes.contains(&b'\\');
+        if string {
+            self.string_bytes = bytes.len();
+        }
         match Self::token(bytes, string, &mut self.decoded) {
             Ok(token) => Ok(DecoderStatus::Component(token)),
             Err(error) => {
@@ -184,6 +189,11 @@ impl TokenDecoder {
         self.bytes.clear();
         self.decoded.clear();
         self.escaped_string = false;
+        self.string_bytes = 0;
+    }
+
+    pub(super) fn string_bytes(&self) -> usize {
+        self.string_bytes
     }
 
     pub(super) fn buffered_string(&self) -> Result<&str, JsonDecodeError> {

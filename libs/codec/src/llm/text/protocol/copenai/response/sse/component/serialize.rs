@@ -5,33 +5,30 @@ use crate::llm::text::protocol::copenai::response::wire::{ErrorOutput, UsageOutp
 use serde::{Serialize, Serializer};
 use serde_with::{SerializeAs, serde_as};
 
-pub(in crate::llm::text::protocol::copenai::response::sse) struct Chunk<'a, S>(
-    pub &'a SSETextResponseComponent<S>,
-    pub bool,
-    pub u64,
-);
+pub(in crate::llm::text::protocol::copenai::response::sse) struct Chunk<'a, S> {
+    pub metadata: &'a ResponseMetadata<S>,
+    pub choices: Option<&'a StreamChoices<S>>,
+    pub usage: Option<&'a ResponseUsage<S>>,
+    pub error: Option<&'a ResponseError<S>>,
+    pub first_content: bool,
+    pub created: u64,
+}
 
 impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
     fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
         use serde::ser::SerializeStruct;
-        let chunk = self.0;
-        let metadata = chunk.metadata();
-        if metadata.incomplete.is_some() {
-            return Err(serde::ser::Error::custom(
-                "unsupported response-level incomplete status",
-            ));
-        }
+        let metadata = self.metadata;
         let mut wire = serializer.serialize_struct(
             "ChatCompletionChunk",
             5 + usize::from(metadata.provider.is_some())
                 + usize::from(metadata.system_fingerprint.is_some())
                 + usize::from(metadata.service_tier.is_some())
-                + usize::from(chunk.usage().is_some())
-                + usize::from(chunk.error().is_some()),
+                + usize::from(self.usage.is_some())
+                + usize::from(self.error.is_some()),
         )?;
         wire.serialize_field("id", &metadata.id)?;
         wire.serialize_field("object", "chat.completion.chunk")?;
-        wire.serialize_field("created", &self.2)?;
+        wire.serialize_field("created", &self.created)?;
         wire.serialize_field("model", &metadata.model)?;
         if let Some(value) = &metadata.provider {
             wire.serialize_field("provider", value)?;
@@ -42,8 +39,8 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
         if let Some(value) = &metadata.service_tier {
             wire.serialize_field("service_tier", value)?;
         }
-        if let Some(choices) = chunk.choices() {
-            if self.1 && Self::has_grounding(choices) {
+        if let Some(choices) = self.choices {
+            if self.first_content && Self::has_grounding(choices) {
                 wire.serialize_field("choices", &GroundedChoices(choices))?;
             } else {
                 wire.serialize_field("choices", &Choices(choices))?;
@@ -51,10 +48,10 @@ impl<S: Serialize + AsRef<str>> Serialize for Chunk<'_, S> {
         } else {
             wire.serialize_field("choices", &[(); 0])?;
         }
-        if let Some(usage) = chunk.usage() {
+        if let Some(usage) = self.usage {
             wire.serialize_field("usage", &UsageOutput(usage))?;
         }
-        if let Some(error) = chunk.error() {
+        if let Some(error) = self.error {
             wire.serialize_field("error", &ErrorOutput(error))?;
         }
         wire.end()

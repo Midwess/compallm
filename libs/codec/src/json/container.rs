@@ -230,6 +230,10 @@ impl JsonContainer {
         self.decoder.current(source)
     }
 
+    pub(crate) fn current_string_bytes(&self) -> Option<usize> {
+        self.decoder.current_string_bytes()
+    }
+
     pub fn next<'a, 'input: 'a>(
         &'a mut self,
         input: &mut &'input [u8],

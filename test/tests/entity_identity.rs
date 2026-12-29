@@ -60,11 +60,10 @@ async fn entity_creation_owns_ids_and_default_policy_relationships() {
         compallm_core::facing_models::FacingModelConfiguration::new("Logical model");
     let mut model =
         compallm_core::facing_models::FacingModel::new(organization.id, configuration.clone());
-    assert!(model.revision().is_none());
+    assert!(model.id().is_none());
     model.initialize_id().await.unwrap();
-    let revision = model.revision().unwrap();
-    assert_eq!(revision.revision.get(), 1);
-    assert_eq!(revision.row_id, revision.resource_id);
+    assert_eq!(model.id(), model.router_id());
+    assert!(model.id().is_some());
     assert_eq!(model.configuration(), &configuration);
 }
 

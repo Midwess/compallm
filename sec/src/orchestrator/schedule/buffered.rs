@@ -24,9 +24,9 @@ pub enum HandlerPolling {
 
 pub(super) const BUFFER_THRESHOLD: usize = 32;
 
-pub(super) struct EmittingSet<'a> {
-    running: BufferedSet<Emitting<'a>>,
-    deferred: smallvec::SmallVec<[Active<'a>; 2]>,
+pub(super) struct EmittingSet<'a, E> {
+    running: BufferedSet<Emitting<'a, E>>,
+    deferred: smallvec::SmallVec<[Active<'a, E>; 2]>,
 }
 
 enum BufferedSet<F> {
@@ -83,22 +83,22 @@ impl<F: Future> BufferedSet<F> {
     }
 }
 
-pub(super) enum Outcome<'a> {
+pub(super) enum Outcome<'a, E> {
     Complete {
         invocation: usize,
         system: usize,
         yielded: Option<super::EventBlocks>,
-        result: HandlerResult,
+        result: HandlerResult<E>,
     },
-    Yielded(Active<'a>, super::EventBlocks),
+    Yielded(Active<'a, E>, super::EventBlocks),
 }
 
-struct Emitting<'a> {
-    active: Option<Active<'a>>,
+struct Emitting<'a, E> {
+    active: Option<Active<'a, E>>,
 }
 
-impl<'a> Future for Emitting<'a> {
-    type Output = Outcome<'a>;
+impl<'a, E> Future for Emitting<'a, E> {
+    type Output = Outcome<'a, E>;
 
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         let job = self.active.as_mut().expect("buffered handler");
@@ -121,7 +121,7 @@ impl<'a> Future for Emitting<'a> {
     }
 }
 
-impl<'a> EmittingSet<'a> {
+impl<'a, E> EmittingSet<'a, E> {
     pub(super) fn new(polling: HandlerPolling, capacity: usize) -> Self {
         Self {
             running: BufferedSet::new(polling, capacity),
@@ -129,13 +129,13 @@ impl<'a> EmittingSet<'a> {
         }
     }
 
-    fn push(&mut self, active: Active<'a>) {
+    fn push(&mut self, active: Active<'a, E>) {
         self.running.push(Emitting {
             active: Some(active),
         });
     }
 
-    pub(super) fn poll_next(&mut self, cx: &mut Context<'_>) -> Poll<Option<Outcome<'a>>> {
+    pub(super) fn poll_next(&mut self, cx: &mut Context<'_>) -> Poll<Option<Outcome<'a, E>>> {
         self.running.poll_next(cx)
     }
 
@@ -144,7 +144,7 @@ impl<'a> EmittingSet<'a> {
         !self.running.is_empty()
     }
 
-    pub(super) fn defer(&mut self, active: Active<'a>) {
+    pub(super) fn defer(&mut self, active: Active<'a, E>) {
         self.deferred.push(active);
     }
 
@@ -161,13 +161,13 @@ impl<'a> EmittingSet<'a> {
     }
 }
 
-struct Running<'a> {
+struct Running<'a, E> {
     system: usize,
-    future: StoredFuture<'a>,
+    future: StoredFuture<'a, E>,
 }
 
-impl Future for Running<'_> {
-    type Output = (usize, HandlerResult);
+impl<E> Future for Running<'_, E> {
+    type Output = (usize, HandlerResult<E>);
 
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         let system = self.system;
@@ -177,21 +177,21 @@ impl Future for Running<'_> {
     }
 }
 
-pub(super) struct StepSet<'a>(BufferedSet<Running<'a>>);
+pub(super) struct StepSet<'a, E>(BufferedSet<Running<'a, E>>);
 
-impl<'a> StepSet<'a> {
+impl<'a, E> StepSet<'a, E> {
     pub(super) fn new(polling: HandlerPolling, capacity: usize) -> Self {
         Self(BufferedSet::new(polling, capacity))
     }
 
-    pub(super) fn push(&mut self, system: usize, future: StoredFuture<'a>) {
+    pub(super) fn push(&mut self, system: usize, future: StoredFuture<'a, E>) {
         self.0.push(Running { system, future });
     }
 
     pub(super) fn poll_next(
         &mut self,
         cx: &mut Context<'_>,
-    ) -> Poll<Option<(usize, HandlerResult)>> {
+    ) -> Poll<Option<(usize, HandlerResult<E>)>> {
         self.0.poll_next(cx)
     }
 }

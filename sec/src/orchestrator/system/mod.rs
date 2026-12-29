@@ -14,7 +14,7 @@ pub(super) use function_system::Handler;
 pub(super) use observer::Observer;
 pub(super) use param::Access;
 
-pub(super) trait System {
+pub(super) trait System<E> {
     fn can_emit(&self) -> bool;
 
     fn run<'a>(
@@ -23,5 +23,5 @@ pub(super) trait System {
         world: &'a World,
         events: EventMatcher<'a>,
         storage: &'a FutureStorage,
-    ) -> StoredFuture<'a>;
+    ) -> StoredFuture<'a, E>;
 }

@@ -5,10 +5,13 @@ impl EffortWire {
         value: &str,
     ) -> Option<ReasoningEffort> {
         Some(match value {
+            "none" => ReasoningEffort::None,
             "minimal" => ReasoningEffort::Minimal,
             "low" => ReasoningEffort::Low,
             "medium" => ReasoningEffort::Medium,
             "high" => ReasoningEffort::High,
+            "xhigh" => ReasoningEffort::XHigh,
+            "max" => ReasoningEffort::Max,
             _ => return None,
         })
     }
@@ -16,11 +19,13 @@ impl EffortWire {
         value: ReasoningEffort,
     ) -> Option<&'static str> {
         Some(match value {
+            ReasoningEffort::None => "none",
             ReasoningEffort::Minimal => "minimal",
             ReasoningEffort::Low => "low",
             ReasoningEffort::Medium => "medium",
             ReasoningEffort::High => "high",
-            _ => return None,
+            ReasoningEffort::XHigh => "xhigh",
+            ReasoningEffort::Max => "max",
         })
     }
 }

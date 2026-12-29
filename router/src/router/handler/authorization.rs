@@ -1,5 +1,5 @@
 use super::protocol::RequestProtocol;
-use crate::Connection;
+use crate::{Connection, router::RouterError};
 use compallm_core::authentication::LlmToken;
 use compallm_postgres::schema::{
     ApiKeySchema, OrganizationMemberSchema, OrganizationSchema, OrganizationStatusSchema,
@@ -12,10 +12,9 @@ use sea_orm::{
     sea_query::{Condition, Expr},
 };
 use sec::{Mut, Read, Res};
-use std::io;
 
 pub(in crate::router) struct LlmVerificationKey(pub(in crate::router) [u8; 32]);
-pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, DbErr>;
+pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, RouterError>;
 
 const ANTHROPIC_API_KEY: &str = "x-api-key";
 const GEMINI_API_KEY: &str = "x-goog-api-key";
@@ -26,7 +25,7 @@ pub(in crate::router) async fn authorization(
     key: Res<'_, LlmVerificationKey>,
     database: Res<'_, DatabaseConnection>,
     mut authentication: Mut<'_, GatewayAuthentication>,
-) -> io::Result<()> {
+) -> Result<(), RouterError> {
     *authentication = Ok(None);
     let headers = connection.headers();
     if connection.method() != Method::POST || has_competing_credentials(headers) {
@@ -38,7 +37,7 @@ pub(in crate::router) async fn authorization(
         }
         Some(RequestProtocol::Responses) => authorize_openai_responses(headers),
         Some(RequestProtocol::Messages) => authorize_anthropic_messages(headers),
-        Some(RequestProtocol::Gemini) => authorize_google_gemini(headers),
+        Some(RequestProtocol::Gemini { .. }) => authorize_google_gemini(headers),
         Some(RequestProtocol::OllamaChat) => authorize_ollama_chat(headers),
         None => None,
     };
@@ -47,11 +46,12 @@ pub(in crate::router) async fn authorization(
     };
     *authentication = find_active_verifier(
         &database,
-        i64::try_from(candidate.organization_id()).map_err(io::Error::other)?,
-        i64::try_from(candidate.user_id()).map_err(io::Error::other)?,
-        i64::try_from(candidate.api_key_id()).map_err(io::Error::other)?,
+        i64::try_from(candidate.organization_id()).map_err(RouterError::InvalidKeyIdentity)?,
+        i64::try_from(candidate.user_id()).map_err(RouterError::InvalidKeyIdentity)?,
+        i64::try_from(candidate.api_key_id()).map_err(RouterError::InvalidKeyIdentity)?,
     )
     .await
+    .map_err(RouterError::Database)
     .map(|verifier| {
         verifier
             .filter(|value| candidate.matches_digest(value))

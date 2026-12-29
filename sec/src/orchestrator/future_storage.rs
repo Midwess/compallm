@@ -7,7 +7,6 @@ use std::{
     alloc::{self, Layout},
     cell::{Cell, RefCell},
     future::Future,
-    io,
     ops::{Deref, DerefMut},
     pin::Pin,
     ptr::{self, NonNull},
@@ -120,8 +119,8 @@ struct Slot {
     layout: Layout,
 }
 
-pub(super) struct StoredFuture<'a> {
-    future: Option<Pin<ArenaBox<'a, dyn HandlerTask + 'a>>>,
+pub(super) struct StoredFuture<'a, E> {
+    future: Option<Pin<ArenaBox<'a, dyn HandlerTask<E> + 'a>>>,
     storage: Option<&'a FutureStorage>,
 }
 
@@ -162,14 +161,16 @@ impl FutureStorage {
     ///
     /// Only the non-emitting executor uses this, because it resets before every
     /// step. Dropping the returned slots drops any handler futures still in them.
-    pub(super) fn slots<'a>(&'a self, len: usize) -> Slots<'a> {
+    pub(super) fn slots<'a, E: 'a>(&'a self, len: usize) -> Slots<'a, E> {
         debug_assert!(
             !self.recycle_slots,
             "the emitting executor never resets, so slots would accumulate"
         );
         let layout =
-            Layout::array::<Option<StoredFuture<'a>>>(len).expect("slot count fits in memory");
-        let slots = self.step_alloc(layout).cast::<Option<StoredFuture<'a>>>();
+            Layout::array::<Option<StoredFuture<'a, E>>>(len).expect("slot count fits in memory");
+        let slots = self
+            .step_alloc(layout)
+            .cast::<Option<StoredFuture<'a, E>>>();
         for index in 0..len {
             // SAFETY: The allocation holds len elements of this type and is aligned for it.
             unsafe { slots.add(index).write(None) };
@@ -179,25 +180,25 @@ impl FutureStorage {
         Slots(unsafe { slice::from_raw_parts_mut(slots.as_ptr(), len) })
     }
 
-    pub(super) fn store<'a, F: Future<Output = HandlerResult> + 'a>(
+    pub(super) fn store<'a, E: 'a, F: Future<Output = HandlerResult<E>> + 'a>(
         &'a self,
         work: F,
-    ) -> StoredFuture<'a> {
+    ) -> StoredFuture<'a, E> {
         self.store_task(FutureTask { work })
     }
 
-    pub(super) fn store_stream<'a, F: Future<Output = HandlerResult> + 'a>(
+    pub(super) fn store_stream<'a, E: 'a, F: Future<Output = HandlerResult<E>> + 'a>(
         &'a self,
         work: F,
-    ) -> StoredFuture<'a> {
+    ) -> StoredFuture<'a, E> {
         self.store_task(StreamTask { work: Some(work) })
     }
 
-    fn store_task<'a, F: HandlerTask + 'a>(&'a self, work: F) -> StoredFuture<'a> {
+    fn store_task<'a, E: 'a, F: HandlerTask<E> + 'a>(&'a self, work: F) -> StoredFuture<'a, E> {
         let pointer = self.allocate(Layout::new::<F>()).cast::<F>().as_ptr();
         // SAFETY: The slot is vacant and has F's exact layout, alignment, and provenance.
         unsafe { pointer.write(work) };
-        let pointer: *mut dyn HandlerTask = pointer;
+        let pointer: *mut dyn HandlerTask<E> = pointer;
         // SAFETY: The storage keeps this memory until a reset, which needs exclusive
         // access, and the pinned box owns the initialized future. The box drops the
         // future in place without freeing memory. StoredFuture drops that box before
@@ -227,31 +228,31 @@ impl FutureStorage {
 }
 
 /// Handler futures for one parallel group, stored in the arena.
-pub(super) struct Slots<'a>(&'a mut [Option<StoredFuture<'a>>]);
+pub(super) struct Slots<'a, E>(&'a mut [Option<StoredFuture<'a, E>>]);
 
-impl<'a> Deref for Slots<'a> {
-    type Target = [Option<StoredFuture<'a>>];
+impl<'a, E> Deref for Slots<'a, E> {
+    type Target = [Option<StoredFuture<'a, E>>];
 
     fn deref(&self) -> &Self::Target {
         self.0
     }
 }
 
-impl DerefMut for Slots<'_> {
+impl<E> DerefMut for Slots<'_, E> {
     fn deref_mut(&mut self) -> &mut Self::Target {
         self.0
     }
 }
 
-impl Drop for Slots<'_> {
+impl<E> Drop for Slots<'_, E> {
     fn drop(&mut self) {
         // The arena does not run destructors, so release each handler's borrows here.
         self.0.fill_with(|| None);
     }
 }
 
-impl StoredFuture<'_> {
-    pub(super) fn poll_handler(&mut self, cx: &mut Context<'_>) -> Poll<HandlerUpdate> {
+impl<E> StoredFuture<'_, E> {
+    pub(super) fn poll_handler(&mut self, cx: &mut Context<'_>) -> Poll<HandlerUpdate<E>> {
         self.future
             .as_mut()
             .expect("stored handler")
@@ -260,8 +261,8 @@ impl StoredFuture<'_> {
     }
 }
 
-impl Future for StoredFuture<'_> {
-    type Output = HandlerResult;
+impl<E> Future for StoredFuture<'_, E> {
+    type Output = HandlerResult<E>;
 
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Self::Output> {
         self.future
@@ -272,22 +273,22 @@ impl Future for StoredFuture<'_> {
     }
 }
 
-pub(super) type HandlerResult = io::Result<Option<EventBlocks>>;
+pub(super) type HandlerResult<E> = Result<Option<EventBlocks>, E>;
 
-pub(super) enum HandlerUpdate {
+pub(super) enum HandlerUpdate<E> {
     Yielded(EventBlocks),
     Complete {
-        result: HandlerResult,
+        result: HandlerResult<E>,
         yielded: Option<EventBlocks>,
     },
 }
 
-trait HandlerTask {
-    fn poll_future(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<HandlerResult> {
+trait HandlerTask<E> {
+    fn poll_future(self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<HandlerResult<E>> {
         unreachable!("stream handlers use the event executor")
     }
 
-    fn poll_handler(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerUpdate>;
+    fn poll_handler(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerUpdate<E>>;
 }
 
 pin_project! {
@@ -297,12 +298,12 @@ pin_project! {
     }
 }
 
-impl<F: Future<Output = HandlerResult>> HandlerTask for FutureTask<F> {
-    fn poll_future(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerResult> {
+impl<E, F: Future<Output = HandlerResult<E>>> HandlerTask<E> for FutureTask<F> {
+    fn poll_future(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerResult<E>> {
         self.project().work.poll(cx)
     }
 
-    fn poll_handler(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerUpdate> {
+    fn poll_handler(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerUpdate<E>> {
         self.poll_future(cx).map(|result| HandlerUpdate::Complete {
             result,
             yielded: None,
@@ -317,10 +318,10 @@ pin_project! {
     }
 }
 
-impl<F: Future<Output = HandlerResult>> Stream for StreamTask<F> {
-    type Item = HandlerUpdate;
+impl<E, F: Future<Output = HandlerResult<E>>> Stream for StreamTask<F> {
+    type Item = HandlerUpdate<E>;
 
-    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<HandlerUpdate>> {
+    fn poll_next(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<Option<HandlerUpdate<E>>> {
         let stream = std::ptr::from_ref(self.as_ref().get_ref()).cast();
         let mut task = self.project();
         let Some(work) = task.work.as_mut().as_pin_mut() else {
@@ -338,14 +339,14 @@ impl<F: Future<Output = HandlerResult>> Stream for StreamTask<F> {
     }
 }
 
-impl<F: Future<Output = HandlerResult>> HandlerTask for StreamTask<F> {
-    fn poll_handler(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerUpdate> {
+impl<E, F: Future<Output = HandlerResult<E>>> HandlerTask<E> for StreamTask<F> {
+    fn poll_handler(self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<HandlerUpdate<E>> {
         self.poll_next(cx)
             .map(|item| item.expect("completed stream is no longer scheduled"))
     }
 }
 
-impl Drop for StoredFuture<'_> {
+impl<E> Drop for StoredFuture<'_, E> {
     fn drop(&mut self) {
         let future = self.future.take().expect("stored future");
         if let Some(storage) = self.storage {

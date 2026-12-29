@@ -6,5 +6,7 @@ mod request_stream;
 #[path = "../../tests/connection/mod.rs"]
 mod tests;
 
+pub(crate) use buffer::ChunkBuffer;
 pub use buffer::ConnectionStorage;
 pub use entry::Connection;
+pub(crate) use request_stream::RetentionWriteError;

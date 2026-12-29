@@ -45,13 +45,26 @@ pub(crate) fn encode<T: Serialize>(value: T) -> Result<Value, DbErr> {
         .map_err(|error| DbErr::Custom(format!("invalid catalog configuration: {error}")))
 }
 
-pub(crate) fn decode_connection(mut value: Value) -> Result<Connection, DbErr> {
+pub fn decode_connection(mut value: Value) -> Result<Connection, DbErr> {
     if let Some(object) = value.as_object_mut() {
         for key in ["protocol", "parameters", "adapter", "compatibility"] {
             object.remove(key);
         }
     }
     decode(value)
+}
+
+pub fn decode_model_connections(value: Value) -> Result<BTreeMap<Protocol, Connection>, DbErr> {
+    let Value::Object(values) = value else {
+        return Err(DbErr::Custom("invalid stored model connections".into()));
+    };
+    let mut connections = BTreeMap::new();
+    for (name, value) in values {
+        if let Ok(protocol) = serde_json::from_value(Value::String(name)) {
+            connections.insert(protocol, decode_connection(value)?);
+        }
+    }
+    Ok(connections)
 }
 
 impl TryFrom<provider::Model> for ProviderCatalog {
@@ -281,19 +294,7 @@ impl TryFrom<Projection> for ModelRecord {
             service_kind: row
                 .service_kind
                 .and_then(|kind| serde_json::from_value(Value::String(kind.to_value())).ok()),
-            connections: if row.connections.is_object() {
-                let mut connections = BTreeMap::new();
-                if let Value::Object(values) = row.connections {
-                    for (name, value) in values {
-                        if let Ok(protocol) = serde_json::from_value(Value::String(name)) {
-                            connections.insert(protocol, decode_connection(value)?);
-                        }
-                    }
-                }
-                connections
-            } else {
-                return Err(DbErr::Custom("invalid stored model connections".into()));
-            },
+            connections: decode_model_connections(row.connections)?,
             headers: decode(row.headers)?,
             body_defaults: decode(row.body_defaults)?,
             text: Default::default(),

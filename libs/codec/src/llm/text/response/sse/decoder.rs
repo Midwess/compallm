@@ -60,6 +60,10 @@ impl SseFramer {
         self.has_data
     }
 
+    pub(in crate::llm::text) fn at_event_boundary(&self) -> bool {
+        !self.has_data && !self.data_line && self.line.is_empty() && self.event.is_empty()
+    }
+
     const MAX_HEADER_BYTES: usize = 8 * 1024 * 1024;
     const MAX_BORROWED_PAYLOAD_BYTES: usize = 1024 * 1024;
 

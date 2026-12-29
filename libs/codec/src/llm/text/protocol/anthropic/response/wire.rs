@@ -1,4 +1,4 @@
-use crate::llm::text::component::{ResponseError, ResponseUsage};
+use crate::llm::text::component::{PromptTokensDetails, ResponseError, ResponseUsage};
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
@@ -38,11 +38,13 @@ impl TryFrom<Usage> for ResponseUsage<&str> {
     type Error = &'static str;
 
     fn try_from(usage: Usage) -> Result<Self, Self::Error> {
+        let cached_tokens = usage.cache_read_input_tokens.unwrap_or(0);
+        let cache_creation_tokens = usage.cache_creation_input_tokens.unwrap_or(0);
         let prompt_tokens = usage
             .input_tokens
             .ok_or("missing input tokens")?
-            .checked_add(usage.cache_creation_input_tokens.unwrap_or(0))
-            .and_then(|total| total.checked_add(usage.cache_read_input_tokens.unwrap_or(0)))
+            .checked_add(cache_creation_tokens)
+            .and_then(|total| total.checked_add(cached_tokens))
             .ok_or("token total overflow")?;
         let completion_tokens = usage.output_tokens.ok_or("missing output tokens")?;
         Ok(Self {
@@ -53,7 +55,12 @@ impl TryFrom<Usage> for ResponseUsage<&str> {
                 .ok_or("token total overflow")?,
             cost: None,
             is_byok: None,
-            prompt_tokens_details: None,
+            prompt_tokens_details: (usage.cache_read_input_tokens.is_some()
+                || usage.cache_creation_input_tokens.is_some())
+            .then_some(PromptTokensDetails::Cache {
+                cached_tokens,
+                cache_creation_tokens,
+            }),
             completion_tokens_details: None,
             timing: Default::default(),
             cost_details: None,

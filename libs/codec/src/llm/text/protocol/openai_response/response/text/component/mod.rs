@@ -1,7 +1,8 @@
 use crate::json::{JsonArgument, JsonArrayView, JsonView};
 use crate::llm::text::component::{
-    CitationFormat, Collection, Content, FunctionCall, Message, ObjectMessage, ReasoningDetail,
-    ReasoningDetailContent, ResponseMessage, ResponseUsage, Role, ToolCall, ToolType,
+    CitationFormat, Collection, Content, FunctionCall, Message, ObjectMessage, PromptTokensDetails,
+    ReasoningDetail, ReasoningDetailContent, ResponseMessage, ResponseUsage, Role, ToolCall,
+    ToolType,
 };
 use compallm_serde_rules::borrowed::Text;
 use serde::de::{Error as _, SeqAccess, Visitor};
@@ -307,7 +308,9 @@ impl<'a> From<UsageWire<'a>> for ResponseUsage<&'a str> {
             total_tokens: usage.total_tokens,
             cost: None,
             is_byok: None,
-            prompt_tokens_details: usage.input_tokens_details,
+            prompt_tokens_details: usage
+                .input_tokens_details
+                .map(PromptTokensDetails::Reported),
             completion_tokens_details: usage.output_tokens_details,
             timing: Default::default(),
             cost_details: None,

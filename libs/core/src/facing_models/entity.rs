@@ -14,17 +14,10 @@ use crate::{
 #[derive(Clone, Debug)]
 pub struct FacingModel {
     organization_id: u64,
-    identity: Option<FacingModelRevision>,
+    id: Option<NonZeroU64>,
     configuration: FacingModelConfiguration,
     router_id: Option<NonZeroU64>,
     rules: Vec<FacingModelRule>,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct FacingModelRevision {
-    pub resource_id: NonZeroU64,
-    pub row_id: NonZeroU64,
-    pub revision: NonZeroU64,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -54,21 +47,21 @@ impl FacingModel {
     pub fn new(organization_id: u64, configuration: FacingModelConfiguration) -> Self {
         Self {
             organization_id,
-            identity: None,
+            id: None,
             configuration,
             router_id: None,
             rules: Vec::new(),
         }
     }
 
-    pub fn from_revision(
+    pub fn from_id(
         organization_id: u64,
-        identity: FacingModelRevision,
+        id: NonZeroU64,
         configuration: FacingModelConfiguration,
     ) -> Self {
         Self {
             organization_id,
-            identity: Some(identity),
+            id: Some(id),
             configuration,
             router_id: None,
             rules: Vec::new(),
@@ -92,8 +85,8 @@ impl FacingModel {
         self.organization_id
     }
 
-    pub fn revision(&self) -> Option<FacingModelRevision> {
-        self.identity
+    pub fn id(&self) -> Option<NonZeroU64> {
+        self.id
     }
 
     pub fn configuration(&self) -> &FacingModelConfiguration {
@@ -107,11 +100,7 @@ impl FacingModel {
             }
         };
         self.router_id = Some(id);
-        self.identity = Some(FacingModelRevision {
-            resource_id: id,
-            row_id: id,
-            revision: NonZeroU64::MIN,
-        });
+        self.id = Some(id);
         Ok(())
     }
 }

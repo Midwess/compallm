@@ -117,6 +117,12 @@ pub(in crate::llm::text) struct TextResponseWriter {
     failed: bool,
 }
 
+pub(in crate::llm::text) enum StringPart<'a> {
+    Open(&'a str),
+    Text(&'a str),
+    Close,
+}
+
 impl TextResponseWriter {
     pub(in crate::llm::text) fn failed(&self) -> bool {
         self.failed
@@ -170,7 +176,7 @@ impl TextResponseWriter {
         Self::advance(status, written)
     }
 
-    fn token(
+    pub(in crate::llm::text) fn token(
         &mut self,
         mut token: JsonToken<'_>,
         output: &mut [u8],
@@ -180,6 +186,22 @@ impl TextResponseWriter {
             .json
             .next(Some(&mut token), &mut output[*written..])
             .inspect_err(|_| self.failed = true)?;
+        Self::advance(status, written)
+    }
+
+    pub(in crate::llm::text) fn string(
+        &mut self,
+        part: StringPart<'_>,
+        output: &mut [u8],
+        written: &mut usize,
+    ) -> Result<bool, EncoderError> {
+        let output = &mut output[*written..];
+        let status = match part {
+            StringPart::Open(key) => self.json.open_string(key, output),
+            StringPart::Text(text) => self.json.append_string(text, output),
+            StringPart::Close => self.json.close_string(output),
+        }
+        .inspect_err(|_| self.failed = true)?;
         Self::advance(status, written)
     }
 

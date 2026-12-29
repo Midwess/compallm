@@ -16,10 +16,18 @@ use std::{
 const IDLE_LIMIT: usize = 32;
 
 /// The pools of one orchestrator, used by dispatches on its thread.
-#[derive(Default)]
-pub(super) struct Pools {
-    pub(super) scratch: Pool<Scratch>,
+pub(super) struct Pools<E: 'static> {
+    pub(super) scratch: Pool<Scratch<E>>,
     pub(super) wake_sets: Pool<WakeSet>,
+}
+
+impl<E: 'static> Default for Pools<E> {
+    fn default() -> Self {
+        Self {
+            scratch: Pool::default(),
+            wake_sets: Pool::default(),
+        }
+    }
 }
 
 /// Values that dispatches on one thread borrow and return.
@@ -47,14 +55,26 @@ impl<T> Default for Pool<T> {
 }
 
 /// Buffers of the emitting executor.
-#[derive(Default)]
-pub(super) struct Scratch {
+pub(super) struct Scratch<E: 'static> {
     pub(super) invocations: Invocations,
     pub(super) backlog: VecDeque<EventBlocks>,
-    pub(super) handlers: Vec<Running<'static>>,
+    pub(super) handlers: Vec<Running<'static, E>>,
     pub(super) counts: Vec<usize>,
     pub(super) running: SystemBits,
     pub(super) released: SystemBits,
+}
+
+impl<E: 'static> Default for Scratch<E> {
+    fn default() -> Self {
+        Self {
+            invocations: Vec::new(),
+            backlog: VecDeque::new(),
+            handlers: Vec::new(),
+            counts: Vec::new(),
+            running: SystemBits::default(),
+            released: SystemBits::default(),
+        }
+    }
 }
 
 impl<T: Default> Pool<T> {

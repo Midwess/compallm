@@ -1,7 +1,7 @@
 use crate::json::JsonView;
 use crate::llm::text::component::{
-    CitationFormat, Collection, Content, ObjectMessage, ReasoningDetail, ReasoningDetailContent,
-    ResponseError, ResponseMessage, ResponseUsage, Role,
+    CitationFormat, Collection, Content, ObjectMessage, PromptTokensDetails, ReasoningDetail,
+    ReasoningDetailContent, ResponseError, ResponseMessage, ResponseUsage, Role,
 };
 use serde::ser::SerializeSeq;
 use serde::{Serialize, Serializer};
@@ -365,7 +365,7 @@ pub(in crate::llm::text::protocol::openai_response::response) struct UsageOutput
     output_tokens: u64,
     total_tokens: u64,
     #[serde(skip_serializing_if = "Option::is_none")]
-    input_tokens_details: Option<&'a JsonView<S>>,
+    input_tokens_details: Option<&'a PromptTokensDetails<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     output_tokens_details: Option<&'a JsonView<S>>,
 }

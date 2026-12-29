@@ -9,6 +9,7 @@ use std::{
 const MANUAL_MODULES: &[&str] = &[
     "integrated_models",
     "integrated_providers",
+    "object_locks",
     "router_routes",
     "routers",
     "facing_models",

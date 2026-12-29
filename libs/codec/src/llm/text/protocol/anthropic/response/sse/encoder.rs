@@ -122,7 +122,7 @@ impl<'a, S: AsRef<str>> TryFrom<&'a SSETextResponseComponent<S>> for Chunk<'a> {
                     {
                         Some((id.as_ref(), name.as_ref()))
                     }
-                    (None, None) if arguments.is_some() && call.kind.is_none() => None,
+                    (None, None) if arguments.is_some() => None,
                     _ => return Err(EncoderError::InvalidInput("incomplete tool delta")),
                 };
                 if text.is_some() {

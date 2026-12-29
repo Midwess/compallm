@@ -1,0 +1,13 @@
+[package]
+name = "object-lock"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+compallm-core.workspace = true
+compallm-postgres.workspace = true
+
+[lints]
+workspace = true

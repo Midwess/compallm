@@ -1,5 +1,5 @@
 [workspace]
-members = ["geolocation", "libs/db-context", "libs/query-derive", "libs/query", "libs/validation-derive", "api", "libs/core", "libs/postgres", "libs/utils", "libs/mailing", "libs/codec", "libs/serde-rules", "libs/storage", "libs/file-temp", "test", "router", "sec", "sec/stream-events"]
+members = ["geolocation", "libs/db-context", "libs/query-derive", "libs/query", "libs/validation-derive", "api", "libs/core", "libs/postgres", "libs/utils", "libs/mailing", "libs/codec", "libs/serde-rules", "libs/storage", "libs/file-temp", "test", "router", "sec", "sec/stream-events", "libs/object-lock"]
 resolver = "3"
 
 [workspace.package]
@@ -29,6 +29,7 @@ validify = { version = "2", default-features = false }
 futures-util = { version = "0.3", default-features = false }
 compallm-core = { path = "libs/core", default-features = false }
 compallm-postgres = { path = "libs/postgres", default-features = false }
+object-lock = { path = "libs/object-lock" }
 compallm-utils = { path = "libs/utils", default-features = false }
 compallm-mailing = { path = "libs/mailing", default-features = false }
 compallm-storage = { path = "libs/storage", default-features = false }
@@ -50,7 +51,7 @@ subtle = { version = "2", default-features = false }
 thiserror = { version = "2", default-features = false }
 axum = { version = "0.8", default-features = false }
 clap = { version = "4", default-features = false }
-hero = { package = "midwess-hero", version = "1", default-features = false }
+hero = { package = "midwess-hero", version = "1.7.0", default-features = false }
 loco-rs = { version = "1", default-features = false }
 sea-orm = { version = "2", default-features = false }
 sea-orm-migration = { version = "2", default-features = false }

@@ -12,7 +12,7 @@ impl TryFrom<&FacingModel> for Resource {
         Self::new(
             EntityType::FacingModel,
             model.organization_id(),
-            model.revision().map_or(0, |value| value.resource_id.get()),
+            model.id().map_or(0, std::num::NonZeroU64::get),
             HashMap::from([(
                 "enabled".into(),
                 RestrictedExpression::new_bool(model.configuration().enabled),

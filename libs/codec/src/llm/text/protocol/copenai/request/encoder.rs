@@ -60,14 +60,11 @@ impl<'model> CompatibleOpenAIRequestEncoder<'model> {
 
     fn configured_reasoning(&self) -> ConfiguredReasoning {
         let reasoning = self.reasoning.unwrap_or_default();
+        let effort = self.reasoning_effort.or(reasoning.effort);
         ConfiguredReasoning {
             enabled: reasoning.enabled,
-            effort: self.reasoning_effort,
-            max_tokens: self
-                .reasoning_effort
-                .is_none()
-                .then_some(reasoning.max_tokens)
-                .flatten(),
+            effort,
+            max_tokens: effort.is_none().then_some(reasoning.max_tokens).flatten(),
             exclude: reasoning.exclude,
         }
     }
@@ -180,7 +177,14 @@ impl CompatibleOpenAIRequestEncoder<'_> {
             return Ok(EncoderStatus::Finished { written: 0 });
         }
         if let Some(component) = component.as_deref() {
-            let field = Field::from(component);
+            let field = Field::for_component(component);
+            let Some(field) = field else {
+                if self.request.field().is_some() {
+                    self.request.poison();
+                    return Err(RequestEncodeError::InvalidState);
+                }
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            };
             if self.request.field().is_none() {
                 match component {
                     C::Model(value)
@@ -246,13 +250,11 @@ impl CompatibleOpenAIRequestEncoder<'_> {
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
             Some(C::Reasoning(value)) => {
-                let mut value = *value;
-                value.effort = None;
-                if ReasoningWire::validate(&value).is_err() {
+                if ReasoningWire::validate(value).is_err() {
                     self.request.poison();
                     return Err(RequestEncodeError::InvalidState);
                 }
-                self.reasoning = Some(value);
+                self.reasoning = Some(*value);
                 let value = self.configured_reasoning();
                 let result = self.request.encode_value(Some("reasoning"), &value, output);
                 return self.complete_component(result);
@@ -282,16 +284,9 @@ impl CompatibleOpenAIRequestEncoder<'_> {
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(C::StreamOptions(None)) => JsonToken::ValueNull(Some("stream_options")),
-            Some(
-                C::PreviousResponseId(_)
-                | C::PreviousCompletionId(_)
-                | C::Store(_)
-                | C::Include(_)
-                | C::ConversationId(_)
-                | C::CacheControl(_),
-            ) => {
-                self.request.clear_field();
-                return Ok(EncoderStatus::ComponentFinished { written: 0 });
+            Some(_) => {
+                self.request.poison();
+                return Err(RequestEncodeError::InvalidState);
             }
             None => {
                 let result = self.finalize(output);
@@ -309,7 +304,6 @@ impl CompatibleOpenAIRequestEncoder<'_> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
     Model,
-    PreviousResponseId,
     Messages,
     Tools,
     ToolChoice,
@@ -325,17 +319,11 @@ enum Field {
     StreamOptions,
 }
 
-impl<S> From<&TextRequestComponent<S>> for Field {
-    fn from(component: &TextRequestComponent<S>) -> Self {
+impl Field {
+    fn for_component<S>(component: &TextRequestComponent<S>) -> Option<Self> {
         use TextRequestComponent as C;
-        match component {
+        Some(match component {
             C::Model(_) => Self::Model,
-            C::PreviousResponseId(_)
-            | C::PreviousCompletionId(_)
-            | C::Store(_)
-            | C::Include(_)
-            | C::ConversationId(_)
-            | C::CacheControl(_) => Self::PreviousResponseId,
             C::Message(_) => Self::Messages,
             C::Tools(_) => Self::Tools,
             C::ToolChoice(_) => Self::ToolChoice,
@@ -349,16 +337,14 @@ impl<S> From<&TextRequestComponent<S>> for Field {
             C::Provider(_) => Self::Provider,
             C::Stream(_) => Self::Stream,
             C::StreamOptions(_) => Self::StreamOptions,
-        }
+            _ => return None,
+        })
     }
-}
 
-impl Field {
     fn key(self) -> Option<&'static str> {
         Some(match self {
             Self::Messages => return None,
             Self::Model => "model",
-            Self::PreviousResponseId => return None,
             Self::Tools => "tools",
             Self::ToolChoice => "tool_choice",
             Self::ParallelToolCalls => "parallel_tool_calls",

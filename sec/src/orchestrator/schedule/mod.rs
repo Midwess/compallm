@@ -21,14 +21,21 @@ use system_schedule::SystemSchedule;
 const EVENTS_PER_YIELD: usize = 16;
 
 /// A compiled async schedule that can be shared by multiple entities.
-pub struct Orchestrator {
-    schedule: SystemSchedule,
-    pools: Pools,
+pub struct Orchestrator<Error: 'static = io::Error> {
+    schedule: SystemSchedule<Error>,
+    pools: Pools<Error>,
     thread: PhantomData<Rc<()>>,
 }
 
 impl Orchestrator {
     pub fn new(declarations: impl OrderedEvents) -> io::Result<Self> {
+        Self::with_error(declarations)
+    }
+}
+
+impl<Error: From<io::Error> + 'static> Orchestrator<Error> {
+    /// Builds a schedule whose handlers and dispatches share a custom error type.
+    pub fn with_error(declarations: impl OrderedEvents<Error>) -> io::Result<Self> {
         let mut schedule = SystemSchedule::default();
         declarations.build(&mut schedule)?;
         schedule.compile_conflicts();
@@ -48,7 +55,7 @@ impl Orchestrator {
         event: &impl Any,
         components: &mut Components,
         world: &World,
-    ) -> impl Future<Output = io::Result<()>> {
+    ) -> impl Future<Output = Result<(), Error>> {
         self.dispatch_with_polling(event, components, world, HandlerPolling::Auto)
     }
 
@@ -59,7 +66,7 @@ impl Orchestrator {
         components: &mut Components,
         world: &World,
         polling: HandlerPolling,
-    ) -> impl Future<Output = io::Result<()>> {
+    ) -> impl Future<Output = Result<(), Error>> {
         let (components, storage) = components.dispatch_parts();
         executor::run(
             &self.schedule,
@@ -87,7 +94,7 @@ impl Orchestrator {
         components: &mut Components,
         world: &World,
         mut observe: O,
-    ) -> io::Result<()> {
+    ) -> Result<(), Error> {
         let state = O::bind()?;
         loop {
             for _ in 0..EVENTS_PER_YIELD {

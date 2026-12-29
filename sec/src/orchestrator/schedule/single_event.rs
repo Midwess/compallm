@@ -8,7 +8,6 @@ use super::{
 };
 use std::{
     future::{Future, poll_fn},
-    io,
     ops::Range,
     pin::Pin,
     task::{Context, Poll},
@@ -18,8 +17,8 @@ use std::{
 ///
 /// The returned future owns the group's state directly. An `async fn` would also
 /// keep a second copy of its arguments and pointers from the poll closure to them.
-pub(super) fn run_group<'a>(
-    schedule: &'a SystemSchedule,
+pub(super) fn run_group<'a, E: 'static>(
+    schedule: &'a SystemSchedule<E>,
     step: Range<usize>,
     components: &'a ComponentValues,
     world: &'a World,
@@ -27,7 +26,7 @@ pub(super) fn run_group<'a>(
     storage: &'a FutureStorage,
     wake_sets: &'a Pool<WakeSet>,
     polling: HandlerPolling,
-) -> impl Future<Output = io::Result<()>> + 'a {
+) -> impl Future<Output = Result<(), E>> + 'a {
     // The handler futures live in the entity's arena, which resets before every step,
     // so the dispatch future holds a slice reference instead of eight inline slots.
     let mut futures = storage.slots(step.len());

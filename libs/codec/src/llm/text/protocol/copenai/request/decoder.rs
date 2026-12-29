@@ -22,19 +22,42 @@ enum Field {
     StreamOptions,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CompatibleOpenAIRequestDecoderConfiguration {
+    pub allow_matching_token_limit_aliases: bool,
+}
+
+#[derive(Debug)]
+enum TokenLimit {
+    Legacy(u32),
+    Completion(u32),
+    Both,
+}
+
 #[derive(Debug)]
 pub struct CompatibleOpenAIRequestDecoder {
     request: TextRequestDecoder<Field>,
-    have_token_limit: bool,
+    configuration: CompatibleOpenAIRequestDecoderConfiguration,
+    token_limit: Option<TokenLimit>,
+    have_reasoning: bool,
     have_model: bool,
     have_messages: bool,
 }
 
 impl CompatibleOpenAIRequestDecoder {
     pub fn new(json: JsonDecoder) -> Self {
+        Self::with_configuration(json, Default::default())
+    }
+
+    pub fn with_configuration(
+        json: JsonDecoder,
+        configuration: CompatibleOpenAIRequestDecoderConfiguration,
+    ) -> Self {
         Self {
             request: TextRequestDecoder::new(json),
-            have_token_limit: false,
+            configuration,
+            token_limit: None,
+            have_reasoning: false,
             have_model: false,
             have_messages: false,
         }
@@ -88,6 +111,46 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                             "tool_choice" => Field::ToolChoice,
                             _ => return Err(DecoderError::Unsupported("request object")),
                         },
+                        JsonToken::ValueNumber(
+                            Some(key @ ("max_tokens" | "max_completion_tokens")),
+                            value,
+                        ) => {
+                            let value = value
+                                .as_u64()
+                                .and_then(|value| u32::try_from(value).ok())
+                                .filter(|value| *value > 0)
+                                .ok_or(DecoderError::InvalidInput("invalid token limit"))?;
+                            let limit = if key == "max_tokens" {
+                                TokenLimit::Legacy(value)
+                            } else {
+                                TokenLimit::Completion(value)
+                            };
+                            match (&self.token_limit, limit) {
+                                (None, limit) => {
+                                    self.token_limit = Some(limit);
+                                    self.request.complete();
+                                    return Ok(DecoderStatus::Component(C::MaxTokens(value)));
+                                }
+                                (
+                                    Some(TokenLimit::Legacy(first)),
+                                    TokenLimit::Completion(second),
+                                )
+                                | (
+                                    Some(TokenLimit::Completion(first)),
+                                    TokenLimit::Legacy(second),
+                                ) if self.configuration.allow_matching_token_limit_aliases
+                                    && *first == second =>
+                                {
+                                    self.token_limit = Some(TokenLimit::Both);
+                                    continue;
+                                }
+                                _ => {
+                                    return Err(DecoderError::InvalidInput(
+                                        "conflicting token limits",
+                                    ));
+                                }
+                            }
+                        }
                         _ => {
                             if matches!(
                                 self.request.current(source)?,
@@ -143,18 +206,6 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                     }
                     JsonToken::ValueNull(Some("stop")) => C::Stop(Stop::Null),
                     JsonToken::ValueNull(Some("stream_options")) => C::StreamOptions(None),
-                    JsonToken::ValueNumber(Some("max_tokens" | "max_completion_tokens"), value) => {
-                        if self.have_token_limit {
-                            return Err(DecoderError::InvalidInput("conflicting token limits"));
-                        }
-                        let value = value
-                            .as_u64()
-                            .and_then(|value| u32::try_from(value).ok())
-                            .filter(|value| *value > 0)
-                            .ok_or(DecoderError::InvalidInput("invalid token limit"))?;
-                        self.have_token_limit = true;
-                        C::MaxTokens(value)
-                    }
                     JsonToken::ValueNumber(Some("top_p"), value) => {
                         let value = value
                             .as_f64()
@@ -170,6 +221,15 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                     ),
                     JsonToken::ValueString(Some("model" | "stop"), _) => {
                         return Err(DecoderError::InvalidInput("invalid request text"));
+                    }
+                    JsonToken::ValueString(Some("reasoning_effort"), value) => {
+                        C::Reasoning(Reasoning {
+                            effort: Some(
+                                ReasoningWire::parse_effort(value)
+                                    .map_err(DecoderError::InvalidInput)?,
+                            ),
+                            ..Reasoning::default()
+                        })
                     }
                     _ => return Err(DecoderError::Unsupported("request scalar")),
                 };
@@ -210,6 +270,12 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                 )),
             },
         };
+        if matches!(component, C::Reasoning(_)) {
+            if self.have_reasoning {
+                return Err(DecoderError::InvalidInput("conflicting reasoning settings"));
+            }
+            self.have_reasoning = true;
+        }
         self.request.complete();
         Ok(DecoderStatus::Component(component))
     }

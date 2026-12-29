@@ -47,6 +47,7 @@ struct State {
     block: Option<u32>,
     block_kind: BlockKind,
     next_index: u32,
+    unsigned_thinking: bool,
     hosted_start: String,
     hosted_args: String,
     hosted_complete: Vec<u8>,
@@ -64,6 +65,7 @@ impl Default for State {
             block: None,
             block_kind: BlockKind::Text,
             next_index: 0,
+            unsigned_thinking: false,
             hosted_start: String::new(),
             hosted_args: String::new(),
             hosted_complete: Vec::new(),
@@ -188,6 +190,7 @@ impl State {
             "content_block_start"
                 if self.started
                     && !self.stopping
+                    && !self.unsigned_thinking
                     && self.block.is_none()
                     && event.index == Some(self.next_index) =>
             {
@@ -245,7 +248,7 @@ impl State {
                         let Text(text) = block
                             .thinking
                             .ok_or(E::InvalidEvent("missing thinking text"))?;
-                        if !matches!(block.signature, Some(Text(""))) {
+                        if !matches!(block.signature, None | Some(Text(""))) {
                             return Err(E::InvalidEvent(
                                 "expected empty initial thinking signature",
                             ));
@@ -305,9 +308,8 @@ impl State {
             }
 
             "content_block_stop" if self.block.is_some() && event.index == self.block => {
-                if matches!(self.block_kind, BlockKind::Thinking { signed: false }) {
-                    return Err(E::InvalidEvent("missing thinking signature"));
-                }
+                self.unsigned_thinking |=
+                    matches!(self.block_kind, BlockKind::Thinking { signed: false });
                 self.block = None;
                 self.next_index = self
                     .next_index
@@ -323,6 +325,14 @@ impl State {
                 let delta = event
                     .delta
                     .ok_or(E::InvalidEvent("missing message delta"))?;
+                if self.unsigned_thinking
+                    && delta
+                        .stop_reason
+                        .as_ref()
+                        .is_some_and(|Text(reason)| *reason != "max_tokens")
+                {
+                    return Err(E::InvalidEvent("missing thinking signature"));
+                }
                 if let Some(usage) = event.usage {
                     self.usage.update(usage);
                 }

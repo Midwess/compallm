@@ -29,7 +29,7 @@ pub struct LlmToken {
 }
 
 impl LlmToken {
-    pub const PREFIX: &str = "sk-compallm-v1.";
+    pub const PREFIX: &str = "sk-";
     const MAX_ENCODED_BYTES: usize = 512;
 
     pub fn verification_key(auth_secret: &[u8]) -> Result<[u8; 32], AuthError> {

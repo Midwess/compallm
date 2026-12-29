@@ -188,9 +188,16 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 && !self.instructions_written
                 && !self.request.messages_started()
             {
-                Field::Instructions
+                Some(Field::Instructions)
             } else {
-                Field::from(component)
+                Field::for_component(component)
+            };
+            let Some(field) = field else {
+                if self.request.field().is_some() {
+                    self.request.poison();
+                    return Err(RequestEncodeError::InvalidState);
+                }
+                return Ok(EncoderStatus::ComponentFinished { written: 0 });
             };
             if self.request.field().is_none() {
                 match component {
@@ -307,7 +314,7 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 return Ok(EncoderStatus::ComponentFinished { written: 0 });
             }
             Some(C::Reasoning(value)) => {
-                self.reasoning_effort = self.reasoning_effort.or(value.effort);
+                self.reasoning_effort = self.reasoning_effort.or(value.openai_effort());
                 if let Some(effort) = self.reasoning_effort {
                     let name = EffortWire::name(effort).ok_or_else(|| {
                         self.request.poison();
@@ -324,17 +331,6 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 Some("top_p"),
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
-            Some(
-                C::TopK(_)
-                | C::Provider(_)
-                | C::Stop(_)
-                | C::StreamOptions(_)
-                | C::PreviousCompletionId(_)
-                | C::CacheControl(_),
-            ) => {
-                self.request.clear_field();
-                return Ok(EncoderStatus::ComponentFinished { written: 0 });
-            }
             Some(C::ResponseFormat(value)) => {
                 let result =
                     self.request
@@ -342,6 +338,10 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 return self.complete_component(result);
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
+            Some(_) => {
+                self.request.poison();
+                return Err(RequestEncodeError::InvalidState);
+            }
             None => {
                 let result = self.finalize(output);
                 if result.is_err() {
@@ -364,7 +364,6 @@ enum Field {
     Model,
     Instructions,
     PreviousResponseId,
-    PreviousCompletionId,
     Conversation,
     Store,
     Include,
@@ -375,21 +374,16 @@ enum Field {
     MaxTokens,
     Reasoning,
     TopP,
-    TopK,
-    Stop,
     ResponseFormat,
-    Provider,
     Stream,
-    StreamOptions,
 }
 
-impl<S> From<&TextRequestComponent<S>> for Field {
-    fn from(component: &TextRequestComponent<S>) -> Self {
+impl Field {
+    fn for_component<S>(component: &TextRequestComponent<S>) -> Option<Self> {
         use TextRequestComponent as C;
-        match component {
+        Some(match component {
             C::Model(_) => Self::Model,
             C::PreviousResponseId(_) => Self::PreviousResponseId,
-            C::PreviousCompletionId(_) | C::CacheControl(_) => Self::PreviousCompletionId,
             C::ConversationId(_) => Self::Conversation,
             C::Store(_) => Self::Store,
             C::Include(_) => Self::Include,
@@ -400,12 +394,9 @@ impl<S> From<&TextRequestComponent<S>> for Field {
             C::MaxTokens(_) => Self::MaxTokens,
             C::Reasoning(_) => Self::Reasoning,
             C::TopP(_) => Self::TopP,
-            C::TopK(_) => Self::TopK,
-            C::Stop(_) => Self::Stop,
             C::ResponseFormat(_) => Self::ResponseFormat,
-            C::Provider(_) => Self::Provider,
             C::Stream(_) => Self::Stream,
-            C::StreamOptions(_) => Self::StreamOptions,
-        }
+            _ => return None,
+        })
     }
 }

@@ -50,21 +50,21 @@ pub async fn remove_route(
             .find_by_id(org, facing_model_id)
             .await
             .map_err(|_| Error::internal())?
-            .ok_or_else(Error::facing_model_revision_conflict)?,
+            .ok_or_else(Error::facing_model_route_conflict)?,
     );
     if !model.owns_router(router_id) {
-        return Err(Error::facing_model_revision_conflict());
+        return Err(Error::facing_model_route_conflict());
     }
     let router = routers
         .find_by_id(org, router_id)
         .await
         .map_err(|_| Error::internal())?
-        .ok_or_else(Error::facing_model_revision_conflict)?;
+        .ok_or_else(Error::facing_model_route_conflict)?;
     let route = router
         .routes()
         .iter()
         .find(|route| route.id() == route_id)
-        .ok_or_else(Error::facing_model_revision_conflict)?;
+        .ok_or_else(Error::facing_model_route_conflict)?;
     model
         .0
         .for_action(Action::FacingModelConfigurationUpdate)
@@ -74,20 +74,12 @@ pub async fn remove_route(
         .for_action(Action::FacingModelRouteRemove)
         .check_permission(&permission)
         .map_err(AuthorizationError::from)?;
-    let remaining: Vec<_> = router
-        .routes()
-        .iter()
-        .filter(|route| route.id() != route_id)
-        .cloned()
-        .collect();
-    let revised = models
-        .replace_routes(model.0, router_id, &remaining)
+    let updated = models
+        .remove_route(org, facing_model_id, router_id, route_id)
         .await
         .map_err(|error| match error {
-            FacingModelRepositoryError::RevisionConflict | FacingModelRepositoryError::NotFound => {
-                Error::facing_model_revision_conflict()
-            }
+            FacingModelRepositoryError::NotFound => Error::facing_model_route_conflict(),
             _ => Error::internal(),
         })?;
-    Ok(FacingModel(revised).into())
+    Ok(FacingModel(updated).into())
 }

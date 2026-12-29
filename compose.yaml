@@ -6,7 +6,7 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: "postgres://root:shh@${VANGUARD_POSTGRES_HOST:-192.168.67.1}:7887/vanguard"
-      VANGUARD_PROXY_ADD "0.0.0.0:8080"
+      VANGUARD_PROXY_ADDR: "0.0.0.0:8080"
       PORTS: "8080 proxy cleartext"
       VANGUARD_ADMIN_ADDR: "0.0.0.0:8081"
       VANGUARD_DEVELOPMENT_MODE: "true"

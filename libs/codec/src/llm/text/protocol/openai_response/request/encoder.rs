@@ -1,11 +1,13 @@
 use super::component::{
     ChoiceOutput, EffortWire, MessageOutput, ReasoningOutput, TextOutput, ToolsOutput,
 };
+use super::fallback;
 use crate::encoder::{Encoder, EncoderStatus};
-use crate::json::{JsonEncoder, JsonToken};
-use crate::llm::text::component::TextRequestComponent;
+use crate::json::{JsonEncoder, JsonToken, JsonView};
+use crate::llm::text::component::{Content, Setting, TextRequestComponent, WebSearch};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::fallback::{Items, append_tool, member, openai_setting, own_search};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct OpenAIResponseRequestEncoderConfiguration<'model> {
@@ -24,6 +26,11 @@ pub struct OpenAIResponseRequestEncoder<'model> {
     reasoning_written: bool,
     instructions_written: bool,
     continuation_written: Option<Field>,
+    tools_written: bool,
+    text_written: bool,
+    search: Option<WebSearch>,
+    verbosity: Option<String>,
+    items: Items,
 }
 
 impl<'model> OpenAIResponseRequestEncoder<'model> {
@@ -41,6 +48,11 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
             reasoning_written: false,
             instructions_written: false,
             continuation_written: None,
+            tools_written: false,
+            text_written: false,
+            search: None,
+            verbosity: None,
+            items: Items::default(),
         }
     }
 
@@ -52,16 +64,28 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
         let TextRequestComponent::Message(message) = component else {
             return Err(RequestEncodeError::InvalidState);
         };
-        if message.reasoning.is_some() || message.reasoning_content.is_some() {
-            return Err(RequestEncodeError::InvalidState);
+        if self.items.active() {
+            let status = self.items.write(&mut self.request, output)?;
+            self.has_messages |= matches!(status, EncoderStatus::ComponentFinished { .. });
+            return Ok(status);
         }
-        let reasoning = MessageOutput::reasoning_output(message)
-            .map_err(|_| RequestEncodeError::InvalidState)?;
-        let prefix = usize::from(reasoning.is_some());
+        let reasoning = MessageOutput::reasoning_output(message);
+        let prefix = usize::from(matches!(reasoning, Ok(Some(_))));
         let count = MessageOutput::item_count(message) + prefix;
-        if count == 0 {
-            return Err(RequestEncodeError::InvalidState);
+        let strict = message.reasoning.is_none()
+            && message.reasoning_content.is_none()
+            && reasoning.is_ok()
+            && count != 0
+            && !has_files(message)
+            && (prefix..count)
+                .all(|index| MessageOutput::try_from((message, index - prefix)).is_ok());
+        if !strict {
+            self.items.start(fallback::output_items(message)?);
+            let status = self.items.write(&mut self.request, output)?;
+            self.has_messages |= matches!(status, EncoderStatus::ComponentFinished { .. });
+            return Ok(status);
         }
+        let reasoning = reasoning.map_err(|_| RequestEncodeError::InvalidState)?;
         let mut written = match self.request.prepare_messages(output)? {
             EncoderStatus::ComponentFinished { written } => written,
             status => return Ok(status),
@@ -151,6 +175,46 @@ impl<'model> OpenAIResponseRequestEncoder<'model> {
                 _ => return Err(RequestEncodeError::InvalidState),
             }
         }
+        if let Some(search) = &self.search {
+            match self.request.encode_value(
+                Some("tools"),
+                &[SearchTool::from(search)],
+                &mut output[written..],
+            )? {
+                EncoderStatus::ComponentFinished { written: count } => {
+                    written += count;
+                    self.search = None;
+                }
+                EncoderStatus::NeedOutput { written: count } => {
+                    return Ok(EncoderStatus::NeedOutput {
+                        written: written + count,
+                    });
+                }
+                _ => return Err(RequestEncodeError::InvalidState),
+            }
+        }
+        if let Some(verbosity) = &self.verbosity {
+            #[derive(serde::Serialize)]
+            struct Text<'a> {
+                verbosity: &'a str,
+            }
+            match self.request.encode_value(
+                Some("text"),
+                &Text { verbosity },
+                &mut output[written..],
+            )? {
+                EncoderStatus::ComponentFinished { written: count } => {
+                    written += count;
+                    self.verbosity = None;
+                }
+                EncoderStatus::NeedOutput { written: count } => {
+                    return Ok(EncoderStatus::NeedOutput {
+                        written: written + count,
+                    });
+                }
+                _ => return Err(RequestEncodeError::InvalidState),
+            }
+        }
         match self.request.close(&mut output[written..])? {
             EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
                 written: written + count,
@@ -184,7 +248,7 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
             return Ok(EncoderStatus::Finished { written: 0 });
         }
         if let Some(component) = component.as_deref() {
-            let field = if matches!(component, C::Message(message) if message.role == crate::llm::text::component::Role::System)
+            let field = if matches!(component, C::Message(message) if message.role == crate::llm::text::component::Role::System && matches!(message.content, Some(Content::Text(_))))
                 && !self.instructions_written
                 && !self.request.messages_started()
             {
@@ -277,14 +341,19 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 return self.complete_component(result);
             }
             Some(component @ C::Tools(_)) => {
-                let result = self.request.encode_value(
-                    Some("tools"),
-                    &ToolsOutput(match component {
-                        C::Tools(value) => value,
-                        _ => unreachable!(),
-                    }),
-                    output,
-                );
+                let tools = ToolsOutput(match component {
+                    C::Tools(value) => value,
+                    _ => unreachable!(),
+                });
+                let result = match &self.search {
+                    None => self.request.encode_value(Some("tools"), &tools, output),
+                    Some(search) => append_tool(&tools, &SearchTool::from(search))
+                        .and_then(|tools| self.request.encode_value(Some("tools"), &tools, output)),
+                };
+                if matches!(result, Ok(EncoderStatus::ComponentFinished { .. })) {
+                    self.tools_written = true;
+                    self.search = None;
+                }
                 return self.complete_component(result);
             }
             Some(C::ToolChoice(choice)) => JsonToken::ValueString(
@@ -332,12 +401,34 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
                 serde_json::Number::from_f64(*value).ok_or(RequestEncodeError::InvalidState)?,
             ),
             Some(C::ResponseFormat(value)) => {
-                let result =
-                    self.request
-                        .encode_value(Some("text"), &TextOutput::from(value), output);
+                let text = TextOutput::from(value).with_verbosity(self.verbosity.as_deref());
+                let result = self.request.encode_value(Some("text"), &text, output);
+                if matches!(result, Ok(EncoderStatus::ComponentFinished { .. })) {
+                    self.text_written = true;
+                    self.verbosity = None;
+                }
                 return self.complete_component(result);
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
+            Some(C::Setting(setting)) => {
+                let result = match setting {
+                    Setting::WebSearch(search) if !self.tools_written => {
+                        self.search = Some(own_search(search));
+                        Ok(EncoderStatus::ComponentFinished { written: 0 })
+                    }
+                    Setting::WebSearch(_) => Err(RequestEncodeError::InvalidState),
+                    // `text` holds both settings and can be written only once.
+                    Setting::Verbosity(value) if !self.text_written => {
+                        self.verbosity = Some(value.as_ref().to_owned());
+                        Ok(EncoderStatus::ComponentFinished { written: 0 })
+                    }
+                    setting => match openai_setting(setting) {
+                        Some((key, value)) => self.request.encode_value(Some(key), &value, output),
+                        None => Ok(EncoderStatus::ComponentFinished { written: 0 }),
+                    },
+                };
+                return self.complete_component(result);
+            }
             Some(_) => {
                 self.request.poison();
                 return Err(RequestEncodeError::InvalidState);
@@ -359,6 +450,61 @@ impl<S: serde::Serialize + AsRef<str>> Encoder<TextRequestComponent<S>>
     }
 }
 
+fn has_files<S>(message: &crate::llm::text::component::Message<S>) -> bool {
+    use crate::llm::text::component::ObjectMessage as Part;
+    let parts = match &message.content {
+        Some(Content::Array(parts)) => parts.as_slice(),
+        Some(Content::Object(part)) => std::slice::from_ref(part),
+        _ => &[],
+    };
+    parts
+        .iter()
+        .any(|part| !matches!(part, Part::Text { .. } | Part::Image { .. }))
+}
+
+#[derive(serde::Serialize)]
+struct SearchTool<'a> {
+    #[serde(rename = "type")]
+    kind: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    search_context_size: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    user_location: Option<SearchLocation<'a>>,
+}
+
+#[derive(serde::Serialize)]
+struct SearchLocation<'a> {
+    #[serde(rename = "type")]
+    kind: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    city: Option<JsonView<&'a str>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    region: Option<JsonView<&'a str>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    country: Option<JsonView<&'a str>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    timezone: Option<JsonView<&'a str>>,
+}
+
+impl<'a> From<&'a WebSearch> for SearchTool<'a> {
+    fn from(search: &'a WebSearch) -> Self {
+        Self {
+            kind: "web_search",
+            search_context_size: search.context_size.as_deref(),
+            user_location: search.location.as_ref().map(|location| {
+                let location = location.borrowed();
+                SearchLocation {
+                    kind: "approximate",
+                    city: member(location, "city"),
+                    region: member(location, "region"),
+                    country: member(location, "country"),
+                    timezone: member(location, "timezone"),
+                }
+            }),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Field {
     Model,
@@ -376,6 +522,7 @@ enum Field {
     TopP,
     ResponseFormat,
     Stream,
+    Setting,
 }
 
 impl Field {
@@ -396,6 +543,7 @@ impl Field {
             C::TopP(_) => Self::TopP,
             C::ResponseFormat(_) => Self::ResponseFormat,
             C::Stream(_) => Self::Stream,
+            C::Setting(_) => Self::Setting,
             _ => return None,
         })
     }

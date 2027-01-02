@@ -119,7 +119,7 @@ fn ndjson_tool_calls_and_timings_round_trip() {
     assert_eq!(choice.finish_reason.as_deref(), Some("tool_calls"));
     assert_eq!(choice.native_finish_reason.as_deref(), Some("stop"));
     assert_eq!(
-        terminal.usage().unwrap().timing,
+        *terminal.usage().unwrap().timing.as_deref().unwrap(),
         ResponseTiming {
             total_duration: Some(100),
             load_duration: Some(10),

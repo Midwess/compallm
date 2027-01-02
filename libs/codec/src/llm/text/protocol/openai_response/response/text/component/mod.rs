@@ -1,8 +1,8 @@
 use crate::json::{JsonArgument, JsonArrayView, JsonView};
 use crate::llm::text::component::{
-    CitationFormat, Collection, Content, FunctionCall, Message, ObjectMessage, PromptTokensDetails,
-    ReasoningDetail, ReasoningDetailContent, ResponseMessage, ResponseUsage, Role, ToolCall,
-    ToolType,
+    CitationFormat, Collection, CompletionTokensDetails, Content, FunctionCall, Message,
+    ObjectMessage, PromptTokensDetails, ReasoningDetail, ReasoningDetailContent, ResponseMessage,
+    ResponseUsage, Role, ToolCall, ToolType,
 };
 use compallm_serde_rules::borrowed::Text;
 use serde::de::{Error as _, SeqAccess, Visitor};
@@ -38,7 +38,11 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
     fn try_from(value: OutputWire<'a>) -> Result<Self, Self::Error> {
         let incomplete = match value.status {
             None | Some(Text("completed")) => false,
-            Some(Text("incomplete")) if matches!(value.kind, "message" | "function_call") => true,
+            Some(Text("incomplete"))
+                if matches!(value.kind, "message" | "function_call" | "reasoning") =>
+            {
+                true
+            }
             _ => return Err("unsupported output item status"),
         };
         let id = value
@@ -71,7 +75,11 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
                 )
             }
             "reasoning" => {
-                let details = value.summary.ok_or("missing reasoning summary array")?;
+                let details = match value.summary {
+                    Some(summary) if !summary.is_empty() => summary,
+                    // Open models report their reasoning text instead of a summary.
+                    _ => Collection::Owned(value.content.unwrap_or_default().reasoning),
+                };
                 let details = if let Some(Text(data)) = value.encrypted_content {
                     let mut encrypted =
                         SummaryVisitor::detail(ReasoningDetailContent::Encrypted { data });
@@ -118,7 +126,7 @@ impl<'a> TryFrom<OutputWire<'a>> for ResponseMessage<&'a str> {
             refusal: parts.refusal,
             audio: None,
             annotations: None,
-            gemini_grounding: Default::default(),
+            gemini_grounding: None,
         })
     }
 }
@@ -183,6 +191,7 @@ impl<'de> Visitor<'de> for SummaryVisitor {
 struct Parts<'a> {
     content: Option<Content<&'a str>>,
     refusal: Option<&'a str>,
+    reasoning: Vec<ReasoningDetail<&'a str>>,
 }
 
 #[derive(Deserialize)]
@@ -282,6 +291,14 @@ impl<'de> Visitor<'de> for PartVisitor {
                 {
                     parts.refusal = Some(refusal);
                 }
+                ("reasoning_text", Some(Text(text)), None) => {
+                    parts
+                        .reasoning
+                        .push(SummaryVisitor::detail(ReasoningDetailContent::Text {
+                            text,
+                            signature: None,
+                        }));
+                }
                 _ => return Err(A::Error::custom("unsupported Responses output content")),
             }
         }
@@ -290,10 +307,10 @@ impl<'de> Visitor<'de> for PartVisitor {
 }
 
 #[derive(Deserialize)]
-pub(in crate::llm::text::protocol::openai_response::response) struct UsageWire<'a> {
+pub(in crate::llm::text) struct UsageWire<'a> {
     pub input_tokens: u64,
     pub output_tokens: u64,
-    pub total_tokens: u64,
+    pub total_tokens: Option<u64>,
     #[serde(borrow)]
     pub input_tokens_details: Option<JsonView<&'a str>>,
     #[serde(borrow)]
@@ -305,16 +322,19 @@ impl<'a> From<UsageWire<'a>> for ResponseUsage<&'a str> {
         Self {
             prompt_tokens: usage.input_tokens,
             completion_tokens: usage.output_tokens,
-            total_tokens: usage.total_tokens,
+            total_tokens: 0,
             cost: None,
             is_byok: None,
             prompt_tokens_details: usage
                 .input_tokens_details
                 .map(PromptTokensDetails::Reported),
-            completion_tokens_details: usage.output_tokens_details,
-            timing: Default::default(),
+            completion_tokens_details: usage
+                .output_tokens_details
+                .map(CompletionTokensDetails::Reported),
+            timing: None,
             cost_details: None,
         }
+        .with_reported_total(usage.total_tokens)
     }
 }
 

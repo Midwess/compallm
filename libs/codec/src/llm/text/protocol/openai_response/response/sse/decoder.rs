@@ -1,3 +1,4 @@
+use super::super::status::is_hosted_item;
 use super::component::Event;
 use super::streamed::StreamedParser;
 use crate::decoder::{Decoder, DecoderStatus};
@@ -32,6 +33,7 @@ enum ItemKind {
     Message,
     Function,
     Reasoning,
+    Hosted,
 }
 
 impl ItemKind {
@@ -40,6 +42,7 @@ impl ItemKind {
             "message" => Some(Self::Message),
             "function_call" => Some(Self::Function),
             "reasoning" => Some(Self::Reasoning),
+            kind if is_hosted_item(kind) => Some(Self::Hosted),
             _ => None,
         }
     }
@@ -53,6 +56,11 @@ pub struct OpenAIResponseSseDecoder {
     created: Option<u64>,
     active: Option<ItemKind>,
     next_index: u32,
+    /// The number of tool calls so far.
+    calls: u32,
+    /// The number of text parts in earlier items, and in the active one.
+    first_part: u32,
+    parts: u32,
     done: bool,
     decode_state: DecodeState,
 }
@@ -73,6 +81,9 @@ impl OpenAIResponseSseDecoder {
             created: None,
             active: None,
             next_index: 0,
+            calls: 0,
+            first_part: 0,
+            parts: 0,
             done: false,
             decode_state: DecodeState::default(),
         }
@@ -124,12 +135,17 @@ impl OpenAIResponseSseDecoder {
             }
         }
     }
-    fn choice(
-        index: u32,
-        output: TextDelta<&str>,
-    ) -> Collection<ResponseChoice<TextDelta<&str>, &str>, &str> {
+
+    fn count_part(&mut self, index: Option<u32>) {
+        if let Some(index) = index {
+            self.parts = self.parts.max(index.saturating_add(1));
+        }
+    }
+
+    /// The output items together are one reply, so they share a choice.
+    fn choice(output: TextDelta<&str>) -> Collection<ResponseChoice<TextDelta<&str>, &str>, &str> {
         Collection::Single(ResponseChoice {
-            index,
+            index: 0,
             output,
             finish_reason: None,
             native_finish_reason: None,
@@ -206,6 +222,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                     }
                     self.active = Some(kind);
                     if kind == ItemKind::Function {
+                        self.calls += 1;
                         break;
                     }
                 }
@@ -221,6 +238,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                     }) {
                         return Err(Self::Error::InvalidEvent("expected logprob objects"));
                     }
+                    self.count_part(event.content_index);
                     break;
                 }
                 "response.output_text.annotation.added"
@@ -230,6 +248,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                         && event.annotation_index.is_some()
                         && event.annotation.is_some() =>
                 {
+                    self.count_part(event.content_index);
                     break;
                 }
                 "response.function_call_arguments.delta"
@@ -247,6 +266,13 @@ impl Decoder for OpenAIResponseSseDecoder {
                 {
                     break;
                 }
+                "response.reasoning_text.delta"
+                    if self.active == Some(ItemKind::Reasoning)
+                        && event.output_index == Some(self.next_index)
+                        && event.delta.is_some() =>
+                {
+                    break;
+                }
                 "response.output_item.done"
                     if self.active.is_some()
                         && event.output_index == Some(self.next_index)
@@ -260,6 +286,9 @@ impl Decoder for OpenAIResponseSseDecoder {
                         item.kind == "reasoning" && item.encrypted_content.is_some()
                     });
                     self.active = None;
+                    self.first_part = self
+                        .first_part
+                        .saturating_add(std::mem::take(&mut self.parts));
                     self.next_index = self
                         .next_index
                         .checked_add(1)
@@ -306,11 +335,23 @@ impl Decoder for OpenAIResponseSseDecoder {
                 | "response.reasoning_summary_text.done"
                     if self.active == Some(ItemKind::Reasoning)
                         && event.output_index == Some(self.next_index) => {}
-                _ => {
-                    return Err(Self::Error::InvalidEvent(
-                        "unsupported or out-of-order event",
-                    ));
+                "response.created"
+                | "response.output_item.added"
+                | "response.output_item.done"
+                | "response.output_text.delta"
+                | "response.output_text.annotation.added"
+                | "response.refusal.delta"
+                | "response.function_call_arguments.delta"
+                | "response.function_call_arguments.done"
+                | "response.reasoning_text.delta"
+                | "response.reasoning_summary_text.delta"
+                | "response.reasoning_summary_text.done"
+                | "response.reasoning_summary_part.added"
+                | "response.reasoning_summary_part.done" => {
+                    return Err(Self::Error::InvalidEvent("out-of-order event"));
                 }
+                // Hosted tools report progress with events that carry no output.
+                _ => {}
             }
         }
         let event: Event<'_> = self.streamed.event()?;
@@ -331,7 +372,9 @@ impl Decoder for OpenAIResponseSseDecoder {
                 let output = if event.kind == "response.output_text.delta" {
                     TextDelta {
                         content: Some(Content::Text(value)),
-                        content_index: event.content_index,
+                        content_index: event
+                            .content_index
+                            .map(|index| self.first_part.saturating_add(index)),
                         ..TextDelta::default()
                     }
                 } else {
@@ -341,7 +384,7 @@ impl Decoder for OpenAIResponseSseDecoder {
                     }
                 };
                 Collection::Single(ResponseChoice {
-                    index: event.output_index.ok_or(Self::Error::InvalidState)?,
+                    index: 0,
                     output,
                     finish_reason: None,
                     native_finish_reason: None,
@@ -352,20 +395,19 @@ impl Decoder for OpenAIResponseSseDecoder {
                     }),
                 })
             }
-            "response.output_text.annotation.added" => Self::choice(
-                event.output_index.ok_or(Self::Error::InvalidState)?,
-                TextDelta {
-                    content_index: event.content_index,
-                    citation: event.annotation.map(|annotation| CitationDelta {
-                        format: CitationFormat::OpenAIResponses,
-                        index: event.annotation_index,
-                        value: annotation.0,
-                    }),
-                    ..TextDelta::default()
-                },
-            ),
+            "response.output_text.annotation.added" => Self::choice(TextDelta {
+                content_index: event
+                    .content_index
+                    .map(|index| self.first_part.saturating_add(index)),
+                citation: event.annotation.map(|annotation| CitationDelta {
+                    format: CitationFormat::OpenAIResponses,
+                    index: event.annotation_index,
+                    value: annotation.0,
+                }),
+                ..TextDelta::default()
+            }),
             "response.output_item.added" | "response.function_call_arguments.delta" => {
-                let index = event.output_index.ok_or(Self::Error::InvalidState)?;
+                let index = self.calls.saturating_sub(1);
                 let call = if let Some(item) = event.item {
                     ToolCallDelta {
                         index,
@@ -386,35 +428,40 @@ impl Decoder for OpenAIResponseSseDecoder {
                         arguments: event.delta.map(|Text(value)| value),
                     }
                 };
-                Self::choice(
-                    index,
-                    TextDelta {
-                        tool_calls: Some(Collection::Single(call)),
-                        ..TextDelta::default()
-                    },
-                )
+                Self::choice(TextDelta {
+                    tool_calls: Some(Collection::Single(call)),
+                    ..TextDelta::default()
+                })
             }
-            "response.reasoning_summary_text.delta" | "response.output_item.done" => {
-                let index = event.output_index.ok_or(Self::Error::InvalidState)?;
+            "response.reasoning_text.delta"
+            | "response.reasoning_summary_text.delta"
+            | "response.output_item.done" => {
                 let (id, content) = if let Some(item) = event.item {
                     let Text(data) = item.encrypted_content.ok_or(Self::Error::InvalidState)?;
                     (item.id, ReasoningDetailContent::Encrypted { data })
                 } else {
-                    let Text(summary) = event.delta.ok_or(Self::Error::InvalidState)?;
-                    (event.item_id, ReasoningDetailContent::Summary { summary })
+                    let Text(text) = event.delta.ok_or(Self::Error::InvalidState)?;
+                    (
+                        event.item_id,
+                        if event.kind == "response.reasoning_text.delta" {
+                            ReasoningDetailContent::Text {
+                                text,
+                                signature: None,
+                            }
+                        } else {
+                            ReasoningDetailContent::Summary { summary: text }
+                        },
+                    )
                 };
-                Self::choice(
-                    index,
-                    TextDelta {
-                        reasoning_details: Some(Collection::Single(ReasoningDetail {
-                            id: id.map(|Text(value)| value),
-                            format: Some("openai-responses-v1"),
-                            index: event.summary_index,
-                            content,
-                        })),
-                        ..TextDelta::default()
-                    },
-                )
+                Self::choice(TextDelta {
+                    reasoning_details: Some(Collection::Single(ReasoningDetail {
+                        id: id.map(|Text(value)| value),
+                        format: Some("openai-responses-v1"),
+                        index: event.summary_index,
+                        content,
+                    })),
+                    ..TextDelta::default()
+                })
             }
             _ => {
                 let response = event.response;
@@ -454,12 +501,13 @@ impl Decoder for OpenAIResponseSseDecoder {
             service_tier: None,
             system_fingerprint: None,
         };
+        if matches!(event.kind, "response.completed" | "response.incomplete") {
+            return Ok(DecoderStatus::Component(
+                SSETextResponseComponent::Completed { metadata, usage },
+            ));
+        }
         Ok(DecoderStatus::Component(
-            if matches!(event.kind, "response.completed" | "response.incomplete") {
-                SSETextResponseComponent::Completed { metadata, usage }
-            } else {
-                SSETextResponseComponent::from_chunk(metadata, choices, usage, error)
-            },
+            SSETextResponseComponent::from_chunk(metadata, choices, usage, error),
         ))
     }
 

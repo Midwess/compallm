@@ -325,21 +325,21 @@ impl StreamedEvent {
                     if !m.content {
                         return Err(JsonDecodeError::InvalidToken);
                     }
-                    Ok(Message {
+                    Ok(Box::new(Message {
                         id: required(&m.id)?,
                         model: required(&m.model)?,
                         role: required(&m.role)?,
                         kind: required(&m.kind)?,
                         _content: [],
                         usage: m.usage,
-                    })
+                    }))
                 })
                 .transpose()?,
             content_block: e
                 .block
                 .as_ref()
                 .map(|b| {
-                    Ok(Block {
+                    Ok(Box::new(Block {
                         kind: required(&b.kind)?,
                         text: text(&b.text),
                         id: text(&b.id),
@@ -349,7 +349,7 @@ impl StreamedEvent {
                         data: text(&b.data),
                         citations: view(&b.citations).map(JsonArrayView),
                         input: view(&b.object).map(JsonObjectView),
-                    })
+                    }))
                 })
                 .transpose()?,
             delta: e.delta.as_ref().map(|d| Delta {

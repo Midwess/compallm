@@ -160,24 +160,23 @@ impl Decoder for CompatibleOpenAISseResponseDecoder {
             return Err(SseResponseDecodeError::InvalidState);
         }
         let component = if frame.streamed() {
-            self.streamed
-                .component()
-                .map_err(SseResponseDecodeError::InvalidChunk)
-                .inspect_err(|_| self.failed = true)?
+            self.streamed.component()
         } else {
-            let wire = self
-                .streamed
-                .contiguous(self.reader.current(&frame).data)
-                .inspect_err(|_| self.failed = true)?;
-            SSETextResponseComponent::try_from(wire)
-                .map_err(SseResponseDecodeError::InvalidChunk)
-                .inspect_err(|_| self.failed = true)?
+            match self.streamed.contiguous(self.reader.current(&frame).data) {
+                Ok(wire) => wire.component(),
+                Err(error) => Err(error.into()),
+            }
         };
-        self.provider_error = component.error().is_some();
-        if let Some(completion) = &mut self.eof_completion {
-            completion.observe(&component);
+        match &component {
+            Ok(DecoderStatus::Component(component)) => {
+                self.provider_error = component.error().is_some();
+                if let Some(completion) = &mut self.eof_completion {
+                    completion.observe(component);
+                }
+            }
+            _ => self.failed = true,
         }
-        Ok(DecoderStatus::Component(component))
+        component
     }
 
     fn finish(self) -> Result<(), Self::Error> {

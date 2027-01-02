@@ -4,6 +4,9 @@ use crate::llm::text::component::{Collection, FunctionDefinition, ToolDefinition
 use compallm_serde_rules::borrowed::{Text, nonempty};
 use serde::ser::{Error, SerializeSeq};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
+/// Anthropic requires a schema even for tools without parameters.
+const NO_PARAMETERS: &str = r#"{"type":"object","properties":{}}"#;
+
 #[derive(Serialize)]
 struct ToolFields<'a> {
     name: JsonView<&'a str>,
@@ -29,7 +32,9 @@ impl ToolFields<'_> {
                 _ => {}
             }
         }
-        let schema = schema?;
+        let schema = schema
+            .filter(|schema| schema.as_str() != "null")
+            .unwrap_or_else(|| JsonView::from_validated(NO_PARAMETERS));
         schema.members()?;
         Some((
             ToolFields {
@@ -53,8 +58,10 @@ impl ToolFields<'_> {
             .items()
             .ok_or_else(|| S::Error::custom("expected tool array"))?
         {
-            let mut function = None;
-            let mut is_function = false;
+            // Responses tools have no nested function object.
+            let flat = view.projection() == crate::json::ArrayProjection::ResponsesTools;
+            let mut function = flat.then_some(item);
+            let mut is_function = flat;
             for (key, value) in item
                 .members()
                 .ok_or_else(|| S::Error::custom("expected tool object"))?
@@ -112,23 +119,25 @@ impl<'a> From<ToolInput<'a>> for ToolDefinition<&'a str> {
 }
 
 #[derive(Serialize)]
-#[serde(bound(serialize = "S: AsRef<str>"))]
-pub(in crate::llm::text::protocol::anthropic::request) struct ToolOutput<'a, S: AsRef<str>> {
+pub(in crate::llm::text::protocol::anthropic::request) struct ToolOutput<'a> {
     name: &'a str,
     #[serde(skip_serializing_if = "Option::is_none")]
     description: Option<&'a str>,
-    input_schema: &'a JsonView<S>,
+    input_schema: JsonView<&'a str>,
     #[serde(skip_serializing_if = "Option::is_none")]
     strict: Option<bool>,
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a ToolDefinition<S>> for ToolOutput<'a, S> {
+impl<'a, S: AsRef<str>> TryFrom<&'a ToolDefinition<S>> for ToolOutput<'a> {
     type Error = ();
 
     fn try_from(value: &'a ToolDefinition<S>) -> Result<Self, Self::Error> {
         let function = &value.function;
-        let input_schema = function.parameters.as_ref().ok_or(())?;
-        if function.name.as_ref().is_empty() || input_schema.borrowed().members().is_none() {
+        let input_schema = function.parameters.as_ref().map_or_else(
+            || JsonView::from_validated(NO_PARAMETERS),
+            JsonView::borrowed,
+        );
+        if function.name.as_ref().is_empty() || input_schema.members().is_none() {
             return Err(());
         }
         Ok(Self {

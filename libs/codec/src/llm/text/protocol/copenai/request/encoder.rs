@@ -1,9 +1,11 @@
 use super::component::{ConfiguredReasoning, ReasoningWire, Request};
 use crate::encoder::{Encoder, EncoderStatus};
+use crate::json::JsonView;
 use crate::json::{JsonEncoder, JsonToken};
-use crate::llm::text::component::TextRequestComponent;
+use crate::llm::text::component::{Setting, TextRequestComponent, WebSearch};
 pub use crate::llm::text::request::encoder::RequestEncodeError;
 use crate::llm::text::request::encoder::TextRequestEncoder;
+use crate::llm::text::request::fallback::{SettingValue, openai_setting};
 use crate::llm::text::request::image::PendingToolImages;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -284,6 +286,20 @@ impl CompatibleOpenAIRequestEncoder<'_> {
             }
             Some(C::Stream(value)) => JsonToken::ValueBoolean(Some("stream"), *value),
             Some(C::StreamOptions(None)) => JsonToken::ValueNull(Some("stream_options")),
+            Some(C::Setting(setting)) => {
+                let result = match setting {
+                    Setting::WebSearch(search) => self.request.encode_value(
+                        Some("web_search_options"),
+                        &SearchOptions::from(search),
+                        output,
+                    ),
+                    setting => match chat_setting(setting) {
+                        Some((key, value)) => self.request.encode_value(Some(key), &value, output),
+                        None => Ok(EncoderStatus::ComponentFinished { written: 0 }),
+                    },
+                };
+                return self.complete_component(result);
+            }
             Some(_) => {
                 self.request.poison();
                 return Err(RequestEncodeError::InvalidState);
@@ -298,6 +314,45 @@ impl CompatibleOpenAIRequestEncoder<'_> {
         };
         let result = self.request.encode_token(&mut token, output);
         self.complete_component(result)
+    }
+}
+
+fn chat_setting<S: AsRef<str>>(setting: &Setting<S>) -> Option<(&'static str, SettingValue<'_>)> {
+    use SettingValue as V;
+    Some(match setting {
+        Setting::Seed(value) => ("seed", V::Integer(*value)),
+        Setting::PresencePenalty(value) => ("presence_penalty", V::Decimal(*value)),
+        Setting::FrequencyPenalty(value) => ("frequency_penalty", V::Decimal(*value)),
+        Setting::LogProbs { top: None } => ("logprobs", V::Flag(true)),
+        Setting::Verbosity(value) => ("verbosity", V::Text(value.as_ref())),
+        setting => return openai_setting(setting),
+    })
+}
+
+#[derive(serde::Serialize)]
+struct SearchOptions<'a> {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    search_context_size: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    user_location: Option<SearchLocation<'a>>,
+}
+
+#[derive(serde::Serialize)]
+struct SearchLocation<'a> {
+    #[serde(rename = "type")]
+    kind: &'static str,
+    approximate: JsonView<&'a str>,
+}
+
+impl<'a, S: AsRef<str>> From<&'a WebSearch<S>> for SearchOptions<'a> {
+    fn from(search: &'a WebSearch<S>) -> Self {
+        Self {
+            search_context_size: search.context_size.as_ref().map(AsRef::as_ref),
+            user_location: search.location.as_ref().map(|location| SearchLocation {
+                kind: "approximate",
+                approximate: location.borrowed(),
+            }),
+        }
     }
 }
 
@@ -317,6 +372,7 @@ enum Field {
     Provider,
     Stream,
     StreamOptions,
+    Setting,
 }
 
 impl Field {
@@ -337,13 +393,14 @@ impl Field {
             C::Provider(_) => Self::Provider,
             C::Stream(_) => Self::Stream,
             C::StreamOptions(_) => Self::StreamOptions,
+            C::Setting(_) => Self::Setting,
             _ => return None,
         })
     }
 
     fn key(self) -> Option<&'static str> {
         Some(match self {
-            Self::Messages => return None,
+            Self::Messages | Self::Setting => return None,
             Self::Model => "model",
             Self::Tools => "tools",
             Self::ToolChoice => "tool_choice",

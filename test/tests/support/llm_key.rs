@@ -17,6 +17,17 @@ pub fn encode(payload: &str) -> String {
     format!("{}{}", LlmToken::PREFIX, URL_SAFE_NO_PAD.encode(payload))
 }
 
+/// The stored row of the key in the token.
+pub fn verifier_row(token: &LlmToken, verifier: [u8; 32]) -> BTreeMap<&'static str, Value> {
+    let id = |id: u64| Value::from(i64::try_from(id).unwrap());
+    BTreeMap::from([
+        ("organization_id", id(token.organization_id())),
+        ("user_id", id(token.user_id())),
+        ("id", id(token.api_key_id())),
+        ("value", verifier.to_vec().into()),
+    ])
+}
+
 pub fn database_with_missing_models(
     matches: impl IntoIterator<Item = Option<bool>>,
     valid_bodies: usize,
@@ -31,7 +42,7 @@ pub fn database_with_missing_models(
             }
             let verifier = matches.map(|matches| {
                 let verifier = if matches { *token.digest() } else { [0; 32] };
-                BTreeMap::from([("value", Value::from(verifier.to_vec()))])
+                verifier_row(&token, verifier)
             });
             let missing_model = include_model.then_some([None, None]);
             std::iter::once(verifier).chain(missing_model.into_iter().flatten())

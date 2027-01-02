@@ -29,7 +29,6 @@ pub struct JsonEncoder {
     phase: u8,
     position: usize,
     escape_position: usize,
-    string_open: bool,
     serialized: Vec<u8>,
     serialized_position: usize,
     serializing: bool,
@@ -48,7 +47,6 @@ impl Default for JsonEncoder {
             phase: 0,
             position: 0,
             escape_position: 0,
-            string_open: false,
             serialized: Vec::with_capacity(4096),
             serialized_position: 0,
             serializing: false,
@@ -61,28 +59,13 @@ impl JsonEncoder {
         Self::default()
     }
 
-    pub(crate) fn reset_document(&mut self) -> Result<(), JsonEncodeError> {
-        if self.failed
-            || self.active
-            || self.serializing
-            || self.string_open
-            || self.depth != 0
-            || !self.root
-        {
-            return Err(JsonEncodeError::InvalidState);
-        }
-        self.root = false;
-        self.finished = false;
-        Ok(())
-    }
-
     pub fn serialize_next<T: serde::Serialize + ?Sized>(
         &mut self,
         key: Option<&str>,
         value: &T,
         output: &mut [u8],
     ) -> Result<EncoderStatus, JsonEncodeError> {
-        if self.failed || self.finished || self.active || self.string_open {
+        if self.failed || self.finished || self.active {
             return Err(JsonEncodeError::InvalidState);
         }
         if self.serializing {
@@ -220,71 +203,6 @@ impl JsonEncoder {
         encoded
     }
 
-    pub(crate) fn open_string(
-        &mut self,
-        key: &str,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, JsonEncodeError> {
-        if self.failed || self.finished || self.serializing || self.string_open {
-            return Err(JsonEncodeError::InvalidState);
-        }
-        let token = JsonToken::ValueString(Some(key), "");
-        if !self.active {
-            self.begin(&token).inspect_err(|_| self.failed = true)?;
-        }
-        for (index, slot) in output.iter_mut().enumerate() {
-            *slot = self.byte(&token)?.ok_or(JsonEncodeError::InvalidState)?;
-            if self.phase == 3 && self.position == 1 {
-                self.position = 0;
-                self.string_open = true;
-                self.active = false;
-                return Ok(EncoderStatus::ComponentFinished { written: index + 1 });
-            }
-        }
-        Ok(EncoderStatus::NeedOutput {
-            written: output.len(),
-        })
-    }
-
-    pub(crate) fn append_string(
-        &mut self,
-        text: &str,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, JsonEncodeError> {
-        if !self.string_open || self.position > text.len() {
-            return Err(JsonEncodeError::InvalidState);
-        }
-        let mut written = 0;
-        while written < output.len() {
-            let Some(&byte) = text.as_bytes().get(self.position) else {
-                break;
-            };
-            output[written] = self.escaped_byte(byte);
-            written += 1;
-        }
-        if self.position == text.len() {
-            self.position = 0;
-            Ok(EncoderStatus::ComponentFinished { written })
-        } else {
-            Ok(EncoderStatus::NeedOutput { written })
-        }
-    }
-
-    pub(crate) fn close_string(
-        &mut self,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, JsonEncodeError> {
-        if !self.string_open || self.position != 0 || self.escape_position != 0 {
-            return Err(JsonEncodeError::InvalidState);
-        }
-        let Some(next) = output.first_mut() else {
-            return Ok(EncoderStatus::NeedOutput { written: 0 });
-        };
-        *next = b'"';
-        self.string_open = false;
-        Ok(EncoderStatus::ComponentFinished { written: 1 })
-    }
-
     fn byte(&mut self, token: &JsonToken<'_>) -> Result<Option<u8>, JsonEncodeError> {
         loop {
             let byte = match self.phase {
@@ -351,7 +269,7 @@ impl<'a> Encoder<JsonToken<'a>> for JsonEncoder {
         component: Option<&mut JsonToken<'a>>,
         output: &mut [u8],
     ) -> Result<EncoderStatus, Self::Error> {
-        if self.failed || self.serializing || self.string_open {
+        if self.failed || self.serializing {
             return Err(JsonEncodeError::InvalidState);
         }
         let Some(component) = component else {

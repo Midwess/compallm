@@ -2,78 +2,75 @@ use super::super::serialize::{
     Annotations, ErrorOutput, FunctionOutput, Part, ResponseItemOutput, Summary, UsageOutput,
 };
 use super::super::status::IncompleteOutput;
-use super::{OpenAIResponseSseEvent, OutputPart};
+use super::event::{Event, OutputPart};
 use crate::llm::text::component::{ResponseMessage, ResponseMetadata};
 use serde::ser::{SerializeMap, SerializeSeq};
 use serde::{Serialize, Serializer};
 
-pub(super) struct Wire<'a, 'event, S> {
-    pub event: &'a OpenAIResponseSseEvent<'event, S>,
+pub(in super::super) struct Wire<'a, 'event> {
+    pub event: &'a Event<'event>,
     pub sequence: u64,
     pub item_id: &'a str,
     pub function_name: &'a str,
     pub value_done: bool,
 }
 
-impl<S> Wire<'_, '_, S> {
-    pub fn header(&self) -> &'static [u8] {
-        use OpenAIResponseSseEvent as E;
+impl Wire<'_, '_> {
+    pub fn name(&self) -> &'static str {
+        use Event as E;
         match self.event {
-            E::Created(_) => b"event: response.created\n",
+            E::Created(_) => "response.created",
+            E::InProgress(_) => "response.in_progress",
             E::ItemAdded { .. } | E::FunctionAdded { .. } | E::ReasoningAdded { .. } => {
-                b"event: response.output_item.added\n"
+                "response.output_item.added"
             }
-            E::FunctionDelta { .. } => b"event: response.function_call_arguments.delta\n",
-            E::FunctionDone { .. } => b"event: response.function_call_arguments.done\n",
-            E::SummaryAdded { .. } => b"event: response.reasoning_summary_part.added\n",
-            E::SummaryDelta { .. } => b"event: response.reasoning_summary_text.delta\n",
-            E::SummaryDone { .. } if self.value_done => {
-                b"event: response.reasoning_summary_text.done\n"
-            }
-            E::SummaryDone { .. } => b"event: response.reasoning_summary_part.done\n",
-            E::PartAdded { .. } => b"event: response.content_part.added\n",
+            E::FunctionDelta { .. } => "response.function_call_arguments.delta",
+            E::FunctionDone { .. } => "response.function_call_arguments.done",
+            E::SummaryAdded { .. } => "response.reasoning_summary_part.added",
+            E::SummaryDelta { .. } => "response.reasoning_summary_text.delta",
+            E::SummaryDone { .. } if self.value_done => "response.reasoning_summary_text.done",
+            E::SummaryDone { .. } => "response.reasoning_summary_part.done",
+            E::PartAdded { .. } => "response.content_part.added",
             E::Delta {
                 part:
                     OutputPart::Text(_)
                     | OutputPart::AnnotatedText { .. }
                     | OutputPart::ScoredText { .. },
                 ..
-            } => b"event: response.output_text.delta\n",
+            } => "response.output_text.delta",
             E::Delta {
                 part: OutputPart::Refusal(_),
                 ..
-            } => b"event: response.refusal.delta\n",
+            } => "response.refusal.delta",
             E::PartDone {
                 part:
                     OutputPart::Text(_)
                     | OutputPart::AnnotatedText { .. }
                     | OutputPart::ScoredText { .. },
                 ..
-            } if self.value_done => b"event: response.output_text.done\n",
+            } if self.value_done => "response.output_text.done",
             E::PartDone {
                 part: OutputPart::Refusal(_),
                 ..
-            } if self.value_done => b"event: response.refusal.done\n",
-            E::PartDone { .. } => b"event: response.content_part.done\n",
-            E::AnnotationAdded { .. } => b"event: response.output_text.annotation.added\n",
-            E::ItemDone { .. } => b"event: response.output_item.done\n",
-            E::Completed { .. } => b"event: response.completed\n",
-            E::Incomplete { .. } => b"event: response.incomplete\n",
-            E::Error(_) => b"event: error\n",
+            } if self.value_done => "response.refusal.done",
+            E::PartDone { .. } => "response.content_part.done",
+            E::AnnotationAdded { .. } => "response.output_text.annotation.added",
+            E::ItemDone { .. } => "response.output_item.done",
+            E::Ended { metadata, .. } if metadata.incomplete.is_some() => "response.incomplete",
+            E::Ended { .. } => "response.completed",
+            E::Error(_) => "error",
         }
     }
 }
 
-impl<S: AsRef<str>> Serialize for Wire<'_, '_, S> {
+impl Serialize for Wire<'_, '_> {
     fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
-        use OpenAIResponseSseEvent as E;
+        use Event as E;
         let mut map = serializer.serialize_map(None)?;
-        let header = self.header();
-        let name = std::str::from_utf8(&header[7..header.len() - 1]).expect("ASCII event header");
-        map.serialize_entry("type", name)?;
+        map.serialize_entry("type", self.name())?;
         map.serialize_entry("sequence_number", &self.sequence)?;
         match self.event {
-            E::Created(metadata) => map.serialize_entry(
+            E::Created(metadata) | E::InProgress(metadata) => map.serialize_entry(
                 "response",
                 &Snapshot {
                     metadata,
@@ -82,12 +79,7 @@ impl<S: AsRef<str>> Serialize for Wire<'_, '_, S> {
                     usage: None,
                 },
             )?,
-            E::Completed {
-                metadata,
-                output,
-                usage,
-            }
-            | E::Incomplete {
+            E::Ended {
                 metadata,
                 output,
                 usage,
@@ -95,25 +87,22 @@ impl<S: AsRef<str>> Serialize for Wire<'_, '_, S> {
                 "response",
                 &Snapshot {
                     metadata,
-                    status: if matches!(self.event, E::Incomplete { .. }) {
+                    status: if metadata.incomplete.is_some() {
                         "incomplete"
                     } else {
                         "completed"
                     },
                     output: Items(output),
-                    usage: usage.map(Into::into),
+                    usage: usage.map(UsageOutput::from),
                 },
             )?,
-            E::ItemAdded {
-                output_index,
-                item_id,
-            } => {
+            E::ItemAdded { output_index } => {
                 map.serialize_entry("output_index", output_index)?;
                 map.serialize_entry(
                     "item",
                     &NewItem {
                         kind: "message",
-                        id: item_id,
+                        id: self.item_id,
                         role: "assistant",
                         status: "in_progress",
                         content: [],
@@ -129,23 +118,22 @@ impl<S: AsRef<str>> Serialize for Wire<'_, '_, S> {
             }
             E::FunctionAdded {
                 output_index,
-                item_id,
                 call_id,
                 name,
             } => {
                 map.serialize_entry("output_index", output_index)?;
-                map.serialize_entry("item", &FunctionOutput::started(item_id, call_id, name))?;
+                map.serialize_entry(
+                    "item",
+                    &FunctionOutput::started(self.item_id, call_id, name),
+                )?;
             }
-            E::ReasoningAdded {
-                output_index,
-                item_id,
-            } => {
+            E::ReasoningAdded { output_index } => {
                 map.serialize_entry("output_index", output_index)?;
                 map.serialize_entry(
                     "item",
                     &NewReasoning {
                         kind: "reasoning",
-                        id: item_id,
+                        id: self.item_id,
                         summary: [],
                     },
                 )?;
@@ -196,23 +184,11 @@ impl<S: AsRef<str>> Serialize for Wire<'_, '_, S> {
                     _ => unreachable!(),
                 }
             }
-            E::PartAdded {
-                output_index,
-                content_index,
-                part,
-            }
-            | E::PartDone {
-                output_index,
-                content_index,
-                part,
-            }
-            | E::Delta {
-                output_index,
-                content_index,
-                part,
-            } => {
+            E::PartAdded { output_index, part }
+            | E::PartDone { output_index, part }
+            | E::Delta { output_index, part } => {
                 map.serialize_entry("output_index", output_index)?;
-                map.serialize_entry("content_index", content_index)?;
+                map.serialize_entry("content_index", &0)?;
                 map.serialize_entry("item_id", self.item_id)?;
                 if matches!(self.event, E::Delta { .. }) {
                     let (OutputPart::Text(text)
@@ -269,12 +245,11 @@ impl<S: AsRef<str>> Serialize for Wire<'_, '_, S> {
             }
             E::AnnotationAdded {
                 output_index,
-                content_index,
                 annotation_index,
                 annotation,
             } => {
                 map.serialize_entry("output_index", output_index)?;
-                map.serialize_entry("content_index", content_index)?;
+                map.serialize_entry("content_index", &0)?;
                 map.serialize_entry("annotation_index", annotation_index)?;
                 map.serialize_entry("item_id", self.item_id)?;
                 map.serialize_entry("annotation", annotation)?;
@@ -308,9 +283,9 @@ struct NewReasoning<'a> {
     summary: [(); 0],
 }
 
-struct Items<'a, S>(&'a [ResponseMessage<S>]);
+struct Items<'a>(&'a [ResponseMessage]);
 
-impl<S: AsRef<str>> Serialize for Items<'_, S> {
+impl Serialize for Items<'_> {
     fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
         let mut seq = serializer.serialize_seq(Some(self.0.len()))?;
         for item in self.0 {
@@ -322,19 +297,19 @@ impl<S: AsRef<str>> Serialize for Items<'_, S> {
     }
 }
 
-struct Snapshot<'a, S: AsRef<str>> {
-    metadata: &'a ResponseMetadata<S>,
+struct Snapshot<'a> {
+    metadata: &'a ResponseMetadata,
     status: &'static str,
-    output: Items<'a, S>,
-    usage: Option<UsageOutput<'a, S>>,
+    output: Items<'a>,
+    usage: Option<UsageOutput<'a, String>>,
 }
 
-impl<S: AsRef<str>> Serialize for Snapshot<'_, S> {
+impl Serialize for Snapshot<'_> {
     fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
         let mut map = serializer.serialize_map(None)?;
         map.serialize_entry("object", "response")?;
-        map.serialize_entry("id", self.metadata.id.as_ref())?;
-        map.serialize_entry("model", self.metadata.model.as_ref())?;
+        map.serialize_entry("id", &self.metadata.id)?;
+        map.serialize_entry("model", &self.metadata.model)?;
         map.serialize_entry("created_at", &self.metadata.created)?;
         map.serialize_entry("status", self.status)?;
         if self.status == "incomplete" {

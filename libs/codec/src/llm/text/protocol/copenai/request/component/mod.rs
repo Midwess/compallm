@@ -27,6 +27,6 @@ pub(in crate::llm::text::protocol) use tools::ToolWire;
 pub(super) use message::MessageInput;
 pub(in crate::llm::text::protocol::copenai) use message::MessageWire;
 pub(in crate::llm::text::protocol::copenai) use message::{
-    ReasoningInput, ReasoningWire as ReasoningDetailWire, ToolCallInput, ToolCallWire,
+    ReasoningInput, ReasoningWire as ReasoningDetailWire, ToolCallInput,
 };
 pub(in crate::llm::text::protocol) use tools::ChatTools;

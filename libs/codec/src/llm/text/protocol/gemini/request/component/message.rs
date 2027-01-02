@@ -63,6 +63,11 @@ impl<'a> TryFrom<ContentInput<'a>> for Message<&'a str> {
 }
 
 impl<'a> ContentInput<'a> {
+    /// Whether `project` can keep every part: a turn holds either results or other content.
+    pub fn is_projectable(&self) -> bool {
+        self.parts.results.is_empty() || !self.parts.has_non_result_parts()
+    }
+
     pub fn result_count(&self) -> usize {
         self.parts.results.len()
     }
@@ -111,11 +116,6 @@ impl<'a> From<InstructionInput<'a>> for Message<&'a str> {
     fn from(value: InstructionInput<'a>) -> Self {
         ContentInput::message(Role::System, value.parts[0].text.0)
     }
-}
-
-#[derive(Serialize)]
-struct PartOutput<'a> {
-    text: &'a str,
 }
 
 #[derive(Serialize)]
@@ -221,30 +221,6 @@ impl<'a> ToolResultOutput<'a> {
     }
 }
 
-#[derive(Serialize)]
-pub(in crate::llm::text::protocol::gemini::request) struct InstructionOutput<'a> {
-    parts: [PartOutput<'a>; 1],
-}
-
-impl InstructionOutput<'_> {
-    fn parts<S: AsRef<str>>(value: &Message<S>) -> Result<[PartOutput<'_>; 1], ()> {
-        if value.tool_calls.is_some()
-            || value.tool_call_id.is_some()
-            || value.reasoning.is_some()
-            || value.reasoning_content.is_some()
-            || value.reasoning_details.is_some()
-        {
-            return Err(());
-        }
-        let Some(Content::Text(text)) = &value.content else {
-            return Err(());
-        };
-        Ok([PartOutput {
-            text: text.as_ref(),
-        }])
-    }
-}
-
 impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a, S> {
     type Error = ();
 
@@ -282,19 +258,6 @@ impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for ContentOutput<'a, S> {
                 }
                 RequestParts::Ordinary(parts)
             },
-        })
-    }
-}
-
-impl<'a, S: AsRef<str>> TryFrom<&'a Message<S>> for InstructionOutput<'a> {
-    type Error = ();
-
-    fn try_from(value: &'a Message<S>) -> Result<Self, Self::Error> {
-        if value.role != Role::System {
-            return Err(());
-        }
-        Ok(Self {
-            parts: InstructionOutput::parts(value)?,
         })
     }
 }

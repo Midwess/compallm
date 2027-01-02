@@ -8,4 +8,5 @@ mod streamed;
 
 pub use decoder::{OpenAIResponseSseDecodeError, OpenAIResponseSseDecoder};
 pub use encoder::OpenAIResponseSseEncoder;
-pub use event::{OpenAIResponseSseEvent, OutputPart};
+pub(super) use event::{Event, OutputPart};
+pub(super) use serialize::Wire;

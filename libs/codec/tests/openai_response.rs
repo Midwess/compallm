@@ -236,7 +236,7 @@ fn encrypted_response_reasoning_replays_with_default_configuration() {
 
 use codec::llm::text::protocol::openai_response::response::{sse::*, text::*};
 
-const RESPONSES_JSON: &[u8] = br#"{"object":"response","id":"resp_1","created_at":1,"model":"demo","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"output":[{"type":"message","id":"msg_1","status":"incomplete","role":"assistant","content":[{"type":"output_text","text":"partial","annotations":[{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}],"logprobs":[{"token":"partial","logprob":-0.5}]}]},{"type":"message","id":"msg_2","status":"completed","role":"assistant","content":[{"type":"refusal","refusal":"no"}]},{"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"brief"}],"encrypted_content":"opaque"},{"type":"function_call","id":"fc_1","call_id":"call_1","name":"lookup","arguments":"{\"q\":1}","status":"completed"}],"usage":{"input_tokens":3,"output_tokens":2,"total_tokens":5}}"#;
+const RESPONSES_JSON: &[u8] = br#"{"object":"response","id":"resp_1","created_at":1,"model":"demo","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"output":[{"type":"message","id":"msg_1","status":"incomplete","role":"assistant","content":[{"type":"output_text","text":"partial","annotations":[{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}],"logprobs":[{"token":"partial","logprob":-0.5}]}]},{"type":"message","id":"msg_2","status":"completed","role":"assistant","content":[{"type":"refusal","refusal":"no"}]},{"type":"reasoning","id":"rs_1","summary":[{"type":"summary_text","text":"brief"}],"encrypted_content":"opaque"},{"type":"function_call","id":"fc_1","call_id":"call_1","name":"lookup","arguments":"{\"q\":1}","status":"completed"}],"usage":{"input_tokens":3,"input_tokens_details":{"cached_tokens":0,"cache_write_tokens":0},"output_tokens":2,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":5}}"#;
 
 const RESPONSES_ERROR: &[u8] = br#"{"error":{"code":"rate_limit_exceeded","message":"busy"}}"#;
 
@@ -313,8 +313,13 @@ fn single_chat_choice_length_maps_to_incomplete_responses_status() {
 
 use codec::decoder::{Decoder, DecoderStatus};
 use codec::encoder::Encoder;
-use codec::llm::text::component::{Collection, Content, SSETextResponseComponent as Stream};
-use codec::llm::text::component::{IncompleteReason, ResponseError, TextResponseComponent as Text};
+use codec::json::JsonView;
+use codec::llm::text::component::{
+    CitationDelta, CitationFormat, Collection, Content, IncompleteReason, ReasoningDetail,
+    ReasoningDetailContent, ResponseChoice, ResponseError, ResponseMetadata, ResponseUsage,
+    SSETextResponseComponent as Stream, TextDelta, TextResponseComponent as Text, ToolCallDelta,
+    ToolType,
+};
 use response::{WINDOWS, decode, events, write_component};
 use serde_json::Value;
 use std::io::Read;
@@ -348,95 +353,106 @@ fn forward_responses(
     }
 }
 
+/// Encodes components for a Responses client.
+fn encode_responses(components: &[Stream], write_size: usize, finish: bool) -> Vec<u8> {
+    let mut encoder = OpenAIResponseSseEncoder::new();
+    let mut wire = Vec::new();
+    for component in components {
+        write_component(
+            &mut encoder,
+            Some(&mut component.clone()),
+            write_size,
+            &mut wire,
+        );
+    }
+    if finish {
+        write_component::<Stream>(&mut encoder, None, write_size, &mut wire);
+        <_ as Encoder<Stream>>::finish(encoder).unwrap();
+    }
+    wire
+}
+
+fn response_metadata() -> ResponseMetadata {
+    ResponseMetadata {
+        id: "resp_1".into(),
+        created: Some(1),
+        model: "demo".into(),
+        ..Default::default()
+    }
+}
+
+fn response_delta(output: TextDelta, logprobs: Option<&str>) -> Stream {
+    Stream::Delta {
+        metadata: response_metadata(),
+        choices: Collection::Single(ResponseChoice {
+            index: 0,
+            output,
+            finish_reason: None,
+            native_finish_reason: None,
+            logprobs: logprobs.map(|source| JsonView::try_from(source.to_owned()).unwrap()),
+        }),
+        usage: None,
+    }
+}
+
+fn response_end(incomplete: Option<IncompleteReason>) -> Stream {
+    Stream::Completed {
+        metadata: ResponseMetadata {
+            incomplete,
+            ..response_metadata()
+        },
+        usage: Some(ResponseUsage {
+            prompt_tokens: 3,
+            completion_tokens: 2,
+            total_tokens: 5,
+            cost: None,
+            is_byok: None,
+            prompt_tokens_details: None,
+            completion_tokens_details: None,
+            timing: None,
+            cost_details: None,
+        }),
+    }
+}
+
 #[test]
 fn responses_sse_lifecycle_reaches_client_through_raw_forwarding() {
-    use OpenAIResponseSseEvent as Event;
-
-    enum Outcome {
-        Completed,
-        Incomplete,
-        Failed,
-    }
-
-    let body = br#"{"object":"response","id":"resp_1","created_at":1,"model":"demo","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"output":[{"type":"message","id":"msg_1","status":"incomplete","role":"assistant","content":[{"type":"output_text","text":"partial"}]}],"usage":{"input_tokens":3,"output_tokens":2,"total_tokens":5}}"#;
-    let mut meta = None;
-    let mut usage = None;
-    let mut items = Vec::new();
-    decode(
-        OpenAIResponseTextDecoder::new(),
-        body,
-        7,
-        |component| match component.into_owned() {
-            Text::Metadata(value) => meta = Some(value),
-            Text::Usage(value) => usage = Some(value),
-            Text::Choice(value) => items.push(value.output),
-            Text::CompletionStatus { .. } | Text::IncompleteReason { .. } => {}
-            other => panic!("unexpected snapshot component: {other:?}"),
+    let start = [
+        Stream::Metadata(response_metadata()),
+        response_delta(
+            TextDelta {
+                content: Some(Content::Text("partial".into())),
+                ..Default::default()
+            },
+            None,
+        ),
+    ];
+    let failed = Stream::Error {
+        metadata: response_metadata(),
+        choices: Collection::Owned(Vec::new()),
+        usage: None,
+        error: ResponseError {
+            code: 500,
+            message: String::from("busy"),
+            metadata: None,
         },
-    )
-    .unwrap();
-    let mut meta = meta.unwrap();
-    let error = ResponseError {
-        code: 500,
-        message: String::from("busy"),
-        metadata: None,
     };
 
     for (read_size, write_size) in WINDOWS {
-        for outcome in [Outcome::Completed, Outcome::Incomplete, Outcome::Failed] {
-            let incomplete = matches!(outcome, Outcome::Incomplete);
-            meta.incomplete = incomplete.then_some(IncompleteReason::OutputLimit);
-            items[0].incomplete = incomplete;
-            let mut encoder = OpenAIResponseSseEncoder::new();
-            let mut source = Vec::new();
-            for mut event in [
-                Event::Created(&meta),
-                Event::ItemAdded {
-                    output_index: 0,
-                    item_id: "msg_1",
-                },
-                Event::PartAdded {
-                    output_index: 0,
-                    content_index: 0,
-                    part: OutputPart::Text(""),
-                },
-                Event::Delta {
-                    output_index: 0,
-                    content_index: 0,
-                    part: OutputPart::Text("partial"),
-                },
-                Event::PartDone {
-                    output_index: 0,
-                    content_index: 0,
-                    part: OutputPart::Text("partial"),
-                },
-                Event::ItemDone {
-                    output_index: 0,
-                    item: &items[0],
-                },
-            ] {
-                write_component(&mut encoder, Some(&mut event), write_size, &mut source);
-            }
-            assert!(matches!(
-                forward_responses(&source, (read_size, write_size)),
-                Err(OpenAIResponseSseDecodeError::IncompleteStream)
-            ));
-            let mut terminal = match outcome {
-                Outcome::Completed => Event::Completed {
-                    metadata: &meta,
-                    output: &items,
-                    usage: usage.as_ref(),
-                },
-                Outcome::Incomplete => Event::Incomplete {
-                    metadata: &meta,
-                    output: &items,
-                    usage: usage.as_ref(),
-                },
-                Outcome::Failed => Event::Error(&error),
-            };
-            write_component(&mut encoder, Some(&mut terminal), write_size, &mut source);
-            write_component::<Event<'_, String>>(&mut encoder, None, write_size, &mut source);
-            <_ as Encoder<Event<'_, String>>>::finish(encoder).unwrap();
+        assert!(matches!(
+            forward_responses(
+                &encode_responses(&start, write_size, false),
+                (read_size, write_size)
+            ),
+            Err(OpenAIResponseSseDecodeError::IncompleteStream)
+        ));
+        for last in [
+            response_end(None),
+            response_end(Some(IncompleteReason::OutputLimit)),
+            failed.clone(),
+        ] {
+            let components = [&start[..], std::slice::from_ref(&last)].concat();
+            let source = encode_responses(&components, write_size, true);
             let wire = forward_responses(&source, (read_size, write_size)).unwrap();
             assert_eq!(wire, source);
 
@@ -447,182 +463,113 @@ fn responses_sse_lifecycle_reaches_client_through_raw_forwarding() {
             assert_eq!(metadata.id, "resp_1");
             assert!(matches!(delta.choices(), Some(Collection::Single(choice))
                 if matches!(&choice.output.content, Some(Content::Text(text)) if text == "partial")));
-            if matches!(outcome, Outcome::Failed) {
+            if last.error().is_some() {
                 assert_eq!(terminal.error().unwrap().message, "busy");
-            } else {
-                assert!(matches!(terminal, Stream::Completed { .. }));
-                assert_eq!(terminal.metadata().incomplete, meta.incomplete);
-                assert_eq!(terminal.usage().unwrap().total_tokens, 5);
-                let snapshot = std::str::from_utf8(&wire)
-                    .unwrap()
-                    .lines()
-                    .rev()
-                    .find_map(|line| line.strip_prefix("data: "))
-                    .unwrap();
-                let terminal_wire: Value = serde_json::from_str(snapshot).unwrap();
-                assert_eq!(
-                    terminal_wire["response"]["output"][0]["content"][0]["text"],
-                    "partial"
-                );
+                continue;
             }
+            assert!(matches!(terminal, Stream::Completed { .. }));
+            assert_eq!(terminal.metadata().incomplete, last.metadata().incomplete);
+            assert_eq!(terminal.usage().unwrap().total_tokens, 5);
+            let snapshot = std::str::from_utf8(&wire)
+                .unwrap()
+                .lines()
+                .rev()
+                .find_map(|line| line.strip_prefix("data: "))
+                .unwrap();
+            let terminal_wire: Value = serde_json::from_str(snapshot).unwrap();
+            assert_eq!(
+                terminal_wire["response"]["output"][0]["content"][0]["text"],
+                "partial"
+            );
         }
     }
 }
 
 #[test]
 fn responses_sse_round_trips_annotations_refusal_reasoning_and_tool_calls() {
-    use OpenAIResponseSseEvent as E;
-    use codec::json::JsonView;
-
-    let mut items = Vec::new();
-    let mut metadata = None;
-    let mut usage = None;
-    decode(
-        OpenAIResponseTextDecoder::new(),
-        RESPONSES_JSON,
-        7,
-        |component| match component.into_owned() {
-            Text::Choice(choice) => items.push(choice.output),
-            Text::Metadata(value) => metadata = Some(value),
-            Text::Usage(value) => usage = Some(value),
-            _ => {}
-        },
-    )
-    .unwrap();
-    let mut metadata = metadata.unwrap();
-    metadata.incomplete = Some(IncompleteReason::OutputLimit);
-    let annotation = JsonView::try_from(
-        r#"{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}"#,
-    )
-    .unwrap();
-    let annotations = JsonView::try_from(
-        r#"[{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}]"#,
-    )
-    .unwrap();
-    let logprobs = JsonView::try_from(r#"[{"token":"partial","logprob":-0.5}]"#).unwrap();
+    let reasoning = |content, index| TextDelta {
+        reasoning_details: Some(Collection::Single(ReasoningDetail {
+            content,
+            id: Some("rs_1".into()),
+            format: Some("openai-responses-v1".into()),
+            index,
+        })),
+        ..Default::default()
+    };
+    let call = |index, id: Option<&str>, name: Option<&str>, arguments: Option<&str>| TextDelta {
+        tool_calls: Some(Collection::Single(ToolCallDelta {
+            index,
+            id: id.map(str::to_owned),
+            kind: id.map(|_| ToolType::Function),
+            name: name.map(str::to_owned),
+            arguments: arguments.map(str::to_owned),
+        })),
+        ..Default::default()
+    };
+    let citation =
+        r#"{"type":"file_citation","file_id":"file_1","filename":"source.txt","index":0}"#;
+    let components = [
+        Stream::Metadata(response_metadata()),
+        response_delta(
+            TextDelta {
+                content: Some(Content::Text("partial".into())),
+                content_index: Some(0),
+                ..Default::default()
+            },
+            Some(r#"[{"token":"partial","logprob":-0.5}]"#),
+        ),
+        response_delta(
+            TextDelta {
+                content_index: Some(0),
+                citation: Some(CitationDelta {
+                    format: CitationFormat::OpenAIResponses,
+                    index: Some(0),
+                    value: JsonView::try_from(citation.to_owned()).unwrap(),
+                }),
+                ..Default::default()
+            },
+            None,
+        ),
+        response_delta(
+            TextDelta {
+                refusal: Some("no".into()),
+                ..Default::default()
+            },
+            None,
+        ),
+        response_delta(
+            reasoning(
+                ReasoningDetailContent::Summary {
+                    summary: "brief".into(),
+                },
+                Some(0),
+            ),
+            None,
+        ),
+        response_delta(
+            reasoning(
+                ReasoningDetailContent::Encrypted {
+                    data: "opaque".into(),
+                },
+                None,
+            ),
+            None,
+        ),
+        response_delta(call(0, Some("call_1"), Some("lookup"), None), None),
+        response_delta(call(0, None, None, Some(r#"{"q":"#)), None),
+        response_delta(call(0, None, None, Some("1}")), None),
+        response_delta(call(1, Some("call_2"), Some("lookup"), None), None),
+        response_delta(call(1, None, None, Some("{}")), None),
+        response_end(Some(IncompleteReason::OutputLimit)),
+    ];
 
     for (read_size, write_size) in WINDOWS {
-        let mut encoder = OpenAIResponseSseEncoder::new();
-        let mut source = Vec::with_capacity(16 * 1024);
-        for mut event in [
-            E::Created(&metadata),
-            E::ItemAdded {
-                output_index: 0,
-                item_id: "msg_1",
-            },
-            E::PartAdded {
-                output_index: 0,
-                content_index: 0,
-                part: OutputPart::Text(""),
-            },
-            E::Delta {
-                output_index: 0,
-                content_index: 0,
-                part: OutputPart::ScoredText {
-                    text: "partial",
-                    annotations: None,
-                    logprobs,
-                },
-            },
-            E::AnnotationAdded {
-                output_index: 0,
-                content_index: 0,
-                annotation_index: 0,
-                annotation,
-            },
-            E::PartDone {
-                output_index: 0,
-                content_index: 0,
-                part: OutputPart::ScoredText {
-                    text: "partial",
-                    annotations: Some(annotations),
-                    logprobs,
-                },
-            },
-            E::ItemDone {
-                output_index: 0,
-                item: &items[0],
-            },
-            E::ItemAdded {
-                output_index: 1,
-                item_id: "msg_2",
-            },
-            E::PartAdded {
-                output_index: 1,
-                content_index: 0,
-                part: OutputPart::Refusal(""),
-            },
-            E::Delta {
-                output_index: 1,
-                content_index: 0,
-                part: OutputPart::Refusal("no"),
-            },
-            E::PartDone {
-                output_index: 1,
-                content_index: 0,
-                part: OutputPart::Refusal("no"),
-            },
-            E::ItemDone {
-                output_index: 1,
-                item: &items[1],
-            },
-            E::ReasoningAdded {
-                output_index: 2,
-                item_id: "rs_1",
-            },
-            E::SummaryAdded {
-                output_index: 2,
-                summary_index: 0,
-            },
-            E::SummaryDelta {
-                output_index: 2,
-                summary_index: 0,
-                text: "brief",
-            },
-            E::SummaryDone {
-                output_index: 2,
-                summary_index: 0,
-                text: "brief",
-            },
-            E::ItemDone {
-                output_index: 2,
-                item: &items[2],
-            },
-            E::FunctionAdded {
-                output_index: 3,
-                item_id: "fc_1",
-                call_id: "call_1",
-                name: "lookup",
-            },
-            E::FunctionDelta {
-                output_index: 3,
-                arguments: r#"{"q":"#,
-            },
-            E::FunctionDelta {
-                output_index: 3,
-                arguments: "1}",
-            },
-            E::FunctionDone {
-                output_index: 3,
-                arguments: r#"{"q":1}"#,
-            },
-            E::ItemDone {
-                output_index: 3,
-                item: &items[3],
-            },
-            E::Incomplete {
-                metadata: &metadata,
-                output: &items,
-                usage: usage.as_ref(),
-            },
-        ] {
-            write_component(&mut encoder, Some(&mut event), write_size, &mut source);
-        }
-        write_component::<E<'_, String>>(&mut encoder, None, write_size, &mut source);
-        <_ as Encoder<E<'_, String>>>::finish(encoder).unwrap();
+        let source = encode_responses(&components, write_size, true);
         let events = events::<OpenAIResponseSseDecoder>(&source, read_size).unwrap();
-        assert_eq!(events.last().unwrap().usage().unwrap().total_tokens, 5);
-        assert!(matches!(events.last().unwrap(), Stream::Completed { .. }));
+        let (last, deltas) = events.split_last().unwrap();
+        assert_eq!(deltas, &components[..components.len() - 1]);
+        assert_eq!(last.usage().unwrap().total_tokens, 5);
+        assert!(matches!(last, Stream::Completed { .. }));
         assert_eq!(
             forward_responses(&source, (read_size, write_size)).unwrap(),
             source

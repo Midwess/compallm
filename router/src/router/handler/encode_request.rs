@@ -8,8 +8,12 @@ use super::{
 use crate::{Connection, IO_BUFFER_BYTES, connection::ChunkBuffer, router::RouterError};
 use codec::{
     encoder::{Encoder, EncoderStatus},
-    llm::text::{component::TextRequestComponent, protocol::copenai::request::RequestEncodeError},
+    llm::text::{
+        component::{Content, Role, StreamOptions, TextRequestComponent},
+        protocol::copenai::request::RequestEncodeError,
+    },
 };
+use compallm_core::catalog::configuration::Protocol as CatalogProtocol;
 use embedded_io_async::Write;
 
 async fn encode_from(
@@ -18,11 +22,15 @@ async fn encode_from(
     source_protocol: &RequestProtocol,
     mut encoder: RequestEncoder<'_>,
     upstream_model: &str,
+    keeps_reasoning: bool,
     buffer: &mut ChunkBuffer,
     target: &mut UpstreamSocket,
 ) -> Result<(), RouterError> {
     let mut remaining_output = 64 * 1024 * 1024;
     let mut pending = 0;
+    let chat_upstream = matches!(encoder, RequestEncoder::ChatCompletions(_));
+    let mut streaming = source_protocol.stream_action();
+    let mut stream_options = None;
     if body.has_system() {
         let mut model = TextRequestComponent::Model(upstream_model);
         write_component(
@@ -46,6 +54,26 @@ async fn encode_from(
                 }
                 *model = upstream_model;
             }
+            match &component {
+                TextRequestComponent::Stream(value) => streaming = *value,
+                TextRequestComponent::StreamOptions(options) if chat_upstream => {
+                    stream_options = *options;
+                    return Ok(());
+                }
+                _ => {}
+            }
+            if !keeps_reasoning && let TextRequestComponent::Message(message) = &mut component {
+                message.reasoning = None;
+                message.reasoning_content = None;
+                message.reasoning_details = None;
+                // Responses clients send reasoning as its own turn, which is now empty.
+                if message.role == Role::Assistant
+                    && matches!(message.content, None | Some(Content::Null))
+                    && message.tool_calls.is_none()
+                {
+                    return Ok(());
+                }
+            }
             write_component(
                 &mut encoder,
                 Some(&mut component),
@@ -63,6 +91,24 @@ async fn encode_from(
         write_component(
             &mut encoder,
             Some(&mut stream),
+            &mut remaining_output,
+            &mut pending,
+            buffer,
+            target,
+        )
+        .await?;
+    }
+    if chat_upstream && streaming {
+        // Chat providers omit stream usage unless asked. The response encoder hides it
+        // from clients that did not request it.
+        stream_options = Some(StreamOptions {
+            include_usage: Some(true),
+        });
+    }
+    if let Some(options) = stream_options {
+        write_component(
+            &mut encoder,
+            Some(&mut TextRequestComponent::StreamOptions(Some(options))),
             &mut remaining_output,
             &mut pending,
             buffer,
@@ -140,17 +186,18 @@ pub(super) async fn encode_selected_request(
     buffer: &mut ChunkBuffer,
     target: &mut UpstreamSocket,
 ) -> Result<(), RouterError> {
-    connection
-        .flush_retention()
-        .await
-        .map_err(RouterError::RetentionWrite)?;
-    let upstream_model = &selected.target.model;
+    // OpenAI and xAI have no field for earlier reasoning in Chat messages. OpenRouter does.
+    let keeps_reasoning = !matches!(
+        selected.target.protocol,
+        CatalogProtocol::Openai | CatalogProtocol::Xai
+    );
     encode_from(
         connection,
         body,
         protocol,
         encoder,
-        upstream_model,
+        &selected.target.model,
+        keeps_reasoning,
         buffer,
         target,
     )

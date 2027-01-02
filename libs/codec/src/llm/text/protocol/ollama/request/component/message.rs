@@ -170,8 +170,7 @@ impl<'a, S: AsRef<str>> MessageOutput<'a, S> {
                                     value.decode_string(&mut [0; 4]).is_ok_and(|v| v == "text")
                             }
                             "text" => text = Some(value),
-                            "cache_control" => {}
-                            _ => return Err("unsupported Ollama message content"),
+                            _ => {}
                         }
                     }
                     let text = text.filter(|_| is_text).ok_or("expected a text block")?;

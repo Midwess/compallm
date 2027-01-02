@@ -6,6 +6,7 @@ pub(crate) enum ArrayProjection {
     #[default]
     Raw,
     AnthropicTools,
+    ResponsesTools,
     ResponsesReasoning,
     ToolUse,
     Thinking,
@@ -15,7 +16,7 @@ pub(crate) enum ArrayProjection {
 impl ArrayProjection {
     pub(super) fn includes(self, value: JsonView<&str>) -> bool {
         match self {
-            Self::Raw | Self::AnthropicTools => true,
+            Self::Raw | Self::AnthropicTools | Self::ResponsesTools => true,
             projection => value
                 .member("type")
                 .and_then(|kind| {
@@ -62,7 +63,7 @@ impl serde::Serialize for ProjectedItem<'_> {
                 .ok_or_else(|| S::Error::custom("missing projected field"))
         };
         match self.0 {
-            P::AnthropicTools | P::ToolUse => {
+            P::AnthropicTools | P::ResponsesTools | P::ToolUse => {
                 let mut map = serializer.serialize_map(None)?;
                 map.serialize_entry("type", "function")?;
                 if self.0 == P::ToolUse {
@@ -103,12 +104,17 @@ impl serde::Serialize for ProjectedFunction<'_> {
         map.serialize_entry("name", &member("name")?)?;
         if self.0 == crate::json::ArrayProjection::ToolUse {
             map.serialize_entry("arguments", member("input")?.as_str())?;
-        } else {
+            return map.end();
+        }
+        let optional = |name| self.1.member(name).filter(|value| value.as_str() != "null");
+        if self.0 == crate::json::ArrayProjection::AnthropicTools {
             map.serialize_entry("parameters", &member("input_schema")?)?;
-            for key in ["description", "strict"] {
-                if let Some(value) = self.1.member(key).filter(|value| value.as_str() != "null") {
-                    map.serialize_entry(key, &value)?;
-                }
+        } else if let Some(parameters) = optional("parameters") {
+            map.serialize_entry("parameters", &parameters)?;
+        }
+        for key in ["description", "strict"] {
+            if let Some(value) = optional(key) {
+                map.serialize_entry(key, &value)?;
             }
         }
         map.end()

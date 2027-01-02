@@ -6,7 +6,8 @@ use std::cell::Cell;
 #[derive(Default)]
 pub(in crate::router) struct ReceivedUsage {
     pub(super) report: Cell<Option<ResponseUsage>>,
-    pub(super) delivered: Cell<bool>,
+    /// What kept the client from receiving the complete response.
+    pub(in crate::router) error: Cell<Option<String>>,
 }
 
 #[derive(Default)]

@@ -1,24 +1,17 @@
-use super::super::parts::{Items, OutputParts, Parts};
+use super::super::parts::Parts;
+use super::output::PartOutput;
+use crate::json::JsonView;
 use crate::llm::text::component::{
-    GeminiGrounding, ResponseChoice, ResponseError, ResponseMessage, ResponseUsage, Role, TextDelta,
+    CompletionTokensDetails, GeminiGrounding, LongCacheWrites, Message, PromptTokensDetails,
+    ResponseChoice, ResponseError, ResponseMessage, ResponseUsage, Role,
 };
+use crate::llm::text::response::Few;
 use serde::{Deserialize, Serialize};
-
-impl Candidate<'_, OutputParts<'_>> {
-    pub(super) fn gemini_finish(reason: &str) -> &'static str {
-        match reason {
-            "stop" => "STOP",
-            "length" => "MAX_TOKENS",
-            "content_filter" => "SAFETY",
-            _ => "OTHER",
-        }
-    }
-}
 
 #[derive(Deserialize, Serialize)]
 #[serde(
     rename_all = "camelCase",
-    bound(deserialize = "P: Deserialize<'de>, 'de: 'a")
+    bound(deserialize = "P: Deserialize<'de> + Default, 'de: 'a")
 )]
 pub(super) struct Candidate<'a, P = Parts<'a, true>> {
     #[serde(default)]
@@ -38,15 +31,20 @@ pub(super) struct Candidate<'a, P = Parts<'a, true>> {
     citation_metadata: Option<crate::json::JsonView<&'a str>>,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Default, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
 enum ModelRole {
+    #[default]
     Model,
 }
 
+/// Gemini leaves out the role and parts when the limit is reached before any output.
 #[derive(Deserialize, Serialize)]
+#[serde(bound(deserialize = "P: Deserialize<'de> + Default"))]
 pub(super) struct ModelContent<P> {
+    #[serde(default)]
     role: ModelRole,
+    #[serde(default)]
     parts: P,
 }
 
@@ -88,166 +86,203 @@ impl<'a> TryFrom<Candidate<'a>> for ResponseChoice<ResponseMessage<&'a str>, &'a
                 gemini_grounding: GeminiGrounding {
                     grounding_metadata: value.grounding_metadata,
                     citation_metadata: value.citation_metadata,
+                    prompt_feedback: None,
                     text_part_indices,
-                },
+                }
+                .boxed(),
                 message,
             },
         })
     }
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<ResponseMessage<S>, S>>
-    for Candidate<'a, OutputParts<'a>>
-{
-    type Error = crate::encoder::EncoderError;
-
-    fn try_from(value: &'a ResponseChoice<ResponseMessage<S>, S>) -> Result<Self, Self::Error> {
-        let message = &value.output.message;
-        if message.role != Role::Assistant
-            || message.tool_call_id.is_some()
-            || message.reasoning.is_some()
-            || message.reasoning_content.is_some()
-            || value.output.id.is_some()
-            || value.output.incomplete
-            || value.output.refusal.is_some()
-            || value.logprobs.is_some()
-        {
-            return Err(Self::Error::Unsupported("Gemini text candidate metadata"));
-        }
-        let mut candidate = Self::from_parts(
-            value,
-            OutputParts::try_from(message)
-                .map_err(|()| Self::Error::Unsupported("Gemini candidate parts"))?,
-        )?;
-        candidate.set_grounding(&value.output.gemini_grounding);
-        Ok(candidate)
-    }
-}
-
-impl<'a, S: AsRef<str>> TryFrom<&'a ResponseChoice<TextDelta<S>, S>>
-    for Candidate<'a, OutputParts<'a>>
-{
-    type Error = crate::encoder::EncoderError;
-
-    fn try_from(value: &'a ResponseChoice<TextDelta<S>, S>) -> Result<Self, Self::Error> {
-        let delta = &value.output;
-        if !matches!(delta.role, None | Some(Role::Assistant))
-            || delta.content_index.is_some()
-            || delta.citation.is_some()
-            || delta.refusal.is_some()
-            || delta.reasoning.is_some()
-            || delta.reasoning_content.is_some()
-            || value.logprobs.is_some()
-        {
-            return Err(Self::Error::Unsupported("Gemini text delta metadata"));
-        }
-        let unsupported = || Self::Error::Unsupported("Gemini delta parts");
-        let calls = match &delta.tool_calls {
-            None => &[][..],
-            Some(crate::llm::text::component::Collection::Single(call)) => {
-                std::slice::from_ref(call)
-            }
-            Some(crate::llm::text::component::Collection::Owned(calls)) => calls,
-            _ => return Err(unsupported()),
-        };
-        let mut descriptors = Items::default();
-        for (index, call) in calls.iter().enumerate() {
-            if usize::try_from(call.index).ok() != Some(index) {
-                return Err(unsupported());
-            }
-            descriptors.push((
-                call.name.as_ref().ok_or_else(unsupported)?.as_ref(),
-                call.id.as_ref().map(AsRef::as_ref),
-                call.arguments.as_ref().map(AsRef::as_ref),
-            ));
-        }
-        let parts = OutputParts::model(
-            &delta.content,
-            delta.reasoning_details.as_ref(),
-            descriptors,
-        )
-        .map_err(|()| unsupported())?;
-        let mut candidate = Self::from_parts(value, parts)?;
-        candidate.set_grounding(&delta.gemini_grounding);
-        Ok(candidate)
-    }
-}
-
-impl<'a> Candidate<'a, OutputParts<'a>> {
-    fn set_grounding<S: AsRef<str>>(&mut self, grounding: &'a GeminiGrounding<S>) {
-        if let Some(content) = &mut self.content {
-            content.parts.set_text_indices(&grounding.text_part_indices);
-        }
-        self.grounding_metadata = grounding
-            .grounding_metadata
-            .as_ref()
-            .map(crate::json::JsonView::borrowed);
-        self.citation_metadata = grounding
-            .citation_metadata
-            .as_ref()
-            .map(crate::json::JsonView::borrowed);
-    }
-
-    fn from_parts<S: AsRef<str>, T>(
-        value: &'a ResponseChoice<T, S>,
-        parts: OutputParts<'a>,
-    ) -> Result<Self, crate::encoder::EncoderError> {
-        let content = parts.has_parts().then_some(ModelContent {
-            role: ModelRole::Model,
-            parts,
-        });
-        let finish_reason = value
-            .native_finish_reason
-            .as_ref()
-            .map(AsRef::as_ref)
-            .or_else(|| {
-                value
-                    .finish_reason
-                    .as_ref()
-                    .map(|reason| Candidate::gemini_finish(reason.as_ref()))
-            });
-        Ok(Self {
-            index: value.index,
-            content,
+impl<'a> Candidate<'a, Few<PartOutput<'a>>> {
+    pub(super) fn output<S: AsRef<str>>(
+        index: u32,
+        parts: Few<PartOutput<'a>>,
+        finish_reason: Option<&'a str>,
+        grounding: Option<&'a GeminiGrounding<S>>,
+    ) -> Self {
+        Self {
+            index,
+            content: (!parts.is_empty()).then_some(ModelContent {
+                role: ModelRole::Model,
+                parts,
+            }),
             finish_reason,
-            grounding_metadata: None,
-            citation_metadata: None,
-        })
+            grounding_metadata: grounding
+                .and_then(|grounding| grounding.grounding_metadata.as_ref())
+                .map(JsonView::borrowed),
+            citation_metadata: grounding
+                .and_then(|grounding| grounding.citation_metadata.as_ref())
+                .map(JsonView::borrowed),
+        }
+    }
+
+    /// Whether the candidate has nothing to tell the client.
+    pub(super) fn is_empty(&self) -> bool {
+        self.content.is_none()
+            && self.finish_reason.is_none()
+            && self.grounding_metadata.is_none()
+            && self.citation_metadata.is_none()
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(super) struct PromptFeedback<'a> {
+    #[serde(
+        borrow,
+        deserialize_with = "compallm_serde_rules::borrowed::optional_text",
+        default
+    )]
+    pub(super) block_reason: Option<&'a str>,
+}
+
+/// A blocked prompt has no candidate, so an empty choice carries its feedback.
+impl<'a> From<JsonView<&'a str>> for ResponseChoice<ResponseMessage<&'a str>, &'a str> {
+    fn from(feedback: JsonView<&'a str>) -> Self {
+        Self {
+            index: 0,
+            finish_reason: None,
+            native_finish_reason: None,
+            logprobs: None,
+            output: ResponseMessage {
+                id: None,
+                incomplete: false,
+                refusal: None,
+                audio: None,
+                annotations: None,
+                gemini_grounding: GeminiGrounding {
+                    prompt_feedback: Some(feedback),
+                    ..Default::default()
+                }
+                .boxed(),
+                message: Message {
+                    role: Role::Assistant,
+                    content: None,
+                    tool_calls: None,
+                    tool_call_id: None,
+                    reasoning: None,
+                    reasoning_content: None,
+                    reasoning_details: None,
+                },
+            },
+        }
     }
 }
 
 #[derive(Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(super) struct Usage {
+pub(in crate::llm::text) struct Usage {
     #[serde(default)]
     prompt_token_count: u64,
-    #[serde(default)]
-    candidates_token_count: u64,
-    total_token_count: u64,
+    candidates_token_count: Option<u64>,
+    total_token_count: Option<u64>,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    cached_content_token_count: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    thoughts_token_count: Option<u64>,
+    #[serde(default, skip_serializing)]
+    tool_use_prompt_token_count: u64,
 }
 
-impl From<Usage> for ResponseUsage<&str> {
-    fn from(value: Usage) -> Self {
-        Self {
-            prompt_tokens: value.prompt_token_count,
-            completion_tokens: value.candidates_token_count,
-            total_tokens: value.total_token_count,
-            cost: None,
-            is_byok: None,
-            prompt_tokens_details: None,
-            completion_tokens_details: None,
-            timing: Default::default(),
-            cost_details: None,
-        }
+fn is_zero(count: &u64) -> bool {
+    *count == 0
+}
+
+/// Whether Google charges a separate fee for the Search or Maps grounding of a response.
+pub(super) fn has_billable_grounding(grounding: Option<&GeminiGrounding<&str>>) -> bool {
+    let Some(metadata) = grounding.and_then(|grounding| grounding.grounding_metadata.as_ref())
+    else {
+        return false;
+    };
+    Usage::is_billable_grounding(metadata.borrowed())
+}
+
+impl Usage {
+    pub(in crate::llm::text) fn is_billable_grounding(metadata: JsonView<&str>) -> bool {
+        // URL context also reports grounding chunks, but without queries.
+        let searched = metadata
+            .member("webSearchQueries")
+            .and_then(JsonView::items)
+            .is_some_and(|mut queries| queries.any(|query| query.as_str() != "\"\""));
+        searched
+            || metadata.member("googleMapsWidgetContextToken").is_some()
+            || metadata
+                .member("groundingChunks")
+                .and_then(JsonView::items)
+                .is_some_and(|mut chunks| chunks.any(|chunk| chunk.member("maps").is_some()))
     }
 }
 
-impl<S> From<&ResponseUsage<S>> for Usage {
+/// The flag states whether the response has billable grounding.
+impl From<(Usage, bool)> for ResponseUsage<&str> {
+    fn from((value, grounded): (Usage, bool)) -> Self {
+        let tool_tokens = value.tool_use_prompt_token_count;
+        let candidates = value.candidates_token_count.unwrap_or(0);
+        // The total covers the prompt, tool use, thoughts, and candidates.
+        let output = value.total_token_count.and_then(|total| {
+            total
+                .checked_sub(value.prompt_token_count)?
+                .checked_sub(tool_tokens)
+        });
+        let reasoning_tokens = value.thoughts_token_count.or_else(|| {
+            output?
+                .checked_sub(value.candidates_token_count?)
+                .filter(|&missing| missing != 0)
+        });
+        // Some models already count thoughts as candidates.
+        let completion_tokens = if output == Some(candidates) {
+            candidates
+        } else {
+            candidates.saturating_add(reasoning_tokens.unwrap_or(0))
+        };
+        // The grounding fee already covers the tokens that grounding retrieved.
+        let (billed_tool_tokens, unbilled_tool_tokens) = if grounded {
+            (0, tool_tokens)
+        } else {
+            (tool_tokens, 0)
+        };
+        Self {
+            prompt_tokens: value.prompt_token_count.saturating_add(billed_tool_tokens),
+            completion_tokens,
+            total_tokens: 0,
+            cost: None,
+            is_byok: None,
+            // Gemini does not report cache writes, so they stay ordinary input.
+            prompt_tokens_details: Some(PromptTokensDetails::Cache {
+                cached_tokens: value.cached_content_token_count,
+                cache_write_tokens: 0,
+                long_writes: LongCacheWrites::default(),
+            }),
+            completion_tokens_details: reasoning_tokens
+                .map(|reasoning_tokens| CompletionTokensDetails::Reasoning { reasoning_tokens }),
+            timing: None,
+            cost_details: None,
+        }
+        .with_reported_total(
+            value
+                .total_token_count
+                .map(|total| total.saturating_sub(unbilled_tool_tokens)),
+        )
+    }
+}
+
+impl<S: AsRef<str>> From<&ResponseUsage<S>> for Usage {
     fn from(value: &ResponseUsage<S>) -> Self {
+        let thoughts_token_count = value.reasoning_tokens();
         Self {
             prompt_token_count: value.prompt_tokens,
-            candidates_token_count: value.completion_tokens,
-            total_token_count: value.total_tokens,
+            candidates_token_count: Some(
+                value
+                    .completion_tokens
+                    .saturating_sub(thoughts_token_count.unwrap_or(0)),
+            ),
+            total_token_count: Some(value.total_tokens),
+            cached_content_token_count: value.cached_tokens(),
+            thoughts_token_count,
+            tool_use_prompt_token_count: 0,
         }
     }
 }

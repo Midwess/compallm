@@ -213,7 +213,7 @@ impl Decoder for AnthropicTextResponseDecoder {
                     .json
                     .deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
                     .0;
-                if super::component::Block::is_hosted_tool_block(view) {
+                if super::component::is_hosted_tool_block(view) {
                     C::HostedToolBlock(view)
                 } else {
                     self.json

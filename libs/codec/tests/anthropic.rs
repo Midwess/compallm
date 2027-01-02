@@ -438,7 +438,7 @@ const ANTHROPIC_JSON: &[u8] = br#"{
     {"type":"server_tool_use","id":"srvtoolu_1","name":"web_search","input":{"query":"Boston forecast"}},
     {"type":"web_search_tool_result","tool_use_id":"srvtoolu_1","content":[{"type":"web_search_result","url":"https://example.com","title":"Forecast","encrypted_content":"opaque"}]}
   ],
-  "stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":3,"output_tokens":2}
+  "stop_reason":"tool_use","stop_sequence":null,"usage":{"input_tokens":3,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":2}
 }"#;
 
 const ANTHROPIC_ERROR: &[u8] =
@@ -609,7 +609,7 @@ fn chat_stream_usage_is_opt_in_and_preserves_anthropic_cache_counts() {
                         "prompt_tokens": 3908,
                         "completion_tokens": 2,
                         "total_tokens": 3910,
-                        "prompt_tokens_details": {"cached_tokens": 3840, "cache_creation_tokens": 10}
+                        "prompt_tokens_details": {"cached_tokens": 3840, "cache_write_tokens": 10}
                     })
                 );
                 assert_eq!(
@@ -658,7 +658,7 @@ fn nonstreaming_chat_and_anthropic_translate_text_and_tools() {
         for window in response::WINDOWS {
             let chat = response::transcode_with(
                 AnthropicTextResponseDecoder::new(),
-                CompatibleOpenAITextResponseEncoder::new().with_anthropic_blocks(),
+                CompatibleOpenAITextResponseEncoder::new(),
                 &body,
                 window,
             );

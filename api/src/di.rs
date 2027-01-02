@@ -16,7 +16,7 @@ use compallm_core::{
 use compallm_postgres::postgres_connection::PostgresConnection;
 use loco_rs::{app::AppContext, environment::Environment};
 use serde::Deserialize;
-use std::{sync::OnceLock, time::Duration};
+use std::{path::PathBuf, sync::OnceLock, time::Duration};
 use tokio::sync::OnceCell;
 
 static DI: OnceCell<Di> = OnceCell::const_new();
@@ -70,6 +70,19 @@ struct Settings {
     smtp: Option<compallm_mailing::SmtpSettings>,
     #[serde(default)]
     s3: Option<compallm_storage::S3Settings>,
+    #[serde(default)]
+    slatedb: SlateDbSettings,
+}
+
+/// Where the router records LLM usage.
+#[derive(Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+struct SlateDbSettings {
+    endpoint: String,
+    password: String,
+    /// Each API process needs its own directory, and it must survive a restart.
+    wal_dir: PathBuf,
+    wal_max_bytes: u64,
 }
 
 #[derive(Default, Deserialize)]
@@ -120,6 +133,7 @@ pub struct Di {
     settings: AuthSettings,
     graphql_settings: GraphqlSettings,
     route_unavailable_duration: Duration,
+    slatedb: SlateDbSettings,
     graphql: OnceLock<ApplicationSchema>,
     authentication: OnceLock<AuthenticationMiddleware>,
     // Filled after Di reaches its permanent address so services can borrow it.
@@ -184,6 +198,7 @@ impl Di {
                     route_unavailable_duration,
                 );
                 di.mailing = mailing.map(Box::new);
+                di.slatedb = settings.slatedb;
                 if let Some(settings) = settings.s3.filter(|settings| settings.enabled) {
                     let s3 = std::sync::Arc::new(
                         compallm_storage::S3Storage::new(settings)
@@ -269,6 +284,7 @@ impl Di {
             settings,
             graphql_settings,
             route_unavailable_duration,
+            slatedb: Default::default(),
             graphql: OnceLock::new(),
             authentication: OnceLock::new(),
             auth: OnceLock::new(),
@@ -438,19 +454,37 @@ impl Di {
             self.settings.jwt_secret.as_bytes(),
         )
         .map_err(std::io::Error::other)?;
-        let config = router::RouterConfig::new(
+        let SlateDbSettings {
+            endpoint,
+            password,
+            wal_dir,
+            wal_max_bytes,
+        } = &self.slatedb;
+        for (name, value) in [
+            ("SLATEDB_ENDPOINT", endpoint),
+            ("SLATEDB_PASSWORD", password),
+        ] {
+            if value.is_empty() {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::InvalidInput,
+                    format!("{name} is required"),
+                ));
+            }
+        }
+        let usage_log = router::usage::UsageLog::open(&router::usage::UsageLogConfig {
+            endpoint,
+            password: Some(password),
+            directory: wal_dir,
+            max_bytes: *wal_max_bytes,
+        })?;
+        router::RouterConfig::new(
             database,
             key,
             self.provider_cipher.as_ref(),
             self.route_unavailable_duration,
+            usage_log,
         )
-        .map_err(std::io::Error::other)?;
-        match std::env::var("SLATEDB_ENDPOINT") {
-            Ok(endpoint) if endpoint.is_empty() => Ok(config),
-            Ok(endpoint) => config.with_usage_store(&endpoint),
-            Err(std::env::VarError::NotPresent) => config.with_usage_store("http://127.0.0.1:8082"),
-            Err(error) => Err(std::io::Error::other(error)),
-        }
+        .map_err(std::io::Error::other)
     }
 
     pub fn authentication(&self) -> &AuthenticationMiddleware {

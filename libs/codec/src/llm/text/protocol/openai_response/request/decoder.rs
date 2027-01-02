@@ -1,12 +1,15 @@
 use super::component::{
     EffortWire, FunctionChoice, MessageInput, ReasoningInput, ResponseTools, TextInput,
 };
+use super::fallback;
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
-use crate::json::{JsonDecoder, JsonToken};
+use crate::json::{ArrayProjection, JsonDecoder, JsonToken};
 use crate::llm::text::component::{
-    Content, Message, Reasoning, Role, TextRequestComponent, ToolChoice,
+    Collection, Content, Message, Reasoning, Role, TextRequestComponent, ToolChoice,
 };
 use crate::llm::text::request::decoder::{CaptureMode, Ready, RequestStep, TextRequestDecoder};
+use crate::llm::text::request::fallback::{Replay, scalar};
+
 #[derive(Clone, Copy, Debug)]
 enum Field {
     Messages,
@@ -16,6 +19,7 @@ enum Field {
     ToolChoice,
     Include,
     Conversation,
+    Extra,
 }
 
 #[derive(Debug)]
@@ -27,6 +31,9 @@ pub struct OpenAIResponseRequestDecoder {
     have_instructions: bool,
     have_continuation: bool,
     have_conversation: bool,
+    replayed_instructions: bool,
+    replay: Replay,
+    extra: String,
 }
 
 impl OpenAIResponseRequestDecoder {
@@ -39,7 +46,16 @@ impl OpenAIResponseRequestDecoder {
             have_instructions: false,
             have_continuation: false,
             have_conversation: false,
+            replayed_instructions: false,
+            replay: Replay::default(),
+            extra: String::new(),
         }
+    }
+
+    /// Consumes `instructions` without returning them, for callers that replay them earlier.
+    pub fn with_replayed_instructions(mut self) -> Self {
+        self.replayed_instructions = true;
+        self
     }
 }
 
@@ -55,6 +71,10 @@ impl Decoder for OpenAIResponseRequestDecoder {
         use TextRequestComponent as C;
 
         self.request.begin()?;
+        if !self.replay.is_empty() {
+            self.request.complete();
+            return Ok(DecoderStatus::Component(self.replay.advance()));
+        }
         let (ready, source) = loop {
             let (step, source) = self.request.advance(input, eof)?;
             match step {
@@ -80,21 +100,25 @@ impl Decoder for OpenAIResponseRequestDecoder {
                             "input" => Field::Messages,
                             "tools" => Field::Tools,
                             "include" => Field::Include,
-                            _ => return Err(DecoderError::Unsupported("request array")),
+                            key => {
+                                key.clone_into(&mut self.extra);
+                                Field::Extra
+                            }
                         },
                         JsonToken::ObjectStart(Some(key)) => match key {
                             "text" => Field::ResponseFormat,
                             "conversation" => Field::Conversation,
                             "reasoning" => Field::Reasoning,
                             "tool_choice" => Field::ToolChoice,
-                            _ => return Err(DecoderError::Unsupported("request object")),
+                            key => {
+                                key.clone_into(&mut self.extra);
+                                Field::Extra
+                            }
                         },
                         _ => {
                             if matches!(
                                 self.request.current(source)?,
-                                JsonToken::ValueNull(Some(
-                                    "top_p" | "store" | "include" | "conversation"
-                                ))
+                                JsonToken::ValueNull(Some(key)) if !matches!(key, "model" | "input")
                             ) {
                                 continue;
                             }
@@ -151,6 +175,11 @@ impl Decoder for OpenAIResponseRequestDecoder {
                         ));
                     }
                     JsonToken::ValueBoolean(Some("store"), value) => C::Store(value),
+                    JsonToken::ValueString(Some("instructions"), _)
+                        if self.replayed_instructions =>
+                    {
+                        C::Omitted
+                    }
                     JsonToken::ValueString(Some("instructions"), text)
                         if !self.have_messages && !self.have_instructions =>
                     {
@@ -211,7 +240,14 @@ impl Decoder for OpenAIResponseRequestDecoder {
                     JsonToken::ValueString(Some("model"), _) => {
                         return Err(DecoderError::InvalidInput("invalid request text"));
                     }
-                    _ => return Err(DecoderError::Unsupported("request scalar")),
+                    token => {
+                        let (key, value) =
+                            scalar(&token).ok_or(DecoderError::Unsupported("request scalar"))?;
+                        self.replay.start(fallback::field(
+                            key,
+                            crate::json::JsonView::from_validated(&value),
+                        )?)
+                    }
                 };
                 if matches!(component, TextRequestComponent::Model(_)) {
                     self.have_model = true;
@@ -236,41 +272,78 @@ impl Decoder for OpenAIResponseRequestDecoder {
                     C::ConversationId(value.id)
                 }
                 Field::Messages => {
-                    let value = json.deserialize_current::<MessageInput<'_>>(source)?;
-                    let reasoning_source = if value.needs_reasoning_source() {
-                        Some(
-                            json.deserialize_current::<crate::json::JsonObjectView<'_>>(source)?
-                                .0,
-                        )
-                    } else {
-                        None
-                    };
-                    let message = value
-                        .into_message(reasoning_source)
-                        .map_err(DecoderError::InvalidInput)?;
                     self.have_messages = true;
-                    C::Message(message)
+                    let strict = json
+                        .deserialize_current::<MessageInput<'_>>(source)
+                        .and_then(|value| {
+                            let reasoning_source = if value.needs_reasoning_source() {
+                                Some(
+                                    json.deserialize_current::<crate::json::JsonObjectView<'_>>(
+                                        source,
+                                    )?
+                                    .0,
+                                )
+                            } else {
+                                None
+                            };
+                            value
+                                .into_message(reasoning_source)
+                                .map_err(DecoderError::InvalidInput)
+                        });
+                    match strict {
+                        Ok(message) => C::Message(message),
+                        Err(_) => self.replay.start(fallback::item(json.captured(source)?)?),
+                    }
                 }
-                Field::Tools => C::Tools(json.deserialize_current::<ResponseTools<'_>>(source)?.0),
-                Field::ResponseFormat => C::ResponseFormat(
-                    json.deserialize_current::<TextInput<'_>>(source)?
-                        .try_into()
-                        .map_err(DecoderError::InvalidInput)?,
-                ),
+                Field::Tools => match json.deserialize_current::<ResponseTools<'_>>(source) {
+                    Ok(tools) => C::Tools(match tools.0 {
+                        Collection::View(view) => {
+                            Collection::View(view.projected(ArrayProjection::ResponsesTools))
+                        }
+                        tools => tools,
+                    }),
+                    Err(_) => self
+                        .replay
+                        .start(fallback::field("tools", json.captured(source)?)?),
+                },
+                Field::ResponseFormat => {
+                    match json
+                        .deserialize_current::<TextInput<'_>>(source)
+                        .and_then(|value| value.try_into().map_err(DecoderError::InvalidInput))
+                    {
+                        Ok(format) => C::ResponseFormat(format),
+                        Err(_) => self
+                            .replay
+                            .start(fallback::field("text", json.captured(source)?)?),
+                    }
+                }
                 Field::Reasoning => {
-                    let value = json.deserialize_current::<ReasoningInput<'_>>(source)?;
-                    C::Reasoning(Reasoning {
-                        effort: Some(
-                            EffortWire::parse(value.effort)
-                                .ok_or(DecoderError::InvalidInput("invalid reasoning effort"))?,
-                        ),
-                        ..Default::default()
-                    })
+                    match json
+                        .deserialize_current::<ReasoningInput<'_>>(source)
+                        .ok()
+                        .and_then(|value| EffortWire::parse(value.effort))
+                    {
+                        Some(effort) => C::Reasoning(Reasoning {
+                            effort: Some(effort),
+                            ..Default::default()
+                        }),
+                        None => self
+                            .replay
+                            .start(fallback::field("reasoning", json.captured(source)?)?),
+                    }
                 }
-                Field::ToolChoice => C::ToolChoice(
-                    json.deserialize_current::<FunctionChoice<'_>>(source)?
-                        .into(),
-                ),
+                Field::ToolChoice => match json.deserialize_current::<FunctionChoice<'_>>(source) {
+                    Ok(choice) => C::ToolChoice(choice.into()),
+                    Err(_) => self
+                        .replay
+                        .start(fallback::field("tool_choice", json.captured(source)?)?),
+                },
+                Field::Extra if self.replayed_instructions && self.extra == "instructions" => {
+                    C::Omitted
+                }
+                Field::Extra => self
+                    .replay
+                    .start(fallback::field(&self.extra, json.captured(source)?)?),
             },
         };
         self.request.complete();
@@ -278,6 +351,9 @@ impl Decoder for OpenAIResponseRequestDecoder {
     }
 
     fn finish(self) -> Result<(), Self::Error> {
+        if !self.replay.is_empty() {
+            return Err(DecoderError::IncompleteInput);
+        }
         self.request.finish()
     }
 }

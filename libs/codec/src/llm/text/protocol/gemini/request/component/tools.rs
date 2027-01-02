@@ -8,7 +8,7 @@ use serde::ser::SerializeSeq;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 #[derive(Deserialize)]
-#[serde(rename_all = "camelCase")]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct ToolGroup<'a> {
     #[serde(default, borrow)]
     function_declarations: Items<Declaration<'a>>,
@@ -49,6 +49,13 @@ impl<'de: 'a, 'a> Deserialize<'de> for ToolsInput<'a> {
                 let mut tools = Items::default();
                 while let Some(group) = seq.next_element::<ToolGroup<'de>>()? {
                     for declaration in group.function_declarations.into_iter() {
+                        // Upper-case type names belong to Google's own schema dialect.
+                        if declaration
+                            .parameters_json_schema
+                            .is_some_and(|schema| schema.as_str().contains("\"OBJECT\""))
+                        {
+                            return Err(serde::de::Error::custom("expected JSON Schema"));
+                        }
                         tools.push(ToolDefinition {
                             kind: ToolType::Function,
                             function: FunctionDefinition {

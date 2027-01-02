@@ -9,4 +9,5 @@ pub enum ConnectionEvent {
     ForwardResponse,
     UsageReceived,
     RecordUsage,
+    StoreUsage,
 }

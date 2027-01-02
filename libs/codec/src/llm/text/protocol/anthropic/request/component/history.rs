@@ -47,7 +47,7 @@ pub(in crate::llm::text::protocol::anthropic) enum Native<'a> {
 }
 
 impl Native<'_> {
-    pub(super) fn valid_reasoning_metadata(
+    pub(in crate::llm::text::protocol::anthropic) fn valid_reasoning_metadata(
         format: Option<&str>,
         has_id: bool,
         index: Option<u32>,

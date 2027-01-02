@@ -1,4 +1,7 @@
-use crate::llm::text::component::{PromptTokensDetails, ResponseError, ResponseUsage};
+use crate::llm::text::component::{
+    CompletionTokensDetails, LongCacheWrites, PromptTokensDetails, ResponseError, ResponseUsage,
+};
+use crate::llm::text::response::Finish;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize)]
@@ -14,15 +17,30 @@ pub(super) enum ThinkingOutput<'a> {
 }
 
 #[derive(Clone, Copy, Default, Deserialize)]
-pub(super) struct Usage {
+pub(in crate::llm::text) struct Usage {
     pub input_tokens: Option<u64>,
     pub output_tokens: Option<u64>,
-    pub cache_creation_input_tokens: Option<u64>,
-    pub cache_read_input_tokens: Option<u64>,
+    cache_creation_input_tokens: Option<u64>,
+    cache_read_input_tokens: Option<u64>,
+    cache_creation: Option<CacheCreation>,
+    output_tokens_details: Option<OutputTokensDetails>,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+struct CacheCreation {
+    #[serde(default)]
+    ephemeral_5m_input_tokens: u64,
+    #[serde(default)]
+    ephemeral_1h_input_tokens: u64,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize)]
+struct OutputTokensDetails {
+    thinking_tokens: u64,
 }
 
 impl Usage {
-    pub(super) fn update(&mut self, next: Self) {
+    pub(in crate::llm::text) fn update(&mut self, next: Self) {
         self.input_tokens = next.input_tokens.or(self.input_tokens);
         self.output_tokens = next.output_tokens.or(self.output_tokens);
         self.cache_creation_input_tokens = next
@@ -31,6 +49,8 @@ impl Usage {
         self.cache_read_input_tokens = next
             .cache_read_input_tokens
             .or(self.cache_read_input_tokens);
+        self.cache_creation = next.cache_creation.or(self.cache_creation);
+        self.output_tokens_details = next.output_tokens_details.or(self.output_tokens_details);
     }
 }
 
@@ -39,11 +59,18 @@ impl TryFrom<Usage> for ResponseUsage<&str> {
 
     fn try_from(usage: Usage) -> Result<Self, Self::Error> {
         let cached_tokens = usage.cache_read_input_tokens.unwrap_or(0);
-        let cache_creation_tokens = usage.cache_creation_input_tokens.unwrap_or(0);
+        let cache_write_tokens = match (usage.cache_creation_input_tokens, usage.cache_creation) {
+            (Some(tokens), _) => tokens,
+            (None, Some(by_lifetime)) => by_lifetime
+                .ephemeral_5m_input_tokens
+                .checked_add(by_lifetime.ephemeral_1h_input_tokens)
+                .ok_or("token total overflow")?,
+            (None, None) => 0,
+        };
         let prompt_tokens = usage
             .input_tokens
             .ok_or("missing input tokens")?
-            .checked_add(cache_creation_tokens)
+            .checked_add(cache_write_tokens)
             .and_then(|total| total.checked_add(cached_tokens))
             .ok_or("token total overflow")?;
         let completion_tokens = usage.output_tokens.ok_or("missing output tokens")?;
@@ -55,20 +82,28 @@ impl TryFrom<Usage> for ResponseUsage<&str> {
                 .ok_or("token total overflow")?,
             cost: None,
             is_byok: None,
-            prompt_tokens_details: (usage.cache_read_input_tokens.is_some()
-                || usage.cache_creation_input_tokens.is_some())
-            .then_some(PromptTokensDetails::Cache {
+            prompt_tokens_details: Some(PromptTokensDetails::Cache {
                 cached_tokens,
-                cache_creation_tokens,
+                cache_write_tokens,
+                long_writes: LongCacheWrites {
+                    one_hour: usage
+                        .cache_creation
+                        .map_or(0, |by_lifetime| by_lifetime.ephemeral_1h_input_tokens),
+                    twelve_hours: 0,
+                },
             }),
-            completion_tokens_details: None,
-            timing: Default::default(),
+            completion_tokens_details: usage.output_tokens_details.map(|details| {
+                CompletionTokensDetails::Reasoning {
+                    reasoning_tokens: details.thinking_tokens,
+                }
+            }),
+            timing: None,
             cost_details: None,
         })
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Copy, Deserialize)]
 pub(super) struct Error<'a> {
     #[serde(rename = "type")]
     pub kind: &'a str,
@@ -94,17 +129,39 @@ impl<'a> From<Error<'a>> for ResponseError<&'a str> {
         }
     }
 }
-#[derive(Clone, Copy, Serialize)]
+#[derive(Clone, Copy, Default, Serialize)]
 pub(super) struct UsageOutput {
     input_tokens: u64,
+    cache_creation_input_tokens: u64,
+    cache_read_input_tokens: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    cache_creation: Option<CacheCreation>,
     output_tokens: u64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    output_tokens_details: Option<OutputTokensDetails>,
 }
 
-impl<S> From<&ResponseUsage<S>> for UsageOutput {
+impl<S: AsRef<str>> From<&ResponseUsage<S>> for UsageOutput {
     fn from(usage: &ResponseUsage<S>) -> Self {
+        let cache_read_input_tokens = usage.cached_tokens();
+        let cache_creation_input_tokens = usage.cache_write_tokens();
+        let one_hour = usage.long_cache_writes().one_hour;
         Self {
-            input_tokens: usage.prompt_tokens,
+            // Anthropic counts cached input outside `input_tokens`.
+            input_tokens: usage
+                .prompt_tokens
+                .saturating_sub(cache_read_input_tokens)
+                .saturating_sub(cache_creation_input_tokens),
+            cache_creation_input_tokens,
+            cache_read_input_tokens,
+            cache_creation: (one_hour != 0).then(|| CacheCreation {
+                ephemeral_5m_input_tokens: cache_creation_input_tokens.saturating_sub(one_hour),
+                ephemeral_1h_input_tokens: one_hour,
+            }),
             output_tokens: usage.completion_tokens,
+            output_tokens_details: usage
+                .reasoning_tokens()
+                .map(|thinking_tokens| OutputTokensDetails { thinking_tokens }),
         }
     }
 }
@@ -148,23 +205,35 @@ impl StopReason {
         }
     }
 
-    pub(super) fn encode(native: Option<&str>, normalized: Option<&str>) -> Option<&'static str> {
-        match (native, normalized) {
-            (Some("end_turn"), _) => Some("end_turn"),
-            (Some("max_tokens"), _) => Some("max_tokens"),
-            (Some("refusal"), _) => Some("refusal"),
-            (Some("pause_turn"), _) => Some("pause_turn"),
-            (Some("tool_use"), _) => Some("tool_use"),
-            (Some("model_context_window_exceeded"), _) => Some("model_context_window_exceeded"),
-            (_, Some("stop")) => Some("end_turn"),
-            (_, Some("length")) => Some("max_tokens"),
-            (_, Some("content_filter")) => Some("refusal"),
-            (_, Some("tool_calls")) => Some("tool_use"),
-            _ => None,
+    /// Keeps a native reason that says more than the shared one, such as `pause_turn`.
+    pub(super) fn encode(finish: Finish, native: Option<&str>) -> &'static str {
+        let named = match native {
+            Some("end_turn") => "end_turn",
+            Some("max_tokens") => "max_tokens",
+            Some("refusal") => "refusal",
+            Some("pause_turn") => "pause_turn",
+            Some("tool_use") => "tool_use",
+            Some("model_context_window_exceeded") => "model_context_window_exceeded",
+            _ => "",
+        };
+        if !named.is_empty() && Finish::from(named) == finish {
+            return named;
+        }
+        match finish {
+            Finish::Stop => "end_turn",
+            Finish::Length => "max_tokens",
+            Finish::ToolCalls => "tool_use",
+            Finish::ContentFilter => "refusal",
         }
     }
 
+    /// Whether a block belongs to a tool or feature that Anthropic runs itself.
+    ///
+    /// Anthropic adds such blocks over time, so every unknown kind counts as one.
     pub(super) fn is_hosted_tool_kind(kind: &str) -> bool {
-        kind == "server_tool_use" || (kind != "tool_result" && kind.ends_with("_tool_result"))
+        !matches!(
+            kind,
+            "" | "text" | "tool_use" | "tool_result" | "thinking" | "redacted_thinking"
+        )
     }
 }

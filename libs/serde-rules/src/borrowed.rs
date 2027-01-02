@@ -11,7 +11,7 @@ impl<'de> Deserialize<'de> for Schema<'de> {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Copy, Deserialize)]
 pub struct Text<'a>(#[serde(borrow)] pub &'a str);
 
 pub fn text<'de, D: Deserializer<'de>>(deserializer: D) -> Result<&'de str, D::Error> {

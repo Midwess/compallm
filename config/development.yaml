@@ -4,6 +4,11 @@ settings:
     replica_id: "<%= get_env(name="VANGUARD_REPLICA_ID", default="compallm-api-development") %>"
     service: "<%= get_env(name="VANGUARD_SERVICE", default="compallm-api") %>"
     replica_url: "<%= get_env(name="VANGUARD_REPLICA_URL", default="") %>"
+  slatedb:
+    endpoint: "<%= get_env(name="SLATEDB_ENDPOINT", default="http://127.0.0.1:8082") %>"
+    password: "<%= get_env(name="SLATEDB_PASSWORD", default="shh") %>"
+    wal_dir: "<%= get_env(name="USAGE_WAL_DIR", default=".dev/usage-wal") %>"
+    wal_max_bytes: <%= get_env(name="USAGE_WAL_MAX_BYTES", default="1073741824") %>
   provider_credential_secret: |-
     <%= get_env(name="PROVIDER_CREDENTIAL_SECRET", default="shh") | indent(width=4) %>
   s3:
@@ -65,6 +70,8 @@ logger:
   enable: true
   pretty_backtrace: true
   level: <%= get_env(name="LOG_LEVEL", default="debug") %>
+  # Loco's default filter hides router warnings, including lost usage.
+  override_filter: "loco_rs=<%= get_env(name="LOG_LEVEL", default="debug") %>,sea_orm_migration=<%= get_env(name="LOG_LEVEL", default="debug") %>,tower_http=<%= get_env(name="LOG_LEVEL", default="debug") %>,sqlx::query=<%= get_env(name="LOG_LEVEL", default="debug") %>,compallm_api=<%= get_env(name="LOG_LEVEL", default="debug") %>,router=warn"
   format: compact
 
 server:

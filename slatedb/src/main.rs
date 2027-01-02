@@ -4,7 +4,7 @@ use slatedb_grpc::{
 };
 use std::net::{Ipv4Addr, SocketAddr};
 use tokio::net::TcpListener;
-use tonic::service::Routes;
+use tonic::service::{InterceptorLayer, Routes};
 use vanguard_sdk::{
     AdminClient, HelloVerifier, Listener, Protocol, ReplicaDefinition, ReplicaDestination,
     ReplicaGroupDefinition, ReplicaStatus, RouteDefinition, ServiceRules, VanguardListener,
@@ -83,11 +83,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let verifier = HelloVerifier::new(&gateway, &registration)?;
     let listener = VanguardListener::from_tokio(listener, verifier)?;
+    let auth = InterceptorLayer::new(config.auth.clone());
     let (data, admin) = di.into_services();
     let routes = Routes::default()
         .add_service(SlateDbServer::new(data))
         .add_service(SlateDbAdminServer::new(admin))
-        .into_axum_router();
+        .into_axum_router()
+        .layer(auth);
     vanguard_sdk::serve_with_shutdown(listener, routes, async {
         shutdown_signal().await;
         if let Err(error) = gateway.deregister().await {

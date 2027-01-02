@@ -163,14 +163,16 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
         };
         let selected = Ok::<_, crate::RouterError>(SelectedProvider {
             usage: super::super::select_provider::UsageRoute {
+                facing_model_revision_id: 2,
                 facing_model_id: 2,
                 provider_model_id: 3,
                 provider_id: 4,
                 price_book_id: None,
+                prices: Default::default(),
             },
             route_id: 1,
             probe: None,
-            target: ProviderTarget {
+            target: std::sync::Arc::new(ProviderTarget {
                 model: "demo".into(),
                 protocol: provider_protocol,
                 connection: unused_connection.clone(),
@@ -178,7 +180,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
                 model_headers: Default::default(),
                 provider_headers: Default::default(),
                 credential: None,
-            },
+            }),
         });
         let mut components = Components::default();
         components.insert_bundle((

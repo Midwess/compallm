@@ -25,13 +25,16 @@ pub struct Di {
 impl Di {
     pub async fn from_env() -> Result<Self, Box<dyn std::error::Error>> {
         let config = SlateDbConfig::from_env()?;
-        let store = Arc::new(
-            AmazonS3Builder::from_env()
-                .with_bucket_name(&config.s3_bucket)
-                .with_endpoint(config.s3_endpoint.to_string())
-                .with_allow_http(config.s3_endpoint.scheme_str() == Some("http"))
-                .build()?,
-        );
+        let mut store = AmazonS3Builder::from_env()
+            .with_bucket_name(&config.s3_bucket)
+            .with_endpoint(config.s3_endpoint.to_string())
+            .with_allow_http(config.s3_endpoint.scheme_str() == Some("http"));
+        if let Some((access_key, secret_key)) = &config.s3_credentials {
+            store = store
+                .with_access_key_id(access_key)
+                .with_secret_access_key(secret_key);
+        }
+        let store = Arc::new(store.build()?);
         let cache = disk_cache(&config).await?;
         let mut builder = Db::builder(DB_PATH, store.clone());
         if let Some(cache) = &cache {

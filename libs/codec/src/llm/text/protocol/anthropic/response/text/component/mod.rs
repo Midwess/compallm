@@ -1,26 +1,21 @@
+use super::super::wire::{StopReason, ThinkingOutput};
 use crate::json::{JsonArgument, JsonArrayView, JsonObjectView, JsonView};
 use crate::llm::text::component::{
-    CitationFormat, Collection, Content, FunctionCall, Message, ReasoningDetail,
-    ReasoningDetailContent, TextResponseComponent, ToolCall, ToolType,
+    CitationFormat, FunctionCall, ReasoningDetail, ReasoningDetailContent, TextResponseComponent,
+    ToolCall, ToolType,
 };
+use crate::llm::text::protocol::openai_response::response::is_hosted_item;
 use compallm_serde_rules::borrowed::Text;
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize, Serializer};
 
-impl Block<'_> {
-    pub(super) fn is_hosted_tool_block(view: JsonView<&str>) -> bool {
-        let Some(kind) = view
-            .members()
-            .into_iter()
-            .flatten()
-            .find_map(|(key, value)| {
-                (key.decode_string(&mut [0; 4]).ok() == Some("type")).then_some(value)
-            })
-        else {
-            return false;
-        };
+/// Whether `block` is a block of a tool that Anthropic ran itself.
+pub(in crate::llm::text::protocol::anthropic::response) fn is_hosted_tool_block(
+    block: JsonView<&str>,
+) -> bool {
+    block.member("type").is_some_and(|kind| {
         kind.decode_string(&mut [0; 64])
-            .is_ok_and(super::super::wire::StopReason::is_hosted_tool_kind)
-    }
+            .is_ok_and(|kind| StopReason::is_hosted_tool_kind(kind) && !is_hosted_item(kind))
+    })
 }
 
 #[derive(Deserialize)]
@@ -111,7 +106,7 @@ impl<'a> TryFrom<Block<'a>> for TextResponseComponent<&'a str> {
                 Ok(Self::ReasoningBlock(ReasoningDetail {
                     content,
                     id: None,
-                    format: Some("anthropic-claude-v1"),
+                    format: Some(crate::llm::text::protocol::anthropic::THINKING_FORMAT),
                     index: None,
                 }))
             }
@@ -120,180 +115,42 @@ impl<'a> TryFrom<Block<'a>> for TextResponseComponent<&'a str> {
     }
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a ReasoningDetail<S>> for ThinkingOutput<'a> {
-    type Error = crate::encoder::EncoderError;
-
-    fn try_from(detail: &'a ReasoningDetail<S>) -> Result<Self, Self::Error> {
-        use crate::encoder::EncoderError;
-        if detail.format.as_ref().map(AsRef::as_ref) != Some("anthropic-claude-v1") {
-            return Err(EncoderError::Unsupported("non-Anthropic thinking format"));
-        }
-        match &detail.content {
-            ReasoningDetailContent::Text {
-                text,
-                signature: Some(signature),
-            } => Ok(Self::Thinking {
-                thinking: text.as_ref(),
-                signature: signature.as_ref(),
-            }),
-            ReasoningDetailContent::Encrypted { data } => Ok(Self::RedactedThinking {
-                data: data.as_ref(),
-            }),
-            _ => Err(EncoderError::Unsupported(
-                "expected signed or redacted thinking",
-            )),
-        }
-    }
-}
-
+/// One block of a message that is ready to write.
 #[derive(Serialize)]
-pub(super) struct ToolOutput<'a> {
-    #[serde(rename = "type")]
-    kind: &'static str,
-    id: &'a str,
-    name: &'a str,
-    input: JsonView<&'a str>,
+#[serde(tag = "type", rename_all = "snake_case")]
+pub(super) enum ContentBlock {
+    Text {
+        text: String,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        citations: Option<JsonView>,
+    },
+    ToolUse {
+        id: String,
+        name: String,
+        input: JsonView,
+    },
+    #[serde(untagged)]
+    Thinking(ThinkingBlock),
+    #[serde(untagged)]
+    Hosted(JsonView),
 }
 
-impl<'a, S: AsRef<str>> TryFrom<&'a ToolCall<S>> for ToolOutput<'a> {
-    type Error = crate::encoder::EncoderError;
+pub(super) struct ThinkingBlock(pub ReasoningDetail);
 
-    fn try_from(call: &'a ToolCall<S>) -> Result<Self, Self::Error> {
-        use crate::encoder::EncoderError;
-        let id = call.id.as_ref();
-        let name = call.function.name.as_ref();
-        if id.is_empty() || name.is_empty() {
-            return Err(EncoderError::InvalidInput("missing tool id or name"));
-        }
-        let input = match &call.function.arguments {
-            JsonArgument::Value(input) => input.borrowed(),
-            JsonArgument::Text(input) => JsonView::try_from(input.as_ref())
-                .map_err(|_| EncoderError::InvalidInput("invalid tool input JSON"))?,
-        };
-        if !input.as_ref().trim_ascii().starts_with('{') {
-            return Err(EncoderError::InvalidInput(
-                "tool input must be a JSON object",
-            ));
-        }
-        Ok(Self {
-            kind: "tool_use",
-            id,
-            name,
-            input,
-        })
-    }
-}
-
-pub(super) struct ContentOutput<'a, S>(pub &'a Message<S>);
-
-#[derive(Serialize)]
-pub(super) struct BlockOutput<'a> {
-    #[serde(rename = "type")]
-    kind: &'static str,
-    text: &'a str,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    citations: Option<JsonView<&'a str>>,
-}
-
-impl<'a> From<&'a str> for BlockOutput<'a> {
-    fn from(text: &'a str) -> Self {
-        Self {
-            kind: "text",
-            text,
-            citations: None,
-        }
-    }
-}
-
-impl<'a> BlockOutput<'a> {
-    pub(super) fn annotated(
-        text: &'a str,
-        citations: JsonView<&'a str>,
-    ) -> Result<Self, crate::encoder::EncoderError> {
-        if !citations
-            .items()
-            .is_some_and(|mut items| items.all(|citation| citation.as_ref().starts_with('{')))
-        {
-            return Err(crate::encoder::EncoderError::InvalidInput(
-                "expected citation objects",
-            ));
-        }
-        Ok(Self {
-            kind: "text",
-            text,
-            citations: Some(citations),
-        })
-    }
-}
-
-impl<S: AsRef<str>> Serialize for ContentOutput<'_, S> {
-    fn serialize<T: serde::Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
-        use crate::llm::text::component::ObjectMessage;
-        use crate::llm::text::protocol::anthropic::request::Native;
-        use serde::ser::Error;
-        use serde::ser::SerializeSeq;
-        let mut seq = serializer.serialize_seq(None)?;
-        if let Some(reasoning) = &self.0.reasoning_details {
-            let details = match reasoning {
-                Collection::Single(detail) => std::slice::from_ref(detail),
-                Collection::Owned(details) => details.as_slice(),
-                Collection::View(view) => {
-                    Native::write_reasoning(&mut seq, view.borrowed())?;
-                    &[]
-                }
-            };
-            for detail in details {
-                seq.serialize_element(
-                    &ThinkingOutput::try_from(detail).map_err(T::Error::custom)?,
-                )?;
-            }
-        }
-        let mut write = |part: &ObjectMessage<S>| match part {
-            ObjectMessage::Text { text } => {
-                seq.serialize_element(&BlockOutput::from(text.as_ref()))
-            }
-            ObjectMessage::AnnotatedText {
-                text,
-                citations,
-                format: CitationFormat::Anthropic,
-            } => {
-                let block = BlockOutput::annotated(text.as_ref(), citations.borrowed())
-                    .map_err(serde::ser::Error::custom)?;
-                seq.serialize_element(&block)
-            }
-            _ => Err(serde::ser::Error::custom("unsupported citation format")),
-        };
+impl Serialize for ThinkingBlock {
+    fn serialize<T: Serializer>(&self, serializer: T) -> Result<T::Ok, T::Error> {
         match &self.0.content {
-            None | Some(Content::Null) => {}
-            Some(Content::TextBlocksView(_)) => {
-                return Err(serde::ser::Error::custom(
-                    "tool-result blocks are not response content",
-                ));
-            }
-            Some(Content::Text(text)) => {
-                seq.serialize_element(&BlockOutput::from(text.as_ref()))?
-            }
-            Some(Content::Object(part)) => write(part)?,
-            Some(Content::Array(parts)) => {
-                for part in parts {
-                    write(part)?;
-                }
-            }
+            ReasoningDetailContent::Text { text, signature } => ThinkingOutput::Thinking {
+                thinking: text,
+                // Only Anthropic signs its thinking.
+                signature: signature.as_deref().unwrap_or_default(),
+            },
+            ReasoningDetailContent::Summary { summary } => ThinkingOutput::Thinking {
+                thinking: summary,
+                signature: "",
+            },
+            ReasoningDetailContent::Encrypted { data } => ThinkingOutput::RedactedThinking { data },
         }
-        if let Some(calls) = &self.0.tool_calls {
-            let calls = match calls {
-                Collection::Single(call) => std::slice::from_ref(call),
-                Collection::Owned(calls) => calls.as_slice(),
-                Collection::View(view) => {
-                    Native::write_calls(&mut seq, view.borrowed())?;
-                    &[]
-                }
-            };
-            for call in calls {
-                seq.serialize_element(&ToolOutput::try_from(call).map_err(T::Error::custom)?)?;
-            }
-        }
-        seq.end()
+        .serialize(serializer)
     }
 }
-use super::super::wire::ThinkingOutput;

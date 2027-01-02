@@ -212,6 +212,19 @@ impl<F: Copy> TextRequestDecoder<F> {
         self.json.deserialize_current(source).map_err(Into::into)
     }
 
+    /// Returns the captured object or array as JSON text, without checking its shape.
+    pub(in crate::llm::text) fn captured<'a>(
+        &'a self,
+        source: &'a [u8],
+    ) -> Result<crate::json::JsonView<&'a str>, DecoderError> {
+        self.deserialize_current::<crate::json::JsonObjectView<'_>>(source)
+            .map(|view| view.0)
+            .or_else(|_| {
+                self.deserialize_current::<crate::json::JsonArrayView<'_>>(source)
+                    .map(|view| view.0)
+            })
+    }
+
     pub(crate) fn deserialize_current_seed<'de, S: serde::de::DeserializeSeed<'de>>(
         &'de self,
         source: &'de [u8],

@@ -60,6 +60,18 @@ impl<'a> TryFrom<TextInput<'a>> for ResponseFormat<&'a str> {
 #[derive(Serialize)]
 pub(in crate::llm::text::protocol::openai_response::request) struct TextOutput<'a, S: AsRef<str>> {
     format: FormatOutput<'a, S>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    verbosity: Option<&'a str>,
+}
+
+impl<'a, S: AsRef<str>> TextOutput<'a, S> {
+    pub(in crate::llm::text::protocol::openai_response::request) fn with_verbosity(
+        mut self,
+        verbosity: Option<&'a str>,
+    ) -> Self {
+        self.verbosity = verbosity;
+        self
+    }
 }
 #[derive(Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
@@ -78,6 +90,7 @@ enum FormatOutput<'a, S: AsRef<str>> {
 impl<'a, S: AsRef<str>> From<&'a ResponseFormat<S>> for TextOutput<'a, S> {
     fn from(v: &'a ResponseFormat<S>) -> Self {
         Self {
+            verbosity: None,
             format: match v {
                 ResponseFormat::Text => FormatOutput::Text,
                 ResponseFormat::JsonObject => FormatOutput::JsonObject,

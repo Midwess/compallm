@@ -26,18 +26,20 @@ async fn anthropic_system_replays_before_messages_from_memory_and_disk() -> io::
     let system_blocks = format!(
         r#"[{{"type":"text","text":"{large_system}","cache_control":{{"type":"ephemeral"}}}}]"#
     );
-    for (body, system) in [
+    for (body, system, stream) in [
         (
             format!(
                 r#"{{"system":{system_text},"max_tokens":64,"messages":[{{"role":"user","content":"{user}"}}],"model":"logical"}}"#
             ),
             json!("Use Celsius."),
+            false,
         ),
         (
             format!(
-                r#"{{"model":"logical","messages":[{{"role":"user","content":"{user}"}}],"system":{system_blocks},"max_tokens":64}}"#
+                r#"{{"model":"logical","messages":[{{"role":"user","content":"{user}"}}],"system":{system_blocks},"max_tokens":64,"stream":true}}"#
             ),
             json!([{"type":"text","text":large_system}]),
+            true,
         ),
     ] {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
@@ -74,6 +76,7 @@ async fn anthropic_system_replays_before_messages_from_memory_and_disk() -> io::
                     Default::default(),
                 )),
                 "upstream",
+                true,
                 &mut ChunkBuffer::default(),
                 &mut upload,
             )
@@ -101,14 +104,16 @@ async fn anthropic_system_replays_before_messages_from_memory_and_disk() -> io::
             serde_json::from_slice::<Value>(&payload).map_err(io::Error::other)
         };
         let (_, _, output) = tokio::try_join!(client.write_all(remaining), translate, capture)?;
-        assert_eq!(
-            output,
-            json!({
-                "model":"upstream",
-                "max_tokens":64,
-                "messages":[{"role":"system","content":system},{"role":"user","content":user}]
-            })
-        );
+        let mut expected = json!({
+            "model":"upstream",
+            "max_tokens":64,
+            "messages":[{"role":"system","content":system},{"role":"user","content":user}]
+        });
+        if stream {
+            expected["stream"] = true.into();
+            expected["stream_options"] = json!({"include_usage":true});
+        }
+        assert_eq!(output, expected);
     }
     Ok(())
 }

@@ -5,7 +5,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: "postgres://root:shh@${VANGUARD_POSTGRES_HOST:-192.168.67.1}:7887/vanguard"
+      DATABASE_URL: "${VANGUARD_DATABASE_URL:-postgres://root:shh@postgres:5432/vanguard}"
       VANGUARD_PROXY_ADDR: "0.0.0.0:8080"
       PORTS: "8080 proxy cleartext; 8082 slatedb cleartext"
       VANGUARD_ADMIN_ADDR: "0.0.0.0:8081"
@@ -61,6 +61,30 @@ services:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
       interval: 5s
       timeout: 5s
+      retries: 12
+
+  slatedb:
+    image: compallm-slatedb:local
+    build:
+      context: .
+      dockerfile: config/slatedb.Dockerfile
+    depends_on:
+      s3:
+        condition: service_healthy
+      vanguard:
+        condition: service_started
+    environment:
+      SLATEDB_PASSWORD: "${SLATEDB_PASSWORD:-shh}"
+      S3_ENDPOINT: "${SLATEDB_S3_ENDPOINT:-http://s3:9000}"
+      S3_BUCKET: "${S3_BUCKET:-compallm}"
+      S3_ACCESS_KEY: "${S3_ACCESS_KEY:-admin}"
+      S3_SECRET_KEY: "${S3_SECRET_KEY:-shhshhshh}"
+      DISK_STORAGE_THREESOLD: "0"
+      VANGUARD_ADMIN_URL: "${SLATEDB_VANGUARD_ADMIN_URL:-http://vanguard:8081}"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS $$VANGUARD_ADMIN_URL/services/compallm-slatedb/replicas/compallm-slatedb >/dev/null"]
+      interval: 5s
+      timeout: 2s
       retries: 12
 
   defuse:

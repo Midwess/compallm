@@ -7,7 +7,7 @@ use axum::{
 use compallm_api::http::server;
 use hero::cancellation::{CancellationToken, FutureExtension};
 use sea_orm::DatabaseConnection;
-use std::{io, net::SocketAddr, time::Duration};
+use std::{io, net::SocketAddr, path::Path, time::Duration};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpStream,
@@ -16,22 +16,27 @@ use tokio::{
 
 #[path = "support/llm_key.rs"]
 mod llm_key;
+#[path = "support/usage_client.rs"]
+mod usage_client;
 
 fn router_config(
     database: DatabaseConnection,
-) -> Result<router::RouterConfig, router::RouterError> {
-    router::RouterConfig::new(
+    directory: &Path,
+) -> anyhow::Result<router::RouterConfig> {
+    Ok(router::RouterConfig::new(
         database,
         llm_key::verification_key(),
         None,
         Duration::from_secs(300),
-    )
+        usage_client::usage_log(usage_client::OFFLINE, directory)?,
+    )?)
 }
 
 #[tokio::test]
 async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
+        let directory = tempfile::tempdir()?;
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
         let address = listener.local_addr()?;
         let app = Router::new()
@@ -54,7 +59,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
         let server = tokio::spawn(server::serve(
             listener,
             app,
-            router_config(llm_key::database_with_missing_models([Some(true)], 1))?,
+            router_config(llm_key::database_with_missing_models([Some(true)], 1), directory.path())?,
             async {
                 let _ = shutdown.await;
             },
@@ -153,6 +158,7 @@ async fn the_public_listener_serves_axum_and_hands_llm_connections_to_sec() -> a
 async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
     let deadline = CancellationToken::timeout(Duration::from_secs(5));
     async {
+        let directory = tempfile::tempdir()?;
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await?;
         let address = listener.local_addr()?;
         let (started, finish) = (
@@ -175,7 +181,7 @@ async fn shutdown_waits_for_an_active_axum_response() -> anyhow::Result<()> {
         let mut server = tokio::spawn(server::serve(
             listener,
             app,
-            router_config(DatabaseConnection::default())?,
+            router_config(DatabaseConnection::default(), directory.path())?,
             async {
                 let _ = shutdown.await;
             },

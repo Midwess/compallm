@@ -1,7 +1,8 @@
 use crate::json::JsonView;
 use crate::llm::text::component::{
-    CitationFormat, Collection, Content, ObjectMessage, PromptTokensDetails, ReasoningDetail,
-    ReasoningDetailContent, ResponseError, ResponseMessage, ResponseUsage, Role,
+    CitationFormat, Collection, CompletionTokensDetails, Content, ObjectMessage,
+    PromptTokensDetails, ReasoningDetail, ReasoningDetailContent, ResponseError, ResponseMessage,
+    ResponseUsage, Role,
 };
 use serde::ser::SerializeSeq;
 use serde::{Serialize, Serializer};
@@ -12,19 +13,6 @@ pub(super) enum ResponseItemOutput<'a, S: AsRef<str>> {
     Message(ItemOutput<'a, S>),
     Function(FunctionOutput<'a>),
     Reasoning(ReasoningOutput<'a, S>),
-}
-
-impl<S: AsRef<str>> ResponseItemOutput<'_, S> {
-    pub(super) fn with_incomplete(mut self, incomplete: bool) -> Self {
-        if incomplete {
-            match &mut self {
-                Self::Message(item) => item.status = "incomplete",
-                Self::Function(item) => item.status = "incomplete",
-                Self::Reasoning(_) => {}
-            }
-        }
-        self
-    }
 }
 
 impl<'a, S: AsRef<str>> TryFrom<&'a ResponseMessage<S>> for ResponseItemOutput<'a, S> {
@@ -87,7 +75,9 @@ impl<'a, S: AsRef<str>> TryFrom<&'a ResponseMessage<S>> for ResponseItemOutput<'
                 let mut encrypted_content = None;
                 let mut count = 0;
                 for detail in details {
-                    if detail.format.as_ref().map(AsRef::as_ref) != Some("openai-responses-v1") {
+                    if detail.format.as_ref().map(AsRef::as_ref)
+                        != Some(super::items::REASONING_FORMAT)
+                    {
                         return Err(EncoderError::Unsupported(
                             "incompatible Responses API reasoning format",
                         ));
@@ -367,7 +357,7 @@ pub(in crate::llm::text::protocol::openai_response::response) struct UsageOutput
     #[serde(skip_serializing_if = "Option::is_none")]
     input_tokens_details: Option<&'a PromptTokensDetails<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    output_tokens_details: Option<&'a JsonView<S>>,
+    output_tokens_details: Option<&'a CompletionTokensDetails<S>>,
 }
 
 impl<'a, S: AsRef<str>> From<&'a ResponseUsage<S>> for UsageOutput<'a, S> {

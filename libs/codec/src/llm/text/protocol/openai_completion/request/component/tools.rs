@@ -107,7 +107,7 @@ impl<T: Serialize + AsRef<str>> Serialize for ToolsOutput<'_, T> {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeSeq;
         if let Collection::View(view) = self.0
-            && view.projection() == crate::json::ArrayProjection::AnthropicTools
+            && view.projection() != crate::json::ArrayProjection::Raw
         {
             return view.serialize(serializer);
         }

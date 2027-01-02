@@ -3,4 +3,5 @@
 pub mod ndjson;
 pub mod text;
 
+mod output;
 mod wire;

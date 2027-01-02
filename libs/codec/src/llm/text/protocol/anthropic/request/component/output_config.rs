@@ -29,12 +29,12 @@ impl TryFrom<ReasoningEffort> for Effort {
 
     fn try_from(value: ReasoningEffort) -> Result<Self, Self::Error> {
         Ok(match value {
-            ReasoningEffort::Low => Self::Low,
+            ReasoningEffort::Minimal | ReasoningEffort::Low => Self::Low,
             ReasoningEffort::Medium => Self::Medium,
             ReasoningEffort::High => Self::High,
             ReasoningEffort::XHigh => Self::Xhigh,
             ReasoningEffort::Max => Self::Max,
-            ReasoningEffort::None | ReasoningEffort::Minimal => return Err(()),
+            ReasoningEffort::None => return Err(()),
         })
     }
 }

@@ -1,11 +1,15 @@
 use super::protocol::{RequestDecoder, RequestProtocol};
-use super::request_scan::{SystemReplay, scan_request};
+use super::request_scan::{NativeBody, SystemReplay, scan_request};
 use super::response_string::ResponseString;
 use crate::{Connection, router::RouterError};
 use codec::{
     decoder::{Decoder, DecoderError, DecoderStatus},
     llm::text::{
-        component::TextRequestComponent, protocol::anthropic::request::AnthropicSystemDecoder,
+        component::TextRequestComponent,
+        protocol::{
+            anthropic::request::AnthropicSystemDecoder, gemini::request::decode_instruction,
+            openai_response::request::decode_instructions,
+        },
     },
 };
 use http::{
@@ -33,11 +37,25 @@ pub(in crate::router) enum RequestDecode {
 pub(in crate::router) struct RetainedRequest {
     length: usize,
     system: Option<SystemReplay>,
+    native: NativeBody,
 }
 
 impl RetainedRequest {
     pub(super) fn new(length: usize, system: Option<SystemReplay>) -> Self {
-        Self { length, system }
+        Self {
+            length,
+            system,
+            native: NativeBody::default(),
+        }
+    }
+
+    fn with_native(mut self, native: NativeBody) -> Self {
+        self.native = native;
+        self
+    }
+
+    pub(super) fn native(&self) -> (usize, &NativeBody) {
+        (self.length, &self.native)
     }
 
     pub(super) fn has_system(self) -> bool {
@@ -77,7 +95,7 @@ pub(in crate::router) async fn decode_request(
         Ok(metadata) => {
             *result = RequestDecode::Decoded {
                 model: metadata.model,
-                body: RetainedRequest::new(length, metadata.system),
+                body: RetainedRequest::new(length, metadata.system).with_native(metadata.native),
                 stream: metadata.stream,
                 include_usage: metadata.include_usage,
             }
@@ -149,19 +167,39 @@ pub(super) async fn decode_components(
     let RetainedRequest {
         length,
         system: mut pending_system,
+        ..
     } = body;
-    let mut decoder = match decoder {
-        RequestDecoder::Messages(decoder) if body.has_system() => {
-            RequestDecoder::Messages(decoder.with_replayed_system())
-        }
-        decoder => decoder,
+    let (mut decoder, system_format) = match decoder {
+        RequestDecoder::Responses(decoder) if body.has_system() => (
+            RequestDecoder::Responses(decoder.with_replayed_instructions()),
+            SystemFormat::Instructions,
+        ),
+        RequestDecoder::Gemini(decoder) if body.has_system() => (
+            RequestDecoder::Gemini(decoder.with_replayed_instruction()),
+            SystemFormat::GeminiInstruction,
+        ),
+        RequestDecoder::Messages(decoder) if body.has_system() => (
+            RequestDecoder::Messages(decoder.with_replayed_system()),
+            SystemFormat::Messages,
+        ),
+        decoder => (decoder, SystemFormat::Messages),
     };
     loop {
         // Only seek once the decoder has released the previous input slice.
         if let Some(system) = pending_system
             && system.messages_start == offset
         {
-            decode_system(connection, system, &mut consume).await?;
+            match system_format {
+                SystemFormat::Messages => {
+                    decode_system(connection, system, &mut consume).await?;
+                }
+                SystemFormat::Instructions => {
+                    decode_whole(connection, system, decode_instructions, &mut consume).await?;
+                }
+                SystemFormat::GeminiInstruction => {
+                    decode_whole(connection, system, decode_instruction, &mut consume).await?;
+                }
+            }
             pending_system = None;
         }
         let end = pending_system.map_or(length, |system| system.messages_start);
@@ -194,6 +232,42 @@ pub(super) async fn decode_components(
             }
         }
     }
+}
+
+/// How the client protocol writes its system content.
+#[derive(Clone, Copy)]
+enum SystemFormat {
+    Messages,
+    Instructions,
+    GeminiInstruction,
+}
+
+/// Decodes system content that needs its whole value at once.
+async fn decode_whole(
+    connection: &mut Connection,
+    system: SystemReplay,
+    decode: fn(&str) -> Result<Vec<TextRequestComponent>, DecoderError>,
+    mut consume: impl AsyncFnMut(TextRequestComponent<&str>) -> Result<(), RouterError>,
+) -> Result<(), RouterError> {
+    let range = system.value_range();
+    let mut source = Vec::with_capacity(range.len());
+    while source.len() < range.len() {
+        let input = connection
+            .read_retained(range.start + source.len(), range.len() - source.len())
+            .await
+            .map_err(RouterError::RetentionRead)?;
+        if input.is_empty() {
+            return Err(RouterError::RequestDecode(DecoderError::IncompleteInput));
+        }
+        source.extend_from_slice(input);
+    }
+    let source = std::str::from_utf8(&source).map_err(|_| {
+        RouterError::RequestDecode(DecoderError::InvalidInput("system content is not UTF-8"))
+    })?;
+    for component in decode(source).map_err(RouterError::RequestDecode)? {
+        consume(component.borrowed()).await?;
+    }
+    Ok(())
 }
 
 async fn decode_system(

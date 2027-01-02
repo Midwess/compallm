@@ -1,26 +1,33 @@
 use super::{
-    decode_request::RequestDecode, forward_request::UpstreamResponse, protocol::RequestProtocol,
-    response_string::ResponseString, select_provider::SelectedProvider,
+    decode_request::RequestDecode,
+    forward_request::UpstreamResponse,
+    forward_response::{NativeForwarding, NativeFraming},
+    protocol::RequestProtocol,
+    response_string::ResponseString,
+    select_provider::SelectedProvider,
 };
 use crate::router::RouterError;
-use codec::llm::text::protocol::{
-    anthropic::response::{
-        sse::{AnthropicSseResponseDecoder, AnthropicSseResponseEncoder},
-        text::{AnthropicTextResponseDecoder, AnthropicTextResponseEncoder},
+use codec::llm::text::{
+    protocol::{
+        anthropic::response::{
+            sse::{AnthropicSseResponseDecoder, AnthropicSseResponseEncoder},
+            text::{AnthropicTextResponseDecoder, AnthropicTextResponseEncoder},
+        },
+        copenai::response::{
+            sse::{CompatibleOpenAISseResponseDecoder, CompatibleOpenAISseResponseEncoder},
+            text::{CompatibleOpenAITextResponseDecoder, CompatibleOpenAITextResponseEncoder},
+        },
+        gemini::response::{
+            sse::{GeminiSseResponseDecoder, GeminiSseResponseEncoder},
+            text::{GeminiTextResponseDecoder, GeminiTextResponseEncoder},
+        },
+        ollama::response::{ndjson::OllamaNdjsonResponseEncoder, text::OllamaTextResponseEncoder},
+        openai_response::response::{
+            sse::{OpenAIResponseSseDecoder, OpenAIResponseSseEncoder},
+            text::{OpenAIResponseTextDecoder, OpenAIResponseTextEncoder},
+        },
     },
-    copenai::response::{
-        sse::{CompatibleOpenAISseResponseDecoder, CompatibleOpenAISseResponseEncoder},
-        text::{CompatibleOpenAITextResponseDecoder, CompatibleOpenAITextResponseEncoder},
-    },
-    gemini::response::{
-        sse::{GeminiSseResponseDecoder, GeminiSseResponseEncoder},
-        text::{GeminiTextResponseDecoder, GeminiTextResponseEncoder},
-    },
-    ollama::response::{ndjson::OllamaNdjsonResponseEncoder, text::OllamaTextResponseEncoder},
-    openai_response::response::{
-        sse::{OpenAIResponseSseDecoder, OpenAIResponseSseEncoder},
-        text::{OpenAIResponseTextDecoder, OpenAIResponseTextEncoder},
-    },
+    response::native::{NativeProtocol, NativeResponse},
 };
 use compallm_core::catalog::configuration::Protocol;
 use sec::{Mut, Read};
@@ -40,24 +47,65 @@ pub(in crate::router) enum ResponseDecoder {
     GeminiSse(Box<GeminiSseResponseDecoder>),
 }
 
+/// The encoder of the client response.
 pub(in crate::router) enum ResponseEncoder {
-    ChatJson(CompatibleOpenAITextResponseEncoder),
-    ChatSse(CompatibleOpenAISseResponseEncoder),
-    ResponsesJson(OpenAIResponseTextEncoder),
-    #[allow(dead_code, reason = "Responses SSE requires event adaptation")]
-    ResponsesSse(OpenAIResponseSseEncoder),
-    MessagesJson(AnthropicTextResponseEncoder),
-    MessagesSse(AnthropicSseResponseEncoder),
-    GeminiJson(GeminiTextResponseEncoder),
-    GeminiSse(GeminiSseResponseEncoder),
-    OllamaJson(OllamaTextResponseEncoder),
-    OllamaNdjson(OllamaNdjsonResponseEncoder),
+    Document(DocumentEncoder),
+    Stream(StreamEncoder),
+}
+
+pub(in crate::router) enum DocumentEncoder {
+    Chat(Box<CompatibleOpenAITextResponseEncoder>),
+    Responses(Box<OpenAIResponseTextEncoder>),
+    Messages(Box<AnthropicTextResponseEncoder>),
+    Gemini(Box<GeminiTextResponseEncoder>),
+    Ollama(Box<OllamaTextResponseEncoder>),
+}
+
+pub(in crate::router) enum StreamEncoder {
+    Chat(Box<CompatibleOpenAISseResponseEncoder>),
+    Responses(Box<OpenAIResponseSseEncoder>),
+    Messages(Box<AnthropicSseResponseEncoder>),
+    Gemini(Box<GeminiSseResponseEncoder>),
+    Ollama(Box<OllamaNdjsonResponseEncoder>),
+}
+
+impl From<&RequestProtocol> for DocumentEncoder {
+    fn from(protocol: &RequestProtocol) -> Self {
+        match protocol {
+            RequestProtocol::ChatCompletions => Self::Chat(Box::default()),
+            RequestProtocol::Responses => Self::Responses(Box::default()),
+            RequestProtocol::Messages => Self::Messages(Box::default()),
+            RequestProtocol::Gemini { .. } => Self::Gemini(Box::default()),
+            RequestProtocol::OllamaChat => Self::Ollama(Box::default()),
+        }
+    }
+}
+
+impl StreamEncoder {
+    fn new(protocol: &RequestProtocol, include_usage: bool) -> Self {
+        match protocol {
+            RequestProtocol::ChatCompletions => Self::Chat(Box::new(
+                CompatibleOpenAISseResponseEncoder::new().with_stream_usage(include_usage),
+            )),
+            RequestProtocol::Responses => Self::Responses(Box::default()),
+            RequestProtocol::Messages => Self::Messages(Box::default()),
+            RequestProtocol::Gemini { .. } => Self::Gemini(Box::default()),
+            RequestProtocol::OllamaChat => Self::Ollama(Box::default()),
+        }
+    }
 }
 
 pub(in crate::router) struct ResponseCodecs {
-    pub(super) decoder: ResponseDecoder,
-    pub(super) encoder: ResponseEncoder,
+    pub(super) body: ResponseBody,
     pub(super) headers: ResponseString,
+}
+
+pub(in crate::router) enum ResponseBody {
+    Native(Box<NativeForwarding>),
+    Translated {
+        decoder: Box<ResponseDecoder>,
+        encoder: ResponseEncoder,
+    },
 }
 
 pub(in crate::router) async fn select_response_codec(
@@ -92,6 +140,30 @@ pub(in crate::router) async fn select_response_codec(
     } else {
         client_stream
     };
+    let headers = match (client_protocol, client_stream) {
+        (_, false) => ResponseString::Json,
+        (RequestProtocol::OllamaChat, true) => ResponseString::Ndjson,
+        (_, true) => ResponseString::Sse,
+    };
+    if client_stream == upstream_stream
+        && let Some(protocol) = client_protocol.native_to(selected.target.protocol)
+    {
+        let framing = match (protocol, client_stream) {
+            (_, false) => NativeFraming::Json,
+            (NativeProtocol::ChatCompletions, true) if !*include_usage => {
+                NativeFraming::SseWithoutUsage
+            }
+            (_, true) => NativeFraming::Sse,
+        };
+        *codecs = Some(ResponseCodecs {
+            body: ResponseBody::Native(Box::new(NativeForwarding::new(
+                NativeResponse::new(protocol),
+                framing,
+            ))),
+            headers,
+        });
+        return Ok(());
+    }
     let upstream_decoder = match (selected.target.protocol, upstream_stream) {
         (Protocol::Openai | Protocol::Openrouter | Protocol::Xai, false) => {
             ResponseDecoder::ChatJson(CompatibleOpenAITextResponseDecoder::new())
@@ -121,51 +193,16 @@ pub(in crate::router) async fn select_response_codec(
             return Err(RouterError::Unsupported("upstream response protocol"));
         }
     };
-    let client_encoder = match (client_protocol, client_stream) {
-        (RequestProtocol::ChatCompletions, false) => {
-            let encoder = CompatibleOpenAITextResponseEncoder::new();
-            ResponseEncoder::ChatJson(if selected.target.protocol == Protocol::Anthropic {
-                encoder.with_anthropic_blocks()
-            } else {
-                encoder
-            })
-        }
-        (RequestProtocol::ChatCompletions, true) => ResponseEncoder::ChatSse(
-            CompatibleOpenAISseResponseEncoder::new().with_stream_usage(*include_usage),
-        ),
-        (RequestProtocol::Responses, false) => {
-            ResponseEncoder::ResponsesJson(OpenAIResponseTextEncoder::new())
-        }
-        (RequestProtocol::Responses, true) => {
-            ResponseEncoder::ResponsesSse(OpenAIResponseSseEncoder::new())
-        }
-        (RequestProtocol::Messages, false) => {
-            ResponseEncoder::MessagesJson(AnthropicTextResponseEncoder::new())
-        }
-        (RequestProtocol::Messages, true) => {
-            ResponseEncoder::MessagesSse(AnthropicSseResponseEncoder::new())
-        }
-        (RequestProtocol::Gemini { .. }, false) => {
-            ResponseEncoder::GeminiJson(GeminiTextResponseEncoder::new())
-        }
-        (RequestProtocol::Gemini { .. }, true) => {
-            ResponseEncoder::GeminiSse(GeminiSseResponseEncoder::new())
-        }
-        (RequestProtocol::OllamaChat, false) => {
-            ResponseEncoder::OllamaJson(OllamaTextResponseEncoder::new())
-        }
-        (RequestProtocol::OllamaChat, true) => {
-            ResponseEncoder::OllamaNdjson(OllamaNdjsonResponseEncoder::new())
-        }
-    };
-    let headers = match (client_protocol, client_stream) {
-        (_, false) => ResponseString::Json,
-        (RequestProtocol::OllamaChat, true) => ResponseString::Ndjson,
-        (_, true) => ResponseString::Sse,
+    let encoder = if client_stream {
+        ResponseEncoder::Stream(StreamEncoder::new(client_protocol, *include_usage))
+    } else {
+        ResponseEncoder::Document(client_protocol.into())
     };
     *codecs = Some(ResponseCodecs {
-        decoder: upstream_decoder,
-        encoder: client_encoder,
+        body: ResponseBody::Translated {
+            decoder: Box::new(upstream_decoder),
+            encoder,
+        },
         headers,
     });
     Ok(())

@@ -11,12 +11,46 @@ pub(super) struct RequestMetadata {
     pub stream: bool,
     pub include_usage: bool,
     pub system: Option<SystemReplay>,
+    pub native: NativeBody,
 }
 
+/// Byte positions the router rewrites when it forwards the body unchanged.
+#[derive(Clone, Copy, Default)]
+pub(super) struct NativeBody {
+    /// First byte after the opening brace.
+    pub start: usize,
+    pub model: Option<(usize, usize)>,
+    pub stream_usage: StreamUsage,
+}
+
+/// How a Chat request asks for usage in its stream.
+#[derive(Clone, Copy, Default)]
+pub(super) enum StreamUsage {
+    #[default]
+    Absent,
+    Null {
+        start: usize,
+        end: usize,
+    },
+    /// Options without `include_usage`, starting after their opening brace.
+    Options {
+        start: usize,
+        empty: bool,
+    },
+    Value {
+        start: usize,
+        end: usize,
+    },
+    /// The request already asks for usage, or only the provider can judge the value.
+    Keep,
+}
+
+/// System content that the router decodes before the conversation, wherever the client put it.
 #[derive(Clone, Copy)]
 pub(super) struct SystemReplay {
     start: usize,
     end: usize,
+    /// First byte of the conversation value.
     pub messages_start: usize,
 }
 
@@ -77,6 +111,7 @@ impl<'a> RequestScanner<'a> {
                 stream: protocol.stream_action(),
                 include_usage: false,
                 system: None,
+                native: NativeBody::default(),
             },
             depth: 0,
             in_stream_options: false,
@@ -111,12 +146,11 @@ impl<'a> RequestScanner<'a> {
                         "request body must be a JSON object",
                     ));
                 }
+                0 => self.metadata.native.start = position,
                 1 => self.top_level(token, position, json.current_string_bytes())?,
                 2 => {
-                    if self.in_stream_options
-                        && let JsonToken::ValueBoolean(Some("include_usage"), value) = token
-                    {
-                        self.metadata.include_usage = value;
+                    if self.in_stream_options {
+                        self.stream_option(&token, position);
                     }
                     if closes {
                         self.in_stream_options = false;
@@ -129,6 +163,36 @@ impl<'a> RequestScanner<'a> {
             }
             self.depth += usize::from(opens);
             self.depth -= usize::from(closes);
+        }
+    }
+
+    fn stream_option(&mut self, token: &JsonToken<'_>, end: usize) {
+        let usage = &mut self.metadata.native.stream_usage;
+        match *token {
+            JsonToken::ObjectEnd => {}
+            JsonToken::ValueBoolean(Some("include_usage"), true) => {
+                self.metadata.include_usage = true;
+                *usage = StreamUsage::Keep;
+            }
+            JsonToken::ValueBoolean(Some("include_usage"), false) => {
+                self.metadata.include_usage = false;
+                *usage = StreamUsage::Value {
+                    start: end - "false".len(),
+                    end,
+                };
+            }
+            JsonToken::ValueNull(Some("include_usage")) => {
+                *usage = StreamUsage::Value {
+                    start: end - "null".len(),
+                    end,
+                };
+            }
+            _ if token.key() == Some("include_usage") => *usage = StreamUsage::Keep,
+            _ => {
+                if let StreamUsage::Options { empty, .. } = usage {
+                    *empty = false;
+                }
+            }
         }
     }
 
@@ -148,6 +212,8 @@ impl<'a> RequestScanner<'a> {
                     ));
                 }
                 self.metadata.model = Some(value.to_owned());
+                let length = string_bytes.ok_or(DecoderError::InvalidState)?;
+                self.metadata.native.model = Some((end - length, end));
             }
             token
                 if token.key() == Some("model")
@@ -164,32 +230,57 @@ impl<'a> RequestScanner<'a> {
                 if matches!(self.protocol, RequestProtocol::ChatCompletions) =>
             {
                 self.metadata.include_usage = false;
+                self.metadata.native.stream_usage = StreamUsage::Options {
+                    start: end,
+                    empty: true,
+                };
                 self.in_stream_options = true;
             }
             JsonToken::ValueNull(Some("stream_options"))
                 if matches!(self.protocol, RequestProtocol::ChatCompletions) =>
             {
                 self.metadata.include_usage = false;
+                self.metadata.native.stream_usage = StreamUsage::Null {
+                    start: end - "null".len(),
+                    end,
+                };
             }
-            JsonToken::ArrayStart(Some("messages"))
-                if matches!(self.protocol, RequestProtocol::Messages) =>
-            {
-                self.messages_start.get_or_insert(end - 1);
+            token if token.key() == Some("stream_options") => {
+                self.metadata.native.stream_usage = StreamUsage::Keep;
             }
-            JsonToken::ArrayStart(Some("system")) | JsonToken::ValueString(Some("system"), _)
-                if matches!(self.protocol, RequestProtocol::Messages) =>
-            {
-                if self.system_value.is_some() {
-                    return Err(DecoderError::InvalidInput("duplicate system field"));
+            _ => {
+                let start = match token {
+                    JsonToken::ArrayStart(_) | JsonToken::ObjectStart(_) => end - 1,
+                    JsonToken::ValueString(..) => {
+                        end - string_bytes.ok_or(DecoderError::InvalidState)?
+                    }
+                    _ => return Ok(()),
+                };
+                let complete = matches!(token, JsonToken::ValueString(..));
+                match (self.protocol, token.key()) {
+                    (RequestProtocol::Messages, Some("messages"))
+                    | (RequestProtocol::Responses, Some("input"))
+                    | (RequestProtocol::Gemini { .. }, Some("contents")) => {
+                        self.messages_start.get_or_insert(start);
+                    }
+                    (RequestProtocol::Messages, Some("system"))
+                    | (RequestProtocol::Responses, Some("instructions"))
+                    | (
+                        RequestProtocol::Gemini { .. },
+                        Some("systemInstruction" | "system_instruction"),
+                    ) => {
+                        if self.system_value.is_some() {
+                            return Err(DecoderError::InvalidInput("duplicate system field"));
+                        }
+                        if complete {
+                            self.system_value = Some(start..end);
+                        } else {
+                            self.system_start = Some(start);
+                        }
+                    }
+                    _ => {}
                 }
-                if matches!(token, JsonToken::ArrayStart(_)) {
-                    self.system_start = Some(end - 1);
-                } else {
-                    let length = string_bytes.ok_or(DecoderError::InvalidState)?;
-                    self.system_value = Some(end - length..end);
-                }
             }
-            _ => {}
         }
         Ok(())
     }

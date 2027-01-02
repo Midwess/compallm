@@ -1,3 +1,5 @@
+use super::decoder::SseResponseDecodeError;
+use crate::decoder::DecoderStatus;
 use crate::json::JsonView;
 use crate::llm::text::component::*;
 use compallm_serde_rules::borrowed::Text;
@@ -20,6 +22,7 @@ pub(super) struct ChoicesWire<'a>(
     pub StreamChoices<&'a str>,
 );
 
+/// Usage and errors are boxed because few chunks have them.
 #[serde_as]
 #[derive(Deserialize)]
 pub(super) struct ChunkWire<'a> {
@@ -38,9 +41,9 @@ pub(super) struct ChunkWire<'a> {
     #[serde_as(as = "Option<ArrayWire<ChoiceWire<'a>>>")]
     choices: Option<Collection<ResponseChoice<TextDelta<&'a str>, &'a str>, &'a str>>,
     #[serde(borrow)]
-    usage: Option<UsageWire<'a>>,
+    usage: Option<Box<UsageWire<'a>>>,
     #[serde(borrow)]
-    error: Option<ErrorWire<'a>>,
+    error: Option<Box<ErrorWire<'a>>>,
 }
 
 #[derive(Deserialize)]
@@ -49,28 +52,31 @@ enum ChunkObject {
     Chunk,
 }
 
-impl<'a> TryFrom<ChunkWire<'a>> for SSETextResponseComponent<&'a str> {
-    type Error = &'static str;
-
-    fn try_from(wire: ChunkWire<'a>) -> Result<Self, &'static str> {
+impl<'a> ChunkWire<'a> {
+    pub(super) fn component(
+        self,
+    ) -> Result<DecoderStatus<SSETextResponseComponent<&'a str>>, SseResponseDecodeError> {
+        let wire = self;
         let choices = match wire.choices {
             Some(choices) => choices,
             None if wire.error.is_some() => Collection::Owned(Vec::new()),
-            None => return Err("missing choices"),
+            None => return Err(SseResponseDecodeError::InvalidChunk("missing choices")),
         };
-        Ok(Self::from_chunk(
-            ResponseMetadata {
-                incomplete: None,
-                id: wire.id,
-                created: Some(wire.created),
-                model: wire.model,
-                provider: wire.provider.map(|Text(value)| value),
-                system_fingerprint: wire.system_fingerprint.map(|Text(value)| value),
-                service_tier: wire.service_tier.map(|Text(value)| value),
-            },
-            choices,
-            wire.usage.map(Into::into),
-            wire.error.map(Into::into),
+        Ok(DecoderStatus::Component(
+            SSETextResponseComponent::from_chunk(
+                ResponseMetadata {
+                    incomplete: None,
+                    id: wire.id,
+                    created: Some(wire.created),
+                    model: wire.model,
+                    provider: wire.provider.map(|Text(value)| value),
+                    system_fingerprint: wire.system_fingerprint.map(|Text(value)| value),
+                    service_tier: wire.service_tier.map(|Text(value)| value),
+                },
+                choices,
+                wire.usage.map(|usage| (*usage).into()),
+                wire.error.map(|error| (*error).into()),
+            ),
         ))
     }
 }
@@ -134,7 +140,7 @@ impl<'a> From<DeltaWire<'a>> for TextDelta<&'a str> {
             content_index: None,
             citation: None,
             hosted_tool_block: None,
-            gemini_grounding: Default::default(),
+            gemini_grounding: None,
             role: wire.role.map(Into::into),
             content: wire
                 .content

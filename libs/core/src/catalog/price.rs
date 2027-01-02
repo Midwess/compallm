@@ -236,66 +236,76 @@ pub struct Quantity {
     pub unit: Unit,
 }
 
-#[derive(Clone, Copy, Debug, Default, Serialize)]
-pub struct TokenUsage {
-    pub input_tokens: u64,
-    pub output_tokens: u64,
-    pub total_tokens: u64,
-    pub cached_input_tokens: Option<u64>,
-    pub cache_creation_input_tokens: Option<u64>,
-    pub reasoning_output_tokens: Option<u64>,
+/// Token rates, with separate cache-write rates for longer lifetimes.
+///
+/// Cached tokens without their own rate cost the same as ordinary input. A longer cache write
+/// without its own rate costs the same as other cache writes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TokenPrice {
+    /// Its cache-write rate covers the default lifetime of the provider.
+    pub base: Price,
+    pub cache_write_1h: Option<Rate>,
+    pub cache_write_12h: Option<Rate>,
 }
 
-impl Price {
-    pub fn quote_text_usage_usd(&self, usage: TokenUsage) -> Option<(Decimal, bool)> {
-        let Self::Rates(rates) = self else {
-            return None;
-        };
-        let tokens = |meter| match meter {
-            Meter::InputTokens
-                if !rates.contains_key(&Meter::CacheReadTokens)
-                    && !rates.contains_key(&Meter::CacheWriteTokens) =>
-            {
-                Some(usage.input_tokens)
-            }
-            Meter::UncachedInputTokens if !rates.contains_key(&Meter::InputTokens) => {
-                let cached = usage.cached_input_tokens?;
-                let created = usage.cache_creation_input_tokens.unwrap_or_default();
-                if (cached != 0 && !rates.contains_key(&Meter::CacheReadTokens))
-                    || (created != 0 && !rates.contains_key(&Meter::CacheWriteTokens))
-                {
-                    return None;
+/// Token prices of a model, which can depend on the size of the prompt.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TokenPriceSchedule {
+    base: TokenPrice,
+    /// Sorted from the smallest prompts to the largest.
+    bands: Vec<PromptBand>,
+}
+
+/// Rates that replace the base rates for prompts of a certain size.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PromptBand {
+    pub min_input_tokens: u64,
+    /// Inclusive, like the minimum.
+    pub max_input_tokens: Option<u64>,
+    pub price: TokenPrice,
+}
+
+impl TokenPriceSchedule {
+    /// Of two bands with the same minimum, the later one wins.
+    pub fn new(base: TokenPrice, mut bands: Vec<PromptBand>) -> Self {
+        bands.sort_by_key(|band| band.min_input_tokens);
+        Self { base, bands }
+    }
+
+    /// Returns the price of every token in a request with this many input tokens.
+    ///
+    /// Each rate comes from the highest band that lists it, so a rate that no matching band
+    /// lists keeps its base value.
+    pub fn at(&self, input_tokens: u64) -> TokenPrice {
+        let mut price = self.base.clone();
+        let matching = self.bands.iter().filter(|band| {
+            band.min_input_tokens <= input_tokens
+                && band.max_input_tokens.is_none_or(|max| input_tokens <= max)
+        });
+        for band in matching {
+            price.replace_with(&band.price);
+        }
+        price
+    }
+}
+
+impl TokenPrice {
+    fn replace_with(&mut self, other: &Self) {
+        if let Price::Rates(rates) = &other.base {
+            match &mut self.base {
+                Price::Rates(current) => {
+                    current.extend(rates.iter().map(|(meter, rate)| (*meter, rate.clone())));
                 }
-                usage.input_tokens.checked_sub(cached)?.checked_sub(created)
+                unknown => *unknown = other.base.clone(),
             }
-            Meter::CacheReadTokens => usage.cached_input_tokens,
-            Meter::CacheWriteTokens => usage.cache_creation_input_tokens,
-            Meter::OutputTokens => Some(usage.output_tokens),
-            _ => None,
-        };
-        if !rates.contains_key(&Meter::OutputTokens)
-            || !(rates.contains_key(&Meter::InputTokens)
-                || rates.contains_key(&Meter::UncachedInputTokens))
-        {
-            return None;
         }
-        let mut amount = Decimal::ZERO;
-        let mut estimated = false;
-        for (&meter, rate) in rates {
-            let Rate::Metered(rate) = rate else {
-                return None;
-            };
-            if rate.currency != Currency::Usd || rate.per.unit != Unit::Token {
-                return None;
+        for (current, rate) in [
+            (&mut self.cache_write_1h, &other.cache_write_1h),
+            (&mut self.cache_write_12h, &other.cache_write_12h),
+        ] {
+            if rate.is_some() {
+                current.clone_from(rate);
             }
-            let subtotal = rate
-                .amount
-                .value()
-                .checked_mul(Decimal::from(tokens(meter)?))?
-                .checked_div(rate.per.quantity.value())?;
-            amount = amount.checked_add(subtotal)?;
-            estimated |= rate.estimate;
         }
-        Some((amount, estimated))
     }
 }

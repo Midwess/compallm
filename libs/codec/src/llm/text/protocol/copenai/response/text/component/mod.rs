@@ -81,7 +81,7 @@ impl<'a> From<MessageWire<'a>> for ResponseMessage<&'a str> {
             audio: wire.audio.map(|value| value.0),
             annotations: wire.annotations.map(|value| value.0),
             refusal: wire.refusal.map(|Text(value)| value),
-            gemini_grounding: Default::default(),
+            gemini_grounding: None,
         }
     }
 }

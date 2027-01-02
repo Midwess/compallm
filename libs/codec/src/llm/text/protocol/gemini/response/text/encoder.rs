@@ -1,160 +1,137 @@
+use super::super::output::{PartOutput, finish_reason};
 use super::super::wire::{Candidate, Error, Usage};
-use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::TextResponseComponent;
-use crate::llm::text::response::text::encoder::{ChoiceFinish, Field, TextResponseWriter};
+use crate::encoder::EncoderError;
+use crate::json::JsonView;
+use crate::llm::text::component::{ReasoningDetailContent, TextResponseComponent};
+use crate::llm::text::response::{
+    BufferedEncoder, Choice, CompletedResponse, Few, Finish, Output, object_arguments,
+};
+use serde::Serialize;
 
+/// Writes one Gemini response after the whole response is known.
 #[derive(Default)]
 pub struct GeminiTextResponseEncoder {
-    writer: TextResponseWriter,
-    pending: Option<Field>,
-    metadata: bool,
-    id_written: bool,
-    usage: bool,
-    error: bool,
-    finish: ChoiceFinish,
+    output: Output,
+    response: CompletedResponse,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct Document<'a> {
+    #[serde(skip_serializing_if = "str::is_empty")]
+    response_id: &'a str,
+    #[serde(skip_serializing_if = "str::is_empty")]
+    model_version: &'a str,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    candidates: Vec<Candidate<'a, Few<PartOutput<'a>>>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    prompt_feedback: Option<JsonView<&'a str>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    usage_metadata: Option<Usage>,
+}
+
+#[derive(Serialize)]
+struct ErrorDocument<'a> {
+    error: Error<'a>,
 }
 
 impl GeminiTextResponseEncoder {
     pub fn new() -> Self {
         Self::default()
     }
+
+    fn document(&mut self) -> Result<(), EncoderError> {
+        let (summary, choices) = self.response.take();
+        if let Some(error) = &summary.error {
+            return self.output.json(&ErrorDocument {
+                error: error.into(),
+            });
+        }
+        if choices.is_empty() {
+            return Err(EncoderError::IncompleteInput);
+        }
+        let metadata = summary.metadata.unwrap_or_default();
+        let prompt_feedback = choices
+            .iter()
+            .find_map(|choice| choice.output.prompt_feedback());
+        self.output.json(&Document {
+            response_id: &metadata.id,
+            model_version: &metadata.model,
+            candidates: choices
+                .iter()
+                .filter(|choice| choice.output.prompt_feedback().is_none())
+                .map(candidate)
+                .collect::<Result<_, _>>()?,
+            prompt_feedback: prompt_feedback.map(JsonView::borrowed),
+            usage_metadata: summary.usage.as_ref().map(Usage::from),
+        })
+    }
 }
 
-impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for GeminiTextResponseEncoder {
-    type Error = EncoderError;
+fn candidate(choice: &Choice) -> Result<Candidate<'_, Few<PartOutput<'_>>>, EncoderError> {
+    let output = &choice.output;
+    if output.audio.is_some() {
+        return Err(EncoderError::Unsupported("audio output"));
+    }
+    let refusal = output.refusal.as_deref().unwrap_or_default();
+    let finish = Finish::of(choice).map(|finish| finish.with_refusal(!refusal.is_empty()));
+    let signatures = output.owned_call_signatures();
+    let calls = (0..)
+        .zip(output.owned_calls()?)
+        .map(|(index, call)| {
+            if call.function.name.is_empty() {
+                return Err(EncoderError::InvalidInput("tool call without a name"));
+            }
+            let arguments = call.function.arguments.as_ref();
+            let arguments = (!arguments.trim().is_empty())
+                .then(|| object_arguments(arguments, finish))
+                .transpose()?;
+            let signature = signatures
+                .iter()
+                .find(|detail| detail.index == Some(index))
+                .and_then(|detail| match &detail.content {
+                    ReasoningDetailContent::Encrypted { data } => Some(data.as_str()),
+                    _ => None,
+                });
+            let id = Some(call.id.as_str()).filter(|id| !id.is_empty());
+            Ok(PartOutput::call(
+                &call.function.name,
+                id,
+                arguments,
+                signature,
+            ))
+        })
+        .collect::<Result<_, _>>()?;
+    let parts = PartOutput::arrange(
+        output.message.content.as_ref(),
+        output
+            .gemini_grounding
+            .as_ref()
+            .map_or(&[], |grounding| grounding.text_part_indices.as_slice()),
+        output.reasoning()?,
+        refusal,
+        calls,
+    )?;
+    Ok(Candidate::output(
+        choice.index,
+        parts,
+        finish.map(|finish| finish_reason(finish, choice.native_finish_reason.as_deref())),
+        output.gemini_grounding.as_deref(),
+    ))
+}
 
-    fn next(
-        &mut self,
-        component: Option<&mut TextResponseComponent<S>>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, Self::Error> {
-        use TextResponseComponent as C;
-        if self.writer.failed() {
-            return Err(EncoderError::InvalidState);
-        }
-        if let Some(TextResponseComponent::FinishReason {
-            scope: crate::llm::text::component::ResponseScope::Choice(index),
-            normalized,
-            native,
-        }) = component.as_deref()
-        {
-            if self.pending.is_some() || self.error || self.writer.finalizing() {
-                return Err(EncoderError::InvalidState);
-            }
-            return self.finish.store(
-                *index,
-                normalized.as_ref().map(AsRef::as_ref),
-                native.as_ref().map(AsRef::as_ref),
-            );
-        }
-        let Some(component) = component else {
-            if self.pending.is_some() || self.finish.index.is_some() {
-                return Err(EncoderError::InvalidState);
-            }
-            if !self.writer.started() {
-                return Err(EncoderError::IncompleteInput);
-            }
-            return self
-                .writer
-                .finalize((!self.error).then_some("candidates"), output);
-        };
-        let field = Field::of(component);
-        if self.writer.finalizing()
-            || self.error
-            || self.pending.is_some_and(|pending| pending != field)
-        {
-            return Err(EncoderError::InvalidState);
-        }
-        match component {
-            C::Choice(value) => {
-                Candidate::try_from(&*value)?;
-                if !self.writer.can_append() {
-                    return Err(EncoderError::InvalidState);
-                }
-            }
-            C::Metadata(value) if !self.metadata => {
-                if value.created.is_some()
-                    || value.provider.is_some()
-                    || value.system_fingerprint.is_some()
-                    || value.service_tier.is_some()
-                    || value.incomplete.is_some()
-                {
-                    return Err(EncoderError::Unsupported("Gemini response metadata"));
-                }
-            }
-            C::Usage(_) if !self.usage => {}
-            C::Error(_) if self.pending.is_some() || !self.writer.started() => {}
-            C::Metadata(_) | C::Usage(_) | C::Error(_) => return Err(EncoderError::InvalidState),
-            _ => return Err(EncoderError::Unsupported("Gemini response component")),
-        }
-        self.pending = Some(field);
-        let mut written = 0;
-        if !self.writer.prepare(
-            Some(("candidates", field == Field::Choice)),
-            output,
-            &mut written,
-        )? {
-            return Ok(EncoderStatus::NeedOutput { written });
-        }
-        let complete = match component {
-            C::Choice(value) => {
-                let (finish, native) = self.finish.reasons(value.index)?;
-                let mut candidate = Candidate::try_from(&*value)?;
-                if self.finish.index.is_some() {
-                    candidate.finish_reason =
-                        native.or_else(|| finish.map(super::super::wire::Candidate::gemini_finish));
-                }
-                self.writer.value(None, &candidate, output, &mut written)?
-            }
-            C::Metadata(value) => {
-                if !self.id_written {
-                    if !value.id.as_ref().is_empty()
-                        && !self.writer.value(
-                            Some("responseId"),
-                            &value.id.as_ref(),
-                            output,
-                            &mut written,
-                        )?
-                    {
-                        return Ok(EncoderStatus::NeedOutput { written });
-                    }
-                    self.id_written = true;
-                }
-                value.model.as_ref().is_empty()
-                    || self.writer.value(
-                        Some("modelVersion"),
-                        &value.model.as_ref(),
-                        output,
-                        &mut written,
-                    )?
-            }
-            C::Usage(value) => self.writer.value(
-                Some("usageMetadata"),
-                &Usage::from(&*value),
-                output,
-                &mut written,
-            )?,
-            C::Error(value) => {
-                self.writer
-                    .value(Some("error"), &Error::from(&*value), output, &mut written)?
-            }
-            _ => return Err(EncoderError::InvalidState),
-        };
-        if !complete {
-            return Ok(EncoderStatus::NeedOutput { written });
-        }
-        self.pending = None;
-        match field {
-            Field::Choice => self.finish.clear(),
-            Field::Metadata => self.metadata = true,
-            Field::Usage => self.usage = true,
-            Field::Error => self.error = true,
-            _ => {}
-        }
-        Ok(EncoderStatus::ComponentFinished { written })
+impl<S: AsRef<str> + Clone> BufferedEncoder<TextResponseComponent<S>>
+    for GeminiTextResponseEncoder
+{
+    fn output(&mut self) -> &mut Output {
+        &mut self.output
     }
 
-    fn finish(self) -> Result<(), Self::Error> {
-        self.writer.finish()
+    fn encode(&mut self, component: &TextResponseComponent<S>) -> Result<(), EncoderError> {
+        self.response.push(component)
+    }
+
+    fn end(&mut self) -> Result<(), EncoderError> {
+        self.document()
     }
 }

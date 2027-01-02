@@ -169,7 +169,7 @@ fn json_response_round_trip() {
         GeminiTextResponseDecoder, GeminiTextResponseEncoder,
     };
 
-    let body = br#"{"responseId":"resp_1","modelVersion":"gemini-3-flash-preview","candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"caf\u00e9\n"}]},"finishReason":"STOP"},{"index":1,"finishReason":"SAFETY"}],"usageMetadata":{"promptTokenCount":3,"candidatesTokenCount":2,"totalTokenCount":5}}"#;
+    let body = br#"{"responseId":"resp_1","modelVersion":"gemini-3-flash-preview","candidates":[{"index":0,"content":{"role":"model","parts":[{"text":"caf\u00e9\n"}]},"finishReason":"STOP"},{"index":1,"finishReason":"SAFETY"}],"usageMetadata":{"promptTokenCount":3,"cachedContentTokenCount":1,"candidatesTokenCount":2,"thoughtsTokenCount":4,"totalTokenCount":9}}"#;
     let error = br#"{"error":{"code":429,"message":"Too many requests"}}"#;
     response::json_roundtrip::<GeminiTextResponseDecoder, GeminiTextResponseEncoder>(body, error);
 }
@@ -516,6 +516,8 @@ fn sse_preserves_grounding_on_metadata_only_candidates() {
         choices[0]
             .output
             .gemini_grounding
+            .as_ref()
+            .unwrap()
             .grounding_metadata
             .is_some()
     );
@@ -524,6 +526,8 @@ fn sse_preserves_grounding_on_metadata_only_candidates() {
         choices[1]
             .output
             .gemini_grounding
+            .as_ref()
+            .unwrap()
             .citation_metadata
             .is_some()
     );

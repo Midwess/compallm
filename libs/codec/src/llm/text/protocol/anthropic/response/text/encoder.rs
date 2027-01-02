@@ -1,27 +1,51 @@
-use super::super::wire::{ErrorOutput, StopReason, ThinkingOutput, UsageOutput};
-use super::component::{BlockOutput, ContentOutput, ToolOutput};
-use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::{CitationFormat, ResponseScope, Role, TextResponseComponent};
-use crate::llm::text::response::text::encoder::{Field, TextResponseWriter};
+use super::super::wire::{ErrorOutput, StopReason, UsageOutput};
+use super::component::{ContentBlock, ThinkingBlock, is_hosted_tool_block};
+use crate::encoder::EncoderError;
+use crate::json::JsonView;
+use crate::llm::text::component::{
+    CitationFormat, Content, ObjectMessage, ReasoningDetailContent, TextResponseComponent, ToolCall,
+};
+use crate::llm::text::protocol::anthropic::THINKING_FORMAT;
+use crate::llm::text::response::{
+    BufferedEncoder, Choice, Finish, Output, Summary, object_arguments, unique_id,
+};
+use serde::Serialize;
 
-enum Finish {
-    Response(Option<&'static str>),
-    Choice(Option<&'static str>),
-}
-
+/// Writes one Messages response after the whole response is known.
 #[derive(Default)]
 pub struct AnthropicTextResponseEncoder {
-    writer: TextResponseWriter,
-    pending: Option<Field>,
-    position: usize,
-    metadata: bool,
-    choice: bool,
-    blocks: bool,
-    stop: bool,
-    usage: bool,
-    error: bool,
-    finish: Option<Finish>,
-    finishing: bool,
+    output: Output,
+    summary: Summary,
+    content: Vec<Part>,
+    refused: bool,
+    finish: Option<(Finish, Option<String>)>,
+}
+
+enum Part {
+    Block(ContentBlock),
+    /// Waits for the finish reason, which decides how to read incomplete arguments.
+    Call(ToolCall),
+}
+
+#[derive(Serialize)]
+struct Document<'a> {
+    id: &'a str,
+    #[serde(rename = "type")]
+    kind: &'static str,
+    role: &'static str,
+    model: &'a str,
+    content: Vec<ContentBlock>,
+    stop_reason: &'static str,
+    stop_sequence: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    usage: Option<UsageOutput>,
+}
+
+#[derive(Serialize)]
+struct ErrorDocument<'a> {
+    #[serde(rename = "type")]
+    kind: &'static str,
+    error: ErrorOutput<'a>,
 }
 
 impl AnthropicTextResponseEncoder {
@@ -29,359 +53,171 @@ impl AnthropicTextResponseEncoder {
         Self::default()
     }
 
-    fn validate<S: AsRef<str>>(
-        &self,
+    fn component<S: AsRef<str> + Clone>(
+        &mut self,
         component: &TextResponseComponent<S>,
-    ) -> Result<Field, EncoderError> {
-        let field = Field::of(component);
-        if self.writer.finalizing()
-            || self.error
-            || self.pending.is_some_and(|value| value != field)
-        {
-            return Err(EncoderError::InvalidState);
-        }
-        let duplicate = match component {
-            TextResponseComponent::Metadata(value) => {
-                if value.incomplete.is_some() {
-                    return Err(EncoderError::Unsupported(
-                        "response-level incomplete status",
-                    ));
-                }
-                if value.id.as_ref().is_empty() || value.model.as_ref().is_empty() {
-                    return Err(EncoderError::InvalidInput("missing message id or model"));
-                }
-                self.metadata
+    ) -> Result<(), EncoderError> {
+        if let TextResponseComponent::HostedToolBlock(block) = component {
+            if is_hosted_tool_block(block.borrowed()) {
+                let block = JsonView::from_validated(block.as_ref().to_owned());
+                self.content.push(Part::Block(ContentBlock::Hosted(block)));
             }
-            TextResponseComponent::Choice(value) => {
-                if value.output.incomplete {
-                    return Err(EncoderError::Unsupported("output item incomplete status"));
+            return Ok(());
+        }
+        let Some(choice) = self.summary.read(component) else {
+            return Ok(());
+        };
+        if choice.index != 0 {
+            return Err(EncoderError::Unsupported("several response choices"));
+        }
+        self.add(choice)
+    }
+
+    fn add(&mut self, choice: Choice) -> Result<(), EncoderError> {
+        if let Some(finish) = Finish::of(&choice) {
+            self.finish = Some((finish, choice.native_finish_reason));
+        }
+        let output = choice.output;
+        if output.audio.is_some() {
+            return Err(EncoderError::Unsupported("audio output"));
+        }
+        for mut detail in output.owned_reasoning()? {
+            // Anthropic can only check signatures and read encrypted reasoning of its own.
+            if detail.format.as_deref() != Some(THINKING_FORMAT) {
+                if detail.text().is_none() {
+                    continue;
                 }
-                let message = &value.output.message;
-                if value.index != 0
-                    || value.logprobs.is_some()
-                    || message.role != Role::Assistant
-                    || value.output.refusal.is_some()
-                    || message.tool_call_id.is_some()
-                    || message.reasoning.is_some()
-                    || message.reasoning_content.is_some()
+                if let ReasoningDetailContent::Text { signature, .. } = &mut detail.content {
+                    *signature = None;
+                }
+            }
+            match self.content.last_mut() {
+                Some(Part::Block(ContentBlock::Thinking(ThinkingBlock(last))))
+                    if last.joins(&detail) =>
                 {
-                    return Err(EncoderError::Unsupported(
-                        "non-text Anthropic response choice",
-                    ));
+                    last.push_text(&detail);
                 }
-                self.choice
-                    || self.blocks
-                    || self.stop
-                    || matches!(self.finish, Some(Finish::Response(_)))
+                _ => self.push(ContentBlock::Thinking(ThinkingBlock(detail))),
             }
-            TextResponseComponent::HostedToolBlock(block) => {
-                if !super::component::Block::is_hosted_tool_block(block.borrowed()) {
-                    return Err(EncoderError::InvalidInput("invalid hosted tool block"));
+        }
+        let calls = output.owned_calls()?;
+        match output.message.content {
+            None | Some(Content::Null) => {}
+            Some(Content::Text(text)) => self.text(text, None),
+            Some(Content::Object(part)) => self.part(part)?,
+            Some(Content::Array(parts)) => {
+                for part in parts {
+                    self.part(part)?;
                 }
-                self.choice || !self.writer.can_append()
             }
-            TextResponseComponent::TextBlock(_)
-            | TextResponseComponent::AnnotatedTextBlock { .. }
-            | TextResponseComponent::ToolCall(_)
-            | TextResponseComponent::ReasoningBlock(_) => self.choice || !self.writer.can_append(),
-            TextResponseComponent::CompletionStatus { .. }
-            | TextResponseComponent::IncompleteReason { .. } => {
-                return Err(EncoderError::Unsupported(
-                    "standalone completion status or incomplete reason",
-                ));
+            Some(Content::TextBlocksView(_)) => {
+                return Err(EncoderError::Unsupported("tool result in a response"));
             }
-            TextResponseComponent::StopReason { .. }
-            | TextResponseComponent::FinishReason {
-                scope: ResponseScope::Response,
-                ..
-            } => self.choice || self.stop,
-            TextResponseComponent::FinishReason { .. } => {
-                return Err(EncoderError::Unsupported("Anthropic finish reason scope"));
+        }
+        if let Some(refusal) = output.refusal.filter(|refusal| !refusal.is_empty()) {
+            self.refused = true;
+            self.text(refusal, None);
+        }
+        self.content.extend(calls.into_iter().map(Part::Call));
+        Ok(())
+    }
+
+    fn part(&mut self, part: ObjectMessage) -> Result<(), EncoderError> {
+        match part {
+            ObjectMessage::AnnotatedText {
+                text,
+                citations,
+                format: CitationFormat::Anthropic,
+            } => self.text(text, Some(citations)),
+            part => {
+                let text = part.output_text()?.to_owned();
+                self.text(text, None);
             }
-            TextResponseComponent::Usage(_) => self.usage,
-            TextResponseComponent::Error(_) => {
-                self.writer.started() && self.pending != Some(Field::Error)
-            }
-        };
-        if duplicate {
-            Err(EncoderError::InvalidInput(
-                "unexpected Anthropic response component",
-            ))
-        } else {
-            Ok(field)
+        }
+        Ok(())
+    }
+
+    fn text(&mut self, text: String, citations: Option<JsonView>) {
+        if !text.is_empty() {
+            self.push(ContentBlock::Text { text, citations });
         }
     }
 
-    fn write_field<S: AsRef<str>>(
-        &mut self,
-        component: &TextResponseComponent<S>,
-        stop: Option<&str>,
-        output: &mut [u8],
-        written: &mut usize,
-    ) -> Result<bool, EncoderError> {
-        use TextResponseComponent as C;
-        match (component, self.position) {
-            (C::Metadata(_), 0) => self.writer.value(Some("type"), &"message", output, written),
-            (C::Metadata(value), 1) => {
-                self.writer
-                    .value(Some("id"), &value.id.as_ref(), output, written)
-            }
-            (C::Metadata(value), 2) => {
-                self.writer
-                    .value(Some("model"), &value.model.as_ref(), output, written)
-            }
-            (C::Choice(_) | C::StopReason { .. } | C::FinishReason { .. }, 0) => {
-                self.writer
-                    .value(Some("role"), &"assistant", output, written)
-            }
-            (C::Choice(value), 1) => self.writer.value(
-                Some("content"),
-                &ContentOutput(&value.output.message),
-                output,
-                written,
-            ),
-            (C::Choice(_), 2) => self
-                .writer
-                .value(Some("stop_reason"), &stop, output, written),
-            (C::Choice(_), 3) => self.writer.value(
-                Some("stop_sequence"),
-                &Option::<&str>::None,
-                output,
-                written,
-            ),
-            (C::TextBlock(text), 0) => {
-                self.writer
-                    .value(None, &BlockOutput::from(text.as_ref()), output, written)
-            }
-            (
-                C::AnnotatedTextBlock {
-                    text,
-                    citations,
-                    format: CitationFormat::Anthropic,
-                },
-                0,
-            ) => self.writer.value(
-                None,
-                &BlockOutput::annotated(text.as_ref(), citations.borrowed())?,
-                output,
-                written,
-            ),
-            (C::ToolCall(call), 0) => {
-                self.writer
-                    .value(None, &ToolOutput::try_from(call)?, output, written)
-            }
-            (C::HostedToolBlock(block), 0) => self.writer.value(None, block, output, written),
-            (C::ReasoningBlock(detail), 0) => {
-                self.writer
-                    .value(None, &ThinkingOutput::try_from(detail)?, output, written)
-            }
-            (C::StopReason { .. } | C::FinishReason { .. }, 1) => {
-                self.writer
-                    .value(Some("stop_reason"), &stop, output, written)
-            }
-            (C::StopReason { .. } | C::FinishReason { .. }, 2) => self.writer.value(
-                Some("stop_sequence"),
-                &Option::<&str>::None,
-                output,
-                written,
-            ),
-            (C::Usage(value), 0) => {
-                self.writer
-                    .value(Some("usage"), &UsageOutput::from(value), output, written)
-            }
-            (C::Error(_), 0) => self.writer.value(Some("type"), &"error", output, written),
-            (C::Error(value), 1) => {
-                self.writer
-                    .value(Some("error"), &ErrorOutput::from(value), output, written)
-            }
-            _ => Err(EncoderError::InvalidState),
-        }
+    fn push(&mut self, block: ContentBlock) {
+        self.content.push(Part::Block(block));
     }
 
-    fn encode<S: AsRef<str>>(
-        &mut self,
-        component: &TextResponseComponent<S>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, EncoderError> {
-        let field = self.validate(component)?;
-        let (native, normalized) = match component {
-            TextResponseComponent::Choice(value) => {
-                (&value.native_finish_reason, &value.finish_reason)
-            }
-            TextResponseComponent::StopReason { native, normalized }
-            | TextResponseComponent::FinishReason {
-                native, normalized, ..
-            } => (native, normalized),
-            _ => (&None, &None),
-        };
-        let stop = match (&self.finish, field) {
-            (Some(Finish::Choice(stop)), Field::Choice) => *stop,
-            _ => map_stop(
-                native.as_ref().map(AsRef::as_ref),
-                normalized.as_ref().map(AsRef::as_ref),
-            )?,
-        };
-        self.pending = Some(field);
-        let mut written = 0;
-        if !self.writer.prepare(
-            Some((
-                "content",
-                matches!(
-                    field,
-                    Field::TextBlock
-                        | Field::AnnotatedTextBlock
-                        | Field::ToolCall
-                        | Field::HostedToolBlock
-                        | Field::ReasoningBlock
-                ),
-            )),
-            output,
-            &mut written,
-        )? {
-            return Ok(EncoderStatus::NeedOutput { written });
-        }
-        let count = match field {
-            Field::Metadata | Field::StopReason => 3,
-            Field::CompletionStatus | Field::IncompleteReason => {
-                return Err(EncoderError::InvalidState);
-            }
-            Field::Choice => 4,
-            Field::Error => 2,
-            Field::Usage
-            | Field::TextBlock
-            | Field::AnnotatedTextBlock
-            | Field::ToolCall
-            | Field::HostedToolBlock
-            | Field::ReasoningBlock => 1,
-        };
-        while self.position < count {
-            if !self.write_field(component, stop, output, &mut written)? {
-                return Ok(EncoderStatus::NeedOutput { written });
-            }
-            self.position += 1;
-        }
-        match field {
-            Field::Metadata => self.metadata = true,
-            Field::CompletionStatus | Field::IncompleteReason => {
-                return Err(EncoderError::InvalidState);
-            }
-            Field::Choice => {
-                self.choice = true;
-                self.finish = None;
-            }
-            Field::TextBlock
-            | Field::AnnotatedTextBlock
-            | Field::ToolCall
-            | Field::HostedToolBlock
-            | Field::ReasoningBlock => self.blocks = true,
-            Field::StopReason => self.stop = true,
-            Field::Usage => self.usage = true,
-            Field::Error => self.error = true,
-        }
-        self.pending = None;
-        self.position = 0;
-        Ok(EncoderStatus::ComponentFinished { written })
-    }
-
-    fn finalize(&mut self, output: &mut [u8]) -> Result<EncoderStatus, EncoderError> {
-        if self.pending.is_some() || self.finish.is_some() {
-            return Err(EncoderError::InvalidState);
-        }
-        if !self.error && !(self.metadata && (self.choice || self.stop)) {
-            return Err(EncoderError::IncompleteInput);
-        }
-        self.writer
-            .finalize((!self.error && !self.choice).then_some("content"), output)
-    }
-}
-
-impl<S: AsRef<str>> Encoder<TextResponseComponent<S>> for AnthropicTextResponseEncoder {
-    type Error = EncoderError;
-
-    fn next(
-        &mut self,
-        component: Option<&mut TextResponseComponent<S>>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, Self::Error> {
-        if self.writer.failed() {
-            return Err(EncoderError::InvalidState);
-        }
-        if self.finishing && component.is_some() {
-            return Err(EncoderError::InvalidState);
-        }
-        if let Some(TextResponseComponent::FinishReason {
-            scope,
-            normalized,
-            native,
-        }) = component.as_deref()
-        {
-            if self.error
-                || self.pending.is_some()
-                || self.choice
-                || self.stop
-                || self.finish.is_some()
-            {
-                return Err(EncoderError::InvalidState);
-            }
-            let mapped = map_stop(
-                native.as_ref().map(AsRef::as_ref),
-                normalized.as_ref().map(AsRef::as_ref),
-            )?;
-            self.finish = Some(match scope {
-                ResponseScope::Response => Finish::Response(mapped),
-                ResponseScope::Choice(0) if !self.blocks => Finish::Choice(mapped),
-                _ => return Err(EncoderError::Unsupported("Anthropic finish reason scope")),
+    fn document(&mut self) -> Result<(), EncoderError> {
+        let summary = std::mem::take(&mut self.summary);
+        if let Some(error) = &summary.error {
+            return self.output.json(&ErrorDocument {
+                kind: "error",
+                error: error.into(),
             });
-            return Ok(EncoderStatus::ComponentFinished { written: 0 });
         }
-        match component {
-            Some(component) => self.encode(component, output),
-            None => {
-                self.finishing = true;
-                let written = if let Some(Finish::Response(native)) = self.finish {
-                    if !self.metadata || self.error {
-                        return Err(EncoderError::IncompleteInput);
-                    }
-                    let reason = TextResponseComponent::StopReason {
-                        native,
-                        normalized: None,
-                    };
-                    match self.encode(&reason, output)? {
-                        status @ EncoderStatus::NeedOutput { .. } => return Ok(status),
-                        EncoderStatus::ComponentFinished { written } => {
-                            self.finish = None;
-                            written
-                        }
-                        _ => return Err(EncoderError::InvalidState),
-                    }
-                } else {
-                    0
-                };
-                match self.finalize(&mut output[written..])? {
-                    EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
-                        written: written + count,
-                    }),
-                    EncoderStatus::Finished { written: count } => Ok(EncoderStatus::Finished {
-                        written: written + count,
-                    }),
-                    _ => Err(EncoderError::InvalidState),
-                }
-            }
-        }
-    }
-
-    fn finish(self) -> Result<(), Self::Error> {
-        self.writer.finish()
+        let mut metadata = summary.metadata.ok_or(EncoderError::IncompleteInput)?;
+        metadata.complete("msg_");
+        let (finish, native) = summary
+            .finishes
+            .into_iter()
+            .rev()
+            .find_map(|(_, normalized, native)| {
+                let reason = normalized.as_deref().or(native.as_deref())?;
+                Some((Finish::from(reason), native))
+            })
+            .or(self.finish.take())
+            .unwrap_or((Finish::Stop, None));
+        let content = std::mem::take(&mut self.content);
+        let calls = content.iter().any(|part| matches!(part, Part::Call(_)));
+        let finish = finish.with_calls(calls).with_refusal(self.refused);
+        let content = content
+            .into_iter()
+            .map(|part| match part {
+                Part::Block(block) => Ok(block),
+                Part::Call(call) => tool_use(call, finish),
+            })
+            .collect::<Result<_, _>>()?;
+        self.output.json(&Document {
+            id: &metadata.id,
+            kind: "message",
+            role: "assistant",
+            model: &metadata.model,
+            content,
+            stop_reason: StopReason::encode(finish, native.as_deref()),
+            stop_sequence: None,
+            usage: summary.usage.as_ref().map(Into::into),
+        })
     }
 }
 
-fn map_stop(
-    native: Option<&str>,
-    normalized: Option<&str>,
-) -> Result<Option<&'static str>, EncoderError> {
-    let stop = StopReason::encode(native, normalized);
-    if stop.is_none() && (native.is_some() || normalized.is_some()) {
-        return Err(EncoderError::Unsupported("Anthropic stop reason"));
+fn tool_use(call: ToolCall, finish: Finish) -> Result<ContentBlock, EncoderError> {
+    if call.function.name.is_empty() {
+        return Err(EncoderError::InvalidInput("tool call without a name"));
     }
-    Ok(stop)
+    let input = object_arguments(call.function.arguments.as_ref(), Some(finish))?.to_owned();
+    Ok(ContentBlock::ToolUse {
+        input: JsonView::from_validated(input),
+        id: if call.id.is_empty() {
+            unique_id("call_")
+        } else {
+            call.id
+        },
+        name: call.function.name,
+    })
+}
+
+impl<S: AsRef<str> + Clone> BufferedEncoder<TextResponseComponent<S>>
+    for AnthropicTextResponseEncoder
+{
+    fn output(&mut self) -> &mut Output {
+        &mut self.output
+    }
+
+    fn encode(&mut self, component: &TextResponseComponent<S>) -> Result<(), EncoderError> {
+        self.component(component)
+    }
+
+    fn end(&mut self) -> Result<(), EncoderError> {
+        self.document()
+    }
 }

@@ -1,6 +1,6 @@
 use crate::json::JsonView;
 use crate::llm::text::component::{
-    Collection, PromptTokensDetails, ResponseError, ResponseUsage, Role,
+    Collection, CompletionTokensDetails, PromptTokensDetails, ResponseError, ResponseUsage, Role,
 };
 use serde::de::{DeserializeSeed, Error, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -30,10 +30,10 @@ impl From<RoleWire> for Role {
 }
 
 #[derive(Deserialize)]
-pub(super) struct UsageWire<'a> {
+pub(in crate::llm::text) struct UsageWire<'a> {
     prompt_tokens: u64,
     completion_tokens: u64,
-    total_tokens: u64,
+    total_tokens: Option<u64>,
     cost: Option<f64>,
     is_byok: Option<bool>,
     #[serde(borrow)]
@@ -49,32 +49,82 @@ impl<'a> From<UsageWire<'a>> for ResponseUsage<&'a str> {
         Self {
             prompt_tokens: wire.prompt_tokens,
             completion_tokens: wire.completion_tokens,
-            total_tokens: wire.total_tokens,
+            total_tokens: 0,
             cost: wire.cost,
             is_byok: wire.is_byok,
             prompt_tokens_details: wire
                 .prompt_tokens_details
                 .map(PromptTokensDetails::Reported),
-            completion_tokens_details: wire.completion_tokens_details,
-            timing: Default::default(),
+            completion_tokens_details: wire
+                .completion_tokens_details
+                .map(CompletionTokensDetails::Reported),
+            timing: None,
             cost_details: wire.cost_details,
         }
+        .with_reported_total(wire.total_tokens)
     }
 }
 
 #[derive(Deserialize)]
 pub(super) struct ErrorWire<'a> {
-    code: u32,
-    message: &'a str,
+    #[serde(default)]
+    code: ErrorCode,
+    message: Option<&'a str>,
     #[serde(borrow)]
     metadata: Option<JsonView<&'a str>>,
+}
+
+/// An error code as an HTTP status.
+///
+/// OpenAI sends a name or null, and compatible providers often send the status.
+struct ErrorCode(u32);
+
+impl Default for ErrorCode {
+    fn default() -> Self {
+        Self(500)
+    }
+}
+
+impl<'de> Deserialize<'de> for ErrorCode {
+    fn deserialize<D: Deserializer<'de>>(decoder: D) -> Result<Self, D::Error> {
+        struct CodeVisitor;
+        impl Visitor<'_> for CodeVisitor {
+            type Value = ErrorCode;
+            fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+                f.write_str("an error code")
+            }
+            fn visit_u64<E: serde::de::Error>(self, code: u64) -> Result<ErrorCode, E> {
+                Ok(u32::try_from(code).map_or_else(|_| ErrorCode::default(), ErrorCode))
+            }
+            fn visit_i64<E: serde::de::Error>(self, code: i64) -> Result<ErrorCode, E> {
+                Ok(u32::try_from(code).map_or_else(|_| ErrorCode::default(), ErrorCode))
+            }
+            fn visit_str<E: serde::de::Error>(self, code: &str) -> Result<ErrorCode, E> {
+                Ok(ErrorCode(match code {
+                    "invalid_api_key" => 401,
+                    "insufficient_quota" | "rate_limit_exceeded" => 429,
+                    "model_not_found" => 404,
+                    "context_length_exceeded" | "invalid_request_error" => 400,
+                    code => {
+                        return Ok(code
+                            .parse()
+                            .map_or_else(|_| ErrorCode::default(), ErrorCode));
+                    }
+                }))
+            }
+            fn visit_unit<E: serde::de::Error>(self) -> Result<ErrorCode, E> {
+                Ok(ErrorCode::default())
+            }
+        }
+        decoder.deserialize_any(CodeVisitor)
+    }
 }
 
 impl<'a> From<ErrorWire<'a>> for ResponseError<&'a str> {
     fn from(wire: ErrorWire<'a>) -> Self {
         Self {
-            code: wire.code,
-            message: wire.message,
+            code: wire.code.0,
+            message: wire.message.unwrap_or_default(),
             metadata: wire.metadata,
         }
     }
@@ -163,7 +213,7 @@ struct SerializeUsage<S: AsRef<str>> {
     #[serde(skip_serializing_if = "Option::is_none")]
     prompt_tokens_details: Option<PromptTokensDetails<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    completion_tokens_details: Option<JsonView<S>>,
+    completion_tokens_details: Option<CompletionTokensDetails<S>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     cost_details: Option<JsonView<S>>,
 }

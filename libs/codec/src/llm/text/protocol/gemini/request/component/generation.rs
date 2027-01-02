@@ -10,6 +10,18 @@ pub(in crate::llm::text::protocol::gemini::request) struct Scalars {
     pub max_output_tokens: Option<u32>,
     pub top_p: Option<f64>,
     pub top_k: Option<u32>,
+    pub extra: ExtraSettings,
+}
+
+/// Settings that only the fallback decoder reads.
+#[derive(Clone, Copy, Default, Debug, PartialEq)]
+pub(in crate::llm::text::protocol::gemini::request) struct ExtraSettings {
+    pub temperature: Option<f64>,
+    pub seed: Option<i64>,
+    pub presence_penalty: Option<f64>,
+    pub frequency_penalty: Option<f64>,
+    pub response_logprobs: Option<bool>,
+    pub logprobs: Option<u32>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -39,6 +51,18 @@ pub(in crate::llm::text::protocol::gemini::request) struct GenerationConfig<'a> 
         skip_serializing_if = "Option::is_none"
     )]
     pub stop_sequences: Option<JsonView<&'a str>>,
+    #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
+    temperature: Option<f64>,
+    #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
+    seed: Option<i64>,
+    #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
+    presence_penalty: Option<f64>,
+    #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
+    frequency_penalty: Option<f64>,
+    #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
+    response_logprobs: Option<bool>,
+    #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
+    logprobs: Option<u32>,
 }
 
 impl GenerationConfig<'_> {
@@ -57,6 +81,12 @@ impl<'a> GenerationConfig<'a> {
             && self.top_k.is_none()
             && self.response_mime_type.is_none()
             && self.stop_sequences.is_none()
+            && self.temperature.is_none()
+            && self.seed.is_none()
+            && self.presence_penalty.is_none()
+            && self.frequency_penalty.is_none()
+            && self.response_logprobs.is_none()
+            && self.logprobs.is_none()
     }
 }
 
@@ -94,6 +124,7 @@ impl<'a> TryFrom<GenerationConfig<'a>> for (Scalars, Option<ResponseFormat<&'a s
                 max_output_tokens: config.max_output_tokens,
                 top_p: config.top_p,
                 top_k: config.top_k,
+                extra: ExtraSettings::default(),
             },
             format,
         ))
@@ -132,6 +163,12 @@ impl<'a, S: AsRef<str>> TryFrom<(&Scalars, Option<&'a ResponseFormat<S>>)>
             response_mime_type,
             response_json_schema,
             stop_sequences: None,
+            temperature: scalars.extra.temperature,
+            seed: scalars.extra.seed,
+            presence_penalty: scalars.extra.presence_penalty,
+            frequency_penalty: scalars.extra.frequency_penalty,
+            response_logprobs: scalars.extra.response_logprobs,
+            logprobs: scalars.extra.logprobs,
         })
     }
 }

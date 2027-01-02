@@ -1,96 +1,101 @@
-use super::super::super::parts::{Items, OutputParts};
+use super::super::output::{PartOutput, finish_reason};
 use super::super::wire::{Candidate, Error, Usage};
-use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::{Collection, SSETextResponseComponent};
-use crate::llm::text::response::sse::encoder::SseEncoder;
+use crate::encoder::EncoderError;
+use crate::json::JsonView;
+use crate::llm::text::component::{
+    GeminiGrounding, ResponseChoice, SSETextResponseComponent, TextDelta,
+};
+use crate::llm::text::response::{BufferedEncoder, CallQueue, Few, Finish, Output};
 use serde::Serialize;
 
-#[derive(Serialize)]
+/// Writes Gemini chunks as the components arrive, with each tool call held until it is whole.
+#[derive(Default)]
+pub struct GeminiSseResponseEncoder {
+    output: Output,
+    candidates: Few<CandidateState>,
+    usage: bool,
+    provider_error: bool,
+}
+
+#[derive(Default)]
+struct CandidateState {
+    index: u32,
+    calls: CallQueue,
+    refused: bool,
+    finished: bool,
+}
+
+#[derive(Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Chunk<'a> {
     #[serde(skip_serializing_if = "str::is_empty")]
     response_id: &'a str,
     #[serde(skip_serializing_if = "str::is_empty")]
     model_version: &'a str,
+    #[serde(skip_serializing_if = "Few::is_empty")]
+    candidates: Few<Candidate<'a, Few<PartOutput<'a>>>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    candidates: Option<Candidates<'a>>,
+    prompt_feedback: Option<JsonView<&'a str>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     usage_metadata: Option<Usage>,
     #[serde(skip_serializing_if = "Option::is_none")]
     error: Option<Error<'a>>,
 }
 
-struct Candidates<'a>(Items<Candidate<'a, OutputParts<'a>>>);
-
-impl Serialize for Candidates<'_> {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeSeq;
-        let mut seq = serializer.serialize_seq(Some(self.0.len()))?;
-        for candidate in self.0.iter() {
-            seq.serialize_element(candidate)?;
-        }
-        seq.end()
-    }
-}
-
-impl<'a, S: AsRef<str>> TryFrom<&'a SSETextResponseComponent<S>> for Chunk<'a> {
-    type Error = EncoderError;
-
-    fn try_from(value: &'a SSETextResponseComponent<S>) -> Result<Self, Self::Error> {
-        let metadata = value.metadata();
-        if metadata.created.is_some()
-            || metadata.provider.is_some()
-            || metadata.system_fingerprint.is_some()
-            || metadata.service_tier.is_some()
-            || metadata.incomplete.is_some()
-        {
-            return Err(EncoderError::Unsupported("Gemini response metadata"));
-        }
-        let candidates = match value.choices() {
-            None => None,
-            Some(Collection::Single(choice)) => {
-                let mut candidates = Items::default();
-                candidates.push(Candidate::try_from(choice)?);
-                Some(Candidates(candidates))
-            }
-            Some(Collection::Owned(choices)) if choices.is_empty() => None,
-            Some(Collection::Owned(choices)) => {
-                let mut candidates = Items::default();
-                for choice in choices {
-                    candidates.push(Candidate::try_from(choice)?);
-                }
-                Some(Candidates(candidates))
-            }
-            Some(Collection::View(_)) => {
-                return Err(EncoderError::Unsupported("Gemini SSE candidate view"));
-            }
-        };
-        if value.error().is_some()
-            && (candidates.is_some()
-                || value.usage().is_some()
-                || !metadata.id.as_ref().is_empty()
-                || !metadata.model.as_ref().is_empty())
-        {
-            return Err(EncoderError::Unsupported(
-                "Gemini SSE error with response data",
+impl CandidateState {
+    fn complete_calls<'p>(
+        &mut self,
+        flush: bool,
+        finish: Option<Finish>,
+    ) -> Result<Few<PartOutput<'p>>, EncoderError> {
+        let mut parts = Few::new();
+        while let Some(call) = self.calls.next_call(flush) {
+            parts.push(PartOutput::call(
+                &call.name,
+                (!call.generated_id).then_some(&*call.id),
+                Some(call.object(finish)?),
+                call.signature.as_deref(),
             ));
         }
-        Ok(Self {
-            response_id: metadata.id.as_ref(),
-            model_version: metadata.model.as_ref(),
-            candidates,
-            usage_metadata: value.usage().map(Usage::from),
-            error: value.error().map(Error::from),
-        })
+        Ok(parts)
     }
-}
 
-#[derive(Default)]
-pub struct GeminiSseResponseEncoder {
-    writer: SseEncoder,
-    finished: bool,
-    terminal: bool,
-    pending_terminal: Option<bool>,
+    fn read<'a, S: AsRef<str>>(
+        &mut self,
+        choice: &'a ResponseChoice<TextDelta<S>, S>,
+    ) -> Result<Candidate<'a, Few<PartOutput<'a>>>, EncoderError> {
+        let delta = &choice.output;
+        delta.require_text()?;
+        self.refused |= !delta.refusal().is_empty();
+        let finish = Finish::of(choice).map(|finish| finish.with_refusal(self.refused));
+        // Text that follows a call ends it.
+        let reasoning = delta.reasoning()?;
+        let other = !reasoning.is_empty() || !delta.text()?.is_empty() || self.refused;
+        let earlier = self.complete_calls(other, finish)?;
+        self.calls.push(delta)?;
+        let calls = self.complete_calls(finish.is_some(), finish)?;
+        let mut parts = PartOutput::arrange(
+            delta.content.as_ref(),
+            delta
+                .gemini_grounding
+                .as_ref()
+                .map_or(&[], |grounding| grounding.text_part_indices.as_slice()),
+            reasoning,
+            delta.refusal(),
+            calls,
+        )?;
+        if !earlier.is_empty() {
+            parts.insert_many(0, earlier);
+        }
+        self.finished |= finish.is_some();
+        let native = choice.native_finish_reason.as_ref().map(AsRef::as_ref);
+        Ok(Candidate::output(
+            choice.index,
+            parts,
+            finish.map(|finish| finish_reason(finish, native)),
+            delta.gemini_grounding.as_deref(),
+        ))
+    }
 }
 
 impl GeminiSseResponseEncoder {
@@ -98,8 +103,90 @@ impl GeminiSseResponseEncoder {
         Self::default()
     }
 
-    pub fn finish(self) -> Result<(), EncoderError> {
-        if self.finished {
+    fn state(&mut self, index: u32) -> &mut CandidateState {
+        let position = self
+            .candidates
+            .iter()
+            .position(|candidate| candidate.index == index)
+            .unwrap_or_else(|| {
+                self.candidates.push(CandidateState {
+                    index,
+                    ..Default::default()
+                });
+                self.candidates.len() - 1
+            });
+        &mut self.candidates[position]
+    }
+
+    fn component<S: AsRef<str>>(
+        &mut self,
+        component: &SSETextResponseComponent<S>,
+    ) -> Result<(), EncoderError> {
+        if self.provider_error {
+            return Err(EncoderError::InvalidState);
+        }
+        if let Some(error) = component.error() {
+            self.provider_error = true;
+            let chunk = Chunk {
+                error: Some(error.into()),
+                ..Default::default()
+            };
+            return self.output.event(None, &chunk);
+        }
+        let metadata = component.metadata();
+        let mut chunk = Chunk {
+            response_id: metadata.id.as_ref(),
+            model_version: metadata.model.as_ref(),
+            usage_metadata: component.usage().map(Usage::from),
+            ..Default::default()
+        };
+        self.usage |= chunk.usage_metadata.is_some();
+        for choice in component.typed_choices()? {
+            if let Some(feedback) = choice
+                .output
+                .gemini_grounding
+                .as_ref()
+                .and_then(|grounding| grounding.prompt_feedback.as_ref())
+            {
+                self.state(choice.index).finished = true;
+                chunk.prompt_feedback = Some(feedback.borrowed());
+                continue;
+            }
+            let candidate = self.state(choice.index).read(choice)?;
+            if !candidate.is_empty() {
+                chunk.candidates.push(candidate);
+            }
+        }
+        if matches!(component, SSETextResponseComponent::Completed { .. })
+            && !self.state(0).finished
+        {
+            let finish = metadata
+                .incomplete
+                .as_ref()
+                .map_or(Finish::Stop, Finish::from);
+            let state = self.state(0);
+            let finish = finish.with_refusal(state.refused);
+            state.finished = true;
+            chunk.candidates.push(Candidate::output(
+                0,
+                state.complete_calls(true, Some(finish))?,
+                Some(finish_reason(finish, None)),
+                None::<&GeminiGrounding<&str>>,
+            ));
+        }
+        if chunk.candidates.is_empty()
+            && chunk.prompt_feedback.is_none()
+            && chunk.usage_metadata.is_none()
+        {
+            return Ok(());
+        }
+        self.output.event(None, &chunk)
+    }
+
+    fn finalize(&mut self) -> Result<(), EncoderError> {
+        // Gemini itself can end a stream with usage and no finish reason.
+        let ended = self.candidates.iter().any(|candidate| candidate.finished);
+        if self.provider_error || ended || self.usage {
             Ok(())
         } else {
             Err(EncoderError::IncompleteInput)
@@ -107,49 +194,16 @@ impl GeminiSseResponseEncoder {
     }
 }
 
-impl<S: AsRef<str>> Encoder<SSETextResponseComponent<S>> for GeminiSseResponseEncoder {
-    type Error = EncoderError;
-
-    fn next(
-        &mut self,
-        component: Option<&mut SSETextResponseComponent<S>>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, Self::Error> {
-        let Some(component) = component else {
-            if self.writer.pending() {
-                return Err(EncoderError::InvalidState);
-            }
-            self.finished = true;
-            return Ok(EncoderStatus::Finished { written: 0 });
-        };
-        if self.finished || self.terminal {
-            return Err(EncoderError::InvalidState);
-        }
-        let chunk = Chunk::try_from(&*component)?;
-        let terminal = matches!(
-            component,
-            SSETextResponseComponent::Completed { .. } | SSETextResponseComponent::Error { .. }
-        );
-        if self
-            .pending_terminal
-            .is_some_and(|pending| pending != terminal)
-        {
-            return Err(EncoderError::InvalidState);
-        }
-        let status = if terminal && chunk.error.is_none() && chunk.usage_metadata.is_none() {
-            if self.writer.pending() {
-                return Err(EncoderError::InvalidState);
-            }
-            EncoderStatus::ComponentFinished { written: 0 }
-        } else {
-            self.writer.next(&chunk, output)?
-        };
-        self.terminal = terminal && matches!(status, EncoderStatus::ComponentFinished { .. });
-        self.pending_terminal = self.writer.pending().then_some(terminal);
-        Ok(status)
+impl<S: AsRef<str>> BufferedEncoder<SSETextResponseComponent<S>> for GeminiSseResponseEncoder {
+    fn output(&mut self) -> &mut Output {
+        &mut self.output
     }
 
-    fn finish(self) -> Result<(), Self::Error> {
-        self.finish()
+    fn encode(&mut self, component: &SSETextResponseComponent<S>) -> Result<(), EncoderError> {
+        self.component(component)
+    }
+
+    fn end(&mut self) -> Result<(), EncoderError> {
+        self.finalize()
     }
 }

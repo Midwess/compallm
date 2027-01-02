@@ -1,5 +1,6 @@
 pub(super) mod decoder;
 pub(super) mod encoder;
+pub(super) mod fallback;
 pub(super) mod image;
 pub(super) mod result_group;
 pub(super) mod stop;
@@ -25,8 +26,8 @@ impl<'a> TextBlocks<'a> {
         };
         if !items()?.any(|item| {
             item.members().into_iter().flatten().any(|(key, _)| {
-                key.decode_string(&mut [0; 13])
-                    .is_ok_and(|key| key == "cache_control")
+                // Other providers reject fields such as `cache_control` and `citations`.
+                !matches!(key.as_str(), "\"type\"" | "\"text\"")
             })
         }) {
             return serde::Serialize::serialize(&view, serializer);

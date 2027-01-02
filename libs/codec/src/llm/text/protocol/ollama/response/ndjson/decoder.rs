@@ -213,7 +213,7 @@ impl OllamaNdjsonResponseDecoder {
                 is_byok: None,
                 prompt_tokens_details: None,
                 completion_tokens_details: None,
-                timing,
+                timing: Some(Box::new(timing)),
                 cost_details: None,
             })
         } else {
@@ -246,7 +246,12 @@ impl OllamaNdjsonResponseDecoder {
                 ..Default::default()
             }
         } else if done {
-            TextDelta::default()
+            // The last record can leave out the message that every other record has.
+            TextDelta {
+                role: Some(Role::Assistant),
+                content: Some(Content::Text("")),
+                ..Default::default()
+            }
         } else {
             return Err(E::Invalid("missing assistant message"));
         };

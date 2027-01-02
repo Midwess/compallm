@@ -2,12 +2,14 @@ use super::component::{
     ChatTools, FormatInput, FunctionChoice, MessageInput, ProviderWire, ReasoningWire, Stops,
     StreamOptionsWire,
 };
+use super::fallback;
 use crate::decoder::{Decoder, DecoderError, DecoderStatus};
 use crate::json::{JsonDecoder, JsonToken};
 use crate::llm::text::component::{
     Provider, Reasoning, Stop, StreamOptions, TextRequestComponent, ToolChoice,
 };
 use crate::llm::text::request::decoder::{CaptureMode, Ready, RequestStep, TextRequestDecoder};
+use crate::llm::text::request::fallback::{Replay, scalar};
 use serde_with::de::DeserializeAsWrap as Input;
 
 #[derive(Clone, Copy, Debug)]
@@ -20,6 +22,7 @@ enum Field {
     Provider,
     Reasoning,
     StreamOptions,
+    Extra,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -42,6 +45,8 @@ pub struct CompatibleOpenAIRequestDecoder {
     have_reasoning: bool,
     have_model: bool,
     have_messages: bool,
+    replay: Replay,
+    extra: String,
 }
 
 impl CompatibleOpenAIRequestDecoder {
@@ -60,6 +65,8 @@ impl CompatibleOpenAIRequestDecoder {
             have_reasoning: false,
             have_model: false,
             have_messages: false,
+            replay: Replay::default(),
+            extra: String::new(),
         }
     }
 }
@@ -76,6 +83,10 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
         use TextRequestComponent as C;
 
         self.request.begin()?;
+        if !self.replay.is_empty() {
+            self.request.complete();
+            return Ok(DecoderStatus::Component(self.replay.advance()));
+        }
         let (ready, source) = loop {
             let (step, source) = self.request.advance(input, eof)?;
             match step {
@@ -101,7 +112,10 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                             "messages" => Field::Messages,
                             "tools" => Field::Tools,
                             "stop" => Field::Stop,
-                            _ => return Err(DecoderError::Unsupported("request array")),
+                            key => {
+                                key.clone_into(&mut self.extra);
+                                Field::Extra
+                            }
                         },
                         JsonToken::ObjectStart(Some(key)) => match key {
                             "provider" => Field::Provider,
@@ -109,7 +123,10 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                             "response_format" => Field::ResponseFormat,
                             "stream_options" => Field::StreamOptions,
                             "tool_choice" => Field::ToolChoice,
-                            _ => return Err(DecoderError::Unsupported("request object")),
+                            key => {
+                                key.clone_into(&mut self.extra);
+                                Field::Extra
+                            }
                         },
                         JsonToken::ValueNumber(
                             Some(key @ ("max_tokens" | "max_completion_tokens")),
@@ -154,7 +171,8 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                         _ => {
                             if matches!(
                                 self.request.current(source)?,
-                                JsonToken::ValueNull(Some("top_p"))
+                                JsonToken::ValueNull(Some(key))
+                                    if !matches!(key, "model" | "stop" | "stream_options")
                             ) {
                                 continue;
                             }
@@ -192,7 +210,7 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                     {
                         C::Stop(Stop::Text(value))
                     }
-                    JsonToken::ValueString(Some("tool_choice"), value) => {
+                    JsonToken::ValueString(Some("tool_choice" | "function_call"), value) => {
                         C::ToolChoice(match value {
                             "auto" => ToolChoice::Auto,
                             "none" => ToolChoice::None,
@@ -231,7 +249,14 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                             ..Reasoning::default()
                         })
                     }
-                    _ => return Err(DecoderError::Unsupported("request scalar")),
+                    token => {
+                        let (key, value) =
+                            scalar(&token).ok_or(DecoderError::Unsupported("request scalar"))?;
+                        self.replay.start(fallback::field(
+                            key,
+                            crate::json::JsonView::from_validated(&value),
+                        )?)
+                    }
                 };
                 if matches!(component, TextRequestComponent::Model(_)) {
                     self.have_model = true;
@@ -240,22 +265,35 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
             }
             Ready::Value(field) => match field {
                 Field::Messages => {
-                    let value = json.deserialize_current::<MessageInput<'_>>(source)?;
-                    let message = value.try_into().map_err(DecoderError::InvalidInput)?;
                     self.have_messages = true;
-                    C::Message(message)
+                    match json
+                        .deserialize_current::<MessageInput<'_>>(source)
+                        .and_then(|value| value.try_into().map_err(DecoderError::InvalidInput))
+                    {
+                        Ok(message) => C::Message(message),
+                        Err(_) => self
+                            .replay
+                            .start(fallback::message(json.captured(source)?)?),
+                    }
                 }
-                Field::Tools => C::Tools(json.deserialize_current::<ChatTools<'_>>(source)?.0),
+                Field::Tools => match json.deserialize_current::<ChatTools<'_>>(source) {
+                    Ok(tools) => C::Tools(tools.0),
+                    Err(_) => self
+                        .replay
+                        .start(fallback::field("tools", json.captured(source)?)?),
+                },
                 Field::Stop => C::Stop(json.deserialize_current::<Stops<'_>>(source)?.0),
                 Field::ResponseFormat => C::ResponseFormat(
                     json.deserialize_current::<FormatInput<'_>>(source)?
                         .try_into()
                         .map_err(DecoderError::InvalidInput)?,
                 ),
-                Field::ToolChoice => C::ToolChoice(
-                    json.deserialize_current::<FunctionChoice<'_>>(source)?
-                        .into(),
-                ),
+                Field::ToolChoice => match json.deserialize_current::<FunctionChoice<'_>>(source) {
+                    Ok(choice) => C::ToolChoice(choice.into()),
+                    Err(_) => self
+                        .replay
+                        .start(fallback::field("tool_choice", json.captured(source)?)?),
+                },
                 Field::Provider => C::Provider(
                     json.deserialize_current::<Input<Provider, ProviderWire>>(source)?
                         .into_inner(),
@@ -264,10 +302,17 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
                     json.deserialize_current::<Input<Reasoning, ReasoningWire>>(source)?
                         .into_inner(),
                 ),
-                Field::StreamOptions => C::StreamOptions(Some(
-                    json.deserialize_current::<Input<StreamOptions, StreamOptionsWire>>(source)?
-                        .into_inner(),
-                )),
+                Field::StreamOptions => match json
+                    .deserialize_current::<Input<StreamOptions, StreamOptionsWire>>(source)
+                {
+                    Ok(options) => C::StreamOptions(Some(options.into_inner())),
+                    Err(_) => self
+                        .replay
+                        .start(fallback::field("stream_options", json.captured(source)?)?),
+                },
+                Field::Extra => self
+                    .replay
+                    .start(fallback::field(&self.extra, json.captured(source)?)?),
             },
         };
         if matches!(component, C::Reasoning(_)) {
@@ -281,6 +326,9 @@ impl Decoder for CompatibleOpenAIRequestDecoder {
     }
 
     fn finish(self) -> Result<(), Self::Error> {
+        if !self.replay.is_empty() {
+            return Err(DecoderError::IncompleteInput);
+        }
         self.request.finish()
     }
 }

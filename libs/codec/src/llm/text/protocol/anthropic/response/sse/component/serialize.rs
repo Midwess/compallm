@@ -102,6 +102,8 @@ impl<'a> EventOutput<'a> {
                 content: [],
                 stop_reason: None,
                 stop_sequence: None,
+                // The final message delta carries the cumulative counts.
+                usage: UsageOutput::default(),
             },
         }
     }
@@ -181,17 +183,15 @@ impl<'a> EventOutput<'a> {
         }
     }
 
-    pub(in crate::llm::text::protocol::anthropic::response::sse) fn header(&self) -> &'static [u8] {
+    pub(in crate::llm::text::protocol::anthropic::response::sse) fn name(&self) -> &'static str {
         match self {
-            Self::MessageStart { .. } => b"event: message_start\n",
-            Self::ContentBlockStart { .. } | Self::HostedBlockStart { .. } => {
-                b"event: content_block_start\n"
-            }
-            Self::ContentBlockDelta { .. } => b"event: content_block_delta\n",
-            Self::ContentBlockStop { .. } => b"event: content_block_stop\n",
-            Self::MessageDelta { .. } => b"event: message_delta\n",
-            Self::MessageStop => b"event: message_stop\n",
-            Self::Error { .. } => b"event: error\n",
+            Self::MessageStart { .. } => "message_start",
+            Self::ContentBlockStart { .. } | Self::HostedBlockStart { .. } => "content_block_start",
+            Self::ContentBlockDelta { .. } => "content_block_delta",
+            Self::ContentBlockStop { .. } => "content_block_stop",
+            Self::MessageDelta { .. } => "message_delta",
+            Self::MessageStop => "message_stop",
+            Self::Error { .. } => "error",
         }
     }
 }
@@ -206,6 +206,7 @@ pub(in crate::llm::text::protocol::anthropic::response::sse) struct MessageOutpu
     content: [(); 0],
     stop_reason: Option<&'static str>,
     stop_sequence: Option<&'static str>,
+    usage: UsageOutput,
 }
 
 #[derive(Serialize)]

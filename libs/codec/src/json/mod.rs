@@ -59,9 +59,3 @@ impl<S> JsonView<S> {
         self.retain_source(retain)
     }
 }
-
-impl JsonEncoder {
-    pub(super) fn restart_document(&mut self) -> Result<(), JsonEncodeError> {
-        self.reset_document()
-    }
-}

@@ -1,4 +1,3 @@
-use super::super::super::grounding::Grounding;
 use crate::json::JsonView;
 use crate::llm::text::component::{Message, ResponseChoice, ResponseMessage};
 use crate::llm::text::protocol::copenai::request::MessageWire;
@@ -25,15 +24,12 @@ pub(in crate::llm::text::protocol::copenai::response::text) struct ChoiceOutput<
 impl<'a, S: Serialize + AsRef<str>> ChoiceOutput<'a, S> {
     pub(in crate::llm::text::protocol::copenai::response::text) fn new(
         choice: &'a Choice<S>,
-        finish: Option<&'a str>,
-        native: Option<&'a str>,
     ) -> Self {
         Self {
             index: choice.index,
             output: &choice.output,
-            finish_reason: finish.or_else(|| choice.finish_reason.as_ref().map(AsRef::as_ref)),
-            native_finish_reason: native
-                .or_else(|| choice.native_finish_reason.as_ref().map(AsRef::as_ref)),
+            finish_reason: choice.finish_reason.as_ref().map(AsRef::as_ref),
+            native_finish_reason: choice.native_finish_reason.as_ref().map(AsRef::as_ref),
             logprobs: choice.logprobs.as_ref(),
         }
     }
@@ -56,36 +52,6 @@ impl<S: Serialize + AsRef<str>> ChoiceOutput<'_, S> {
         value: &&ResponseMessage<S>,
         serializer: T,
     ) -> Result<T::Ok, T::Error> {
-        let Some(grounding) = value.gemini_grounding.grounding_metadata.as_ref() else {
-            return ResponseMessageWire::serialize(value, serializer);
-        };
-        if value.annotations.is_some() {
-            return ResponseMessageWire::serialize(value, serializer);
-        }
-        let Ok(grounding) = serde_json::from_str::<Grounding<'_>>(grounding.as_ref()) else {
-            return ResponseMessageWire::serialize(value, serializer);
-        };
-        let annotations: Vec<_> = grounding
-            .annotations(
-                &value.message.content,
-                &value.gemini_grounding.text_part_indices,
-                false,
-            )
-            .collect();
-        if annotations.is_empty() {
-            return ResponseMessageWire::serialize(value, serializer);
-        }
-        #[derive(Serialize)]
-        #[serde(bound(serialize = "S: Serialize + AsRef<str>"))]
-        struct AnnotatedMessage<'a, S: Serialize + AsRef<str>> {
-            #[serde(flatten, with = "ResponseMessageWire")]
-            message: &'a ResponseMessage<S>,
-            annotations: &'a [super::super::super::grounding::Annotation<'a>],
-        }
-        AnnotatedMessage {
-            message: value,
-            annotations: &annotations,
-        }
-        .serialize(serializer)
+        ResponseMessageWire::serialize(value, serializer)
     }
 }

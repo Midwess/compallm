@@ -6,15 +6,16 @@ mod serialize;
 
 pub(super) use serialize::EventOutput;
 
+/// One stream event. Most are deltas, so the parts that start a message or block are boxed.
 #[derive(Deserialize)]
 pub(super) struct Event<'a> {
     #[serde(rename = "type")]
     pub kind: &'a str,
     pub index: Option<u32>,
     #[serde(borrow)]
-    pub message: Option<Message<'a>>,
+    pub message: Option<Box<Message<'a>>>,
     #[serde(borrow)]
-    pub content_block: Option<Block<'a>>,
+    pub content_block: Option<Box<Block<'a>>>,
     #[serde(skip)]
     pub block_source: Option<crate::json::JsonView<&'a str>>,
     #[serde(borrow)]

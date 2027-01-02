@@ -46,5 +46,9 @@ enum RequestWire<S: AsRef<str>> {
     #[serde(skip)]
     Provider(Provider),
     Stream(bool),
+    #[serde(skip)]
+    Setting(Setting<S>),
+    #[serde(skip)]
+    Omitted,
     StreamOptions(#[serde_as(as = "Option<StreamOptionsWire>")] Option<StreamOptions>),
 }

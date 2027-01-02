@@ -18,7 +18,7 @@ struct InlineData<'a> {
     pub data: Text<'a>,
 }
 
-const CALL_SIGNATURE: &str = "gemini-function-call";
+pub(in crate::llm::text) const CALL_SIGNATURE: &str = "gemini-function-call";
 
 pub(super) struct Items<T> {
     first: Option<T>,
@@ -167,11 +167,50 @@ struct Part<'a> {
     function_response: Option<ResultPart<'a>>,
 }
 
+/// A part of a model response, which can carry fields and kinds this codec does not know.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ResponsePart<'a> {
+    #[serde(borrow)]
+    inline_data: Option<InlineData<'a>>,
+    #[serde(borrow)]
+    text: Option<Text<'a>>,
+    thought: Option<bool>,
+    #[serde(borrow)]
+    thought_signature: Option<Text<'a>>,
+    #[serde(borrow)]
+    function_call: Option<Call<'a>>,
+}
+
+impl<'a> ResponsePart<'a> {
+    /// Returns `None` for parts that carry nothing for the client, such as the code that
+    /// Gemini ran or the signature of plain text.
+    fn into_part(self) -> Option<Part<'a>> {
+        let thought = self.thought.filter(|&thought| thought);
+        let text = self.text.filter(|Text(text)| {
+            thought.is_some() || !text.is_empty() || self.thought_signature.is_none()
+        });
+        if text.is_none() && self.function_call.is_none() && self.inline_data.is_none() {
+            return None;
+        }
+        Some(Part {
+            thought_signature: self
+                .thought_signature
+                .filter(|_| thought.is_some() || self.function_call.is_some()),
+            thought,
+            text,
+            function_call: self.function_call,
+            inline_data: self.inline_data,
+            function_response: None,
+        })
+    }
+}
+
 #[derive(Default)]
 pub(super) struct Parts<'a, const TRACK_INDICES: bool = false> {
     content: Items<ObjectMessage<&'a str>>,
     content_indices: Vec<usize>,
-    thought: Option<(&'a str, Option<&'a str>)>,
+    thoughts: Items<(&'a str, Option<&'a str>)>,
     pub(super) calls: Items<(Call<'a>, Option<&'a str>)>,
     pub(super) results: Items<ResultPart<'a>>,
 }
@@ -179,7 +218,7 @@ pub(super) struct Parts<'a, const TRACK_INDICES: bool = false> {
 impl<'a, const TRACK_INDICES: bool> Parts<'a, TRACK_INDICES> {
     pub(super) fn take_content_indices(&mut self) -> Vec<usize> {
         if self.content_indices.is_empty()
-            && (!self.calls.is_empty() || self.thought.is_some())
+            && (!self.calls.is_empty() || !self.thoughts.is_empty())
             && !self.content.is_empty()
         {
             self.content_indices.extend(0..self.content.len());
@@ -199,7 +238,7 @@ impl<'a, const TRACK_INDICES: bool> Parts<'a, TRACK_INDICES> {
     }
 
     pub(super) fn has_non_result_parts(&self) -> bool {
-        !self.content.is_empty() || self.thought.is_some() || !self.calls.is_empty()
+        !self.content.is_empty() || !self.thoughts.is_empty() || !self.calls.is_empty()
     }
 }
 
@@ -214,7 +253,22 @@ impl<'de: 'a, 'a, const TRACK_INDICES: bool> Deserialize<'de> for Parts<'a, TRAC
             fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
                 let mut parts = Parts::default();
                 let mut index = 0;
-                while let Some(part) = seq.next_element::<Part<'de>>()? {
+                loop {
+                    let part = if TRACK_INDICES {
+                        let Some(part) = seq.next_element::<ResponsePart<'de>>()? else {
+                            break;
+                        };
+                        let Some(part) = part.into_part() else {
+                            index += 1;
+                            continue;
+                        };
+                        part
+                    } else {
+                        let Some(part) = seq.next_element::<Part<'de>>()? else {
+                            break;
+                        };
+                        part
+                    };
                     match (
                         part.text,
                         part.thought,
@@ -241,9 +295,9 @@ impl<'de: 'a, 'a, const TRACK_INDICES: bool> Deserialize<'de> for Parts<'a, TRAC
                             );
                         }
                         (Some(Text(text)), Some(true), signature, None, None, None)
-                            if parts.thought.is_none() =>
+                            if TRACK_INDICES || parts.thoughts.is_empty() =>
                         {
-                            parts.thought = Some((text, signature.map(|v| v.0)))
+                            parts.thoughts.push((text, signature.map(|v| v.0)))
                         }
                         (None, None, signature, Some(call), None, None) => {
                             parts.calls.push((call, signature.map(|text| text.0)))
@@ -253,8 +307,9 @@ impl<'de: 'a, 'a, const TRACK_INDICES: bool> Deserialize<'de> for Parts<'a, TRAC
                     }
                     index += 1;
                 }
-                if parts.content.is_empty()
-                    && parts.thought.is_none()
+                if !TRACK_INDICES
+                    && parts.content.is_empty()
+                    && parts.thoughts.is_empty()
                     && parts.calls.is_empty()
                     && parts.results.is_empty()
                 {
@@ -270,7 +325,7 @@ impl<'de: 'a, 'a, const TRACK_INDICES: bool> Deserialize<'de> for Parts<'a, TRAC
 impl<'a, const TRACK_INDICES: bool> TryFrom<(Role, Parts<'a, TRACK_INDICES>)> for Message<&'a str> {
     type Error = &'static str;
     fn try_from((role, parts): (Role, Parts<'a, TRACK_INDICES>)) -> Result<Self, Self::Error> {
-        if role != Role::Assistant && (!parts.calls.is_empty() || parts.thought.is_some()) {
+        if role != Role::Assistant && (!parts.calls.is_empty() || !parts.thoughts.is_empty()) {
             return Err("Gemini model parts require the model role");
         }
         let (role, content, tool_call_id) = if let Some(result) = parts.results.get(0) {
@@ -298,7 +353,7 @@ impl<'a, const TRACK_INDICES: bool> TryFrom<(Role, Parts<'a, TRACK_INDICES>)> fo
             )
         };
         let mut reasoning = Items::default();
-        if let Some((text, signature)) = parts.thought {
+        for (text, signature) in parts.thoughts.into_iter() {
             reasoning.push(ReasoningDetail {
                 content: ReasoningDetailContent::Text { text, signature },
                 id: None,
@@ -345,8 +400,7 @@ impl<'a, const TRACK_INDICES: bool> TryFrom<(Role, Parts<'a, TRACK_INDICES>)> fo
 #[derive(Default)]
 pub(super) struct OutputParts<'a> {
     texts: Items<&'a str>,
-    text_indices: Option<&'a [usize]>,
-    thought: Option<(&'a str, Option<&'a str>)>,
+    thoughts: Items<(&'a str, Option<&'a str>)>,
     calls: Items<(Call<'a>, Option<&'a str>)>,
 }
 
@@ -372,63 +426,27 @@ impl Serialize for OutputParts<'_> {
             thought_signature: Option<&'a str>,
         }
         let mut seq = serializer.serialize_seq(None)?;
-        let mut texts = self.texts.iter().copied().peekable();
-        let mut indices = self
-            .text_indices
-            .unwrap_or_default()
-            .iter()
-            .copied()
-            .peekable();
-        let mut position = 0;
-        let mut write_text =
-            |seq: &mut S::SerializeSeq, position: &mut usize| -> Result<(), S::Error> {
-                while indices.peek() == Some(position) {
-                    indices.next();
-                    if let Some(text) = texts.next() {
-                        seq.serialize_element(&TextPart { text })?;
-                    }
-                    *position += 1;
-                }
-                Ok(())
-            };
-        if let Some((text, thought_signature)) = self.thought {
-            write_text(&mut seq, &mut position)?;
+        for &(text, thought_signature) in self.thoughts.iter() {
             seq.serialize_element(&Thought {
                 text,
                 thought: true,
                 thought_signature,
             })?;
-            position += 1;
         }
-        if self.text_indices.is_none() {
-            for &text in self.texts.iter() {
-                seq.serialize_element(&TextPart { text })?;
-            }
+        for &text in self.texts.iter() {
+            seq.serialize_element(&TextPart { text })?;
         }
         for (function_call, thought_signature) in self.calls.iter() {
-            write_text(&mut seq, &mut position)?;
             seq.serialize_element(&FunctionCallPart {
                 function_call,
                 thought_signature: *thought_signature,
             })?;
-            position += 1;
-        }
-        if self.text_indices.is_some() {
-            for text in texts {
-                seq.serialize_element(&TextPart { text })?;
-            }
         }
         seq.end()
     }
 }
 
 impl<'a> OutputParts<'a> {
-    pub(super) fn set_text_indices(&mut self, indices: &'a [usize]) {
-        if indices.len() == self.texts.len() && !indices.is_empty() {
-            self.text_indices = Some(indices);
-        }
-    }
-
     pub(super) fn map_call_ids(&mut self, map: impl Fn(Option<&'a str>) -> Option<&'a str>) {
         for index in 0..self.calls.len() {
             if let Some((call, _)) = self.calls.get_mut(index) {
@@ -437,10 +455,10 @@ impl<'a> OutputParts<'a> {
         }
     }
     pub(super) fn has_parts(&self) -> bool {
-        !self.texts.is_empty() || self.thought.is_some() || !self.calls.is_empty()
+        !self.texts.is_empty() || !self.thoughts.is_empty() || !self.calls.is_empty()
     }
 
-    pub(super) fn model<S: AsRef<str>>(
+    fn model<S: AsRef<str>>(
         content: &'a Option<Content<S>>,
         reasoning: Option<&'a Collection<ReasoningDetail<S>, S>>,
         calls: Items<(&'a str, Option<&'a str>, Option<&'a str>)>,
@@ -497,7 +515,7 @@ impl<'a> OutputParts<'a> {
             Some(Collection::Owned(details)) => details,
             Some(Collection::View(_)) => return Err(()),
         };
-        let mut thought = None;
+        let mut thoughts = Items::default();
         for detail in details {
             if detail
                 .format
@@ -517,8 +535,7 @@ impl<'a> OutputParts<'a> {
                 }
                 *signature = Some(data.as_ref());
             } else {
-                if thought.is_some()
-                    || detail.id.is_some()
+                if detail.id.is_some()
                     || detail.index.is_some()
                     || detail
                         .format
@@ -530,13 +547,12 @@ impl<'a> OutputParts<'a> {
                 let ReasoningDetailContent::Text { text, signature } = &detail.content else {
                     return Err(());
                 };
-                thought = Some((text.as_ref(), signature.as_ref().map(AsRef::as_ref)));
+                thoughts.push((text.as_ref(), signature.as_ref().map(AsRef::as_ref)));
             }
         }
         Ok(Self {
             texts,
-            text_indices: None,
-            thought,
+            thoughts,
             calls,
         })
     }

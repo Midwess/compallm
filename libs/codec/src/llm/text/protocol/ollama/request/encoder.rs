@@ -208,7 +208,9 @@ impl<'model> OllamaRequestEncoder<'model> {
                 | C::Store(_)
                 | C::Include(_)
                 | C::ConversationId(_)
-                | C::AnthropicCacheControl(_),
+                | C::AnthropicCacheControl(_)
+                | C::Setting(_)
+                | C::Omitted,
             ) if self.request.field().is_none() => {
                 Ok(EncoderStatus::ComponentFinished { written: 0 })
             }

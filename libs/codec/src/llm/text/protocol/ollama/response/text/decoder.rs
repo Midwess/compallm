@@ -153,7 +153,7 @@ impl Decoder for OllamaTextResponseDecoder {
                         refusal: None,
                         audio: None,
                         annotations: None,
-                        gemini_grounding: Default::default(),
+                        gemini_grounding: None,
                         message: Message {
                             role: Role::Assistant,
                             content: Some(Content::Text(content.0)),
@@ -191,7 +191,7 @@ impl Decoder for OllamaTextResponseDecoder {
                     is_byok: None,
                     prompt_tokens_details: None,
                     completion_tokens_details: None,
-                    timing: body.timing(),
+                    timing: Some(Box::new(body.timing())),
                     cost_details: None,
                 })
             }

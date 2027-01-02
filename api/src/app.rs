@@ -106,6 +106,7 @@ impl Hooks for App {
     async fn serve(app: AxumRouter, ctx: &AppContext, serve_params: &ServeParams) -> Result<()> {
         let listener = Self::tcp_listener(serve_params.port).await?;
         let router_config = Di::instance().router_config(ctx.db.clone())?;
+        let usage_log = router_config.usage_log().clone();
         let shutdown_context = ctx.clone();
         let settings: VanguardSettings = serde_json::from_value(
             ctx.config
@@ -195,13 +196,16 @@ impl Hooks for App {
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
         let listener = VanguardListener::from_tokio(listener, verifier)
             .map_err(|error| loco_rs::Error::Message(error.to_string()))?;
-        compallm_api::http::server::serve_vanguard(listener, app, router_config, async move {
-            loco_rs::boot::shutdown_signal().await;
-            let _ = admin.deregister().await;
-            Self::on_shutdown(&shutdown_context).await;
-        })
-        .await?;
-        Ok(())
+        let served =
+            compallm_api::http::server::serve_vanguard(listener, app, router_config, async move {
+                loco_rs::boot::shutdown_signal().await;
+                let _ = admin.deregister().await;
+                Self::on_shutdown(&shutdown_context).await;
+            })
+            .await;
+        // The last connections add their usage while the server stops.
+        usage_log.close().await;
+        Ok(served?)
     }
 
     async fn initializers(_ctx: &AppContext) -> Result<Vec<Box<dyn Initializer>>> {

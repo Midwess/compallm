@@ -1,0 +1,41 @@
+[package]
+name = "slatedb-grpc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["server"]
+server = ["dep:foyer", "dep:futures-util", "dep:http", "dep:serde_json", "dep:sha2", "dep:slatedb", "dep:subtle", "dep:tokio", "dep:uuid", "dep:vanguard-sdk", "tonic/router", "tonic/server"]
+
+[[bin]]
+name = "slatedb-grpc"
+required-features = ["server"]
+
+[dependencies]
+bytes.workspace = true
+foyer = { version = "0.22.6", optional = true }
+futures-util = { workspace = true, features = ["std"], optional = true }
+http = { version = "1", optional = true }
+prost = "0.14"
+serde_json = { workspace = true, features = ["std"], optional = true }
+sha2 = { workspace = true, optional = true }
+slatedb = { workspace = true, features = ["aws", "foyer"], optional = true }
+subtle = { workspace = true, optional = true }
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread", "signal", "sync"], optional = true }
+tonic = { version = "0.14", default-features = false, features = ["codegen"] }
+tonic-prost = "0.14"
+uuid = { workspace = true, optional = true }
+vanguard-sdk = { version = "0.2.1", optional = true }
+
+[build-dependencies]
+protox = "0.9"
+tonic-prost-build = "0.14"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["net", "time"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = { version = "0.14", default-features = false, features = ["channel"] }
+
+[lints]
+workspace = true

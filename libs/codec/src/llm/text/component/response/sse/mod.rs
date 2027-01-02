@@ -41,7 +41,7 @@ pub struct TextDelta<S = String> {
     pub hosted_tool_block: Option<JsonView<S>>,
     pub annotations: Option<JsonView<S>>,
     /// Gemini candidate metadata, which can arrive on a delta without content.
-    pub gemini_grounding: GeminiGrounding<S>,
+    pub gemini_grounding: Option<Box<GeminiGrounding<S>>>,
     pub refusal: Option<S>,
     pub tool_calls: Option<Collection<ToolCallDelta<S>, S>>,
     pub reasoning: Option<S>,
@@ -66,6 +66,7 @@ pub struct ToolCallDelta<S = String> {
 }
 
 impl<S> SSETextResponseComponent<S> {
+    #[inline]
     pub(in crate::llm::text) fn from_chunk(
         metadata: ResponseMetadata<S>,
         choices: StreamChoices<S>,
@@ -197,7 +198,9 @@ impl<S> TextDelta<S> {
                 .map(|view| view.map_text(&mut *convert)),
             audio: self.audio.map(|view| view.map_text(&mut *convert)),
             annotations: self.annotations.map(|view| view.map_text(&mut *convert)),
-            gemini_grounding: self.gemini_grounding.map_text(&mut *convert),
+            gemini_grounding: self
+                .gemini_grounding
+                .map(|grounding| Box::new(grounding.map_text(&mut *convert))),
             refusal: self.refusal.map(&mut *convert),
             tool_calls: self.tool_calls.map(|values| {
                 values.map_with_text(|value, convert| value.map_text(convert), &mut *convert)
@@ -212,7 +215,10 @@ impl<S> TextDelta<S> {
 }
 
 impl<S> ToolCallDelta<S> {
-    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ToolCallDelta<T> {
+    pub(in crate::llm::text) fn map_text<T>(
+        self,
+        mut convert: impl FnMut(S) -> T,
+    ) -> ToolCallDelta<T> {
         ToolCallDelta {
             index: self.index,
             id: self.id.map(&mut convert),

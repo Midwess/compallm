@@ -1,5 +1,6 @@
 use super::super::wire::{ErrorWire, UsageWire};
 use super::component::{ChoicesWire, ChunkWire};
+use super::decoder::SseResponseDecodeError;
 use crate::decoder::DecoderStatus;
 use crate::json::{JsonContainer, JsonDecodeError, JsonDecoder, JsonToken};
 use crate::llm::text::component::{
@@ -124,28 +125,33 @@ impl StreamedChunk {
         Ok(done)
     }
 
-    pub(super) fn component(&self) -> Result<SSETextResponseComponent<&str>, &'static str> {
+    pub(super) fn component(
+        &self,
+    ) -> Result<DecoderStatus<SSETextResponseComponent<&str>>, SseResponseDecodeError> {
+        use SseResponseDecodeError::InvalidChunk;
         let c = &self.chunk;
         let get = |range: Range<usize>| &self.text[range];
         let optional = |range: &Option<Range<usize>>| range.clone().map(get);
         let choices = match &c.choices {
             Some(choices) => Chunk::map_choices(choices.clone(), get),
             None if c.error.is_some() => Collection::Owned(Vec::new()),
-            None => return Err("missing choices"),
+            None => return Err(InvalidChunk("missing choices")),
         };
-        Ok(SSETextResponseComponent::from_chunk(
-            ResponseMetadata {
-                id: optional(&c.id).ok_or("missing id")?,
-                model: optional(&c.model).ok_or("missing model")?,
-                created: Some(c.created.ok_or("missing created")?),
-                provider: optional(&c.provider),
-                system_fingerprint: optional(&c.fingerprint),
-                service_tier: optional(&c.tier),
-                incomplete: None,
-            },
-            choices,
-            c.usage.clone().map(|usage| usage.map_text(get)),
-            c.error.clone().map(|error| error.map_text(get)),
+        Ok(DecoderStatus::Component(
+            SSETextResponseComponent::from_chunk(
+                ResponseMetadata {
+                    id: optional(&c.id).ok_or(InvalidChunk("missing id"))?,
+                    model: optional(&c.model).ok_or(InvalidChunk("missing model"))?,
+                    created: Some(c.created.ok_or(InvalidChunk("missing created"))?),
+                    provider: optional(&c.provider),
+                    system_fingerprint: optional(&c.fingerprint),
+                    service_tier: optional(&c.tier),
+                    incomplete: None,
+                },
+                choices,
+                c.usage.clone().map(|usage| usage.map_text(get)),
+                c.error.clone().map(|error| error.map_text(get)),
+            ),
         ))
     }
 }

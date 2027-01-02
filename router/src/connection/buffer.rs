@@ -114,3 +114,47 @@ impl ChunkBuffer {
         &self.0[start..CHUNK_PREFIX + written + 2]
     }
 }
+
+/// Where a [`ChunkWriter`] sends its chunks.
+pub(crate) trait ChunkTarget {
+    type Error;
+
+    async fn write_frame(&mut self, frame: &[u8]) -> Result<(), Self::Error>;
+}
+
+/// Joins small writes into full HTTP chunks.
+pub(crate) struct ChunkWriter<'a> {
+    buffer: &'a mut ChunkBuffer,
+    pending: usize,
+}
+
+impl<'a> ChunkWriter<'a> {
+    pub(crate) fn new(buffer: &'a mut ChunkBuffer) -> Self {
+        Self { buffer, pending: 0 }
+    }
+
+    pub(crate) async fn write<T: ChunkTarget>(
+        &mut self,
+        mut bytes: &[u8],
+        target: &mut T,
+    ) -> Result<(), T::Error> {
+        while !bytes.is_empty() {
+            let free = &mut self.buffer.payload()[self.pending..];
+            let (part, rest) = bytes.split_at(bytes.len().min(free.len()));
+            free[..part.len()].copy_from_slice(part);
+            self.pending += part.len();
+            bytes = rest;
+            if self.pending == IO_BUFFER_BYTES {
+                self.flush(target).await?;
+            }
+        }
+        Ok(())
+    }
+
+    pub(crate) async fn flush<T: ChunkTarget>(&mut self, target: &mut T) -> Result<(), T::Error> {
+        match std::mem::take(&mut self.pending) {
+            0 => Ok(()),
+            pending => target.write_frame(self.buffer.frame(pending)).await,
+        }
+    }
+}

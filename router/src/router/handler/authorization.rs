@@ -1,5 +1,11 @@
 use super::protocol::RequestProtocol;
-use crate::{Connection, router::RouterError};
+use crate::{
+    Connection,
+    router::{
+        RouterError,
+        batch_read::{BatchReader, unnest},
+    },
+};
 use compallm_core::authentication::LlmToken;
 use compallm_postgres::schema::{
     ApiKeySchema, OrganizationMemberSchema, OrganizationSchema, OrganizationStatusSchema,
@@ -7,11 +13,12 @@ use compallm_postgres::schema::{
 };
 use http::{HeaderMap, Method, header::AUTHORIZATION};
 use sea_orm::{
-    ColumnTrait, DatabaseConnection, DbErr, EntityTrait, ExprTrait, JoinType, ModelTrait,
-    QueryFilter, QuerySelect, RelationTrait,
-    sea_query::{Condition, Expr},
+    ColumnTrait, DatabaseConnection, DbErr, EntityTrait, ExprTrait, FromQueryResult, JoinType,
+    ModelTrait, QueryFilter, QuerySelect, QueryTrait, RelationTrait,
+    sea_query::{Condition, Expr, IntoIden},
 };
 use sec::{Mut, Read, Res};
+use std::collections::HashMap;
 
 pub(in crate::router) struct LlmVerificationKey(pub(in crate::router) [u8; 32]);
 pub(in crate::router) type GatewayAuthentication = Result<Option<LlmToken>, RouterError>;
@@ -23,7 +30,7 @@ pub(in crate::router) async fn authorization(
     connection: Read<'_, Connection>,
     protocol: Read<'_, Option<RequestProtocol>>,
     key: Res<'_, LlmVerificationKey>,
-    database: Res<'_, DatabaseConnection>,
+    api_keys: Res<'_, ApiKeyReader>,
     mut authentication: Mut<'_, GatewayAuthentication>,
 ) -> Result<(), RouterError> {
     *authentication = Ok(None);
@@ -44,15 +51,14 @@ pub(in crate::router) async fn authorization(
     let Some(candidate) = credential.and_then(|value| LlmToken::decode(value, &key.0).ok()) else {
         return Ok(());
     };
-    *authentication = find_active_verifier(
-        &database,
-        i64::try_from(candidate.organization_id()).map_err(RouterError::InvalidKeyIdentity)?,
-        i64::try_from(candidate.user_id()).map_err(RouterError::InvalidKeyIdentity)?,
-        i64::try_from(candidate.api_key_id()).map_err(RouterError::InvalidKeyIdentity)?,
-    )
-    .await
-    .map_err(RouterError::Database)
-    .map(|verifier| {
+    let id = ApiKeyId {
+        organization_id: i64::try_from(candidate.organization_id())
+            .map_err(RouterError::InvalidKeyIdentity)?,
+        user_id: i64::try_from(candidate.user_id()).map_err(RouterError::InvalidKeyIdentity)?,
+        api_key_id: i64::try_from(candidate.api_key_id())
+            .map_err(RouterError::InvalidKeyIdentity)?,
+    };
+    *authentication = api_keys.read(id).await.map(|verifier| {
         verifier
             .filter(|value| candidate.matches_digest(value))
             .map(|_| candidate)
@@ -110,15 +116,39 @@ type OrganizationColumn = <Organizations as EntityTrait>::Column;
 type Users = <UserSchema as ModelTrait>::Entity;
 type UserColumn = <Users as EntityTrait>::Column;
 
-async fn find_active_verifier(
-    database: &DatabaseConnection,
+#[derive(Clone, PartialEq, Eq, Hash)]
+pub(in crate::router) struct ApiKeyId {
     organization_id: i64,
     user_id: i64,
     api_key_id: i64,
-) -> Result<Option<Vec<u8>>, DbErr> {
-    ApiKeys::find()
+}
+
+#[derive(FromQueryResult)]
+struct ApiKeyRow {
+    organization_id: i64,
+    user_id: i64,
+    id: i64,
+    value: Vec<u8>,
+}
+
+pub(in crate::router) type ApiKeyReader = BatchReader<ApiKeyId, Vec<u8>>;
+
+/// Reads the stored verifiers of the keys that are usable now.
+pub(in crate::router) async fn read_api_keys(
+    database: DatabaseConnection,
+    ids: Vec<ApiKeyId>,
+) -> Result<HashMap<ApiKeyId, Vec<u8>>, DbErr> {
+    let requested = "requested_keys".into_iden();
+    let column = |name: &'static str| Expr::col((requested.clone(), name));
+    let values = |value: fn(&ApiKeyId) -> i64| ids.iter().map(value).collect::<Vec<_>>().into();
+    let mut query = ApiKeys::find()
         .select_only()
-        .column(KeyColumn::Value)
+        .columns([
+            KeyColumn::OrganizationId,
+            KeyColumn::UserId,
+            KeyColumn::Id,
+            KeyColumn::Value,
+        ])
         .join(
             JoinType::InnerJoin,
             <ApiKeys as EntityTrait>::Relation::OrganizationMembers.def(),
@@ -131,9 +161,6 @@ async fn find_active_verifier(
             JoinType::InnerJoin,
             <Members as EntityTrait>::Relation::Users.def(),
         )
-        .filter(KeyColumn::OrganizationId.eq(organization_id))
-        .filter(KeyColumn::UserId.eq(user_id))
-        .filter(KeyColumn::Id.eq(api_key_id))
         .filter(KeyColumn::RevokedAt.is_null())
         .filter(
             Condition::any().add(KeyColumn::ExpiresAt.is_null()).add(
@@ -144,8 +171,31 @@ async fn find_active_verifier(
         )
         .filter(MemberColumn::Status.eq(UserStatusSchema::Active))
         .filter(UserColumn::Status.eq(UserStatusSchema::Active))
-        .filter(OrganizationColumn::Status.eq(OrganizationStatusSchema::Active))
-        .into_tuple::<Vec<u8>>()
-        .one(database)
-        .await
+        .filter(OrganizationColumn::Status.eq(OrganizationStatusSchema::Active));
+    QueryTrait::query(&mut query).join_subquery(
+        JoinType::InnerJoin,
+        unnest([
+            ("organization_id", values(|id| id.organization_id)),
+            ("user_id", values(|id| id.user_id)),
+            ("id", values(|id| id.api_key_id)),
+        ]),
+        requested.clone(),
+        KeyColumn::OrganizationId
+            .into_expr()
+            .eq(column("organization_id"))
+            .and(KeyColumn::UserId.into_expr().eq(column("user_id")))
+            .and(KeyColumn::Id.into_expr().eq(column("id"))),
+    );
+    let rows = query.into_model::<ApiKeyRow>().all(&database).await?;
+    Ok(rows
+        .into_iter()
+        .map(|row| {
+            let id = ApiKeyId {
+                organization_id: row.organization_id,
+                user_id: row.user_id,
+                api_key_id: row.id,
+            };
+            (id, row.value)
+        })
+        .collect())
 }

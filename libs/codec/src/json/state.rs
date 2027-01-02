@@ -108,9 +108,7 @@ impl ParseState {
             &self.bytes
         };
         let source = std::str::from_utf8(source).map_err(|_| JsonDecodeError::InvalidToken)?;
-        self.capture
-            .deserialize_seed(source, inner, seed)
-            .map_err(JsonDecodeError::Deserialize)
+        self.capture.deserialize_seed(source, inner, seed)
     }
 
     pub(super) fn captured_bytes(&self) -> usize {

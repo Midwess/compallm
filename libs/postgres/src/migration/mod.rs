@@ -10,6 +10,7 @@ mod m20261206_000003_update_facing_models_in_place;
 mod m20261224_000001_enforce_router_route_priority;
 mod m20261226_000001_create_object_locks;
 mod m20261226_000002_add_router_route_cooldown;
+mod m20270101_000001_index_catalog_model_price_books;
 
 mod m20261104_000001_create_users;
 mod m20261104_000002_create_organizations;
@@ -129,6 +130,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261224_000001_enforce_router_route_priority::Migration),
             Box::new(m20261226_000001_create_object_locks::Migration),
             Box::new(m20261226_000002_add_router_route_cooldown::Migration),
+            Box::new(m20270101_000001_index_catalog_model_price_books::Migration),
             // inject-above (do not remove this comment)
         ]
     }

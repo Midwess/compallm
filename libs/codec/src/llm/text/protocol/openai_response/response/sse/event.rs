@@ -3,8 +3,7 @@ use crate::llm::text::component::{
     ResponseError, ResponseMessage, ResponseMetadata, ResponseUsage,
 };
 
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum OutputPart<S> {
+pub(in super::super) enum OutputPart<S> {
     Text(S),
     Refusal(S),
     AnnotatedText {
@@ -18,15 +17,15 @@ pub enum OutputPart<S> {
     },
 }
 
-pub enum OpenAIResponseSseEvent<'a, S = String> {
-    Created(&'a ResponseMetadata<S>),
+/// An event of the Responses stream. Each message item holds one content part.
+pub(in super::super) enum Event<'a> {
+    Created(&'a ResponseMetadata),
+    InProgress(&'a ResponseMetadata),
     ItemAdded {
         output_index: u32,
-        item_id: &'a str,
     },
     FunctionAdded {
         output_index: u32,
-        item_id: &'a str,
         call_id: &'a str,
         name: &'a str,
     },
@@ -40,7 +39,6 @@ pub enum OpenAIResponseSseEvent<'a, S = String> {
     },
     ReasoningAdded {
         output_index: u32,
-        item_id: &'a str,
     },
     SummaryAdded {
         output_index: u32,
@@ -58,44 +56,30 @@ pub enum OpenAIResponseSseEvent<'a, S = String> {
     },
     PartAdded {
         output_index: u32,
-        content_index: u32,
         part: OutputPart<&'a str>,
     },
     Delta {
         output_index: u32,
-        content_index: u32,
         part: OutputPart<&'a str>,
     },
     AnnotationAdded {
         output_index: u32,
-        content_index: u32,
         annotation_index: u32,
         annotation: JsonView<&'a str>,
     },
     PartDone {
         output_index: u32,
-        content_index: u32,
         part: OutputPart<&'a str>,
     },
     ItemDone {
         output_index: u32,
-        item: &'a ResponseMessage<S>,
+        item: &'a ResponseMessage,
     },
-    Completed {
-        metadata: &'a ResponseMetadata<S>,
-        output: &'a [ResponseMessage<S>],
-        usage: Option<&'a ResponseUsage<S>>,
+    /// Ends the response. The metadata says whether it is incomplete.
+    Ended {
+        metadata: &'a ResponseMetadata,
+        output: &'a [ResponseMessage],
+        usage: Option<&'a ResponseUsage>,
     },
-    Incomplete {
-        metadata: &'a ResponseMetadata<S>,
-        output: &'a [ResponseMessage<S>],
-        usage: Option<&'a ResponseUsage<S>>,
-    },
-    Error(&'a ResponseError<S>),
-}
-
-impl OutputPart<&str> {
-    pub(super) fn kind(&self) -> bool {
-        matches!(self, Self::Refusal(_))
-    }
+    Error(&'a ResponseError<&'a str>),
 }

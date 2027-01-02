@@ -26,6 +26,16 @@ pub enum ObjectMessage<S = String> {
     Image {
         source: ImageSource<S>,
     },
+    /// A document, such as a PDF, supplied as model input.
+    File {
+        source: FileSource<S>,
+        name: Option<S>,
+    },
+    /// Base64 audio supplied as model input; the format is a short name such as `wav`.
+    Audio {
+        format: S,
+        data: S,
+    },
     Text {
         text: S,
     },
@@ -46,6 +56,17 @@ pub enum ObjectMessage<S = String> {
 pub enum ImageSource<S = String> {
     Url(S),
     Inline { mime_type: Option<S>, data: S },
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum FileSource<S = String> {
+    Url(S),
+    Inline {
+        mime_type: S,
+        data: S,
+    },
+    /// An identifier issued by the provider that stores the file.
+    Id(S),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -137,7 +158,7 @@ impl<S> Content<S> {
 }
 
 impl<S> ObjectMessage<S> {
-    fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ObjectMessage<T> {
+    pub(crate) fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ObjectMessage<T> {
         match self {
             Self::Image { source } => ObjectMessage::Image {
                 source: match source {
@@ -147,6 +168,21 @@ impl<S> ObjectMessage<S> {
                         data: convert(data),
                     },
                 },
+            },
+            Self::File { source, name } => ObjectMessage::File {
+                source: match source {
+                    FileSource::Url(url) => FileSource::Url(convert(url)),
+                    FileSource::Inline { mime_type, data } => FileSource::Inline {
+                        mime_type: convert(mime_type),
+                        data: convert(data),
+                    },
+                    FileSource::Id(id) => FileSource::Id(convert(id)),
+                },
+                name: name.map(convert),
+            },
+            Self::Audio { format, data } => ObjectMessage::Audio {
+                format: convert(format),
+                data: convert(data),
             },
             Self::Text { text } => ObjectMessage::Text {
                 text: convert(text),
@@ -187,6 +223,28 @@ impl<S> ToolCall<S> {
         }
     }
 }
+impl<S: AsRef<str>> ReasoningDetail<S> {
+    pub(in crate::llm::text) fn borrowed(&self) -> ReasoningDetail<&str> {
+        ReasoningDetail {
+            content: match &self.content {
+                ReasoningDetailContent::Summary { summary } => ReasoningDetailContent::Summary {
+                    summary: summary.as_ref(),
+                },
+                ReasoningDetailContent::Text { text, signature } => ReasoningDetailContent::Text {
+                    text: text.as_ref(),
+                    signature: signature.as_ref().map(AsRef::as_ref),
+                },
+                ReasoningDetailContent::Encrypted { data } => ReasoningDetailContent::Encrypted {
+                    data: data.as_ref(),
+                },
+            },
+            id: self.id.as_ref().map(AsRef::as_ref),
+            format: self.format.as_ref().map(AsRef::as_ref),
+            index: self.index,
+        }
+    }
+}
+
 impl<S> ReasoningDetail<S> {
     pub fn map_text<T>(self, mut convert: impl FnMut(S) -> T) -> ReasoningDetail<T> {
         let content = match self.content {

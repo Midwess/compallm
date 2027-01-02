@@ -1,4 +1,3 @@
-mod blocks;
 mod component;
 mod decoder;
 mod encoder;

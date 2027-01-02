@@ -1,24 +1,41 @@
 use super::super::wire::{ErrorOutput, UsageOutput};
-use super::blocks::BlockChoice;
 use super::component::ChoiceOutput;
-use crate::encoder::{Encoder, EncoderError, EncoderStatus};
-use crate::llm::text::component::{
-    Content, ResponseMetadata, ResponseScope, TextResponseComponent,
+use crate::encoder::EncoderError;
+use crate::json::JsonView;
+use crate::llm::text::component::{Collection, Content, ReasoningDetail, TextResponseComponent};
+use crate::llm::text::protocol::gemini::CALL_SIGNATURE;
+use crate::llm::text::response::{
+    BufferedEncoder, Choice, Citation, CompletedResponse, Finish, Output, unique_id,
 };
-use crate::llm::text::response::text::encoder::{ChoiceFinish, Field, TextResponseWriter};
 use serde::Serialize;
 
+/// Writes one Chat completion after the whole response is known.
 #[derive(Default)]
 pub struct CompatibleOpenAITextResponseEncoder {
-    writer: TextResponseWriter,
-    blocks: Option<Box<BlockChoice>>,
-    pending: Option<Field>,
+    output: Output,
+    response: CompletedResponse,
+}
+
+#[derive(Serialize)]
+struct Document<'a> {
+    id: &'a str,
+    object: &'static str,
     created: Option<u64>,
-    metadata_index: usize,
-    metadata: bool,
-    usage: bool,
-    error: bool,
-    finish: ChoiceFinish,
+    model: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    provider: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    system_fingerprint: Option<&'a str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    service_tier: Option<&'a str>,
+    choices: Vec<ChoiceOutput<'a, String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    usage: Option<UsageOutput<'a, String>>,
+}
+
+#[derive(Serialize)]
+struct ErrorDocument<'a> {
+    error: ErrorOutput<'a, String>,
 }
 
 impl CompatibleOpenAITextResponseEncoder {
@@ -26,305 +43,103 @@ impl CompatibleOpenAITextResponseEncoder {
         Self::default()
     }
 
-    pub fn with_anthropic_blocks(mut self) -> Self {
-        self.blocks = Some(Box::default());
-        self
-    }
-
-    fn begin<S>(&mut self, component: &TextResponseComponent<S>) -> Result<(), EncoderError> {
-        let field = Field::of(component);
-        if self.writer.finalizing() || self.pending.is_some_and(|pending| pending != field) {
-            return Err(EncoderError::InvalidState);
+    fn document(&mut self) -> Result<(), EncoderError> {
+        let (summary, mut choices) = self.response.take();
+        if let Some(error) = &summary.error {
+            return self.output.json(&ErrorDocument {
+                error: ErrorOutput(error),
+            });
         }
-        if self.pending.is_some() {
-            return Ok(());
+        let mut metadata = summary.metadata.ok_or(EncoderError::IncompleteInput)?;
+        metadata.complete("chatcmpl-");
+        for choice in &mut choices {
+            to_chat(choice)?;
         }
-        let allowed = !self.error
-            && match component {
-                TextResponseComponent::Metadata(metadata) => {
-                    if metadata.incomplete.is_some() {
-                        return Err(EncoderError::Unsupported(
-                            "response-level incomplete status",
-                        ));
-                    }
-                    !self.metadata
-                }
-                TextResponseComponent::Choice(choice) => {
-                    if self.blocks.is_some() {
-                        return Err(EncoderError::InvalidState);
-                    }
-                    if choice.output.incomplete {
-                        return Err(EncoderError::Unsupported("output item incomplete status"));
-                    }
-                    if !matches!(
-                        choice.output.message.content,
-                        None | Some(
-                            Content::Null
-                                | Content::Text(_)
-                                | Content::Object(_)
-                                | Content::Array(_)
-                        )
-                    ) || choice.output.message.tool_call_id.is_some()
-                    {
-                        return Err(EncoderError::Unsupported("non-text chat response message"));
-                    }
-                    self.writer.can_append()
-                }
-                TextResponseComponent::TextBlock(_)
-                | TextResponseComponent::ToolCall(_)
-                | TextResponseComponent::ReasoningBlock(_)
-                    if self.blocks.is_some() =>
-                {
-                    !self.metadata
-                }
-                TextResponseComponent::TextBlock(_)
-                | TextResponseComponent::AnnotatedTextBlock { .. }
-                | TextResponseComponent::HostedToolBlock(_)
-                | TextResponseComponent::ToolCall(_)
-                | TextResponseComponent::ReasoningBlock(_)
-                | TextResponseComponent::CompletionStatus { .. }
-                | TextResponseComponent::IncompleteReason { .. }
-                | TextResponseComponent::FinishReason { .. }
-                | TextResponseComponent::StopReason { .. } => {
-                    return Err(EncoderError::Unsupported(
-                        "standalone response blocks or stop reasons",
-                    ));
-                }
-                TextResponseComponent::Usage(_) => !self.usage,
-                TextResponseComponent::Error(_) => !self.writer.started(),
-            };
-        if !allowed {
-            return Err(EncoderError::InvalidInput(
-                "unexpected chat response component",
-            ));
-        }
-        self.pending = Some(field);
-        Ok(())
-    }
-
-    fn metadata<S: Serialize>(
-        &mut self,
-        metadata: &ResponseMetadata<S>,
-        output: &mut [u8],
-        written: &mut usize,
-    ) -> Result<bool, EncoderError> {
-        let created = *self.created.get_or_insert_with(|| {
-            metadata
-                .created
-                .unwrap_or_else(crate::llm::text::component::ResponseMetadata::response_timestamp)
-        });
-        loop {
-            let done = match self.metadata_index {
-                0 => self
-                    .writer
-                    .value(Some("object"), &"chat.completion", output, written)?,
-                1 => self
-                    .writer
-                    .value(Some("id"), &metadata.id, output, written)?,
-                2 => self
-                    .writer
-                    .value(Some("created"), &created, output, written)?,
-                3 => self
-                    .writer
-                    .value(Some("model"), &metadata.model, output, written)?,
-                4..=6 => {
-                    let (key, value) = match self.metadata_index {
-                        4 => ("provider", &metadata.provider),
-                        5 => ("system_fingerprint", &metadata.system_fingerprint),
-                        _ => ("service_tier", &metadata.service_tier),
-                    };
-                    if let Some(value) = value {
-                        self.writer.value(Some(key), value, output, written)?
-                    } else {
-                        true
-                    }
-                }
-                _ => return Ok(true),
-            };
-            if !done {
-                return Ok(false);
-            }
-            self.metadata_index += 1;
-        }
-    }
-
-    fn encode<S: Serialize + AsRef<str>>(
-        &mut self,
-        component: &TextResponseComponent<S>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, EncoderError> {
-        self.begin(component)?;
-        let mut written = 0;
-        if let Some(blocks) = &mut self.blocks {
-            if matches!(
-                component,
-                TextResponseComponent::TextBlock(_)
-                    | TextResponseComponent::ToolCall(_)
-                    | TextResponseComponent::ReasoningBlock(_)
-            ) {
-                if blocks.block(component, &mut self.writer, output, &mut written)? {
-                    self.pending = None;
-                    return Ok(EncoderStatus::ComponentFinished { written });
-                }
-                return Ok(EncoderStatus::NeedOutput { written });
-            }
-            if matches!(component, TextResponseComponent::Metadata(_))
-                && !blocks.close(
-                    &mut self.writer,
-                    self.finish.reasons(0)?,
-                    output,
-                    &mut written,
-                )?
-            {
-                return Ok(EncoderStatus::NeedOutput { written });
-            }
-        }
-        let choice = matches!(component, TextResponseComponent::Choice(_));
-        if !self
-            .writer
-            .prepare(Some(("choices", choice)), output, &mut written)?
-        {
-            return Ok(EncoderStatus::NeedOutput { written });
-        }
-        let complete = match component {
-            TextResponseComponent::TextBlock(_)
-            | TextResponseComponent::AnnotatedTextBlock { .. }
-            | TextResponseComponent::HostedToolBlock(_)
-            | TextResponseComponent::ToolCall(_)
-            | TextResponseComponent::ReasoningBlock(_)
-            | TextResponseComponent::CompletionStatus { .. }
-            | TextResponseComponent::IncompleteReason { .. }
-            | TextResponseComponent::FinishReason { .. }
-            | TextResponseComponent::StopReason { .. } => {
-                return Err(EncoderError::Unsupported(
-                    "standalone response blocks or stop reasons",
-                ));
-            }
-            TextResponseComponent::Metadata(value) => self.metadata(value, output, &mut written)?,
-            TextResponseComponent::Choice(value) => {
-                let (finish, native) = self.finish.reasons(value.index)?;
-                self.writer.value(
-                    None,
-                    &ChoiceOutput::new(value, finish, native),
-                    output,
-                    &mut written,
-                )?
-            }
-            TextResponseComponent::Usage(value) => {
-                self.writer
-                    .value(Some("usage"), &UsageOutput(value), output, &mut written)?
-            }
-            TextResponseComponent::Error(value) => {
-                self.writer
-                    .value(Some("error"), &ErrorOutput(value), output, &mut written)?
-            }
-        };
-        if !complete {
-            return Ok(EncoderStatus::NeedOutput { written });
-        }
-        match self.pending.take() {
-            Some(Field::Choice) => self.finish.clear(),
-            Some(Field::Metadata) => {
-                self.metadata = true;
-                if self.blocks.is_some() {
-                    self.finish.clear();
-                }
-            }
-            Some(Field::Usage) => self.usage = true,
-            Some(Field::Error) => self.error = true,
-            _ => {}
-        }
-        Ok(EncoderStatus::ComponentFinished { written })
-    }
-
-    fn finalize(&mut self, output: &mut [u8]) -> Result<EncoderStatus, EncoderError> {
-        if self.pending.is_some() || self.finish.index.is_some() {
-            return Err(EncoderError::InvalidState);
-        }
-        if !self.error && !self.metadata {
-            return Err(EncoderError::IncompleteInput);
-        }
-        let mut written = 0;
-        if !self.error
-            && let Some(blocks) = &mut self.blocks
-            && let Some(usage) = &blocks.usage
-        {
-            if !self
-                .writer
-                .value(Some("usage"), &UsageOutput(usage), output, &mut written)?
-            {
-                return Ok(EncoderStatus::NeedOutput { written });
-            }
-            blocks.usage = None;
-        }
-        match self
-            .writer
-            .finalize((!self.error).then_some("choices"), &mut output[written..])?
-        {
-            EncoderStatus::NeedOutput { written: count } => Ok(EncoderStatus::NeedOutput {
-                written: written + count,
-            }),
-            EncoderStatus::Finished { written: count } => Ok(EncoderStatus::Finished {
-                written: written + count,
-            }),
-            _ => Err(EncoderError::InvalidState),
-        }
+        self.output.json(&Document {
+            id: &metadata.id,
+            object: "chat.completion",
+            created: metadata.created,
+            model: &metadata.model,
+            provider: metadata.provider.as_deref(),
+            system_fingerprint: metadata.system_fingerprint.as_deref(),
+            service_tier: metadata.service_tier.as_deref(),
+            choices: choices.iter().map(ChoiceOutput::new).collect(),
+            usage: summary.usage.as_ref().map(UsageOutput),
+        })
     }
 }
 
-impl<S: Serialize + AsRef<str>> Encoder<TextResponseComponent<S>>
-    for CompatibleOpenAITextResponseEncoder
-{
-    type Error = EncoderError;
-
-    fn next(
-        &mut self,
-        component: Option<&mut TextResponseComponent<S>>,
-        output: &mut [u8],
-    ) -> Result<EncoderStatus, Self::Error> {
-        if self.writer.failed() {
-            return Err(EncoderError::InvalidState);
+/// Fills in the fields that Chat clients read.
+fn to_chat(choice: &mut Choice) -> Result<(), EncoderError> {
+    let output = &mut choice.output;
+    if output.annotations.is_none() {
+        output.annotations =
+            Citation::chat_annotations(&output.citations())?.map(JsonView::from_validated);
+    }
+    let message = &mut output.message;
+    message.content = Some(match message.content.take() {
+        None => Content::Null,
+        Some(content @ (Content::Null | Content::Text(_))) => content,
+        Some(content) => Content::Text(content.joined_text()?.into_owned()),
+    });
+    let mut ids = Vec::new();
+    let calls = match &mut message.tool_calls {
+        Some(Collection::Single(call)) => std::slice::from_mut(call),
+        Some(Collection::Owned(calls)) => calls,
+        _ => &mut [],
+    };
+    for call in calls {
+        if call.id.is_empty() {
+            call.id = unique_id("call_");
         }
-        if let Some(TextResponseComponent::FinishReason {
-            scope,
-            normalized,
-            native,
-        }) = component.as_deref()
-        {
-            let index = match scope {
-                ResponseScope::Choice(index) if self.blocks.is_none() => *index,
-                ResponseScope::Response if self.blocks.is_some() && !self.metadata => 0,
-                _ => return Err(EncoderError::Unsupported("Chat finish reason scope")),
-            };
-            if self.pending.is_some() || self.error || self.writer.finalizing() {
-                return Err(EncoderError::InvalidState);
-            }
-            return self.finish.store(
-                index,
-                normalized.as_ref().map(AsRef::as_ref),
-                native.as_ref().map(AsRef::as_ref),
-            );
-        }
-        if let Some(TextResponseComponent::Usage(usage)) = component.as_deref()
-            && let Some(blocks) = &mut self.blocks
-        {
-            if self.pending.is_some()
-                || self.error
-                || self.writer.finalizing()
-                || blocks.usage.is_some()
-            {
-                return Err(EncoderError::InvalidState);
-            }
-            blocks.usage = Some(usage.borrowed().map_text(str::to_owned));
-            return Ok(EncoderStatus::ComponentFinished { written: 0 });
-        }
-        match component {
-            Some(component) => self.encode(component, output),
-            None => self.finalize(output),
+        ids.push(call.id.clone());
+    }
+    for detail in match &mut message.reasoning_details {
+        Some(Collection::Single(detail)) => std::slice::from_mut(detail),
+        Some(Collection::Owned(details)) => details,
+        _ => &mut [],
+    } {
+        if detail.format.as_deref() == Some(CALL_SIGNATURE) {
+            detail.id = detail
+                .index
+                .and_then(|index| ids.get(index as usize).cloned());
         }
     }
+    let finish = Finish::of(choice).unwrap_or(Finish::Stop).with_calls(
+        choice
+            .output
+            .message
+            .tool_calls
+            .as_ref()
+            .is_some_and(|calls| !calls.is_empty()),
+    );
+    choice.finish_reason = Some(finish.name().to_owned());
+    if choice.output.message.reasoning.is_none()
+        && choice.output.message.reasoning_content.is_none()
+    {
+        let text: String = choice
+            .output
+            .owned_reasoning()?
+            .iter()
+            .filter_map(ReasoningDetail::text)
+            .collect();
+        choice.output.message.reasoning_content = Some(text).filter(|text| !text.is_empty());
+    }
+    Ok(())
+}
 
-    fn finish(self) -> Result<(), Self::Error> {
-        self.writer.finish()
+impl<S: AsRef<str> + Clone> BufferedEncoder<TextResponseComponent<S>>
+    for CompatibleOpenAITextResponseEncoder
+{
+    fn output(&mut self) -> &mut Output {
+        &mut self.output
+    }
+
+    fn encode(&mut self, component: &TextResponseComponent<S>) -> Result<(), EncoderError> {
+        self.response.push(component)
+    }
+
+    fn end(&mut self) -> Result<(), EncoderError> {
+        self.document()
     }
 }

@@ -163,6 +163,10 @@ impl<S: AsRef<str>> AsRef<str> for JsonView<S> {
 }
 
 impl<S: AsRef<str>> JsonView<S> {
+    pub(crate) fn count(&self, name: &str) -> Option<u64> {
+        self.borrowed().member(name)?.as_str().parse().ok()
+    }
+
     pub fn borrowed(&self) -> JsonView<&str> {
         JsonView {
             source: self.source.as_ref(),

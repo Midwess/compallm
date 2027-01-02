@@ -142,6 +142,28 @@ impl<T: AsRef<str>> SerializeAs<ObjectMessage<T>> for ObjectMessageWire<T> {
                     },
                 )?;
             }
+            ObjectMessage::File { source, name } => {
+                part.serialize_field("type", "file")?;
+                part.serialize_field(
+                    "file",
+                    &crate::llm::text::request::image::ChatFile::new(source, name.as_ref()),
+                )?;
+            }
+            ObjectMessage::Audio { format, data } => {
+                #[derive(Serialize)]
+                struct Audio<'a> {
+                    data: &'a str,
+                    format: &'a str,
+                }
+                part.serialize_field("type", "input_audio")?;
+                part.serialize_field(
+                    "input_audio",
+                    &Audio {
+                        data: data.as_ref(),
+                        format: format.as_ref(),
+                    },
+                )?;
+            }
             _ => return Err(serde::ser::Error::custom("unsupported chat content part")),
         }
         part.end()

@@ -20,6 +20,11 @@ thiserror = { workspace = true, features = ["std"] }
 tracing = { workspace = true, features = ["std"] }
 rayon.workspace = true
 router = { path = "../router" }
+prost = "0.14"
+slatedb.workspace = true
+slatedb-grpc = { path = "../slatedb" }
+tonic = { version = "0.14", default-features = false, features = ["server", "router"] }
+tokio-stream = { version = "0.1", features = ["net"] }
 sec = { path = "../sec" }
 validify.workspace = true
 anyhow = { workspace = true, features = ["std"] }

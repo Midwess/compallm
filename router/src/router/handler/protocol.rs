@@ -1,4 +1,5 @@
 use crate::{Connection, router::RouterError};
+use codec::llm::text::response::native::NativeProtocol;
 use codec::{
     decoder::{Decoder, DecoderError, DecoderStatus},
     json::JsonDecoder,
@@ -13,6 +14,7 @@ use codec::{
         openai_response::request::OpenAIResponseRequestDecoder,
     },
 };
+use compallm_core::catalog::configuration::Protocol as CatalogProtocol;
 use http::Uri;
 use sec::{Mut, Read};
 
@@ -48,6 +50,20 @@ impl RequestProtocol {
 
     pub(in crate::router) fn request_decoder(&self) -> RequestDecoder<'_> {
         self.as_protocol().request_decoder()
+    }
+
+    /// Returns the shared protocol when the provider accepts the client body unchanged.
+    pub(super) fn native_to(&self, provider: CatalogProtocol) -> Option<NativeProtocol> {
+        Some(match (self, provider) {
+            (
+                Self::ChatCompletions,
+                CatalogProtocol::Openai | CatalogProtocol::Openrouter | CatalogProtocol::Xai,
+            ) => NativeProtocol::ChatCompletions,
+            (Self::Responses, CatalogProtocol::OpenaiResponses) => NativeProtocol::Responses,
+            (Self::Messages, CatalogProtocol::Anthropic) => NativeProtocol::Messages,
+            (Self::Gemini { .. }, CatalogProtocol::Gemini) => NativeProtocol::Gemini,
+            _ => return None,
+        })
     }
 
     pub(super) fn as_protocol(&self) -> Protocol<'_> {

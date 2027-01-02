@@ -15,7 +15,6 @@ enum Kind {
 }
 
 #[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
 struct TextBlockInput<'a> {
     #[serde(rename = "type")]
     _kind: Kind,

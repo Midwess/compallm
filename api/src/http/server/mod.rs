@@ -271,6 +271,8 @@ impl Worker {
                 url,
                 headers,
             } => {
+                // The router bounds the rest of the request and records provider timeouts.
+                drop(deadline);
                 let connection = self.storage.open(
                     socket,
                     peer,
@@ -282,7 +284,7 @@ impl Worker {
                 if let Ok(Err(error)) = self
                     .router
                     .on_connection(connection)
-                    .with_cancel(&deadline)
+                    .with_cancel(&self.stop)
                     .await
                 {
                     tracing::debug!(%error, "LLM connection ended");

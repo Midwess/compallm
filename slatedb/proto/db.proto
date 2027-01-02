@@ -1,0 +1,254 @@
+syntax = "proto2";
+
+package slatedb.v1;
+
+import "google/protobuf/empty.proto";
+
+service SlateDb {
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc GetKeyValue(GetRequest) returns (GetKeyValueResponse);
+  rpc Scan(ScanRequest) returns (stream KeyValue);
+  rpc ScanPrefix(ScanPrefixRequest) returns (stream KeyValue);
+  rpc ScanPrefixByRecency(ScanPrefixByRecencyRequest) returns (stream RowEntry);
+
+  rpc Put(PutRequest) returns (WriteReceipt);
+  rpc Delete(DeleteRequest) returns (WriteReceipt);
+  rpc Merge(MergeRequest) returns (WriteReceipt);
+  rpc Write(WriteRequest) returns (WriteReceipt);
+  rpc WaitForDurability(WaitForDurabilityRequest) returns (google.protobuf.Empty);
+
+  rpc BeginTransaction(BeginTransactionRequest) returns (Transaction);
+  rpc WriteTransaction(WriteTransactionRequest) returns (google.protobuf.Empty);
+  rpc MarkTransactionRead(TransactionKeysRequest) returns (google.protobuf.Empty);
+  rpc UnmarkTransactionWrite(TransactionKeysRequest) returns (google.protobuf.Empty);
+  rpc CommitTransaction(CommitTransactionRequest) returns (CommitTransactionResponse);
+  rpc RollbackTransaction(TransactionRef) returns (google.protobuf.Empty);
+  rpc CreateSnapshot(google.protobuf.Empty) returns (Snapshot);
+  rpc ReleaseSnapshot(SnapshotRef) returns (google.protobuf.Empty);
+}
+
+message GetRequest {
+  optional bytes key = 1;
+  optional ReadOptions options = 2;
+  optional ReadView view = 3;
+}
+
+message GetResponse {
+  // Absent if the key was not found. An empty value is still present.
+  optional bytes value = 1;
+}
+
+message GetKeyValueResponse {
+  optional KeyValue entry = 1;
+}
+
+message KeyValue {
+  optional bytes key = 1;
+  optional bytes value = 2;
+  optional uint64 sequence_number = 3;
+  optional int64 created_at_unix_millis = 4;
+  optional int64 expires_at_unix_millis = 5;
+}
+
+message RowEntry {
+  optional bytes key = 1;
+  oneof data {
+    bytes value = 2;
+    bytes merge_operand = 3;
+    google.protobuf.Empty tombstone = 4;
+  }
+  optional uint64 sequence_number = 5;
+  optional int64 created_at_unix_millis = 6;
+  optional int64 expires_at_unix_millis = 7;
+}
+
+message ReadView {
+  // Omit the view to read from the database directly.
+  oneof target {
+    SnapshotRef snapshot = 1;
+    TransactionRef transaction = 2;
+  }
+}
+
+enum DurabilityLevel {
+  DURABILITY_LEVEL_UNSPECIFIED = 0;
+  DURABILITY_LEVEL_REMOTE = 1;
+  DURABILITY_LEVEL_MEMORY = 2;
+}
+
+message ReadOptions {
+  optional DurabilityLevel durability_filter = 1;
+  optional bool dirty = 2;
+  optional bool cache_blocks = 3;
+  optional uint32 max_concurrent_sources = 4;
+  optional bytes filter_context = 5;
+  optional string trace_id = 6;
+}
+
+enum ScanOrder {
+  SCAN_ORDER_UNSPECIFIED = 0;
+  SCAN_ORDER_ASCENDING = 1;
+  SCAN_ORDER_DESCENDING = 2;
+}
+
+message ScanOptions {
+  optional DurabilityLevel durability_filter = 1;
+  optional bool dirty = 2;
+  optional bool cache_blocks = 3;
+  optional uint64 read_ahead_bytes = 4;
+  optional uint32 max_fetch_tasks = 5;
+  optional ScanOrder order = 6;
+  optional bytes filter_context = 7;
+  optional string trace_id = 8;
+}
+
+message KeyBound {
+  optional bytes key = 1;
+  optional bool inclusive = 2;
+}
+
+message KeyRange {
+  // An omitted bound leaves that end of the range open.
+  optional KeyBound start = 1;
+  optional KeyBound end = 2;
+}
+
+message ScanRequest {
+  optional KeyRange range = 1;
+  optional ScanOptions options = 2;
+  optional ReadView view = 3;
+}
+
+message ScanPrefixRequest {
+  optional bytes prefix = 1;
+  // Bounds are key suffixes relative to the prefix.
+  optional KeyRange subrange = 2;
+  optional ScanOptions options = 3;
+  optional ReadView view = 4;
+}
+
+message ScanPrefixByRecencyRequest {
+  // This scan streams raw rows newest-source-first and can repeat keys.
+  optional bytes prefix = 1;
+  optional ScanOptions options = 2;
+}
+
+message Ttl {
+  // Omit TTL to use the database default.
+  oneof expiration {
+    google.protobuf.Empty no_expiry = 1;
+    uint64 expire_after_millis = 2;
+    int64 expire_at_unix_millis = 3;
+  }
+}
+
+message PutMutation {
+  optional bytes key = 1;
+  optional bytes value = 2;
+  optional Ttl ttl = 3;
+}
+
+message DeleteMutation {
+  optional bytes key = 1;
+}
+
+message MergeMutation {
+  optional bytes key = 1;
+  optional bytes operand = 2;
+  optional Ttl ttl = 3;
+}
+
+message Mutation {
+  oneof operation {
+    PutMutation put = 1;
+    DeleteMutation delete = 2;
+    MergeMutation merge = 3;
+  }
+}
+
+message WriteOptions {
+  // Omit to let SlateDB assign the sequence number.
+  optional uint64 sequence_number = 1;
+}
+
+message PutRequest {
+  optional PutMutation put = 1;
+  optional WriteOptions options = 2;
+}
+
+message DeleteRequest {
+  optional DeleteMutation delete = 1;
+  optional WriteOptions options = 2;
+}
+
+message MergeRequest {
+  optional MergeMutation merge = 1;
+  optional WriteOptions options = 2;
+}
+
+message WriteRequest {
+  // SlateDB applies the mutations atomically in order.
+  repeated Mutation mutations = 1;
+  optional WriteOptions options = 2;
+}
+
+message WriteReceipt {
+  optional uint64 sequence_number = 1;
+  optional int64 created_at_unix_millis = 2;
+}
+
+message WaitForDurabilityRequest {
+  // Use the sequence number from a write receipt for this database.
+  optional uint64 sequence_number = 1;
+}
+
+enum IsolationLevel {
+  ISOLATION_LEVEL_UNSPECIFIED = 0;
+  ISOLATION_LEVEL_SNAPSHOT = 1;
+  ISOLATION_LEVEL_SERIALIZABLE_SNAPSHOT = 2;
+}
+
+message BeginTransactionRequest {
+  optional IsolationLevel isolation_level = 1;
+}
+
+message TransactionRef {
+  // A process-local handle. Commit or roll back to release it.
+  optional bytes id = 1;
+}
+
+message Transaction {
+  optional TransactionRef transaction = 1;
+  optional uint64 sequence_number = 2;
+}
+
+message WriteTransactionRequest {
+  optional TransactionRef transaction = 1;
+  // If SlateDB rejects a staged mutation, the server rolls back the transaction.
+  repeated Mutation mutations = 2;
+}
+
+message TransactionKeysRequest {
+  optional TransactionRef transaction = 1;
+  repeated bytes keys = 2;
+}
+
+message CommitTransactionRequest {
+  optional TransactionRef transaction = 1;
+  optional WriteOptions options = 2;
+}
+
+message CommitTransactionResponse {
+  // Absent if the transaction committed without writes.
+  optional WriteReceipt write = 1;
+}
+
+message SnapshotRef {
+  // A process-local handle. Release it when no longer needed.
+  optional bytes id = 1;
+}
+
+message Snapshot {
+  optional SnapshotRef snapshot = 1;
+  optional uint64 sequence_number = 2;
+}

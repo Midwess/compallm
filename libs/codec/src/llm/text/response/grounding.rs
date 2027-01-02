@@ -1,5 +1,6 @@
+use super::citation::Citation;
 use crate::llm::text::component::{Content, ObjectMessage};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -43,35 +44,16 @@ struct Segment<'a> {
     text: Option<std::borrow::Cow<'a, str>>,
 }
 
-#[derive(Serialize)]
-pub(super) struct Annotation<'a> {
-    #[serde(rename = "type")]
-    kind: &'static str,
-    url_citation: Citation<'a>,
-}
-
-#[derive(Serialize)]
-struct Citation<'a> {
-    start_index: usize,
-    end_index: usize,
-    url: &'a str,
-    title: &'a str,
-}
-
 impl Grounding<'_> {
-    pub(super) fn annotations<'a, S: AsRef<str>>(
+    pub(super) fn citations<'a, S: AsRef<str>>(
         &'a self,
         content: &'a Option<Content<S>>,
         indices: &'a [usize],
-        streaming: bool,
-    ) -> impl Iterator<Item = Annotation<'a>> {
+    ) -> impl Iterator<Item = Citation> {
         self.grounding_supports
             .iter()
             .filter_map(move |support| {
                 let segment = support.segment.as_ref()?;
-                if streaming && segment.text.is_none() {
-                    return None;
-                }
                 let index = segment.part_index.unwrap_or(0);
                 let index = if indices.is_empty() {
                     index
@@ -114,14 +96,11 @@ impl Grounding<'_> {
                         if web.uri.is_empty() {
                             return None;
                         }
-                        Some(Annotation {
-                            kind: "url_citation",
-                            url_citation: Citation {
-                                start_index,
-                                end_index,
-                                url: &web.uri,
-                                title: &web.title,
-                            },
+                        Some(Citation {
+                            start: start_index,
+                            end: end_index,
+                            url: web.uri.clone().into_owned(),
+                            title: web.title.clone().into_owned(),
                         })
                     })
             })

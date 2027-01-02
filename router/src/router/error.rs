@@ -3,6 +3,7 @@ use codec::{
     decoder::DecoderError, encoder::EncoderError,
     llm::text::protocol::copenai::request::RequestEncodeError,
 };
+use std::sync::Arc;
 use std::{error::Error, io};
 
 #[derive(Debug, thiserror::Error)]
@@ -35,6 +36,12 @@ pub enum RouterError {
     RequestTooLarge,
     #[error("router database operation failed")]
     Database(#[source] sea_orm::DbErr),
+    #[error("router database operation failed")]
+    BatchRead(#[source] Arc<sea_orm::DbErr>),
+    #[error("could not generate a usage ID")]
+    UsageId(#[source] compallm_postgres::DistributedIdError),
+    #[error("the usage log is full or closed")]
+    UsageLogUnavailable,
     #[error("all eligible routes for the requested model are temporarily unavailable")]
     RoutesUnavailable,
     #[error("no eligible route for the requested model")]
@@ -97,9 +104,11 @@ impl RouterError {
     pub(super) fn response(&self) -> ResponseString {
         match self {
             Self::RequestDecode(_) | Self::RequestEncode(_) => ResponseString::BadRequest,
-            Self::RequestTooLarge => ResponseString::PayloadTooLarge,
+            Self::UpstreamStatus(400 | 422) => ResponseString::BadRequest,
+            Self::RequestTooLarge | Self::UpstreamStatus(413) => ResponseString::PayloadTooLarge,
             Self::RouteNotFound => ResponseString::NotFound,
             Self::Database(_)
+            | Self::BatchRead(_)
             | Self::RoutesUnavailable
             | Self::ProviderConfiguration(_)
             | Self::RetentionRead(_)

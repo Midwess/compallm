@@ -8,7 +8,7 @@ use crate::decoder::DecoderStatus;
 use crate::json::{
     JsonArrayView, JsonContainer, JsonDecodeError, JsonDecoder, JsonObjectView, JsonToken, JsonView,
 };
-use crate::llm::text::component::{PromptTokensDetails, ResponseUsage};
+use crate::llm::text::component::{CompletionTokensDetails, PromptTokensDetails, ResponseUsage};
 use crate::llm::text::response::{sse::decoder::SseFrameError, text::decoder::RetainedText};
 use compallm_serde_rules::borrowed::Text;
 use std::ops::Range;
@@ -172,14 +172,19 @@ impl StreamedParser {
                         usage: r.usage.as_ref().map(|u| UsageWire {
                             input_tokens: u.prompt_tokens,
                             output_tokens: u.completion_tokens,
-                            total_tokens: u.total_tokens,
+                            total_tokens: Some(u.total_tokens),
                             input_tokens_details: match &u.prompt_tokens_details {
                                 Some(PromptTokensDetails::Reported(details)) => {
                                     Some(details.clone().retain_validated(|range| &text[range]))
                                 }
                                 _ => None,
                             },
-                            output_tokens_details: view(&u.completion_tokens_details),
+                            output_tokens_details: match &u.completion_tokens_details {
+                                Some(CompletionTokensDetails::Reported(details)) => {
+                                    Some(details.clone().retain_validated(|range| &text[range]))
+                                }
+                                _ => None,
+                            },
                         }),
                         error: str_at(&r.error).map(|message| ErrorWire { message }),
                     })

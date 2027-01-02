@@ -235,3 +235,77 @@ pub struct Quantity {
     pub quantity: ExactDecimal,
     pub unit: Unit,
 }
+
+/// Token rates, with separate cache-write rates for longer lifetimes.
+///
+/// Cached tokens without their own rate cost the same as ordinary input. A longer cache write
+/// without its own rate costs the same as other cache writes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TokenPrice {
+    /// Its cache-write rate covers the default lifetime of the provider.
+    pub base: Price,
+    pub cache_write_1h: Option<Rate>,
+    pub cache_write_12h: Option<Rate>,
+}
+
+/// Token prices of a model, which can depend on the size of the prompt.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TokenPriceSchedule {
+    base: TokenPrice,
+    /// Sorted from the smallest prompts to the largest.
+    bands: Vec<PromptBand>,
+}
+
+/// Rates that replace the base rates for prompts of a certain size.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PromptBand {
+    pub min_input_tokens: u64,
+    /// Inclusive, like the minimum.
+    pub max_input_tokens: Option<u64>,
+    pub price: TokenPrice,
+}
+
+impl TokenPriceSchedule {
+    /// Of two bands with the same minimum, the later one wins.
+    pub fn new(base: TokenPrice, mut bands: Vec<PromptBand>) -> Self {
+        bands.sort_by_key(|band| band.min_input_tokens);
+        Self { base, bands }
+    }
+
+    /// Returns the price of every token in a request with this many input tokens.
+    ///
+    /// Each rate comes from the highest band that lists it, so a rate that no matching band
+    /// lists keeps its base value.
+    pub fn at(&self, input_tokens: u64) -> TokenPrice {
+        let mut price = self.base.clone();
+        let matching = self.bands.iter().filter(|band| {
+            band.min_input_tokens <= input_tokens
+                && band.max_input_tokens.is_none_or(|max| input_tokens <= max)
+        });
+        for band in matching {
+            price.replace_with(&band.price);
+        }
+        price
+    }
+}
+
+impl TokenPrice {
+    fn replace_with(&mut self, other: &Self) {
+        if let Price::Rates(rates) = &other.base {
+            match &mut self.base {
+                Price::Rates(current) => {
+                    current.extend(rates.iter().map(|(meter, rate)| (*meter, rate.clone())));
+                }
+                unknown => *unknown = other.base.clone(),
+            }
+        }
+        for (current, rate) in [
+            (&mut self.cache_write_1h, &other.cache_write_1h),
+            (&mut self.cache_write_12h, &other.cache_write_12h),
+        ] {
+            if rate.is_some() {
+                current.clone_from(rate);
+            }
+        }
+    }
+}

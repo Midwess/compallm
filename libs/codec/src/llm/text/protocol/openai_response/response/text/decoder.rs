@@ -93,7 +93,7 @@ pub struct OpenAIResponseTextDecoder {
     output: bool,
     object: bool,
     failed_status: bool,
-    next_index: u32,
+    items: bool,
     error: bool,
     decode_state: DecodeState,
 }
@@ -112,7 +112,7 @@ impl OpenAIResponseTextDecoder {
             output: false,
             object: false,
             failed_status: false,
-            next_index: 0,
+            items: false,
             error: false,
             decode_state: DecodeState::default(),
         }
@@ -135,18 +135,27 @@ impl Decoder for OpenAIResponseTextDecoder {
             let (step, source) = self.json.advance(input, eof)?;
             if let Step::Value(pending) = step {
                 break match pending {
+                    Pending::Output
+                        if self
+                            .json
+                            .view_current(source)?
+                            .member("type")
+                            .is_some_and(|kind| {
+                                kind.decode_string(&mut [0; 32]).is_ok_and(is_hosted_item)
+                            }) =>
+                    {
+                        C::HostedToolBlock(self.json.view_current(source)?)
+                    }
                     Pending::Output => {
-                        let index = self.next_index;
-                        self.next_index = index
-                            .checked_add(1)
-                            .ok_or(Self::Error::InvalidResponse("output index overflow"))?;
+                        self.items = true;
                         let output = self
                             .json
                             .deserialize_current::<OutputWire<'_>>(source)?
                             .try_into()
                             .map_err(Self::Error::InvalidResponse)?;
+                        // The items together are one reply, so they share a choice.
                         C::Choice(ResponseChoice {
-                            index,
+                            index: 0,
                             output,
                             finish_reason: None,
                             native_finish_reason: None,
@@ -193,7 +202,7 @@ impl Decoder for OpenAIResponseTextDecoder {
                             ));
                         }
                         break C::Metadata((&self.metadata).try_into()?);
-                    } else if self.next_index != 0 {
+                    } else if self.items {
                         return Err(Self::Error::InvalidResponse(
                             "failed response has output messages",
                         ));
@@ -285,4 +294,4 @@ impl Decoder for OpenAIResponseTextDecoder {
         Ok(self.json.finish()?)
     }
 }
-use super::super::status::IncompleteWire;
+use super::super::status::{IncompleteWire, is_hosted_item};

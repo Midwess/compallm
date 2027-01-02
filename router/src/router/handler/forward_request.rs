@@ -2,9 +2,15 @@ use super::{
     decode_request::RequestDecode,
     encode_request::encode_selected_request,
     protocol::RequestProtocol,
+    request_scan::{NativeBody, StreamUsage},
     select_provider::{ProviderTarget, SelectedProvider},
 };
-use crate::{Connection, connection::ChunkBuffer, router::RouterError};
+use crate::{
+    Connection,
+    connection::{ChunkBuffer, ChunkTarget, ChunkWriter},
+    router::RouterError,
+};
+use codec::llm::text::response::native::NativeProtocol;
 use compallm_core::{
     catalog::configuration::{ApiKeyAuthentication, Authentication, EndpointMode, Protocol},
     integrated::ProviderCredentialCipher,
@@ -27,6 +33,7 @@ use tokio_rustls::{
 use url::{Position, Url};
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+const USAGE_MEMBER: &str = r#""include_usage":true"#;
 
 #[derive(Clone)]
 pub(in crate::router) struct Upstream {
@@ -64,6 +71,16 @@ pub(super) type UpstreamSocket = FromTokio<Box<dyn Socket>>;
 pub(super) trait Socket: AsyncRead + AsyncWrite + Unpin + Send {}
 impl<T: AsyncRead + AsyncWrite + Unpin + Send> Socket for T {}
 
+impl ChunkTarget for UpstreamSocket {
+    type Error = RouterError;
+
+    async fn write_frame(&mut self, frame: &[u8]) -> Result<(), RouterError> {
+        self.write_all(frame)
+            .await
+            .map_err(RouterError::UpstreamWrite)
+    }
+}
+
 struct ProviderRequest {
     url: Url,
     headers: HeaderMap,
@@ -82,14 +99,21 @@ pub(in crate::router) async fn forward_request(
     let selected = selected
         .as_ref()
         .map_err(|_| RouterError::State("provider not selected"))?;
-    let RequestDecode::Decoded { body, .. } = *decoded else {
+    let RequestDecode::Decoded { body, stream, .. } = *decoded else {
         return Err(RouterError::State("request body missing"));
     };
     let protocol = protocol
         .as_ref()
         .ok_or(RouterError::State("request protocol missing"))?;
-    let request = provider_request(&upstream, &selected.target)?;
-    let encoder = selected.request_encoder()?;
+    let mut request = provider_request(&upstream, &selected.target)?;
+    let native = protocol.native_to(selected.target.protocol);
+    if native == Some(NativeProtocol::Messages) {
+        forward_beta_features(connection.headers(), &mut request.headers);
+    }
+    let translation = match native {
+        Some(_) => None,
+        None => Some(selected.request_encoder()?),
+    };
     let scope = CancellationToken::current_or_new();
     let connect_timeout = selected.probe.as_ref().map_or(CONNECT_TIMEOUT, |probe| {
         CONNECT_TIMEOUT.min(probe.remaining())
@@ -111,16 +135,40 @@ pub(in crate::router) async fn forward_request(
     let upload_deadline = probe_deadline.as_ref().unwrap_or(&deadline);
     async {
         write_request_headers(&mut socket, &request).await?;
-        encode_selected_request(
-            &mut connection,
-            body,
-            protocol,
-            selected,
-            encoder,
-            &mut output,
-            &mut socket,
-        )
-        .await?;
+        connection
+            .flush_retention()
+            .await
+            .map_err(RouterError::RetentionWrite)?;
+        match translation {
+            Some(encoder) => {
+                encode_selected_request(
+                    &mut connection,
+                    body,
+                    protocol,
+                    selected,
+                    encoder,
+                    &mut output,
+                    &mut socket,
+                )
+                .await?;
+            }
+            None => {
+                let (length, native_body) = body.native();
+                // The router removes this usage again for clients that did not request it.
+                let request_stream_usage =
+                    stream && matches!(protocol, RequestProtocol::ChatCompletions);
+                forward_native_body(
+                    &mut connection,
+                    length,
+                    native_body,
+                    request_stream_usage,
+                    &selected.target.model,
+                    &mut output,
+                    &mut socket,
+                )
+                .await?;
+            }
+        }
         socket
             .write_all(b"0\r\n\r\n")
             .await
@@ -136,6 +184,74 @@ pub(in crate::router) async fn forward_request(
         socket,
         deadline,
     });
+    Ok(())
+}
+
+/// Forwards a body whose protocol the provider shares, replacing only what the route requires.
+async fn forward_native_body(
+    connection: &mut Connection,
+    length: usize,
+    body: &NativeBody,
+    request_stream_usage: bool,
+    upstream_model: &str,
+    buffer: &mut ChunkBuffer,
+    target: &mut UpstreamSocket,
+) -> Result<(), RouterError> {
+    let model = body
+        .model
+        .map(|(start, end)| {
+            serde_json::to_string(upstream_model)
+                .map(|model| (start, end, model))
+                .map_err(|_| RouterError::State("upstream model is not valid JSON text"))
+        })
+        .transpose()?;
+    let usage = request_stream_usage
+        .then(|| match body.stream_usage {
+            StreamUsage::Absent => Some((
+                body.start,
+                body.start,
+                format!(r#""stream_options":{{{USAGE_MEMBER}}},"#),
+            )),
+            StreamUsage::Null { start, end } => Some((start, end, format!("{{{USAGE_MEMBER}}}"))),
+            StreamUsage::Options { start, empty } => {
+                let separator = if empty { "" } else { "," };
+                Some((start, start, format!("{USAGE_MEMBER}{separator}")))
+            }
+            StreamUsage::Value { start, end } => Some((start, end, "true".into())),
+            StreamUsage::Keep => None,
+        })
+        .flatten();
+    let mut edits = [model, usage];
+    edits.sort_unstable_by_key(|edit| edit.as_ref().map(|(start, ..)| *start));
+    let mut writer = ChunkWriter::new(buffer);
+    let mut position = 0;
+    for (start, end, replacement) in edits.iter().flatten() {
+        copy_retained(connection, position, *start, &mut writer, target).await?;
+        writer.write(replacement.as_bytes(), target).await?;
+        position = *end;
+    }
+    copy_retained(connection, position, length, &mut writer, target).await?;
+    writer.flush(target).await
+}
+
+async fn copy_retained(
+    connection: &mut Connection,
+    mut offset: usize,
+    end: usize,
+    writer: &mut ChunkWriter<'_>,
+    target: &mut UpstreamSocket,
+) -> Result<(), RouterError> {
+    while offset < end {
+        let bytes = connection
+            .read_retained(offset, end - offset)
+            .await
+            .map_err(RouterError::RetentionRead)?;
+        if bytes.is_empty() {
+            return Err(RouterError::State("retained request is incomplete"));
+        }
+        offset += bytes.len();
+        writer.write(bytes, target).await?;
+    }
     Ok(())
 }
 
@@ -200,6 +316,14 @@ async fn write_request_headers(
         .write_header(socket)
         .await
         .map_err(RouterError::UpstreamRequestHeaders)
+}
+
+/// Keeps the beta features the client body relies on, next to those of the route.
+fn forward_beta_features(client: &HeaderMap, provider: &mut HeaderMap) {
+    const ANTHROPIC_BETA: HeaderName = HeaderName::from_static("anthropic-beta");
+    for value in client.get_all(ANTHROPIC_BETA) {
+        provider.append(ANTHROPIC_BETA, value.clone());
+    }
 }
 
 fn provider_request(

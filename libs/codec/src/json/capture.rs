@@ -1,5 +1,5 @@
 use super::value::Token;
-use super::{JsonToken, JsonValue};
+use super::{JsonDecodeError, JsonToken, JsonValue};
 use serde::de::{DeserializeSeed, EnumAccess, MapAccess, SeqAccess, VariantAccess, Visitor};
 use serde::{Deserialize, Deserializer};
 use std::ops::Range;
@@ -105,7 +105,7 @@ impl Capture {
         source: &'de str,
         inner: &mut super::decoder::JsonParser,
         seed: S,
-    ) -> Result<S::Value, serde_json::Error> {
+    ) -> Result<S::Value, JsonDecodeError> {
         let mut decoder = TokenDeserializer {
             capture: self,
             source,
@@ -113,11 +113,16 @@ impl Capture {
             borrowed_text: Some(&self.text),
             inner: Some(inner),
         };
-        let value = seed.deserialize(&mut decoder)?;
-        if decoder.position != self.entries.len() {
-            return Err(serde::de::Error::custom("unconsumed JSON tokens"));
+        // Decoded values can be large, so the result is returned as it is instead of unwrapped.
+        let value = seed
+            .deserialize(&mut decoder)
+            .map_err(JsonDecodeError::Deserialize);
+        if value.is_ok() && decoder.position != self.entries.len() {
+            return Err(JsonDecodeError::Deserialize(serde::de::Error::custom(
+                "unconsumed JSON tokens",
+            )));
         }
-        Ok(value)
+        value
     }
 }
 
@@ -256,20 +261,24 @@ impl<'de> Deserializer<'de> for &mut TokenDeserializer<'_, 'de> {
         self.position += 1;
         match &entry.token {
             Token::ObjectStart => {
-                let value = visitor.visit_map(TokenMap(self))?;
-                if !matches!(self.peek()?.token, Token::ObjectEnd) {
-                    return Err(serde::de::Error::custom("unconsumed JSON object tokens"));
+                let value = visitor.visit_map(TokenMap(self));
+                if value.is_ok() {
+                    if !matches!(self.peek()?.token, Token::ObjectEnd) {
+                        return Err(serde::de::Error::custom("unconsumed JSON object tokens"));
+                    }
+                    self.position += 1;
                 }
-                self.position += 1;
-                Ok(value)
+                value
             }
             Token::ArrayStart => {
-                let value = visitor.visit_seq(TokenSequence(self))?;
-                if !matches!(self.peek()?.token, Token::ArrayEnd) {
-                    return Err(serde::de::Error::custom("unconsumed JSON array tokens"));
+                let value = visitor.visit_seq(TokenSequence(self));
+                if value.is_ok() {
+                    if !matches!(self.peek()?.token, Token::ArrayEnd) {
+                        return Err(serde::de::Error::custom("unconsumed JSON array tokens"));
+                    }
+                    self.position += 1;
                 }
-                self.position += 1;
-                Ok(value)
+                value
             }
             Token::String(range) | Token::Key(range) => {
                 self.text(entry, range.clone()).deserialize_any(visitor)

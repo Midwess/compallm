@@ -2,6 +2,21 @@ use crate::llm::text::component::IncompleteReason;
 use compallm_serde_rules::borrowed::Text;
 use serde::{Deserialize, Serialize};
 
+/// Whether OpenAI ran the item itself, so the client has nothing to do with it.
+pub(in crate::llm::text) fn is_hosted_item(kind: &str) -> bool {
+    matches!(
+        kind,
+        "web_search_call"
+            | "file_search_call"
+            | "code_interpreter_call"
+            | "mcp_call"
+            | "mcp_list_tools"
+            | "tool_search_call"
+            | "tool_search_output"
+            | "compaction"
+    )
+}
+
 #[derive(Deserialize)]
 pub(super) struct IncompleteWire<'a> {
     #[serde(borrow)]

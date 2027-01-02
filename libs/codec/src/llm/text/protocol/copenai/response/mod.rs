@@ -1,5 +1,6 @@
 pub(super) mod content;
-mod grounding;
 pub mod sse;
 pub mod text;
 mod wire;
+
+pub(in crate::llm::text) use wire::UsageWire as ChatUsage;

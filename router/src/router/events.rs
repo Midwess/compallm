@@ -7,4 +7,7 @@ pub enum ConnectionEvent {
     ForwardRequest,
     SelectResponseCodec,
     ForwardResponse,
+    UsageReceived,
+    RecordUsage,
+    StoreUsage,
 }

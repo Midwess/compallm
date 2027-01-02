@@ -5,6 +5,7 @@ mod message;
 mod provider;
 mod reasoning;
 mod response_format;
+mod setting;
 mod stop;
 mod stream_options;
 mod tool_choice;
@@ -15,6 +16,7 @@ pub use message::*;
 pub use provider::Provider;
 pub use reasoning::{Reasoning, ReasoningDisplay, ReasoningEffort};
 pub use response_format::{JsonSchema, ResponseFormat};
+pub use setting::{Setting, WebSearch};
 pub use stop::Stop;
 pub use stream_options::StreamOptions;
 pub use tool_choice::ToolChoice;
@@ -63,6 +65,10 @@ pub enum TextRequestComponent<S = String> {
     ConversationId(S),
     /// Configures automatic prompt caching on Anthropic Messages requests.
     AnthropicCacheControl(AnthropicCacheControl),
+    /// Adjusts sampling, identification, or a provider feature.
+    Setting(Setting<S>),
+    /// Input that has no meaning outside its own protocol. Encoders skip it.
+    Omitted,
 }
 
 impl<S> TextRequestComponent<S> {
@@ -100,6 +106,8 @@ impl<S> TextRequestComponent<S> {
             Self::AnthropicCacheControl(value) => {
                 TextRequestComponent::AnthropicCacheControl(value)
             }
+            Self::Setting(value) => TextRequestComponent::Setting(value.map_text(&mut convert)),
+            Self::Omitted => TextRequestComponent::Omitted,
             Self::ConversationId(value) => TextRequestComponent::ConversationId(convert(value)),
             Self::PreviousCompletionId(value) => {
                 TextRequestComponent::PreviousCompletionId(convert(value))

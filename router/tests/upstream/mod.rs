@@ -48,6 +48,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
     use super::super::{
         decode_request::{RequestDecode, decode_request},
         forward_request::{Socket, UpstreamResponse},
+        handle_usage::{AttemptUsage, ReceivedUsage, handle_usage},
         protocol::RequestProtocol,
         select_provider::{ProviderTarget, SelectedProvider},
         select_response_codec::{ResponseCodecs, select_response_codec},
@@ -69,6 +70,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
         on DecodeRequest { async decode_request; }
         on SelectResponseCodec { async select_response_codec; }
         on ForwardResponse { async forward_response; }
+        on UsageReceived { async handle_usage; }
     })?;
     let mut world = World::default();
     world.insert_resource(sea_orm::DatabaseConnection::default());
@@ -76,28 +78,54 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
     let messages = r#"{"id":"weather","type":"message","role":"assistant","model":"demo","content":[{"type":"text","text":"Sunny in Boston."}],"stop_reason":"end_turn","usage":{"input_tokens":9,"output_tokens":3}}"#;
     let chat = r#"{"id":"weather","object":"chat.completion","created":1,"model":"demo","choices":[{"index":0,"message":{"role":"assistant","content":"Sunny in Boston."},"finish_reason":"stop"}],"usage":{"prompt_tokens":9,"completion_tokens":3,"total_tokens":12}}"#;
     let chat_stream = concat!(
-        r#"data: {"id":"weather","object":"chat.completion.chunk","created":1,"model":"demo","choices":[{"index":0,"delta":{"role":"assistant","content":"Sunny in Boston."},"finish_reason":"stop"}]}"#,
+        r#"data: {"id":"weather","object":"chat.completion.chunk","created":1,"model":"demo","choices":[{"index":0,"delta":{"role":"assistant","content":"Sunny in Boston."},"finish_reason":"stop"}],"usage":{"prompt_tokens":9,"completion_tokens":1,"total_tokens":10}}"#,
+        "\n\n",
+        r#"data: {"id":"weather","object":"chat.completion.chunk","created":1,"model":"demo","choices":[],"usage":{"prompt_tokens":9,"completion_tokens":3,"total_tokens":12}}"#,
         "\n\ndata: [DONE]\n\n",
     );
-    for (client_protocol, provider_protocol, stream, upstream_body) in [
+    let chat_without_usage = r#"{"id":"weather","object":"chat.completion","created":1,"model":"demo","choices":[{"index":0,"message":{"role":"assistant","content":"Sunny in Boston."},"finish_reason":"stop"}]}"#;
+    for (client_protocol, provider_protocol, stream, upstream_body, expected_usage) in [
         (
             RequestProtocol::ChatCompletions,
             Protocol::Anthropic,
             false,
             messages,
+            Some((9, 3, 12)),
         ),
-        (RequestProtocol::Messages, Protocol::Openai, false, chat),
+        (
+            RequestProtocol::Messages,
+            Protocol::Openai,
+            false,
+            chat,
+            Some((9, 3, 12)),
+        ),
         (
             RequestProtocol::Messages,
             Protocol::Openai,
             true,
             chat_stream,
+            Some((9, 3, 12)),
+        ),
+        (
+            RequestProtocol::ChatCompletions,
+            Protocol::Openai,
+            true,
+            chat_stream,
+            Some((9, 3, 12)),
+        ),
+        (
+            RequestProtocol::Messages,
+            Protocol::Openai,
+            false,
+            chat_without_usage,
+            None,
         ),
     ] {
         let listener = TcpListener::bind("127.0.0.1:0").await?;
         let client = TcpStream::connect(listener.local_addr()?).await?;
         let (socket, peer) = listener.accept().await?;
-        let path = if matches!(client_protocol, RequestProtocol::ChatCompletions) {
+        let chat_client = matches!(client_protocol, RequestProtocol::ChatCompletions);
+        let path = if chat_client {
             "/v1/chat/completions"
         } else {
             "/v1/messages"
@@ -134,9 +162,17 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
             },
         };
         let selected = Ok::<_, crate::RouterError>(SelectedProvider {
+            usage: super::super::select_provider::UsageRoute {
+                facing_model_revision_id: 2,
+                facing_model_id: 2,
+                provider_model_id: 3,
+                provider_id: 4,
+                price_book_id: None,
+                prices: Default::default(),
+            },
             route_id: 1,
             probe: None,
-            target: ProviderTarget {
+            target: std::sync::Arc::new(ProviderTarget {
                 model: "demo".into(),
                 protocol: provider_protocol,
                 connection: unused_connection.clone(),
@@ -144,7 +180,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
                 model_headers: Default::default(),
                 provider_headers: Default::default(),
                 credential: None,
-            },
+            }),
         });
         let mut components = Components::default();
         components.insert_bundle((
@@ -161,6 +197,7 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
             ResponseBuffers::default(),
         ));
         components.insert(ChunkBuffer::default());
+        components.insert_bundle((ReceivedUsage::default(), AttemptUsage::default()));
         schedule
             .dispatch(&DecodeRequest, &mut components, &world)
             .await?;
@@ -170,6 +207,17 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
         schedule
             .dispatch(&ForwardResponse, &mut components, &world)
             .await?;
+        {
+            let attempt = components.read::<AttemptUsage>()?;
+            assert_eq!(
+                attempt.0.as_ref().map(|report| (
+                    report.prompt_tokens,
+                    report.completion_tokens,
+                    report.total_tokens
+                )),
+                expected_usage,
+            );
+        }
         drop(components);
 
         let mut client = FromTokio::new(client);
@@ -197,11 +245,13 @@ async fn cross_protocol_responses_follow_the_request_stream_flag()
             output.extend_from_slice(&buffer[..count]);
         }
         if stream {
-            assert!(
-                std::str::from_utf8(&output)
-                    .unwrap()
-                    .contains("event: message_stop")
-            );
+            let output = std::str::from_utf8(&output)?;
+            if chat_client {
+                assert!(output.contains("data: [DONE]"));
+                assert!(!output.contains("\"usage\""));
+            } else {
+                assert!(output.contains("event: message_stop"));
+            }
         } else {
             let response: Value = serde_json::from_slice(&output)?;
             if provider_protocol == Protocol::Anthropic {

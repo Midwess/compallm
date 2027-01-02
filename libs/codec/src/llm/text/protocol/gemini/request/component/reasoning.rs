@@ -73,7 +73,10 @@ impl TryFrom<Reasoning> for ThinkingSettings {
             (false, Some(ReasoningEffort::Minimal)) => Some(Level::Minimal),
             (false, Some(ReasoningEffort::Low)) => Some(Level::Low),
             (false, Some(ReasoningEffort::Medium)) => Some(Level::Medium),
-            (false, Some(ReasoningEffort::High)) => Some(Level::High),
+            (
+                false,
+                Some(ReasoningEffort::High | ReasoningEffort::XHigh | ReasoningEffort::Max),
+            ) => Some(Level::High),
             _ => return Err(Self::Error::InvalidState),
         };
         let thinking_budget = if reasoning.disabled() {

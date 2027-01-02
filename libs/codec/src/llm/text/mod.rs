@@ -1,4 +1,4 @@
 pub mod component;
 pub mod protocol;
 mod request;
-mod response;
+pub mod response;
